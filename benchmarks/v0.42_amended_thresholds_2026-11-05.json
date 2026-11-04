@@ -1,0 +1,102 @@
+{
+  "amendment_id": "mentra-v0.42-amendment-2026-11-05-a1",
+  "date": "2026-11-05",
+  "status": "PREREGISTERED_NOT_RUN",
+  "record_type": "DATED_APPEND_ONLY_AMENDMENT",
+  "base_protocol": {
+    "path": "benchmarks/v0.42_preregistered_thresholds.json",
+    "protocol_id": "mentra-v0.42-cycle3-scratch-cap-extension-v1",
+    "github_blob_sha_at_amendment": "931d7d21f1c40f28c76116bcc6c1045b0d060966",
+    "original_text_unchanged": true,
+    "rule": "Read base protocol first. This amendment adds a second scratch arm and a persistence observation window; it overrides only the earlier one-arm design and stop-at-first-pass action. All unspecified base settings remain in force."
+  },
+  "authorization": {
+    "amendment_commit_required_before_training": true,
+    "training_authorized": false,
+    "wait_for_owner_confirmation": true,
+    "no_training_executed": true
+  },
+  "effective_arms": {
+    "A_offset": {
+      "name": "cycle3 scratch with random position offsets",
+      "position_offsets": "V0.41 cycle3 uniform independent per-row offset in [0,64-input_length]",
+      "source_checkpoint": "random scratch initialization per seed",
+      "pretraining": false
+    },
+    "D_no_offset": {
+      "name": "cycle3 scratch without position offsets",
+      "position_offsets": "disabled; standard MentraLM forward with positions 0..L-1",
+      "source_checkpoint": "same exact randomly initialized weights as A_offset within each seed",
+      "pretraining": false
+    },
+    "excluded": [
+      "repeat-pretrained cycle3",
+      "constant-pretrained cycle3",
+      "replay",
+      "successor",
+      "T3",
+      "composite rules"
+    ],
+    "paired_seeds": [
+      4201,
+      4202,
+      4203,
+      4204,
+      4205,
+      4206,
+      4207,
+      4208,
+      4209,
+      4210
+    ],
+    "paired_samples": "Both arms use the same per-seed cycle3 training sequence stream. For D_no_offset, consume but ignore the exact offset RNG draws to preserve identical future symbol and length samples; do not let model or optimizer RNG alter the example stream.",
+    "initialization": "Each seed starts both arms from identical scratch weights; each different seed has its own independent initialization. Fresh AdamW per arm; no checkpoint transfer."
+  },
+  "unchanged_controls": {
+    "architecture": "254592-parameter MentraLM, layers=2, heads=4, hidden=96, context=64, vocab=256, dropout=0, learned positions unchanged",
+    "optimizer": "AdamW, same V0.41 defaults and fixed LR 0.0005, no scheduler, gradient clip norm 1",
+    "batch_size": 25,
+    "max_training_examples_per_seed_per_arm": 200000,
+    "max_optimizer_steps_per_seed_per_arm": 8000,
+    "evaluation_grid_examples": 250,
+    "max_evaluation_grid_points_per_arm_seed": 800,
+    "train_total_lengths_including_answer": [
+      6,
+      24
+    ],
+    "symbol_alphabet": "abcdefghijkl",
+    "train_heldout_split": "benchmarks/v0.40_heldout_symbol_sets.json; full heldout rotations blocked",
+    "T1": "all 330 heldout ordered triples × lengths 7–24 total, 5940 cases per run",
+    "T2": "24 fixed seen ordered triples × lengths 48–64 total, 408 cases per run",
+    "T2b": "same 24 seen triples × lengths 25–47 total, 552 cases per run; diagnostic only",
+    "two_period_rule": true,
+    "memorizer_gate": "train-only exact-triple lookup/frequency fallback; pooled heldout T1 per arm over 10 seeds, p=1/12, <=p+2*sqrt(p*(1-p)/59400) ≈0.08560138; not proof of absence of 3-back copy",
+    "scoring": "T1, T2, T2b report unrestricted 256-byte and restricted 12-symbol top-1; eval() and inference_mode()",
+    "T2b_in_threshold": false,
+    "save_weights": false
+  },
+  "amended_stopping_and_persistence": {
+    "first_joint_pass": "First 250-example-grid checkpoint with unrestricted T1>=0.95 AND unrestricted T2>=0.95 in the same model at the same checkpoint. Log first crossing even if performance later drops.",
+    "first_pass_rate": "Number of seeds with first joint pass <=200000, divided by 10, reported separately for each arm.",
+    "additional_observation": "After first joint pass, continue for exactly 10 successive grid points, i.e. up to 2500 additional training examples, while keeping architecture/optimizer/data and RNG stream unchanged. Do not stop early on a subsequent score decline.",
+    "persistence_success": "Both unrestricted T1 and T2 remain >=0.95 at ALL 10 subsequent 250-example evaluations. Record each individual checkpoint result and any decline/recovery.",
+    "persistence_failure": "Any of those 10 subsequent evaluated checkpoints fails either T1 or T2; record earliest failure point and maximum drop even if later accuracy recovers.",
+    "cap_collision": "The original 200000 example cap is absolute. If first joint pass occurs with fewer than 2500 examples remaining, run only available subsequent grid points, mark persistence INCOMPLETE_CENSORED_BY_CAP (neither success nor failure if no observed failure), and do not exceed cap.",
+    "no_first_pass": "Run to 200000, record >200000 right-censored time-to-threshold, persistence NOT_APPLICABLE; never impute 200000 as passing time.",
+    "median_and_censoring": "Report median first-pass examples only if identifiable from censored outcomes; otherwise report not identifiable/bounded. Separate first-pass rates and confirmed 10-grid durable-pass rates."
+  },
+  "added_diagnostics": {
+    "per_position_exposure": "For each arm and seed, log a 64-element integer array of optimizer steps with nonzero gradients for the learned position embedding rows 0..63, accumulated over ALL training examples in that arm through stop/cap. Report 64-row coverage and position 63 separately; zero exposure is not proof of inability and nonzero exposure is not proof of generalization.",
+    "position_63_note": "T2 length 64 includes its answer; model predicts from 63-token prefix using indices 0..62. Absolute embedding row 63 is not directly used at that inference point; random training offsets can nevertheless expose it.",
+    "per_length_T2": "Every arm/seed/evaluation-grid point: correct/n unrestricted and restricted scores for each total length 48..64 inclusive (n=24 per length), including total length 64 flagged explicitly.",
+    "per_length_T2b": "At every grid point, report all lengths 25..47 as diagnostic only; keep T1 per-length scores 7..24.",
+    "learning_curves": "Each 250-example point logs last-minibatch training loss, T1/T2/T2b aggregates, joint-pass state, and T2 per-length results. Keep each run's full curve, including persistence window.",
+    "retention_scope": "This study does not test prior pattern retention or forward transfer; scratch-only arm contrast addresses offset efficacy and length generalization only.",
+    "memorizer": "Calculate separately for each arm over all 10 heldout T1 repetitions; do not count 20 seeds together as a 20-seed sample."
+  },
+  "reporting": {
+    "comparison": "By seed, compare offset versus no-offset first pass/censor status, examples to threshold, persistence, and T2 total-length 64 accuracy; do not claim a causal positional advantage from isolated seed differences.",
+    "scope": "Training and evaluation deferred until explicit new owner authorization. Prewritten criteria must not be selected or tuned using future runs.",
+    "V041": "V0.41 final transfer criterion NOT MET, original results unchanged."
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "version": "mentra-v0.32b-official-actor-prefix-invariance-v1",
+  "protocol_sha256": "13b9a4ff41cea37e6e7c2505491cd61d060af9a1103c7ce053f66d2b34ddc202",
+  "source_sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
+  "initial": {
+    "validation": {
+      "At noon,": {
+        "correct": 7,
+        "total": 18
+      },
+      "At dusk,": {
+        "correct": 7,
+        "total": 18
+      }
+    },
+    "old": {
+      "who": {
+        "correct": 12,
+        "total": 12
+      },
+      "action": {
+        "correct": 12,
+        "total": 12
+      },
+      "language": {
+        "loss": 0.30487,
+        "next_byte_accuracy": 0.89551,
+        "evaluated_tokens": 1024
+      }
+    }
+  },
+  "seeds": {
+    "3201": [
+      {
+        "step": 80,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.26863,
+            "next_byte_accuracy": 0.90234,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.248083
+      },
+      {
+        "step": 160,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.25012,
+            "next_byte_accuracy": 0.89844,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.237037
+      },
+      {
+        "step": 240,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.23663,
+            "next_byte_accuracy": 0.90234,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.227364
+      }
+    ],
+    "3202": [
+      {
+        "step": 80,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.27142,
+            "next_byte_accuracy": 0.90039,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.245392
+      },
+      {
+        "step": 160,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.24348,
+            "next_byte_accuracy": 0.90625,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.225802
+      },
+      {
+        "step": 240,
+        "validation": {
+          "At noon,": {
+            "correct": 18,
+            "total": 18
+          },
+          "At dusk,": {
+            "correct": 18,
+            "total": 18
+          }
+        },
+        "old": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 12,
+            "total": 12
+          },
+          "language": {
+            "loss": 0.24341,
+            "next_byte_accuracy": 0.90234,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": true,
+        "last_loss": 0.221486
+      }
+    ]
+  },
+  "all_seeds_passed": true,
+  "sealed_final_scored": true,
+  "sealed_final": {
+    "3201": {
+      "selected_step": 80,
+      "formats": {
+        "After rain,": {
+          "correct": 17,
+          "total": 18
+        },
+        "Before noon,": {
+          "correct": 17,
+          "total": 18
+        }
+      }
+    },
+    "3202": {
+      "selected_step": 80,
+      "formats": {
+        "After rain,": {
+          "correct": 13,
+          "total": 18
+        },
+        "Before noon,": {
+          "correct": 18,
+          "total": 18
+        }
+      }
+    }
+  },
+  "no_weights_saved": true,
+  "no_promotion": true
+}

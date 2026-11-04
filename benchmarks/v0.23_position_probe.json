@@ -1,0 +1,249 @@
+{
+  "version": "v0.23-exploratory-position-probe-v1",
+  "protocol_sha256": "192f2e30cefbb9bbeeddc5e6a12f7c47a51ed95163d59ff1bcbbaf8313a6db3b",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "baseline_new": {
+    "trained_base": {
+      "first_who": 0,
+      "last_who": 3,
+      "first_action": 1,
+      "last_action": 2,
+      "complete_sentences": 0
+    },
+    "seen_pairs_shift4": {
+      "first_who": 0,
+      "last_who": 2,
+      "first_action": 0,
+      "last_action": 0,
+      "complete_sentences": 0
+    },
+    "seen_pairs_shift5": {
+      "first_who": 0,
+      "last_who": 2,
+      "first_action": 0,
+      "last_action": 1,
+      "complete_sentences": 0
+    },
+    "cross_pairs_shift4": {
+      "first_who": 0,
+      "last_who": 2,
+      "first_action": 0,
+      "last_action": 0,
+      "complete_sentences": 0
+    }
+  },
+  "baseline_old_sentinels": {
+    "order": {
+      "first_who": "7/8",
+      "last_who": "0/8",
+      "first_action": "6/8",
+      "last_action": "4/8"
+    },
+    "qa": {
+      "who": "2/8",
+      "action": "0/8"
+    },
+    "copy": 12
+  },
+  "results": {
+    "2301": {
+      "batch_schedule_sha256": "45f492ab3b29b399148dd71b226eb98381fbf3b5707f1eb31af54aa83f17f34b",
+      "fixed": {
+        "steps": 80,
+        "last_train_loss": 0.0006908810464665294,
+        "new": {
+          "trained_base": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 4,
+            "last_action": 4,
+            "complete_sentences": 4
+          },
+          "seen_pairs_shift4": {
+            "first_who": 0,
+            "last_who": 2,
+            "first_action": 0,
+            "last_action": 0,
+            "complete_sentences": 0
+          },
+          "seen_pairs_shift5": {
+            "first_who": 0,
+            "last_who": 4,
+            "first_action": 0,
+            "last_action": 3,
+            "complete_sentences": 0
+          },
+          "cross_pairs_shift4": {
+            "first_who": 0,
+            "last_who": 4,
+            "first_action": 0,
+            "last_action": 1,
+            "complete_sentences": 0
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "6/8",
+            "last_who": "0/8",
+            "first_action": "6/8",
+            "last_action": "5/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      },
+      "variable": {
+        "steps": 80,
+        "last_train_loss": 0.0019450541585683823,
+        "new": {
+          "trained_base": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 4,
+            "last_action": 4,
+            "complete_sentences": 4
+          },
+          "seen_pairs_shift4": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 2,
+            "last_action": 4,
+            "complete_sentences": 2
+          },
+          "seen_pairs_shift5": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 2,
+            "last_action": 4,
+            "complete_sentences": 2
+          },
+          "cross_pairs_shift4": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 1,
+            "last_action": 4,
+            "complete_sentences": 1
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "8/8",
+            "last_who": "0/8",
+            "first_action": "6/8",
+            "last_action": "7/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      }
+    },
+    "2302": {
+      "batch_schedule_sha256": "33e867b30fe6c2b59648b7d2e1f33b19e8b4fa962b98588890cb408cd4145f19",
+      "fixed": {
+        "steps": 80,
+        "last_train_loss": 0.019926058128476143,
+        "new": {
+          "trained_base": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 4,
+            "last_action": 4,
+            "complete_sentences": 4
+          },
+          "seen_pairs_shift4": {
+            "first_who": 1,
+            "last_who": 4,
+            "first_action": 1,
+            "last_action": 0,
+            "complete_sentences": 0
+          },
+          "seen_pairs_shift5": {
+            "first_who": 0,
+            "last_who": 4,
+            "first_action": 0,
+            "last_action": 0,
+            "complete_sentences": 0
+          },
+          "cross_pairs_shift4": {
+            "first_who": 0,
+            "last_who": 4,
+            "first_action": 1,
+            "last_action": 0,
+            "complete_sentences": 0
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "7/8",
+            "last_who": "0/8",
+            "first_action": "6/8",
+            "last_action": "6/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      },
+      "variable": {
+        "steps": 80,
+        "last_train_loss": 0.0005116210086271167,
+        "new": {
+          "trained_base": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 4,
+            "last_action": 4,
+            "complete_sentences": 4
+          },
+          "seen_pairs_shift4": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 1,
+            "last_action": 4,
+            "complete_sentences": 1
+          },
+          "seen_pairs_shift5": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 2,
+            "last_action": 4,
+            "complete_sentences": 2
+          },
+          "cross_pairs_shift4": {
+            "first_who": 4,
+            "last_who": 4,
+            "first_action": 1,
+            "last_action": 4,
+            "complete_sentences": 1
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "6/8",
+            "last_who": "0/8",
+            "first_action": "7/8",
+            "last_action": "8/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 9.677,
+  "independent_final_examined": false,
+  "model_weights_saved": false,
+  "official_model_promoted": false,
+  "interpretation": "Exploratory only; small correlated synthetic dataset, exposed base format; limited old-skill sentinels"
+}

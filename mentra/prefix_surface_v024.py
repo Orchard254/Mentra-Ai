@@ -24,7 +24,7 @@ from .teach import qa_batch
 from .tokenizer import ByteTokenizer
 from .position_probe_v023 import TRAIN_PAIRS, CROSS_PAIRS, SOURCE, SOURCE_SHA, BASE_FORM, old_sentinels
 
-VERSION = 'mentra-v0.24-prefix-surface-training-diagnostic-v1'
+VERSION = 'mentra-v0.24b-prefix-surface-training-diagnostic-v1'
 SEEDS = (2401, 2402, 2403)
 ARMS = ('space_only', 'space_underscore')
 STEPS, BATCH, LR, CLIP = 80, 16, 0.0001, 1.0
@@ -145,7 +145,7 @@ def define_protocol():
 
 
 def verify_protocol(p):
-    if p != define_protocol():
+    if hash_json(p) != hash_json(define_protocol()):
         raise ValueError('Frozen protocol differs from running code, schedule or source')
     if p['protocol_sha256'] != hash_json({k: v for k, v in p.items() if k != 'protocol_sha256'}):
         raise ValueError('Corrupt protocol self hash')

@@ -1,0 +1,1579 @@
+{
+  "version": "mentra-v0.22-training-semantics-format-factorial-diagnostic-v1",
+  "protocol_sha256": "7db57d6cd48ff6f1035ad31cacbf7e288289c89ebe9bf3f0155d0ed1f31e4ae5",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "results": {
+    "2120": {
+      "before": {
+        "L0_S0_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            }
+          }
+        },
+        "L0_S0_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L0_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L0_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S0_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S0_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "train_0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "train_1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "train_2": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            }
+          }
+        },
+        "train_3": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        }
+      },
+      "after": {
+        "L0_S0_J0": {
+          "complete": {
+            "correct": 3,
+            "total": 4,
+            "accuracy": 0.75
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L0_S0_J1": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "L0_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "L0_S1_J1": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "L1_S0_J0": {
+          "complete": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L1_S0_J1": {
+          "complete": {
+            "correct": 2,
+            "total": 4,
+            "accuracy": 0.5
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L1_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "train_0": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "train_1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "train_2": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "train_3": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        }
+      },
+      "matched_contrasts": {
+        "labels": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L1_S0_J0",
+              "complete_count_delta": -1
+            },
+            {
+              "without": "L0_S0_J1",
+              "with": "L1_S0_J1",
+              "complete_count_delta": -2
+            },
+            {
+              "without": "L0_S1_J0",
+              "with": "L1_S1_J0",
+              "complete_count_delta": 0
+            },
+            {
+              "without": "L0_S1_J1",
+              "with": "L1_S1_J1",
+              "complete_count_delta": -1
+            }
+          ],
+          "mean_count_delta_of_four": -1.0
+        },
+        "slash_pairs": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L0_S1_J0",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L0_S0_J1",
+              "with": "L0_S1_J1",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L1_S0_J0",
+              "with": "L1_S1_J0",
+              "complete_count_delta": -2
+            },
+            {
+              "without": "L1_S0_J1",
+              "with": "L1_S1_J1",
+              "complete_count_delta": -2
+            }
+          ],
+          "mean_count_delta_of_four": -2.5
+        },
+        "semicolon_join": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L0_S0_J1",
+              "complete_count_delta": 1
+            },
+            {
+              "without": "L0_S1_J0",
+              "with": "L0_S1_J1",
+              "complete_count_delta": 1
+            },
+            {
+              "without": "L1_S0_J0",
+              "with": "L1_S0_J1",
+              "complete_count_delta": 0
+            },
+            {
+              "without": "L1_S1_J0",
+              "with": "L1_S1_J1",
+              "complete_count_delta": 0
+            }
+          ],
+          "mean_count_delta_of_four": 0.5
+        }
+      },
+      "retention_ok": false,
+      "retention_failures": {
+        "order_first_who": 0.177083,
+        "order_first_action": 0.229166
+      },
+      "last_training_loss": 0.235505
+    },
+    "2121": {
+      "before": {
+        "L0_S0_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            }
+          }
+        },
+        "L0_S0_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L0_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L0_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S0_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S0_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "train_0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "train_1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_who": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "train_2": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            }
+          }
+        },
+        "train_3": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "first_action": {
+              "correct": 2,
+              "total": 4,
+              "accuracy": 0.5
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        }
+      },
+      "after": {
+        "L0_S0_J0": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "L0_S0_J1": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "L0_S1_J0": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "L0_S1_J1": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "L1_S0_J0": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            }
+          }
+        },
+        "L1_S0_J1": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "L1_S1_J0": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 3,
+              "total": 4,
+              "accuracy": 0.75
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            }
+          }
+        },
+        "L1_S1_J1": {
+          "complete": {
+            "correct": 0,
+            "total": 4,
+            "accuracy": 0.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 0,
+              "total": 4,
+              "accuracy": 0.0
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "train_0": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "train_1": {
+          "complete": {
+            "correct": 1,
+            "total": 4,
+            "accuracy": 0.25
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 1,
+              "total": 4,
+              "accuracy": 0.25
+            }
+          }
+        },
+        "train_2": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "train_3": {
+          "complete": {
+            "correct": 4,
+            "total": 4,
+            "accuracy": 1.0
+          },
+          "roles": {
+            "first_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_who": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "first_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            },
+            "last_action": {
+              "correct": 4,
+              "total": 4,
+              "accuracy": 1.0
+            }
+          }
+        }
+      },
+      "matched_contrasts": {
+        "labels": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L1_S0_J0",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L0_S0_J1",
+              "with": "L1_S0_J1",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L0_S1_J0",
+              "with": "L1_S1_J0",
+              "complete_count_delta": -1
+            },
+            {
+              "without": "L0_S1_J1",
+              "with": "L1_S1_J1",
+              "complete_count_delta": -1
+            }
+          ],
+          "mean_count_delta_of_four": -2.0
+        },
+        "slash_pairs": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L0_S1_J0",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L0_S0_J1",
+              "with": "L0_S1_J1",
+              "complete_count_delta": -3
+            },
+            {
+              "without": "L1_S0_J0",
+              "with": "L1_S1_J0",
+              "complete_count_delta": -1
+            },
+            {
+              "without": "L1_S0_J1",
+              "with": "L1_S1_J1",
+              "complete_count_delta": -1
+            }
+          ],
+          "mean_count_delta_of_four": -2.0
+        },
+        "semicolon_join": {
+          "matched_deltas": [
+            {
+              "without": "L0_S0_J0",
+              "with": "L0_S0_J1",
+              "complete_count_delta": 0
+            },
+            {
+              "without": "L0_S1_J0",
+              "with": "L0_S1_J1",
+              "complete_count_delta": 0
+            },
+            {
+              "without": "L1_S0_J0",
+              "with": "L1_S0_J1",
+              "complete_count_delta": 0
+            },
+            {
+              "without": "L1_S1_J0",
+              "with": "L1_S1_J1",
+              "complete_count_delta": 0
+            }
+          ],
+          "mean_count_delta_of_four": 0.0
+        }
+      },
+      "retention_ok": true,
+      "retention_failures": {},
+      "last_training_loss": 0.2298603
+    }
+  },
+  "elapsed_seconds": 12.199,
+  "independent_validation_or_final_scored": false,
+  "new_weights_saved": false,
+  "official_model_unchanged": true,
+  "interpretation": "Post-hoc diagnostic; correlates of trained-format performance, not proven model mechanism or held-out transfer."
+}

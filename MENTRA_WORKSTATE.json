@@ -1,0 +1,64 @@
+{
+  "schema_version": "mentra-active-state-v1",
+  "as_of": "2026-11-04",
+  "purpose": "Machine-readable continuation record for future development, not a user-facing report. Update this one file after each verified experiment.",
+  "repository": "Orchard254/Mentra-Ai",
+  "official_release": {
+    "version": "V0.3",
+    "checkpoint": "checkpoints/mentra-v0.3.pt",
+    "sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
+    "parameters": 254592,
+    "unchanged": true
+  },
+  "source_artifact": {
+    "archive": "Mentra Research Artifacts/mentra-ai-v0.10-research.zip",
+    "archive_contains_original_official_checkpoint": true,
+    "restoration": "Extract the archive preserving mentra-ai/ as the working directory; execute from its root and verify SHA-256 before training."
+  },
+  "active_pattern": {
+    "id": "P01-a",
+    "definition": "Return the same known actor after an unfamiliar introductory temporal/spatial phrase in a short active clause",
+    "mastery_status": "PROVISIONAL_NOT_CERTIFIED",
+    "never_conflate_with": ["identifying a semantic agent in arbitrary syntax", "autonomous question generation", "general language understanding"]
+  },
+  "latest_experiment": {
+    "version": "V0.32b",
+    "code": "mentra/actor_invariance_v032.py",
+    "frozen_protocol": "benchmarks/v0.32_protocol.json",
+    "measurements": "benchmarks/v0.32_results.json",
+    "protocol_sha256": "13b9a4ff41cea37e6e7c2505491cd61d060af9a1103c7ce053f66d2b34ddc202",
+    "source": "official V0.3",
+    "seeds": [3201, 3202],
+    "steps_each": 240,
+    "selected_checkpoint_for_one_time_final": 80,
+    "initial_validation_correct_per_format": "7/18, 7/18",
+    "validation_after_80_each_seed": "18/18, 18/18",
+    "historical_qa_who_action_retention_after_80_each_seed": "12/12 Who and 12/12 Action",
+    "heldout_final_correct_seed3201": "34/36",
+    "heldout_final_correct_seed3202": "31/36",
+    "weakest_final_cell": "seed3202 After rain: 13/18",
+    "all_validation_and_old_skill_gates_passed": true,
+    "independent_final_opened": true,
+    "result_reproduced_in_separate_run": false,
+    "weights_saved": false,
+    "promoted": false,
+    "limitations": [
+      "Both optimization seeds share exactly one official source checkpoint",
+      "All eight actors and twelve actions already existed in the original V0.3 training universe",
+      "Only prefix shifts were tested; no passive, role-swaps, patient or novel names",
+      "Final test has been examined once and is exposed: never tune against those specific examples",
+      "Historical Who/Action retention is an exposed validation sentinel",
+      "Preregistered protocol contained validation thresholds but no confirmatory final-promotion threshold"
+    ]
+  },
+  "next_action": {
+    "priority": "Do not teach P02 yet. Create a genuinely fresh prospective P01-b pattern test with a predeclared final threshold, distinct surface structures and controlled unfamiliar lexical items, plus a full retention check.",
+    "constraints": ["CPU only", "Keep model size fixed", "Do not reuse V0.32b final for model selection", "Freeze data/code before execution", "Independent source initializations when accessible", "Keep final sealed unless validation and retention qualify"],
+    "progression_rule": "A pattern earns mastery only after fresh generalization, a prespecified independent final gate and preservation of established skills."
+  },
+  "storage_policy": {
+    "retain": ["reproducible code", "frozen protocol", "raw results", "this single active workstate"],
+    "avoid": ["new repetitive narrative reports", "permanent temporary Library transfer copies", "research checkpoints that failed promotion gates"],
+    "change_workstate_in_place": true
+  }
+}

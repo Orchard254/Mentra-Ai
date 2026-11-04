@@ -8,3 +8,8 @@ checkpoints/
 *.safetensors
 reports/
 data/language_v0.2/
+
+# CogniGraph local state (machine-specific paths + local DB)
+.cognigraph/
+.opencode/
+opencode.json

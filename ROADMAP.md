@@ -28,3 +28,14 @@
 ## Graduation rule
 
 A skill is provisional until independent tests support transfer. Never hide regressions: preserve previous weights and evaluate new versions before promotion. Keep costs small and experiments reproducible.
+
+
+## V0.4a — Teacher-authored paraphrase probe (completed; not promoted)
+
+- [x] Diagnose a weakness in V0.3 question paraphrases.
+- [x] Author small targeted teaching examples with previous-skill rehearsal.
+- [x] Implement a deterministic local teaching experiment with validation-selected checkpoints.
+- [x] Run final evaluation on untrained question wordings.
+- [x] Record **negative** transfer outcome; preserve the official V0.3 checkpoint.
+- [ ] Design diverse question grammar and a fully new independent evaluation.
+- [ ] Compare against a fixed curriculum at equal compute and token budget.

@@ -1,0 +1,58 @@
+{
+  "version": "mentra-v0.32-official-actor-prefix-invariance-v1",
+  "code_sha256": "c843957ce3ad52830fb656e0d520797321e51394e5b4fd6b4df8bd0b30b5b8a8",
+  "source": "checkpoints/mentra-v0.3.pt",
+  "source_sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
+  "seeds": [
+    3201,
+    3202
+  ],
+  "steps": 240,
+  "checkpoints": [
+    80,
+    160,
+    240
+  ],
+  "batch_size": 16,
+  "adamw_learning_rate": 0.00015,
+  "gradient_clip": 1.0,
+  "cpu_threads": 2,
+  "new_pattern": "P01-a: actor remains the first event participant after a leading adverbial clause",
+  "prefix_train": [
+    "Earlier, ",
+    "Later, ",
+    "Outside, "
+  ],
+  "prefix_validation": [
+    "At noon, ",
+    "At dusk, "
+  ],
+  "prefix_sealed_final": [
+    "After rain, ",
+    "Before noon, "
+  ],
+  "pair_split_sha256": "a7d08daf1c4461af9240214d7b579fb01d9031b68ab3ce2f4b83642814f3650a",
+  "schedule_sha256": {
+    "3201": "dee03982ab9a61ec14f26ce7321ffb76eee9c261198ba2742da601561525f119",
+    "3202": "a2012e18dbc07ef986f2b0e47012a3232b1fc1dda61e3a32658eb90f1c627e33"
+  },
+  "retention": "Historical V0.3 QA validation Who?/Action? + V0.2 language validation loss",
+  "gate": {
+    "validation_each_prefix_min_accuracy": 0.9,
+    "old_who_min_correct_of_12": 11,
+    "old_action_min_correct_of_12": 11,
+    "language_loss_max_increase": 0.15,
+    "all_seeds_must_pass": true,
+    "final_scored_only_after_all_seeds_pass": true
+  },
+  "limits": [
+    "Previously known 8 actor names and 12 action strings; no claim of new-word understanding.",
+    "New pair splits are disjoint within this lesson, not from V0.3 pretraining.",
+    "A leading-prefix pattern is not full agent/patient semantics or passive voice.",
+    "Historical retention QA validation is exposed, not an independent test.",
+    "Both optimizer seeds share one official source checkpoint."
+  ],
+  "no_model_weights_saved": true,
+  "no_promotion": true,
+  "protocol_sha256": "784659a8afb43a2551cccd84f28c1364ec81a3e3e6a8e9bfccf45f66ef3bc03b"
+}

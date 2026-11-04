@@ -223,3 +223,12 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Report narrow gains (notably +5 spaces 7/12 vs 2/12), base-format loss (10/12 vs 12/12), and single-seed concentration of unseen-symbol gains. Maintain official V0.3 release, with no weights saved.
 - [ ] Next gate: formulate a **matched-parameter, matched-compute** absolute-position versus alternative-position-representation study using independent source initializations and new lexical/structural families. Freeze the new data families, four-role gate, complete older-skill retention, and CPU budget **before** looking at independent results.
 - [ ] Do not infer that positional embeddings are the causal mechanism from prefix probes alone; do not add larger models, more formatting variants, or tools without evidence of transferable role learning and retention.
+
+## After V0.25 — Isolate compositional meaning from local surface phrases
+
+- [x] Freeze V0.25 counterfactual actor/patient/action/polarity protocol and source code before training.
+- [x] At identical sample exposure and CPU budget, compare grouped paired active/passive lessons to shuffled lessons across two optimizer seeds.
+- [x] Preserve the negative result: 0/48 correct **polarity answers** on unseen passive-negative forms in *both* arms; replicate all non-timing results, with no model promotion.
+- [x] Record an additional limitation: poor mastery of several training forms and regression of an older order-role sentinel despite copying staying stable.
+- [ ] Next **single low-cost gate**: distinguish a novel local `was not` sequence from a missing abstract voice × negation composition. Design heldout structural controls and training-only bridge evidence, matched data/steps, multi-seed initializations, and fully auditable retention. Freeze protocol before any model run.
+- [ ] Consider explicit intermediate semantic-slot supervision only as a controlled alternative to direct QA, **not** as an assumed architectural improvement. Compare against trivial rule-based parser baseline and negative controls; avoid adding tools or model size without evidence.

@@ -1,0 +1,218 @@
+{
+  "version": "mentra-v0.16-optimization-calibration-v1",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "frozen_protocol_sha256": "5b5cb0d1f99cda136b1d338ed8c45f1943de0dec69e8ef309763b7da333a28c7",
+  "precomputed_training_batches": {
+    "batch_sha256": {
+      "new:0": "99f16eb6bcd93df92ba8b1a02e1789deb9d2dc6e73bb2ca71cc4049e4b097116",
+      "new:1": "66041c534457bc81958633045426a0b63ef053ab53e4da69102f7eeb308f0ee3",
+      "new:2": "e37046ba9731a1d2a4d0430965ae3eee186c3af9f15cbd942cf3707bfa3f43ab",
+      "new:3": "ca8465e63554a38027933632ab8d407881c7462a50886cffb5d0df37777753fd",
+      "new:4": "0f1a65c43a3ecca90decb398aa578da3cc3f80e700249441293a6ff328fea8e7",
+      "new:5": "fde4728a6912c33f15b9a5ce2b2592b53f2025a3952b27774ca43d922aad0165",
+      "new:6": "29c012af6b589ab2b8d7974f2a212f27a31db8cf1cd2ef95cd6ee0f353bf18ee",
+      "new:7": "6a7618709b748311fc597751578f06cec247e7f31807ce0e5380058c42558de3",
+      "new:8": "6904d9d5e9a160e1b5b5d79da8c51b66a60f1ec6c847ea1358ecbcb66089df1a",
+      "new:9": "e1352273300a810fe572c616289f7b8cc94c8ba6639aee16025891629737c6bc",
+      "new:10": "cd3b2987e1fafc02c91a4c0612352da15a4a6d71d7709367a47a883d6f25b268",
+      "new:11": "cd9f84099a1c6a44bc05dcae8f47667222ce8eb1bea00f4546874752317be385",
+      "new:12": "4a47954aafc122fb38b7242e3b789936b854711a5d0a696d6efce2b4c0cc652d",
+      "new:13": "2bffc4eccc7f3c38ff2d519030a6082001773b846ff981bb78e249d2811dfa91",
+      "new:14": "05e40cd03c50317ac10840050fb264dcce80e58f60493e44c032db0b64d4f56e",
+      "new:15": "468f43fefae7dd280556a2ec687727a86b504eec3521ed70871cce1924569d8c",
+      "new:16": "7268be87e633ec19bd334791c2684238cb84776ca7a67c899d3da69c2293ee0e",
+      "new:17": "3ea16b95830f95f9b8cbafc491a3b1451394afc27f50a7cce990f0fb505f170b",
+      "new:18": "a5efa72b9819a476a64a83836011a44b591de3b6537e293a71d4547ce9f6f6ec",
+      "new:19": "703582c70e9de422f26edc053fb85ce8df49e1470438526be315250270359c0f",
+      "new:20": "2abbdf673907a6f4bad884c1dfe959c1126e8ca37dae9c5953859869e4b84e05",
+      "new:21": "56539a144da4cdd1f2adef38433715aae2338f811a4e02da525631c83726a163",
+      "new:22": "ae85f9d0941200404fc8fd15c8a79632fa7c9084e1fb84840d98728f705ce5d0",
+      "new:23": "2f9d9ecdd989672f9029b90eae38c511f5cbacbba172a40194b6ed1ccced8ed1",
+      "order:0": "c487e227240b1c3edf422f13a3685b4da9d263084145487e499168f98e10a563",
+      "order:1": "d935a0fa9a3e741d644e46a2de6c80398d3a94471fc9c19cf926080fa0e00500",
+      "order:2": "0da2f907f69487543ec3a8b9bcbd7c60c95be941abdb110a9e8b73a603f0e93c",
+      "order:3": "cc344557b7f8627b32a78c243f1e63170564d3b1ec716b3e64df6d4ba89b252e",
+      "grammar:0": "5c76abbae08b041dedc2f666ed1dcc6990cdfd76ce19d9e15bfdbc72adb675ff",
+      "grammar:1": "412985f3b1cd14b391f4850cb2eaeae78bc3f015a3026d70d2c0c56310d6acaf",
+      "grammar:2": "b4ee7b79332631610fd9018716b6f3d6ab63df16b4f2d9e2ffd80c9e77bb5059",
+      "grammar:3": "3b758511dbc5425364f0710e901a72c1f0aaf4b5c34e8c751234e07fa41eea46",
+      "qa:0": "c30e7d30dc3ad50467786e8e420e2f568f3978bc4ad48e653a4fdf402877d17b",
+      "qa:1": "e6fd5f56c09bec0457681350ef4344421d24577bba4edb9ed75b794851ed7dba",
+      "qa:2": "f5eba6ca1433fd5a798f70902f417c1fa370cd793d50a452bec92eb3eefb96dc",
+      "qa:3": "4ad9d5c9ca0a833c5931c71c76df892220ff8876819317913561ba0d9cd26cc6",
+      "copy:0": "34010ac343cb93564f0ff4b02f89c568408529381c969ff1f10372efc8704ae8",
+      "copy:1": "e5e36f58c3d8f72e6cd5a54209be3086e287b21e1c9f1708eea3a5422f7614c0",
+      "language:0": "ecd8b52e5bc03cfd158e27f410485c468d262debe8773c30b6dcd900a99e72ba",
+      "language:1": "961faa5ab690916450a2270ff5aa047427d6d3fbd0bedf2344cf30d269faa78f"
+    },
+    "rehearsal_role_coverage": {
+      "qa": {
+        "who": 2,
+        "action": 2
+      },
+      "grammar": {
+        "who": 2,
+        "action": 2
+      },
+      "order": {
+        "first_who": 1,
+        "last_who": 1,
+        "first_action": 1,
+        "last_action": 1
+      },
+      "new": {
+        "first_who": 96,
+        "last_who": 96,
+        "first_action": 96,
+        "last_action": 96
+      }
+    },
+    "batch_totals": {
+      "new": 24,
+      "order": 4,
+      "grammar": 4,
+      "qa": 4,
+      "copy": 2,
+      "language": 2
+    }
+  },
+  "results": {
+    "blocked_clip1": {
+      "initial_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "raw_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "retention_pass": true,
+      "individual_role_failures": {},
+      "initial_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.3125,
+        "grammar_action": 0.9375,
+        "order_first_who": 0.833333,
+        "order_last_who": 0.010417,
+        "order_first_action": 0.614583,
+        "order_last_action": 0.489583,
+        "copy": 1.0,
+        "language_loss": 0.24903
+      },
+      "raw_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.3125,
+        "grammar_action": 0.8125,
+        "order_first_who": 0.697917,
+        "order_last_who": 0.145833,
+        "order_first_action": 0.635417,
+        "order_last_action": 0.520833,
+        "copy": 1.0,
+        "language_loss": 0.242
+      },
+      "mean_preclip_gradient_norm": 26.307586,
+      "max_preclip_gradient_norm": 55.315533,
+      "updates_with_clipping": 38,
+      "final_train_batch_loss": 0.230211,
+      "elapsed_seconds": 2.829,
+      "qualifies_for_larger_trial": false
+    },
+    "spaced_clip1": {
+      "initial_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "raw_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "retention_pass": true,
+      "individual_role_failures": {},
+      "initial_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.3125,
+        "grammar_action": 0.9375,
+        "order_first_who": 0.833333,
+        "order_last_who": 0.010417,
+        "order_first_action": 0.614583,
+        "order_last_action": 0.489583,
+        "copy": 1.0,
+        "language_loss": 0.24903
+      },
+      "raw_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.375,
+        "grammar_action": 1.0,
+        "order_first_who": 0.729167,
+        "order_last_who": 0.125,
+        "order_first_action": 0.46875,
+        "order_last_action": 0.458333,
+        "copy": 1.0,
+        "language_loss": 0.23711
+      },
+      "mean_preclip_gradient_norm": 18.983757,
+      "max_preclip_gradient_norm": 52.408756,
+      "updates_with_clipping": 36,
+      "final_train_batch_loss": 0.226778,
+      "elapsed_seconds": 2.669,
+      "qualifies_for_larger_trial": false
+    },
+    "spaced_clip025": {
+      "initial_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "raw_complete_validation": {
+        "correct": 0,
+        "total": 72,
+        "accuracy": 0.0
+      },
+      "retention_pass": true,
+      "individual_role_failures": {},
+      "initial_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.3125,
+        "grammar_action": 0.9375,
+        "order_first_who": 0.833333,
+        "order_last_who": 0.010417,
+        "order_first_action": 0.614583,
+        "order_last_action": 0.489583,
+        "copy": 1.0,
+        "language_loss": 0.24903
+      },
+      "raw_retention": {
+        "qa_who": 1.0,
+        "qa_action": 1.0,
+        "grammar_who": 0.40625,
+        "grammar_action": 1.0,
+        "order_first_who": 0.75,
+        "order_last_who": 0.104167,
+        "order_first_action": 0.46875,
+        "order_last_action": 0.479167,
+        "copy": 1.0,
+        "language_loss": 0.23684
+      },
+      "mean_preclip_gradient_norm": 19.506677,
+      "max_preclip_gradient_norm": 52.408756,
+      "updates_with_clipping": 38,
+      "final_train_batch_loss": 0.226867,
+      "elapsed_seconds": 2.875,
+      "qualifies_for_larger_trial": false
+    }
+  },
+  "diagnostic_only": true,
+  "independent_final_examples_evaluated": 0,
+  "new_checkpoint_files_created": 0,
+  "elapsed_seconds": 21.468,
+  "decision": "Stop unless any arm both improves complete validation and passes all individual-role gates"
+}

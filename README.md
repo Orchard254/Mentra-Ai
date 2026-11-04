@@ -161,3 +161,7 @@ Using the same 40 training minibatches and original V0.10 research weights, bloc
 ## V0.17: tiny four-role learnability check (research-only)
 
 The unchanged V0.10 research model fitted 16 answer-supervised questions across four fixed two-event sentences in 20 CPU steps and held **4/4 complete sentences** at step 40. **In-sample memorization only**: no unseen formats or independent final-test cases, no prior-skill retention and no checkpoint promotion. The baseline was 0/4 complete sentences. This rules out an absolute inability to fit this *tiny* fixed task, not the known generalization and forgetting bottlenecks. See `RESULTS_V0.17.md` and `BENCHMARK_V0.17_LEARNABILITY_PROTOCOL.json`.
+
+## V0.18 — Familiar-word recombination succeeds, syntax transfer fails (research only)
+
+After repeating V0.17's 40-update in-sample training, Mentra answered **7/8 complete sentences (31/32 questions)** on new actor/action *combinations* formed from training words in the original fixed format; the source checkpoint scored 0/8 complete sentences. On two new punctuation/sentence formats, it scored **0/8** when the semantic pairs were trained and **0/16** when both combinations and formats were new. This is a small synthetic, one-run **one-time heldout probe**, not general-language mastery or a retained release. The original official V0.3 remains unchanged; no model weights were saved. See `RESULTS_V0.18.md` and `BENCHMARK_V0.18_PROTOCOL.json`.

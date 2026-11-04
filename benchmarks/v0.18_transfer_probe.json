@@ -1,0 +1,238 @@
+{
+  "version": "mentra-v0.18-tiny-transfer-one-shot-v1",
+  "protocol_sha256": "a4a257972a08ea10c233f8b18297265397d2c848db3125580daf6f9725481047",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "fit": [
+    {
+      "step": 0,
+      "answer_token_loss": 0.4052902,
+      "teacher_forced_byte_accuracy": 0.916667,
+      "teacher_forced_correct": 88,
+      "teacher_forced_total": 96,
+      "greedy_role_correct": {
+        "first_who": 1,
+        "last_who": 3,
+        "first_action": 1,
+        "last_action": 3
+      },
+      "greedy_question_correct": 8,
+      "greedy_question_total": 16,
+      "complete_sentences_correct": 0,
+      "complete_sentences_total": 4
+    },
+    {
+      "step": 20,
+      "answer_token_loss": 0.0020418,
+      "teacher_forced_byte_accuracy": 1.0,
+      "teacher_forced_correct": 96,
+      "teacher_forced_total": 96,
+      "greedy_role_correct": {
+        "first_who": 4,
+        "last_who": 4,
+        "first_action": 4,
+        "last_action": 4
+      },
+      "greedy_question_correct": 16,
+      "greedy_question_total": 16,
+      "complete_sentences_correct": 4,
+      "complete_sentences_total": 4
+    },
+    {
+      "step": 40,
+      "answer_token_loss": 0.0002546,
+      "teacher_forced_byte_accuracy": 1.0,
+      "teacher_forced_correct": 96,
+      "teacher_forced_total": 96,
+      "greedy_role_correct": {
+        "first_who": 4,
+        "last_who": 4,
+        "first_action": 4,
+        "last_action": 4
+      },
+      "greedy_question_correct": 16,
+      "greedy_question_total": 16,
+      "complete_sentences_correct": 4,
+      "complete_sentences_total": 4
+    }
+  ],
+  "holdout": {
+    "recombined_same_format": {
+      "source": {
+        "first_who": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "last_who": {
+          "correct": 7,
+          "total": 8,
+          "accuracy": 0.875
+        },
+        "first_action": {
+          "correct": 4,
+          "total": 8,
+          "accuracy": 0.5
+        },
+        "last_action": {
+          "correct": 5,
+          "total": 8,
+          "accuracy": 0.625
+        },
+        "complete_sentences": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        }
+      },
+      "after_fit": {
+        "first_who": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "last_who": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "first_action": {
+          "correct": 8,
+          "total": 8,
+          "accuracy": 1.0
+        },
+        "last_action": {
+          "correct": 7,
+          "total": 8,
+          "accuracy": 0.875
+        },
+        "complete_sentences": {
+          "correct": 7,
+          "total": 8,
+          "accuracy": 0.875
+        }
+      }
+    },
+    "trained_pairs_new_format": {
+      "source": {
+        "first_who": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "last_who": {
+          "correct": 1,
+          "total": 8,
+          "accuracy": 0.125
+        },
+        "first_action": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "last_action": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "complete_sentences": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        }
+      },
+      "after_fit": {
+        "first_who": {
+          "correct": 4,
+          "total": 8,
+          "accuracy": 0.5
+        },
+        "last_who": {
+          "correct": 2,
+          "total": 8,
+          "accuracy": 0.25
+        },
+        "first_action": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        },
+        "last_action": {
+          "correct": 1,
+          "total": 8,
+          "accuracy": 0.125
+        },
+        "complete_sentences": {
+          "correct": 0,
+          "total": 8,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "recombined_new_format": {
+      "source": {
+        "first_who": {
+          "correct": 4,
+          "total": 16,
+          "accuracy": 0.25
+        },
+        "last_who": {
+          "correct": 2,
+          "total": 16,
+          "accuracy": 0.125
+        },
+        "first_action": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "last_action": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "complete_sentences": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        }
+      },
+      "after_fit": {
+        "first_who": {
+          "correct": 10,
+          "total": 16,
+          "accuracy": 0.625
+        },
+        "last_who": {
+          "correct": 7,
+          "total": 16,
+          "accuracy": 0.4375
+        },
+        "first_action": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "last_action": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        },
+        "complete_sentences": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "fit_seconds": 0.968,
+  "holdout_scored_only_after_training": true,
+  "status": "one-time post-training research probe; no checkpoint or release",
+  "limitations": [
+    "Same finite four trained sentences",
+    "Same known synthetic word lexicon in all stages",
+    "One research checkpoint and one optimizer run",
+    "No old-skill retention",
+    "Not an independent natural-language understanding benchmark"
+  ]
+}

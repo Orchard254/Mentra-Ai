@@ -17,112 +17,114 @@
   },
   "active_pattern": {
     "id": "P01-b",
-    "definition": "Identify the first participant of a short active clause across harmless introductory phrases, including actor strings not seen in training.",
+    "definition": "Identify a never-trained four-character actor name in a short active sentence, even when context shifts its word position",
     "mastery_status": "NOT_MASTERED",
-    "validated_subability": "Known actor names can transfer to newly held-out prefix contexts.",
-    "blocked_subability": "Return of unfamiliar actor names: zero correct in both validation formats, both seeds.",
+    "prerequisite_evidence": "V0.5 research source copies 35/36 truly new four-character validation names directly, while official V0.3 copies 0/36; neither source can initially answer Who? for these names.",
     "never_conflate_with": [
-      "general semantic agent recognition",
-      "copying novel names",
-      "question generation"
+      "open-vocabulary semantic understanding",
+      "general actor identification",
+      "stable multi-format transfer",
+      "model-generated questions"
     ]
   },
   "latest_experiment": {
-    "version": "V0.33",
-    "code": "mentra/actor_transfer_v033.py",
-    "frozen_protocol": "benchmarks/v0.33_protocol.json",
-    "measurements": "benchmarks/v0.33_results.json",
-    "protocol_sha256": "70d387f754927da8f4284fc3bdbf18b59adffc6b9b80f9caf14053032cce4937",
-    "source": "official V0.3",
-    "seeds": [
-      3301,
-      3302
+    "version": "V0.34",
+    "code": "mentra/actor_from_copy_v034.py",
+    "frozen_protocol": "benchmarks/v0.34_protocol.json",
+    "measurements": "benchmarks/v0.34_results.json",
+    "protocol_sha256": "26e9b52ab7c10412aabdb8525efa35b908563a1daf4382c0b8c5af6336e54065",
+    "sources": {
+      "official_v03": {
+        "path": "checkpoints/mentra-v0.3.pt",
+        "sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f"
+      },
+      "copy_v05": {
+        "path": "checkpoints/mentra-v0.5-copy.pt",
+        "sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
+        "status": "historical research checkpoint only"
+      }
+    },
+    "optimizer_seeds": [
+      3401,
+      3402
     ],
-    "steps_per_seed": 240,
-    "validation_each_prefix_cases": {
-      "known": 16,
-      "unfamiliar_name": 12
+    "steps_per_arm": 600,
+    "arms_per_seed": 2,
+    "training_update_budget": 2400,
+    "new_name_train_val_sealed_final": [
+      240,
+      36,
+      36
+    ],
+    "baseline_new_name_who_simple": "0/36 for each source",
+    "after_200_steps_simple_who": {
+      "official_v03": [
+        "2/36",
+        "2/36"
+      ],
+      "copy_v05": [
+        "28/36",
+        "26/36"
+      ]
     },
-    "validation_initial": {
-      "By the river": {
-        "known": 6,
-        "unfamiliar": 0
-      },
-      "At the hall": {
-        "known": 8,
-        "unfamiliar": 0
-      }
+    "after_600_steps_simple_who": {
+      "official_v03": [
+        "23/36",
+        "23/36"
+      ],
+      "copy_v05": [
+        "22/36",
+        "29/36"
+      ]
     },
-    "validation_at_240": {
-      "3301": {
-        "By the river": {
-          "known": 16,
-          "unfamiliar": 0
-        },
-        "At the hall": {
-          "known": 16,
-          "unfamiliar": 0
-        }
-      },
-      "3302": {
-        "By the river": {
-          "known": 14,
-          "unfamiliar": 0
-        },
-        "At the hall": {
-          "known": 16,
-          "unfamiliar": 0
-        }
-      }
+    "new_prefix_validation": "0/36 for EVERY source/seed/checkpoint; no structural transfer demonstrated",
+    "posthoc_source_only_direct_copy_probe_validation_words": {
+      "official_v03": "0/36",
+      "copy_v05": "35/36",
+      "selection_eligible": false,
+      "note": "Post-hoc diagnostic; same exposed V0.34 validation words, never use for model selection"
     },
-    "historical_action_and_who_after_240": "12/12 each role in both seeds",
-    "historical_language_loss_after_240": {
-      "3301": 0.26469,
-      "3302": 0.26586,
-      "source": 0.30487
+    "original_old_who_action_retention_last_check": {
+      "official_v03_seed3401": "12/12 Who, 12/12 Action",
+      "official_v03_seed3402": "11/12 Who, 12/12 Action",
+      "copy_v05_seed3401": "12/12 Who, 12/12 Action",
+      "copy_v05_seed3402": "12/12 Who, 12/12 Action"
     },
-    "all_seeds_passed_validation": false,
+    "mastery_gate_passed": false,
     "independent_final_opened": false,
-    "result_reproduced_in_separate_run": true,
-    "rerun_all_fields_exact": true,
-    "weights_saved": false,
+    "new_weights_saved": false,
     "promoted": false,
-    "limitations": [
-      "Historical action and who retention probes are exposed, not a full retention gate.",
-      "The V0.33 learner was trained on 12 unfamiliar actor names; held-out names never appeared in training.",
-      "Train-time accuracy on the 12 newly trained name strings was NOT measured. Do not assert training mastery.",
-      "Both optimizer seeds share the same pretrained V0.3 source. They are not independent pretraining-lineage replications.",
-      "All action strings and familiar actors previously appeared in official V0.3 pretraining.",
-      "No state from V0.32b was retained; V0.33 restarted from official V0.3."
+    "experiment_reproduced_in_second_execution": false,
+    "controls_and_limitations": [
+      "Exact 4-character train/validation/final strings are disjoint and also excluded from historical V0.5 copying and V0.6/V0.7 data pools",
+      "V0.3 and V0.5 differ in complete training history, so source advantage is NOT identified as a causal effect of copy training alone",
+      "Both optimizer seeds per source share exactly one pretrained checkpoint; not independent initialization replications",
+      "Only nine-character copy alphabet, four action strings and narrow synthetic syntax",
+      "Validation names and At home format are now exposed; no further model selection on them",
+      "Historically exposed Who/Action/copy retention pools are narrow",
+      "V0.34 sealed final remained unopened and must not be opened as a retrospective diagnostic"
     ]
   },
   "next_action": {
-    "priority": "Before further actor-format training, isolate whether the student can copy/reproduce names not present in training. Use one compact, staged, CPU-only P00 span-extraction/copy diagnostic with trained-name and genuinely unseen-name evaluation, fresh frozen splits, and historical QA/language retention.",
-    "constraints": [
-      "Do not reuse V0.33 validation or sealed-final families for selection",
-      "Do not examine V0.33 independent final",
-      "Freeze data, code and gates before train",
-      "Keep 254592-parameter model and official V0.3 unchanged",
-      "Monitor old Who/Action and language loss",
-      "Require demonstrable unseen-name ability before claiming actor-pattern mastery"
-    ],
-    "checkpoint_policy": "Critical: all V0.17\u2013V0.33 studies have retrained from a source and saved no updated weights; no accumulated student learning currently persists. Once a candidate actually passes predeclared independent mastery and retention gates, save a versioned research candidate checkpoint and immutable hash/metadata for continuation; promote to official only after stronger independent confirmation. Never treat separate research results as one deployed student."
+    "priority": "Investigate stable reuse of the already learned copying primitive for actor-span selection across novel sentence positions; do not teach a second semantic pattern yet.",
+    "proposed_study": "Prospectively freeze genuinely new lexical and structural splits; use copy-trained V0.5 as research lineage alongside a matched ablation, teach one actor-span extraction pattern with deliberate position diversity, and monitor copy/Who/Action/language retention. Include independently trained source lineages before strong claims.",
+    "experimental_guard": "Do not tune on V0.34 exposed At home format or 36 validation names. Fix selection and final gates in writing before training. Save an actual research checkpoint only if it passes all fresh gates; leave official V0.3 unchanged.",
+    "emphasis": "Promote actual trained student knowledge only after confirmed mastery. Pattern evidence and transferable skill are distinct."
   },
   "storage_policy": {
     "retain": [
-      "single active workstate",
-      "frozen executable and protocol for each actually run study",
-      "raw measurements",
-      "hash-verified official/research checkpoint when first qualified for actual continuation"
+      "current reproducible trainer",
+      "frozen protocol",
+      "raw metric JSON",
+      "this one active workstate",
+      "passing binary weights only if independently qualified"
     ],
     "avoid": [
-      "duplicate narrative reports",
-      "temporary Library copies",
-      "unqualified weights",
-      "file proliferation"
+      "redundant narrative reports",
+      "temporary Library transfer duplicates",
+      "failed training checkpoints"
     ],
-    "change_workstate_in_place": true,
-    "canonical_storage": "GitHub repository; no need to persist repeated Library copies of text already in GitHub"
+    "change_workstate_in_place": true
   },
   "previous_experiment_summary": {
     "version": "V0.32b",

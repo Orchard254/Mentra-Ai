@@ -1,8 +1,293 @@
 {
-  "schema_version": "mentra-active-state-v1",
+  "schema_version": "mentra-active-state-v2",
   "as_of": "2026-11-05",
-  "purpose": "Canonical machine-readable continuation record for training: read before changes; update in place. Code/protocol/raw metrics are in GitHub.",
+  "purpose": "Canonical machine-readable continuation state: only next_task at root is active; tracks segregate paused text-role research from sequence-rule research.",
   "repository": "Orchard254/Mentra-Ai",
+  "active_track": "sequence_rules",
+  "tracks": {
+    "sequence_rules": {
+      "label": "Sequence rules — active research track, training held",
+      "status": "ACTIVE_PREREGISTRATION_ONLY_AWAITING_OWNER",
+      "latest_rule_evaluation": {
+        "version": "V0.41",
+        "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
+        "evaluation_only": true,
+        "protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
+        "code": "mentra/forward_transfer_v041.py",
+        "summary": "benchmarks/v0.41_compact_summary.json",
+        "existing_repeat_baseline_V040": {
+          "examples_mean": 1100,
+          "population_sd": 200,
+          "short_length_6_errors": "12/170"
+        },
+        "repeat_no_offset_V041": {
+          "threshold_examples": [
+            750,
+            750,
+            750,
+            1000,
+            1000
+          ],
+          "offset_arm_examples": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1250
+          ],
+          "pooled_memorizer": "261/3400; gate pass",
+          "T1xT2_offset_mean": 0.9882352941176471,
+          "T1xT2_nooffset_mean": 0.9740484429065744
+        },
+        "cycle3_transfer": {
+          "seeds": [
+            4101,
+            4102,
+            4103,
+            4104,
+            4105
+          ],
+          "evaluation_grid": 250,
+          "scratch_examples_to_threshold": [
+            null,
+            3250,
+            4750,
+            null,
+            6250
+          ],
+          "repeat_pretraining_examples": [
+            1000,
+            1000,
+            1000,
+            1000,
+            1250
+          ],
+          "repeat_then_cycle3_examples_to_threshold": [
+            19250,
+            null,
+            null,
+            19750,
+            null
+          ],
+          "constant_pretraining_examples": [
+            250,
+            250,
+            250,
+            250,
+            250
+          ],
+          "constant_then_cycle3_examples_to_threshold": [
+            null,
+            5000,
+            null,
+            null,
+            null
+          ],
+          "null_means_censored_after_20000_cycle3_examples": true,
+          "pooled_memorizer": "2446/29700; gate pass",
+          "paired_B_faster_than_A": 2,
+          "preregistered_transfer_criterion_met": false,
+          "mean_SD_condition_unidentifiable_due_to_censoring": true
+        },
+        "restrictions": "No replay, successor, T3, composite repairs or frozen checkpoint work performed; no existing checkpoint modified; no new checkpoints saved."
+      },
+      "v041_final_adjudication": {
+        "date": "2026-11-05",
+        "verdict": "transfer criterion not met",
+        "final": true,
+        "experiment_protocol_and_results_unchanged": true,
+        "negative_transfer_unproven": true
+      },
+      "evaluation_hold": "V0.41 owner-adjudicated final: transfer criterion not met. V0.42 preregistered; no training authorized.",
+      "v042_protocols_in_precedence_order": [
+        "benchmarks/v0.42_preregistered_thresholds.json",
+        "benchmarks/v0.42_amended_thresholds_2026-11-05.json"
+      ]
+    },
+    "text_roles": {
+      "label": "Text roles — paused historical research track",
+      "status": "PAUSED_NO_TRAINING_OR_EVALUATION_AUTHORIZED",
+      "last_qualified_research_pattern": {
+        "id": "P00-delimited-short-span-copy",
+        "version": "V0.36",
+        "definition": "Extract exact four-byte word from Copy: [word] or Copy: (word); limited alphabet abcdefghi.",
+        "protocol": "benchmarks/v0.36_protocol.json",
+        "results": "benchmarks/v0.36_results.json",
+        "checkpoints": [
+          {
+            "seed": 3601,
+            "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
+            "library_file_id": "libfile_c94ac5c57a8881918511e91ef3a933b9",
+            "file_id": "file_00000000cd6482438c7be0415e8941e6",
+            "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3"
+          },
+          {
+            "seed": 3602,
+            "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
+            "library_file_id": "libfile_820e63ff2be88191bb56e965e60398cf",
+            "file_id": "file_0000000072cc8211a468edf413347754",
+            "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
+          }
+        ],
+        "final_success": "seed3601 [62/64,64/64]; seed3602 [61/64,62/64]",
+        "research_only": true
+      },
+      "active_pattern": {
+        "id": "P00b-marked-span-amid-distractors",
+        "definition": "In Copy: a [b] c or Copy: a (b) c, retrieve the explicitly marked word, regardless of first/middle/last position.",
+        "status": "LEARNED_IN_ONE_LINEAGE_BUT_NOT_JOINTLY_CERTIFIED",
+        "scope": "Four-letter strings over abcdefghi; two distractors; familiar Copy:/Answer: template; square and round markers.",
+        "not_claimed": [
+          "Unmarked entity discovery",
+          "Actor/action semantics",
+          "Unseen alphabets or marker types",
+          "independent model initialization"
+        ]
+      },
+      "latest_experiment": {
+        "version": "V0.37",
+        "code": "mentra/marked_choice_v037.py",
+        "tests": "tests/test_marked_choice_v037.py",
+        "frozen_protocol": "benchmarks/v0.37_protocol.json",
+        "raw_metrics": "benchmarks/v0.37_results.json",
+        "protocol_sha256": "bb3f7b8d2523134f60304fc33837121c4bb4599fdab4999aa03bab2c2d31e318",
+        "source_lineages": {
+          "3601": {
+            "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
+            "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3",
+            "file_id": "file_00000000cd6482438c7be0415e8941e6"
+          },
+          "3602": {
+            "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
+            "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f",
+            "file_id": "file_0000000072cc8211a468edf413347754"
+          }
+        },
+        "training": {
+          "optimizer_seeds": {
+            "3601": 3701,
+            "3602": 3702
+          },
+          "steps_per_lineage": 640,
+          "total_updates": 1280,
+          "checkpoints_tested": [
+            160,
+            320,
+            480,
+            640
+          ],
+          "training_batch_size": 16
+        },
+        "baseline_new_marked_choice_correct_per_six_24": {
+          "3601": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "3602": [
+            1,
+            0,
+            0,
+            1,
+            0,
+            0
+          ]
+        },
+        "selection": {
+          "3601": {
+            "step": 480,
+            "validation": "142/144",
+            "all_retention_passed": true
+          },
+          "3602": {
+            "step": 160,
+            "validation": "135/144",
+            "all_retention_passed": true
+          }
+        },
+        "independent_final_opened_once": true,
+        "final_now_exposed_no_tuning": true,
+        "final": {
+          "3601": {
+            "selected_step": 480,
+            "per_cell_correct_of_24": {
+              "square_first": 24,
+              "square_middle": 24,
+              "square_last": 24,
+              "round_first": 24,
+              "round_middle": 24,
+              "round_last": 24
+            },
+            "total_correct_of_144": 144
+          },
+          "3602": {
+            "selected_step": 160,
+            "per_cell_correct_of_24": {
+              "square_first": 24,
+              "square_middle": 19,
+              "square_last": 19,
+              "round_first": 24,
+              "round_middle": 19,
+              "round_last": 22
+            },
+            "total_correct_of_144": 127
+          }
+        },
+        "predetermined_final_min_per_cell_of_24": 22,
+        "joint_final_gate_passed": false,
+        "checkpoints_saved": false,
+        "observations": [
+          "Lineage3601 reached 144/144 independent final across all 6 cells.",
+          "Lineage3602 selected first qualifying step160, final 127/144; 3 of 6 cells <22/24.",
+          "Later exposed validation was stronger at step640 for lineage3602 but it CANNOT be selected using exposed final outcomes.",
+          "Temporary older-skill regressions at intermediate checkpoints were observed; do not assume monotonic learning."
+        ],
+        "reproduction": "Exact equality of complete v0.37_results.json across two execution runs; 6 preregistration integrity tests pass.",
+        "official_release_unchanged": true
+      },
+      "next_action": {
+        "priority": "Pause V0.37 position/delimiter optimization as proxy for semantic actor understanding. Design a small preregistered evidence-grounded agent-role pilot with controlled active/passive counterfactual pairs, unknown cases and fresh lexical splits; keep the model/CPU budget bounded.",
+        "method": "Use externally verifiable action/agent/patient source spans and syntactic evidence labels. Test compact evidence supervision or evidence-conditioned answer prediction against direct Who? baseline. Avoid forcing multi-slot long string generation (V0.27 failed). Choose the simplest implementation compatible with current transformer before modifying architecture.",
+        "graduation": "Only advance if agent answer AND independently checkable evidence agree, hold under event-preserving paraphrase and event-changing role swaps, work for unfamiliar names, and retain qualified old patterns. Keep sealed final untouched until preregistered validation/retention gates.",
+        "historical": "V0.36 qualified delimiter-copy checkpoints remain research-only; V0.37 final is exposed, joint gate failed. Neither establishes semantic agent learning.",
+        "do_not": [
+          "Call positional copy an actor-reasoning pattern",
+          "Use explanation fluency as proof of decision faithfulness",
+          "Reuse V0.37 exposed final for tuning",
+          "Promote V0.37 weights",
+          "Overwrite qualified V0.36 checkpoints",
+          "Create verbose duplicate reports"
+        ]
+      },
+      "next_action_status": "HISTORICAL_DEFERRED_NOT_CURRENT_NEXT_TASK",
+      "research_direction": {
+        "status": "OWNER_CONFIRMED_DESIGN_CONSTRAINT_NOT_YET_IMPLEMENTED",
+        "principle": "Before answering an agent/actor question, the student should construct input-grounded evidence for the selected semantic role. An emitted explanation alone is not evidence of a faithful internal decision.",
+        "distinction": "Span copying and marked positional selection are prerequisites/diagnostics, not evidence of identifying a semantic actor.",
+        "minimal_internal_evidence_contract": {
+          "event_action_span": "Which action in the sentence is being resolved",
+          "candidate_entity_span": "Exact source span selected as the candidate agent",
+          "relation_support": "Which grammatical/event relation links that entity to that action (active subject, passive by-phrase, or other explicit evidence)",
+          "alternative_roles": "Which participants are patients, not agents, for that event when identifiable",
+          "uncertainty": "UNKNOWN if no source evidence identifies the agent; do not guess",
+          "generation": "Do not require a long natural-language reasoning output at inference; compact structured evidence is acceptable"
+        },
+        "faithfulness_tests": [
+          "Counterfactual agent/patient swaps in active voice must swap agent and supporting span",
+          "Active/passive paraphrases must preserve event roles while the evidence cue changes",
+          "Introduced time/location context must not change the event agent",
+          "Missing actor must produce UNKNOWN, not a memorized name",
+          "Fresh actor names and verb combinations must work, including unseen combinations",
+          "Answer/evidence agreement must be scored together; neither alone certifies mastery",
+          "Same prior mastered copying, historical Who/Action and language behavior must remain stable"
+        ],
+        "claim_limit": "A verified rationale contract demonstrates answer consistency and data-grounded support, not literal access to hidden neural thought or proof of causal reasoning."
+      }
+    }
+  },
   "official_release": {
     "version": "V0.3",
     "checkpoint": "checkpoints/mentra-v0.3.pt",
@@ -15,290 +300,46 @@
     "archive_contains_original_official_checkpoint": true,
     "restoration": "Extract the archive preserving mentra-ai/ as the working directory; execute from its root and verify SHA-256 before training."
   },
-  "last_qualified_research_pattern": {
-    "id": "P00-delimited-short-span-copy",
-    "version": "V0.36",
-    "definition": "Extract exact four-byte word from Copy: [word] or Copy: (word); limited alphabet abcdefghi.",
-    "protocol": "benchmarks/v0.36_protocol.json",
-    "results": "benchmarks/v0.36_results.json",
-    "checkpoints": [
-      {
-        "seed": 3601,
-        "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
-        "library_file_id": "libfile_c94ac5c57a8881918511e91ef3a933b9",
-        "file_id": "file_00000000cd6482438c7be0415e8941e6",
-        "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3"
-      },
-      {
-        "seed": 3602,
-        "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
-        "library_file_id": "libfile_820e63ff2be88191bb56e965e60398cf",
-        "file_id": "file_0000000072cc8211a468edf413347754",
-        "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
-      }
-    ],
-    "final_success": "seed3601 [62/64,64/64]; seed3602 [61/64,62/64]",
-    "research_only": true
-  },
-  "active_pattern": {
-    "id": "P00b-marked-span-amid-distractors",
-    "definition": "In Copy: a [b] c or Copy: a (b) c, retrieve the explicitly marked word, regardless of first/middle/last position.",
-    "status": "LEARNED_IN_ONE_LINEAGE_BUT_NOT_JOINTLY_CERTIFIED",
-    "scope": "Four-letter strings over abcdefghi; two distractors; familiar Copy:/Answer: template; square and round markers.",
-    "not_claimed": [
-      "Unmarked entity discovery",
-      "Actor/action semantics",
-      "Unseen alphabets or marker types",
-      "independent model initialization"
-    ]
-  },
-  "latest_experiment": {
-    "version": "V0.37",
-    "code": "mentra/marked_choice_v037.py",
-    "tests": "tests/test_marked_choice_v037.py",
-    "frozen_protocol": "benchmarks/v0.37_protocol.json",
-    "raw_metrics": "benchmarks/v0.37_results.json",
-    "protocol_sha256": "bb3f7b8d2523134f60304fc33837121c4bb4599fdab4999aa03bab2c2d31e318",
-    "source_lineages": {
-      "3601": {
-        "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
-        "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3",
-        "file_id": "file_00000000cd6482438c7be0415e8941e6"
-      },
-      "3602": {
-        "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
-        "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f",
-        "file_id": "file_0000000072cc8211a468edf413347754"
-      }
-    },
-    "training": {
-      "optimizer_seeds": {
-        "3601": 3701,
-        "3602": 3702
-      },
-      "steps_per_lineage": 640,
-      "total_updates": 1280,
-      "checkpoints_tested": [
-        160,
-        320,
-        480,
-        640
-      ],
-      "training_batch_size": 16
-    },
-    "baseline_new_marked_choice_correct_per_six_24": {
-      "3601": [
-        1,
-        0,
-        0,
-        1,
-        0,
-        0
-      ],
-      "3602": [
-        1,
-        0,
-        0,
-        1,
-        0,
-        0
-      ]
-    },
-    "selection": {
-      "3601": {
-        "step": 480,
-        "validation": "142/144",
-        "all_retention_passed": true
-      },
-      "3602": {
-        "step": 160,
-        "validation": "135/144",
-        "all_retention_passed": true
-      }
-    },
-    "independent_final_opened_once": true,
-    "final_now_exposed_no_tuning": true,
-    "final": {
-      "3601": {
-        "selected_step": 480,
-        "per_cell_correct_of_24": {
-          "square_first": 24,
-          "square_middle": 24,
-          "square_last": 24,
-          "round_first": 24,
-          "round_middle": 24,
-          "round_last": 24
-        },
-        "total_correct_of_144": 144
-      },
-      "3602": {
-        "selected_step": 160,
-        "per_cell_correct_of_24": {
-          "square_first": 24,
-          "square_middle": 19,
-          "square_last": 19,
-          "round_first": 24,
-          "round_middle": 19,
-          "round_last": 22
-        },
-        "total_correct_of_144": 127
-      }
-    },
-    "predetermined_final_min_per_cell_of_24": 22,
-    "joint_final_gate_passed": false,
-    "checkpoints_saved": false,
-    "observations": [
-      "Lineage3601 reached 144/144 independent final across all 6 cells.",
-      "Lineage3602 selected first qualifying step160, final 127/144; 3 of 6 cells <22/24.",
-      "Later exposed validation was stronger at step640 for lineage3602 but it CANNOT be selected using exposed final outcomes.",
-      "Temporary older-skill regressions at intermediate checkpoints were observed; do not assume monotonic learning."
-    ],
-    "reproduction": "Exact equality of complete v0.37_results.json across two execution runs; 6 preregistration integrity tests pass.",
-    "official_release_unchanged": true
-  },
-  "next_action": {
-    "priority": "Pause V0.37 position/delimiter optimization as proxy for semantic actor understanding. Design a small preregistered evidence-grounded agent-role pilot with controlled active/passive counterfactual pairs, unknown cases and fresh lexical splits; keep the model/CPU budget bounded.",
-    "method": "Use externally verifiable action/agent/patient source spans and syntactic evidence labels. Test compact evidence supervision or evidence-conditioned answer prediction against direct Who? baseline. Avoid forcing multi-slot long string generation (V0.27 failed). Choose the simplest implementation compatible with current transformer before modifying architecture.",
-    "graduation": "Only advance if agent answer AND independently checkable evidence agree, hold under event-preserving paraphrase and event-changing role swaps, work for unfamiliar names, and retain qualified old patterns. Keep sealed final untouched until preregistered validation/retention gates.",
-    "historical": "V0.36 qualified delimiter-copy checkpoints remain research-only; V0.37 final is exposed, joint gate failed. Neither establishes semantic agent learning.",
-    "do_not": [
-      "Call positional copy an actor-reasoning pattern",
-      "Use explanation fluency as proof of decision faithfulness",
-      "Reuse V0.37 exposed final for tuning",
-      "Promote V0.37 weights",
-      "Overwrite qualified V0.36 checkpoints",
-      "Create verbose duplicate reports"
-    ]
-  },
   "storage_policy": {
     "GitHub": "Reproducible active trainer, frozen protocol, raw results, updated MENTRA_WORKSTATE.json; no repetitive reports.",
     "Library": "Save only qualified binary weights plus original historical archive; remove temporary transfer copies after verified GitHub commits.",
     "update_workstate_in_place": true
   },
-  "research_direction": {
-    "status": "OWNER_CONFIRMED_DESIGN_CONSTRAINT_NOT_YET_IMPLEMENTED",
-    "principle": "Before answering an agent/actor question, the student should construct input-grounded evidence for the selected semantic role. An emitted explanation alone is not evidence of a faithful internal decision.",
-    "distinction": "Span copying and marked positional selection are prerequisites/diagnostics, not evidence of identifying a semantic actor.",
-    "minimal_internal_evidence_contract": {
-      "event_action_span": "Which action in the sentence is being resolved",
-      "candidate_entity_span": "Exact source span selected as the candidate agent",
-      "relation_support": "Which grammatical/event relation links that entity to that action (active subject, passive by-phrase, or other explicit evidence)",
-      "alternative_roles": "Which participants are patients, not agents, for that event when identifiable",
-      "uncertainty": "UNKNOWN if no source evidence identifies the agent; do not guess",
-      "generation": "Do not require a long natural-language reasoning output at inference; compact structured evidence is acceptable"
-    },
-    "faithfulness_tests": [
-      "Counterfactual agent/patient swaps in active voice must swap agent and supporting span",
-      "Active/passive paraphrases must preserve event roles while the evidence cue changes",
-      "Introduced time/location context must not change the event agent",
-      "Missing actor must produce UNKNOWN, not a memorized name",
-      "Fresh actor names and verb combinations must work, including unseen combinations",
-      "Answer/evidence agreement must be scored together; neither alone certifies mastery",
-      "Same prior mastered copying, historical Who/Action and language behavior must remain stable"
-    ],
-    "claim_limit": "A verified rationale contract demonstrates answer consistency and data-grounded support, not literal access to hidden neural thought or proof of causal reasoning."
-  },
-  "latest_rule_evaluation": {
-    "version": "V0.41",
-    "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
-    "evaluation_only": true,
-    "protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
-    "code": "mentra/forward_transfer_v041.py",
-    "summary": "benchmarks/v0.41_compact_summary.json",
-    "existing_repeat_baseline_V040": {
-      "examples_mean": 1100,
-      "population_sd": 200,
-      "short_length_6_errors": "12/170"
-    },
-    "repeat_no_offset_V041": {
-      "threshold_examples": [
-        750,
-        750,
-        750,
-        1000,
-        1000
-      ],
-      "offset_arm_examples": [
-        1000,
-        1000,
-        1000,
-        1000,
-        1250
-      ],
-      "pooled_memorizer": "261/3400; gate pass",
-      "T1xT2_offset_mean": 0.9882352941176471,
-      "T1xT2_nooffset_mean": 0.9740484429065744
-    },
-    "cycle3_transfer": {
-      "seeds": [
-        4101,
-        4102,
-        4103,
-        4104,
-        4105
-      ],
-      "evaluation_grid": 250,
-      "scratch_examples_to_threshold": [
-        null,
-        3250,
-        4750,
-        null,
-        6250
-      ],
-      "repeat_pretraining_examples": [
-        1000,
-        1000,
-        1000,
-        1000,
-        1250
-      ],
-      "repeat_then_cycle3_examples_to_threshold": [
-        19250,
-        null,
-        null,
-        19750,
-        null
-      ],
-      "constant_pretraining_examples": [
-        250,
-        250,
-        250,
-        250,
-        250
-      ],
-      "constant_then_cycle3_examples_to_threshold": [
-        null,
-        5000,
-        null,
-        null,
-        null
-      ],
-      "null_means_censored_after_20000_cycle3_examples": true,
-      "pooled_memorizer": "2446/29700; gate pass",
-      "paired_B_faster_than_A": 2,
-      "preregistered_transfer_criterion_met": false,
-      "mean_SD_condition_unidentifiable_due_to_censoring": true
-    },
-    "restrictions": "No replay, successor, T3, composite repairs or frozen checkpoint work performed; no existing checkpoint modified; no new checkpoints saved."
-  },
-  "evaluation_hold": "V0.41 owner-adjudicated final: transfer criterion not met. V0.42 preregistered; no training authorized.",
-  "v041_final_adjudication": {
-    "date": "2026-11-05",
-    "verdict": "transfer criterion not met",
-    "final": true,
-    "experiment_protocol_and_results_unchanged": true,
-    "negative_transfer_unproven": true
-  },
   "next_task": {
     "version": "V0.42",
-    "type": "SCRATCH_CYCLE3_ONLY",
+    "track": "sequence_rules",
+    "type": "SCRATCH_CYCLE3_PAIRED_POSITION_OFFSET_ABLATION",
     "status": "PREREGISTERED_NOT_RUN_AWAITING_OWNER_TRAINING_AUTHORIZATION",
-    "protocol": "benchmarks/v0.42_preregistered_thresholds.json",
-    "seeds": 10,
-    "max_examples_per_seed": 200000,
+    "training_authorized": false,
+    "original_protocol": "benchmarks/v0.42_preregistered_thresholds.json",
+    "dated_amendment": "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
+    "effective_rule": "Read the original protocol and then apply the dated amendment; original V0.42 content remains immutable.",
+    "arms": [
+      "A_offset",
+      "D_no_offset"
+    ],
+    "same_initial_weights_and_example_stream_within_seed": true,
+    "seeds": [
+      4201,
+      4202,
+      4203,
+      4204,
+      4205,
+      4206,
+      4207,
+      4208,
+      4209,
+      4210
+    ],
+    "max_examples_per_seed_per_arm": 200000,
     "evaluation_grid_examples": 250,
-    "T2b_total_lengths_including_answer": "25..47",
-    "no_transfer_arms": true,
+    "first_joint_threshold": "First same-grid unrestricted T1 >= 0.95 AND T2 >= 0.95",
+    "persistence": "After first joint pass, 10 additional grid points (2500 examples), bounded by original 200000 cap; report all dips and incomplete follow-ups.",
+    "T2b_total_lengths_including_answer": "25..47 (diagnostic only)",
+    "per_position_gradient_exposure": true,
+    "per_length_T2_every_grid": true,
+    "memorizer_gate_unchanged": true,
+    "no_pretrained_arms": true,
     "no_architecture_or_optimizer_changes": true
   },
   "open_issues": [
@@ -306,31 +347,36 @@
       "id": "O1",
       "issue": "Offset unvalidated on cycle-3",
       "status": "OPEN",
-      "note": "V0.41 offset comparison addressed repeat2 only; cycle3 uses offsets without a matched no-offset ablation."
+      "note": "V0.41 offset comparison addressed repeat2 only; cycle3 uses offsets without a matched no-offset ablation.",
+      "track": "sequence_rules"
     },
     {
       "id": "O2",
       "issue": "Repeat may be solved by token two back",
       "status": "OPEN",
-      "note": "Observed repeat2 success does not distinguish a two-back token rule from reusable compositional abstraction."
+      "note": "Observed repeat2 success does not distinguish a two-back token rule from reusable compositional abstraction.",
+      "track": "sequence_rules"
     },
     {
       "id": "O3",
       "issue": "Cycle-3 20k cap may be too small",
       "status": "OPEN",
-      "note": "Right-censoring at 20000 examples prevents a definitive sample-efficiency estimate; V0.42 tests larger scratch cap only."
+      "note": "Right-censoring at 20000 examples prevents a definitive sample-efficiency estimate; V0.42 tests larger scratch cap only.",
+      "track": "sequence_rules"
     },
     {
       "id": "O4",
       "issue": "V0.36 seeds not independent",
       "status": "OPEN",
-      "note": "Both V0.36 research descendants share an earlier V0.5 copying source; separate optimizer seeds are not separate lineage initializations."
+      "note": "Both V0.36 research descendants share an earlier V0.5 copying source; separate optimizer seeds are not separate lineage initializations.",
+      "track": "text_roles"
     },
     {
       "id": "O5",
       "issue": "Repeat pretraining may yield negative transfer",
       "status": "HYPOTHESIS_UNPROVEN",
-      "note": "V0.41 established no verified positive transfer, not a formal proof that pretraining causes harm; censored paired runs prevent full means and SDs."
+      "note": "V0.41 established no verified positive transfer, not a formal proof that pretraining causes harm; censored paired runs prevent full means and SDs.",
+      "track": "sequence_rules"
     }
   ]
 }

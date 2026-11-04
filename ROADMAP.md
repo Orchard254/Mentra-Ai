@@ -109,3 +109,12 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Record **5/128 versus 0/128** complete final sentences for diverse vs restricted in seed 1212, and **0/128 for both** in seed 1213; reject training gains that fail retention.
 - [x] Preserve V0.3 as official and new research weights as a small incremental recovery artifact.
 - [ ] Next: investigate stability/plasticity and role-focused retention rather than scaling the same brittle curriculum or reusing exposed benchmarks.
+
+## V0.13 — Rehearsal role starvation and strict retention (completed diagnostic; no promotion)
+
+- [x] Reconstruct V0.10/V0.12 old-skill replay coverage and identify a deterministic index bug.
+- [x] Provide a balanced replay scheduler while preserving exact legacy reproducibility.
+- [x] Preregister and run a same-budget, two-seed diagnostic on previously exposed validation; both balanced arms retain old QA `Who?` at 100%, while legacy falls to 75%.
+- [x] Detect a second gate weakness: aggregate old-order retention can conceal 27–29 percentage-point losses in first-actor accuracy.
+- [x] Add a per-role regression audit; no checkpoint or GPU promotion.
+- [ ] V0.14: strictly independent fresh training/validation/final split, balanced replay, **per-skill** old-order gates, matched compute and an untouched final test.

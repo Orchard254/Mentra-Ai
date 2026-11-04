@@ -1,0 +1,140 @@
+{
+  "version": "mentra-v0.13-rehearsal-coverage-diagnostic-v1",
+  "frozen_protocol_sha256": "32b8817ff86e179847427beb8bfa1e997836430e7f7326994918dbafd1c84917",
+  "source_sha256": {
+    "1212": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+    "1213": "aa97de83435a275d63343a7e83bfe35e91700a13be344a0da1090d27efd9c080"
+  },
+  "results": {
+    "1212": {
+      "legacy": {
+        "initial_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.3125,
+          "grammar_action": 0.9375,
+          "order_first_who": 0.833333,
+          "order_last_who": 0.010417,
+          "order_first_action": 0.614583,
+          "order_last_action": 0.489583,
+          "copy": 1.0,
+          "language_loss": 0.24903
+        },
+        "last_step_retention": {
+          "qa_who": 0.75,
+          "qa_action": 1.0,
+          "grammar_who": 0.28125,
+          "grammar_action": 0.90625,
+          "order_first_who": 0.59375,
+          "order_last_who": 0.020833,
+          "order_first_action": 0.458333,
+          "order_last_action": 0.6875,
+          "copy": 0.98889,
+          "language_loss": 0.24039
+        },
+        "last_step_retention_passed": false,
+        "selected_step_from_exposed_validation": 0,
+        "selected_complete_validation": 1,
+        "raw_complete_validation": 0,
+        "duration_seconds": 5.533
+      },
+      "balanced": {
+        "initial_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.3125,
+          "grammar_action": 0.9375,
+          "order_first_who": 0.833333,
+          "order_last_who": 0.010417,
+          "order_first_action": 0.614583,
+          "order_last_action": 0.489583,
+          "copy": 1.0,
+          "language_loss": 0.24903
+        },
+        "last_step_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.375,
+          "grammar_action": 0.84375,
+          "order_first_who": 0.5625,
+          "order_last_who": 0.020833,
+          "order_first_action": 0.5,
+          "order_last_action": 0.645833,
+          "copy": 0.98889,
+          "language_loss": 0.23762
+        },
+        "last_step_retention_passed": true,
+        "selected_step_from_exposed_validation": 0,
+        "selected_complete_validation": 1,
+        "raw_complete_validation": 1,
+        "duration_seconds": 5.459
+      }
+    },
+    "1213": {
+      "legacy": {
+        "initial_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.8125,
+          "grammar_action": 0.875,
+          "order_first_who": 0.802083,
+          "order_last_who": 0.010417,
+          "order_first_action": 0.34375,
+          "order_last_action": 0.28125,
+          "copy": 1.0,
+          "language_loss": 0.23724
+        },
+        "last_step_retention": {
+          "qa_who": 0.75,
+          "qa_action": 1.0,
+          "grammar_who": 0.625,
+          "grammar_action": 0.71875,
+          "order_first_who": 0.583333,
+          "order_last_who": 0.052083,
+          "order_first_action": 0.40625,
+          "order_last_action": 0.46875,
+          "copy": 0.97778,
+          "language_loss": 0.2403
+        },
+        "last_step_retention_passed": false,
+        "selected_step_from_exposed_validation": 0,
+        "selected_complete_validation": 0,
+        "raw_complete_validation": 2,
+        "duration_seconds": 6.551
+      },
+      "balanced": {
+        "initial_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.8125,
+          "grammar_action": 0.875,
+          "order_first_who": 0.802083,
+          "order_last_who": 0.010417,
+          "order_first_action": 0.34375,
+          "order_last_action": 0.28125,
+          "copy": 1.0,
+          "language_loss": 0.23724
+        },
+        "last_step_retention": {
+          "qa_who": 1.0,
+          "qa_action": 1.0,
+          "grammar_who": 0.8125,
+          "grammar_action": 0.8125,
+          "order_first_who": 0.510417,
+          "order_last_who": 0.052083,
+          "order_first_action": 0.375,
+          "order_last_action": 0.416667,
+          "copy": 0.97778,
+          "language_loss": 0.24197
+        },
+        "last_step_retention_passed": true,
+        "selected_step_from_exposed_validation": 160,
+        "selected_complete_validation": 2,
+        "raw_complete_validation": 2,
+        "duration_seconds": 5.93
+      }
+    }
+  },
+  "elapsed_seconds": 38.612,
+  "interpretation": "Exploratory, reused V0.12 validation; no independent new-skill result or promotion"
+}

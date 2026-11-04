@@ -30,7 +30,7 @@ from .teach import qa_batch
 from .tokenizer import ByteTokenizer
 from .train import sample_batch
 
-VERSION = "mentra-v0.32-official-actor-prefix-invariance-v1"
+VERSION = "mentra-v0.32b-official-actor-prefix-invariance-v1"
 SOURCE = "checkpoints/mentra-v0.3.pt"
 SOURCE_SHA = "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f"
 SEEDS = (3201, 3202)
@@ -158,7 +158,7 @@ def protocol():
 def verify(frozen):
     if digest(SOURCE) != SOURCE_SHA:
         raise ValueError("Official checkpoint hash mismatch")
-    if frozen != protocol():
+    if sha(frozen) != sha(protocol()):
         raise ValueError("Frozen code, dataset, schedule, or protocol mismatch")
     if frozen["protocol_sha256"] != sha({k:v for k,v in frozen.items() if k != "protocol_sha256"}):
         raise ValueError("Bad self-hash")
@@ -275,6 +275,7 @@ def main():
     args=ap.parse_args()
     if args.validate:
         assert check_data()
+        assert sha(json.loads(json.dumps(protocol()))) == sha(protocol())
         assert not pass_gate({x:{"correct":0,"total":18} for x in ("a","b")},
                              {"who":{"correct":12},"action":{"correct":12},
                               "language":{"loss":1.0}},

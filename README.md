@@ -87,3 +87,9 @@ python -m mentra.syntax_diagnostics
 ~~~
 
 Read RESULTS_V0.7.md for the full protocol and honest limitations. The experimental V0.7 checkpoint and JSON reports remain outside Git and are supplied in the archived research handoff.
+
+## V0.8 — Compositional recombination (research, not promoted)
+
+The component-diverse V0.8 lesson improves extraction from held-out **combinations of familiar sentence components**: 497/704 versus 236/704 for the restricted-template control in seed 808, and 508/704 versus 211/704 in seed 809. Both arms used 600 CPU optimization steps and the same source V0.7 checkpoint, with old skill regression checks. This is a controlled synthetic result, **not** general language understanding or proof of teacher-LLM superiority. The official model stays **V0.3**.
+
+See `RESULTS_V0.8.md` and `mentra/compositional_curriculum.py`. Restore the exact V0.7 source weights using `ARTIFACT_HANDOFF.md`, then run `python -m mentra.compositional_curriculum --steps 600 --seed 808 --dataset-seed 808`. The corrected second run uses seed 809. **57 local tests passed**. Model weights and full JSON reports are in the accompanying checksummed research archive, not Git.

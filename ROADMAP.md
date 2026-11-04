@@ -270,3 +270,15 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] First stage must preserve old skills **and** pass a genuinely independent event/name transfer test before any second pattern is taught. Independent final of the V0.28b/V0.29 family remains unopened.
 - [ ] Once agent and older skills are stable, add *patient* as a separate lesson, keep agent in rehearsal, and evaluate role swaps. Only then study voice, negation and multiple relationships and later question generation.
 - [ ] Create next-stage *research-only checkpoint* only after both seeds pass preregistered transfer/retention gates. Maintain original V0.3 official weights and avoid additional infrastructure or model-size growth.
+
+## After V0.30 — Establish a reliable mastery inventory
+
+- [x] Identify a concrete replay sampling defect: V0.28b/V0.29 old-order sampling restricted each 840-entry training role pool to the first 12 entries, with no explicit role-wise coverage audit.
+- [x] Freeze and execute a matched V0.30 first12 vs full840 study with the **same new agent examples, old-order role choices, QA/copy replay, optimizer, two seeds and total CPU updates**.
+- [x] Independently confirm the first12 arm **exactly reproduces V0.28b** at steps 80/160/240. All 12 targeted tests for V0.28b–V0.30 pass.
+- [x] Preserve **negative outcome**: full-pool replay may improve some historical scores but did not pass old-skill retention in either seed. Source baseline on 32-case role diagnostics was weak (first_who 26, last_who 0, first_action 17, last_action 17); there is no evidence all earlier patterns were mastered.
+- [ ] **Stop optimizing on the repeatedly exposed V0.28b validation and original eight-item sentinels.** New experiments need newly frozen independent skill definitions/splits with enough variation to reveal position/lexical shortcuts.
+- [ ] **Stage 0: competency ledger.** Audit which capabilities in the official V0.3 and historical V0.10 sources truly passed independent, held-out mastery gates. Label each pattern *mastered*, *partially learned* or *unlearned*. Monitor weak skills but apply strict retention requirements only to independently demonstrated competencies.
+- [ ] **Stage 1:** teach exactly one fundamental pattern at a time, including counterfactual role swaps and unfamiliar vocabulary in the split design. Require fresh generalization, explicit older-skill retention and replication before allowing Stage 2.
+- [ ] Correct the 12-of-840 rehearsal restriction in any new curriculum, but treat full-pool sampling as a tested *candidate*, not a proven anti-forgetting solution. Consider role-stratified replay only under a new frozen study, not another unbounded rehearsal sweep.
+- [ ] Hold source and official V0.3 weights unchanged until the full mastery gate is passed. No new architecture, model scale, questions module, or production integration without demonstrated benefit.

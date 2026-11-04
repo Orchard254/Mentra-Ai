@@ -1,7 +1,7 @@
 {
   "schema_version": "mentra-active-state-v1",
   "as_of": "2026-11-04",
-  "purpose": "Single machine-readable continuation state: read before changing Mentra; update in place after each verified study.",
+  "purpose": "Canonical machine-readable continuation record for training: read before changes; update in place. Code/protocol/raw metrics are in GitHub.",
   "repository": "Orchard254/Mentra-Ai",
   "official_release": {
     "version": "V0.3",
@@ -15,66 +15,13 @@
     "archive_contains_original_official_checkpoint": true,
     "restoration": "Extract the archive preserving mentra-ai/ as the working directory; execute from its root and verify SHA-256 before training."
   },
-  "active_pattern": {
+  "last_qualified_research_pattern": {
     "id": "P00-delimited-short-span-copy",
-    "definition": "Given Copy: [fourbytes] or Copy: (fourbytes), output exactly the enclosed four bytes without delimiters, including lexemes excluded from all training examples.",
-    "status": "NARROW_INDEPENDENT_FINAL_AND_RETENTION_GATE_PASSED_RESEARCH_ONLY",
-    "scope": [
-      "four-byte alphabet abcdefghi",
-      "delimiters [ ] and ( ) shown during training",
-      "familiar Copy:/Answer: question structure"
-    ],
-    "not_yet_proven": [
-      "Select a bracketed name amid distractor words",
-      "Extract an unmarked entity or any semantic actor",
-      "Transfer to unseen delimiters or alphabets",
-      "Independent initializations and broad catastrophic-forgetting resistance"
-    ]
-  },
-  "latest_experiment": {
     "version": "V0.36",
-    "code": "mentra/delimiter_copy_v036.py",
-    "frozen_protocol": "benchmarks/v0.36_protocol.json",
-    "raw_metrics": "benchmarks/v0.36_results.json",
-    "protocol_sha256": "4a1d7e1c05a5fbec75e053b7b278c9730b44c07613c00f2c09d842589b2257ea",
-    "source": "checkpoints/mentra-v0.5-copy.pt",
-    "source_sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
-    "design": "Matched no-delimiter plain-copy control vs delimiter-stripping copy curriculum, two optimizer seeds per arm, same new 4-byte words and old-replay schedule.",
-    "steps_per_arm": 400,
-    "total_optimizer_updates": 1600,
-    "chosen_update": 200,
-    "validation_at_selection": {
-      "seed3601": {
-        "bracket": "64/64",
-        "parentheses": "64/64",
-        "old_who": "12/12",
-        "old_action": "12/12",
-        "old_copy": "24/24"
-      },
-      "seed3602": {
-        "bracket": "60/64",
-        "parentheses": "62/64",
-        "old_who": "12/12",
-        "old_action": "11/12",
-        "old_copy": "24/24"
-      }
-    },
-    "sealed_final_opened_once": true,
-    "final_is_now_exposed": true,
-    "sealed_final_scores": {
-      "seed3601": {
-        "bracket": "62/64",
-        "parentheses": "64/64"
-      },
-      "seed3602": {
-        "bracket": "61/64",
-        "parentheses": "62/64"
-      }
-    },
-    "matched_plain_copy_control_on_bracket_validation": "0/64 for both wrappers for each seed at every checkpoint",
-    "reproduction": "Separate identical run matched all metrics and both SHA-256 hashes of chosen serialized binary checkpoints.",
-    "later_step_regressions": "Seed 3601 old Action fell to 9/12 at 400; seed 3602 delimiter validation fell to 43/64 in both formats and copy to 19/24 at 400. Do not use these later states.",
-    "qualified_checkpoints": [
+    "definition": "Extract exact four-byte word from Copy: [word] or Copy: (word); limited alphabet abcdefghi.",
+    "protocol": "benchmarks/v0.36_protocol.json",
+    "results": "benchmarks/v0.36_results.json",
+    "checkpoints": [
       {
         "seed": 3601,
         "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
@@ -90,34 +37,135 @@
         "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
       }
     ],
-    "storage_verification": "Both Library checkpoint files were re-materialized and SHA-256 compared with originals; exact match.",
-    "official_v03_unchanged_sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
-    "release_promoted": false
+    "final_success": "seed3601 [62/64,64/64]; seed3602 [61/64,62/64]",
+    "research_only": true
   },
-  "prior_diagnostic": {
-    "version": "V0.35",
-    "code": "mentra/marked_span_v035.py",
-    "protocol": "benchmarks/v0.35_protocol.json",
-    "raw": "benchmarks/v0.35_results.json",
-    "diagnostic_status": "FAILED; old QA retention readout INVALID due to 8-byte generation cap, while marked-sentence validation near zero. Never treat original old QA 0/12 as true forgetting.",
-    "validation_at_600": [
-      7,
-      23
+  "active_pattern": {
+    "id": "P00b-marked-span-amid-distractors",
+    "definition": "In Copy: a [b] c or Copy: a (b) c, retrieve the explicitly marked word, regardless of first/middle/last position.",
+    "status": "LEARNED_IN_ONE_LINEAGE_BUT_NOT_JOINTLY_CERTIFIED",
+    "scope": "Four-letter strings over abcdefghi; two distractors; familiar Copy:/Answer: template; square and round markers.",
+    "not_claimed": [
+      "Unmarked entity discovery",
+      "Actor/action semantics",
+      "Unseen alphabets or marker types",
+      "independent model initialization"
+    ]
+  },
+  "latest_experiment": {
+    "version": "V0.37",
+    "code": "mentra/marked_choice_v037.py",
+    "tests": "tests/test_marked_choice_v037.py",
+    "frozen_protocol": "benchmarks/v0.37_protocol.json",
+    "raw_metrics": "benchmarks/v0.37_results.json",
+    "protocol_sha256": "bb3f7b8d2523134f60304fc33837121c4bb4599fdab4999aa03bab2c2d31e318",
+    "source_lineages": {
+      "3601": {
+        "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
+        "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3",
+        "file_id": "file_00000000cd6482438c7be0415e8941e6"
+      },
+      "3602": {
+        "checkpoint": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
+        "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f",
+        "file_id": "file_0000000072cc8211a468edf413347754"
+      }
+    },
+    "training": {
+      "optimizer_seeds": {
+        "3601": 3701,
+        "3602": 3702
+      },
+      "steps_per_lineage": 640,
+      "total_updates": 1280,
+      "checkpoints_tested": [
+        160,
+        320,
+        480,
+        640
+      ],
+      "training_batch_size": 16
+    },
+    "baseline_new_marked_choice_correct_per_six_24": {
+      "3601": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "3602": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "selection": {
+      "3601": {
+        "step": 480,
+        "validation": "142/144",
+        "all_retention_passed": true
+      },
+      "3602": {
+        "step": 160,
+        "validation": "135/144",
+        "all_retention_passed": true
+      }
+    },
+    "independent_final_opened_once": true,
+    "final_now_exposed_no_tuning": true,
+    "final": {
+      "3601": {
+        "selected_step": 480,
+        "per_cell_correct_of_24": {
+          "square_first": 24,
+          "square_middle": 24,
+          "square_last": 24,
+          "round_first": 24,
+          "round_middle": 24,
+          "round_last": 24
+        },
+        "total_correct_of_144": 144
+      },
+      "3602": {
+        "selected_step": 160,
+        "per_cell_correct_of_24": {
+          "square_first": 24,
+          "square_middle": 19,
+          "square_last": 19,
+          "round_first": 24,
+          "round_middle": 19,
+          "round_last": 22
+        },
+        "total_correct_of_144": 127
+      }
+    },
+    "predetermined_final_min_per_cell_of_24": 22,
+    "joint_final_gate_passed": false,
+    "checkpoints_saved": false,
+    "observations": [
+      "Lineage3601 reached 144/144 independent final across all 6 cells.",
+      "Lineage3602 selected first qualifying step160, final 127/144; 3 of 6 cells <22/24.",
+      "Later exposed validation was stronger at step640 for lineage3602 but it CANNOT be selected using exposed final outcomes.",
+      "Temporary older-skill regressions at intermediate checkpoints were observed; do not assume monotonic learning."
     ],
-    "total_validation_questions": 192,
-    "fresh_independent_final_never_opened": true,
-    "weights_saved": false
+    "reproduction": "Exact equality of complete v0.37_results.json across two execution runs; 6 preregistration integrity tests pass.",
+    "official_release_unchanged": true
   },
   "next_action": {
-    "priority": "Cumulative prerequisite P00b: use BOTH V0.36 saved research checkpoint lineages as starting weights; extract a bracketed four-byte name from short sentences containing other names at multiple positions.",
-    "protocol": "Freeze fresh train/validation/final lexical and structural groups BEFORE training; exclude V0.35 and V0.36 lexical splits; require per-position and per-frame thresholds, plus retention of V0.36 delimiter copying and earlier copy/Who/Action/language. Compare both saved lineages. Do not tune on exposed finals.",
-    "progression_rule": "Promote a new research-only checkpoint only if prospective independent final passes per-cell accuracy AND every established prior competency retained; preserve earlier checkpoint files as fallback.",
-    "guards": [
-      "CPU and 254592 params",
-      "No automatic advancement to actor identification",
-      "Avoid previously exposed V0.34\u2013V0.36 val/final prompts",
-      "Do not confuse two optimizer seeds with independently trained source initializations",
-      "Never update V0.3 official binary"
+    "priority": "Keep V0.36 qualified checkpoints as only cumulative sources. Diagnose stability and checkpoint-selection fragility for P00b. Pre-register a new study with fresh lexical splits and a new sealed final; avoid V0.37 final or V0.37 validation for selection.",
+    "candidate_change": "Require two consecutive validation+retention passes instead of first pass; separately evaluate whether longer stable training improves new-name selection. One bounded CPU study, no broad hyperparameter sweep.",
+    "graduation": "Advance only if BOTH lineages pass new independent per-position/per-wrapper final and preserve historical+fresh delimiter, Who, Action, copying, and language.",
+    "do_not": [
+      "Select 3602 step640 because the V0.37 final was examined",
+      "Teach actor semantics yet",
+      "Promote official V0.3",
+      "Save unqualified model binaries",
+      "Add redundant narrative files"
     ]
   },
   "storage_policy": {

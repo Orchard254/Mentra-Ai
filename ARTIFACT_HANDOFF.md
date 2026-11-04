@@ -48,3 +48,13 @@ For long-term agent operation, publish checksummed checkpoint bundles to an acce
 The V0.7 **research-only** checkpoint is `checkpoints/mentra-v0.7-syntax.pt` (SHA-256: `0a4740ac08e25fa8f6cbb8dc61acfae4359f4de4d3b5eba8c8d927743eed2cfe`). Its JSON reports are `reports/syntax_v0.7.json` and `reports/syntax_v0.7_diagnostic.json`.
 
 These binary and machine-generated files are distributed in the ChatGPT archive `mentra-ai-v0.7-research.zip`, **not** in the Git repository. The archive includes the earlier checkpoints, generated data, source code, tests, and checksums. Extract the archive contents into a clean working directory and use the `mentra-ai` subdirectory as the project root. Always verify SHA-256 before continuing training; do not claim the archive has been uploaded to GitHub.
+
+## V0.8 update
+
+V0.8 has two research **component-diverse** checkpoints and two restricted-template controls. These are **not promoted** over the official V0.3 model. All continue from the verified V0.7 SHA-256 `0a4740ac08e25fa8f6cbb8dc61acfae4359f4de4d3b5eba8c8d927743eed2cfe`.
+
+- `checkpoints/seed808/mentra-v0.8-compositional.pt` — SHA-256 `7e8cbebe24e99bacd3df6dc5cd5c3f3ad438c580ef8935b0041f50973641dde0`
+- `checkpoints/seed809/mentra-v0.8-compositional.pt` — SHA-256 `5b1cd832807895b7cc68b8ca9a4b9343d28858e80b950dd52774d13597e2f4df`
+- `reports/compositional_v0.8_seed808.json` and `reports/compositional_v0.8_seed809.json` — original machine records.
+
+The full `mentra-ai-v0.8-research.zip` archive contains earlier checkpoints, code, data, V0.8 results and a new SHA256SUMS manifest. **This archive is delivered separately in the conversation and is not hosted by GitHub.** Restore into a fresh repository clone if continuing training from these exact weights.

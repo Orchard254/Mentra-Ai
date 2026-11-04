@@ -1,0 +1,101 @@
+{
+  "version": "mentra-v0.31-read-only-pattern-inventory-v1",
+  "code_sha256": "2ace203402249f924adb781a8846fa7274894fb87d139772c825fc7e637e9972",
+  "checkpoints": {
+    "official_v0.3": {
+      "path": "checkpoints/mentra-v0.3.pt",
+      "sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f"
+    },
+    "research_v0.10_seed1012": {
+      "path": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+      "sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18"
+    }
+  },
+  "qa_dataset": "Existing V0.3 validation subset; never fresh independent testing",
+  "qa_seed": 1327,
+  "qa_variants": {
+    "familiar": "",
+    "now_prefix": "Now ",
+    "at_dawn_prefix": "At dawn "
+  },
+  "qa_items_per_role_per_variant": 12,
+  "two_event_source": "Historical V0.9 validation; already related to earlier research",
+  "two_event_roles": [
+    "first_who",
+    "last_who",
+    "first_action",
+    "last_action"
+  ],
+  "order_indices": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    16,
+    19,
+    22,
+    25,
+    28,
+    31,
+    34,
+    37,
+    40,
+    43,
+    46,
+    49,
+    52,
+    55,
+    58,
+    61,
+    64,
+    67,
+    70,
+    73,
+    76,
+    79,
+    82,
+    85,
+    88,
+    91,
+    94
+  ],
+  "copy_indices": [
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "case_hashes": {
+    "qa": "dc7c9685fa34cada686736596c86a5c2ae88f8ac1486bb7a69867cd1fe50418d",
+    "two_event": "f02f900c8eef20b976990c822777211103b6696ec6e56220a38d91c918dd227c",
+    "copy": "9d2d50339eff5b9bf9c00bb4e16a543f7e7a3533cedb61414d9ea0efdf430414"
+  },
+  "interpretation": "Read-only capabilities audit. Passing a familiar QA test shows observed behavior, not discovery of an invariant pattern. No mastered declaration without separate independently sealed generalization and retention.",
+  "no_training": true,
+  "no_final_test": true,
+  "no_model_weights_saved": true,
+  "no_promotion": true,
+  "cpu_threads": 2,
+  "protocol_sha256": "361315580d2e2b89b75418e955e4ea021a4064049d09ff930c69f7243c93ba53"
+}

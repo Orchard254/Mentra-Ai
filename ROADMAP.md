@@ -169,4 +169,8 @@ A capability is provisional until supported by tests on unfamiliar examples. Nev
 - [x] Compare clip 1.0 vs 0.25 with identical spaced batch order and AdamW updates.
 - [x] Preserve individual-role, copy and language retention checks.
 - [x] Stop after three 40-update pilot arms scored 0/72 all-four validation sentences; no new weights.
-- [ ] V0.17: minimal overfitting/learnability sanity check (four-answer discrimination before more optimization).
+- [x] V0.17: minimal overfitting/learnability sanity check (four-answer discrimination before more optimization).
+
+## After V0.17 — calibrated growth instead of more optimizer complexity
+
+The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sentences after 20 updates, confirmed at 40**). Next freeze a fresh recombination and format-transfer probe before reading any answers; compare independently held-out examples and regression metrics as the student scales beyond memorization. No promotion until that evidence and old-skill retention are both convincing. Keep source code/reports in GitHub and preserve existing Library checkpoint lineage without duplicating ZIPs for diagnostics.

@@ -1,0 +1,128 @@
+{
+  "version": "mentra-v0.17-tiny-in-sample-learnability-v1",
+  "source_checkpoint": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "dataset": [
+    {
+      "sentence": "abcde:efghi; bcdef:fghia.",
+      "question": "abcde:efghi; bcdef:fghia.\nWho first? ",
+      "role": "first_who",
+      "answer": "abcde"
+    },
+    {
+      "sentence": "abcde:efghi; bcdef:fghia.",
+      "question": "abcde:efghi; bcdef:fghia.\nWho last? ",
+      "role": "last_who",
+      "answer": "bcdef"
+    },
+    {
+      "sentence": "abcde:efghi; bcdef:fghia.",
+      "question": "abcde:efghi; bcdef:fghia.\nAction first? ",
+      "role": "first_action",
+      "answer": "efghi"
+    },
+    {
+      "sentence": "abcde:efghi; bcdef:fghia.",
+      "question": "abcde:efghi; bcdef:fghia.\nAction last? ",
+      "role": "last_action",
+      "answer": "fghia"
+    },
+    {
+      "sentence": "bcdef:fghia; abcde:efghi.",
+      "question": "bcdef:fghia; abcde:efghi.\nWho first? ",
+      "role": "first_who",
+      "answer": "bcdef"
+    },
+    {
+      "sentence": "bcdef:fghia; abcde:efghi.",
+      "question": "bcdef:fghia; abcde:efghi.\nWho last? ",
+      "role": "last_who",
+      "answer": "abcde"
+    },
+    {
+      "sentence": "bcdef:fghia; abcde:efghi.",
+      "question": "bcdef:fghia; abcde:efghi.\nAction first? ",
+      "role": "first_action",
+      "answer": "fghia"
+    },
+    {
+      "sentence": "bcdef:fghia; abcde:efghi.",
+      "question": "bcdef:fghia; abcde:efghi.\nAction last? ",
+      "role": "last_action",
+      "answer": "efghi"
+    },
+    {
+      "sentence": "cdefg:ghiab; defgh:hiabc.",
+      "question": "cdefg:ghiab; defgh:hiabc.\nWho first? ",
+      "role": "first_who",
+      "answer": "cdefg"
+    },
+    {
+      "sentence": "cdefg:ghiab; defgh:hiabc.",
+      "question": "cdefg:ghiab; defgh:hiabc.\nWho last? ",
+      "role": "last_who",
+      "answer": "defgh"
+    },
+    {
+      "sentence": "cdefg:ghiab; defgh:hiabc.",
+      "question": "cdefg:ghiab; defgh:hiabc.\nAction first? ",
+      "role": "first_action",
+      "answer": "ghiab"
+    },
+    {
+      "sentence": "cdefg:ghiab; defgh:hiabc.",
+      "question": "cdefg:ghiab; defgh:hiabc.\nAction last? ",
+      "role": "last_action",
+      "answer": "hiabc"
+    },
+    {
+      "sentence": "defgh:hiabc; cdefg:ghiab.",
+      "question": "defgh:hiabc; cdefg:ghiab.\nWho first? ",
+      "role": "first_who",
+      "answer": "defgh"
+    },
+    {
+      "sentence": "defgh:hiabc; cdefg:ghiab.",
+      "question": "defgh:hiabc; cdefg:ghiab.\nWho last? ",
+      "role": "last_who",
+      "answer": "cdefg"
+    },
+    {
+      "sentence": "defgh:hiabc; cdefg:ghiab.",
+      "question": "defgh:hiabc; cdefg:ghiab.\nAction first? ",
+      "role": "first_action",
+      "answer": "hiabc"
+    },
+    {
+      "sentence": "defgh:hiabc; cdefg:ghiab.",
+      "question": "defgh:hiabc; cdefg:ghiab.\nAction last? ",
+      "role": "last_action",
+      "answer": "ghiab"
+    }
+  ],
+  "dataset_sha256": "4e7bf31842e4d3523752f120d3f8bc4f33024b373351679e29670eaf9fe6b07a",
+  "evaluation": "in_sample_training_only: all four greedy answers correct for all four sentences",
+  "optimizer": "AdamW",
+  "learning_rate": 0.001,
+  "clip_norm": 1.0,
+  "full_batch": true,
+  "optimization_steps": 400,
+  "eval_interval": 20,
+  "seed": 1717,
+  "cpu_threads": 2,
+  "mastery_threshold": {
+    "complete_sentences_correct": 4,
+    "consecutive_evaluations": 2
+  },
+  "early_stop": "stop after two consecutive full-mastery checks, or at budget",
+  "no_rehearsal": true,
+  "no_checkpoint_files": true,
+  "no_validation_or_final_test": true,
+  "not_a_promotion_or_generalization_measure": true,
+  "limitations": [
+    "Exact same examples used for training and measurement",
+    "One checkpoint and one tiny task corpus",
+    "No old-skill retention expected; diagnostic only"
+  ],
+  "protocol_sha256": "586502040277dfbe3f1291f7159e503ff54b2c93bb980c5443ca8917adc42516"
+}

@@ -8,3 +8,5 @@ checkpoints/
 *.safetensors
 reports/
 data/language_v0.2/
+runs/
+artifacts/

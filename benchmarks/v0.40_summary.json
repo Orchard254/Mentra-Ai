@@ -1,0 +1,38 @@
+{
+  "version": "v0.40-closed-limited-evaluation",
+  "seeds": [
+    4101,
+    4102,
+    4103,
+    4104,
+    4105
+  ],
+  "constant_without_offset": {
+    "accuracy_unrestricted": "425/425",
+    "accuracy_restricted": "425/425",
+    "gradient_positions": "0-22 only",
+    "position_23_to_63_gradient_steps": 0
+  },
+  "repeat_only": {
+    "examples_to_threshold": [
+      1000,
+      1000,
+      1000,
+      1000,
+      1500
+    ],
+    "mean_examples": 1100,
+    "population_sd_examples": 200,
+    "T1_unrestricted_mean": 0.9864705882352941,
+    "T1_population_sd": 0.01451046633358119,
+    "T2_unrestricted_mean": 0.9872549019607844,
+    "T2_population_sd": 0.011113513773288864,
+    "memorizer_pooled": "250/3400",
+    "memorizer_gate_limit": 0.09281327431657535,
+    "memorizer_gate_pass": true,
+    "all_64_positions_gradient": true
+  },
+  "source_protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
+  "source_split": "benchmarks/v0.40_heldout_symbol_sets.json",
+  "status": "No frozen work, cycle3 training, successor, T3 or new curriculum. All stopped."
+}

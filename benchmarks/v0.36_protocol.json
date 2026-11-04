@@ -1,0 +1,69 @@
+{
+  "version": "mentra-v0.36-delimiter-copy-ablation-v1",
+  "code_sha256": "87572c58ccfa7ae659c0c8f152f614343ca4695979810366060532ebf21ed3ff",
+  "source": "checkpoints/mentra-v0.5-copy.pt",
+  "source_sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
+  "seeds": [
+    3601,
+    3602
+  ],
+  "arms": [
+    "plain_replay",
+    "delimited"
+  ],
+  "steps_per_run": 400,
+  "checkpoints": [
+    100,
+    200,
+    400
+  ],
+  "batch_size": 16,
+  "learning_rate": 0.00035,
+  "cpu_threads": 2,
+  "optimizer": "AdamW",
+  "gradient_clip": 1.0,
+  "alphabet": "abcdefghi",
+  "names_per_split": {
+    "train": 320,
+    "validation": 64,
+    "sealed_final": 64
+  },
+  "wrappers": [
+    "[{name}]",
+    "({name})"
+  ],
+  "split_hashes": {
+    "train": "548ee4277128f28bfa5dd26db9d16edbd8c0ddb44fff2ece6b4cb766bae2b0ad",
+    "validation": "564f2be68130cd4e4cf2ed5e7424fd05d412c83999b30326bb6f20c66a1cf57a",
+    "sealed_final": "c13325e9d6489f1a1c76d1f3ec0eb92c9c858988ad74bb2445f97766bd9a7abc"
+  },
+  "schedule_hashes": {
+    "3601": "a0718613b5928c1df5c203cdd96dd5e8d4b21d13ee738afc7352e4d8c9416ca6",
+    "3602": "aabb3104d637e24c026b01fb17a851d443abff2ee0ff0794c14cbd35b7c77e6a"
+  },
+  "plain_control": "Uses exactly same 4-byte words and targets, but excludes delimiter characters.",
+  "training_mix": "60% new, 20% old copy, 10% old Who/Action alternating, 10% language",
+  "validation_gate": {
+    "min_exact_per_64_wrapper": 58,
+    "old_who_min_of12": 10,
+    "old_action_min_of12": 11,
+    "old_copy_min_of24": 21,
+    "language_loss_max_increase": 0.15,
+    "all_seeds_required": true
+  },
+  "final_gate": {
+    "min_exact_per_64_wrapper": 58,
+    "all_seeds_required": true
+  },
+  "sealed_final_policy": "Within each arm, only score final after both seeds qualify on validation+retention; final once; no selection on test.",
+  "limitations": [
+    "Only two familiar delimiters, four-character strings and nine-character alphabet.",
+    "Wrapper formats are shown in training; novel words, not novel syntax, are tested.",
+    "Control differs in prompt and target exposure due to delimiter characters; cannot infer all causal mechanisms.",
+    "Both seeds share one pretrained V0.5 source; not an independent lineage.",
+    "Historical QA/copy retention sets are exposed."
+  ],
+  "qualified_research_checkpoint_only": true,
+  "official_v03_unchanged": true,
+  "protocol_sha256": "4a1d7e1c05a5fbec75e053b7b278c9730b44c07613c00f2c09d842589b2257ea"
+}

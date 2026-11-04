@@ -1,0 +1,49 @@
+# Mentra AI — Append-Only Experiment Log
+
+Historical reconstruction from repository README, results, frozen protocols, live workstate and V0.41 compact/raw records, as of 2026-11-05. Each version occupies one entry. Missing versions are explicitly **unverified**, not presumed absent. Append corrections as dated entries; do not silently edit prior verdicts. The official model remains V0.3.
+
+| Version | What ran | Headline result | Verdict |
+| --- | --- | --- | --- |
+| V0.3 | Local deterministic teacher: Who?/Action? lessons and retention | 12/12 Who?, 11/12 Action? independent final on restricted grammar | OFFICIAL RELEASE; narrow capability only |
+| V0.4a | Teacher-authored paraphrase lesson | Untrained forms 38.1% pre → 28.6% post (42-case diagnostic) | NOT PROMOTED |
+| V0.5 | Copy 2–4-character strings from nine-symbol alphabet | 89/90 unseen strings; older QA 24/24; unfamiliar-name/action extraction 0/12 each | RESEARCH ONLY, not semantic extraction |
+| V0.6 | Novel short-span extraction on a fixed sentence template | Independent final 0/90 → 48/90; two prior QA/copy skills regressed | RESEARCH ONLY, not promoted |
+| V0.7 | Syntax generalization beyond trained formats | 36/288 new-format answers vs 5/288 source; validation 2/192 | NEGATIVE for reliable structural transfer |
+| V0.8 | Component-diverse vs restricted-format curriculum | 497/704 vs 236/704 seed 808; 508/704 vs 211/704 seed 809 | NARROW SYNTHETIC RECOMBINATION; not promoted |
+| V0.9 | First/last agent/action across two events | 274/768 varied vs 171/768 fixed; all-four-correct 1/192 | JOINT RULE NOT MASTERED |
+| V0.10 | Grouped contrastive vs ordinary two-event lessons | 26/96 vs 22/96 seed 1012; 11/96 vs 8/96 seed 1013 | SMALL GAIN; not mastery/promotion |
+| V0.11b | Frozen unseen-format audit of four V0.10 models | 0/192 all-four-correct for every source model | NEGATIVE, no training |
+| V0.12 | Fixed vs eight varied synthetic sentence structures | Seed 1212 5/128 vs 0/128; seed 1213 0/128 both | NOT PROMOTED |
+| V0.13 | Rehearsal-coverage audit and two-seed diagnostic | Corrected starvation of earlier skills; first-actor forgetting remained | PARTIAL RETENTION, no release |
+| V0.14 | Strict per-role retention, 40-update pilot | 0/72 complete validation in both arms; >20pp prior-role regressions | STOPPED; 240-update plan cancelled; final not opened |
+| V0.15 | Gradient-interference audit; no model training | Negative gradient dot products in 8/12 and 11/12 pairs | DIAGNOSTIC, not causal proof |
+| V0.16 | Equal-minibatch rehearsal/clipping optimization probes | 0/72 complete in each strategy | NEGATIVE; post-hoc exposed validation |
+| V0.17 | Tiny four-sentence four-role fit | 4/4 complete at step 40 on training set | IN-SAMPLE MEMORIZATION ONLY |
+| V0.18 | Known-word recombination and new-format test | 7/8 complete known-format recombinations; 0/8 and 0/16 for changed formats | STRUCTURAL TRANSFER FAILED |
+| V0.19 | Fixed vs varied format under strict retention | Varied 2/24 complete in one seed; all checkpoints lost older skills | NO QUALIFIED CHECKPOINT; final sealed |
+| V0.20 | AdamW LR 0.00035 vs 0.00010 | Low-rate fit 13/16 in both seeds and passed old-role gates | NARROW IN-SAMPLE IMPROVEMENT; no promotion |
+| V0.21 | Low-rate structural transfer across two new formats | First format 8/8, second 0/8; strict both-format gate failed | NO QUALIFIED CHECKPOINT |
+| V0.22 | Post-hoc separator/format ablation | Changing ':' to '/' lowered full answers 2.25/4 on average | FORMAT FRAGILITY DIAGNOSIS |
+| V0.23 | Two-seed position-jitter experiment and replication | Non-timing results reproduced; no full retention gate | RESEARCH ONLY, no release |
+| V0.24b | Matched-length spaces-only vs spaces/underscores | Shift +5: 7/12 vs 2/12; base 10/12 vs 12/12 | TRADEOFF; not promoted |
+| V0.25 | Paired vs shuffled voice/negation lesson | Unseen passive-negative polarity 0/48 both arms | COMPOSITION FAILED |
+| V0.26 | Lexical bridge did-not vs was-not | Passive-negative polarity 46/48 with bridge; all-four correct 1/48 | NARROW EXPOSURE EFFECT; role binding unresolved |
+| V0.27 | Direct QA vs multi-slot relation-record supervision | 29/160 all-four vs 0/160 records; 35/160 valid records | RECORD APPROACH REJECTED |
+| V0.28 | Initial single-agent pilot scorer issue | Retention-scorer type bug; superseded by corrected V0.28b | DO NOT USE AS FINAL |
+| V0.28b | One-pattern agent lesson under per-skill retention | 40/40 training, 24/24 validation in both seeds; older actions regressed | MASTERY GATE FAILED; sealed final unopened |
+| V0.29 | 50% vs 25% old-skill replay | 40/40 and 24/24 by step 160; action retention failed both seeds | NEGATIVE; final sealed |
+| V0.30 | Old-order replay first12 vs full840 | 24/24 agent validation; historical retention gates all failed | NEGATIVE; sampling defect identified |
+| V0.31 | Read-only official V0.3/research V0.10 pattern inventory | Familiar Who?/Action? 12/12; weak prefix robustness | NO BROAD MASTERY CERTIFIED |
+| V0.32 | No independently verifiable run in reviewed GitHub materials | No supported numeric result | UNVERIFIED; no invented verdict |
+| V0.33 | No independently verifiable run in reviewed GitHub materials | No supported numeric result | UNVERIFIED; no invented verdict |
+| V0.34 | No independently verifiable run in reviewed GitHub materials | No supported numeric result | UNVERIFIED; no invented verdict |
+| V0.35 | No independently verifiable run in reviewed GitHub materials | No supported numeric result | UNVERIFIED; no invented verdict |
+| V0.36 | 4-byte bracket/parenthesis delimited copying; two related lineage descendants | Seed 3601 final [62/64,64/64]; seed 3602 [61/64,62/64] | QUALIFIED RESEARCH-ONLY P00; lineages not independent |
+| V0.37 | Marked-span amid distractors from two V0.36 descendants | Seed 3601 final 144/144; seed 3602 127/144 with 3/6 cells below 22/24 | JOINT GATE FAILED; no promoted checkpoint |
+| V0.38 | No independently verifiable run in reviewed GitHub materials | No supported numeric result | UNVERIFIED; no invented verdict |
+| V0.39 | Frozen checkpoint repeat/cycle3 probe and scratch constant positional offset pilot | Frozen checkpoints failed 95%; constant scratch 425/425 across five seeds | FROZEN PROBES CLOSED; constant narrow success |
+| V0.40 | Constant no-offset and repeat2 scratch 5-seed study | Constant 425/425; repeat threshold 1100±200 examples; length6 12/170 errors | REPEAT-ONLY BASELINE ACCEPTED |
+| V0.41 | Repeat offset ablation and A/B/C cycle3 forward transfer | Repeat nooffset 850±122 vs offset 1050±100; cycle3 joint passes A 3/5, B 2/5, C 1/5; B faster 2/5 | FINAL OWNER VERDICT: TRANSFER CRITERION NOT MET |
+
+## Locked V0.41 adjudication — 2026-11-05
+Owner finalized **TRANSFER CRITERION NOT MET**. V0.41 code/protocol/raw/summary are immutable. V0.42 protocol is preregistered only; no training, successor, replay, composites, T3 or checkpoint promotion authorized.

@@ -250,3 +250,13 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] Next **single gated study**: separately diagnose output-string learnability (copy/complete a record without interpreting a sentence), then learn one semantic slot, then a two-slot agent–patient relation. Control target length/output-byte supervision and use actor–patient swap counterfactuals, novel pairs and unknown-answer controls. Stop if simpler stages do not transfer.
 - [ ] Distinguish deterministic *oracle-supplied* questions and answer resolvers from genuine *model-generated* questions. Test autonomous question selection only after the model can reliably extract an independently verifiable fact; measure correctness, answerability and appropriate abstention.
 - [ ] Use independently initialized models and a full older-skill retention gate before claiming generalization or releasing improved weights. Continue to favor small CPU experiments, clear negative results and no architecture growth without evidence.
+
+## After V0.28b — Retention-constrained incremental curriculum
+
+- [x] Stop simultaneous four-slot teaching as the default. Resume **one pattern at a time** with gated, stage-by-stage promotion.
+- [x] Establish V0.28b first pattern: active agent extraction; frozen 40 train, 24 disjoint recombination validation, independent 26-example final and 6 unseen-name stress; two optimizer seeds and old-skill rehearsal.
+- [x] Measured **40/40 train and 24/24 validation** by step 80 in both seeds, starting from 0/40 and 0/24; do **not** call this full mastery because old action skills regressed beyond tolerance. Independent final remained untouched.
+- [ ] Before teaching the next pattern, compare *predeclared stronger/balanced old-skill rehearsal* against V0.28b, with the same source and independently scored older skills. Require single-skill transfer **and** strict retention. Do not merely add new-task repetitions.
+- [ ] Only once stage one passes, teach the second single skill (patient extraction) while replaying mastered agent and older skills; then separately test role-swap composition. Later: voice alternations, polarity and unknown information. Advance one gate at a time.
+- [ ] A genuine model milestone also requires independent source-initialization replications, novel vocabulary/structure tests, and fuller historical retention. Synthetic fixed-position agent accuracy alone is insufficient.
+- [ ] Keep GPU, model size and production architecture unchanged until evidence supports a change.

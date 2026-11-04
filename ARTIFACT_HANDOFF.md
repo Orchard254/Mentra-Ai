@@ -66,3 +66,7 @@ V0.12 starts from `checkpoints/seed1012/mentra-v0.10-contrastive.pt` and `checkp
 ## V0.14: no new weights or full backup
 
 `BENCHMARK_V0.14_PROTOCOL.json`, `RESULTS_V0.14.md`, `benchmarks/v0.14_pilot.json`, `mentra/retention_transfer_v014.py` and `tests/test_retention_transfer_v014.py` are stored in GitHub. The 40-step V0.14 pilot selected **no new checkpoint** and did not evaluate independent final-test formats. All previously verified V0.10 full-history and V0.12 incremental research backups remain in ChatGPT Library `Mentra Research Artifacts`. Do not create a V0.14 binary bundle or claim that a research V0.14 checkpoint was promoted. Reproduce the pilot only from a trusted, hash-matched V0.10 source. The V0.12 legacy replay default remains intact; the new policy and per-role guard are opt-in.
+
+## V0.15 — No new checkpoint required
+
+The V0.15 gradient audit and V0.15b post-hoc small-step calibration use existing verified V0.10 research checkpoint binaries (`checkpoints/seed1012/mentra-v0.10-contrastive.pt` and `checkpoints/seed1013/mentra-v0.10-contrastive.pt`) without changing them. The frozen protocols, source, test files, reports and raw machine-readable diagnostics are versioned in GitHub. No new checkpoint was selected or saved, and **no extra Library ZIP** was produced. Restore `mentra-ai-v0.10-research.zip` from `Mentra Research Artifacts` to rerun the audit exactly. See `RESULTS_V0.15.md` and do not treat a virtual SGD perturbation as trained model weights.

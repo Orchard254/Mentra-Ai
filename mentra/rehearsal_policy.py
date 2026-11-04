@@ -24,7 +24,7 @@ def rehearsal_skill(version: str, step: int, stage: str, policy: str = "balanced
     """
     if version not in RECIPES or stage not in SKILLS:
         raise ValueError("Unknown version or rehearsal stage")
-    if policy not in ("legacy", "balanced") or not isinstance(step, int) or step < 1:
+    if policy not in ("legacy", "balanced", "first_actor_tilt") or not isinstance(step, int) or step < 1:
         raise ValueError("Unknown policy or invalid step")
     slot = (step - 1) % 20
     positions = RECIPES[version][stage]
@@ -32,6 +32,13 @@ def rehearsal_skill(version: str, step: int, stage: str, policy: str = "balanced
         raise ValueError("This update does not rehearse the requested stage")
     if policy == "legacy":
         index = (step + slot) % len(SKILLS[stage])
+    elif policy == "first_actor_tilt" and stage == "prior_order":
+        cycle = (step - 1) // 20
+        # Keep one of the two prior-order rehearsal slots for first-actor;
+        # rotate the other over ALL remaining roles, never starving any.
+        if positions.index(slot) == 0:
+            return "first_who"
+        return ("last_who", "first_action", "last_action")[cycle % 3]
     else:
         cycle = (step - 1) // 20
         index = (cycle * len(positions) + positions.index(slot)) % len(SKILLS[stage])

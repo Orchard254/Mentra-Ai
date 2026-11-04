@@ -157,3 +157,7 @@ Using preserved V0.10 research checkpoints and **training-only** V0.14 examples,
 ## V0.16 — Matched-minibatch optimization diagnostic (no model release)
 
 Using the same 40 training minibatches and original V0.10 research weights, blocked rehearsal, spaced rehearsal and tighter gradient clipping each scored **0/72 complete sentences** on already exposed V0.14 pilot validation. All three met old-skill regression limits, but **none improved the new skill**. This is a bounded, post-hoc CPU calibration rather than an independent generalization result. No new model weights were saved; official V0.3 remains unchanged. See `RESULTS_V0.16.md` and `mentra/optimization_pilot_v016.py`.
+
+## V0.17: tiny four-role learnability check (research-only)
+
+The unchanged V0.10 research model fitted 16 answer-supervised questions across four fixed two-event sentences in 20 CPU steps and held **4/4 complete sentences** at step 40. **In-sample memorization only**: no unseen formats or independent final-test cases, no prior-skill retention and no checkpoint promotion. The baseline was 0/4 complete sentences. This rules out an absolute inability to fit this *tiny* fixed task, not the known generalization and forgetting bottlenecks. See `RESULTS_V0.17.md` and `BENCHMARK_V0.17_LEARNABILITY_PROTOCOL.json`.

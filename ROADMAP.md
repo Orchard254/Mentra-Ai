@@ -1,64 +1,87 @@
 # Mentra incremental roadmap
 
 ## V0.1 — Foundation (completed)
-- [x] Initialized decoder-only Transformer, byte-level tokenizer, training and saved weights.
-- [x] Local generation and smoke tests.
+
+- [x] Original initialized decoder-only Transformer.
+- [x] Byte-level tokenizer, training, local generation and saved weights.
+- [x] Smoke tests.
 
 ## V0.2 — Controlled language generation (demonstrated)
-- [x] Deterministic sentence generator and separate train/validation/test sentences.
-- [x] Data manifest, validation-selected checkpoint and held-out test.
-- [x] Recognizable short sentences under restricted grammar.
-- [ ] Larger, appropriately licensed corpus and fluency assessment.
+
+- [x] Deterministic sentence generator with separate train/validation/test sentences.
+- [x] Dataset manifest, validation-selected checkpoint, held-out test.
+- [x] Recognizable short English sentences under a restricted grammar.
+- [ ] Larger, appropriately licensed natural-language corpus and fluency evaluation.
 
 ## V0.3 — Bounded Teacher–Student learning (demonstrated)
-- [x] Teacher planning protocol and deterministic local diagnostic teacher.
-- [x] Optional Chat Completions-compatible teacher (unit tested, **not live-tested**).
-- [x] Two question-answering skills with disjoint sentence splits.
-- [x] Answer-only supervision, targeted lessons, QA and language rehearsal.
-- [x] Checkpoint regression gates and validation-driven teaching decisions.
-- [x] Held-out test run only after checkpoint selection.
-- [ ] Live LLM teaching with approved provider, budget and usage terms.
+
+- [x] Teacher planning protocol and local deterministic diagnostic teacher.
+- [x] Optional OpenAI-chat-completions-compatible remote planning interface (unit-tested; **not live-tested**).
+- [x] Two question-answering skills with disjoint source-sentence splits.
+- [x] Answer-only supervised training, targeted lessons, QA rehearsal, language rehearsal.
+- [x] Validation-based decision to continue, advance, or reject a regressing candidate.
+- [x] Independent held-out test after checkpoint selection.
+- [ ] Live larger-LLM teaching with approved provider, budget and license.
 
 ## V0.4 — Scientific comparison (next)
-- [ ] Compare adaptive teacher against fixed balanced curriculum at equal compute.
-- [ ] Evaluate unfamiliar sentence formats, not only unseen template combinations.
-- [ ] Freeze independent retention tests for language and QA across checkpoints.
-- [ ] Expand curriculum only when narrow results hold up.
+
+- [ ] Compare adaptive teacher against fixed balanced teacher using identical training data, model and optimizer budget.
+- [ ] Evaluate unfamiliar sentence structures, not just unseen combinations of the same template.
+- [ ] Track final language retention and task forgetting with frozen tests.
+- [ ] Expand teaching/examination only after narrow results hold up.
 
 ## Graduation rule
 
-A skill is provisional until independent tests support transfer. Never hide regressions: preserve previous weights and evaluate new versions before promotion. Keep costs small and experiments reproducible.
+A capability is provisional until supported by tests on unfamiliar examples. Never hide regressions: save prior weights and compare new versions before promotion. Keep budgets small and results reproducible.
 
+## V0.4a — Teacher-authored paraphrase probe (completed; not promoted)
 
-## V0.5 — Constrained copying prerequisite (research milestone; no general model promotion)
+- [x] Diagnose a weakness in V0.3 question paraphrases.
+- [x] Author small targeted teaching examples with prior-skill rehearsal.
+- [x] Code a deterministic local training experiment with validation-based checkpoint gates.
+- [x] Run an independent final test on untrained question wordings.
+- [x] Record **negative** transfer outcome; retain official V0.3 checkpoint.
+- [ ] Design truly diverse wording families and test on new unseen ones.
+- [ ] Compare adaptive teaching with fixed training at equal token/compute budget.
 
-- [x] Teach copying from the immediate prompt with disjoint training, validation and final-test strings.
-- [x] Achieve 89/90 exact-copy matches on unseen 2–4-character strings under a nine-letter alphabet.
-- [x] Retain old QA and language performance using validation-based regression gates.
-- [x] Verify via post-hoc audit that copying alone does not yet transfer to unfamiliar actor or action extraction.
-- [ ] Teach answer-span copying from short sentences with a new independent held-out evaluation.
-- [ ] Test additional alphabets, word lengths, random seeds and new syntactic forms.
-- [ ] Compare to a matched-compute baseline before arguing for teaching efficiency.
+## V0.4b — Fixed vs adaptive curriculum comparison (completed, not promoted)
+
+- [x] Use identical original V0.3 initialization, seed, steps, batch size and optimizer for both arms.
+- [x] Partition training, validation and final-test *question wordings* as well as source sentences.
+- [x] Record eligible denominators under the model's 64-byte context limit.
+- [x] Establish gains versus unmodified V0.3 on a narrow prompt-transfer test.
+- [x] Document that adaptive barely exceeds fixed teaching (14/45 vs 13/45); no superiority claim.
+- [ ] Improve transfer to new action-query wording; test more independent syntax.
+- [ ] Repeat trials on multiple training and data seeds without tuning against the final test set.
+
+## V0.5 — constrained copying prerequisite (experimental; no overall model promotion)
+
+- [x] Train a controlled copy primitive on disjoint 2–4-character strings from a shared nine-character alphabet.
+- [x] Preserve old QA and basic language validation with explicit regression gates.
+- [x] Achieve 89/90 exact matches on a previously untouched copying test set.
+- [x] Confirm through a post-hoc audit that copying alone does **not** fix novel actor/action extraction.
+- [ ] Teach supervised **span extraction** from short sentences while testing unseen content and new sentence structures.
+- [ ] Expand alphabet/length distribution, add several random seeds and independent frozen test sets.
+- [ ] Compare against matched-compute baseline and preserve the official V0.3 model until robust transfer is demonstrated.
 
 ## V0.6 — First unseen-span extraction experiment (research only)
 
-- [x] Train on synthetic sentences with words excluded from previous copying lessons.
+- [x] Train on synthetic sentences with words excluded from previous copy training.
 - [x] Improve exact match on withheld new actor/action strings from 0/90 to 48/90.
-- [x] Track previous QA/copy/language retention; save separate research weights.
-- [x] Run post-hoc syntax-shift tests and report failures honestly.
-- [ ] Teach varied syntactic structures using a fresh independent test set.
-- [ ] Compare multiple seeds and fixed-curriculum baselines at matched compute.
+- [x] Track legacy QA, copying and language loss; save a separate research checkpoint.
+- [x] Run post-hoc syntax-shift stress tests; record failure to transfer to changed structures.
+- [ ] Develop variable sentence structures using a fresh untouched test set before promotion.
+- [ ] Compare against matched-compute alternatives with multiple seeds.
 
+## V0.7 — Unseen sentence-structure transfer (completed; not promoted)
 
-## V0.7 — Unseen sentence-structure transfer (research only; not promoted)
-
-- [x] Disjoint lexical splits and separate training, validation, and final-test syntax.
-- [x] Retention-gated CPU training from V0.6 research weights.
-- [x] Held-out final-test evaluation only after checkpoint selection.
-- [x] Diagnose familiar-syntax lexical accuracy (277/384) versus withheld-syntax accuracy (2/192 on validation).
-- [x] Preserve V0.3 as official; V0.7 as experimental.
-- [ ] V0.8: study compositional grammar and novel combinations with new independent test sets.
-- [ ] Recheck effects of 64-byte context, multiple seeds, and matched-compute curricula.
+- [x] Separate new training, validation, and final-test syntax, plus disjoint actor/action words.
+- [x] Train from V0.6 research weights while protecting old QA, copying and language performance.
+- [x] Run final withheld structural transfer evaluation once after selecting the checkpoint.
+- [x] Diagnose sharp gap between lexical transfer on trained syntax (277/384) and novel syntax (2/192 validation).
+- [x] Preserve V0.7 checkpoint as research-only and keep official V0.3 unchanged.
+- [ ] V0.8: examine compositional syntax training versus held-out combinations, with new independent test sets.
+- [ ] Assess context-window limitations and multiple-seed stability.
 
 ## V0.8 — Recombining familiar components (research milestone; not promoted)
 
@@ -93,13 +116,13 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [ ] V0.11: independently investigate structural-validation difficulty and robust complete-sentence checkpoint selection on new splits.
 - [ ] Verify multi-seed generalization beyond restricted synthetic grammar before model promotion or increasing size.
 
-## V0.11b — Fresh-format reliability audit (complete)
+## V0.11b — Frozen novel-format audit (complete)
 
-- [x] Freeze novel format families, lexical splits and worst-family scoring before inference.
-- [x] Evaluate two V0.10 research seed pairs (ordinary/contrastive) with counterfactually reversed two-event sentences.
-- [x] Diagnose zero final four-of-four success and concentration of validation accuracy in one connective format.
-- [x] Preserve official V0.3 and existing Library recovery archives; no redundant checkpoint packaging.
-- [ ] Next: design new, untouched, pre-registered training and evaluation families with a meaningful family-floor objective and prior-skill retention checks.
+- [x] Freeze new structural families, lexical exclusions and whole-sentence scoring **before** inference.
+- [x] Evaluate four existing research checkpoints on a one-time, balanced, counterfactually reversed independent benchmark.
+- [x] Diagnose residual validation easy-format concentration and zero complete-sentence success on fresh finals.
+- [x] Preserve weights and official V0.3; no new full-history archive.
+- [ ] V0.12: design new preregistered data and family-based lesson selection, then compare matched baselines on untouched final sets.
 
 ## V0.12 — Matched-content structural diversity (completed research; not promoted)
 
@@ -118,3 +141,13 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Detect a second gate weakness: aggregate old-order retention can conceal 27–29 percentage-point losses in first-actor accuracy.
 - [x] Add a per-role regression audit; no checkpoint or GPU promotion.
 - [ ] V0.14: strictly independent fresh training/validation/final split, balanced replay, **per-skill** old-order gates, matched compute and an untouched final test.
+
+## V0.14 — Strict per-role retention pilot (research closed; failed go/no-go gate)
+
+- [x] Freeze previously unseen five-letter lexemes and new structural families before training.
+- [x] Compare equal-budget balanced replay against first-actor-tilted replay, controlling all new training examples.
+- [x] Add opt-in per-role checkpoint retention gate while retaining historical V0.12 defaults.
+- [x] End pilot without accessing the independent final split if neither arm retains earlier skills.
+- [x] Document rejected candidates and full diagnostic evidence; do not promote or save new weights.
+- [ ] Next: investigate **grammar-action gradient interference** with low-cost paired training-only probes before selecting a new curriculum.
+- [ ] Freeze an entirely new independent test only after a viable retention strategy has been justified. Do not use already-exposed V0.14 validation for a new promotion claim.

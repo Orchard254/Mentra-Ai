@@ -190,3 +190,10 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Document zero qualifying checkpoints and old grammar/order regression; preserve V0.3 stable release and Library weights.
 - [ ] Diagnose which **training-only rehearsal proportions and learning rates** protect individual old QA, grammar and order roles without a measurable loss in new-task validation progress.
 - [ ] Require repeatable retained-skill gains and balanced four-role correctness across validation families **before** investing in more independent structural final tests, higher model capacity or GPUs.
+
+## After V0.20 — validate the learning-rate discovery without leaking tests
+
+- V0.20 completed: a lower learning rate (0.00010) improved tiny in-sample learning and preserved historical retention across two optimizer seeds. This **does not** establish generalization.
+- Freeze genuinely new structural validation/final examples and distinct semantic recombinations **before** using the reduced-rate policy to select any candidate checkpoint.
+- Keep old-role individual regressions, copying and language-loss gates. Test the fixed learning-rate hypothesis at a bounded equal-update budget; refrain from sweeping settings on exposed V0.19 data.
+- Save and publish model weights only if independent structural transfer and earlier-skill retention both improve reproducibly. Official V0.3 unchanged.

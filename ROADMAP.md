@@ -70,3 +70,14 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Preserve V0.3 as official and V0.8 research weights separately; publish limitations and 57 passing local tests.
 - [ ] V0.9: investigate genuinely novel structural *components*, rather than combinations of already-seen ones.
 - [ ] Test more independent seeds, longer contexts and a larger output alphabet before broader capability claims.
+
+## V0.9 — Two-event conditional selection (completed research; no promotion)
+
+- [x] Add an independent test of a new first/last selection operation requiring four distinct answers per sentence.
+- [x] Use two-event order swaps, disjoint vocabularies, and independent withheld surface formats.
+- [x] Compare one fixed format vs three varied formats with equal training updates and retention gates.
+- [x] Detect forgetting in an exploratory pilot, add V0.8 **training-only** grammar rehearsal, run two corrected seeds.
+- [x] Measure both individual question accuracy and the stricter all-four-correct metric; **only 1/192 complete sentences passed**.
+- [x] Preserve stable V0.3 and research checkpoints separately; document negative result.
+- [ ] Next controlled experiment: contrastive order-swapped teaching, balanced weak-skill allocation, and all-four-correct checkpoint criterion, evaluated on fresh untouched data.
+- [ ] Test distinct alphabets/longer inputs and compare against a simple positional rule baseline before interpreting any gains as reasoning.

@@ -1,0 +1,269 @@
+{
+  "version": "mentra-v0.25-semantic-factor-pairing-exploratory-v1",
+  "source_checkpoint": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "code_sha256": "4b3727a9b851f91bf692a3d422e854c1cf13da8beb57666193ec110ca93523ea",
+  "seeds": [
+    2501,
+    2502
+  ],
+  "steps_per_arm": 160,
+  "batch_size": 16,
+  "lr": 0.0001,
+  "cpu_threads": 2,
+  "optimizer": "AdamW",
+  "clip_norm": 1.0,
+  "actors": [
+    "nava",
+    "teli",
+    "bomo",
+    "sika",
+    "rupi",
+    "dase"
+  ],
+  "verbs": [
+    "hit",
+    "cut",
+    "hurt"
+  ],
+  "training_semantics": [
+    [
+      "teli",
+      "bomo",
+      "hit"
+    ],
+    [
+      "bomo",
+      "teli",
+      "hit"
+    ],
+    [
+      "nava",
+      "teli",
+      "hurt"
+    ],
+    [
+      "teli",
+      "nava",
+      "hurt"
+    ],
+    [
+      "nava",
+      "sika",
+      "hit"
+    ],
+    [
+      "sika",
+      "nava",
+      "hit"
+    ],
+    [
+      "rupi",
+      "dase",
+      "hit"
+    ],
+    [
+      "dase",
+      "rupi",
+      "hit"
+    ],
+    [
+      "teli",
+      "dase",
+      "hurt"
+    ],
+    [
+      "dase",
+      "teli",
+      "hurt"
+    ],
+    [
+      "teli",
+      "bomo",
+      "hurt"
+    ],
+    [
+      "bomo",
+      "teli",
+      "hurt"
+    ],
+    [
+      "bomo",
+      "sika",
+      "cut"
+    ],
+    [
+      "sika",
+      "bomo",
+      "cut"
+    ],
+    [
+      "rupi",
+      "dase",
+      "hurt"
+    ],
+    [
+      "dase",
+      "rupi",
+      "hurt"
+    ]
+  ],
+  "heldout_semantics": [
+    [
+      "teli",
+      "sika",
+      "hit"
+    ],
+    [
+      "sika",
+      "teli",
+      "hit"
+    ],
+    [
+      "teli",
+      "sika",
+      "cut"
+    ],
+    [
+      "sika",
+      "teli",
+      "cut"
+    ],
+    [
+      "teli",
+      "bomo",
+      "cut"
+    ],
+    [
+      "bomo",
+      "teli",
+      "cut"
+    ],
+    [
+      "nava",
+      "dase",
+      "hit"
+    ],
+    [
+      "dase",
+      "nava",
+      "hit"
+    ],
+    [
+      "sika",
+      "dase",
+      "hit"
+    ],
+    [
+      "dase",
+      "sika",
+      "hit"
+    ],
+    [
+      "nava",
+      "teli",
+      "cut"
+    ],
+    [
+      "teli",
+      "nava",
+      "cut"
+    ],
+    [
+      "sika",
+      "dase",
+      "hurt"
+    ],
+    [
+      "dase",
+      "sika",
+      "hurt"
+    ],
+    [
+      "nava",
+      "sika",
+      "cut"
+    ],
+    [
+      "sika",
+      "nava",
+      "cut"
+    ],
+    [
+      "nava",
+      "teli",
+      "hit"
+    ],
+    [
+      "teli",
+      "nava",
+      "hit"
+    ],
+    [
+      "bomo",
+      "dase",
+      "cut"
+    ],
+    [
+      "dase",
+      "bomo",
+      "cut"
+    ],
+    [
+      "teli",
+      "dase",
+      "cut"
+    ],
+    [
+      "dase",
+      "teli",
+      "cut"
+    ],
+    [
+      "nava",
+      "rupi",
+      "hurt"
+    ],
+    [
+      "rupi",
+      "nava",
+      "hurt"
+    ]
+  ],
+  "training_forms": [
+    "active_positive",
+    "passive_positive",
+    "active_negative"
+  ],
+  "evaluation_forms": [
+    "active_positive",
+    "passive_positive",
+    "active_negative",
+    "passive_negative"
+  ],
+  "target_roles": [
+    "agent",
+    "patient",
+    "action",
+    "negated"
+  ],
+  "source_semantic_independence": "New synthetic actors/verbs; all test combinations disjoint including reversed events",
+  "teacher_difference": "same training QA row multiset; paired counterfactual formats vs global shuffle",
+  "paired_schedule_sha256": {
+    "2501": "197373b8dcdc63efa15bfeb8e519d3d445fde3b43c787ea56dd9cc6560f67c93",
+    "2502": "ef7a60876e14556444010508730e036ccdcbb9889ee84d42321be5a6752fb8b7"
+  },
+  "shuffled_schedule_sha256": {
+    "2501": "86d607ea04b117719d0b8bf0409e3fd28344d13430b2f94426596c2f41604333",
+    "2502": "78b820420975362b8c89fd1be386efad4b0ba30cd021e49f557db0187c87666b"
+  },
+  "training_replay": "15 new, 2 prior-order, 2 original QA, 1 copy per 20 updates; same replay samples at identical steps",
+  "eval_rule": "At only step 0 and 160, score train and heldout semantics in 4 forms; complete all-four and per-role. Passive negative withheld from all new-task training.",
+  "interpretation": "exploratory matched-exposure curriculum-order diagnostic, not full independent semantics or model release",
+  "no_checkpoint_selection": true,
+  "no_final_test": true,
+  "no_model_weights_saved": true,
+  "no_promotion": true,
+  "retention_limit": "small old-order/QA/copy sentinels do not replace full previous-role gates",
+  "protocol_sha256": "57d255a66635f0af10ea674cac0cc42a8553714aa286bca2ae8ccbc5b8c36714"
+}

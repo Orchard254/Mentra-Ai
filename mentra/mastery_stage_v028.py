@@ -24,7 +24,7 @@ from .syntax_curriculum import batched_answers
 from .teach import qa_batch
 from .tokenizer import ByteTokenizer
 
-VERSION='mentra-v0.28-agent-single-pattern-mastery-v1'
+VERSION='mentra-v0.28b-agent-single-pattern-mastery-v1'
 NAMES=('kavi','lenu','mari','peto','sula','tobi')
 OOD_NAMES=('zemi','qalu')
 VERBS=('hit','cut','hurt')
@@ -143,6 +143,8 @@ def score(model,token,events):
 
 def sentinel_numbers(x):
     def fraction(s):
+        if isinstance(s, int):
+            return s, 12  # Historical copy sentinel scores 12 fixed items.
         a,b=s.split('/')
         return int(a),int(b)
     return {**{f'order.{k}':fraction(v) for k,v in x['order'].items()},

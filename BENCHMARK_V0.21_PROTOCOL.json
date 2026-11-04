@@ -1,0 +1,140 @@
+{
+  "version": "mentra-v0.21-fresh-structure-matched-learning-rate-v1",
+  "code_sha256": "127216ff23b2efc88df4429b0888ff41a514b570e2f6d62c7a4d09a128209fbf",
+  "training_module_sha256": "8cfb65d3e30ccbd95c501ce6f26939a2c6707741dc02b421f40273ee4ace879d",
+  "source_checkpoint": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "seeds": [
+    2120,
+    2121
+  ],
+  "learning_rates": {
+    "original": 0.00035,
+    "reduced": 0.0001
+  },
+  "training_formats": [
+    "{a1}:{b1}; {a2}:{b2}.",
+    "{a1}/{b1} > {a2}/{b2}.",
+    "A:{a1} {b1}; B:{a2} {b2}.",
+    "{a1} {b1}; next {a2} {b2}."
+  ],
+  "validation_formats": [
+    "{a1}:{b1} > {a2}:{b2}.",
+    "A:{a1}/{b1}; B:{a2}/{b2}."
+  ],
+  "independent_final_formats": [
+    "{a1}/{b1}; next {a2}/{b2}.",
+    "A:{a1}:{b1}; B:{a2}:{b2}."
+  ],
+  "train_semantic_pairs": [
+    [
+      "abcde",
+      "bcdef",
+      "efghi",
+      "fghia"
+    ],
+    [
+      "cdefg",
+      "defgh",
+      "ghiab",
+      "hiabc"
+    ]
+  ],
+  "validation_semantic_pairs": [
+    [
+      "cdefg",
+      "defgh",
+      "hiabc",
+      "fghia"
+    ],
+    [
+      "abcde",
+      "cdefg",
+      "hiabc",
+      "efghi"
+    ],
+    [
+      "defgh",
+      "bcdef",
+      "efghi",
+      "hiabc"
+    ],
+    [
+      "cdefg",
+      "abcde",
+      "fghia",
+      "ghiab"
+    ]
+  ],
+  "independent_final_semantic_pairs": [
+    [
+      "bcdef",
+      "defgh",
+      "ghiab",
+      "fghia"
+    ],
+    [
+      "defgh",
+      "abcde",
+      "hiabc",
+      "ghiab"
+    ],
+    [
+      "cdefg",
+      "bcdef",
+      "efghi",
+      "fghia"
+    ],
+    [
+      "defgh",
+      "abcde",
+      "fghia",
+      "efghi"
+    ]
+  ],
+  "training_sentences": 16,
+  "validation_novel_sentences": 24,
+  "independent_final_novel_sentences": 24,
+  "optimizer": "AdamW",
+  "gradient_clip": 1.0,
+  "batch_size": 16,
+  "steps": 120,
+  "checkpoints": [
+    40,
+    80,
+    120
+  ],
+  "cpu_threads": 2,
+  "matched_semantic_and_replay_schedule": {
+    "2120": {
+      "new": 72,
+      "replay": 48,
+      "sha256": "35dbcac2151d2bff56a81530492af8433a80f48ab3107130022ed0ef796738ce"
+    },
+    "2121": {
+      "new": 72,
+      "replay": 48,
+      "sha256": "a77fb9cf556a6b68af8676aa61646369d620e9274689376520f402b9fccca4c4"
+    }
+  },
+  "comparison": "Identical initial model, exact QA minibatches, old-skill rehearsal, step count, RNG, optimizer and clip; change learning rate only.",
+  "old_skill_criteria": {
+    "qa_max_drop": 0.1,
+    "grammar_max_drop": 0.2,
+    "order_max_drop": 0.15,
+    "copy_max_drop": 0.1,
+    "language_loss_max_increase": 0.15
+  },
+  "selection": "Retention gates first; require >=2/16 recombined novel complete and >=1 per each novel validation form; rank by novel complete, weakest form, seen-novel complete, recombined-familiar. Keep step0 if gate fails.",
+  "final_rule": "Score independent final only once, after every arm/seed selection, if any candidate satisfies all selection gates; otherwise do not evaluate final. Never use it for tuning.",
+  "release_rule": "Even if final is opened, do not promote V0.3 or save weights: require independently replicated new-format final improvement plus role retention in a subsequent preregistered study.",
+  "historical_data": "V0.19 final left sealed; previous V0.18/V0.19 validation formats excluded.",
+  "no_weights_saved": true,
+  "no_official_promotion": true,
+  "limitations": [
+    "Synthetic known five-letter words and four correlated training sentences.",
+    "One V0.10 starting checkpoint across two optimizer seeds.",
+    "Training/final format differ in length and punctuation."
+  ],
+  "protocol_sha256": "dcc1e23ea8623b78b94c2b6ebaf6cd5c7736746ec7a52cc0a3a3978b67abadbd"
+}

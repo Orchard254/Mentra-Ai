@@ -197,3 +197,12 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - Freeze genuinely new structural validation/final examples and distinct semantic recombinations **before** using the reduced-rate policy to select any candidate checkpoint.
 - Keep old-role individual regressions, copying and language-loss gates. Test the fixed learning-rate hypothesis at a bounded equal-update budget; refrain from sweeping settings on exposed V0.19 data.
 - Save and publish model weights only if independent structural transfer and earlier-skill retention both improve reproducibly. Official V0.3 unchanged.
+
+## After V0.21 — understand the format-transfer boundary before scaling
+
+- [x] Freeze unseen validation/final format combinations and fresh known-word pair splits before training.
+- [x] Compare the old and reduced learning rates at equal minibatches and two seeds with role-specific retention.
+- [x] Observe **8/8** correct in one unseen composed format but **0/8** in another, even at retention-safe checkpoints.
+- [x] Apply the preregistered **each-format** readiness gate; no checkpoint selected, V0.21 final remains sealed, and official V0.3 remains unchanged.
+- [ ] Diagnose which delimiter and label interactions are missing using **training-only ablations**, without tuning on the exposed V0.21 validation templates.
+- [ ] Design genuinely new structural families and new source initializations for independent replication before adding training compute or publishing upgraded weights.

@@ -103,3 +103,15 @@ The V0.9 model binaries and machine reports remain outside Git in a checksum-ver
 ## V0.10 research: grouped first/last contrastive lessons (not promoted)
 
 Two corrected CPU runs comparing ordinary single-skill training to gradual contrastive minibatches both favored contrastive teaching on fully-correct *two-event sentences*, but with only small absolute gains: **26/96 vs 22/96** (seed 1012) and **11/96 vs 8/96** (seed 1013). All four original roles must be correct for one sentence to count. **Three of four selected checkpoints scored zero complete sentences** on validation, and one ordinary checkpoint scored 1/96; the two contrastive checkpoints were selected on secondary worst-role accuracy, not complete-sentence success. The result is not yet convincing mastery. The unchanged official student remains V0.3; the V0.10 models are research-only. See `RESULTS_V0.10.md` for the exact controls, exploratory failures, retention checks and reproduction commands. Source checkpoints and V0.10 weights require the external artifact archive.
+
+## Efficient experiment orchestration
+
+A lightweight CLI wraps the existing teacher-authored experiments without changing their training algorithms. It logs wall-clock run time and checkpoint provenance, refuses to overwrite earlier outputs, and creates checksummed **incremental artifact archives** rather than re-uploading the entire model lineage.
+
+```bash
+python -m mentra.workflow inventory
+python -m pytest -q tests/test_workflow.py
+python -m mentra.workflow --help
+```
+
+See [WORKFLOW.md](WORKFLOW.md) for recorded-run, artifact-bundling and recovery commands. The `V0.10` historical full-lineage archive is our verified cold backup; source and validation remain under version control. The workflow CLI does not automatically train, merge, upload or promote model weights.

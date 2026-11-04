@@ -34,7 +34,7 @@ Added `mentra/rehearsal_policy.py` with two policies:
 
 Both policies use **exactly 160 training updates per seed**, batch 16, LR 0.00012, V0.12 *training-only* synthetic data, the same format-diverse curriculum, optimizer, initialization and random seed. The **only experimental treatment** is which old-skill label gets rehearsed at preassigned replay steps; counts per category and sampling schedule remain unchanged. Results use previously exposed V0.12 validation and old-skill validation for debugging. **No V0.12 final test was consulted** and no new final test was performed. This cannot support fresh generalization claims.
 
-Main machine report: `reports/rehearsal_v0.13_diagnostic.json` (SHA-256 `e898969ed952afe98d38464532e7498e01f53d91624880150420cb932dda652e`); post-hoc role gate: `reports/rehearsal_v0.13_role_gate_audit.json`. Machine reports are stored locally and can be regenerated from original V0.10 checkpoints; no new trained weights are distributed.
+Main machine report: `benchmarks/v0.13_rehearsal_diagnostic.json` (SHA-256 `e898969ed952afe98d38464532e7498e01f53d91624880150420cb932dda652e`); post-hoc role gate: `benchmarks/v0.13_role_gate_audit.json`. Machine reports are stored locally and can be regenerated from original V0.10 checkpoints; no new trained weights are distributed.
 
 ## 4. Paired diagnostic results
 

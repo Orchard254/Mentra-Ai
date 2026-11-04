@@ -59,3 +59,14 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Preserve V0.3 as official; V0.7 as experimental.
 - [ ] V0.8: study compositional grammar and novel combinations with new independent test sets.
 - [ ] Recheck effects of 64-byte context, multiple seeds, and matched-compute curricula.
+
+## V0.8 — Recombining familiar components (research milestone; not promoted)
+
+- [x] Design independent whole-combination splits for prefixes, role frames and suffixes; guarantee every atomic component appears in training.
+- [x] Exclude prior V0.5–V0.7 lexemes and previously exposed full templates from held-out evaluation.
+- [x] Compare four-template control with 26-template component-diverse training at matched optimization-step budgets.
+- [x] Run corrected two-seed CPU experiments (808 and 809), with honest denominators and regression gates.
+- [x] Verify combined retained QA at 24/24 and copying at 89/90 in both selected component-diverse checkpoints.
+- [x] Preserve V0.3 as official and V0.8 research weights separately; publish limitations and 57 passing local tests.
+- [ ] V0.9: investigate genuinely novel structural *components*, rather than combinations of already-seen ones.
+- [ ] Test more independent seeds, longer contexts and a larger output alphabet before broader capability claims.

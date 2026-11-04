@@ -197,5 +197,89 @@
       "Same prior mastered copying, historical Who/Action and language behavior must remain stable"
     ],
     "claim_limit": "A verified rationale contract demonstrates answer consistency and data-grounded support, not literal access to hidden neural thought or proof of causal reasoning."
-  }
+  },
+  "latest_rule_evaluation": {
+    "version": "V0.41",
+    "status": "COMPLETE_AWAITING_OWNER_ADJUDICATION",
+    "evaluation_only": true,
+    "protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
+    "code": "mentra/forward_transfer_v041.py",
+    "summary": "benchmarks/v0.41_compact_summary.json",
+    "existing_repeat_baseline_V040": {
+      "examples_mean": 1100,
+      "population_sd": 200,
+      "short_length_6_errors": "12/170"
+    },
+    "repeat_no_offset_V041": {
+      "threshold_examples": [
+        750,
+        750,
+        750,
+        1000,
+        1000
+      ],
+      "offset_arm_examples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1250
+      ],
+      "pooled_memorizer": "261/3400; gate pass",
+      "T1xT2_offset_mean": 0.9882352941176471,
+      "T1xT2_nooffset_mean": 0.9740484429065744
+    },
+    "cycle3_transfer": {
+      "seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "evaluation_grid": 250,
+      "scratch_examples_to_threshold": [
+        null,
+        3250,
+        4750,
+        null,
+        6250
+      ],
+      "repeat_pretraining_examples": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1250
+      ],
+      "repeat_then_cycle3_examples_to_threshold": [
+        19250,
+        null,
+        null,
+        19750,
+        null
+      ],
+      "constant_pretraining_examples": [
+        250,
+        250,
+        250,
+        250,
+        250
+      ],
+      "constant_then_cycle3_examples_to_threshold": [
+        null,
+        5000,
+        null,
+        null,
+        null
+      ],
+      "null_means_censored_after_20000_cycle3_examples": true,
+      "pooled_memorizer": "2446/29700; gate pass",
+      "paired_B_faster_than_A": 2,
+      "preregistered_transfer_criterion_met": false,
+      "mean_SD_condition_unidentifiable_due_to_censoring": true
+    },
+    "restrictions": "No replay, successor, T3, composite repairs or frozen checkpoint work performed; no existing checkpoint modified; no new checkpoints saved."
+  },
+  "evaluation_hold": "Owner to adjudicate V0.41 before any additional training or curriculum runs."
 }

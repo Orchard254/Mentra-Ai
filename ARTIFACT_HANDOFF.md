@@ -1,0 +1,43 @@
+# Mentra checkpoint and report handoff
+
+**Important:** A fresh GitHub clone has the training code and Markdown research summaries, but **does not** contain model checkpoint binaries or original experiment JSON reports.
+
+The repository's `.gitignore` excludes `checkpoints/`, `reports/`, `*.pt`, and generated data. These files were saved outside Git as experiment artifacts.
+
+## Required files for training continuation
+
+| Research version | Weights | Original JSON report | Status |
+|---|---|---|---|
+| V0.3 | `checkpoints/mentra-v0.3.pt` | `reports/qa_v0.3.json` | **Official general-student baseline** |
+| V0.5 | `checkpoints/mentra-v0.5-copy.pt` | `reports/copy_v0.5.json` | Copying-specialist experiment |
+| V0.6 | `checkpoints/mentra-v0.6-span.pt` | `reports/span_v0.6.json` | Unseen-span extraction experiment |
+
+The **model checkpoints still exist** in the project's original artifact bundle, named `mentra-checkpoints-reports-handoff.zip` in the owner's ChatGPT handoff. The bundle also includes V0.1 and V0.2 lineage checkpoints, generated V0.2 text splits, and SHA-256 checksums. **This file is not hosted in GitHub.** The owner or authorized coding agent must provide/download the ZIP separately and unpack it into the repository root.
+
+## Restore onto a newly cloned repository
+
+```bash
+# Inside the cloned Orchard254/Mentra-Ai repository:
+unzip -o /path/to/mentra-checkpoints-reports-handoff.zip
+python -m pip install -r requirements.txt
+python -m pytest -q
+python -m mentra.generate --checkpoint checkpoints/mentra-v0.3.pt --prompt 'The farmer' --tokens 50
+```
+
+Verify SHA-256 checksums against the `SHA256SUMS` file in the ZIP. Then the agent may inspect the JSON reports and run further training from a chosen source checkpoint. Checkpoint loading must use trusted files and `torch.load(..., map_location='cpu', weights_only=True)`.
+
+### Primary checkpoint hashes (SHA-256)
+
+- `mentra-v0.3.pt`: `a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f`
+- `mentra-v0.5-copy.pt`: `536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672`
+- `mentra-v0.6-span.pt`: `e06ae68826655f1a552f8c590e7885e3dba67af272a6b623861adcc9e6f549f4`
+
+## Can an agent proceed without the bundle?
+
+**Yes, for coding, testing, architecture review, or training from random initialization.** The project has commands for recreating earlier milestones in `README.md` and the module CLIs.
+
+**No, not for resuming the exact previously trained weights.** It would have to regenerate the full checkpoint lineage or obtain the original binary weights. Re-running training may produce different outcomes due to hardware and framework versions.
+
+Do not silently substitute newly trained weights for the original checkpoint while claiming previously reported results are reproduced. Preserve the official V0.3 checkpoint; new models should use distinct output filenames.
+
+For long-term agent operation, publish checksummed checkpoint bundles to an access-controlled artifact store or GitHub Release instead of committing repeatedly changing binary weights into normal Git history.

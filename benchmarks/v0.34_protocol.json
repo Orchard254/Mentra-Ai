@@ -1,0 +1,68 @@
+{
+  "version": "mentra-v0.34-copy-prerequisite-actor-v1",
+  "code_sha256": "4e06a4854d4e20ca4282ab1335c91a0809c3136348492d0cb290cabaf5c620fc",
+  "sources": {
+    "official_v03": {
+      "path": "checkpoints/mentra-v0.3.pt",
+      "sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f"
+    },
+    "copy_v05": {
+      "path": "checkpoints/mentra-v0.5-copy.pt",
+      "sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672"
+    }
+  },
+  "seeds": [
+    3401,
+    3402
+  ],
+  "steps_per_run": 600,
+  "checkpoints": [
+    200,
+    400,
+    600
+  ],
+  "optimizer": "AdamW",
+  "learning_rate": 0.00035,
+  "batch_size": 16,
+  "clip_norm": 1.0,
+  "cpu_threads": 2,
+  "train_names_sha256": "7fde1b716919ac18e68b6cffae8c8fc5849f4d673c70f6fb6b0c3732dcb2d6c8",
+  "validation_names_sha256": "c1a6b724dd301a075c835a63e7bd2e4f9be70edb5e74459ae290e5720420110f",
+  "sealed_final_names_sha256": "3fb9e010672dd4b0dfdb660c0daf217265427620f6f80b7445761497cd11b276",
+  "train_templates": [
+    "{actor} {action}.",
+    "Today {actor} {action}."
+  ],
+  "validation_templates": [
+    "{actor} {action}.",
+    "At home, {actor} {action}."
+  ],
+  "sealed_final_templates": [
+    "{actor} {action}.",
+    "By the pond, {actor} {action}."
+  ],
+  "schedule_sha256": {
+    "3401": "1097375a8430f21f4828b38b846dd1e3b8bb8715fdbe797fa165fefb770473ae",
+    "3402": "fbd81879bf3c945ff79e6601f9075544da595450acc9dc24d3611a22e1064ce9"
+  },
+  "language_train_sha256": "2cb54b15848b76edcac5fb6063a524c1f85e81b183722b585db7edd5f32863da",
+  "language_val_sha256": "63a1eb49ed76cdbe4793eb01e64fd0df2bb2f38d40182cc9727e7e57d7d2d60e",
+  "retention": "12 old Who and 12 Action; 24 heldout copy strings; 16 windows older language loss",
+  "selection_gate": {
+    "min_validation_exact_per_36_each_format": 29,
+    "old_who_min_of_12": 11,
+    "old_action_min_of_12": 11,
+    "max_language_loss_increase": 0.15,
+    "copy_v05_min_retained_of_24": 21,
+    "both_optimizer_seeds_required": true
+  },
+  "final_gate": {
+    "min_exact_per_36_each_format": 29,
+    "both_optimizer_seeds_required": true
+  },
+  "sealed_final_rule": "For a source, score only once after both optimizer seeds qualify; use first eligible step; never tune on opened final.",
+  "interpretation": "This compares different historically trained source checkpoints, NOT a controlled causal effect of copying; results stay research-only.",
+  "limit": "Four-character names restricted to nine-character alphabet; known action phrases; two correlated optimization seeds per source; historical QA/copy validation exposed.",
+  "no_official_promotion": true,
+  "protocol_sha256": "26e9b52ab7c10412aabdb8525efa35b908563a1daf4382c0b8c5af6336e54065"
+}

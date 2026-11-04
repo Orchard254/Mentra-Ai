@@ -16,11 +16,13 @@ def test_no_lexical_leak():
     assert {example(x).sentence for x in tr}.isdisjoint({example(x).sentence for x in val})
 
 def test_no_false_mastery_on_retention_loss():
-    b={'order':{'agent':'8/8'},'qa':{'action':'7/8'},'copy':'12/12'}
+    b={'order':{'agent':'8/8'},'qa':{'action':'7/8'},'copy':12}
     a=copy.deepcopy(b);a['qa']['action']='5/8'
     assert not retained(b,a)
     a['qa']['action']='6/8'
     assert retained(b,a)
+    assert retained(b,dict(a,copy=11))
+    assert not retained(b,dict(a,copy=10))
 
 def test_protocol_fails_on_mutation():
     p=protocol()

@@ -1,0 +1,364 @@
+{
+  "version": "mentra-v0.35-marked-span-prerequisite-v1",
+  "protocol_sha256": "b3d1e591a903d84195de397240ba83b29f0f5c91c6fdc99886e5df2643edda0c",
+  "source_sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
+  "baseline": {
+    "validation": {
+      "frame1_a": {
+        "correct": 0,
+        "total": 32
+      },
+      "frame1_b": {
+        "correct": 0,
+        "total": 32
+      },
+      "frame1_c": {
+        "correct": 0,
+        "total": 32
+      },
+      "frame2_a": {
+        "correct": 0,
+        "total": 32
+      },
+      "frame2_b": {
+        "correct": 0,
+        "total": 32
+      },
+      "frame2_c": {
+        "correct": 0,
+        "total": 32
+      }
+    },
+    "retention": {
+      "who": {
+        "correct": 0,
+        "total": 12
+      },
+      "action": {
+        "correct": 0,
+        "total": 12
+      },
+      "copy": {
+        "correct": 24,
+        "total": 24
+      },
+      "language": {
+        "loss": 0.26295,
+        "next_byte_accuracy": 0.89746,
+        "evaluated_tokens": 1024
+      }
+    }
+  },
+  "seeds": {
+    "3501": [
+      {
+        "step": 200,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 2,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 1,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 23,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.27674,
+            "next_byte_accuracy": 0.89551,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.276978
+      },
+      {
+        "step": 400,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 1,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 4,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 0,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.27473,
+            "next_byte_accuracy": 0.89648,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.27193
+      },
+      {
+        "step": 600,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 7,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 0,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.28492,
+            "next_byte_accuracy": 0.90137,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.265137
+      }
+    ],
+    "3502": [
+      {
+        "step": 200,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 1,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 1,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 0,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.278,
+            "next_byte_accuracy": 0.89453,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.291714
+      },
+      {
+        "step": 400,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 1,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 0,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 22,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.25169,
+            "next_byte_accuracy": 0.90625,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.255832
+      },
+      {
+        "step": 600,
+        "validation": {
+          "frame1_a": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_b": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame1_c": {
+            "correct": 0,
+            "total": 32
+          },
+          "frame2_a": {
+            "correct": 5,
+            "total": 32
+          },
+          "frame2_b": {
+            "correct": 14,
+            "total": 32
+          },
+          "frame2_c": {
+            "correct": 4,
+            "total": 32
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 0,
+            "total": 12
+          },
+          "action": {
+            "correct": 0,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "language": {
+            "loss": 0.24394,
+            "next_byte_accuracy": 0.91504,
+            "evaluated_tokens": 1024
+          }
+        },
+        "gate_pass": false,
+        "training_loss": 0.230445
+      }
+    ]
+  },
+  "validation_gate_all_seeds_pass": false,
+  "independent_final_scored": false,
+  "final": null,
+  "qualified_checkpoints": [],
+  "mastery_criteria_passed": false,
+  "official_v03_unchanged": true
+}

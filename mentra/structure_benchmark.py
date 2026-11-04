@@ -154,7 +154,7 @@ def protocol(n_pairs: int = 24) -> dict:
 
 def verify_protocol(payload: dict) -> None:
     expected = protocol(payload.get("pairs_per_seed", 0))
-    if payload != expected:
+    if hash_json(payload) != hash_json(expected):
         raise ValueError("Protocol differs from the frozen, reproducible specification")
     if payload.get("protocol_sha256") != hash_json({k:v for k,v in payload.items() if k != "protocol_sha256"}):
         raise ValueError("Protocol digest mismatch")

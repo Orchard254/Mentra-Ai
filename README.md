@@ -2,16 +2,16 @@
 
 Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
-## Current status: V0.3 official model; research experiments through V0.7
+## Current status: V0.3 official model; V0.7 research checkpoint (not promoted)
 
 - 254,592-parameter original decoder-only Transformer with UTF-8 byte tokenization.
-- V0.1: working train/generate/checkpoint pipeline.
+- V0.1: a working train/generate/checkpoint pipeline.
 - V0.2: simple sentence generation on a controlled grammar (~90.7% held-out next-byte accuracy; not general English).
-- **V0.3:** a local diagnostic teacher selects a weak skill, supplies verified training-only examples, supervises weight updates, and checks retention before selecting a checkpoint.
+- **V0.3:** a local diagnostic teacher selects a weak skill, generates *verified training-only* lesson examples, supervises actual weight updates, and tests retention before selecting a checkpoint.
 - V0.3 student answers `Who?` and `Action?` correctly on **12/12 and 11/12** held-out examples respectively (restricted grammar; tiny test).
-- **50 automated tests** pass in the local V0.7 research workspace.
+- **20 automated tests** currently pass.
 
-**Important:** The demonstrated teacher is deterministic, not a larger LLM. An optional Chat Completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
+**Important:** The primary demonstrated teacher is a deterministic controller, not a larger LLM. The optional chat-completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
 
 ## Quick start
 
@@ -24,7 +24,7 @@ python -m pytest -q
 # Recreate V0.1 foundational weights.
 python -m mentra.train --preset micro --steps 20 --data data/foundation.txt --output checkpoints/mentra-v0.1.pt
 
-# Recreate V0.2.
+# Recreate the V0.2 student.
 python -m mentra.experiment --preset micro --init-from checkpoints/mentra-v0.1.pt --steps 700 --batch-size 24 --lr 0.001 --eval-every 100 --windows 80 --output checkpoints/mentra-v0.2.pt --report reports/language_v0.2.json
 
 # Train V0.3 with teacher-selected lessons, preserving earlier skills.
@@ -34,11 +34,11 @@ python -m mentra.teach --teacher local --cycles 5 --steps-per-cycle 120 --batch-
 python -m mentra.generate --checkpoint checkpoints/mentra-v0.3.pt --prompt 'The farmer' --tokens 100
 ```
 
-The V0.3 report logs lessons, validation accuracy, accepted/rejected checkpoints, independent final results, and language retention.
+`mentra.teach` defaults to **local** deterministic teaching, with no external API requests. The generated report logs each lesson, pre/post validation accuracy, accepted/rejected checkpoints, and final held-out results.
 
 ### Optional larger-LLM lesson planner
 
-With an approved Chat Completions-compatible teacher API, provide credentials through the environment; never commit them:
+When an approved Chat Completions-compatible teacher API is available, provide credentials through the environment; do **not** put them in source control:
 
 ```bash
 export MENTRA_TEACHER_API_KEY='YOUR_API_KEY'
@@ -47,46 +47,61 @@ python -m mentra.teach --teacher chat-completions \
   --teacher-endpoint 'https://YOUR_PROVIDER/v1/chat/completions'
 ```
 
-This mode has mocked unit tests but **no live integration test**. It sends only aggregate skill validation metrics, never raw evaluation prompts or final test answers. The LLM chooses a bounded skill; training examples are locally generated and verified. Review provider terms, privacy and budget before enabling it.
+This mode has unit tests with mocked requests but **no live integration test**. Remote teacher requests contain only per-skill aggregate validation accuracy, never raw evaluation examples or held-out test answers. The remote model only chooses a bounded skill; lesson examples are built locally and checked. Review provider licensing, privacy, and pricing before enabling this mode.
 
 ## Research rules
 
 1. Celebrate incremental wins; never confuse training loss with intelligence.
-2. Keep final tests hidden from teacher decisions and checkpoint selection.
-3. Save source checkpoints, parameters, test settings and regression measurements.
+2. Keep independent final tests hidden from teacher decisions and checkpoint selection.
+3. Save source checkpoint, parameters, test settings and regression measurements.
 4. Prefer verified synthetic targets to blindly accepting teacher outputs.
-5. Compare against matched-compute baselines before claiming efficiency advantages.
+5. Compare against matched-compute baselines before claiming an efficiency advantage.
 6. The teacher participates in **training only**. Exported student weights run independently.
-7. Scale only when evidence justifies it.
+7. Scale the model only when measured progress justifies it.
 
-See `RESULTS_V0.2.md`, `RESULTS_V0.3.md` and `ROADMAP.md`.
+See [`RESULTS_V0.2.md`](RESULTS_V0.2.md), [`RESULTS_V0.3.md`](RESULTS_V0.3.md), and [`ROADMAP.md`](ROADMAP.md).
 
+## V0.4a research probe: teacher-authored paraphrase lessons
 
-## V0.5 — Teacher-authored copying primitive (research only)
+Mentra V0.3 remains the current official student. An experimental V0.4a lesson attempted to teach equivalent question wordings and check retention. It succeeded on the paraphrases it explicitly taught but **did not improve accuracy on untrained question forms** (38.1% to 28.6% on a tiny 42-example diagnostic test); therefore **V0.4a was not promoted**. See `RESULTS_V0.4a.md`.
 
-An original 254,592-parameter V0.3 student learned to copy **89/90 previously unseen strings of 2–4 letters** drawn from a nine-letter alphabet while retaining **24/24** old QA answers on the held-out test. Language validation loss improved from 0.28434 to 0.27006. Crucially, the student still scored **0/12** on unfamiliar actor extraction and **0/12** on unfamiliar action extraction. It is **not** a general entity-extraction capability. Official model remains V0.3.
+```bash
+python -m mentra.paraphrase --init-from checkpoints/mentra-v0.3.pt \
+  --steps 400 --batch-size 16 --eval-every 100 \
+  --output checkpoints/mentra-v0.4a.pt \
+  --report reports/paraphrase_v0.4a.json
+```
 
-Run the teacher-authored experiment with `python -m mentra.copy_curriculum --steps 800 --batch-size 20 --eval-every 200`. Read RESULTS_V0.5.md for setup, limitations and full numbers. No paid teacher API was called.
+No external teacher API or paid training service was used in this experiment. The lesson was designed manually by the assistant acting as the teacher; the trained weights were updated by ordinary local PyTorch optimization.
 
-## V0.6 research: unfamiliar span extraction (not promoted)
+## V0.5 — teacher-authored copying primitive (research-only)
 
-Starting from V0.5 copy-specialist weights, a controlled experiment trained Mentra to answer Who? or Action? from one fixed short-sentence template. On a fresh held-out set of synthetic actor/action words, exact matches improved from **0/90 to 48/90**. Syntax changes led to major failures and two old test answers regressed. **V0.3 remains the official student**; V0.6 weights are research only. See RESULTS_V0.6.md.
+A 254,592-parameter V0.3 student learned to copy **89/90 previously unseen 2–4-character strings** from a nine-letter alphabet, while retaining **24/24** original QA answers on the held-out test. Earlier language validation loss fell from 0.28434 to 0.27006. However, a known robustness audit still found **0/12** on unfamiliar-name extraction and **0/12** on unfamiliar-action extraction. This is a narrow trained copying capability, **not** generalizable entity extraction. Official QA model remains V0.3.
 
-Reproduce: `python -m mentra.span_curriculum --steps 600 --eval-every 150 --batch-size 20`.
+```bash
+python -m mentra.copy_curriculum --steps 800 --batch-size 20 --eval-every 200
+```
 
+See `RESULTS_V0.5.md` for the full experiment and restrictions. A high-capacity API teacher was not used; the assistant authored this focused lesson during development.
 
-## V0.7 research: syntax transfer (not promoted)
+## V0.6 research: new span extraction (not promoted)
 
-A 254,592-parameter student continued from V0.6 achieved **36/288** correct answers on three never-trained final sentence structures, compared with **5/288** for V0.6. However, on two different withheld validation structures it achieved only **2/192**; with unfamiliar words in trained structures it achieved **277/384**. The results demonstrate a serious dependence on known sentence structure. Old QA and copying final checks were **24/24** and **90/90**, respectively. V0.3 remains the official model.
+Using the V0.5 copying checkpoint, an experiment taught the student to answer `Who?` or `Action?` from one small sentence template containing never-trained short strings. On an independent final set, exact matches rose from **0/90 to 48/90**. However, syntax changes caused substantial failures, and two legacy test answers regressed across previous QA/copying skills. V0.3 remains the official student; V0.6 weights are retained for research only. See `RESULTS_V0.6.md`.
 
-To reproduce after restoring artifacts from ARTIFACT_HANDOFF.md:
+To repeat: `python -m mentra.span_curriculum --steps 600 --eval-every 150 --batch-size 20`.
 
-~~~bash
+## V0.7 research: structural generalization diagnostic
+
+On never-trained sentence formats, the experimental V0.7 student scored **36/288**, compared with **5/288** for its V0.6 starting checkpoint. However, checkpoint-selection validation structures achieved only **2/192**, while unfamiliar words in familiar structures achieved **277/384**. This is a negative result for reliable structural transfer. Previous QA tests were **24/24** and copying tests **90/90** at the selected checkpoint. **The official V0.3 model remains unchanged.**
+
+Reproduce after restoring checkpoint artifacts:
+
+```bash
 python -m mentra.syntax_curriculum --steps 1200 --eval-every 300
 python -m mentra.syntax_diagnostics
-~~~
+```
 
-Read RESULTS_V0.7.md for the full protocol and honest limitations. The experimental V0.7 checkpoint and JSON reports remain outside Git and are supplied in the archived research handoff.
+Read [RESULTS_V0.7.md](RESULTS_V0.7.md) and [ARTIFACT_HANDOFF.md](ARTIFACT_HANDOFF.md). Binary weights and JSON experiment logs are distributed separately, not committed into Git.
 
 ## V0.8 — Compositional recombination (research, not promoted)
 
@@ -104,6 +119,7 @@ The V0.9 model binaries and machine reports remain outside Git in a checksum-ver
 
 Two corrected CPU runs comparing ordinary single-skill training to gradual contrastive minibatches both favored contrastive teaching on fully-correct *two-event sentences*, but with only small absolute gains: **26/96 vs 22/96** (seed 1012) and **11/96 vs 8/96** (seed 1013). All four original roles must be correct for one sentence to count. **Three of four selected checkpoints scored zero complete sentences** on validation, and one ordinary checkpoint scored 1/96; the two contrastive checkpoints were selected on secondary worst-role accuracy, not complete-sentence success. The result is not yet convincing mastery. The unchanged official student remains V0.3; the V0.10 models are research-only. See `RESULTS_V0.10.md` for the exact controls, exploratory failures, retention checks and reproduction commands. Source checkpoints and V0.10 weights require the external artifact archive.
 
+
 ## Efficient experiment orchestration
 
 A lightweight CLI wraps the existing teacher-authored experiments without changing their training algorithms. It logs wall-clock run time and checkpoint provenance, refuses to overwrite earlier outputs, and creates checksummed **incremental artifact archives** rather than re-uploading the entire model lineage.
@@ -116,9 +132,9 @@ python -m mentra.workflow --help
 
 See [WORKFLOW.md](WORKFLOW.md) for recorded-run, artifact-bundling and recovery commands. The `V0.10` historical full-lineage archive is our verified cold backup; source and validation remain under version control. The workflow CLI does not automatically train, merge, upload or promote model weights.
 
-## V0.11b: frozen fresh-format audit (no training)
+## V0.11b: frozen new-format audit (no training)
 
-Four saved V0.10 checkpoints were evaluated against newly frozen, balanced sentence families and disjoint synthetic lexicons. **Every checkpoint scored 0/192 fully correct four-question sentences on its fresh final split.** Validation successes clustered in one connective format, demonstrating severe format sensitivity. This is a research diagnosis only, not a new release; the official V0.3 checkpoint is unchanged. See `RESULTS_V0.11b.md`, `BENCHMARK_V0.11b_PROTOCOL.json` and `benchmarks/v0.11b_frozen_audit.json`.
+Four V0.10 models were evaluated on newly frozen, family-balanced sentence structures and independent synthetic words. **All four scored 0/192 all-four-correct sentences on their fresh final splits**, despite nonzero individual role scores; validation performance was concentrated in one connective format. This is evidence of structural brittleness, **not** a new release. The V0.3 official checkpoint remains unchanged. See `RESULTS_V0.11b.md` and `BENCHMARK_V0.11b_PROTOCOL.json`.
 
 ## V0.12 — Fresh synthetic structural-diversity experiment (research only)
 
@@ -127,3 +143,9 @@ Two CPU experiments compared identical semantic two-event questions rendered in 
 ## V0.13: Balanced rehearsal scheduler and retention audit (no new release)
 
 A code-level audit discovered that the old replay-step indexing starved original `Who?`, earlier grammar `Who?`, and first-position order skills during V0.10/V0.12 training. The corrected scheduler covers all skills, and an equal-update, two-seed diagnostic prevented the old `Who?` regression in both runs. **However**, per-role checks show significant remaining first-actor forgetting despite passing the old aggregate gate; no weights were promoted. See `RESULTS_V0.13.md`, `mentra/rehearsal_policy.py` and `mentra/rehearsal_study.py`. Historical V0.12 training defaults to its original `legacy` schedule for reproducibility. New experiments should explicitly choose the `balanced` schedule **and use per-role retention gates**.
+
+## V0.14 — Strict role retention and new structural splits (pilot stopped; no promotion)
+
+The V0.13 repaired rehearsal coverage was compared to an **opt-in first-actor-heavy replay schedule** on disjoint five-letter synthetic data and new sentence-format families. The V0.14 protocol was frozen in GitHub before training. An equal-budget 40-update diagnostic pilot found **0/72 complete validation sentences** for both methods. Both lost too much of the older grammar-action skill (21.88/28.12 percentage points versus a 20-point individual-role limit). **No checkpoint qualified and the planned 240-update replications were cancelled; no fresh final test was evaluated.** The stable V0.3 model and all earlier weights remain untouched.
+
+See `RESULTS_V0.14.md` for the exact measurement and `BENCHMARK_V0.14_PROTOCOL.json` for the frozen specification. New module: `mentra.retention_transfer_v014` (research-only). This code adds a strict per-role checkpoint gate while retaining V0.12's legacy default for historical reproducibility. No additional Library backup was necessary.

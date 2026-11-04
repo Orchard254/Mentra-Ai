@@ -1,53 +1,33 @@
-# Mentra checkpoint and report handoff
+# Mentra AI — checkpoint and report restoration
 
-**Important:** A fresh GitHub clone has the training code and Markdown research summaries, but **does not** contain model checkpoint binaries or original experiment JSON reports.
+The GitHub repository keeps reproducible source code, tests, and research summaries. The `.gitignore` intentionally excludes binary `.pt` weights, training JSON reports, and generated datasets. A fresh clone cannot continue the exact trained weights until artifacts are restored.
 
-The repository's `.gitignore` excludes `checkpoints/`, `reports/`, `*.pt`, and generated data. These files were saved outside Git as experiment artifacts.
+## Artifact package
 
-## Required files for training continuation
+Use the accompanying `mentra-ai-v0.7-research.zip`. It contains the complete experimental source and all preserved checkpoint lineages V0.1–V0.7. Extract it; the project root is the enclosed `mentra-ai/` directory. SHA-256 checksums are in `mentra-ai/SHA256SUMS`.
 
-| Research version | Weights | Original JSON report | Status |
+| Version | Model checkpoint | Machine report | Role |
 |---|---|---|---|
-| V0.3 | `checkpoints/mentra-v0.3.pt` | `reports/qa_v0.3.json` | **Official general-student baseline** |
-| V0.5 | `checkpoints/mentra-v0.5-copy.pt` | `reports/copy_v0.5.json` | Copying-specialist experiment |
-| V0.6 | `checkpoints/mentra-v0.6-span.pt` | `reports/span_v0.6.json` | Unseen-span extraction experiment |
+| V0.3 | `checkpoints/mentra-v0.3.pt` | `reports/qa_v0.3.json` | Official baseline |
+| V0.5 | `checkpoints/mentra-v0.5-copy.pt` | `reports/copy_v0.5.json` | Copy research |
+| V0.6 | `checkpoints/mentra-v0.6-span.pt` | `reports/span_v0.6.json` | Span extraction research |
+| V0.7 | `checkpoints/mentra-v0.7-syntax.pt` | `reports/syntax_v0.7.json` | Syntax research (NOT promoted) |
 
-The **model checkpoints still exist** in the project's original artifact bundle, named `mentra-checkpoints-reports-handoff.zip` in the owner's ChatGPT handoff. The bundle also includes V0.1 and V0.2 lineage checkpoints, generated V0.2 text splits, and SHA-256 checksums. **This file is not hosted in GitHub.** The owner or authorized coding agent must provide/download the ZIP separately and unpack it into the repository root.
+V0.7 checkpoint SHA-256: `0a4740ac08e25fa8f6cbb8dc61acfae4359f4de4d3b5eba8c8d927743eed2cfe`
 
-## Restore onto a newly cloned repository
+## Instructions for a coding agent
+
+Restore checkpoint artifacts and V0.2 generated data from the archive into the corresponding paths of a cloned `Orchard254/Mentra-Ai` repository. Run:
 
 ```bash
-# Inside the cloned Orchard254/Mentra-Ai repository:
-unzip -o /path/to/mentra-checkpoints-reports-handoff.zip
 python -m pip install -r requirements.txt
 python -m pytest -q
-python -m mentra.generate --checkpoint checkpoints/mentra-v0.3.pt --prompt 'The farmer' --tokens 50
+python -m mentra.syntax_diagnostics --checkpoint checkpoints/mentra-v0.7-syntax.pt
 ```
 
-Verify SHA-256 checksums against the `SHA256SUMS` file in the ZIP. Then the agent may inspect the JSON reports and run further training from a chosen source checkpoint. Checkpoint loading must use trusted files and `torch.load(..., map_location='cpu', weights_only=True)`.
+Use `torch.load(..., weights_only=True)` only with trustworthy checkpoints. Never overwrite the official V0.3 model during experiments. New weights should always be stored under a new research filename.
 
-### Primary checkpoint hashes (SHA-256)
-
-- `mentra-v0.3.pt`: `a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f`
-- `mentra-v0.5-copy.pt`: `536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672`
-- `mentra-v0.6-span.pt`: `e06ae68826655f1a552f8c590e7885e3dba67af272a6b623861adcc9e6f549f4`
-
-## Can an agent proceed without the bundle?
-
-**Yes, for coding, testing, architecture review, or training from random initialization.** The project has commands for recreating earlier milestones in `README.md` and the module CLIs.
-
-**No, not for resuming the exact previously trained weights.** It would have to regenerate the full checkpoint lineage or obtain the original binary weights. Re-running training may produce different outcomes due to hardware and framework versions.
-
-Do not silently substitute newly trained weights for the original checkpoint while claiming previously reported results are reproduced. Preserve the official V0.3 checkpoint; new models should use distinct output filenames.
-
-For long-term agent operation, publish checksummed checkpoint bundles to an access-controlled artifact store or GitHub Release instead of committing repeatedly changing binary weights into normal Git history.
-
-
-## V0.7 update
-
-The V0.7 **research-only** checkpoint is `checkpoints/mentra-v0.7-syntax.pt` (SHA-256: `0a4740ac08e25fa8f6cbb8dc61acfae4359f4de4d3b5eba8c8d927743eed2cfe`). Its JSON reports are `reports/syntax_v0.7.json` and `reports/syntax_v0.7_diagnostic.json`.
-
-These binary and machine-generated files are distributed in the ChatGPT archive `mentra-ai-v0.7-research.zip`, **not** in the Git repository. The archive includes the earlier checkpoints, generated data, source code, tests, and checksums. Extract the archive contents into a clean working directory and use the `mentra-ai` subdirectory as the project root. Always verify SHA-256 before continuing training; do not claim the archive has been uploaded to GitHub.
+**The ZIP is a ChatGPT research artifact, not a GitHub-hosted release.** For fully autonomous agents, move this archive to a durable private artifact store or GitHub release using explicitly authorized upload tooling, rather than assuming these binaries are available from a fresh GitHub clone.
 
 ## V0.8 update
 
@@ -82,3 +62,7 @@ V0.12 starts from `checkpoints/seed1012/mentra-v0.10-contrastive.pt` and `checkp
 ## V0.13 diagnostics: no new checkpoint archive required
 
 `RESULTS_V0.13.md` and `mentra/rehearsal_policy.py` document a scheduling defect in historical V0.10/V0.12 replay. The optional `replay_policy="legacy"` argument in `mentra.transfer_curriculum.train_arm` is the **unchanged default**, preserving historical reproducibility. The corrected `balanced` mode is used by `mentra.rehearsal_study` for a 160-step matched-input diagnostic on **already exposed** V0.12 validation only. No new model weights are produced or promoted, and no redundant Library ZIP is necessary. The frozen `BENCHMARK_V0.13_DIAGNOSTIC_PROTOCOL.json` and `RESULTS_V0.13.md` are committed to GitHub; raw machine reports can be recreated from the V0.10 full-history Library checkpoint backup. Do not substitute these short diagnostic weights or claims for a new independent test.
+
+## V0.14: no new weights or full backup
+
+`BENCHMARK_V0.14_PROTOCOL.json`, `RESULTS_V0.14.md`, `benchmarks/v0.14_pilot.json`, `mentra/retention_transfer_v014.py` and `tests/test_retention_transfer_v014.py` are stored in GitHub. The 40-step V0.14 pilot selected **no new checkpoint** and did not evaluate independent final-test formats. All previously verified V0.10 full-history and V0.12 incremental research backups remain in ChatGPT Library `Mentra Research Artifacts`. Do not create a V0.14 binary bundle or claim that a research V0.14 checkpoint was promoted. Reproduce the pilot only from a trusted, hash-matched V0.10 source. The V0.12 legacy replay default remains intact; the new policy and per-role guard are opt-in.

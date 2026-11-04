@@ -25,7 +25,7 @@ from .copy_curriculum import ALPHABET, make_splits as copy_splits
 from .evaluate import evaluate_bytes
 from .order_curriculum import NEW_SKILLS, QUESTIONS, TRAIN_FORMATS as V09_FORMS, _v08_retention_cases, _v08_rehearsal_cases, build_dataset as v09_dataset, fresh_vocab as v09_vocab, evaluate as order_evaluate
 from .qa_data import QAExample, SKILLS as OLD_SKILLS, examples as old_examples
-from .rehearsal_policy import rehearsal_skill
+from .rehearsal_policy import rehearsal_skill, role_regression_failures
 from .span_curriculum import _unique_words
 from .structure_benchmark import FAMILIES as V11_FORMS, fresh_lexicons_11, flatten
 from .syntax_curriculum import unique_lexicons
@@ -211,7 +211,20 @@ def samples_for_step(rng, words, pairs, step, mode):
     return specs
 
 
-def train_arm(args, mode, pairs, train_words, val_cases, replay_data, replay_policy="legacy"):
+
+def normalized_role_scores(retention_metrics):
+    """Flatten all old QA, grammar, and order roles for strict regression gates."""
+    r=retention_metrics
+    return {'qa_who':r['old_qa']['who'], 'qa_action':r['old_qa']['action'],
+            'grammar_who':r['grammar']['who']['accuracy'],
+            'grammar_action':r['grammar']['action']['accuracy'],
+            'order_first_who':r['old_order']['first_who']['accuracy'],
+            'order_last_who':r['old_order']['last_who']['accuracy'],
+            'order_first_action':r['old_order']['first_action']['accuracy'],
+            'order_last_action':r['old_order']['last_action']['accuracy']}
+
+def train_arm(args, mode, pairs, train_words, val_cases, replay_data, replay_policy="legacy", *,
+              sample_fn=None, strict_roles=False):
     torch.manual_seed(args.seed)
     rng=random.Random(args.seed+83)
     token=ByteTokenizer()
@@ -245,7 +258,7 @@ def train_arm(args, mode, pairs, train_words, val_cases, replay_data, replay_pol
             idx=torch.randint(0,len(pool),(args.batch_size,)).tolist()
             x,y=qa_batch([pool[i] for i in idx],token,'cpu')
         else:
-            batch=samples_for_step(rng,train_words,pairs,step,mode)
+            batch=(sample_fn or samples_for_step)(rng,train_words,pairs,step,mode)
             x,y=qa_batch(batch,token,'cpu')
         model.train();_,loss=model(x,y)
         opt.zero_grad(set_to_none=True);loss.backward()
@@ -254,13 +267,18 @@ def train_arm(args, mode, pairs, train_words, val_cases, replay_data, replay_pol
         if step%args.eval_every==0 or step==args.steps:
             v=score_families(model,val_cases,token)
             r=retention(model,token,qa,copies,grammar_val,prior_order['val'],language_val)
-            eligible=passes_retention(r,initial_ret,args)
+            # The legacy V0.12 path retains historical aggregate-only behavior.
+            # V0.14's opt-in gate also protects every prior role independently.
+            role_failures = role_regression_failures(
+                normalized_role_scores(initial_ret), normalized_role_scores(r)) if strict_roles else {}
+            eligible=passes_retention(r,initial_ret,args) and not role_failures
             selected=eligible and rank(v)>best_rank
             if selected:
                 best_rank=rank(v);best_step=step;best_state=copy.deepcopy(model.state_dict())
                 best_val=v;best_ret=r
             info={'step':step,'new_validation':v['aggregate'], 'retention_pass':eligible,
-                  'selected':selected,'retention':r,'training_loss':round(loss.item(),5)}
+                  'selected':selected,'retention':r,'role_regression_failures':role_failures,
+                  'training_loss':round(loss.item(),5)}
             history.append(info)
             print(mode,'step',step,'val worst',round(rank(v)[0],4),'all4',v['aggregate']['complete_sentences']['correct'],
                   'min-role',round(rank(v)[2],3),'retain',eligible,'selected',selected,flush=True)

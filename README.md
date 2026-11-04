@@ -60,3 +60,17 @@ This mode has mocked unit tests but **no live integration test**. It sends only 
 7. Scale only when evidence justifies it.
 
 See `RESULTS_V0.2.md`, `RESULTS_V0.3.md` and `ROADMAP.md`.
+
+
+## V0.4a research probe: teacher-authored paraphrase lessons
+
+Mentra V0.3 remains the current official student. An experimental V0.4a lesson attempted to teach equivalent question wordings and check retention. It succeeded on the paraphrases it explicitly taught but **did not improve accuracy on untrained question forms** (38.1% to 28.6% on a tiny 42-example test); therefore **V0.4a was not promoted**. See `RESULTS_V0.4a.md`.
+
+```bash
+python -m mentra.paraphrase --init-from checkpoints/mentra-v0.3.pt \
+  --steps 400 --batch-size 16 --eval-every 100 \
+  --output checkpoints/mentra-v0.4a.pt \
+  --report reports/paraphrase_v0.4a.json
+```
+
+No external teacher API or paid training service was used. The assistant designed the lesson; weights were updated locally using PyTorch.

@@ -1,0 +1,112 @@
+{
+  "version": "mentra-v0.16-optimization-calibration-v1",
+  "source_checkpoint": {
+    "path": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+    "sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18"
+  },
+  "source_dataset": "V0.14 pilot seed 1410 training set and already-exposed validation",
+  "independent_final_test_access": false,
+  "training_updates_per_arm": 40,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.00012,
+  "optimizer_seed": 1610,
+  "comparison": {
+    "blocked_clip1": {
+      "schedule": "blocked",
+      "clip_norm": 1.0
+    },
+    "spaced_clip1": {
+      "schedule": "spaced",
+      "clip_norm": 1.0
+    },
+    "spaced_clip025": {
+      "schedule": "spaced",
+      "clip_norm": 0.25
+    }
+  },
+  "schedule_blocked": [
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "new",
+    "order",
+    "order",
+    "grammar",
+    "grammar",
+    "qa",
+    "qa",
+    "copy",
+    "language"
+  ],
+  "schedule_spaced": [
+    "new",
+    "new",
+    "order",
+    "new",
+    "new",
+    "grammar",
+    "new",
+    "new",
+    "qa",
+    "new",
+    "new",
+    "copy",
+    "new",
+    "new",
+    "order",
+    "new",
+    "grammar",
+    "new",
+    "qa",
+    "language"
+  ],
+  "same_precomputed_batches": true,
+  "batch_counts": {
+    "new": 24,
+    "order": 4,
+    "grammar": 4,
+    "qa": 4,
+    "copy": 2,
+    "language": 2
+  },
+  "replay_roles": "round-robin coverage for each old-skill family, same batches for all arms",
+  "validation": "previously exposed V0.14 pilot validation, diagnostic only",
+  "retention_gate": {
+    "individual_roles": {
+      "qa_who": 0.1,
+      "qa_action": 0.1,
+      "grammar_who": 0.2,
+      "grammar_action": 0.2,
+      "order_first_who": 0.15,
+      "order_last_who": 0.15,
+      "order_first_action": 0.15,
+      "order_last_action": 0.15
+    },
+    "other": {
+      "qa": 0.1,
+      "copy": 0.1,
+      "grammar": 0.2,
+      "order": 0.15,
+      "language": 0.15
+    }
+  },
+  "decision": "Do not release any checkpoint; no inference on independent final data",
+  "criterion": "If no arm both improves complete validation sentences and passes every retention gate, stop further training; no GPU or scaling",
+  "limitations": [
+    "Post-hoc calibration uses exposed templates and words",
+    "One source checkpoint only",
+    "40 updates is insufficient for model superiority",
+    "Same batches but different order may affect AdamW dynamics",
+    "No fresh evaluation split or model weights"
+  ],
+  "protocol_sha256": "5b5cb0d1f99cda136b1d338ed8c45f1943de0dec69e8ef309763b7da333a28c7"
+}

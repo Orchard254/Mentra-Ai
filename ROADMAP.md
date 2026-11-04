@@ -215,3 +215,11 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] Next research: train-only equal-token, matched semantic supervision for `:` and `/` **without adding new format families**, verify exact four-role learning and prior-skill retention across seeds.
 - [ ] Prospectively freeze *new* structural validation/final families only after a reliable taught-format gain; do not recycle V0.21 or V0.22 exposed probes.
 - [ ] Official V0.3 unchanged; no checkpoint promotion or GPU scale absent independent cross-format replication.
+
+## After V0.24b — Stop syntax-augmentation loops; examine representation
+
+- [x] Independently reproduce V0.23 run from archived V0.10 weights, with exact per-role/retention metrics.
+- [x] Freeze corrected V0.24b protocol before training, compare matched-length symbol-diverse prefixes at identical source/updates across three seeds, and independently reproduce all measured fields.
+- [x] Report narrow gains (notably +5 spaces 7/12 vs 2/12), base-format loss (10/12 vs 12/12), and single-seed concentration of unseen-symbol gains. Maintain official V0.3 release, with no weights saved.
+- [ ] Next gate: formulate a **matched-parameter, matched-compute** absolute-position versus alternative-position-representation study using independent source initializations and new lexical/structural families. Freeze the new data families, four-role gate, complete older-skill retention, and CPU budget **before** looking at independent results.
+- [ ] Do not infer that positional embeddings are the causal mechanism from prefix probes alone; do not add larger models, more formatting variants, or tools without evidence of transferable role learning and retention.

@@ -16,49 +16,124 @@
     "restoration": "Extract the archive preserving mentra-ai/ as the working directory; execute from its root and verify SHA-256 before training."
   },
   "active_pattern": {
-    "id": "P01-a",
-    "definition": "Return the same known actor after an unfamiliar introductory temporal/spatial phrase in a short active clause",
-    "mastery_status": "PROVISIONAL_NOT_CERTIFIED",
-    "never_conflate_with": ["identifying a semantic agent in arbitrary syntax", "autonomous question generation", "general language understanding"]
+    "id": "P01-b",
+    "definition": "Identify the first participant of a short active clause across harmless introductory phrases, including actor strings not seen in training.",
+    "mastery_status": "NOT_MASTERED",
+    "validated_subability": "Known actor names can transfer to newly held-out prefix contexts.",
+    "blocked_subability": "Return of unfamiliar actor names: zero correct in both validation formats, both seeds.",
+    "never_conflate_with": [
+      "general semantic agent recognition",
+      "copying novel names",
+      "question generation"
+    ]
   },
   "latest_experiment": {
-    "version": "V0.32b",
-    "code": "mentra/actor_invariance_v032.py",
-    "frozen_protocol": "benchmarks/v0.32_protocol.json",
-    "measurements": "benchmarks/v0.32_results.json",
-    "protocol_sha256": "13b9a4ff41cea37e6e7c2505491cd61d060af9a1103c7ce053f66d2b34ddc202",
+    "version": "V0.33",
+    "code": "mentra/actor_transfer_v033.py",
+    "frozen_protocol": "benchmarks/v0.33_protocol.json",
+    "measurements": "benchmarks/v0.33_results.json",
+    "protocol_sha256": "70d387f754927da8f4284fc3bdbf18b59adffc6b9b80f9caf14053032cce4937",
     "source": "official V0.3",
-    "seeds": [3201, 3202],
-    "steps_each": 240,
-    "selected_checkpoint_for_one_time_final": 80,
-    "initial_validation_correct_per_format": "7/18, 7/18",
-    "validation_after_80_each_seed": "18/18, 18/18",
-    "historical_qa_who_action_retention_after_80_each_seed": "12/12 Who and 12/12 Action",
-    "heldout_final_correct_seed3201": "34/36",
-    "heldout_final_correct_seed3202": "31/36",
-    "weakest_final_cell": "seed3202 After rain: 13/18",
-    "all_validation_and_old_skill_gates_passed": true,
-    "independent_final_opened": true,
-    "result_reproduced_in_separate_run": false,
+    "seeds": [
+      3301,
+      3302
+    ],
+    "steps_per_seed": 240,
+    "validation_each_prefix_cases": {
+      "known": 16,
+      "unfamiliar_name": 12
+    },
+    "validation_initial": {
+      "By the river": {
+        "known": 6,
+        "unfamiliar": 0
+      },
+      "At the hall": {
+        "known": 8,
+        "unfamiliar": 0
+      }
+    },
+    "validation_at_240": {
+      "3301": {
+        "By the river": {
+          "known": 16,
+          "unfamiliar": 0
+        },
+        "At the hall": {
+          "known": 16,
+          "unfamiliar": 0
+        }
+      },
+      "3302": {
+        "By the river": {
+          "known": 14,
+          "unfamiliar": 0
+        },
+        "At the hall": {
+          "known": 16,
+          "unfamiliar": 0
+        }
+      }
+    },
+    "historical_action_and_who_after_240": "12/12 each role in both seeds",
+    "historical_language_loss_after_240": {
+      "3301": 0.26469,
+      "3302": 0.26586,
+      "source": 0.30487
+    },
+    "all_seeds_passed_validation": false,
+    "independent_final_opened": false,
+    "result_reproduced_in_separate_run": true,
+    "rerun_all_fields_exact": true,
     "weights_saved": false,
     "promoted": false,
     "limitations": [
-      "Both optimization seeds share exactly one official source checkpoint",
-      "All eight actors and twelve actions already existed in the original V0.3 training universe",
-      "Only prefix shifts were tested; no passive, role-swaps, patient or novel names",
-      "Final test has been examined once and is exposed: never tune against those specific examples",
-      "Historical Who/Action retention is an exposed validation sentinel",
-      "Preregistered protocol contained validation thresholds but no confirmatory final-promotion threshold"
+      "Historical action and who retention probes are exposed, not a full retention gate.",
+      "The V0.33 learner was trained on 12 unfamiliar actor names; held-out names never appeared in training.",
+      "Train-time accuracy on the 12 newly trained name strings was NOT measured. Do not assert training mastery.",
+      "Both optimizer seeds share the same pretrained V0.3 source. They are not independent pretraining-lineage replications.",
+      "All action strings and familiar actors previously appeared in official V0.3 pretraining.",
+      "No state from V0.32b was retained; V0.33 restarted from official V0.3."
     ]
   },
   "next_action": {
-    "priority": "Do not teach P02 yet. Create a genuinely fresh prospective P01-b pattern test with a predeclared final threshold, distinct surface structures and controlled unfamiliar lexical items, plus a full retention check.",
-    "constraints": ["CPU only", "Keep model size fixed", "Do not reuse V0.32b final for model selection", "Freeze data/code before execution", "Independent source initializations when accessible", "Keep final sealed unless validation and retention qualify"],
-    "progression_rule": "A pattern earns mastery only after fresh generalization, a prespecified independent final gate and preservation of established skills."
+    "priority": "Before further actor-format training, isolate whether the student can copy/reproduce names not present in training. Use one compact, staged, CPU-only P00 span-extraction/copy diagnostic with trained-name and genuinely unseen-name evaluation, fresh frozen splits, and historical QA/language retention.",
+    "constraints": [
+      "Do not reuse V0.33 validation or sealed-final families for selection",
+      "Do not examine V0.33 independent final",
+      "Freeze data, code and gates before train",
+      "Keep 254592-parameter model and official V0.3 unchanged",
+      "Monitor old Who/Action and language loss",
+      "Require demonstrable unseen-name ability before claiming actor-pattern mastery"
+    ],
+    "checkpoint_policy": "Critical: all V0.17\u2013V0.33 studies have retrained from a source and saved no updated weights; no accumulated student learning currently persists. Once a candidate actually passes predeclared independent mastery and retention gates, save a versioned research candidate checkpoint and immutable hash/metadata for continuation; promote to official only after stronger independent confirmation. Never treat separate research results as one deployed student."
   },
   "storage_policy": {
-    "retain": ["reproducible code", "frozen protocol", "raw results", "this single active workstate"],
-    "avoid": ["new repetitive narrative reports", "permanent temporary Library transfer copies", "research checkpoints that failed promotion gates"],
-    "change_workstate_in_place": true
+    "retain": [
+      "single active workstate",
+      "frozen executable and protocol for each actually run study",
+      "raw measurements",
+      "hash-verified official/research checkpoint when first qualified for actual continuation"
+    ],
+    "avoid": [
+      "duplicate narrative reports",
+      "temporary Library copies",
+      "unqualified weights",
+      "file proliferation"
+    ],
+    "change_workstate_in_place": true,
+    "canonical_storage": "GitHub repository; no need to persist repeated Library copies of text already in GitHub"
+  },
+  "previous_experiment_summary": {
+    "version": "V0.32b",
+    "source": "official V0.3",
+    "code": "mentra/actor_invariance_v032.py",
+    "protocol": "benchmarks/v0.32_protocol.json",
+    "measurements": "benchmarks/v0.32_results.json",
+    "validation": "18/18 for two prefix forms, both seeds by step 80",
+    "final": "seed3201 34/36, seed3202 31/36; worst format 13/18",
+    "mastered": false,
+    "final_exposed": true,
+    "weights_saved": false
   }
 }

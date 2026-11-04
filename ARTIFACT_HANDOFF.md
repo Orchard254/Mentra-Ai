@@ -41,3 +41,10 @@ Verify SHA-256 checksums against the `SHA256SUMS` file in the ZIP. Then the agen
 Do not silently substitute newly trained weights for the original checkpoint while claiming previously reported results are reproduced. Preserve the official V0.3 checkpoint; new models should use distinct output filenames.
 
 For long-term agent operation, publish checksummed checkpoint bundles to an access-controlled artifact store or GitHub Release instead of committing repeatedly changing binary weights into normal Git history.
+
+
+## V0.7 update
+
+The V0.7 **research-only** checkpoint is \`checkpoints/mentra-v0.7-syntax.pt\` (SHA-256: \`0a4740ac08e25fa8f6cbb8dc61acfae4359f4de4d3b5eba8c8d927743eed2cfe\`). Its JSON reports are \`reports/syntax_v0.7.json\` and \`reports/syntax_v0.7_diagnostic.json\`.
+
+These binary and machine-generated files are distributed in the ChatGPT archive \`mentra-ai-v0.7-research.zip\`, **not** in the Git repository. The archive includes the earlier checkpoints, generated data, source code, tests, and checksums. Extract the archive contents into a clean working directory and use the \`mentra-ai\` subdirectory as the project root. Always verify SHA-256 before continuing training; do not claim the archive has been uploaded to GitHub.

@@ -1,44 +1,62 @@
 # Mentra AI — Teach. Test. Learn. Evolve.
 
-Mentra is a teacher–student language-model research project. Its goal is to test whether targeted lessons and independent evaluation help small original models acquire capabilities efficiently.
+Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
-## Current status: V0.2 controlled-language milestone
+## Current status: V0.3 bounded teaching experiment
 
-- Original randomly initialized decoder-only PyTorch Transformer with a byte-level UTF-8 tokenizer.
-- Reproducible local training, generation and model checkpoints.
-- Controlled sentence curriculum with disjoint train, validation and test **sentences**.
-- Validation-based best-checkpoint selection and final held-out test.
-- Twelve automated tests.
+- 254,592-parameter original decoder-only Transformer with UTF-8 byte tokenization.
+- V0.1: working train/generate/checkpoint pipeline.
+- V0.2: simple sentence generation on a controlled grammar (~90.7% held-out next-byte accuracy; not general English).
+- **V0.3:** a local diagnostic teacher selects a weak skill, supplies verified training-only examples, supervises weight updates, and checks retention before selecting a checkpoint.
+- V0.3 student answers `Who?` and `Action?` correctly on **12/12 and 11/12** held-out examples respectively (restricted grammar; tiny test).
+- **20 automated tests** pass locally.
 
-**Verified V0.2 result:** A 254,592-parameter student continued from V0.1 weights and reached **90.7% next-byte accuracy** on a held-out, tightly constrained synthetic grammar. Initial validation next-byte accuracy was 26.5%. This does **not** demonstrate general language competence or reasoning. A teacher LLM is **not connected** yet.
+**Important:** The demonstrated teacher is deterministic, not a larger LLM. An optional Chat Completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
 
 ## Quick start
 
-Requires Python 3.10+, PyTorch and pytest.
+Python 3.10+, PyTorch and pytest.
 
-~~~bash
+```bash
 python -m pip install -r requirements.txt
 python -m pytest -q
 
-# Recreate V0.1 foundation weights.
+# Recreate V0.1 foundational weights.
 python -m mentra.train --preset micro --steps 20 --data data/foundation.txt --output checkpoints/mentra-v0.1.pt
 
-# Continue from V0.1 using controlled V0.2 sentence data.
+# Recreate V0.2.
 python -m mentra.experiment --preset micro --init-from checkpoints/mentra-v0.1.pt --steps 700 --batch-size 24 --lr 0.001 --eval-every 100 --windows 80 --output checkpoints/mentra-v0.2.pt --report reports/language_v0.2.json
 
-python -m mentra.generate --checkpoint checkpoints/mentra-v0.2.pt --prompt 'The farmer' --tokens 100 --temperature 0.6
-~~~
+# Train V0.3 with teacher-selected lessons, preserving earlier skills.
+python -m mentra.teach --teacher local --cycles 5 --steps-per-cycle 120 --batch-size 16 --output checkpoints/mentra-v0.3.pt --report reports/qa_v0.3.json
 
-The V0.2 experiment deterministically generates data and hashes under data/language_v0.2/. Test data is used **only after** selecting the validation-best model. Training results may vary slightly by platform and PyTorch version. Omit --init-from to run a fresh-weights control.
+# General text generation is still experimental / limited.
+python -m mentra.generate --checkpoint checkpoints/mentra-v0.3.pt --prompt 'The farmer' --tokens 100
+```
+
+The V0.3 report logs lessons, validation accuracy, accepted/rejected checkpoints, independent final results, and language retention.
+
+### Optional larger-LLM lesson planner
+
+With an approved Chat Completions-compatible teacher API, provide credentials through the environment; never commit them:
+
+```bash
+export MENTRA_TEACHER_API_KEY='YOUR_API_KEY'
+python -m mentra.teach --teacher chat-completions \
+  --teacher-model 'YOUR_APPROVED_MODEL' \
+  --teacher-endpoint 'https://YOUR_PROVIDER/v1/chat/completions'
+```
+
+This mode has mocked unit tests but **no live integration test**. It sends only aggregate skill validation metrics, never raw evaluation prompts or final test answers. The LLM chooses a bounded skill; training examples are locally generated and verified. Review provider terms, privacy and budget before enabling it.
 
 ## Research rules
 
 1. Celebrate incremental wins; never confuse training loss with intelligence.
-2. Keep held-out tests separate from training and checkpoint selection.
-3. Keep provenance, checkpoints, baselines and regression tests.
-4. The sentence dataset has **shared templates and vocabulary across splits**: held-out combinations are not new grammar.
-5. The teacher may guide lesson selection later but must not see final test answers.
-6. Student inference must not depend on the teacher.
-7. Do not scale model size before measuring small-model results.
+2. Keep final tests hidden from teacher decisions and checkpoint selection.
+3. Save source checkpoints, parameters, test settings and regression measurements.
+4. Prefer verified synthetic targets to blindly accepting teacher outputs.
+5. Compare against matched-compute baselines before claiming efficiency advantages.
+6. The teacher participates in **training only**. Exported student weights run independently.
+7. Scale only when evidence justifies it.
 
-See ROADMAP.md and RESULTS_V0.2.md for the experiment and limitations.
+See `RESULTS_V0.2.md`, `RESULTS_V0.3.md` and `ROADMAP.md`.

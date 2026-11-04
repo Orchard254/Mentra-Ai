@@ -1,33 +1,30 @@
 # Mentra incremental roadmap
 
 ## V0.1 — Foundation (completed)
-
-- [x] Original initialized decoder-only Transformer.
-- [x] Byte-level tokenizer, training, local generation and saved weights.
-- [x] Smoke tests.
+- [x] Initialized decoder-only Transformer, byte-level tokenizer, training and saved weights.
+- [x] Local generation and smoke tests.
 
 ## V0.2 — Controlled language generation (demonstrated)
+- [x] Deterministic sentence generator and separate train/validation/test sentences.
+- [x] Data manifest, validation-selected checkpoint and held-out test.
+- [x] Recognizable short sentences under restricted grammar.
+- [ ] Larger, appropriately licensed corpus and fluency assessment.
 
-- [x] Deterministic original sentence generator with separate whole-sentence train/validation/test splits.
-- [x] Manifest hashes and reproducible run parameters.
-- [x] Validation metric, best checkpoint and final held-out test.
-- [x] Recognizable English sentences from the student (narrow synthetic grammar).
-- [ ] Larger, appropriately licensed natural-language corpus and fluency evaluation.
-- [ ] Matched-compute fixed-data baseline.
+## V0.3 — Bounded Teacher–Student learning (demonstrated)
+- [x] Teacher planning protocol and deterministic local diagnostic teacher.
+- [x] Optional Chat Completions-compatible teacher (unit tested, **not live-tested**).
+- [x] Two question-answering skills with disjoint sentence splits.
+- [x] Answer-only supervision, targeted lessons, QA and language rehearsal.
+- [x] Checkpoint regression gates and validation-driven teaching decisions.
+- [x] Held-out test run only after checkpoint selection.
+- [ ] Live LLM teaching with approved provider, budget and usage terms.
 
-## V0.3 — Teacher introduction (not implemented)
-
-- [ ] Teacher model interface and training-use/terms review.
-- [ ] Teacher-generated targeted lessons for one measured weakness.
-- [ ] Independent verification and learning-progress records.
-- [ ] Budget and data-leakage safeguards.
-
-## V0.4 — Targeted improvement (not implemented)
-
-- [ ] Targeted retraining selected by failure diagnosis.
-- [ ] Frozen benchmarks and backward-retention tests.
-- [ ] Equal-compute baselines comparing adaptive and fixed curricula.
+## V0.4 — Scientific comparison (next)
+- [ ] Compare adaptive teacher against fixed balanced curriculum at equal compute.
+- [ ] Evaluate unfamiliar sentence formats, not only unseen template combinations.
+- [ ] Freeze independent retention tests for language and QA across checkpoints.
+- [ ] Expand curriculum only when narrow results hold up.
 
 ## Graduation rule
 
-A capability is provisional until supported by tests on unfamiliar examples. Never hide regressions: save the previous best weights and compare new versions before promotion.
+A skill is provisional until independent tests support transfer. Never hide regressions: preserve previous weights and evaluate new versions before promotion. Keep costs small and experiments reproducible.

@@ -1,6 +1,7 @@
 """V0.11b frozen protocol / paired-order, structure and lexeme isolation."""
 from dataclasses import asdict
 import copy
+import json
 from pathlib import Path
 
 import pytest
@@ -21,6 +22,7 @@ from mentra.tokenizer import ByteTokenizer
 def test_protocol_frozen_and_tamper_rejected():
     p=protocol(3)
     verify_protocol(p)
+    verify_protocol(json.loads(json.dumps(p)))
     assert p==protocol(3)
     assert len(p['protocol_sha256'])==64
     fake=copy.deepcopy(p)

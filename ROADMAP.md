@@ -39,3 +39,12 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [ ] Teach answer-span copying from short sentences with a new independent held-out evaluation.
 - [ ] Test additional alphabets, word lengths, random seeds and new syntactic forms.
 - [ ] Compare to a matched-compute baseline before arguing for teaching efficiency.
+
+## V0.6 — First unseen-span extraction experiment (research only)
+
+- [x] Train on synthetic sentences with words excluded from previous copying lessons.
+- [x] Improve exact match on withheld new actor/action strings from 0/90 to 48/90.
+- [x] Track previous QA/copy/language retention; save separate research weights.
+- [x] Run post-hoc syntax-shift tests and report failures honestly.
+- [ ] Teach varied syntactic structures using a fresh independent test set.
+- [ ] Compare multiple seeds and fixed-curriculum baselines at matched compute.

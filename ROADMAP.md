@@ -81,3 +81,14 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Preserve stable V0.3 and research checkpoints separately; document negative result.
 - [ ] Next controlled experiment: contrastive order-swapped teaching, balanced weak-skill allocation, and all-four-correct checkpoint criterion, evaluated on fresh untouched data.
 - [ ] Test distinct alphabets/longer inputs and compare against a simple positional rule baseline before interpreting any gains as reasoning.
+
+## V0.10 — Paired first/last contrastive curriculum (research only)
+
+- [x] Test complete *four-answer* sentence correctness, including reversed event-order counterfactuals.
+- [x] Match optimizer updates/batch sizes and use identical training example pools for ordinary versus contrastive batches.
+- [x] Reject an over-aggressive exploratory protocol and restart with previously unexposed lexical splits.
+- [x] Replicate corrected comparison on two independent seeds: 37/192 contrastive versus 30/192 ordinary complete sentences.
+- [x] Preserve earlier QA, copying, grammar and previous order-skill checkpoints through validation gates.
+- [x] Record the serious flaw: both contrastive validation checkpoints scored zero complete sentences (one ordinary checkpoint reached 1/96), forcing secondary-metric selection for the contrastive models.
+- [ ] V0.11: independently investigate structural-validation difficulty and robust complete-sentence checkpoint selection on new splits.
+- [ ] Verify multi-seed generalization beyond restricted synthetic grammar before model promotion or increasing size.

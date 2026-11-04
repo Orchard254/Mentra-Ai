@@ -48,3 +48,14 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Run post-hoc syntax-shift tests and report failures honestly.
 - [ ] Teach varied syntactic structures using a fresh independent test set.
 - [ ] Compare multiple seeds and fixed-curriculum baselines at matched compute.
+
+
+## V0.7 — Unseen sentence-structure transfer (research only; not promoted)
+
+- [x] Disjoint lexical splits and separate training, validation, and final-test syntax.
+- [x] Retention-gated CPU training from V0.6 research weights.
+- [x] Held-out final-test evaluation only after checkpoint selection.
+- [x] Diagnose familiar-syntax lexical accuracy (277/384) versus withheld-syntax accuracy (2/192 on validation).
+- [x] Preserve V0.3 as official; V0.7 as experimental.
+- [ ] V0.8: study compositional grammar and novel combinations with new independent test sets.
+- [ ] Recheck effects of 64-byte context, multiple seeds, and matched-compute curricula.

@@ -115,3 +115,7 @@ python -m mentra.workflow --help
 ```
 
 See [WORKFLOW.md](WORKFLOW.md) for recorded-run, artifact-bundling and recovery commands. The `V0.10` historical full-lineage archive is our verified cold backup; source and validation remain under version control. The workflow CLI does not automatically train, merge, upload or promote model weights.
+
+## V0.11b: frozen fresh-format audit (no training)
+
+Four saved V0.10 checkpoints were evaluated against newly frozen, balanced sentence families and disjoint synthetic lexicons. **Every checkpoint scored 0/192 fully correct four-question sentences on its fresh final split.** Validation successes clustered in one connective format, demonstrating severe format sensitivity. This is a research diagnosis only, not a new release; the official V0.3 checkpoint is unchanged. See `RESULTS_V0.11b.md`, `BENCHMARK_V0.11b_PROTOCOL.json` and `benchmarks/v0.11b_frozen_audit.json`.

@@ -1,0 +1,52 @@
+{
+  "version": "mentra-v0.11b-frozen-format-audit-v1",
+  "seeds": [
+    1112,
+    1113
+  ],
+  "pairs_per_seed": 24,
+  "questions": {
+    "first_who": "Who first? ",
+    "last_who": "Who last? ",
+    "first_action": "Action first? ",
+    "last_action": "Action last? "
+  },
+  "families": {
+    "labeled": {
+      "val": "Step A {a1} {b1}; step B {a2} {b2}.",
+      "test": "Case I {a1} {b1}; case II {a2} {b2}."
+    },
+    "connective": {
+      "val": "{a1} {b1}, next {a2} {b2}.",
+      "test": "{a1} {b1}, afterward {a2} {b2}."
+    },
+    "compact": {
+      "val": "{a1}-{b1} then {a2}-{b2}.",
+      "test": "[{a1} {b1}] > [{a2} {b2}]."
+    },
+    "temporal": {
+      "val": "Early {a1} {b1}; late {a2} {b2}.",
+      "test": "Day {a1} {b1}; night {a2} {b2}."
+    }
+  },
+  "readiness_gates": {
+    "min_family_complete": 0.25,
+    "overall_complete": 0.5,
+    "min_role_accuracy": 0.6
+  },
+  "lexicon_sha256": {
+    "1112": {
+      "val": "a6d9bc7e94087ea5baf68442a71889c912ba86746f56635be25ab069aac4ac61",
+      "test": "f46feb90a845e66840a0e0c05e02483e7c2ff8b184a1b60fa6b569616fbf1560"
+    },
+    "1113": {
+      "val": "85ea131c749bf967bb275bf803be838a5ce206855012ad257e65b315fc16c762",
+      "test": "e2e168fc66101d940b6e7bed6f55bf12af4c17f6c66db5fa221b5752b4ba0af0"
+    }
+  },
+  "sample_unit": "distinct two-event sentences, including swapped orders",
+  "statistical_warning": "Correlated pairs, repeated family formats and only two source seeds",
+  "is_new_training_allowed": false,
+  "final_examples_for_checkpoint_selection": false,
+  "protocol_sha256": "e8e374ebb99c1e26d86d5cfcaeed83afa85242d582222dabe5fe701e903098dd"
+}

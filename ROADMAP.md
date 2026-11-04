@@ -28,3 +28,14 @@
 ## Graduation rule
 
 A skill is provisional until independent tests support transfer. Never hide regressions: preserve previous weights and evaluate new versions before promotion. Keep costs small and experiments reproducible.
+
+
+## V0.5 — Constrained copying prerequisite (research milestone; no general model promotion)
+
+- [x] Teach copying from the immediate prompt with disjoint training, validation and final-test strings.
+- [x] Achieve 89/90 exact-copy matches on unseen 2–4-character strings under a nine-letter alphabet.
+- [x] Retain old QA and language performance using validation-based regression gates.
+- [x] Verify via post-hoc audit that copying alone does not yet transfer to unfamiliar actor or action extraction.
+- [ ] Teach answer-span copying from short sentences with a new independent held-out evaluation.
+- [ ] Test additional alphabets, word lengths, random seeds and new syntactic forms.
+- [ ] Compare to a matched-compute baseline before arguing for teaching efficiency.

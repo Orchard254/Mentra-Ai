@@ -60,3 +60,10 @@ This mode has mocked unit tests but **no live integration test**. It sends only 
 7. Scale only when evidence justifies it.
 
 See `RESULTS_V0.2.md`, `RESULTS_V0.3.md` and `ROADMAP.md`.
+
+
+## V0.5 — Teacher-authored copying primitive (research only)
+
+An original 254,592-parameter V0.3 student learned to copy **89/90 previously unseen strings of 2–4 letters** drawn from a nine-letter alphabet while retaining **24/24** old QA answers on the held-out test. Language validation loss improved from 0.28434 to 0.27006. Crucially, the student still scored **0/12** on unfamiliar actor extraction and **0/12** on unfamiliar action extraction. It is **not** a general entity-extraction capability. Official model remains V0.3.
+
+Run the teacher-authored experiment with `python -m mentra.copy_curriculum --steps 800 --batch-size 20 --eval-every 200`. Read RESULTS_V0.5.md for setup, limitations and full numbers. No paid teacher API was called.

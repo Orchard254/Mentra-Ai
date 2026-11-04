@@ -93,3 +93,9 @@ Read RESULTS_V0.7.md for the full protocol and honest limitations. The experimen
 The component-diverse V0.8 lesson improves extraction from held-out **combinations of familiar sentence components**: 497/704 versus 236/704 for the restricted-template control in seed 808, and 508/704 versus 211/704 in seed 809. Both arms used 600 CPU optimization steps and the same source V0.7 checkpoint, with old skill regression checks. This is a controlled synthetic result, **not** general language understanding or proof of teacher-LLM superiority. The official model stays **V0.3**.
 
 See `RESULTS_V0.8.md` and `mentra/compositional_curriculum.py`. Restore the exact V0.7 source weights using `ARTIFACT_HANDOFF.md`, then run `python -m mentra.compositional_curriculum --steps 600 --seed 808 --dataset-seed 808`. The corrected second run uses seed 809. **57 local tests passed**. Model weights and full JSON reports are in the accompanying checksummed research archive, not Git.
+
+## V0.9 research — two-event first/last selection (not promoted)
+
+Mentra was taught to answer four different questions about **two distinct events** in a short sentence: first actor, last actor, first action and last action. At equal training-update budgets over two seeded runs, varied surface-format teaching scored **274/768** held-out question answers versus **171/768** for one fixed format. However, the varied models answered **all four correctly on just 1/192 complete sentences**. This is **not mastery of the intended conditional rule**, and V0.3 remains the official stable model. See `RESULTS_V0.9.md` for the protocol, per-skill failure analysis and retained-capability measurements.
+
+The V0.9 model binaries and machine reports remain outside Git in a checksum-verified archive; `ARTIFACT_HANDOFF.md` explains restoration. Reproduce with `python -m mentra.order_curriculum` after restoring required data and source checkpoints.

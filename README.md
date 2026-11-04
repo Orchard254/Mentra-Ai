@@ -169,3 +169,7 @@ After repeating V0.17's 40-update in-sample training, Mentra answered **7/8 comp
 ## V0.19: fixed-versus-varied syntax transfer (research; not promoted)
 
 A frozen, matched-semantic 120-update CPU experiment compared training on one known sentence format against four formats, across two optimization seeds. On fresh validation sentence structures, the varied arm scored **2/24 complete four-answer sentences** in one seed (versus **0/24** for the fixed arm), but **every trained checkpoint failed strict earlier-skill retention**. No checkpoint qualified, so the independent final test remains unexamined. V0.3 remains the official model. See `RESULTS_V0.19.md`, `BENCHMARK_V0.19_PROTOCOL.json` and `benchmarks/v0.19_matched_structure_transfer.json`. Research lesson: improving new-format accuracy without protecting prior roles is not acceptable progress.
+
+## V0.20: Learning rate and old-skill retention (research only)
+
+With identical minibatches and 80 CPU updates, lowering AdamW learning rate from 0.00035 to 0.00010 improved **in-sample** four-answer accuracy from **0/16 to 13/16** (seed 2020) and **4/16 to 13/16** (seed 2021). The reduced-rate run passed the strict previous-role retention checks in both seeds, whereas the original-rate run failed both. **No independent structural transfer has been established; no model was promoted.** See [RESULTS_V0.20.md](RESULTS_V0.20.md), the frozen protocol, and `mentra/learning_rate_v020.py`. V0.3 remains the official stable model.

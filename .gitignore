@@ -6,3 +6,5 @@ checkpoints/
 *.pt
 *.pth
 *.safetensors
+reports/
+data/language_v0.2/

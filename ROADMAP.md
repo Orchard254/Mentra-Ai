@@ -1,31 +1,33 @@
 # Mentra incremental roadmap
 
-## V0.1 — execution foundation
+## V0.1 — Foundation (completed)
 
-- [x] Own initialized decoder-only Transformer
-- [x] UTF-8 tokenizer, training script, generation script
-- [x] Checkpoint writer and smoke tests
-- [ ] Validate with a meaningful held-out text dataset
-- [ ] Record learning curves and reproducibility settings
+- [x] Original initialized decoder-only Transformer.
+- [x] Byte-level tokenizer, training, local generation and saved weights.
+- [x] Smoke tests.
 
-## V0.2 — language learning
+## V0.2 — Controlled language generation (demonstrated)
 
-- [ ] Curated, licensed foundational text corpus
-- [ ] Fixed train/validation/test splits and baseline evaluation
-- [ ] Small-scale fluency and held-out loss benchmark
+- [x] Deterministic original sentence generator with separate whole-sentence train/validation/test splits.
+- [x] Manifest hashes and reproducible run parameters.
+- [x] Validation metric, best checkpoint and final held-out test.
+- [x] Recognizable English sentences from the student (narrow synthetic grammar).
+- [ ] Larger, appropriately licensed natural-language corpus and fluency evaluation.
+- [ ] Matched-compute fixed-data baseline.
 
-## V0.3 — teacher introduction
+## V0.3 — Teacher introduction (not implemented)
 
-- [ ] Teacher interface, permission/license review, cost limits
-- [ ] Task creation, answer checking and traceable learning records
-- [ ] Independent evaluation separate from teacher lessons
+- [ ] Teacher model interface and training-use/terms review.
+- [ ] Teacher-generated targeted lessons for one measured weakness.
+- [ ] Independent verification and learning-progress records.
+- [ ] Budget and data-leakage safeguards.
 
-## V0.4 — targeted improvement
+## V0.4 — Targeted improvement (not implemented)
 
-- [ ] Deficiency diagnosis and targeted example selection
-- [ ] Compare against a fixed-data learner with matched compute
-- [ ] Test generalization, retention and regression after each update
+- [ ] Targeted retraining selected by failure diagnosis.
+- [ ] Frozen benchmarks and backward-retention tests.
+- [ ] Equal-compute baselines comparing adaptive and fixed curricula.
 
 ## Graduation rule
 
-A capability is marked *provisionally learned* only after independent held-out testing. Subsequent checkpoints must preserve previous skills or explicitly record a regression.
+A capability is provisional until supported by tests on unfamiliar examples. Never hide regressions: save the previous best weights and compare new versions before promotion.

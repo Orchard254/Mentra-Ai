@@ -1,0 +1,128 @@
+{
+  "protocol_id": "mentra-v0.42-cycle3-scratch-cap-extension-v1",
+  "status": "PRE_REGISTERED_NOT_RUN",
+  "created_on": "2026-11-05",
+  "provenance": {
+    "basis": "V0.41 frozen protocol and results; V0.41 verdict is final: transfer criterion not met",
+    "prior_v041_protocol_sha256": "fbe959118c6310abe23bfaba1e66f9bf248b0055e783ddbe4632378d81d449ce",
+    "split_file": "benchmarks/v0.40_heldout_symbol_sets.json",
+    "no_V041_modifications": true
+  },
+  "authorization": {
+    "scope": "Protocol and docs only. Training NOT authorized.",
+    "run_now": false,
+    "future_training_requires_owner_instruction": true
+  },
+  "model": {
+    "source": "Scratch only; fresh independent initialization per seed",
+    "architecture": "MentraLM",
+    "parameters": 254592,
+    "vocab_size": 256,
+    "tokenizer": "utf8-bytes-v1",
+    "context_size": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_model": 96,
+    "dropout": 0,
+    "learned_positional_embeddings": true,
+    "position_offset": "Uniform independent [0,64-L] on each training row, as V0.41 cycle-3",
+    "no_architecture_change": true
+  },
+  "training": {
+    "rule": "cycle3",
+    "seeds": [
+      4201,
+      4202,
+      4203,
+      4204,
+      4205,
+      4206,
+      4207,
+      4208,
+      4209,
+      4210
+    ],
+    "alphabet": "abcdefghijkl",
+    "ordered_training_triples": 990,
+    "heldout_ordered_triples": 330,
+    "training_total_lengths_including_answer": [
+      6,
+      24
+    ],
+    "batch_size": 25,
+    "optimizer": "AdamW (unchanged V0.41 PyTorch defaults)",
+    "learning_rate": 0.0005,
+    "learning_rate_schedule": "constant (no scheduler)",
+    "gradient_clip_norm": 1,
+    "loss": "shifted next-token cross-entropy; mask first two prediction positions",
+    "max_examples_per_seed": 200000,
+    "max_optimizer_steps_per_seed": 8000,
+    "evaluation_grid_examples": 250,
+    "max_evaluation_points_per_seed": 800,
+    "example_definition": "All training rows in every optimization batch, not tokens or optimizer steps",
+    "sample_stream_seed_formula": "seed*1499+1234, matching V0.41 cycle-3",
+    "generator": "mentra/sequence_rules_v040.py cycle3; no hand-typed examples",
+    "optimizer_state": "Fresh AdamW optimizer per scratch seed; no pretraining or replay",
+    "stop": "First joint T1+T2 threshold on 250 grid, otherwise 200000 examples; censored if missed"
+  },
+  "evaluation": {
+    "scoring": "Model.eval(), inference_mode(), last-token logits, unrestricted argmax over 256 bytes; also restricted argmax over 12 symbols",
+    "two_complete_periods_prefix_required": true,
+    "T1": {
+      "name": "Held-out ordered triples",
+      "set": "all 330 held-out ordered triples from frozen V0.40 split, all their permutations withheld",
+      "total_lengths_including_answer": [
+        7,
+        24
+      ],
+      "cases_per_seed": 5940
+    },
+    "T2": {
+      "name": "Long seen-triple length generalization",
+      "set": "24 fixed seen ordered triples, exactly V0.41 t2_triplets subset",
+      "total_lengths_including_answer": [
+        48,
+        64
+      ],
+      "cases_per_seed": 408
+    },
+    "T2b": {
+      "name": "Intermediate seen-triple length diagnostic",
+      "set": "same 24 seen triples as T2",
+      "total_lengths_including_answer": [
+        25,
+        47
+      ],
+      "cases_per_seed": 552,
+      "diagnostic_only": true,
+      "not_for_checkpoint_selection": true
+    },
+    "joint_pass": {
+      "T1_unrestricted_accuracy_min": 0.95,
+      "T2_unrestricted_accuracy_min": 0.95,
+      "same_checkpoint": true,
+      "T2b_not_required": true
+    },
+    "length_metrics": "Per length for T1, T2b and T2 at every evaluated checkpoint and at stop, correct/n for restricted and unrestricted",
+    "no_T3": true
+  },
+  "reporting": {
+    "pass_rate": "Number of 10 seeds achieving joint T1+T2 >=95% within 200000, denominator always 10",
+    "examples_to_threshold": "First 250-example checkpoint meeting both; nonpass recorded as >200000 right-censored, never treated as 200000 threshold",
+    "median": "Report exact observed 10-seed median only if identified despite censoring; otherwise report median not identifiable and appropriate bound",
+    "per_length_accuracy": true,
+    "full_learning_curves": "Training last-minibatch loss and T1/T2/T2b accuracies every 250 examples",
+    "training_cost": "Examples, optimizer steps, CPU runtime and peak memory if instrumented; do not estimate unmeasured",
+    "memorizer": "Exact seen triple lookup with train-only empirical frequency fallback; pooled heldout T1 over 10 seeds; 1/12 chance +2 binomial SE",
+    "memorizer_expected_n": 59400,
+    "memorizer_threshold_max": 0.0856013793914659,
+    "memorizer_limitations": "Does not exclude a generic short n-gram, token-two-back, or rule induction; correlated repeated cases limit formal SE interpretation",
+    "checkpoint_save": false
+  },
+  "caveats": [
+    "T1/T2 sets were already exposed in prior V0.41 work; this is replication on pre-existing heldouts, not a sealed independent final",
+    "Scratch cycle3 cannot establish forward transfer, retention, composition, or language understanding",
+    "No offset ablation in V0.42; effect of offsets on cycle3 remains unvalidated",
+    "Do not rerun V0.41, add arms B/C, alter optimizer/architecture, or train without new owner approval"
+  ]
+}

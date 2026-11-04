@@ -66,3 +66,11 @@ The full `mentra-ai-v0.8-research.zip` archive contains earlier checkpoints, cod
 ## V0.10 checkpoint update
 
 New experiment code: `mentra/contrastive_curriculum.py`, with integrity checks in `tests/test_contrastive_curriculum.py`. Corrected research weights are `checkpoints/seed1012/mentra-v0.10-{ordinary,contrastive}.pt` and `checkpoints/seed1013/mentra-v0.10-{ordinary,contrastive}.pt`; the machine reports are `reports/contrastive_v0.10_seed1012.json` and `reports/contrastive_v0.10_seed1013.json`. Exploratory reports/checkpoints for seeds 1010 and 1011 are also retained for transparency. The full lineage, reports and checksums are supplied separately as `mentra-ai-v0.10-research.zip`, not in GitHub. **V0.3 remains the official stable checkpoint**. New agents should read `RESULTS_V0.10.md` before deciding whether to build on any V0.10 research weights.
+
+## V0.11 infrastructure: incremental artifact policy
+
+The verified `mentra-ai-v0.10-research.zip` is the current **full-lineage recovery baseline**. A second historical v0.9 full archive is also preserved in the user's ChatGPT Library folder `Mentra Research Artifacts`; neither is required to be copied into new experiment ZIPs. They remain external files, not available automatically from a fresh GitHub checkout.
+
+New experiments should use `python -m mentra.workflow run` for measured execution, and `python -m mentra.workflow bundle` to preserve **only** their new checkpoints, JSON reports and run metadata. Each bundle includes a SHA-256 hash of the existing source checkpoint, not the source weight itself. `python -m mentra.workflow verify ARCHIVE.zip --root .` checks both new file hashes and the referenced source checkpoint when present. See `WORKFLOW.md` for the full procedure.
+
+A delta bundle is **not standalone**: keep an independently verified full baseline and any intermediate deltas required for recovery. Upload verified milestone bundles to an authorized persistent store, without overwriting or deleting the full-lineage backups prematurely. The workflow tool does not automatically perform uploads, merging or checkpoint promotion.

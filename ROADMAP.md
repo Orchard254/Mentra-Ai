@@ -260,3 +260,13 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] Only once stage one passes, teach the second single skill (patient extraction) while replaying mastered agent and older skills; then separately test role-swap composition. Later: voice alternations, polarity and unknown information. Advance one gate at a time.
 - [ ] A genuine model milestone also requires independent source-initialization replications, novel vocabulary/structure tests, and fuller historical retention. Synthetic fixed-position agent accuracy alone is insufficient.
 - [ ] Keep GPU, model size and production architecture unchanged until evidence supports a change.
+
+## After V0.29 — Stop adding new patterns until previous skills survive
+
+- [x] Frozen V0.28b single-skill agent teaching (40/40 trained and 24/24 unfamiliar combinations by 80 updates in both optimizer seeds).
+- [x] Identify stage-one blocker: older first_action / last_action roles regressed; no sealed final test and no release or research checkpoint.
+- [x] Test one fixed-budget replay intervention (V0.29: 50% old vs V0.28b 25% old); **negative** — both seeds reacquired agent accuracy by step 160 but old action retention still failed.
+- [ ] **Next single research gate:** audit source baseline and role composition of training replay; preregister a *targeted* older-action rehearsal comparison (with appropriate data/compute controls), not another generic replay-ratio sweep. Report per-role regressions.
+- [ ] First stage must preserve old skills **and** pass a genuinely independent event/name transfer test before any second pattern is taught. Independent final of the V0.28b/V0.29 family remains unopened.
+- [ ] Once agent and older skills are stable, add *patient* as a separate lesson, keep agent in rehearsal, and evaluate role swaps. Only then study voice, negation and multiple relationships and later question generation.
+- [ ] Create next-stage *research-only checkpoint* only after both seeds pass preregistered transfer/retention gates. Maintain original V0.3 official weights and avoid additional infrastructure or model-size growth.

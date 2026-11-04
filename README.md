@@ -67,3 +67,9 @@ See `RESULTS_V0.2.md`, `RESULTS_V0.3.md` and `ROADMAP.md`.
 An original 254,592-parameter V0.3 student learned to copy **89/90 previously unseen strings of 2–4 letters** drawn from a nine-letter alphabet while retaining **24/24** old QA answers on the held-out test. Language validation loss improved from 0.28434 to 0.27006. Crucially, the student still scored **0/12** on unfamiliar actor extraction and **0/12** on unfamiliar action extraction. It is **not** a general entity-extraction capability. Official model remains V0.3.
 
 Run the teacher-authored experiment with `python -m mentra.copy_curriculum --steps 800 --batch-size 20 --eval-every 200`. Read RESULTS_V0.5.md for setup, limitations and full numbers. No paid teacher API was called.
+
+## V0.6 research: unfamiliar span extraction (not promoted)
+
+Starting from V0.5 copy-specialist weights, a controlled experiment trained Mentra to answer Who? or Action? from one fixed short-sentence template. On a fresh held-out set of synthetic actor/action words, exact matches improved from **0/90 to 48/90**. Syntax changes led to major failures and two old test answers regressed. **V0.3 remains the official student**; V0.6 weights are research only. See RESULTS_V0.6.md.
+
+Reproduce: `python -m mentra.span_curriculum --steps 600 --eval-every 150 --batch-size 20`.

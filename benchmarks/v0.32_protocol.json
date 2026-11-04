@@ -1,6 +1,6 @@
 {
-  "version": "mentra-v0.32-official-actor-prefix-invariance-v1",
-  "code_sha256": "c843957ce3ad52830fb656e0d520797321e51394e5b4fd6b4df8bd0b30b5b8a8",
+  "version": "mentra-v0.32b-official-actor-prefix-invariance-v1",
+  "code_sha256": "ea2366bb15fa18de23ae76746be08192f95e0ed004f96327d23502e60b6d2fff",
   "source": "checkpoints/mentra-v0.3.pt",
   "source_sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
   "seeds": [
@@ -54,5 +54,5 @@
   ],
   "no_model_weights_saved": true,
   "no_promotion": true,
-  "protocol_sha256": "784659a8afb43a2551cccd84f28c1364ec81a3e3e6a8e9bfccf45f66ef3bc03b"
+  "protocol_sha256": "13b9a4ff41cea37e6e7c2505491cd61d060af9a1103c7ce053f66d2b34ddc202"
 }

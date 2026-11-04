@@ -58,3 +58,7 @@ V0.8 has two research **component-diverse** checkpoints and two restricted-templ
 - `reports/compositional_v0.8_seed808.json` and `reports/compositional_v0.8_seed809.json` — original machine records.
 
 The full `mentra-ai-v0.8-research.zip` archive contains earlier checkpoints, code, data, V0.8 results and a new SHA256SUMS manifest. **This archive is delivered separately in the conversation and is not hosted by GitHub.** Restore into a fresh repository clone if continuing training from these exact weights.
+
+## V0.9 research artifact handoff
+
+`mentra-ai-v0.9-research.zip` includes V0.3, V0.5, V0.6, V0.7 and V0.8 checkpoint lineage plus **V0.9 seed-910 and seed-911 fixed/diverse research weights**, JSON reports, the exploratory seed-909 negative trial, tests, source and a SHA-256 manifest. The standard checkpoint files live at `checkpoints/seed910/mentra-v0.9-{fixed,diverse}.pt` and `checkpoints/seed911/mentra-v0.9-{fixed,diverse}.pt`. They are **not stored on ordinary GitHub `main`** and must be restored from the archive before continuing those exact weight states. The official checkpoint is still `checkpoints/mentra-v0.3.pt`; do not confuse research weights with a promoted model.

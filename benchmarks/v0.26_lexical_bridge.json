@@ -1,0 +1,564 @@
+{
+  "version": "mentra-v0.26-lexical-bridge-diagnostic-v1",
+  "protocol_sha256": "af930bb62e37c7ffb8433f9a2530836c0b43367e1834df874068df88fc170705",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "initial": {
+    "trained_semantics": {
+      "active_positive": {
+        "complete": 0,
+        "total": 16,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "passive_positive": {
+        "complete": 0,
+        "total": 16,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "active_negative": {
+        "complete": 0,
+        "total": 16,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "passive_negative": {
+        "complete": 0,
+        "total": 16,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      }
+    },
+    "heldout_semantics": {
+      "active_positive": {
+        "complete": 0,
+        "total": 24,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "passive_positive": {
+        "complete": 0,
+        "total": 24,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "active_negative": {
+        "complete": 0,
+        "total": 24,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      },
+      "passive_negative": {
+        "complete": 0,
+        "total": 24,
+        "roles": {
+          "agent": 0,
+          "patient": 0,
+          "action": 0,
+          "negated": 0
+        }
+      }
+    },
+    "auxiliary": {
+      "did_not_control": {
+        "correct": 0,
+        "total": 24
+      },
+      "was_not_bridge": {
+        "correct": 0,
+        "total": 24
+      }
+    },
+    "old_sentinels": {
+      "order": {
+        "first_who": "7/8",
+        "last_who": "0/8",
+        "first_action": "6/8",
+        "last_action": "4/8"
+      },
+      "qa": {
+        "who": "2/8",
+        "action": "0/8"
+      },
+      "copy": 12
+    }
+  },
+  "results": {
+    "2601": {
+      "did_not_control": {
+        "last_train_loss": 0.0017599831335246563,
+        "trained_semantics": {
+          "active_positive": {
+            "complete": 3,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_positive": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "active_negative": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 5,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 16,
+            "roles": {
+              "agent": 10,
+              "patient": 4,
+              "action": 15,
+              "negated": 0
+            }
+          }
+        },
+        "heldout_semantics": {
+          "active_positive": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 10,
+              "patient": 5,
+              "action": 21,
+              "negated": 22
+            }
+          },
+          "passive_positive": {
+            "complete": 1,
+            "total": 24,
+            "roles": {
+              "agent": 5,
+              "patient": 8,
+              "action": 24,
+              "negated": 24
+            }
+          },
+          "active_negative": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 4,
+              "patient": 2,
+              "action": 18,
+              "negated": 24
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 8,
+              "patient": 6,
+              "action": 16,
+              "negated": 0
+            }
+          }
+        },
+        "auxiliary": {
+          "did_not_control": {
+            "correct": 24,
+            "total": 24
+          },
+          "was_not_bridge": {
+            "correct": 0,
+            "total": 24
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "8/8",
+            "last_who": "1/8",
+            "first_action": "4/8",
+            "last_action": "0/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      },
+      "was_not_bridge": {
+        "last_train_loss": 0.0015907547203823924,
+        "trained_semantics": {
+          "active_positive": {
+            "complete": 6,
+            "total": 16,
+            "roles": {
+              "agent": 10,
+              "patient": 11,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_positive": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 11,
+              "patient": 5,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "active_negative": {
+            "complete": 4,
+            "total": 16,
+            "roles": {
+              "agent": 12,
+              "patient": 6,
+              "action": 16,
+              "negated": 14
+            }
+          },
+          "passive_negative": {
+            "complete": 3,
+            "total": 16,
+            "roles": {
+              "agent": 10,
+              "patient": 8,
+              "action": 15,
+              "negated": 14
+            }
+          }
+        },
+        "heldout_semantics": {
+          "active_positive": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 10,
+              "patient": 5,
+              "action": 23,
+              "negated": 22
+            }
+          },
+          "passive_positive": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 10,
+              "patient": 6,
+              "action": 24,
+              "negated": 21
+            }
+          },
+          "active_negative": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 10,
+              "patient": 3,
+              "action": 22,
+              "negated": 22
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 8,
+              "patient": 7,
+              "action": 14,
+              "negated": 22
+            }
+          }
+        },
+        "auxiliary": {
+          "did_not_control": {
+            "correct": 24,
+            "total": 24
+          },
+          "was_not_bridge": {
+            "correct": 24,
+            "total": 24
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "7/8",
+            "last_who": "0/8",
+            "first_action": "4/8",
+            "last_action": "0/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      }
+    },
+    "2602": {
+      "did_not_control": {
+        "last_train_loss": 0.001220240956172347,
+        "trained_semantics": {
+          "active_positive": {
+            "complete": 2,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_positive": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "active_negative": {
+            "complete": 0,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 6,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 16,
+            "roles": {
+              "agent": 6,
+              "patient": 7,
+              "action": 16,
+              "negated": 0
+            }
+          }
+        },
+        "heldout_semantics": {
+          "active_positive": {
+            "complete": 2,
+            "total": 24,
+            "roles": {
+              "agent": 11,
+              "patient": 5,
+              "action": 22,
+              "negated": 23
+            }
+          },
+          "passive_positive": {
+            "complete": 2,
+            "total": 24,
+            "roles": {
+              "agent": 4,
+              "patient": 12,
+              "action": 24,
+              "negated": 24
+            }
+          },
+          "active_negative": {
+            "complete": 1,
+            "total": 24,
+            "roles": {
+              "agent": 8,
+              "patient": 4,
+              "action": 22,
+              "negated": 24
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 4,
+              "patient": 10,
+              "action": 22,
+              "negated": 0
+            }
+          }
+        },
+        "auxiliary": {
+          "did_not_control": {
+            "correct": 24,
+            "total": 24
+          },
+          "was_not_bridge": {
+            "correct": 0,
+            "total": 24
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "7/8",
+            "last_who": "0/8",
+            "first_action": "6/8",
+            "last_action": "0/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      },
+      "was_not_bridge": {
+        "last_train_loss": 0.0009484890033490956,
+        "trained_semantics": {
+          "active_positive": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 7,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_positive": {
+            "complete": 1,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 16,
+              "negated": 15
+            }
+          },
+          "active_negative": {
+            "complete": 0,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 5,
+              "action": 16,
+              "negated": 16
+            }
+          },
+          "passive_negative": {
+            "complete": 0,
+            "total": 16,
+            "roles": {
+              "agent": 8,
+              "patient": 5,
+              "action": 15,
+              "negated": 16
+            }
+          }
+        },
+        "heldout_semantics": {
+          "active_positive": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 10,
+              "patient": 2,
+              "action": 19,
+              "negated": 23
+            }
+          },
+          "passive_positive": {
+            "complete": 0,
+            "total": 24,
+            "roles": {
+              "agent": 4,
+              "patient": 8,
+              "action": 24,
+              "negated": 12
+            }
+          },
+          "active_negative": {
+            "complete": 1,
+            "total": 24,
+            "roles": {
+              "agent": 9,
+              "patient": 4,
+              "action": 20,
+              "negated": 24
+            }
+          },
+          "passive_negative": {
+            "complete": 1,
+            "total": 24,
+            "roles": {
+              "agent": 8,
+              "patient": 8,
+              "action": 14,
+              "negated": 24
+            }
+          }
+        },
+        "auxiliary": {
+          "did_not_control": {
+            "correct": 24,
+            "total": 24
+          },
+          "was_not_bridge": {
+            "correct": 24,
+            "total": 24
+          }
+        },
+        "old_sentinels": {
+          "order": {
+            "first_who": "7/8",
+            "last_who": "1/8",
+            "first_action": "5/8",
+            "last_action": "0/8"
+          },
+          "qa": {
+            "who": "2/8",
+            "action": "0/8"
+          },
+          "copy": 12
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 17.775,
+  "independent_final_scored": false,
+  "no_weights_saved": true,
+  "no_promotion": true
+}

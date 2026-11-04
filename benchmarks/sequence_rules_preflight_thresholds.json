@@ -1,7 +1,7 @@
 {
-  "protocol_id": "mentra-five-symbol-frozen-T1-and-constant-offset-pilot-v3",
+  "protocol_id": "mentra-v0.40-nooffset-constant-and-repeat-alone-v1",
   "date": "2026-11-05",
-  "status": "OWNER_AUTHORIZED_LIMITED_EXECUTION",
+  "status": "V040_FROZEN_BEFORE_TRAINING",
   "code_sha256": {
     "sequence_rule_ambiguity_preflight.py": "e1ca5c6b1a21677eefe7b68c9248bf57ddd230c9f08ffdd036139d06d8ea9d06",
     "frozen_rule_probe_v039.py": "12714f9a3587000c5ef4d52d2a5cc27c3b2842ef7ca573e1eea21e6f3c17b6a6",
@@ -95,20 +95,8 @@
     "T2": "N/A",
     "T3": "N/A",
     "train_or_finetune_existing_checkpoints": false,
-    "no_more_frozen_work_after_this": true
-  },
-  "T1_memorizer": {
-    "type": "Exact key (rule, unordered symbol-set) with empirical uniform fallback on held-out sets",
-    "gate_per_rule_accuracy_le": 0.2,
-    "chance_restricted": 0.2,
-    "expected_fallback_accuracy": 0.2,
-    "empirical_gate_note": "Finite seed-to-seed variation can exceed 20% even without leakage; report any failures without changing splits.",
-    "not_valid_for": [
-      "constant: no distinct two/three-symbol sets",
-      "successor: every two-period prefix traverses ring transitions, so cannot hold out them cleanly",
-      "C1 and C2: not in frozen T1 and no approved heldout-set design"
-    ],
-    "limitation": "Exact set-lookup memorizer is weaker than a short n-gram that can implement copy/repetition; do not claim all memorization excluded."
+    "no_more_frozen_work_after_this": true,
+    "status": "CLOSED_NO_MORE_FROZEN_EVALUATION"
   },
   "allowed_synthetic_test": {
     "type": "ONE constant-rule T2 positional-offset pilot only",
@@ -138,7 +126,8 @@
     "accuracy_pass_threshold": 0.95,
     "report_by_total_length": true,
     "no_model_weights_saved": true,
-    "no_followup_curriculum_run": true
+    "no_followup_curriculum_run": true,
+    "status": "COMPLETED_V039_OFFSET_CONSTANT_PILOT"
   },
   "T2_overall_feasibility": {
     "test_48_64": "All six rules fit two periods within 64 total tokens",
@@ -152,5 +141,167 @@
     "restricted_accuracy": "argmax over abcde logits",
     "report_mean_sd": "Across five sampling seeds, population standard deviation; per rule and per checkpoint"
   },
-  "stop": "After frozen T1 and one constant pilot; no T2 other rules, no T3, no general curriculum."
+  "stop": "After frozen T1 and one constant pilot; no T2 other rules, no T3, no general curriculum.",
+  "legacy_v039_T1_memorizer": {
+    "type": "Exact key (rule, unordered symbol-set) with empirical uniform fallback on held-out sets",
+    "gate_per_rule_accuracy_le": 0.2,
+    "chance_restricted": 0.2,
+    "expected_fallback_accuracy": 0.2,
+    "empirical_gate_note": "Finite seed-to-seed variation can exceed 20% even without leakage; report any failures without changing splits.",
+    "not_valid_for": [
+      "constant: no distinct two/three-symbol sets",
+      "successor: every two-period prefix traverses ring transitions, so cannot hold out them cleanly",
+      "C1 and C2: not in frozen T1 and no approved heldout-set design"
+    ],
+    "limitation": "Exact set-lookup memorizer is weaker than a short n-gram that can implement copy/repetition; do not claim all memorization excluded."
+  },
+  "T1_memorizer": {
+    "gate": "For each evaluated rule separately, pooled-over-five-seeds unrestricted/valid-symbol memorizer T1 accuracy <= restricted_chance + 2 * binomial_null_SE",
+    "binomial_null_SE": "sqrt(p*(1-p)/N); p=1/|symbol alphabet|; N=total memorizer held-out predictions pooled over five seeds",
+    "fallback": "Exact (ordered symbols, prefix parity) lookup trained only on seen combinations, missing-key guesses drawn from observed training-symbol target frequencies",
+    "default_when_holdout_pair_not_seen": "training-frequency empirical guess",
+    "chance_basis": "restricted alphabet for memorizer guessing, not uniform 256-byte prediction",
+    "repeated_test_case_caveat": "The binomial SE assumes independent fallback draws. Repeated prefix lengths of the same held-out pair share structure; do not interpret gate as a formal statistical test of all memorization mechanisms.",
+    "apply_per_rule": true,
+    "not_measured": "cycle-3 baseline deferred, no synthetic cycle-3 model training authorized",
+    "not_applicable": "constant has no multi-symbol sets; successor and composites deferred",
+    "legacy_v039_gate": "Retained separately for audit history; current rule supersedes it"
+  },
+  "v040": {
+    "status": "PREWRITTEN_BEFORE_NOOFFSET_AND_REPEAT_RUNS",
+    "scope": "Re-run constant without offsets; train REPEAT ALONE from scratch. Cycle-3 split declaration only. No other training/eval.",
+    "alphabet": "abcdefghijkl",
+    "vocab_size": 256,
+    "context_size": 64,
+    "symbol_bytes": 1,
+    "train_total_lengths_including_answer": [
+      4,
+      24
+    ],
+    "T1_total_lengths_including_answer": [
+      5,
+      24
+    ],
+    "T2_total_lengths_including_answer": [
+      48,
+      64
+    ],
+    "heldout_symbol_split": {
+      "pair_seed": 4110,
+      "triple_seed": 4111,
+      "repeat_unordered_heldout": 17,
+      "repeat_unordered_total": 66,
+      "repeat_ordered_heldout": 34,
+      "repeat_ordered_total": 132,
+      "cycle3_unordered_heldout": 55,
+      "cycle3_unordered_total": 220,
+      "cycle3_ordered_heldout": 330,
+      "cycle3_ordered_total": 1320,
+      "strict_all_orientations_heldout": true,
+      "every_symbol_appears_in_at_least_two_other_train_combinations": true,
+      "full_lists": "benchmarks/v0.40_heldout_symbol_sets.json"
+    },
+    "constant_nooffset_control": {
+      "seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "baseline": "benchmarks/v0.39_constant_offset_pilot.json",
+      "identical_sample_rng_consumption": true,
+      "alphabet": "abcde",
+      "steps_per_seed": 240,
+      "batch_size": 32,
+      "lr": 0.0005,
+      "train_total_lengths_including_answer": [
+        4,
+        24
+      ],
+      "test_total_lengths_including_answer": [
+        48,
+        64
+      ],
+      "architecture": "same MentraLM, 2 layers, 4 heads, d_model 96, tied output, 256-byte vocab",
+      "offset": "disabled, use original forward; zero additional code changes to original Mentra model",
+      "gradient_counts": "Log 64-element per-position count of training steps with nonzero gradients",
+      "score": "exact unrestricted 256-way and restricted 5-symbol, by every total length",
+      "pass_threshold": 0.95,
+      "save_trained_weights": false
+    },
+    "repeat_only": {
+      "seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "num_seeds": 5,
+      "train_only_rule": "repeat2",
+      "model_init": "independent random initialization for each seed, same MentraLM architecture as frozen",
+      "batch_size": 25,
+      "learning_rate": 0.0005,
+      "optimizer": "AdamW",
+      "training_total_lengths_including_answer": [
+        4,
+        24
+      ],
+      "position_offset": "uniform random independent per batch row in range [0,64-input_length] for all training batches",
+      "loss": "shifted next-token cross-entropy; mask first prediction because second symbol is unknown from first token; supervise all subsequent positions",
+      "evaluation_position_offset": 0,
+      "T1_pairs": "all 34 held-out ordered pairs; complete unordered-set holdout blocks reverse and rotation leakage",
+      "T1_total_lengths_including_answer": [
+        5,
+        24
+      ],
+      "T1_cases_per_seed": 680,
+      "T2_pairs": "24 fixed already-seen ordered pairs, 2 per possible first symbol, not the T1 heldout set",
+      "T2_total_lengths_including_answer": [
+        48,
+        64
+      ],
+      "T2_cases_per_seed": 408,
+      "T1_T2_ambiguity_check": "all cases must pass declared 12-symbol constant/repeat/cycle3 candidate enumeration and >=2 periods; otherwise abort and report counts",
+      "max_examples_per_seed": 20000,
+      "learning_curve_interval_examples": 500,
+      "examples_to_threshold_definition": "FIRST evaluated count from {500,1000,...,20000} at which 256-way unrestricted accuracy >=.95 on BOTH held-out-pair T1 and seen-pair long-length T2 in the SAME checkpoint; if never reached report >20000 censored. No averaging seeds for individual threshold.",
+      "pass_accuracy_unrestricted": 0.95,
+      "report_restricted_accuracy": true,
+      "report_accuracy_per_T1_and_T2_total_length": true,
+      "report_full_learning_curve_every_500_examples": true,
+      "stop_policy": "stop a seed at the first joint passing checkpoint or after 20000 examples; no other training",
+      "per_position_gradient_coverage": "all 64 rows must have nonzero gradient by stopping checkpoint; fail if not",
+      "save_weights": false,
+      "existing_checkpoint_changes": false
+    },
+    "memorizer": {
+      "name": "repeat exact-key lookup on seen ordered pairs and prefix parity; missing-key sampled from empirical train targets",
+      "pooled_over_seeds": true,
+      "gate_applied_per_rule": true,
+      "T1_only": true,
+      "pooled_null_chance": 0.08333333333333333,
+      "expected_pooled_n": 3400,
+      "binomial_null_SE": 0.004739970491621009,
+      "cutoff": 0.09281327431657535,
+      "threshold": "memorizer pooled restricted success proportion <= chance+2SE",
+      "full_vocab_chance": 0.00390625,
+      "note": "Exact lookup cannot capture generic two-back rule; memorizer gate does not establish that the model reasons. If memorizer fails, report failure, do not modify split."
+    },
+    "deferred": [
+      "cycle3 training",
+      "successor",
+      "T3",
+      "composite repairs",
+      "new curriculum",
+      "further frozen checkpoint evaluation"
+    ],
+    "code_paths": [
+      "mentra/sequence_rules_v040.py",
+      "mentra/constant_nooffset_pilot_v040.py",
+      "mentra/repeat_only_v040.py"
+    ],
+    "split_path": "benchmarks/v0.40_heldout_symbol_sets.json"
+  }
 }

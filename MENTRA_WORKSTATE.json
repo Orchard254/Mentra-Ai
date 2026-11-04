@@ -200,7 +200,7 @@
   },
   "latest_rule_evaluation": {
     "version": "V0.41",
-    "status": "COMPLETE_AWAITING_OWNER_ADJUDICATION",
+    "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
     "evaluation_only": true,
     "protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
     "code": "mentra/forward_transfer_v041.py",
@@ -281,5 +281,56 @@
     },
     "restrictions": "No replay, successor, T3, composite repairs or frozen checkpoint work performed; no existing checkpoint modified; no new checkpoints saved."
   },
-  "evaluation_hold": "Owner to adjudicate V0.41 before any additional training or curriculum runs."
+  "evaluation_hold": "V0.41 owner-adjudicated final: transfer criterion not met. V0.42 preregistered; no training authorized.",
+  "v041_final_adjudication": {
+    "date": "2026-11-05",
+    "verdict": "transfer criterion not met",
+    "final": true,
+    "experiment_protocol_and_results_unchanged": true,
+    "negative_transfer_unproven": true
+  },
+  "next_task": {
+    "version": "V0.42",
+    "type": "SCRATCH_CYCLE3_ONLY",
+    "status": "PREREGISTERED_NOT_RUN_AWAITING_OWNER_TRAINING_AUTHORIZATION",
+    "protocol": "benchmarks/v0.42_preregistered_thresholds.json",
+    "seeds": 10,
+    "max_examples_per_seed": 200000,
+    "evaluation_grid_examples": 250,
+    "T2b_total_lengths_including_answer": "25..47",
+    "no_transfer_arms": true,
+    "no_architecture_or_optimizer_changes": true
+  },
+  "open_issues": [
+    {
+      "id": "O1",
+      "issue": "Offset unvalidated on cycle-3",
+      "status": "OPEN",
+      "note": "V0.41 offset comparison addressed repeat2 only; cycle3 uses offsets without a matched no-offset ablation."
+    },
+    {
+      "id": "O2",
+      "issue": "Repeat may be solved by token two back",
+      "status": "OPEN",
+      "note": "Observed repeat2 success does not distinguish a two-back token rule from reusable compositional abstraction."
+    },
+    {
+      "id": "O3",
+      "issue": "Cycle-3 20k cap may be too small",
+      "status": "OPEN",
+      "note": "Right-censoring at 20000 examples prevents a definitive sample-efficiency estimate; V0.42 tests larger scratch cap only."
+    },
+    {
+      "id": "O4",
+      "issue": "V0.36 seeds not independent",
+      "status": "OPEN",
+      "note": "Both V0.36 research descendants share an earlier V0.5 copying source; separate optimizer seeds are not separate lineage initializations."
+    },
+    {
+      "id": "O5",
+      "issue": "Repeat pretraining may yield negative transfer",
+      "status": "HYPOTHESIS_UNPROVEN",
+      "note": "V0.41 established no verified positive transfer, not a formal proof that pretraining causes harm; censored paired runs prevent full means and SDs."
+    }
+  ]
 }

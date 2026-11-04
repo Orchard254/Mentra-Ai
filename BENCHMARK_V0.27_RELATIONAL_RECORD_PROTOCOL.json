@@ -1,1 +1,334 @@
-The requested file reference is not currently visible. Use files.search or files.list to rediscover the file, then retry with a returned ref_id or file_id.
+{
+  "version": "mentra-v0.27-relational-record-exploratory-v1",
+  "code_sha256": "e5087ef9c95198936c39018469d8b9f058a5cc6cd831ccb3cc8377f24b8a22e8",
+  "source_checkpoint": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "names_train": [
+    "veka",
+    "moru",
+    "lapi",
+    "senu",
+    "doki",
+    "fesa"
+  ],
+  "names_ood": [
+    "rano",
+    "buki"
+  ],
+  "verbs": [
+    "hit",
+    "cut",
+    "hurt"
+  ],
+  "forms": {
+    "active_positive": "{a} {v} {p}.",
+    "passive_positive": "{p} was {v} by {a}.",
+    "active_negative": "{a} did not {v} {p}.",
+    "passive_negative": "{p} was not {v} by {a}."
+  },
+  "train_events": [
+    [
+      "moru",
+      "doki",
+      "hurt"
+    ],
+    [
+      "doki",
+      "moru",
+      "hurt"
+    ],
+    [
+      "veka",
+      "lapi",
+      "hurt"
+    ],
+    [
+      "lapi",
+      "veka",
+      "hurt"
+    ],
+    [
+      "moru",
+      "doki",
+      "cut"
+    ],
+    [
+      "doki",
+      "moru",
+      "cut"
+    ],
+    [
+      "veka",
+      "moru",
+      "hurt"
+    ],
+    [
+      "moru",
+      "veka",
+      "hurt"
+    ],
+    [
+      "veka",
+      "fesa",
+      "hurt"
+    ],
+    [
+      "fesa",
+      "veka",
+      "hurt"
+    ],
+    [
+      "veka",
+      "senu",
+      "hit"
+    ],
+    [
+      "senu",
+      "veka",
+      "hit"
+    ],
+    [
+      "veka",
+      "doki",
+      "hit"
+    ],
+    [
+      "doki",
+      "veka",
+      "hit"
+    ],
+    [
+      "moru",
+      "senu",
+      "cut"
+    ],
+    [
+      "senu",
+      "moru",
+      "cut"
+    ],
+    [
+      "veka",
+      "senu",
+      "hurt"
+    ],
+    [
+      "senu",
+      "veka",
+      "hurt"
+    ],
+    [
+      "senu",
+      "doki",
+      "hit"
+    ],
+    [
+      "doki",
+      "senu",
+      "hit"
+    ],
+    [
+      "veka",
+      "fesa",
+      "hit"
+    ],
+    [
+      "fesa",
+      "veka",
+      "hit"
+    ],
+    [
+      "doki",
+      "fesa",
+      "hit"
+    ],
+    [
+      "fesa",
+      "doki",
+      "hit"
+    ]
+  ],
+  "heldout_events": [
+    [
+      "veka",
+      "senu",
+      "cut"
+    ],
+    [
+      "senu",
+      "veka",
+      "cut"
+    ],
+    [
+      "moru",
+      "fesa",
+      "cut"
+    ],
+    [
+      "fesa",
+      "moru",
+      "cut"
+    ],
+    [
+      "lapi",
+      "senu",
+      "hurt"
+    ],
+    [
+      "senu",
+      "lapi",
+      "hurt"
+    ],
+    [
+      "veka",
+      "doki",
+      "cut"
+    ],
+    [
+      "doki",
+      "veka",
+      "cut"
+    ],
+    [
+      "senu",
+      "doki",
+      "cut"
+    ],
+    [
+      "doki",
+      "senu",
+      "cut"
+    ],
+    [
+      "doki",
+      "fesa",
+      "hurt"
+    ],
+    [
+      "fesa",
+      "doki",
+      "hurt"
+    ],
+    [
+      "moru",
+      "fesa",
+      "hit"
+    ],
+    [
+      "fesa",
+      "moru",
+      "hit"
+    ],
+    [
+      "moru",
+      "fesa",
+      "hurt"
+    ],
+    [
+      "fesa",
+      "moru",
+      "hurt"
+    ],
+    [
+      "lapi",
+      "senu",
+      "cut"
+    ],
+    [
+      "senu",
+      "lapi",
+      "cut"
+    ],
+    [
+      "veka",
+      "doki",
+      "hurt"
+    ],
+    [
+      "doki",
+      "veka",
+      "hurt"
+    ]
+  ],
+  "new_name_events": [
+    [
+      "rano",
+      "veka",
+      "hit"
+    ],
+    [
+      "veka",
+      "rano",
+      "hit"
+    ],
+    [
+      "moru",
+      "buki",
+      "cut"
+    ],
+    [
+      "buki",
+      "moru",
+      "cut"
+    ],
+    [
+      "buki",
+      "lapi",
+      "hurt"
+    ],
+    [
+      "lapi",
+      "buki",
+      "hurt"
+    ],
+    [
+      "senu",
+      "rano",
+      "hit"
+    ],
+    [
+      "rano",
+      "senu",
+      "hit"
+    ]
+  ],
+  "seeds": [
+    2701,
+    2702
+  ],
+  "arms": [
+    "direct_qa",
+    "relation_record"
+  ],
+  "steps": 160,
+  "new_steps_per_arm": 120,
+  "old_skill_replay_steps_per_arm": 40,
+  "batch_size": 16,
+  "optimizer": "AdamW",
+  "learning_rate": 0.0001,
+  "clip_norm": 1.0,
+  "cpu_threads": 2,
+  "matched_schedule_sha256": {
+    "2701": "0a8b79802a6bf7e224e73905a5a7c52b2af35a22591ef2aa3567ac5cc43bbf54",
+    "2702": "3b350c545182efad4e85d60af05dbcbb4027899e0fe0536ff061094701114e57"
+  },
+  "treatment": "Same examples and steps; direct answer to one of four QA prompts vs compact four-field record target. Output supervision bytes are NOT equal and MUST be measured.",
+  "record_schema": "agent|patient|action|negated_bit (0=not negated;1=negated)",
+  "oracle_questions": "Seven queries from ground-truth slots, including a not-stated color query; templates are externally generated, not autonomous student questions.",
+  "downstream_answerer": "Deterministic resolver maps predicted record to answers; therefore record+resolver is a hybrid system, not autonomous language question answering.",
+  "metrics": "Step-0 and step-160 per-role exact, four-of-four, strict record parse coverage, resolver question accuracy; training bytes; earlier-order/QA/copy sentinels. Train/heldout/novel-name groups and Now-prefix stress.",
+  "baseline": "Rule-based oracle that already knows all four sentence templates; its strong performance is expected and measures synthetic-task simplicity.",
+  "limitations": [
+    "Same V0.10 source weights for two optimizer seeds, not independent initializations.",
+    "Four synthetic templates and known verbs; not natural language understanding.",
+    "Some grammatical families resemble previously exposed Mentra V0.25/V0.26 experiments.",
+    "4-field target gives more supervised answer bytes than one-field direct QA.",
+    "The learned record format itself and exact extraction objective could be harder than direct QA.",
+    "Only limited previous-task sentinels; not a full retention/promotion gate."
+  ],
+  "no_model_weights_saved": true,
+  "no_checkpoint_selection": true,
+  "no_independent_final": true,
+  "no_promotion": true,
+  "protocol_sha256": "bbee4e54ee8612e2072846b94ebdeda48f3cc9f3a46960725ecd7f4eec28738c"
+}

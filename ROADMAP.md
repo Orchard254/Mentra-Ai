@@ -206,3 +206,12 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Apply the preregistered **each-format** readiness gate; no checkpoint selected, V0.21 final remains sealed, and official V0.3 remains unchanged.
 - [ ] Diagnose which delimiter and label interactions are missing using **training-only ablations**, without tuning on the exposed V0.21 validation templates.
 - [ ] Design genuinely new structural families and new source initializations for independent replication before adding training compute or publishing upgraded weights.
+
+## After V0.22: prioritize taught-format reliability before more novel syntax
+
+- [x] Isolate label, pair-separator and event-joiner formatting factors in training-semantics-only probes.
+- [x] Diagnose the previously taught slash-joined format as disproportionately unlearned (0/4 and 1/4 all-four-correct in two seeds).
+- [x] Preserve first diagnostic scorer failure plus separately frozen fixed protocol before any optimizer update.
+- [ ] Next research: train-only equal-token, matched semantic supervision for `:` and `/` **without adding new format families**, verify exact four-role learning and prior-skill retention across seeds.
+- [ ] Prospectively freeze *new* structural validation/final families only after a reliable taught-format gain; do not recycle V0.21 or V0.22 exposed probes.
+- [ ] Official V0.3 unchanged; no checkpoint promotion or GPU scale absent independent cross-format replication.

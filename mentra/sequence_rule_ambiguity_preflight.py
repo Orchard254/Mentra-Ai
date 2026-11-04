@@ -1,89 +1,202 @@
-"""Pure, no-dataset-generated rule ambiguity specification for Mentra preflight.
+"""Prospective Mentra sequence-rule definitions and ambiguity guards.
 
-This file does not load weights, create samples or score any model.
-The labels are candidate source rules, not hidden answers read from a checkpoint.
+PRE-FLIGHT ONLY. This module does not generate benchmark datasets, load model
+weights, score predictions, or train models. --sanity checks solely fixed
+hand-authored examples illustrating the announced rule semantics.
+
+Candidate predictions are enumerated over all *compatible* source families,
+even when a competitor itself has not yet shown two full periods. This
+prevents understating ambiguity from underdetermined hypotheses.
 """
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 
-ALPHABET = "abcdefghi"  # nine separate UTF-8 single-byte tokens
-RING = ALPHABET
-RULES = ("repeat2", "copy_back_once", "cycle3", "successor", "constant")
+ALPHABET = "abcdefghi"  # each a single ASCII byte, identical token ID
+RING = "badfhgice"      # one fixed permutation; seed 4100 applied to alphabet
+assert len(ALPHABET) == len(RING) == 9 and set(ALPHABET) == set(RING)
+
+BASE_RULES = ("constant", "repeat2", "cycle3", "successor")
+COMPOSITES = ("interleave_successor_constant", "shifted_cycle3")
+RULES = BASE_RULES + COMPOSITES
+PERIOD = {
+    "constant": 1,
+    "repeat2": 2,
+    "cycle3": 3,
+    "successor": 9,
+    "interleave_successor_constant": 18,
+    "shifted_cycle3": 27,
+}
+MIN_PREFIX_LENGTH = {rule: 2 * period for rule, period in PERIOD.items()}
 
 
-def candidates(prefix: str) -> dict[str, str]:
-    """Next symbols implied by all compatible, defined source rules.
+def successor(symbol: str, steps: int = 1) -> str:
+    """Advance on the single declared nine-symbol ring, not alphabet order."""
+    if len(symbol) != 1 or symbol not in RING:
+        raise ValueError("symbol outside ring")
+    return RING[(RING.index(symbol) + steps) % len(RING)]
 
-    `copy_back_once` is defined only for two unequal symbols: A B -> A.
-    Consequently it cannot be discriminated from `repeat2` using that
-    prefix and one next-token answer; this is intentional and reported.
+
+def next_candidates(prefix: str) -> dict[str, str]:
+    """Every rule-compatible next symbol, without choosing the generator label.
+
+    These are mathematical predictions from a prefix, not model predictions.
+    A candidate can be compatible even if its family lacks two full periods;
+    that family must still participate in the ambiguity comparison.
     """
-    if not prefix or any(x not in ALPHABET for x in prefix):
+    if not prefix or any(c not in ALPHABET for c in prefix):
         return {}
     n = len(prefix)
-    found: dict[str, str] = {}
+    predicted: dict[str, str] = {}
     if len(set(prefix)) == 1:
-        found["constant"] = prefix[-1]
+        predicted["constant"] = prefix[-1]
     if n >= 2 and prefix[0] != prefix[1] and all(
-        prefix[i] == prefix[i - 2] for i in range(2, n)
+        prefix[i] == prefix[i % 2] for i in range(2, n)
     ):
-        found["repeat2"] = prefix[-2]
-        if n == 2:
-            found["copy_back_once"] = prefix[-2]
+        predicted["repeat2"] = prefix[n % 2]
     if n >= 3 and len(set(prefix[:3])) == 3 and all(
-        prefix[i] == prefix[i - 3] for i in range(3, n)
+        prefix[i] == prefix[i % 3] for i in range(3, n)
     ):
-        found["cycle3"] = prefix[-3]
-    def succ(c: str) -> str:
-        return RING[(RING.index(c) + 1) % len(RING)]
-    if n >= 2 and all(prefix[i] == succ(prefix[i - 1]) for i in range(1, n)):
-        found["successor"] = succ(prefix[-1])
-    return found
+        predicted["cycle3"] = prefix[n % 3]
+    if n >= 2 and all(
+        prefix[i] == successor(prefix[i - 1]) for i in range(1, n)
+    ):
+        predicted["successor"] = successor(prefix[-1])
+    # Composite 1: even indices follow successor, odd indices are fixed.
+    # The phase is defined relative to the beginning of the observed prefix.
+    if n >= 3 and all(prefix[i] == prefix[1] for i in range(1, n, 2)) and all(
+        prefix[i] == successor(prefix[i - 2]) for i in range(2, n, 2)
+    ):
+        predicted["interleave_successor_constant"] = (
+            prefix[1] if n % 2 else successor(prefix[-2])
+        )
+    # Composite 2: A B C, succ(A) succ(B) succ(C), succ^2(A) ...
+    if n >= 3 and len(set(prefix[:3])) == 3 and all(
+        prefix[i] == successor(prefix[i % 3], i // 3)
+        for i in range(3, n)
+    ):
+        predicted["shifted_cycle3"] = successor(prefix[n % 3], n // 3)
+    return predicted
 
 
-def audit(prefix: str, proposed_rule: str | None = None, target: str | None = None) -> dict:
-    """Require either one prediction or unanimous predictions across all compatible rules.
+def audit(prefix: str, declared_rule: str, expected: str | None = None) -> dict:
+    """Validate unambiguous next-byte ground truth and >=2 complete periods.
 
-    In the eventual generator, each candidate row must also have its claimed
-    generating rule among the compatible rules and a matching target.
+    No hidden rule identifier is presented to the trained model; declared_rule
+    exists only in generator metadata. Exactly one compatible rule OR all
+    compatible rules agreeing is permitted. Candidate rules with fewer than
+    their own two periods still count toward ambiguity.
     """
-    preds = candidates(prefix)
-    agreed = set(preds.values())
-    compatible = proposed_rule is None or proposed_rule in preds
-    target_matches = target is None or (len(target) == 1 and agreed == {target})
-    keep = bool(preds) and len(agreed) == 1 and compatible and target_matches
+    if declared_rule not in RULES:
+        raise ValueError("Unknown declared generator family")
+    candidates = next_candidates(prefix)
+    answers = set(candidates.values())
+    violations = []
+    if declared_rule not in candidates:
+        violations.append("declared_rule_incompatible")
+    if len(prefix) < MIN_PREFIX_LENGTH[declared_rule]:
+        violations.append("fewer_than_two_complete_periods")
+    if len(answers) != 1:
+        violations.append("conflicting_compatible_rule_predictions")
+    if expected is not None and (len(expected) != 1 or expected not in answers):
+        violations.append("target_mismatch")
+    if len(prefix) + 1 > 64:
+        violations.append("exceeds_64_tokens_including_answer")
+    reason = violations[0] if violations else "kept"
     return {
         "prefix": prefix,
-        "rule_predictions": preds,
-        "status": "KEPT" if keep else "DISCARDED",
-        "reason": (
-            "unambiguous" if keep else
-            "no_consistent_rule" if not preds else
-            "conflicting_next_tokens" if len(agreed) > 1 else
-            "claimed_rule_incompatible" if not compatible else
-            "target_does_not_match"
-        ),
+        "declared_rule": declared_rule,
+        "period": PERIOD[declared_rule],
+        "required_two_period_prefix_length": MIN_PREFIX_LENGTH[declared_rule],
+        "candidates": candidates,
+        "answer_if_unambiguous": next(iter(answers)) if len(answers) == 1 else None,
+        "decision": "KEPT" if reason == "kept" else "DISCARDED",
+        "reason": reason,
+        "all_rejection_reasons": violations,
     }
 
 
-def two_step_compose(prefix: str, first_rule: str, second_rule: str) -> str | None:
-    """A ▷ B: apply A once to history, then B once to augmented history.
+def interleave_successor_constant(start: str, fixed: str, length: int) -> str:
+    """Composite C1. t=2k: successor^k(start); t=2k+1: fixed."""
+    if start not in RING or fixed not in RING:
+        raise ValueError("Symbols must belong to ring")
+    if length < 1:
+        raise ValueError("Positive length required")
+    return "".join(successor(start, t // 2) if t % 2 == 0 else fixed
+                   for t in range(length))
 
-    The intermediate predicted symbol is NOT shown to the model. An evaluation
-    input must specify the ordered pair separately; without conditioning this
-    operation generally is not inferable from the prefix alone.
+
+def shifted_cycle3(first_three: str, length: int) -> str:
+    """Composite C2. t=3k+j: successor^k(first_three[j]), j in {0,1,2}."""
+    if len(first_three) != 3 or len(set(first_three)) != 3 or any(
+        char not in RING for char in first_three
+    ):
+        raise ValueError("Need 3 distinct ring symbols")
+    if length < 1:
+        raise ValueError("Positive length required")
+    return "".join(successor(first_three[t % 3], t // 3)
+                   for t in range(length))
+
+
+def verify_t1_context_split(
+    train_combos: Mapping[str, Sequence[Sequence[str]]],
+    test_combos: Mapping[str, Sequence[Sequence[str]]],
+) -> None:
+    """Future split guard; never called during preflight or preview.
+
+    Pairs/triples are represented by sorted distinct symbol tuples. Requires
+    disjoint combinations and each held-out symbol to appear in >=2 *other*
+    combinations for the same rule in training, independent of token presence.
+    Constant has no meaningful pair/triple split, and successor with two full
+    nine-symbol periods necessarily traverses all nine fixed ring transitions:
+    those rules cannot satisfy T1's *new pair/triple* interpretation.
     """
-    first = candidates(prefix).get(first_rule)
-    if first is None:
-        return None
-    return candidates(prefix + first).get(second_rule)
+    for rule in ("repeat2", "cycle3"):
+        tr = {tuple(sorted(row)) for row in train_combos.get(rule, ())}
+        te = {tuple(sorted(row)) for row in test_combos.get(rule, ())}
+        expected_width = 2 if rule == "repeat2" else 3
+        if not tr or not te:
+            raise ValueError(f"{rule}: training and test combos required")
+        if any(len(x) != expected_width or len(set(x)) != len(x)
+               or any(sym not in ALPHABET for sym in x) for x in tr | te):
+            raise ValueError(f"{rule}: invalid pair/triple")
+        if tr & te:
+            raise ValueError(f"{rule}: held-out combination present in training")
+        for combo in te:
+            for sym in combo:
+                contexts = {row for row in tr if sym in row and row != combo}
+                if len(contexts) < 2:
+                    raise ValueError(f"{rule}: symbol {sym!r} lacks two other training contexts")
+    # Historical natural-language and V0.36 word exposure is separate; it is
+    # not evidence of exposure to a held-out synthetic generating rule.
+
+
+def handwritten_sanity_cases() -> list[tuple[str, str, str]]:
+    """Fixed explanatory examples only; NOT benchmark samples."""
+    return [
+        ("aaaa", "constant", "a"),
+        ("baba", "repeat2", "b"),
+        ("aeiaei", "cycle3", "a"),
+        ("badfhgicebadfhgice", "successor", "b"),
+        (interleave_successor_constant("b", "e", 36), "interleave_successor_constant", "b"),
+        (shifted_cycle3("aei", 54), "shifted_cycle3", "a"),
+        ("aei", "cycle3", "a"),  # one-period cycle3 also matches an underdetermined shift
+        ("ba", "repeat2", "b"),  # repeat disagrees with ring successor
+        (RING, "successor", "b"),  # one period of successor
+        (interleave_successor_constant("b", "e", 18), "interleave_successor_constant", "b"),
+        (shifted_cycle3("aei", 27), "shifted_cycle3", "a"),
+    ]
 
 
 if __name__ == "__main__":
-    # Hand-authored fixed sanity cases only; this is NOT benchmark generation.
-    from pprint import pprint
-    for p in ("ac", "aba", "abca", "aaa", "ab", "abc", "aei"):
-        pprint(audit(p), sort_dicts=False)
-    print("T3 composition sanity:", "increment then cycle3 on 'ab' =>",
-          two_step_compose("ab", "successor", "cycle3"))
+    print("Preflight sanity only; no dataset generation, model loading or evaluation")
+    print("SINGLE_BYTE_ALPHABET", ALPHABET)
+    print("SHUFFLED_SUCCESSOR_RING", " -> ".join(RING + RING[:1]))
+    print("PERIODS", PERIOD)
+    counts = {"KEPT": 0, "DISCARDED": 0}
+    for prefix, rule, expected in handwritten_sanity_cases():
+        r = audit(prefix, rule, expected)
+        counts[r["decision"]] += 1
+        print(f"{r['decision']:<9} {rule:<32} {prefix!r:<70} ",
+              f"candidates={r['candidates']} reasons={r['all_rejection_reasons']}")
+    print("SANITY_ONLY_COUNTS", counts)

@@ -161,3 +161,12 @@ A capability is provisional until supported by tests on unfamiliar examples. Nev
 - [x] Keep V0.3 stable, no research model promoted and no duplicate binary archive.
 - [ ] V0.16: pre-register a minimal, matched-update/gradient-norm control with strict per-role retention and fresh structural validation; allow a pilot early-stop before final test.
 - [ ] Do not infer that negative dot products by themselves prove causal forgetting or justify gradient surgery.
+
+## V0.16 — Minibatch timing and gradient clipping (diagnostic, complete)
+
+- [x] Freeze a matched-minibatch experimental protocol before the pilot.
+- [x] Compare blocked vs spaced rehearsal with the **identical set of training batches**.
+- [x] Compare clip 1.0 vs 0.25 with identical spaced batch order and AdamW updates.
+- [x] Preserve individual-role, copy and language retention checks.
+- [x] Stop after three 40-update pilot arms scored 0/72 all-four validation sentences; no new weights.
+- [ ] V0.17: minimal overfitting/learnability sanity check (four-answer discrimination before more optimization).

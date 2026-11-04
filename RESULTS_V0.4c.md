@@ -38,7 +38,7 @@ python -m mentra.compare_curricula
 python -m mentra.robustness_audit --output reports/robustness_v0.4c.json
 ~~~
 
-Local verification: **33 automated tests passed** (29 before this audit + 4 new tests). The audit performs zero training updates.
+Local verification in the full local workspace: **33 automated tests passed** (including 4 tests from the separate V0.4a research branch). This branch contains **29 tests** from main + V0.4b + V0.4c. The audit performs zero training updates.
 
 ## Limitations
 

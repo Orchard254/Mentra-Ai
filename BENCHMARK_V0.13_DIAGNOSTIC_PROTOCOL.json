@@ -1,0 +1,106 @@
+{
+  "version": "mentra-v0.13-rehearsal-coverage-diagnostic-v1",
+  "diagnostic_only": true,
+  "exposed_data": "V0.12 training and validation ONLY; do not use final-test data",
+  "source_checkpoint_hashes": {
+    "1212": {
+      "file": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+      "sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18"
+    },
+    "1213": {
+      "file": "checkpoints/seed1013/mentra-v0.10-contrastive.pt",
+      "sha256": "aa97de83435a275d63343a7e83bfe35e91700a13be344a0da1090d27efd9c080"
+    }
+  },
+  "seeds": [
+    1212,
+    1213
+  ],
+  "policies": [
+    "legacy",
+    "balanced"
+  ],
+  "training_format": "diverse (same V0.12 training examples per pair)",
+  "steps_per_policy_per_seed": 160,
+  "evaluation_step": 160,
+  "lr": 0.00012,
+  "batch_size": 16,
+  "threads": 2,
+  "regression_limits": {
+    "qa": 0.1,
+    "copy": 0.1,
+    "grammar": 0.2,
+    "order": 0.15,
+    "language": 0.15
+  },
+  "rehearsal_coverage_400_steps": {
+    "legacy": {
+      "prior_order": {
+        "first_who": 0,
+        "last_who": 20,
+        "first_action": 0,
+        "last_action": 20
+      },
+      "grammar": {
+        "who": 0,
+        "action": 40
+      },
+      "old_qa": {
+        "who": 0,
+        "action": 40
+      }
+    },
+    "balanced": {
+      "prior_order": {
+        "first_who": 10,
+        "last_who": 10,
+        "first_action": 10,
+        "last_action": 10
+      },
+      "grammar": {
+        "who": 20,
+        "action": 20
+      },
+      "old_qa": {
+        "who": 20,
+        "action": 20
+      }
+    }
+  },
+  "rehearsal_coverage_previous_v010_600_steps": {
+    "legacy": {
+      "prior_order": {
+        "first_who": 0,
+        "last_who": 60,
+        "first_action": 0,
+        "last_action": 30
+      },
+      "grammar": {
+        "who": 0,
+        "action": 60
+      },
+      "old_qa": {
+        "who": 0,
+        "action": 60
+      }
+    },
+    "balanced": {
+      "prior_order": {
+        "first_who": 23,
+        "last_who": 23,
+        "first_action": 22,
+        "last_action": 22
+      },
+      "grammar": {
+        "who": 30,
+        "action": 30
+      },
+      "old_qa": {
+        "who": 30,
+        "action": 30
+      }
+    }
+  },
+  "conclusion_limit": "Post-hoc calibration; no fresh independent result, no checkpoint promotion, no statistical significance",
+  "protocol_sha256": "32b8817ff86e179847427beb8bfa1e997836430e7f7326994918dbafd1c84917"
+}

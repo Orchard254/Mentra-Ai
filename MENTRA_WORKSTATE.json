@@ -1,7 +1,7 @@
 {
   "schema_version": "mentra-active-state-v1",
   "as_of": "2026-11-04",
-  "purpose": "Machine-readable continuation record for future development, not a user-facing report. Update this one file after each verified experiment.",
+  "purpose": "Single machine-readable continuation state: read before changing Mentra; update in place after each verified study.",
   "repository": "Orchard254/Mentra-Ai",
   "official_release": {
     "version": "V0.3",
@@ -16,126 +16,113 @@
     "restoration": "Extract the archive preserving mentra-ai/ as the working directory; execute from its root and verify SHA-256 before training."
   },
   "active_pattern": {
-    "id": "P01-b",
-    "definition": "Identify a never-trained four-character actor name in a short active sentence, even when context shifts its word position",
-    "mastery_status": "NOT_MASTERED",
-    "prerequisite_evidence": "V0.5 research source copies 35/36 truly new four-character validation names directly, while official V0.3 copies 0/36; neither source can initially answer Who? for these names.",
-    "never_conflate_with": [
-      "open-vocabulary semantic understanding",
-      "general actor identification",
-      "stable multi-format transfer",
-      "model-generated questions"
+    "id": "P00-delimited-short-span-copy",
+    "definition": "Given Copy: [fourbytes] or Copy: (fourbytes), output exactly the enclosed four bytes without delimiters, including lexemes excluded from all training examples.",
+    "status": "NARROW_INDEPENDENT_FINAL_AND_RETENTION_GATE_PASSED_RESEARCH_ONLY",
+    "scope": [
+      "four-byte alphabet abcdefghi",
+      "delimiters [ ] and ( ) shown during training",
+      "familiar Copy:/Answer: question structure"
+    ],
+    "not_yet_proven": [
+      "Select a bracketed name amid distractor words",
+      "Extract an unmarked entity or any semantic actor",
+      "Transfer to unseen delimiters or alphabets",
+      "Independent initializations and broad catastrophic-forgetting resistance"
     ]
   },
   "latest_experiment": {
-    "version": "V0.34",
-    "code": "mentra/actor_from_copy_v034.py",
-    "frozen_protocol": "benchmarks/v0.34_protocol.json",
-    "measurements": "benchmarks/v0.34_results.json",
-    "protocol_sha256": "26e9b52ab7c10412aabdb8525efa35b908563a1daf4382c0b8c5af6336e54065",
-    "sources": {
-      "official_v03": {
-        "path": "checkpoints/mentra-v0.3.pt",
-        "sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f"
+    "version": "V0.36",
+    "code": "mentra/delimiter_copy_v036.py",
+    "frozen_protocol": "benchmarks/v0.36_protocol.json",
+    "raw_metrics": "benchmarks/v0.36_results.json",
+    "protocol_sha256": "4a1d7e1c05a5fbec75e053b7b278c9730b44c07613c00f2c09d842589b2257ea",
+    "source": "checkpoints/mentra-v0.5-copy.pt",
+    "source_sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
+    "design": "Matched no-delimiter plain-copy control vs delimiter-stripping copy curriculum, two optimizer seeds per arm, same new 4-byte words and old-replay schedule.",
+    "steps_per_arm": 400,
+    "total_optimizer_updates": 1600,
+    "chosen_update": 200,
+    "validation_at_selection": {
+      "seed3601": {
+        "bracket": "64/64",
+        "parentheses": "64/64",
+        "old_who": "12/12",
+        "old_action": "12/12",
+        "old_copy": "24/24"
       },
-      "copy_v05": {
-        "path": "checkpoints/mentra-v0.5-copy.pt",
-        "sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
-        "status": "historical research checkpoint only"
+      "seed3602": {
+        "bracket": "60/64",
+        "parentheses": "62/64",
+        "old_who": "12/12",
+        "old_action": "11/12",
+        "old_copy": "24/24"
       }
     },
-    "optimizer_seeds": [
-      3401,
-      3402
+    "sealed_final_opened_once": true,
+    "final_is_now_exposed": true,
+    "sealed_final_scores": {
+      "seed3601": {
+        "bracket": "62/64",
+        "parentheses": "64/64"
+      },
+      "seed3602": {
+        "bracket": "61/64",
+        "parentheses": "62/64"
+      }
+    },
+    "matched_plain_copy_control_on_bracket_validation": "0/64 for both wrappers for each seed at every checkpoint",
+    "reproduction": "Separate identical run matched all metrics and both SHA-256 hashes of chosen serialized binary checkpoints.",
+    "later_step_regressions": "Seed 3601 old Action fell to 9/12 at 400; seed 3602 delimiter validation fell to 43/64 in both formats and copy to 19/24 at 400. Do not use these later states.",
+    "qualified_checkpoints": [
+      {
+        "seed": 3601,
+        "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3601.pt",
+        "library_file_id": "libfile_c94ac5c57a8881918511e91ef3a933b9",
+        "file_id": "file_00000000cd6482438c7be0415e8941e6",
+        "sha256": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3"
+      },
+      {
+        "seed": 3602,
+        "library_path": "/Mentra Research Artifacts/mentra-v0.36-delimited-seed3602.pt",
+        "library_file_id": "libfile_820e63ff2be88191bb56e965e60398cf",
+        "file_id": "file_0000000072cc8211a468edf413347754",
+        "sha256": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
+      }
     ],
-    "steps_per_arm": 600,
-    "arms_per_seed": 2,
-    "training_update_budget": 2400,
-    "new_name_train_val_sealed_final": [
-      240,
-      36,
-      36
+    "storage_verification": "Both Library checkpoint files were re-materialized and SHA-256 compared with originals; exact match.",
+    "official_v03_unchanged_sha256": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
+    "release_promoted": false
+  },
+  "prior_diagnostic": {
+    "version": "V0.35",
+    "code": "mentra/marked_span_v035.py",
+    "protocol": "benchmarks/v0.35_protocol.json",
+    "raw": "benchmarks/v0.35_results.json",
+    "diagnostic_status": "FAILED; old QA retention readout INVALID due to 8-byte generation cap, while marked-sentence validation near zero. Never treat original old QA 0/12 as true forgetting.",
+    "validation_at_600": [
+      7,
+      23
     ],
-    "baseline_new_name_who_simple": "0/36 for each source",
-    "after_200_steps_simple_who": {
-      "official_v03": [
-        "2/36",
-        "2/36"
-      ],
-      "copy_v05": [
-        "28/36",
-        "26/36"
-      ]
-    },
-    "after_600_steps_simple_who": {
-      "official_v03": [
-        "23/36",
-        "23/36"
-      ],
-      "copy_v05": [
-        "22/36",
-        "29/36"
-      ]
-    },
-    "new_prefix_validation": "0/36 for EVERY source/seed/checkpoint; no structural transfer demonstrated",
-    "posthoc_source_only_direct_copy_probe_validation_words": {
-      "official_v03": "0/36",
-      "copy_v05": "35/36",
-      "selection_eligible": false,
-      "note": "Post-hoc diagnostic; same exposed V0.34 validation words, never use for model selection"
-    },
-    "original_old_who_action_retention_last_check": {
-      "official_v03_seed3401": "12/12 Who, 12/12 Action",
-      "official_v03_seed3402": "11/12 Who, 12/12 Action",
-      "copy_v05_seed3401": "12/12 Who, 12/12 Action",
-      "copy_v05_seed3402": "12/12 Who, 12/12 Action"
-    },
-    "mastery_gate_passed": false,
-    "independent_final_opened": false,
-    "new_weights_saved": false,
-    "promoted": false,
-    "experiment_reproduced_in_second_execution": false,
-    "controls_and_limitations": [
-      "Exact 4-character train/validation/final strings are disjoint and also excluded from historical V0.5 copying and V0.6/V0.7 data pools",
-      "V0.3 and V0.5 differ in complete training history, so source advantage is NOT identified as a causal effect of copy training alone",
-      "Both optimizer seeds per source share exactly one pretrained checkpoint; not independent initialization replications",
-      "Only nine-character copy alphabet, four action strings and narrow synthetic syntax",
-      "Validation names and At home format are now exposed; no further model selection on them",
-      "Historically exposed Who/Action/copy retention pools are narrow",
-      "V0.34 sealed final remained unopened and must not be opened as a retrospective diagnostic"
-    ]
+    "total_validation_questions": 192,
+    "fresh_independent_final_never_opened": true,
+    "weights_saved": false
   },
   "next_action": {
-    "priority": "Investigate stable reuse of the already learned copying primitive for actor-span selection across novel sentence positions; do not teach a second semantic pattern yet.",
-    "proposed_study": "Prospectively freeze genuinely new lexical and structural splits; use copy-trained V0.5 as research lineage alongside a matched ablation, teach one actor-span extraction pattern with deliberate position diversity, and monitor copy/Who/Action/language retention. Include independently trained source lineages before strong claims.",
-    "experimental_guard": "Do not tune on V0.34 exposed At home format or 36 validation names. Fix selection and final gates in writing before training. Save an actual research checkpoint only if it passes all fresh gates; leave official V0.3 unchanged.",
-    "emphasis": "Promote actual trained student knowledge only after confirmed mastery. Pattern evidence and transferable skill are distinct."
+    "priority": "Cumulative prerequisite P00b: use BOTH V0.36 saved research checkpoint lineages as starting weights; extract a bracketed four-byte name from short sentences containing other names at multiple positions.",
+    "protocol": "Freeze fresh train/validation/final lexical and structural groups BEFORE training; exclude V0.35 and V0.36 lexical splits; require per-position and per-frame thresholds, plus retention of V0.36 delimiter copying and earlier copy/Who/Action/language. Compare both saved lineages. Do not tune on exposed finals.",
+    "progression_rule": "Promote a new research-only checkpoint only if prospective independent final passes per-cell accuracy AND every established prior competency retained; preserve earlier checkpoint files as fallback.",
+    "guards": [
+      "CPU and 254592 params",
+      "No automatic advancement to actor identification",
+      "Avoid previously exposed V0.34\u2013V0.36 val/final prompts",
+      "Do not confuse two optimizer seeds with independently trained source initializations",
+      "Never update V0.3 official binary"
+    ]
   },
   "storage_policy": {
-    "retain": [
-      "current reproducible trainer",
-      "frozen protocol",
-      "raw metric JSON",
-      "this one active workstate",
-      "passing binary weights only if independently qualified"
-    ],
-    "avoid": [
-      "redundant narrative reports",
-      "temporary Library transfer duplicates",
-      "failed training checkpoints"
-    ],
-    "change_workstate_in_place": true
-  },
-  "previous_experiment_summary": {
-    "version": "V0.32b",
-    "source": "official V0.3",
-    "code": "mentra/actor_invariance_v032.py",
-    "protocol": "benchmarks/v0.32_protocol.json",
-    "measurements": "benchmarks/v0.32_results.json",
-    "validation": "18/18 for two prefix forms, both seeds by step 80",
-    "final": "seed3201 34/36, seed3202 31/36; worst format 13/18",
-    "mastered": false,
-    "final_exposed": true,
-    "weights_saved": false
+    "GitHub": "Reproducible active trainer, frozen protocol, raw results, updated MENTRA_WORKSTATE.json; no repetitive reports.",
+    "Library": "Save only qualified binary weights plus original historical archive; remove temporary transfer copies after verified GitHub commits.",
+    "update_workstate_in_place": true
   }
 }

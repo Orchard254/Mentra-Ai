@@ -1,4 +1,4 @@
-"""V0.11c: post-hoc error taxonomy on the already-exposed V0.11b audit.
+"""V0.11d: post-hoc error taxonomy on the already-exposed V0.11b audit.
 
 Never trains or selects a model. Reproduces all four output predictions per
 sentence, checks their exact counts against the published V0.11b audit, then
@@ -143,7 +143,7 @@ def audit(frozen: dict, reference: dict, sources: dict, output: Path) -> dict:
             if digest(Path(path)) != reference["sources"][str(seed)][arm]:
                 raise ValueError("Checkpoint changed during audit")
     report = {
-        "study": "mentra-v0.11c-posthoc-error-taxonomy",
+        "study": "mentra-v0.11d-posthoc-error-taxonomy",
         "status": "diagnostic only: no training, checkpoint selection, or promotion",
         "protocol_sha256": frozen["protocol_sha256"],
         "sources": reference["sources"],
@@ -165,7 +165,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--protocol", default="BENCHMARK_V0.11b_PROTOCOL.json")
     p.add_argument("--reference", default="benchmarks/v0.11b_frozen_audit.json")
-    p.add_argument("--output", default="benchmarks/v0.11c_posthoc_error_audit.json")
+    p.add_argument("--output", default="benchmarks/v0.11d_posthoc_error_audit.json")
     p.add_argument("--seed1012-ordinary", default="checkpoints/seed1012/mentra-v0.10-ordinary.pt")
     p.add_argument("--seed1012-contrastive", default="checkpoints/seed1012/mentra-v0.10-contrastive.pt")
     p.add_argument("--seed1013-ordinary", default="checkpoints/seed1013/mentra-v0.10-ordinary.pt")

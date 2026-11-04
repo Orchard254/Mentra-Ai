@@ -119,3 +119,7 @@ See [WORKFLOW.md](WORKFLOW.md) for recorded-run, artifact-bundling and recovery 
 ## V0.11b: frozen fresh-format audit (no training)
 
 Four saved V0.10 checkpoints were evaluated against newly frozen, balanced sentence families and disjoint synthetic lexicons. **Every checkpoint scored 0/192 fully correct four-question sentences on its fresh final split.** Validation successes clustered in one connective format, demonstrating severe format sensitivity. This is a research diagnosis only, not a new release; the official V0.3 checkpoint is unchanged. See `RESULTS_V0.11b.md`, `BENCHMARK_V0.11b_PROTOCOL.json` and `benchmarks/v0.11b_frozen_audit.json`.
+
+## V0.12 — Fresh synthetic structural-diversity experiment (research only)
+
+Two CPU experiments compared identical semantic two-event questions rendered in either one fixed or eight varied training formats. With fresh five-letter words and four independent held-out final sentence families, **only seed 1212 showed a small complete-sentence gain: 5/128 diverse versus 0/128 restricted**. Seed 1213 scored 0/128 in both selected arms; its highest-scoring diverse candidate failed old-skill retention. The experiment is **not a model promotion**, and V0.3 remains official. See `RESULTS_V0.12.md` and the frozen `BENCHMARK_V0.12_PROTOCOL.json`. Full machine reports and qualifying weights are preserved as a small incremental backup, not committed to Git.

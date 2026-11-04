@@ -100,3 +100,12 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Diagnose zero final four-of-four success and concentration of validation accuracy in one connective format.
 - [x] Preserve official V0.3 and existing Library recovery archives; no redundant checkpoint packaging.
 - [ ] Next: design new, untouched, pre-registered training and evaluation families with a meaningful family-floor objective and prior-skill retention checks.
+
+## V0.12 — Matched-content structural diversity (completed research; not promoted)
+
+- [x] Freeze new five-letter actor/action lexicons and four balanced validation/final format families before any experiment.
+- [x] Compare one restricted versus eight diverse training formats with matched semantic pairs, order swaps and equal CPU update budgets.
+- [x] Run pilot without final test and independently seeded corrected experiments (1212/1213), with prior QA, grammar, order, copy and language retention gates.
+- [x] Record **5/128 versus 0/128** complete final sentences for diverse vs restricted in seed 1212, and **0/128 for both** in seed 1213; reject training gains that fail retention.
+- [x] Preserve V0.3 as official and new research weights as a small incremental recovery artifact.
+- [ ] Next: investigate stability/plasticity and role-focused retention rather than scaling the same brittle curriculum or reusing exposed benchmarks.

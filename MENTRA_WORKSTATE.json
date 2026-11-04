@@ -98,10 +98,11 @@
         "experiment_protocol_and_results_unchanged": true,
         "negative_transfer_unproven": true
       },
-      "evaluation_hold": "V0.41 owner-adjudicated final: transfer criterion not met. V0.42 preregistered; no training authorized.",
+      "evaluation_hold": "V0.41 final: transfer criterion not met. V0.42 a2 committed and read-only preflight passed. No optimizer training authorized; await owner confirmation.",
       "v042_protocols_in_precedence_order": [
         "benchmarks/v0.42_preregistered_thresholds.json",
-        "benchmarks/v0.42_amended_thresholds_2026-11-05.json"
+        "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
+        "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json"
       ]
     },
     "text_roles": {
@@ -309,7 +310,7 @@
     "version": "V0.42",
     "track": "sequence_rules",
     "type": "SCRATCH_CYCLE3_PAIRED_POSITION_OFFSET_ABLATION",
-    "status": "PREREGISTERED_NOT_RUN_AWAITING_OWNER_TRAINING_AUTHORIZATION",
+    "status": "A2_PREREGISTERED_PREFLIGHT_PASSED_AWAITING_OWNER_TRAINING_CONFIRMATION",
     "training_authorized": false,
     "original_protocol": "benchmarks/v0.42_preregistered_thresholds.json",
     "dated_amendment": "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
@@ -340,7 +341,26 @@
     "per_length_T2_every_grid": true,
     "memorizer_gate_unchanged": true,
     "no_pretrained_arms": true,
-    "no_architecture_or_optimizer_changes": true
+    "no_architecture_or_optimizer_changes": true,
+    "dated_amendment_a2": "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json",
+    "amendment_order": [
+      "base",
+      "a1",
+      "a2"
+    ],
+    "durable_learning_gate": ">=8/10 durable passes per arm, each includes first joint pass and all 10 persistence grids",
+    "offset_effect_gate": ">=3-seed durable-pass count advantage, with no paired discordant seeds in opposing direction",
+    "sealed_T2": "24 preregistered distinct seen triples, lengths 48..64, once per run at terminal stop, NEVER for training or stopping",
+    "integrity_preflight": {
+      "status": "PASSED_NONTRAINING_OFFLINE_CODE_MIRROR",
+      "report": "benchmarks/v0.42_a2_preflight_results_2026-11-05.json",
+      "paired_initial_sha_match": "10/10",
+      "paired_example_stream_sha_match": "10/10 first-100-batch prefixes",
+      "no_offset_gradient": "3/3 short backward-only probes; rows 0..22 positive, >=23 zero",
+      "memorizer": "4840/59400 arm-independent; gate pass",
+      "optimizer_steps": 0,
+      "trainer_assertions_must_be_rechecked_before_future_optimization": true
+    }
   },
   "open_issues": [
     {

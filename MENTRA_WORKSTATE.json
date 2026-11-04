@@ -1,6 +1,6 @@
 {
   "schema_version": "mentra-active-state-v1",
-  "as_of": "2026-11-04",
+  "as_of": "2026-11-05",
   "purpose": "Canonical machine-readable continuation record for training: read before changes; update in place. Code/protocol/raw metrics are in GitHub.",
   "repository": "Orchard254/Mentra-Ai",
   "official_release": {
@@ -157,20 +157,45 @@
     "official_release_unchanged": true
   },
   "next_action": {
-    "priority": "Keep V0.36 qualified checkpoints as only cumulative sources. Diagnose stability and checkpoint-selection fragility for P00b. Pre-register a new study with fresh lexical splits and a new sealed final; avoid V0.37 final or V0.37 validation for selection.",
-    "candidate_change": "Require two consecutive validation+retention passes instead of first pass; separately evaluate whether longer stable training improves new-name selection. One bounded CPU study, no broad hyperparameter sweep.",
-    "graduation": "Advance only if BOTH lineages pass new independent per-position/per-wrapper final and preserve historical+fresh delimiter, Who, Action, copying, and language.",
+    "priority": "Pause V0.37 position/delimiter optimization as proxy for semantic actor understanding. Design a small preregistered evidence-grounded agent-role pilot with controlled active/passive counterfactual pairs, unknown cases and fresh lexical splits; keep the model/CPU budget bounded.",
+    "method": "Use externally verifiable action/agent/patient source spans and syntactic evidence labels. Test compact evidence supervision or evidence-conditioned answer prediction against direct Who? baseline. Avoid forcing multi-slot long string generation (V0.27 failed). Choose the simplest implementation compatible with current transformer before modifying architecture.",
+    "graduation": "Only advance if agent answer AND independently checkable evidence agree, hold under event-preserving paraphrase and event-changing role swaps, work for unfamiliar names, and retain qualified old patterns. Keep sealed final untouched until preregistered validation/retention gates.",
+    "historical": "V0.36 qualified delimiter-copy checkpoints remain research-only; V0.37 final is exposed, joint gate failed. Neither establishes semantic agent learning.",
     "do_not": [
-      "Select 3602 step640 because the V0.37 final was examined",
-      "Teach actor semantics yet",
-      "Promote official V0.3",
-      "Save unqualified model binaries",
-      "Add redundant narrative files"
+      "Call positional copy an actor-reasoning pattern",
+      "Use explanation fluency as proof of decision faithfulness",
+      "Reuse V0.37 exposed final for tuning",
+      "Promote V0.37 weights",
+      "Overwrite qualified V0.36 checkpoints",
+      "Create verbose duplicate reports"
     ]
   },
   "storage_policy": {
     "GitHub": "Reproducible active trainer, frozen protocol, raw results, updated MENTRA_WORKSTATE.json; no repetitive reports.",
     "Library": "Save only qualified binary weights plus original historical archive; remove temporary transfer copies after verified GitHub commits.",
     "update_workstate_in_place": true
+  },
+  "research_direction": {
+    "status": "OWNER_CONFIRMED_DESIGN_CONSTRAINT_NOT_YET_IMPLEMENTED",
+    "principle": "Before answering an agent/actor question, the student should construct input-grounded evidence for the selected semantic role. An emitted explanation alone is not evidence of a faithful internal decision.",
+    "distinction": "Span copying and marked positional selection are prerequisites/diagnostics, not evidence of identifying a semantic actor.",
+    "minimal_internal_evidence_contract": {
+      "event_action_span": "Which action in the sentence is being resolved",
+      "candidate_entity_span": "Exact source span selected as the candidate agent",
+      "relation_support": "Which grammatical/event relation links that entity to that action (active subject, passive by-phrase, or other explicit evidence)",
+      "alternative_roles": "Which participants are patients, not agents, for that event when identifiable",
+      "uncertainty": "UNKNOWN if no source evidence identifies the agent; do not guess",
+      "generation": "Do not require a long natural-language reasoning output at inference; compact structured evidence is acceptable"
+    },
+    "faithfulness_tests": [
+      "Counterfactual agent/patient swaps in active voice must swap agent and supporting span",
+      "Active/passive paraphrases must preserve event roles while the evidence cue changes",
+      "Introduced time/location context must not change the event agent",
+      "Missing actor must produce UNKNOWN, not a memorized name",
+      "Fresh actor names and verb combinations must work, including unseen combinations",
+      "Answer/evidence agreement must be scored together; neither alone certifies mastery",
+      "Same prior mastered copying, historical Who/Action and language behavior must remain stable"
+    ],
+    "claim_limit": "A verified rationale contract demonstrates answer consistency and data-grounded support, not literal access to hidden neural thought or proof of causal reasoning."
   }
 }

@@ -1,0 +1,49 @@
+{
+  "protocol_status": "PREFLIGHT_HOLD_FOR_USER_CHECK__NO_BENCHMARK_DATA_GENERATED",
+  "version": "mentra-sequence-rule-frozen-preflight-1",
+  "checkpoints": [
+    "V0.3",
+    "V0.36-3601",
+    "V0.36-3602"
+  ],
+  "synthetic_symbol_alphabet": "abcdefghi",
+  "symbol_encoding": "one ASCII byte per symbol; nine-symbol modulo ring a->b->c->d->e->f->g->h->i->a",
+  "context_tokens": 64,
+  "target_tokens": 1,
+  "max_prefix_tokens": 63,
+  "rules": [
+    "repeat2",
+    "copy_back_once",
+    "cycle3",
+    "successor",
+    "constant"
+  ],
+  "data_sampling_seeds": [4101, 4102, 4103, 4104, 4105],
+  "three_independent_tests": ["T1_unseen_symbol_combinations", "T2_length_extrapolation", "T3_rule_composition"],
+  "test_gate": {
+    "heldout_accuracy_per_seed_min": 0.95,
+    "memorizer_accuracy_per_seed_max": 0.20,
+    "memorizer_must_pass_to_validate_test": true,
+    "ambiguity": "Every test prefix must have a defined prediction from >=1 compatible rule and all compatible rules must agree; discard conflicting or undefined cases; count reasons per test/seed/rule",
+    "t1_all_test_symbols_seen_in_other_synthetic_training_contexts": true,
+    "t1_test_pairs_and_triples_disjoint_from_synthetic_training": true,
+    "t2_test_total_tokens_at_least_twice_longest_historical_training_input": true,
+    "t2_test_total_tokens_max": 64,
+    "t3_unseen_ordered_rule_pairs_in_synthetic_training": true,
+    "weights_frozen_during_evaluation": true
+  },
+  "reporting": {
+    "spread": "sample_standard_deviation_across_5_data_seeds",
+    "aggregation": "report_each_checkpoint_separately; each test separately; per-rule and length strata",
+    "chance_full_vocab": 0.00390625,
+    "chance_uniform_synthetic_nine_symbols": 0.1111111111111111,
+    "scratch_baseline": "same_architecture_trained_from_random_initialization_on_matching_synthetic_train_only; reported_separately"
+  },
+  "known_preflight_blockers": [
+    "T2 impossible as written: 2 * historical 64-token training input = 128 > 64-token context.",
+    "Neither official V0.3 nor V0.36 had the five synthetic rule families as a labeled, controlled training curriculum, so 'rules seen in training' cannot be verified for those frozen checkpoints.",
+    "repeat2 and copy_back_once have observationally identical next-symbol answers for a two-symbol prefix; separate per-rule identification is impossible there.",
+    "T3 requires explicit rule-pair conditioning or an agreed way to infer a phase change; the frozen checkpoints were not trained on rule identifiers."
+  ],
+  "execution_allowed_before_user_approval": false
+}

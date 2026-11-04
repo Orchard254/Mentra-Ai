@@ -1,0 +1,1000 @@
+{
+  "version": "mentra-v0.37-marked-three-token-choice-v1",
+  "protocol_sha256": "bb3f7b8d2523134f60304fc33837121c4bb4599fdab4999aa03bab2c2d31e318",
+  "source_sha256": {
+    "3601": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3",
+    "3602": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
+  },
+  "baseline": {
+    "3601": {
+      "new_pattern": {
+        "square_first": {
+          "correct": 1,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: [behe] fcff hbfb\nAnswer: ",
+              "expected": "behe",
+              "generated": "beff"
+            },
+            {
+              "prompt": "Copy: [ihgd] dhag gace\nAnswer: ",
+              "expected": "ihgd",
+              "generated": "ihdg"
+            }
+          ]
+        },
+        "square_middle": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb [afgi] dhdi\nAnswer: ",
+              "expected": "afgi",
+              "generated": "ihdf"
+            },
+            {
+              "prompt": "Copy: behe [fcff] hbfb\nAnswer: ",
+              "expected": "fcff",
+              "generated": "bhff"
+            }
+          ]
+        },
+        "square_last": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb afgi [dhdi]\nAnswer: ",
+              "expected": "dhdi",
+              "generated": "idhdf"
+            },
+            {
+              "prompt": "Copy: behe fcff [hbfb]\nAnswer: ",
+              "expected": "hbfb",
+              "generated": "bhfef"
+            }
+          ]
+        },
+        "round_first": {
+          "correct": 1,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: (behe) fcff hbfb\nAnswer: ",
+              "expected": "behe",
+              "generated": "beff"
+            },
+            {
+              "prompt": "Copy: (ihgd) dhag gace\nAnswer: ",
+              "expected": "ihgd",
+              "generated": "ihdg"
+            }
+          ]
+        },
+        "round_middle": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb (afgi) dhdi\nAnswer: ",
+              "expected": "afgi",
+              "generated": "ihdf"
+            },
+            {
+              "prompt": "Copy: behe (fcff) hbfb\nAnswer: ",
+              "expected": "fcff",
+              "generated": "bhff"
+            }
+          ]
+        },
+        "round_last": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb afgi (dhdi)\nAnswer: ",
+              "expected": "dhdi",
+              "generated": "idhdf"
+            },
+            {
+              "prompt": "Copy: behe fcff (hbfb)\nAnswer: ",
+              "expected": "hbfb",
+              "generated": "bhfhe"
+            }
+          ]
+        }
+      },
+      "retention": {
+        "who": {
+          "correct": 12,
+          "total": 12
+        },
+        "action": {
+          "correct": 12,
+          "total": 12
+        },
+        "copy": {
+          "correct": 24,
+          "total": 24
+        },
+        "historical_delimiter": {
+          "wrapper1": {
+            "correct": 64,
+            "total": 64
+          },
+          "wrapper2": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "fresh_delimiter": {
+          "square": {
+            "correct": 23,
+            "total": 24
+          },
+          "round": {
+            "correct": 24,
+            "total": 24
+          }
+        },
+        "language": {
+          "loss": 0.27652,
+          "next_byte_accuracy": 0.89648,
+          "evaluated_tokens": 1024
+        }
+      }
+    },
+    "3602": {
+      "new_pattern": {
+        "square_first": {
+          "correct": 1,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: [behe] fcff hbfb\nAnswer: ",
+              "expected": "behe",
+              "generated": "befhef"
+            },
+            {
+              "prompt": "Copy: [ihgd] dhag gace\nAnswer: ",
+              "expected": "ihgd",
+              "generated": "ihgg"
+            }
+          ]
+        },
+        "square_middle": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb [afgi] dhdi\nAnswer: ",
+              "expected": "afgi",
+              "generated": "idhbih"
+            },
+            {
+              "prompt": "Copy: behe [fcff] hbfb\nAnswer: ",
+              "expected": "fcff",
+              "generated": "bhefb"
+            }
+          ]
+        },
+        "square_last": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb afgi [dhdi]\nAnswer: ",
+              "expected": "dhdi",
+              "generated": "idhb"
+            },
+            {
+              "prompt": "Copy: behe fcff [hbfb]\nAnswer: ",
+              "expected": "hbfb",
+              "generated": "befhb"
+            }
+          ]
+        },
+        "round_first": {
+          "correct": 1,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: (behe) fcff hbfb\nAnswer: ",
+              "expected": "behe",
+              "generated": "befhb"
+            },
+            {
+              "prompt": "Copy: (ihgd) dhag gace\nAnswer: ",
+              "expected": "ihgd",
+              "generated": "ihdg"
+            }
+          ]
+        },
+        "round_middle": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb (afgi) dhdi\nAnswer: ",
+              "expected": "afgi",
+              "generated": "idhbih"
+            },
+            {
+              "prompt": "Copy: behe (fcff) hbfb\nAnswer: ",
+              "expected": "fcff",
+              "generated": "bhefb"
+            }
+          ]
+        },
+        "round_last": {
+          "correct": 0,
+          "total": 24,
+          "errors": [
+            {
+              "prompt": "Copy: idhb afgi (dhdi)\nAnswer: ",
+              "expected": "dhdi",
+              "generated": "idhb"
+            },
+            {
+              "prompt": "Copy: behe fcff (hbfb)\nAnswer: ",
+              "expected": "hbfb",
+              "generated": "beffch"
+            }
+          ]
+        }
+      },
+      "retention": {
+        "who": {
+          "correct": 12,
+          "total": 12
+        },
+        "action": {
+          "correct": 11,
+          "total": 12
+        },
+        "copy": {
+          "correct": 24,
+          "total": 24
+        },
+        "historical_delimiter": {
+          "wrapper1": {
+            "correct": 60,
+            "total": 64
+          },
+          "wrapper2": {
+            "correct": 62,
+            "total": 64
+          }
+        },
+        "fresh_delimiter": {
+          "square": {
+            "correct": 22,
+            "total": 24
+          },
+          "round": {
+            "correct": 22,
+            "total": 24
+          }
+        },
+        "language": {
+          "loss": 0.27806,
+          "next_byte_accuracy": 0.89648,
+          "evaluated_tokens": 1024
+        }
+      }
+    }
+  },
+  "runs": {
+    "3601": [
+      {
+        "step": 160,
+        "new": {
+          "square_first": {
+            "correct": 20,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: [behe] fcff hbfb\nAnswer: ",
+                "expected": "behe",
+                "generated": "beh"
+              },
+              {
+                "prompt": "Copy: [dhhc] bedc hiah\nAnswer: ",
+                "expected": "dhhc",
+                "generated": "dhhh"
+              }
+            ]
+          },
+          "square_middle": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_last": {
+            "correct": 21,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: bgea dbgf [hhca]\nAnswer: ",
+                "expected": "hhca",
+                "generated": "hhhc"
+              },
+              {
+                "prompt": "Copy: icfh hfba [hahc]\nAnswer: ",
+                "expected": "hahc",
+                "generated": "hahh"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_middle": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_last": {
+            "correct": 18,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: bgea dbgf (hhca)\nAnswer: ",
+                "expected": "hhca",
+                "generated": "ghhc"
+              },
+              {
+                "prompt": "Copy: icfh hfba (hahc)\nAnswer: ",
+                "expected": "hahc",
+                "generated": "hahh"
+              }
+            ]
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 11,
+            "total": 12
+          },
+          "copy": {
+            "correct": 23,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 64,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 64,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 24,
+              "total": 24
+            },
+            "round": {
+              "correct": 24,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.27392,
+            "next_byte_accuracy": 0.89941,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": false,
+        "last_loss": 0.154522
+      },
+      {
+        "step": 320,
+        "new": {
+          "square_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_middle": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_last": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: behe fcff [hbfb]\nAnswer: ",
+                "expected": "hbfb",
+                "generated": "hbf"
+              },
+              {
+                "prompt": "Copy: adhf acea [eagh]\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahg"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: (feeb) hcbb acdh\nAnswer: ",
+                "expected": "feeb",
+                "generated": "febe"
+              }
+            ]
+          },
+          "round_middle": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_last": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: behe fcff (hbfb)\nAnswer: ",
+                "expected": "hbfb",
+                "generated": "hbf"
+              },
+              {
+                "prompt": "Copy: adhf acea (eagh)\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahg"
+              }
+            ]
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 11,
+            "total": 12
+          },
+          "action": {
+            "correct": 7,
+            "total": 12
+          },
+          "copy": {
+            "correct": 16,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 49,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 47,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 20,
+              "total": 24
+            },
+            "round": {
+              "correct": 18,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.27815,
+            "next_byte_accuracy": 0.89648,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": false,
+        "last_loss": 0.204056
+      },
+      {
+        "step": 480,
+        "new": {
+          "square_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: daic [heef] bdcf\nAnswer: ",
+                "expected": "heef",
+                "generated": "hehf"
+              }
+            ]
+          },
+          "square_last": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: daic (heef) bdcf\nAnswer: ",
+                "expected": "heef",
+                "generated": "hehf"
+              }
+            ]
+          },
+          "round_last": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 11,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 62,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 62,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 24,
+              "total": 24
+            },
+            "round": {
+              "correct": 23,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.25177,
+            "next_byte_accuracy": 0.89746,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": true,
+        "last_loss": 0.240823
+      },
+      {
+        "step": 640,
+        "new": {
+          "square_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: daic [heef] bdcf\nAnswer: ",
+                "expected": "heef",
+                "generated": "hefd"
+              }
+            ]
+          },
+          "square_last": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: adhf acea [eagh]\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahg"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: daic (heef) bdcf\nAnswer: ",
+                "expected": "heef",
+                "generated": "hefd"
+              }
+            ]
+          },
+          "round_last": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: adhf acea (eagh)\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahg"
+              }
+            ]
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 11,
+            "total": 12
+          },
+          "copy": {
+            "correct": 24,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 64,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 64,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 24,
+              "total": 24
+            },
+            "round": {
+              "correct": 24,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.24896,
+            "next_byte_accuracy": 0.90723,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": true,
+        "last_loss": 0.001234
+      }
+    ],
+    "3602": [
+      {
+        "step": 160,
+        "new": {
+          "square_first": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: [behe] fcff hbfb\nAnswer: ",
+                "expected": "behe",
+                "generated": "behc"
+              },
+              {
+                "prompt": "Copy: [ggee] eghe bicg\nAnswer: ",
+                "expected": "ggee",
+                "generated": "geege"
+              }
+            ]
+          },
+          "square_middle": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: daic [heef] bdcf\nAnswer: ",
+                "expected": "heef",
+                "generated": "hefd"
+              },
+              {
+                "prompt": "Copy: dfbf [ghfh] gffd\nAnswer: ",
+                "expected": "ghfh",
+                "generated": "gfhf"
+              }
+            ]
+          },
+          "square_last": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: adhf acea [eagh]\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahh"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: (behe) fcff hbfb\nAnswer: ",
+                "expected": "behe",
+                "generated": "behc"
+              },
+              {
+                "prompt": "Copy: (ggee) eghe bicg\nAnswer: ",
+                "expected": "ggee",
+                "generated": "geege"
+              }
+            ]
+          },
+          "round_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: dfbf (ghfh) gffd\nAnswer: ",
+                "expected": "ghfh",
+                "generated": "gfhf"
+              }
+            ]
+          },
+          "round_last": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: adhf acea (eagh)\nAnswer: ",
+                "expected": "eagh",
+                "generated": "eahh"
+              }
+            ]
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 12,
+            "total": 12
+          },
+          "action": {
+            "correct": 10,
+            "total": 12
+          },
+          "copy": {
+            "correct": 23,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 58,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 58,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 23,
+              "total": 24
+            },
+            "round": {
+              "correct": 23,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.25997,
+            "next_byte_accuracy": 0.90039,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": true,
+        "last_loss": 0.175182
+      },
+      {
+        "step": 320,
+        "new": {
+          "square_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "square_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: echi [iiad] ibce\nAnswer: ",
+                "expected": "iiad",
+                "generated": "iaad"
+              }
+            ]
+          },
+          "square_last": {
+            "correct": 20,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: ihgd dhag [gace]\nAnswer: ",
+                "expected": "gace",
+                "generated": "acce"
+              },
+              {
+                "prompt": "Copy: dhhc bedc [hiah]\nAnswer: ",
+                "expected": "hiah",
+                "generated": "haah"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_middle": {
+            "correct": 22,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: ihgd (dhag) gace\nAnswer: ",
+                "expected": "dhag",
+                "generated": "dhaag"
+              },
+              {
+                "prompt": "Copy: echi (iiad) ibce\nAnswer: ",
+                "expected": "iiad",
+                "generated": "iaad"
+              }
+            ]
+          },
+          "round_last": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: ihgd dhag (gace)\nAnswer: ",
+                "expected": "gace",
+                "generated": "agce"
+              }
+            ]
+          }
+        },
+        "retention": {
+          "who": {
+            "correct": 11,
+            "total": 12
+          },
+          "action": {
+            "correct": 9,
+            "total": 12
+          },
+          "copy": {
+            "correct": 16,
+            "total": 24
+          },
+          "historical_delimiter": {
+            "wrapper1": {
+              "correct": 63,
+              "total": 64
+            },
+            "wrapper2": {
+              "correct": 63,
+              "total": 64
+            }
+          },
+          "fresh_delimiter": {
+            "square": {
+              "correct": 23,
+              "total": 24
+            },
+            "round": {
+              "correct": 23,
+              "total": 24
+            }
+          },
+          "language": {
+            "loss": 0.27211,
+            "next_byte_accuracy": 0.90137,
+            "evaluated_tokens": 1024
+          }
+        },
+        "passes_gate": false,
+        "last_loss": 0.001716
+      },
+      {
+        "step": 480,
+        "new": {
+          "square_first": {
+            "correct": 18,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: [hbig] ehfe igfd\nAnswer: ",
+                "expected": "hbig",
+                "generated": "hiig"
+              },
+              {
+                "prompt": "Copy: [icfh] hfba hahc\nAnswer: ",
+                "expected": "icfh",
+                "generated": "ichh"
+              }
+            ]
+          },
+          "square_middle": {
+            "correct": 23,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: dgfa [dfig] fbcb\nAnswer: ",
+                "expected": "dfig",
+                "generated": "diig"
+              }
+            ]
+          },
+          "square_last": {
+            "correct": 17,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: eeia hhed [dcdc]\nAnswer: ",
+                "expected": "dcdc",
+                "generated": "dccd"
+              },
+              {
+                "prompt": "Copy: hffg ccdg [hheb]\nAnswer: ",
+                "expected": "hheb",
+                "generated": "heeb"
+              }
+            ]
+          },
+          "round_first": {
+            "correct": 18,
+            "total": 24,
+            "errors": [
+              {
+                "prompt": "Copy: (hbig) ehfe igfd\nAnswer: ",
+                "expected": "hbig",
+                "generated": "hiig"
+              },
+              {
+                "prompt": "Copy: (icfh) hfba hahc\nAnswer: ",
+                "expected": "icfh",
+                "generated": "ichh"
+              }
+            ]
+          },
+          "round_middle": {
+            "correct": 24,
+            "total": 24,
+            "errors": []
+          },
+          "round_last": {
+            "correct": 22,
+            "total": 24,
+            "errors": [

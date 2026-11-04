@@ -151,3 +151,13 @@ A capability is provisional until supported by tests on unfamiliar examples. Nev
 - [x] Document rejected candidates and full diagnostic evidence; do not promote or save new weights.
 - [ ] Next: investigate **grammar-action gradient interference** with low-cost paired training-only probes before selecting a new curriculum.
 - [ ] Freeze an entirely new independent test only after a viable retention strategy has been justified. Do not use already-exposed V0.14 validation for a new promotion claim.
+
+## V0.15 — Training-only gradient interference investigation (completed, diagnostic)
+
+- [x] Measure task-gradient dot/cosine across two preserved checkpoints and eight older skills, with no test access.
+- [x] Preserve the first oversized-step measurement and label the linearity failure.
+- [x] Freeze a separate **post-hoc** gradient-normalized calibration, measure paired fit versus disjoint training probes.
+- [x] Verify source model hashes unchanged; collect **126 passing tests in five groups**.
+- [x] Keep V0.3 stable, no research model promoted and no duplicate binary archive.
+- [ ] V0.16: pre-register a minimal, matched-update/gradient-norm control with strict per-role retention and fresh structural validation; allow a pilot early-stop before final test.
+- [ ] Do not infer that negative dot products by themselves prove causal forgetting or justify gradient surgery.

@@ -1,0 +1,68 @@
+{
+  "version": "mentra-v0.35-marked-span-prerequisite-v1",
+  "code_sha256": "0718569e2ce6ae785df4544fdc1daafe438a8a96c9bb986ce7785efc5e3d7184",
+  "source": "checkpoints/mentra-v0.5-copy.pt",
+  "source_sha256": "536157727937b30a44841dd54c55d300f15441c702d4a3a55724a031ad0cc672",
+  "seeds": [
+    3501,
+    3502
+  ],
+  "train_triples": 140,
+  "validation_triples": 32,
+  "sealed_final_triples": 32,
+  "train_frames": [
+    "{a} met {b} near {c}.",
+    "{a}, {b}, and {c}."
+  ],
+  "validation_frames": [
+    "Near {c}, {a} met {b}.",
+    "Between {a} and {b} stood {c}."
+  ],
+  "sealed_final_frames": [
+    "To {c}, {a} gave {b}.",
+    "{b} beside {c} watched {a}."
+  ],
+  "split_sha256": {
+    "train": "3ab6612c369c40d25ce408dd5ba7a4bca22e0d135b34cc4b955579269f23876e",
+    "validation": "19cb747ee78faaeef88287a608a9bc159666dc67b47d6bb00107e49afa110fe0",
+    "sealed_final": "60c1b4fd5f9691acd7f123d18201afc87fe919a0d9fdf8de1ed4030d3e22633c"
+  },
+  "schedule_sha256": {
+    "3501": "e9cdfebff6671c03892a9963c2ac0d21758d21810260e58bd827c4421eedc008",
+    "3502": "d4ccb5d21e84b8bf06700ac3006d3e2438318d403d836a92ed19533a6e13dc13"
+  },
+  "steps_per_seed": 600,
+  "checkpoints": [
+    200,
+    400,
+    600
+  ],
+  "batch_size": 16,
+  "lr": 0.00035,
+  "cpu_threads": 2,
+  "optimizer": "AdamW",
+  "clip_norm": 1.0,
+  "rehearsal": "60% new marked span, 20% old copy, 10% old QA (alternating Who/Action), 10% language",
+  "gate": {
+    "min_validation_per_frame_position_32": 29,
+    "min_retained_old_who_of12": 11,
+    "min_retained_old_action_of12": 11,
+    "min_retained_copy_of24": 21,
+    "max_language_loss_increase": 0.15,
+    "both_optimizer_seeds": true
+  },
+  "final_gate": {
+    "min_each_of_six_32": 29,
+    "both_optimizer_seeds": true
+  },
+  "sealed_final_policy": "Only produce final cases once both seeds have validation+retention qualifying checkpoint; evaluate once; never tune on it.",
+  "limitations": [
+    "Explicit bracket marker; this tests span selection/copying, not entity detection or agent understanding.",
+    "All 4-character strings use only the historic nine-character copy alphabet.",
+    "Two optimizer seeds share one V0.5 source checkpoint; not independent source-lineage replications.",
+    "Old skill retention uses historically exposed validation samples."
+  ],
+  "save_qualified_research_checkpoint": true,
+  "official_release_unchanged": true,
+  "protocol_sha256": "b3d1e591a903d84195de397240ba83b29f0f5c91c6fdc99886e5df2643edda0c"
+}

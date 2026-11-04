@@ -303,5 +303,125 @@
       "mentra/repeat_only_v040.py"
     ],
     "split_path": "benchmarks/v0.40_heldout_symbol_sets.json"
+  },
+  "v041": {
+    "version": "v0.41-preregistered-repeat-nooffset-and-cycle3-forward-transfer",
+    "status": "FROZEN_BEFORE_V041_TRAINING",
+    "existing_v040_repeat_baseline": {
+      "reference": "benchmarks/v0.40_repeat_only_results.json",
+      "trained_examples_count": "All examples in all optimizer batches, not updates or tokens",
+      "grid_examples": 500,
+      "threshold_examples_per_seed": [
+        1000,
+        1000,
+        1000,
+        1000,
+        1500
+      ],
+      "length6_errors": "12 / 170 known short-prefix errors at the final selected checkpoints"
+    },
+    "all_new_runs": {
+      "seed_list": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "evaluation_grid_examples": 250,
+      "batch_size": 25,
+      "optimizer": "AdamW",
+      "lr": 0.0005,
+      "train_examples_cap_per_phase": 20000,
+      "architecture": "MentraLM(vocab_size=256,context_size=64,n_layers=2,n_heads=4,d_model=96,dropout=0)",
+      "fresh_init_per_arm_per_seed": true,
+      "paired_init_same_seed": true,
+      "training_original_weights_modified": false,
+      "model_weights_saved": false
+    },
+    "joint_threshold": {
+      "T1_unrestricted_accuracy_min": 0.95,
+      "T2_unrestricted_accuracy_min": 0.95,
+      "same_checkpoint": true,
+      "first_crossing_definition": "First evaluation checkpoint at 250, 500, ... 20000 TOTAL training examples in current phase where T1 and T2 unrestricted top-1 accuracy each >=95%. If no success, mark censored >20000 and do not impute an exact sample complexity.",
+      "T1xT2_diagnostic_only": true,
+      "restricted_accuracy": "report separately over 12-symbol alphabet; not used for threshold",
+      "number_of_evaluations": "per seed until first qualifying point or cap",
+      "T2_lengths": "48..64 inclusive of answer byte",
+      "training_evaluation_positions": "eval always absolute positions 0..L-1"
+    },
+    "repeat_offset_comparison": {
+      "seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "alphabet": "abcdefghijkl",
+      "ordered_train_pairs": 98,
+      "ordered_heldout_pairs": 34,
+      "train_total_lengths": "4..24 inclusive of answer",
+      "T1_lengths": "5..24 inclusive of answer",
+      "T2_lengths": "48..64 inclusive of answer",
+      "T2_seen_pairs": "24 fixed, from v0.40 split, two per first symbol",
+      "T1xT2": "ALL 34 heldout ordered pairs x each total length 48..64 (578 cases per seed)",
+      "paired_arms": [
+        "with_random_offset",
+        "without_random_offset"
+      ],
+      "same_initial_weights_training_samples_and_offset_RNG_draws": true,
+      "training_target": "shifted next-token; mask first symbol because second symbol unknown",
+      "baseline_note": "V0.40 500-example-grid results retained separately. Offset arm rerun on 250 grid for paired comparison and reused as transfer arm B pretraining.",
+      "offset_help_claim": "Only if without-offset arm performs worse on a declared outcome; otherwise no benefit claimed."
+    },
+    "cycle3_forward_transfer": {
+      "seeds": [
+        4101,
+        4102,
+        4103,
+        4104,
+        4105
+      ],
+      "alphabet": "abcdefghijkl",
+      "train_total_lengths_including_answer": "6..24",
+      "T1_heldout_triples": "all 330 ordered combinations from v0.40 split, no order/rotation leakage",
+      "T1_total_lengths_including_answer": "7..24",
+      "T2_train_seen_triples": "24 fixed from 990 ordered train combinations, two for each first symbol",
+      "T2_total_lengths_including_answer": "48..64",
+      "train_target": "shifted next-token; mask first two predictions because third symbol is not determined by shorter prefix",
+      "arms": {
+        "A": "scratch model -> cycle3 only",
+        "B": "same scratch init -> repeat to joint 95% at 250-grid with random offset -> reset AdamW -> cycle3",
+        "C": "same scratch init -> constant to joint 95% at 250-grid with random offset -> reset AdamW -> cycle3"
+      },
+      "constant_pretraining": {
+        "train_total_lengths": "4..24 inclusive answer",
+        "T1": "all 12 single-symbol constant sequences x 5..24 total lengths",
+        "T2": "all 12 single-symbol constant sequences x 48..64 total lengths",
+        "threshold": "first 250-grid checkpoint with both T1 and T2 unrestricted accuracy >=.95"
+      },
+      "training_cycle_examples_rng": "Identical per seed across arms A, B and C, using independent deterministic seed*1499+1234; optimizer reset per cycle phase",
+      "pretrain_cost_reporting": "Report repeat/constant example counts separately from cycle-3 examples, and also total sample cost; do not count pretraining examples in cycle3-to-threshold",
+      "transfer_criterion": "B mean cycle3 examples-to-threshold strictly faster than A by MORE THAN max(population SD of A, population SD of B), and B faster than A in at least 4 of 5 paired seeds. If censored, transfer criterion NOT MET/INDETERMINATE rather than impute sample count.",
+      "control_comparison": "C vs A descriptive; not part of formal B criterion"
+    },
+    "memorizer_gate": {
+      "apply_separately_per_rule": true,
+      "rule": "Pooled over five seeds, empirical memorizer accuracy <= chance + 2*sqrt(chance*(1-chance)/N), chance=1/12, N all T1 heldout predictions across seeds",
+      "repeat_T1_expected_N": 3400,
+      "cycle3_T1_expected_N": 29700,
+      "fallback": "train-only empirical target frequency random choice for unseen ordered pair or triple, fixed seed",
+      "short_ngram_limitation": "This gate does not reject abstract n-gram-based copying rules. Report true accuracy even on failed gate."
+    },
+    "no_changes": [
+      "no replay",
+      "no successor",
+      "no T3",
+      "no composite repairs",
+      "no frozen checkpoint evaluations",
+      "no pretraining mixing beyond A/B/C specified"
+    ],
+    "stop": "Stop after repeat comparison, heldout long-cell and three cycle3 forward-transfer arms with five seeds."
   }
 }

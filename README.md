@@ -2,14 +2,14 @@
 
 Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
-## Current status: V0.3 bounded teaching experiment
+## Current status: V0.3 official model; research experiments through V0.7
 
 - 254,592-parameter original decoder-only Transformer with UTF-8 byte tokenization.
 - V0.1: working train/generate/checkpoint pipeline.
 - V0.2: simple sentence generation on a controlled grammar (~90.7% held-out next-byte accuracy; not general English).
 - **V0.3:** a local diagnostic teacher selects a weak skill, supplies verified training-only examples, supervises weight updates, and checks retention before selecting a checkpoint.
 - V0.3 student answers `Who?` and `Action?` correctly on **12/12 and 11/12** held-out examples respectively (restricted grammar; tiny test).
-- **20 automated tests** pass locally.
+- **50 automated tests** pass in the local V0.7 research workspace.
 
 **Important:** The demonstrated teacher is deterministic, not a larger LLM. An optional Chat Completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
 
@@ -73,3 +73,17 @@ Run the teacher-authored experiment with `python -m mentra.copy_curriculum --ste
 Starting from V0.5 copy-specialist weights, a controlled experiment trained Mentra to answer Who? or Action? from one fixed short-sentence template. On a fresh held-out set of synthetic actor/action words, exact matches improved from **0/90 to 48/90**. Syntax changes led to major failures and two old test answers regressed. **V0.3 remains the official student**; V0.6 weights are research only. See RESULTS_V0.6.md.
 
 Reproduce: `python -m mentra.span_curriculum --steps 600 --eval-every 150 --batch-size 20`.
+
+
+## V0.7 research: syntax transfer (not promoted)
+
+A 254,592-parameter student continued from V0.6 achieved **36/288** correct answers on three never-trained final sentence structures, compared with **5/288** for V0.6. However, on two different withheld validation structures it achieved only **2/192**; with unfamiliar words in trained structures it achieved **277/384**. The results demonstrate a serious dependence on known sentence structure. Old QA and copying final checks were **24/24** and **90/90**, respectively. V0.3 remains the official model.
+
+To reproduce after restoring artifacts from ARTIFACT_HANDOFF.md:
+
+~~~bash
+python -m mentra.syntax_curriculum --steps 1200 --eval-every 300
+python -m mentra.syntax_diagnostics
+~~~
+
+Read RESULTS_V0.7.md for the full protocol and honest limitations. The experimental V0.7 checkpoint and JSON reports remain outside Git and are supplied in the archived research handoff.

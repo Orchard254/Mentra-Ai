@@ -92,3 +92,11 @@ A skill is provisional until independent tests support transfer. Never hide regr
 - [x] Record the serious flaw: both contrastive validation checkpoints scored zero complete sentences (one ordinary checkpoint reached 1/96), forcing secondary-metric selection for the contrastive models.
 - [ ] V0.11: independently investigate structural-validation difficulty and robust complete-sentence checkpoint selection on new splits.
 - [ ] Verify multi-seed generalization beyond restricted synthetic grammar before model promotion or increasing size.
+
+## V0.11b — Fresh-format reliability audit (complete)
+
+- [x] Freeze novel format families, lexical splits and worst-family scoring before inference.
+- [x] Evaluate two V0.10 research seed pairs (ordinary/contrastive) with counterfactually reversed two-event sentences.
+- [x] Diagnose zero final four-of-four success and concentration of validation accuracy in one connective format.
+- [x] Preserve official V0.3 and existing Library recovery archives; no redundant checkpoint packaging.
+- [ ] Next: design new, untouched, pre-registered training and evaluation families with a meaningful family-floor objective and prior-skill retention checks.

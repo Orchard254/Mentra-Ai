@@ -1,0 +1,209 @@
+{
+  "version": "mentra-v0.28b-agent-single-pattern-mastery-v1",
+  "protocol_sha256": "7f8c42a7bf3fc254d4ac950dfd077832200c18088d2328a8ec10245c3640b856",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "baseline": {
+    "train": {
+      "correct": 0,
+      "total": 40
+    },
+    "validation": {
+      "correct": 0,
+      "total": 24
+    },
+    "old_sentinels": {
+      "order": {
+        "first_who": "7/8",
+        "last_who": "0/8",
+        "first_action": "6/8",
+        "last_action": "4/8"
+      },
+      "qa": {
+        "who": "2/8",
+        "action": "0/8"
+      },
+      "copy": 12
+    }
+  },
+  "results": {
+    "2801": {
+      "checks": [
+        {
+          "step": 80,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "8/8",
+              "last_who": "1/8",
+              "first_action": "4/8",
+              "last_action": "2/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.000723
+        },
+        {
+          "step": 160,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "8/8",
+              "last_who": "1/8",
+              "first_action": "4/8",
+              "last_action": "2/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.000376
+        },
+        {
+          "step": 240,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "7/8",
+              "last_who": "3/8",
+              "first_action": "4/8",
+              "last_action": "2/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.000329
+        }
+      ],
+      "selected_step": null
+    },
+    "2802": {
+      "checks": [
+        {
+          "step": 80,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "8/8",
+              "last_who": "3/8",
+              "first_action": "2/8",
+              "last_action": "1/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.038115
+        },
+        {
+          "step": 160,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "8/8",
+              "last_who": "1/8",
+              "first_action": "3/8",
+              "last_action": "5/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.00044
+        },
+        {
+          "step": 240,
+          "train": {
+            "correct": 40,
+            "total": 40
+          },
+          "validation": {
+            "correct": 24,
+            "total": 24
+          },
+          "retained": false,
+          "old_sentinels": {
+            "order": {
+              "first_who": "8/8",
+              "last_who": "1/8",
+              "first_action": "3/8",
+              "last_action": "3/8"
+            },
+            "qa": {
+              "who": "2/8",
+              "action": "0/8"
+            },
+            "copy": 12
+          },
+          "meets_gate": false,
+          "loss_last_step": 0.003211
+        }
+      ],
+      "selected_step": null
+    }
+  },
+  "passed_validation_in_both_seeds": false,
+  "sealed_final_examined": false,
+  "stage1_mastered": false,
+  "next_stage_authorized": false,
+  "no_model_weights_saved": true,
+  "no_official_promotion": true,
+  "elapsed_seconds": 8.956
+}

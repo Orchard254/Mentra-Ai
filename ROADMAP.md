@@ -241,3 +241,12 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Independently reproduce every non-timing output field, retain 8 passing targeted tests, and keep V0.3 official; do not save research weights.
 - [ ] Next study should separate role-binding from word/prefix coverage with **new pre-frozen lexical, syntax and meaning splits**, matched compute and sufficient source-seed independence. Test explicit semantic-slot supervision versus direct QA with appropriate simple baselines, and full older-skill retention.
 - [ ] Treat the 46/48 polarity result as a **narrow exposure intervention**, not evidence of broad compositional understanding. Do not scale parameters, extend training or deploy to production before robust role-binding and retention are independently verified.
+
+## After V0.27 — Build relational competence incrementally, not as a long answer string
+
+- [x] Freeze and evaluate a small relation-record curriculum against direct QA at equal synthetic sentence exposures, optimizer steps, source initialization and rehearsal schedule; document unequal supervised answer-byte budgets.
+- [x] Measure all-four correctness, per-role accuracy, strict record-format validity, new-name and word-position stress, an oracle-derived catalogue of answerable and unanswerable questions, and earlier-task sentinels.
+- [x] Reproduce V0.27 non-timing metrics exactly. **Negative result:** 0/160 held-out complete relation records vs 29/160 direct QA; reject automatic multi-slot-record training as the next release pathway.
+- [ ] Next **single gated study**: separately diagnose output-string learnability (copy/complete a record without interpreting a sentence), then learn one semantic slot, then a two-slot agent–patient relation. Control target length/output-byte supervision and use actor–patient swap counterfactuals, novel pairs and unknown-answer controls. Stop if simpler stages do not transfer.
+- [ ] Distinguish deterministic *oracle-supplied* questions and answer resolvers from genuine *model-generated* questions. Test autonomous question selection only after the model can reliably extract an independently verifiable fact; measure correctness, answerability and appropriate abstention.
+- [ ] Use independently initialized models and a full older-skill retention gate before claiming generalization or releasing improved weights. Continue to favor small CPU experiments, clear negative results and no architecture growth without evidence.

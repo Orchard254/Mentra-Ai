@@ -174,3 +174,11 @@ A capability is provisional until supported by tests on unfamiliar examples. Nev
 ## After V0.17 — calibrated growth instead of more optimizer complexity
 
 The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sentences after 20 updates, confirmed at 40**). Next freeze a fresh recombination and format-transfer probe before reading any answers; compare independently held-out examples and regression metrics as the student scales beyond memorization. No promotion until that evidence and old-skill retention are both convincing. Keep source code/reports in GitHub and preserve existing Library checkpoint lineage without duplicating ZIPs for diagnostics.
+
+## After V0.18 — Verified tiny recombination; format transfer still open
+
+- [x] Freeze a one-time evaluation comparing **new combinations** versus **new surface formats** with the same known actor/action words.
+- [x] Verify 7/8 fully correct familiar-format cross-pair sentences after tiny supervised fit, versus 0/8 in the source model.
+- [x] Record 0/8 and 0/16 fully correct sentences when formats change; don't claim generalized language ability.
+- [ ] Design a distinct, frozen **format-transfer** experiment with a matched single-format control and unseen validation/test templates; do not reuse V0.18 exposed templates for checkpoint selection.
+- [ ] Replicate across source seeds and add strict old-skill retention before promoting any model beyond V0.3.

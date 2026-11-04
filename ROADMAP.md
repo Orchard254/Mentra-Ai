@@ -282,3 +282,13 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] **Stage 1:** teach exactly one fundamental pattern at a time, including counterfactual role swaps and unfamiliar vocabulary in the split design. Require fresh generalization, explicit older-skill retention and replication before allowing Stage 2.
 - [ ] Correct the 12-of-840 rehearsal restriction in any new curriculum, but treat full-pool sampling as a tested *candidate*, not a proven anti-forgetting solution. Consider role-stratified replay only under a new frozen study, not another unbounded rehearsal sweep.
 - [ ] Hold source and official V0.3 weights unchanged until the full mastery gate is passed. No new architecture, model scale, questions module, or production integration without demonstrated benefit.
+
+## After V0.31 — Track patterns, verify skills
+
+- [x] Establish a canonical [pattern ledger](PATTERN_LEDGER.md) distinguishing recurring patterns, observable skills and verified independent mastery.
+- [x] Audit official V0.3 and archived research V0.10 independently on a frozen read-only corpus, separating familiar Who?/Action? behavior from leading-prefix robustness, two-event order and copying. Repeat the audit exactly; publish raw results, protocol and tests.
+- [x] Reject retrospective mastery claims based only on being taught a topic or scoring 100% on exposed validation. No audit pattern is certified mastered.
+- [ ] **Proposed next experiment — P01-a:** Start from **official V0.3**, not an unpromoted research model; teach only actor identification under new grammatical leading contexts. Freeze all training/validation/final partitions **before training**, with role swaps, novel recombinations and linguistic variants that do not duplicate V0.31 probes.
+- [ ] Continue monitoring and explicitly retaining the official checkpoint's confirmed familiar Action? performance and simple language behavior; do not claim full multi-pattern preservation from tiny historical sentinels.
+- [ ] Gate new pattern introduction on per-format fresh generalization, an independent sealed final, and preservation of older established capabilities. Only then move to action/role composition, patient, voice, negation and eventual question generation.
+- [ ] Keep model size, source checkpoints, infrastructure and release weights unchanged unless clear, reproducible evidence supports a change.

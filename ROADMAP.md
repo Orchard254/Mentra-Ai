@@ -232,3 +232,12 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Record an additional limitation: poor mastery of several training forms and regression of an older order-role sentinel despite copying staying stable.
 - [ ] Next **single low-cost gate**: distinguish a novel local `was not` sequence from a missing abstract voice × negation composition. Design heldout structural controls and training-only bridge evidence, matched data/steps, multi-seed initializations, and fully auditable retention. Freeze protocol before any model run.
 - [ ] Consider explicit intermediate semantic-slot supervision only as a controlled alternative to direct QA, **not** as an assumed architectural improvement. Compare against trivial rule-based parser baseline and negative controls; avoid adding tools or model size without evidence.
+
+## After V0.26 — Target role binding rather than adding more phrase variants
+
+- [x] Freeze a matched auxiliary phrase-control protocol **before** training, using the same starting checkpoint, base task batches, replay steps, learning rate, and CPU budget.
+- [x] Reproduce on two optimizer seeds: exposure to `was not` without the complete target construction improved passive-negative polarity to **46/48** (versus **0/48** did-not control).
+- [x] Preserve important tradeoffs: complete four-answer performance only **1/48**; positive-passive polarity dropped from **48/48** to **33/48**; historical `last_action` fell from **4/8** at source to **0/8** in every arm.
+- [x] Independently reproduce every non-timing output field, retain 8 passing targeted tests, and keep V0.3 official; do not save research weights.
+- [ ] Next study should separate role-binding from word/prefix coverage with **new pre-frozen lexical, syntax and meaning splits**, matched compute and sufficient source-seed independence. Test explicit semantic-slot supervision versus direct QA with appropriate simple baselines, and full older-skill retention.
+- [ ] Treat the 46/48 polarity result as a **narrow exposure intervention**, not evidence of broad compositional understanding. Do not scale parameters, extend training or deploy to production before robust role-binding and retention are independently verified.

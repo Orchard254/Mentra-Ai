@@ -1,176 +1,156 @@
 {
-  "protocol_status": "PRE-REGISTERED_PREFLIGHT_V2_HOLD_PENDING_OWNER_CONFIRMATION",
-  "version": "mentra-sequence-rules-preflight-2",
-  "as_of": "2026-11-05",
-  "do_not_execute_until_user_confirms": true,
-  "rule_definition_file": "mentra/sequence_rule_ambiguity_preflight.py",
-  "rule_definition_sha256": "2122eb020c5438c38410ab736a14516383946ca73dc40d63d4533a167eebb978",
-  "tokenization": {
-    "type": "utf8-bytes-v1",
-    "vocab_size": 256,
-    "symbol_set": "abcdefghi",
-    "single_byte_symbols": true,
-    "fixed_shuffled_successor_ring": "badfhgice",
-    "ring_shuffle_seed": 4100,
-    "max_context_tokens": 64,
-    "target_token_count": 1
+  "protocol_id": "mentra-five-symbol-frozen-T1-and-constant-offset-pilot-v3",
+  "date": "2026-11-05",
+  "status": "OWNER_AUTHORIZED_LIMITED_EXECUTION",
+  "code_sha256": {
+    "sequence_rule_ambiguity_preflight.py": "e1ca5c6b1a21677eefe7b68c9248bf57ddd230c9f08ffdd036139d06d8ea9d06",
+    "frozen_rule_probe_v039.py": "12714f9a3587000c5ef4d52d2a5cc27c3b2842ef7ca573e1eea21e6f3c17b6a6",
+    "constant_position_offset_pilot_v039.py": "7de9edfbf28572ea285d5d41e8aa3e3bd45444c3b5fabf705ec48686b3657974"
   },
-  "rules": {
-    "base": [
-      "constant",
-      "repeat2",
-      "cycle3",
-      "successor"
-    ],
-    "drop_rule": [
-      "copy_back_once"
-    ],
-    "composites": [
-      "interleave_successor_constant",
-      "shifted_cycle3"
-    ],
-    "minimum_full_periods_per_test_prefix": 2,
-    "period_lengths": {
-      "constant": 1,
-      "repeat2": 2,
-      "cycle3": 3,
-      "successor": 9,
-      "interleave_successor_constant": 18,
-      "shifted_cycle3": 27
-    },
-    "composite_definitions": {
-      "interleave_successor_constant": "s[2*k]=succ_ring^k(start); s[2*k+1]=fixed; start and fixed are symbols from the ring; no rule cue or hidden intermediate",
-      "shifted_cycle3": "s[3*k+j]=succ_ring^k(base[j]), j=0,1,2, three distinct base symbols; no rule cue or hidden intermediate"
-    },
-    "ambiguity": {
-      "applies_to": "Every test prefix in T1,T2,T3 including composites",
-      "criterion": "Declared generator compatible, >=2 full periods for declared generator, 1-token answer within 64-token context, and all compatible source+composite rules predict the same next byte",
-      "count_alternative_rules_even_if_alternative_under_two_periods": true,
-      "reject_if": [
-        "declared_rule_incompatible",
-        "fewer_than_two_complete_periods",
-        "conflicting_compatible_rule_predictions",
-        "target_mismatch",
-        "exceeds_64_tokens_including_answer"
-      ],
-      "log_discard_counts_by": [
-        "test",
-        "sampling_seed",
-        "declared_rule",
-        "reason"
-      ],
-      "preflight_sanity_examples_not_benchmark_data": true
-    }
+  "symbol_set": "abcde",
+  "successor_ring": "badce",
+  "ring_shuffle_seed": 4100,
+  "tokenizer": "utf8-bytes-v1",
+  "vocab_size": 256,
+  "context_tokens": 64,
+  "candidate_rules": [
+    "constant",
+    "repeat2",
+    "cycle3",
+    "successor",
+    "interleave_successor_constant",
+    "shifted_cycle3"
+  ],
+  "period_lengths": {
+    "constant": 1,
+    "repeat2": 2,
+    "cycle3": 3,
+    "successor": 5,
+    "interleave_successor_constant": 10,
+    "shifted_cycle3": 15
   },
-  "checkpoints": {
+  "min_test_prefix_length_2periods": {
+    "constant": 2,
+    "repeat2": 4,
+    "cycle3": 6,
+    "successor": 10,
+    "interleave_successor_constant": 20,
+    "shifted_cycle3": 30
+  },
+  "two_periods_required_for_every_test_prefix": true,
+  "ambiguity": "Reject if generator incompatible, under two periods, outside 64 including answer, or more than one distinct predicted next token across compatible rules, including competitors with fewer than their own two periods.",
+  "composites": {
+    "C1_interleave_successor_constant": "s[2k]=R^k(start);s[2k+1]=fixed; period 2*5=10",
+    "C2_shifted_cycle3": "s[3k+j]=R^k(base[j]) j=0,1,2; period 3*5=15",
+    "no_rule_cues": true,
+    "no_hidden_intermediate_tokens": true
+  },
+  "frozen_checkpoints": {
     "V0.3": "a9c834e4b8a7bbb593f51e086eb860b8f9dba5e5caa819732c05f0786062438f",
     "V0.36-3601": "2cd011de188e1abdd1cc0409149292e8c70a7e35bbd82c7259b1586b4b890ee3",
     "V0.36-3602": "b32d9c373748ce5044a764ed11426a1c197f5aaf3fe8a9d6aa0c96e75e439b6f"
   },
-  "frozen_checkpoints": {
-    "allowed": [
-      "T1_unseen_symbol_combinations",
-      "output_validity_unrestricted_argmax_in_nine_symbols"
+  "allowed_frozen_work": {
+    "rules": [
+      "repeat2",
+      "cycle3"
     ],
-    "not_applicable": [
-      "T2_length_extrapolation",
-      "T3_unseen_rule_compositions"
-    ],
-    "training_or_finetuning_updates": 0,
-    "claim_limit": "Zero-shot probing: frozen checkpoints did not receive a verified synthetic generating-rule curriculum. Their scores cannot certify prior synthetic-rule learning."
-  },
-  "synthetic_models": {
-    "architecture": "Same 254592-parameter byte-level 2-layer 4-head d_model96 context64 decoder-only transformer, randomly initialized",
-    "separate_runs": [
-      "T1_unseen_symbol_combinations",
-      "T2_length_extrapolation",
-      "T3_unseen_rule_compositions"
-    ],
-    "do_not_mix_splits_or_runs": true,
-    "train_max_total_tokens_including_target": 24,
-    "train_max_prefix_tokens": 23,
-    "T2_test_total_tokens_including_target_min": 48,
-    "T2_test_total_tokens_including_target_max": 64,
-    "T2_test_prefix_tokens_min": 47,
-    "T2_test_prefix_tokens_max": 63,
-    "T2_min_test_length_at_least_twice_longest_train_length": true,
-    "T2_position_offset": {
-      "required": true,
-      "sampling": "For each training batch/sample of input length L choose a random integer offset in [0,64-L], and position-index the sample at offset..offset+L-1",
-      "verify_embedding_exposure": "Before accepting a run, log position-index histogram over gradient-bearing training tokens and require all 64 indices >0; also verify position parameters receive nonzero gradients.",
-      "existing_model_forward_supports_offset": false,
-      "code_change_needed": true,
-      "code_change_scope": "Isolated synthetic training harness: add offset-aware position indexing, preserving architecture and original checkpoint/model code; not implemented during hold.",
-      "interpretation_limit": "This is length generalization with positional coverage, not unseen-position extrapolation."
-    },
-    "T3_composite_train_exposure": "Base constant/repeat2/cycle3/successor alone; no examples of either composite. No rule cues or hidden intermediate.",
-    "T3_interleave_test_prefix_length_range": [
-      36,
-      63
-    ],
-    "T3_shifted_cycle3_test_prefix_length_range": [
-      54,
-      63
-    ]
-  },
-  "T1_split_integrity": {
-    "repeat2": "Hold out complete unordered pairs; all test symbols observed in >=2 other training pairs.",
-    "cycle3": "Hold out complete unordered triples; all test symbols observed in >=2 other training triples.",
-    "constant": "NOT_APPLICABLE to unseen pair/triple combinations (only one distinct symbol). May be reported separately as same-symbol diagnostic, never as valid T1 unseen-combination transfer.",
-    "successor": "NOT_APPLICABLE to strict unseen successor ring pairs when prefixes contain two full 9-symbol periods: every such prefix traverses the fixed ring. A separately approved target-triple-only split could be tested but would confound test length and combination novelty.",
-    "symbol_coverage_validation": "Before any benchmark: verify each test symbol appears in >=2 distinct other training combinations for the same testable rule; no train/test unordered pair or triple overlap.",
-    "historical_byte_exposure_is_not_synthetic_split_coverage": true
-  },
-  "data_sampling": {
-    "five_seeds": [
+    "test": "T1 held-out unordered symbol-set only",
+    "sampling_seeds": [
       4101,
       4102,
       4103,
       4104,
       4105
     ],
-    "fixed_train_test_partitions": true,
-    "no_final_peeking": true
+    "heldout_sets_per_rule": 3,
+    "training_sets_per_rule": 7,
+    "train_coverage": "Every heldout test symbol appears in at least two other train symbol sets for that rule.",
+    "lengths_prefix": {
+      "repeat2": [
+        4,
+        6,
+        8,
+        10,
+        12,
+        14,
+        16,
+        18,
+        20
+      ],
+      "cycle3": [
+        6,
+        9,
+        12,
+        15,
+        18,
+        21
+      ]
+    },
+    "predict_next": "last hidden-state logits, argmax over 256 and separately restricted argmax over 5",
+    "output_validity": "unrestricted argmax byte is in abcde",
+    "pass_threshold": 0.95,
+    "per_rule": true,
+    "per_seed": true,
+    "T2": "N/A",
+    "T3": "N/A",
+    "train_or_finetune_existing_checkpoints": false,
+    "no_more_frozen_work_after_this": true
+  },
+  "T1_memorizer": {
+    "type": "Exact key (rule, unordered symbol-set) with empirical uniform fallback on held-out sets",
+    "gate_per_rule_accuracy_le": 0.2,
+    "chance_restricted": 0.2,
+    "expected_fallback_accuracy": 0.2,
+    "empirical_gate_note": "Finite seed-to-seed variation can exceed 20% even without leakage; report any failures without changing splits.",
+    "not_valid_for": [
+      "constant: no distinct two/three-symbol sets",
+      "successor: every two-period prefix traverses ring transitions, so cannot hold out them cleanly",
+      "C1 and C2: not in frozen T1 and no approved heldout-set design"
+    ],
+    "limitation": "Exact set-lookup memorizer is weaker than a short n-gram that can implement copy/repetition; do not claim all memorization excluded."
+  },
+  "allowed_synthetic_test": {
+    "type": "ONE constant-rule T2 positional-offset pilot only",
+    "scratch_models": true,
+    "seeds": [
+      4101,
+      4102,
+      4103,
+      4104,
+      4105
+    ],
+    "architecture": "MentraLM 2 layers, 4 heads, d_model 96, vocab 256, context 64",
+    "training_sample_total_len_including_answer_min": 4,
+    "training_sample_total_len_including_answer_max": 24,
+    "testing_sample_total_len_including_answer_min": 48,
+    "testing_sample_total_len_including_answer_max": 64,
+    "training_steps_per_seed": 240,
+    "batch_size": 32,
+    "optimizer": "AdamW",
+    "lr": 0.0005,
+    "loss": "next-token cross-entropy across shifted constant sequence",
+    "position_offset": "For input length L sample uniform offset in [0,64-L] independently per batch row",
+    "gradient_requirement": "Every position embedding 0..63 must be visited and receive nonzero gradient in training",
+    "original_model_py_modified": false,
+    "isolated_forward_harness_needed": true,
+    "test_positions": "Absolute positions 0..prefix_length-1 (standard inference)",
+    "accuracy_pass_threshold": 0.95,
+    "report_by_total_length": true,
+    "no_model_weights_saved": true,
+    "no_followup_curriculum_run": true
+  },
+  "T2_overall_feasibility": {
+    "test_48_64": "All six rules fit two periods within 64 total tokens",
+    "training_under_24_and_two_complete_periods": "C2 shifted_cycle3 cannot have two periods in training, because min prefix length 30 >23. Others can.",
+    "interpretation": "This is length transfer under positional coverage, not untrained-position extrapolation."
   },
   "scoring": {
-    "report_each_frozen_checkpoint_separately": true,
-    "report_per_rule_and_per_length": true,
-    "unrestricted_accuracy": "argmax over 256 next-byte logits, exact-match to 1-byte target",
-    "restricted_accuracy": "argmax over the nine symbol-byte logits only, exact-match to target",
-    "output_validity": "fraction of unrestricted argmax outputs that are among the nine symbols; restricted is structurally 100% valid and not an independent validity metric",
-    "chance_unrestricted_uniform_256": 0.00390625,
-    "chance_restricted_uniform_9": 0.1111111111111111,
-    "spread": "mean +/- sample_standard_deviation_across_five_sampling_seeds"
+    "unrestricted_chance": 0.00390625,
+    "restricted_chance": 0.2,
+    "unrestricted_accuracy": "argmax of 256 bytes",
+    "restricted_accuracy": "argmax over abcde logits",
+    "report_mean_sd": "Across five sampling seeds, population standard deviation; per rule and per checkpoint"
   },
-  "thresholds": {
-    "unrestricted_heldout_accuracy_min_per_rule_per_seed": 0.95,
-    "restricted_accuracy_report_only_no_separate_promotion_gate": true,
-    "memorizer_accuracy_max_if_applicable_per_rule_per_seed": 0.2,
-    "invalid_split_if_applicable_memorizer_exceeds_threshold": true,
-    "memorizer_gate_applicability": {
-      "constant": "N/A: n-gram order1 suffices",
-      "repeat2": "N/A: n-gram order2 suffices",
-      "cycle3": "N/A: n-gram order3 suffices",
-      "successor": "N/A: n-gram order1 can encode the fixed ring",
-      "interleave_successor_constant": "N/A: a short context can express the alternating successor and fixed-symbol transitions",
-      "shifted_cycle3": "N/A: order3 can express s[t]=successor(s[t-3])"
-    },
-    "memo_score_reporting_still_required": true,
-    "memo_gate_cannot_establish_nonmemorization_for_this_rule_set": true
-  },
-  "baselines": {
-    "memorizer": "Unsmoothed 1..4-gram/lookup on the identical synthetic train split; exact selected n-gram order must be frozen before scoring",
-    "scratch": "Same architecture randomly initialized, trained on its separate synthetic training split, 5 seeds; no change to frozen checkpoints"
-  },
-  "preflight": {
-    "frozen_10_raw_predictions_per_checkpoint": "Completed in chat on 10 fixed hand-selected strings, not scored.",
-    "ambiguity_sanity": "Fixed hand-authored sanity examples only, not benchmark samples.",
-    "benchmark_data_generated": false,
-    "benchmark_tests_run": false,
-    "scratch_weights_trained": false
-  },
-  "unresolved_owner_adjudication": [
-    "T1 strict unseen-combination semantics are inherently N/A for constant and successor on a 9-symbol fixed ring with two full periods.",
-    "All declared rule families admit short-range predictors, so the requested per-rule memorizer gate is N/A throughout; direct memorizer comparison remains mandatory and results cannot alone prove abstraction."
-  ]
+  "stop": "After frozen T1 and one constant pilot; no T2 other rules, no T3, no general curriculum."
 }

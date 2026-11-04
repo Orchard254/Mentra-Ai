@@ -62,3 +62,7 @@ The full `mentra-ai-v0.8-research.zip` archive contains earlier checkpoints, cod
 ## V0.9 research artifact handoff
 
 `mentra-ai-v0.9-research.zip` includes V0.3, V0.5, V0.6, V0.7 and V0.8 checkpoint lineage plus **V0.9 seed-910 and seed-911 fixed/diverse research weights**, JSON reports, the exploratory seed-909 negative trial, tests, source and a SHA-256 manifest. The standard checkpoint files live at `checkpoints/seed910/mentra-v0.9-{fixed,diverse}.pt` and `checkpoints/seed911/mentra-v0.9-{fixed,diverse}.pt`. They are **not stored on ordinary GitHub `main`** and must be restored from the archive before continuing those exact weight states. The official checkpoint is still `checkpoints/mentra-v0.3.pt`; do not confuse research weights with a promoted model.
+
+## V0.10 checkpoint update
+
+New experiment code: `mentra/contrastive_curriculum.py`, with integrity checks in `tests/test_contrastive_curriculum.py`. Corrected research weights are `checkpoints/seed1012/mentra-v0.10-{ordinary,contrastive}.pt` and `checkpoints/seed1013/mentra-v0.10-{ordinary,contrastive}.pt`; the machine reports are `reports/contrastive_v0.10_seed1012.json` and `reports/contrastive_v0.10_seed1013.json`. Exploratory reports/checkpoints for seeds 1010 and 1011 are also retained for transparency. The full lineage, reports and checksums are supplied separately as `mentra-ai-v0.10-research.zip`, not in GitHub. **V0.3 remains the official stable checkpoint**. New agents should read `RESULTS_V0.10.md` before deciding whether to build on any V0.10 research weights.

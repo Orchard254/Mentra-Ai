@@ -1,0 +1,1548 @@
+{
+  "study": "mentra-v0.11d-posthoc-error-taxonomy",
+  "status": "diagnostic only: no training, checkpoint selection, or promotion",
+  "protocol_sha256": "e8e374ebb99c1e26d86d5cfcaeed83afa85242d582222dabe5fe701e903098dd",
+  "sources": {
+    "1112": {
+      "ordinary": "043a39c17b670218082b938742f62e59640a2531434b27206dc2cbc84efb74fb",
+      "contrastive": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18"
+    },
+    "1113": {
+      "ordinary": "01a33f038989865751ae9b9f6aac281d4fc70cdc5ea6ed8dfeb14654c4bed7b9",
+      "contrastive": "aa97de83435a275d63343a7e83bfe35e91700a13be344a0da1090d27efd9c080"
+    }
+  },
+  "results": {
+    "1112": {
+      "ordinary": {
+        "validation": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 16,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 32
+                },
+                "last_who": {
+                  "exact": 7,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 41
+                },
+                "first_action": {
+                  "exact": 2,
+                  "other_event_same_role_type": 1,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 42
+                },
+                "last_action": {
+                  "exact": 24,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 1,
+                  "other_text": 23
+                }
+              },
+              "max_prompt_bytes": 50,
+              "max_prompt_answer_newline_bytes": 55
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 14,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 39,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 9
+                },
+                "last_who": {
+                  "exact": 38,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 10
+                },
+                "first_action": {
+                  "exact": 27,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 21
+                },
+                "last_action": {
+                  "exact": 32,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 16
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "last_who": {
+                  "exact": 35,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 13
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 4,
+                  "empty": 0,
+                  "other_text": 44
+                },
+                "last_action": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 12,
+                  "empty": 0,
+                  "other_text": 35
+                }
+              },
+              "max_prompt_bytes": 40,
+              "max_prompt_answer_newline_bytes": 45
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 21,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 27
+                },
+                "last_who": {
+                  "exact": 21,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 25
+                },
+                "first_action": {
+                  "exact": 3,
+                  "other_event_same_role_type": 1,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 44
+                },
+                "last_action": {
+                  "exact": 34,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 14
+                }
+              },
+              "max_prompt_bytes": 47,
+              "max_prompt_answer_newline_bytes": 52
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 14,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 118,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 0,
+                "empty": 0,
+                "other_text": 74
+              },
+              "last_who": {
+                "exact": 101,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 89
+              },
+              "first_action": {
+                "exact": 32,
+                "other_event_same_role_type": 2,
+                "wrong_role_type": 7,
+                "empty": 0,
+                "other_text": 151
+              },
+              "last_action": {
+                "exact": 91,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 12,
+                "empty": 1,
+                "other_text": 88
+              }
+            },
+            "max_prompt_bytes": 50,
+            "max_prompt_answer_newline_bytes": 55
+          }
+        },
+        "final_test": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 4,
+                  "empty": 0,
+                  "other_text": 44
+                },
+                "last_who": {
+                  "exact": 5,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 5,
+                  "empty": 3,
+                  "other_text": 35
+                },
+                "first_action": {
+                  "exact": 1,
+                  "other_event_same_role_type": 2,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 45
+                },
+                "last_action": {
+                  "exact": 21,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 24
+                }
+              },
+              "max_prompt_bytes": 51,
+              "max_prompt_answer_newline_bytes": 56
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 38,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 10
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "first_action": {
+                  "exact": 14,
+                  "other_event_same_role_type": 2,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 31
+                },
+                "last_action": {
+                  "exact": 40,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 8
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 26,
+                  "empty": 0,
+                  "other_text": 22
+                },
+                "last_who": {
+                  "exact": 3,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 5,
+                  "empty": 0,
+                  "other_text": 40
+                },
+                "first_action": {
+                  "exact": 28,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 20
+                },
+                "last_action": {
+                  "exact": 19,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 29
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 6,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 15,
+                  "empty": 0,
+                  "other_text": 27
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 8,
+                  "empty": 0,
+                  "other_text": 40
+                },
+                "first_action": {
+                  "exact": 28,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 20
+                },
+                "last_action": {
+                  "exact": 36,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 12
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 0,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 44,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 45,
+                "empty": 0,
+                "other_text": 103
+              },
+              "last_who": {
+                "exact": 8,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 18,
+                "empty": 3,
+                "other_text": 163
+              },
+              "first_action": {
+                "exact": 71,
+                "other_event_same_role_type": 4,
+                "wrong_role_type": 1,
+                "empty": 0,
+                "other_text": 116
+              },
+              "last_action": {
+                "exact": 116,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 3,
+                "empty": 0,
+                "other_text": 73
+              }
+            },
+            "max_prompt_bytes": 51,
+            "max_prompt_answer_newline_bytes": 56
+          }
+        }
+      },
+      "contrastive": {
+        "validation": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 23,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 25
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 47
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 10,
+                  "empty": 0,
+                  "other_text": 38
+                },
+                "last_action": {
+                  "exact": 13,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 35
+                }
+              },
+              "max_prompt_bytes": 50,
+              "max_prompt_answer_newline_bytes": 55
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 16,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 45,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 3
+                },
+                "last_who": {
+                  "exact": 39,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 9
+                },
+                "first_action": {
+                  "exact": 36,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 12
+                },
+                "last_action": {
+                  "exact": 32,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 16
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "last_who": {
+                  "exact": 27,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 21
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 6,
+                  "empty": 0,
+                  "other_text": 42
+                },
+                "last_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 8,
+                  "empty": 0,
+                  "other_text": 40
+                }
+              },
+              "max_prompt_bytes": 40,
+              "max_prompt_answer_newline_bytes": 45
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 2,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 36,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 10
+                },
+                "last_who": {
+                  "exact": 27,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 21
+                },
+                "first_action": {
+                  "exact": 10,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 35
+                },
+                "last_action": {
+                  "exact": 30,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 18
+                }
+              },
+              "max_prompt_bytes": 47,
+              "max_prompt_answer_newline_bytes": 52
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 18,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 146,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 44
+              },
+              "last_who": {
+                "exact": 94,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 0,
+                "empty": 0,
+                "other_text": 98
+              },
+              "first_action": {
+                "exact": 46,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 19,
+                "empty": 0,
+                "other_text": 127
+              },
+              "last_action": {
+                "exact": 75,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 8,
+                "empty": 0,
+                "other_text": 109
+              }
+            },
+            "max_prompt_bytes": 50,
+            "max_prompt_answer_newline_bytes": 55
+          }
+        },
+        "final_test": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 47
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 9,
+                  "empty": 0,
+                  "other_text": 38
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "last_action": {
+                  "exact": 20,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 26
+                }
+              },
+              "max_prompt_bytes": 51,
+              "max_prompt_answer_newline_bytes": 56
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 47,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 1
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "first_action": {
+                  "exact": 20,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 26
+                },
+                "last_action": {
+                  "exact": 31,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 17
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 34,
+                  "empty": 0,
+                  "other_text": 14
+                },
+                "last_who": {
+                  "exact": 2,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 45
+                },
+                "first_action": {
+                  "exact": 41,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 7
+                },
+                "last_action": {
+                  "exact": 21,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 27
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 5,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 11,
+                  "empty": 0,
+                  "other_text": 32
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "first_action": {
+                  "exact": 35,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 13
+                },
+                "last_action": {
+                  "exact": 40,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 8
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 0,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 52,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 46,
+                "empty": 0,
+                "other_text": 94
+              },
+              "last_who": {
+                "exact": 3,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 10,
+                "empty": 0,
+                "other_text": 179
+              },
+              "first_action": {
+                "exact": 96,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 94
+              },
+              "last_action": {
+                "exact": 112,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 78
+              }
+            },
+            "max_prompt_bytes": 51,
+            "max_prompt_answer_newline_bytes": 56
+          }
+        }
+      }
+    },
+    "1113": {
+      "ordinary": {
+        "validation": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 31,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 17
+                },
+                "last_who": {
+                  "exact": 11,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 37
+                },
+                "first_action": {
+                  "exact": 3,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 7,
+                  "empty": 0,
+                  "other_text": 38
+                },
+                "last_action": {
+                  "exact": 21,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 25
+                }
+              },
+              "max_prompt_bytes": 50,
+              "max_prompt_answer_newline_bytes": 55
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 23,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 43,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 5
+                },
+                "last_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "first_action": {
+                  "exact": 44,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 2
+                },
+                "last_action": {
+                  "exact": 27,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 21
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 41,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 7
+                },
+                "last_who": {
+                  "exact": 37,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 11
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 14,
+                  "empty": 0,
+                  "other_text": 34
+                },
+                "last_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 23,
+                  "empty": 0,
+                  "other_text": 25
+                }
+              },
+              "max_prompt_bytes": 40,
+              "max_prompt_answer_newline_bytes": 45
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 4,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 20,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 26
+                },
+                "last_who": {
+                  "exact": 24,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 4,
+                  "empty": 0,
+                  "other_text": 20
+                },
+                "first_action": {
+                  "exact": 19,
+                  "other_event_same_role_type": 1,
+                  "wrong_role_type": 4,
+                  "empty": 0,
+                  "other_text": 24
+                },
+                "last_action": {
+                  "exact": 40,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 5
+                }
+              },
+              "max_prompt_bytes": 47,
+              "max_prompt_answer_newline_bytes": 52
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 27,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 135,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 55
+              },
+              "last_who": {
+                "exact": 114,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 4,
+                "empty": 0,
+                "other_text": 74
+              },
+              "first_action": {
+                "exact": 66,
+                "other_event_same_role_type": 1,
+                "wrong_role_type": 27,
+                "empty": 0,
+                "other_text": 98
+              },
+              "last_action": {
+                "exact": 88,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 28,
+                "empty": 0,
+                "other_text": 76
+              }
+            },
+            "max_prompt_bytes": 50,
+            "max_prompt_answer_newline_bytes": 55
+          }
+        },
+        "final_test": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 44
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 4,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 43
+                },
+                "last_action": {
+                  "exact": 14,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 32
+                }
+              },
+              "max_prompt_bytes": 51,
+              "max_prompt_answer_newline_bytes": 56
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 47
+                },
+                "first_action": {
+                  "exact": 20,
+                  "other_event_same_role_type": 1,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 24
+                },
+                "last_action": {
+                  "exact": 35,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 13
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 22,
+                  "empty": 0,
+                  "other_text": 26
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "first_action": {
+                  "exact": 34,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 14
+                },
+                "last_action": {
+                  "exact": 9,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 39
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 5,
+                  "empty": 0,
+                  "other_text": 42
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 2,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 43
+                },
+                "first_action": {
+                  "exact": 31,
+                  "other_event_same_role_type": 1,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 16
+                },
+                "last_action": {
+                  "exact": 39,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 9
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 0,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 43,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 27,
+                "empty": 0,
+                "other_text": 122
+              },
+              "last_who": {
+                "exact": 3,
+                "other_event_same_role_type": 2,
+                "wrong_role_type": 5,
+                "empty": 0,
+                "other_text": 182
+              },
+              "first_action": {
+                "exact": 85,
+                "other_event_same_role_type": 6,
+                "wrong_role_type": 4,
+                "empty": 0,
+                "other_text": 97
+              },
+              "last_action": {
+                "exact": 97,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 2,
+                "empty": 0,
+                "other_text": 93
+              }
+            },
+            "max_prompt_bytes": 51,
+            "max_prompt_answer_newline_bytes": 56
+          }
+        }
+      },
+      "contrastive": {
+        "validation": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 34,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 14
+                },
+                "last_who": {
+                  "exact": 16,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 32
+                },
+                "first_action": {
+                  "exact": 2,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 11,
+                  "empty": 0,
+                  "other_text": 35
+                },
+                "last_action": {
+                  "exact": 6,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 12,
+                  "empty": 0,
+                  "other_text": 30
+                }
+              },
+              "max_prompt_bytes": 50,
+              "max_prompt_answer_newline_bytes": 55
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 14,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "last_who": {
+                  "exact": 42,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 6
+                },
+                "first_action": {
+                  "exact": 35,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 13
+                },
+                "last_action": {
+                  "exact": 25,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 23
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 40,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 8
+                },
+                "last_who": {
+                  "exact": 33,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 15
+                },
+                "first_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 16,
+                  "empty": 0,
+                  "other_text": 32
+                },
+                "last_action": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 22,
+                  "empty": 0,
+                  "other_text": 26
+                }
+              },
+              "max_prompt_bytes": 40,
+              "max_prompt_answer_newline_bytes": 45
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 2,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 36,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 12
+                },
+                "last_who": {
+                  "exact": 8,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 4,
+                  "empty": 0,
+                  "other_text": 36
+                },
+                "first_action": {
+                  "exact": 7,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 38
+                },
+                "last_action": {
+                  "exact": 25,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 21
+                }
+              },
+              "max_prompt_bytes": 47,
+              "max_prompt_answer_newline_bytes": 52
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 16,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 152,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 0,
+                "empty": 0,
+                "other_text": 40
+              },
+              "last_who": {
+                "exact": 99,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 4,
+                "empty": 0,
+                "other_text": 89
+              },
+              "first_action": {
+                "exact": 44,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 30,
+                "empty": 0,
+                "other_text": 118
+              },
+              "last_action": {
+                "exact": 56,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 36,
+                "empty": 0,
+                "other_text": 100
+              }
+            },
+            "max_prompt_bytes": 50,
+            "max_prompt_answer_newline_bytes": 55
+          }
+        },
+        "final_test": {
+          "families": {
+            "labeled": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 48
+                },
+                "last_who": {
+                  "exact": 4,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 41
+                },
+                "first_action": {
+                  "exact": 3,
+                  "other_event_same_role_type": 3,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 41
+                },
+                "last_action": {
+                  "exact": 4,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 8,
+                  "empty": 0,
+                  "other_text": 36
+                }
+              },
+              "max_prompt_bytes": 51,
+              "max_prompt_answer_newline_bytes": 56
+            },
+            "connective": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 44,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 4
+                },
+                "last_who": {
+                  "exact": 2,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 46
+                },
+                "first_action": {
+                  "exact": 33,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 14
+                },
+                "last_action": {
+                  "exact": 20,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 25
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            },
+            "compact": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 18,
+                  "empty": 0,
+                  "other_text": 30
+                },
+                "last_who": {
+                  "exact": 1,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 1,
+                  "empty": 0,
+                  "other_text": 46
+                },
+                "first_action": {
+                  "exact": 33,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 15
+                },
+                "last_action": {
+                  "exact": 6,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 42
+                }
+              },
+              "max_prompt_bytes": 41,
+              "max_prompt_answer_newline_bytes": 46
+            },
+            "temporal": {
+              "sentences": 48,
+              "complete": 0,
+              "question_total": 192,
+              "error_categories": {
+                "first_who": {
+                  "exact": 17,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 3,
+                  "empty": 0,
+                  "other_text": 28
+                },
+                "last_who": {
+                  "exact": 0,
+                  "other_event_same_role_type": 4,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 44
+                },
+                "first_action": {
+                  "exact": 27,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 2,
+                  "empty": 0,
+                  "other_text": 19
+                },
+                "last_action": {
+                  "exact": 18,
+                  "other_event_same_role_type": 0,
+                  "wrong_role_type": 0,
+                  "empty": 0,
+                  "other_text": 30
+                }
+              },
+              "max_prompt_bytes": 46,
+              "max_prompt_answer_newline_bytes": 51
+            }
+          },
+          "summary": {
+            "sentences": 192,
+            "complete": 0,
+            "question_total": 768,
+            "roles": {
+              "first_who": {
+                "exact": 61,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 21,
+                "empty": 0,
+                "other_text": 110
+              },
+              "last_who": {
+                "exact": 7,
+                "other_event_same_role_type": 4,
+                "wrong_role_type": 4,
+                "empty": 0,
+                "other_text": 177
+              },
+              "first_action": {
+                "exact": 96,
+                "other_event_same_role_type": 3,
+                "wrong_role_type": 4,
+                "empty": 0,
+                "other_text": 89
+              },
+              "last_action": {
+                "exact": 48,
+                "other_event_same_role_type": 0,
+                "wrong_role_type": 11,
+                "empty": 0,
+                "other_text": 133
+              }
+            },
+            "max_prompt_bytes": 51,
+            "max_prompt_answer_newline_bytes": 56
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Both splits have been exposed by the earlier V0.11b report",
+    "Error classes are string-match observations, not mechanistic explanations",
+    "The four target spans are short synthetic strings and distinct by construction",
+    "Data pairs and multiple checkpoints are correlated",
+    "Never tune a new model on these examples"
+  ]
+}

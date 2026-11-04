@@ -1,0 +1,1565 @@
+{
+  "version": "mentra-v0.19-matched-structure-transfer-v1",
+  "protocol_sha256": "be229bfcd3560201473f678b62cf762b380065910fdd0aface506a32b099f0b0",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "no_new_weights": true,
+  "official_model_unchanged": true,
+  "all_final_results_one_time": false,
+  "results": {
+    "1919": {
+      "fixed": {
+        "initial_validation": {
+          "complete_sentences": {
+            "correct": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "question_total": {
+            "correct": 19,
+            "total": 96
+          },
+          "roles": {
+            "first_who": {
+              "correct": 3,
+              "total": 24,
+              "accuracy": 0.125
+            },
+            "last_who": {
+              "correct": 10,
+              "total": 24,
+              "accuracy": 0.416667
+            },
+            "first_action": {
+              "correct": 6,
+              "total": 24,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            }
+          },
+          "worst_family_complete": 0.0
+        },
+        "selected_step": 0,
+        "selected_validation": {
+          "families": {
+            "seen_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "seen_form_1": {
+              "first_who": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 3,
+                "total": 4,
+                "accuracy": 0.75
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 5,
+                "total": 8,
+                "accuracy": 0.625
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_1": {
+              "first_who": {
+                "correct": 2,
+                "total": 8,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 7,
+                "total": 8,
+                "accuracy": 0.875
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            }
+          },
+          "aggregate": {
+            "complete_sentences": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            },
+            "question_total": {
+              "correct": 19,
+              "total": 96
+            },
+            "roles": {
+              "first_who": {
+                "correct": 3,
+                "total": 24,
+                "accuracy": 0.125
+              },
+              "last_who": {
+                "correct": 10,
+                "total": 24,
+                "accuracy": 0.416667
+              },
+              "first_action": {
+                "correct": 6,
+                "total": 24,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              }
+            },
+            "worst_family_complete": 0.0
+          }
+        },
+        "selected_retention": {
+          "old_qa": {
+            "who": 1.0,
+            "action": 1.0
+          },
+          "copy": 1.0,
+          "grammar": {
+            "who": {
+              "correct": 10,
+              "total": 32,
+              "accuracy": 0.3125
+            },
+            "action": {
+              "correct": 30,
+              "total": 32,
+              "accuracy": 0.9375
+            }
+          },
+          "old_order": {
+            "first_who": {
+              "correct": 80,
+              "total": 96,
+              "accuracy": 0.833333
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 96,
+              "accuracy": 0.010417
+            },
+            "first_action": {
+              "correct": 59,
+              "total": 96,
+              "accuracy": 0.614583
+            },
+            "last_action": {
+              "correct": 47,
+              "total": 96,
+              "accuracy": 0.489583
+            },
+            "complete_sentences": {
+              "correct": 0,
+              "total": 96,
+              "accuracy": 0.0
+            }
+          },
+          "language_loss": 0.24903
+        },
+        "history": [
+          {
+            "step": 40,
+            "validation_rank": [
+              0,
+              0.0,
+              0.0
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 26,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 11,
+                  "total": 24,
+                  "accuracy": 0.458333
+                },
+                "last_who": {
+                  "correct": 12,
+                  "total": 24,
+                  "accuracy": 0.5
+                },
+                "first_action": {
+                  "correct": 3,
+                  "total": 24,
+                  "accuracy": 0.125
+                },
+                "last_action": {
+                  "correct": 0,
+                  "total": 24,
+                  "accuracy": 0.0
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.166667,
+              "grammar_action": 0.375,
+              "order_first_who": 0.291666,
+              "order_first_action": 0.375,
+              "order_last_action": 0.385416
+            },
+            "selected": false,
+            "last_train_loss": 0.287945
+          },
+          {
+            "step": 80,
+            "validation_rank": [
+              0,
+              0.0,
+              0.0
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 16,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 12,
+                  "total": 24,
+                  "accuracy": 0.5
+                },
+                "last_who": {
+                  "correct": 3,
+                  "total": 24,
+                  "accuracy": 0.125
+                },
+                "first_action": {
+                  "correct": 0,
+                  "total": 24,
+                  "accuracy": 0.0
+                },
+                "last_action": {
+                  "correct": 1,
+                  "total": 24,
+                  "accuracy": 0.041667
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.416667,
+              "grammar_action": 0.375,
+              "order_first_who": 0.197916,
+              "order_first_action": 0.572916,
+              "order_last_action": 0.25
+            },
+            "selected": false,
+            "last_train_loss": 0.440849
+          },
+          {
+            "step": 120,
+            "validation_rank": [
+              0,
+              0.0,
+              0.125
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 20,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 5,
+                  "total": 24,
+                  "accuracy": 0.208333
+                },
+                "last_who": {
+                  "correct": 7,
+                  "total": 24,
+                  "accuracy": 0.291667
+                },
+                "first_action": {
+                  "correct": 5,
+                  "total": 24,
+                  "accuracy": 0.208333
+                },
+                "last_action": {
+                  "correct": 3,
+                  "total": 24,
+                  "accuracy": 0.125
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.5,
+              "order_first_who": 0.53125,
+              "order_first_action": 0.479166,
+              "order_last_action": 0.208333
+            },
+            "selected": false,
+            "last_train_loss": 0.294248
+          }
+        ]
+      },
+      "varied": {
+        "initial_validation": {
+          "complete_sentences": {
+            "correct": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "question_total": {
+            "correct": 19,
+            "total": 96
+          },
+          "roles": {
+            "first_who": {
+              "correct": 3,
+              "total": 24,
+              "accuracy": 0.125
+            },
+            "last_who": {
+              "correct": 10,
+              "total": 24,
+              "accuracy": 0.416667
+            },
+            "first_action": {
+              "correct": 6,
+              "total": 24,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            }
+          },
+          "worst_family_complete": 0.0
+        },
+        "selected_step": 0,
+        "selected_validation": {
+          "families": {
+            "seen_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "seen_form_1": {
+              "first_who": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 3,
+                "total": 4,
+                "accuracy": 0.75
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 5,
+                "total": 8,
+                "accuracy": 0.625
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_1": {
+              "first_who": {
+                "correct": 2,
+                "total": 8,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 7,
+                "total": 8,
+                "accuracy": 0.875
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            }
+          },
+          "aggregate": {
+            "complete_sentences": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            },
+            "question_total": {
+              "correct": 19,
+              "total": 96
+            },
+            "roles": {
+              "first_who": {
+                "correct": 3,
+                "total": 24,
+                "accuracy": 0.125
+              },
+              "last_who": {
+                "correct": 10,
+                "total": 24,
+                "accuracy": 0.416667
+              },
+              "first_action": {
+                "correct": 6,
+                "total": 24,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              }
+            },
+            "worst_family_complete": 0.0
+          }
+        },
+        "selected_retention": {
+          "old_qa": {
+            "who": 1.0,
+            "action": 1.0
+          },
+          "copy": 1.0,
+          "grammar": {
+            "who": {
+              "correct": 10,
+              "total": 32,
+              "accuracy": 0.3125
+            },
+            "action": {
+              "correct": 30,
+              "total": 32,
+              "accuracy": 0.9375
+            }
+          },
+          "old_order": {
+            "first_who": {
+              "correct": 80,
+              "total": 96,
+              "accuracy": 0.833333
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 96,
+              "accuracy": 0.010417
+            },
+            "first_action": {
+              "correct": 59,
+              "total": 96,
+              "accuracy": 0.614583
+            },
+            "last_action": {
+              "correct": 47,
+              "total": 96,
+              "accuracy": 0.489583
+            },
+            "complete_sentences": {
+              "correct": 0,
+              "total": 96,
+              "accuracy": 0.0
+            }
+          },
+          "language_loss": 0.24903
+        },
+        "history": [
+          {
+            "step": 40,
+            "validation_rank": [
+              0,
+              0.0,
+              0.041667
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 21,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 4,
+                  "total": 24,
+                  "accuracy": 0.166667
+                },
+                "last_who": {
+                  "correct": 6,
+                  "total": 24,
+                  "accuracy": 0.25
+                },
+                "first_action": {
+                  "correct": 10,
+                  "total": 24,
+                  "accuracy": 0.416667
+                },
+                "last_action": {
+                  "correct": 1,
+                  "total": 24,
+                  "accuracy": 0.041667
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.3125,
+              "order_first_who": 0.572916,
+              "order_first_action": 0.34375,
+              "order_last_action": 0.395833
+            },
+            "selected": false,
+            "last_train_loss": 0.276131
+          },
+          {
+            "step": 80,
+            "validation_rank": [
+              0,
+              0.0,
+              0.0
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 14,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 0,
+                  "total": 24,
+                  "accuracy": 0.0
+                },
+                "last_who": {
+                  "correct": 8,
+                  "total": 24,
+                  "accuracy": 0.333333
+                },
+                "first_action": {
+                  "correct": 4,
+                  "total": 24,
+                  "accuracy": 0.166667
+                },
+                "last_action": {
+                  "correct": 2,
+                  "total": 24,
+                  "accuracy": 0.083333
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.25,
+              "grammar_action": 0.40625,
+              "order_first_who": 0.760416,
+              "order_first_action": 0.510416,
+              "order_last_action": 0.34375
+            },
+            "selected": false,
+            "last_train_loss": 0.279132
+          },
+          {
+            "step": 120,
+            "validation_rank": [
+              0,
+              0.0,
+              0.0
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 38,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 9,
+                  "total": 24,
+                  "accuracy": 0.375
+                },
+                "last_who": {
+                  "correct": 21,
+                  "total": 24,
+                  "accuracy": 0.875
+                },
+                "first_action": {
+                  "correct": 8,
+                  "total": 24,
+                  "accuracy": 0.333333
+                },
+                "last_action": {
+                  "correct": 0,
+                  "total": 24,
+                  "accuracy": 0.0
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.333333,
+              "grammar_action": 0.4375,
+              "order_first_who": 0.46875,
+              "order_first_action": 0.427083
+            },
+            "selected": false,
+            "last_train_loss": 0.282189
+          }
+        ]
+      }
+    },
+    "1920": {
+      "fixed": {
+        "initial_validation": {
+          "complete_sentences": {
+            "correct": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "question_total": {
+            "correct": 19,
+            "total": 96
+          },
+          "roles": {
+            "first_who": {
+              "correct": 3,
+              "total": 24,
+              "accuracy": 0.125
+            },
+            "last_who": {
+              "correct": 10,
+              "total": 24,
+              "accuracy": 0.416667
+            },
+            "first_action": {
+              "correct": 6,
+              "total": 24,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            }
+          },
+          "worst_family_complete": 0.0
+        },
+        "selected_step": 0,
+        "selected_validation": {
+          "families": {
+            "seen_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "seen_form_1": {
+              "first_who": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 3,
+                "total": 4,
+                "accuracy": 0.75
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 5,
+                "total": 8,
+                "accuracy": 0.625
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_1": {
+              "first_who": {
+                "correct": 2,
+                "total": 8,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 7,
+                "total": 8,
+                "accuracy": 0.875
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            }
+          },
+          "aggregate": {
+            "complete_sentences": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            },
+            "question_total": {
+              "correct": 19,
+              "total": 96
+            },
+            "roles": {
+              "first_who": {
+                "correct": 3,
+                "total": 24,
+                "accuracy": 0.125
+              },
+              "last_who": {
+                "correct": 10,
+                "total": 24,
+                "accuracy": 0.416667
+              },
+              "first_action": {
+                "correct": 6,
+                "total": 24,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              }
+            },
+            "worst_family_complete": 0.0
+          }
+        },
+        "selected_retention": {
+          "old_qa": {
+            "who": 1.0,
+            "action": 1.0
+          },
+          "copy": 1.0,
+          "grammar": {
+            "who": {
+              "correct": 10,
+              "total": 32,
+              "accuracy": 0.3125
+            },
+            "action": {
+              "correct": 30,
+              "total": 32,
+              "accuracy": 0.9375
+            }
+          },
+          "old_order": {
+            "first_who": {
+              "correct": 80,
+              "total": 96,
+              "accuracy": 0.833333
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 96,
+              "accuracy": 0.010417
+            },
+            "first_action": {
+              "correct": 59,
+              "total": 96,
+              "accuracy": 0.614583
+            },
+            "last_action": {
+              "correct": 47,
+              "total": 96,
+              "accuracy": 0.489583
+            },
+            "complete_sentences": {
+              "correct": 0,
+              "total": 96,
+              "accuracy": 0.0
+            }
+          },
+          "language_loss": 0.24903
+        },
+        "history": [
+          {
+            "step": 40,
+            "validation_rank": [
+              0,
+              0.0,
+              0.0
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 11,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 6,
+                  "total": 24,
+                  "accuracy": 0.25
+                },
+                "last_who": {
+                  "correct": 3,
+                  "total": 24,
+                  "accuracy": 0.125
+                },
+                "first_action": {
+                  "correct": 2,
+                  "total": 24,
+                  "accuracy": 0.083333
+                },
+                "last_action": {
+                  "correct": 0,
+                  "total": 24,
+                  "accuracy": 0.0
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.4375,
+              "order_first_who": 0.5625,
+              "order_first_action": 0.479166,
+              "order_last_action": 0.25
+            },
+            "selected": false,
+            "last_train_loss": 0.240654
+          },
+          {
+            "step": 80,
+            "validation_rank": [
+              0,
+              0.0,
+              0.208333
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 31,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 9,
+                  "total": 24,
+                  "accuracy": 0.375
+                },
+                "last_who": {
+                  "correct": 5,
+                  "total": 24,
+                  "accuracy": 0.208333
+                },
+                "first_action": {
+                  "correct": 11,
+                  "total": 24,
+                  "accuracy": 0.458333
+                },
+                "last_action": {
+                  "correct": 6,
+                  "total": 24,
+                  "accuracy": 0.25
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.21875,
+              "order_first_who": 0.40625,
+              "order_first_action": 0.270833,
+              "order_last_action": 0.291666
+            },
+            "selected": false,
+            "last_train_loss": 0.300497
+          },
+          {
+            "step": 120,
+            "validation_rank": [
+              0,
+              0.0,
+              0.166667
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 32,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 8,
+                  "total": 24,
+                  "accuracy": 0.333333
+                },
+                "last_who": {
+                  "correct": 13,
+                  "total": 24,
+                  "accuracy": 0.541667
+                },
+                "first_action": {
+                  "correct": 7,
+                  "total": 24,
+                  "accuracy": 0.291667
+                },
+                "last_action": {
+                  "correct": 4,
+                  "total": 24,
+                  "accuracy": 0.166667
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.375,
+              "order_first_who": 0.208333,
+              "order_first_action": 0.5625,
+              "order_last_action": 0.354166
+            },
+            "selected": false,
+            "last_train_loss": 0.279513
+          }
+        ]
+      },
+      "varied": {
+        "initial_validation": {
+          "complete_sentences": {
+            "correct": 0,
+            "total": 24,
+            "accuracy": 0.0
+          },
+          "question_total": {
+            "correct": 19,
+            "total": 96
+          },
+          "roles": {
+            "first_who": {
+              "correct": 3,
+              "total": 24,
+              "accuracy": 0.125
+            },
+            "last_who": {
+              "correct": 10,
+              "total": 24,
+              "accuracy": 0.416667
+            },
+            "first_action": {
+              "correct": 6,
+              "total": 24,
+              "accuracy": 0.25
+            },
+            "last_action": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            }
+          },
+          "worst_family_complete": 0.0
+        },
+        "selected_step": 0,
+        "selected_validation": {
+          "families": {
+            "seen_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "seen_form_1": {
+              "first_who": {
+                "correct": 1,
+                "total": 4,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 3,
+                "total": 4,
+                "accuracy": 0.75
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 4,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_0": {
+              "first_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_who": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "first_action": {
+                "correct": 5,
+                "total": 8,
+                "accuracy": 0.625
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            },
+            "cross_form_1": {
+              "first_who": {
+                "correct": 2,
+                "total": 8,
+                "accuracy": 0.25
+              },
+              "last_who": {
+                "correct": 7,
+                "total": 8,
+                "accuracy": 0.875
+              },
+              "first_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              },
+              "complete_sentences": {
+                "correct": 0,
+                "total": 8,
+                "accuracy": 0.0
+              }
+            }
+          },
+          "aggregate": {
+            "complete_sentences": {
+              "correct": 0,
+              "total": 24,
+              "accuracy": 0.0
+            },
+            "question_total": {
+              "correct": 19,
+              "total": 96
+            },
+            "roles": {
+              "first_who": {
+                "correct": 3,
+                "total": 24,
+                "accuracy": 0.125
+              },
+              "last_who": {
+                "correct": 10,
+                "total": 24,
+                "accuracy": 0.416667
+              },
+              "first_action": {
+                "correct": 6,
+                "total": 24,
+                "accuracy": 0.25
+              },
+              "last_action": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              }
+            },
+            "worst_family_complete": 0.0
+          }
+        },
+        "selected_retention": {
+          "old_qa": {
+            "who": 1.0,
+            "action": 1.0
+          },
+          "copy": 1.0,
+          "grammar": {
+            "who": {
+              "correct": 10,
+              "total": 32,
+              "accuracy": 0.3125
+            },
+            "action": {
+              "correct": 30,
+              "total": 32,
+              "accuracy": 0.9375
+            }
+          },
+          "old_order": {
+            "first_who": {
+              "correct": 80,
+              "total": 96,
+              "accuracy": 0.833333
+            },
+            "last_who": {
+              "correct": 1,
+              "total": 96,
+              "accuracy": 0.010417
+            },
+            "first_action": {
+              "correct": 59,
+              "total": 96,
+              "accuracy": 0.614583
+            },
+            "last_action": {
+              "correct": 47,
+              "total": 96,
+              "accuracy": 0.489583
+            },
+            "complete_sentences": {
+              "correct": 0,
+              "total": 96,
+              "accuracy": 0.0
+            }
+          },
+          "language_loss": 0.24903
+        },
+        "history": [
+          {
+            "step": 40,
+            "validation_rank": [
+              0,
+              0.0,
+              0.083333
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 0,
+                "total": 24,
+                "accuracy": 0.0
+              },
+              "question_total": {
+                "correct": 33,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 5,
+                  "total": 24,
+                  "accuracy": 0.208333
+                },
+                "last_who": {
+                  "correct": 20,
+                  "total": 24,
+                  "accuracy": 0.833333
+                },
+                "first_action": {
+                  "correct": 6,
+                  "total": 24,
+                  "accuracy": 0.25
+                },
+                "last_action": {
+                  "correct": 2,
+                  "total": 24,
+                  "accuracy": 0.083333
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.166667,
+              "grammar_action": 0.25,
+              "order_first_who": 0.447916,
+              "order_first_action": 0.34375,
+              "order_last_action": 0.239583
+            },
+            "selected": false,
+            "last_train_loss": 0.252105
+          },
+          {
+            "step": 80,
+            "validation_rank": [
+              1,
+              0.0,
+              0.5
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 1,
+                "total": 24,
+                "accuracy": 0.041667
+              },
+              "question_total": {
+                "correct": 58,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 15,
+                  "total": 24,
+                  "accuracy": 0.625
+                },
+                "last_who": {
+                  "correct": 15,
+                  "total": 24,
+                  "accuracy": 0.625
+                },
+                "first_action": {
+                  "correct": 16,
+                  "total": 24,
+                  "accuracy": 0.666667
+                },
+                "last_action": {
+                  "correct": 12,
+                  "total": 24,
+                  "accuracy": 0.5
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "qa_action": 0.25,
+              "grammar_action": 0.25,
+              "order_first_who": 0.46875,
+              "order_first_action": 0.427083,
+              "order_last_action": 0.208333
+            },
+            "selected": false,
+            "last_train_loss": 0.261466
+          },
+          {
+            "step": 120,
+            "validation_rank": [
+              2,
+              0.0,
+              0.541667
+            ],
+            "validation": {
+              "complete_sentences": {
+                "correct": 2,
+                "total": 24,
+                "accuracy": 0.083333
+              },
+              "question_total": {
+                "correct": 59,
+                "total": 96
+              },
+              "roles": {
+                "first_who": {
+                  "correct": 14,
+                  "total": 24,
+                  "accuracy": 0.583333
+                },
+                "last_who": {
+                  "correct": 16,
+                  "total": 24,
+                  "accuracy": 0.666667
+                },
+                "first_action": {
+                  "correct": 16,
+                  "total": 24,
+                  "accuracy": 0.666667
+                },
+                "last_action": {
+                  "correct": 13,
+                  "total": 24,
+                  "accuracy": 0.541667
+                }
+              },
+              "worst_family_complete": 0.0
+            },
+            "retention_pass": false,
+            "role_failures": {
+              "grammar_action": 0.46875,
+              "order_first_who": 0.385416,
+              "order_first_action": 0.447916,
+              "order_last_action": 0.1875
+            },
+            "selected": false,
+            "last_train_loss": 0.279693
+          }
+        ]
+      }
+    }
+  },
+  "wall_seconds": 32.631,
+  "limitations": [
+    "Synthetic known words, only two training semantic pairs",
+    "Reused historical stable V0.10 research source checkpoint",
+    "Small related swapped pairs, no promotion or broad language claim"
+  ]
+}

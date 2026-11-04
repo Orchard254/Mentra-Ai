@@ -182,3 +182,11 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [x] Record 0/8 and 0/16 fully correct sentences when formats change; don't claim generalized language ability.
 - [ ] Design a distinct, frozen **format-transfer** experiment with a matched single-format control and unseen validation/test templates; do not reuse V0.18 exposed templates for checkpoint selection.
 - [ ] Replicate across source seeds and add strict old-skill retention before promoting any model beyond V0.3.
+
+## After V0.19: prevent forgetting before more structural transfer experiments
+
+- [x] V0.19 precommit and run equal-semantic fixed-versus-varied format teaching on two CPU RNG seeds.
+- [x] Preserve one-time final-test isolation when no retention-safe validation gain appears.
+- [x] Document zero qualifying checkpoints and old grammar/order regression; preserve V0.3 stable release and Library weights.
+- [ ] Diagnose which **training-only rehearsal proportions and learning rates** protect individual old QA, grammar and order roles without a measurable loss in new-task validation progress.
+- [ ] Require repeatable retained-skill gains and balanced four-role correctness across validation families **before** investing in more independent structural final tests, higher model capacity or GPUs.

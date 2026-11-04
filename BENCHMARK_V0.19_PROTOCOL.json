@@ -1,0 +1,129 @@
+{
+  "version": "mentra-v0.19-matched-structure-transfer-v1",
+  "source": "checkpoints/seed1012/mentra-v0.10-contrastive.pt",
+  "source_sha256": "fe02a354d5a6f8ab4c4d1e01c9cee3bcecf1544ff3110925f3e7f26b62fa4b18",
+  "code_sha256": "8cfb65d3e30ccbd95c501ce6f26939a2c6707741dc02b421f40273ee4ace879d",
+  "seeds": [
+    1919,
+    1920
+  ],
+  "semantic_train_pairs": [
+    [
+      "abcde",
+      "bcdef",
+      "efghi",
+      "fghia"
+    ],
+    [
+      "cdefg",
+      "defgh",
+      "ghiab",
+      "hiabc"
+    ]
+  ],
+  "semantic_val_pairs": [
+    [
+      "abcde",
+      "defgh",
+      "fghia",
+      "efghi"
+    ],
+    [
+      "bcdef",
+      "cdefg",
+      "ghiab",
+      "fghia"
+    ],
+    [
+      "abcde",
+      "cdefg",
+      "hiabc",
+      "fghia"
+    ],
+    [
+      "bcdef",
+      "defgh",
+      "efghi",
+      "ghiab"
+    ]
+  ],
+  "semantic_final_pairs": [
+    [
+      "abcde",
+      "defgh",
+      "hiabc",
+      "ghiab"
+    ],
+    [
+      "bcdef",
+      "cdefg",
+      "hiabc",
+      "efghi"
+    ],
+    [
+      "abcde",
+      "cdefg",
+      "fghia",
+      "hiabc"
+    ],
+    [
+      "bcdef",
+      "defgh",
+      "fghia",
+      "efghi"
+    ]
+  ],
+  "train_forms": [
+    "{a1}:{b1}; {a2}:{b2}.",
+    "{a1}/{b1} > {a2}/{b2}.",
+    "A:{a1} {b1}; B:{a2} {b2}.",
+    "{a1} {b1}; next {a2} {b2}."
+  ],
+  "validation_forms": [
+    "X {a1} {b1} / Y {a2} {b2}.",
+    "{a1}*{b1}, then {a2}*{b2}."
+  ],
+  "final_forms": [
+    "R {a1} {b1}, S {a2} {b2}.",
+    "{a1}={b1} to {a2}={b2}."
+  ],
+  "sentence_counts": {
+    "train": 16,
+    "val": 16,
+    "test": 16
+  },
+  "steps_per_arm": 120,
+  "batch_size": 16,
+  "learning_rate": 0.00035,
+  "gradient_clip": 1.0,
+  "checkpoints": [
+    40,
+    80,
+    120
+  ],
+  "arms": [
+    "fixed",
+    "varied"
+  ],
+  "matched_update_schedule": "60% new, 10% earlier order, 10% grammar, 10% QA, 5% copying, 5% language",
+  "old_skill_policy": "balanced; previous test examples excluded from rehearsal",
+  "validation_selection": "retention gate, then complete 4/4 on new formats, then worst format, then minimum role",
+  "strict_role_drop_limits": {
+    "qa": 0.1,
+    "grammar": 0.2,
+    "order": 0.15
+  },
+  "additional_retention": {
+    "copy": 0.1,
+    "language_loss": 0.15
+  },
+  "final_rule": "evaluate once after both seed arms selected, only if any retention-safe candidate improves complete validation; otherwise final remains sealed",
+  "no_checkpoint_saved": true,
+  "official_model_unchanged": true,
+  "limitations": [
+    "Known 5-letter synthetic vocabulary, small correlated semantic-pair groups",
+    "Training vs evaluation template lengths can differ",
+    "Only two RNG seeds and one source research checkpoint; no promotion"
+  ],
+  "protocol_sha256": "be229bfcd3560201473f678b62cf762b380065910fdd0aface506a32b099f0b0"
+}

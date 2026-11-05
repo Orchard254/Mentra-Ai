@@ -8,3 +8,5 @@ This push triggers an independently repeatable ZERO-STEP audit -> A-only calibra
 Do not run main if calibration censored or median > 20000. Do not release partial scores.
 
 RETRY trigger 2026-11-05: diagnostic-only short-prefix generation fixed at commit 1d63a9bdd930f6b6d05743200288caeb6b89885e; preflight smoke at c0b4810592038106dafb5e5aebbba8ef05c6cafa. Previous calibration attempted training but failed before any valid records due diagnostic assertion. Original prereg, a1, a2, masks and learning parameters remain unchanged; repeat all calibration seeds cleanly.
+
+Gate/publisher stdlib import repair 2026-11-05: avoid importing torch through package init on dedicated jobs; workflow d996b48c1bb5f97a0ef83a2787129c210d36bc29; publisher 0aa293f871a47067cd9a18c5335633f61a95a4d1. Frozen prereg/a1/a2 and all scientific settings unchanged. Re-run entire preflight+calibration+conditional-main with new workflow commit.

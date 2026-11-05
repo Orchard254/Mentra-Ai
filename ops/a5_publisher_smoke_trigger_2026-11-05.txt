@@ -1,0 +1,5 @@
+OWNER-AUTHORIZED V0.42 a5 NON-TRAINING PUBLISHER SMOKE TEST
+Date: 2026-11-05
+Use original seed 4201 artifacts from run 41987322416.
+Publish only to mentra/a5-publisher-smoke-2026-11-05 under a5_publisher_smoke/; never touch benchmarks or launch training.
+Amendment a5 committed before trigger at 35a4231e923bcd17a54d745d9464324e6a8fd153.

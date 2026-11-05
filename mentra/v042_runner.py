@@ -54,7 +54,7 @@ def frozen_hashes():
     for name, expected in PINNED_BLOBS.items():
         raw = (ROOT / name).read_bytes()
         # Git SHA pins exact original bytes; report SHA256 independently.
-        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\\0" + raw).hexdigest()
+        actual = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
         assert actual == expected, (name, "PINNED_SOURCE_MISMATCH", actual, expected)
         digests[name] = {"git_blob_sha1": actual, "sha256": hashlib.sha256(raw).hexdigest()}
     return digests

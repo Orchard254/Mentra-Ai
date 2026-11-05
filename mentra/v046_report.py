@@ -246,7 +246,8 @@ def make_result(calib_records,main_records,gate,integrity):
                 "period6":main_records[(s,"M")]["zero_shot"]["period6"]["accuracy"]}
                 for s in SEEDS},
             "environment":[main_records[(s,a)]["environment"] for s in SEEDS for a in ARMS],
-            "deviations":["V0.46 a2 deliberately scores period3 starting at index 6; "
+            "deviations":["An initial calibration attempt ran optimizer steps but aborted before staging any valid records because the short-prefix diagnostic generator enforced the two-period minimum. The diagnostic-only generator was repaired and full calibration rerun with unchanged frozen training settings.",
+                          "V0.46 a2 deliberately scores period3 starting at index 6; "
                           "V0.45 scored from index 3, so new scratch A is not "
                           "numerically comparable to V0.45 A.",
                           "When total sequence length is 6, strict-mask cycle3 "

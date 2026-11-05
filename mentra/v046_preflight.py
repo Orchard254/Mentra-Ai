@@ -1,0 +1,303 @@
+"""V0.46 protocol preflight only. ZERO optimizer construction, steps, and training.
+This module has no train mode. A later owner-authorized implementation must
+preserve the frozen generation, split, masks, and V0.45 cycle3 criteria.
+"""
+from __future__ import annotations
+import argparse
+import collections
+import hashlib
+import inspect
+import itertools
+import json
+import random
+import subprocess
+import time
+from pathlib import Path
+
+import torch
+from .forward_transfer_v041 import ALPHABET, CFG, BATCH, GRID, LR, new_model
+from .sequence_rules_v040 import splits, validate_splits
+from .v042_runner import weight_digest, stream_prefix
+from .v045_runner import environment
+
+ROOT = Path(__file__).resolve().parent.parent
+SPEC = ROOT / "benchmarks/v0.46_preregistered_thresholds.json"
+REPAIRED = ROOT / "benchmarks/v0.40_heldout_symbol_sets_repaired.json"
+BASE_SHA = "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5"
+SPEC_BLOB = "30745331cb19ebde0a468353e1d148bc4a9281bb"
+SPEC_COMMIT = "87173b7341f76dbfe82f039da81090976d7a582b"
+SEEDS = range(4401,4411)
+PERIODS = (2,4,5)
+CANDIDATES = (2,3,4,5,6)
+CAP = 60000
+K = {2:17,4:124,5:198,6:231}
+
+def sha(raw:bytes)->str:
+    return hashlib.sha256(raw).hexdigest()
+
+def git(*a):
+    return subprocess.run(["git",*a],cwd=ROOT,capture_output=True,
+                          text=True,check=True).stdout.strip()
+
+def generate_period(symbols:str,total:int)->str:
+    """Distinct-symbol period p; total includes the answer token."""
+    p=len(symbols)
+    assert p in CANDIDATES and len(set(symbols)) == p
+    assert all(z in ALPHABET for z in symbols)
+    assert 2*p+1 <= total <= 64
+    return "".join(symbols[i%p] for i in range(total))
+
+def score_mask(p:int,total:int)->list[int]:
+    """Logit at i-1 predicts token i; use only i>p and prefix i>=2p."""
+    assert p in CANDIDATES and 2*p+1 <= total <= 64
+    return [int(i > p and i >= 2*p) for i in range(1,total)]
+
+def compatible_predictions(prefix:str)->dict[int,str]:
+    """All viable distinct-symbol periods among {2,3,4,5,6}."""
+    found={}
+    for p in CANDIDATES:
+        if len(prefix) < 2*p: continue
+        if len(set(prefix[:p])) != p: continue
+        if all(c == prefix[i%p] for i,c in enumerate(prefix)):
+            found[p]=prefix[len(prefix)%p]
+    return found
+
+def ambiguity_check(p:int,seq:str)->dict:
+    prefix,answer=seq[:-1],seq[-1]
+    cand=compatible_predictions(prefix)
+    reasons=[]
+    if len(prefix)<2*p: reasons.append("less_than_two_full_periods")
+    if p not in cand: reasons.append("true_period_incompatible")
+    if len(cand)!=1: reasons.append("period_ambiguous")
+    if cand.get(p)!=answer: reasons.append("incorrect_next_symbol")
+    if len(seq)>64: reasons.append("context_exceeded")
+    return {"status":"KEPT" if not reasons else "DISCARDED",
+            "reasons":reasons,"candidates":cand,"target":answer}
+
+def sorted_by_hash(p:int):
+    """Rank unordered sets without global RNG state or seed leakage."""
+    allsets=["".join(c) for c in itertools.combinations(ALPHABET,p)]
+    rank=lambda s:sha(("mentra-v046-split-v1|p=%s|%s"%(p,s)).encode())
+    return sorted(allsets,key=lambda s:(rank(s),s))
+
+def order_for_eval(p:int,word:str)->str:
+    """One deterministic permutation for held-out p4/p5/p6 sets."""
+    if p==2:
+        return word
+    rank=lambda t:sha(("mentra-v046-eval-v1|p=%s|%s"%(p,"".join(t))).encode())
+    return "".join(min(itertools.permutations(word),key=lambda t:(rank(t),t)))
+
+def make_splits():
+    result={}
+    for p in (2,4,5,6):
+        ranked=sorted_by_hash(p)
+        heldout=ranked[:K[p]]
+        training=ranked[K[p]:]
+        assert len(heldout)+len(training)==len(list(itertools.combinations(ALPHABET,p)))
+        assert not (set(heldout)&set(training))
+        assert set("".join(training))==set(ALPHABET)
+        for s in heldout:
+            assert all(any(c in x for x in training) for c in s)
+        eval_ordered=(
+            sorted("".join(t) for w in heldout for t in itertools.permutations(w))
+            if p==2 else [order_for_eval(p,w) for w in heldout])
+        assert len(eval_ordered)==(2*K[p] if p==2 else K[p])
+        assert all("".join(sorted(w)) in heldout for w in eval_ordered)
+        assert len(set(eval_ordered))==len(eval_ordered)
+        result[p]={"heldout_unordered":heldout,"train_unordered":training,
+                   "heldout_ordered_eval":eval_ordered}
+    return result
+
+def pick_train_tuple(rng:random.Random,group:list[str])->str:
+    """Uniform training unordered set then uniform permutation for its period."""
+    w=rng.choice(group)
+    arr=list(w)
+    rng.shuffle(arr)
+    return "".join(arr)
+
+def mixed_training_batch(seed:int,batch_index:int,sets):
+    """Deterministic example/offset stream: 25 rows, one uniform p per batch.
+    Batch-based period sampling implies uniform per-example period in expectation.
+    """
+    rng=random.Random(seed*4601+46)
+    for _ in range(batch_index+1):
+        p=rng.choice(PERIODS)
+        total=rng.randint(2*p+1,24)
+        keys=[pick_train_tuple(rng,sets[p]["train_unordered"]) for i in range(BATCH)]
+        rows=[generate_period(w,total) for w in keys]
+        offsets=[rng.randint(0,64-(total-1)) for i in range(BATCH)]
+    return p,total,keys,rows,offsets,score_mask(p,total)
+
+def random_control_rows(seed:int,batch_index:int,matching_batch):
+    """IID random symbols, no rule. Match M period/length/offset/loss mask.
+    This constructs batches only; no training or optimizer in this module.
+    """
+    p,total,_,_,offsets,mask=matching_batch
+    rng=random.Random(seed*7817+57+batch_index)
+    rows=["".join(rng.choice(ALPHABET) for i in range(total)) for _ in range(BATCH)]
+    return {"p_for_mask_only":p,"total":total,"rows":rows,
+            "offsets":offsets,"loss_mask":mask}
+
+def durable_streak(points:list[bool],followups:int=10):
+    """Return first acquiring grid *index*, or None; a failure resets streak."""
+    streak=0
+    for i,val in enumerate(points):
+        streak=streak+1 if val else 0
+        if streak==followups+1:
+            return i-followups
+    return None
+
+def verify_frozen():
+    assert git("merge-base","--is-ancestor",SPEC_COMMIT,"HEAD")==""
+    assert git("rev-parse","HEAD:benchmarks/v0.46_preregistered_thresholds.json")==SPEC_BLOB
+    assert git("rev-parse",SPEC_COMMIT+":benchmarks/v0.46_preregistered_thresholds.json")==SPEC_BLOB
+    expected_git_bytes=git("show",SPEC_COMMIT+":benchmarks/v0.46_preregistered_thresholds.json").encode()+b"\n"
+    assert SPEC.read_bytes()==expected_git_bytes,"CHANGED_PREREG_BYTES"
+    assert sha(REPAIRED.read_bytes())==BASE_SHA
+    spec=json.loads(SPEC.read_bytes())
+    assert spec["version"]=="V0.46"
+    assert spec["status"]=="PREREGISTERED_BEFORE_ANY_V046_OPTIMIZER_STEP"
+    assert spec["seeds"]==list(SEEDS) and spec["arms"]==["A","M","N"]
+    assert spec["cap_per_phase_examples"]==CAP and spec["grid_examples"]==GRID==250
+    assert spec["batch_size"]==BATCH==25 and spec["learning_rate"]==LR==0.0005
+    assert spec["architecture"]==str(CFG)
+    assert spec["preflight_only"]["no_optimizer_instantiation_or_steps"]
+    frozen=json.loads(REPAIRED.read_bytes())
+    generated=splits()
+    validate_splits(frozen)
+    for k in ("train_repeat","heldout_repeat","train_cycle3","heldout_cycle3"):
+        assert generated[k]==frozen[k],k
+    print("PREREG_COMMITTED_SHA",SPEC_COMMIT,flush=True)
+    print("THRESHOLDS_FILE_SHA256",sha(SPEC.read_bytes()),flush=True)
+    print("SPLIT_V045_SHA256",sha(REPAIRED.read_bytes()),flush=True)
+    return spec,frozen
+
+def inspect_audit(sets):
+    print("GENERATOR_CODE_BEGIN")
+    for f in (generate_period,score_mask,compatible_predictions,ambiguity_check,
+              sorted_by_hash,make_splits,mixed_training_batch,random_control_rows):
+        print(inspect.getsource(f))
+    print("GENERATOR_CODE_END")
+    for p in (2,4,5,6):
+        x=sets[p]
+        print("SPLIT_FULL_HOLDOUT_UNORDERED_PERIOD",p,json.dumps(x["heldout_unordered"]))
+        print("SPLIT_FULL_TRAIN_UNORDERED_PERIOD",p,json.dumps(x["train_unordered"]))
+        print("SPLIT_FULL_HELDOUT_ORDERED_EVAL_PERIOD",p,json.dumps(x["heldout_ordered_eval"]))
+        print("SPLIT_COUNTS",p,"train",len(x["train_unordered"]),"holdout",len(x["heldout_unordered"]),
+              "heldout_ordered_eval",len(x["heldout_ordered_eval"]))
+    for p in PERIODS:
+        counts=collections.Counter()
+        samples={"KEPT":[],"DISCARDED":[]}
+        # Full length audit for first 12 distinct training sets per period.
+        for key in sets[p]["train_unordered"][:12]:
+            w=order_for_eval(p,key)
+            for total in range(5,25):
+                if total<2*p+1:
+                    v={"status":"DISCARDED","reasons":["less_than_two_full_periods"],"candidates":{}}
+                    seq=w[:min(total,p)]
+                else:
+                    seq=generate_period(w,total)
+                    v=ambiguity_check(p,seq)
+                counts[v["status"]]+=1
+                for reason in v["reasons"]: counts["reason_"+reason]+=1
+                if len(samples[v["status"]])<3:
+                    samples[v["status"]].append({"period":p,"total":total,
+                                                 "example":seq,"audit":v})
+        print("AMBIGUITY_AUDIT_COUNTS",p,json.dumps(dict(counts),sort_keys=True))
+        for key in ("KEPT","DISCARDED"):
+            print("AMBIGUITY_EXAMPLES",p,key,json.dumps(samples[key]))
+        assert counts["KEPT"]==12*(24-2*p)
+        assert counts["DISCARDED"]==12*(2*p-4)
+        assert counts.get("reason_period_ambiguous",0)==0
+        for total in (2*p+1,24):
+            mask=score_mask(p,total)
+            assert len(mask)==total-1 and sum(mask)==total-2*p
+            assert all(not mask[i-1] for i in range(1,2*p))
+            assert all(mask[i-1] for i in range(2*p,total))
+            print("SCORING_MASK",p,total,"target_index_1based_start",2*p+1,
+                  "mask_logits_positions",mask)
+        for w in sets[p]["heldout_ordered_eval"][:2]:
+            sample=generate_period(w,2*p+1)
+            assert ambiguity_check(p,sample)["status"]=="KEPT"
+            print("HELDOUT_SAMPLE",p,sample,ambiguity_check(p,sample))
+    for p in (3,6):
+        sample= "abc" if p==3 else "abcdef"
+        s=generate_period(sample,2*p+1)
+        print("ZERO_SHOT_AMBIGUITY_SAMPLE",p,s,ambiguity_check(p,s))
+        assert ambiguity_check(p,s)["status"]=="KEPT"
+
+def verify_batch_and_model(sets,legacy):
+    assert durable_streak([True]*10)==None
+    assert durable_streak([True]*11)==0
+    assert durable_streak([True]*3+[False]+[True]*11)==4
+    assert durable_streak([False]*4+[True]*11)==4
+    assert len(legacy["heldout_cycle3"])==330
+    for seed in SEEDS:
+        hashes=[weight_digest(new_model(seed)) for _ in ("A","M","N")]
+        assert len(set(hashes))==1 and new_model(seed).parameter_count()==254592
+        streams=[stream_prefix(seed,True,legacy["train_cycle3"]) for _ in ("A","M","N")]
+        assert streams[0]==streams[1]==streams[2]
+        print("INITIAL_MODEL_AND_CYCLE3_FIRST100_STREAMS_IDENTICAL",seed,
+              hashes[0],streams[0][0],streams[0][1])
+    for p in PERIODS:
+        found=False
+        for idx in range(30):
+            batch=mixed_training_batch(4401,idx,sets)
+            if batch[0]!=p:continue
+            found=True
+            actual,total,keys,rows,offsets,mask=batch
+            assert actual==p and len(rows)==len(offsets)==len(keys)==BATCH
+            assert all("".join(sorted(w)) in sets[p]["train_unordered"] for w in keys)
+            assert all(ambiguity_check(p,seq)["status"]=="KEPT" for seq in rows)
+            assert all(0<=x<=64-(total-1) for x in offsets)
+            assert sum(mask)==total-2*p
+            ctrl=random_control_rows(4401,idx,batch)
+            assert len(ctrl["rows"])==BATCH and ctrl["loss_mask"]==mask
+            assert ctrl["offsets"]==offsets and len(ctrl["rows"][0])==total
+            # Read-only forward+shape validation; no gradients or optimizer.
+            model=new_model(4401)
+            from .constant_position_offset_pilot_v039 import forward_with_offsets
+            x=torch.tensor([[ord(z) for z in seq[:-1]] for seq in rows],dtype=torch.long)
+            with torch.inference_mode():
+                logits,_=forward_with_offsets(model,x,torch.tensor(offsets))
+            assert tuple(logits.shape)==(BATCH,total-1,256)
+            print("DRY_FORWARD_NO_OPTIMIZER",p,"total",total,
+                  "scored_targets_per_row",sum(mask),"logits",list(logits.shape))
+            break
+        assert found,("PERIOD_SAMPLE_MISSING",p)
+    print("TRAINING_STEPS",0,"OPTIMIZERS_INSTANTIATED",0,"WEIGHTS_SAVED",False)
+
+def time_estimate():
+    path=ROOT/"benchmarks/v0.45_runs/seed4301_A.json"
+    raw=json.loads(path.read_bytes())
+    rate=raw["cycle3"]["wall_clock_seconds"]/raw["cycle3"]["examples"]
+    # Upper-bound mechanical extrapolation only; 60k each M/N pretrain,
+    # 60k each A/M/N cycle3; M eval multiple periods may cost more.
+    five_phases=5*CAP*rate
+    print("WALLCLOCK_V045_SAMPLE_SECONDS",raw["cycle3"]["wall_clock_seconds"],
+          "EXAMPLES",raw["cycle3"]["examples"],"SECONDS_PER_EXAMPLE",rate)
+    print("WALLCLOCK_ESTIMATE_EXTRAPOLATED",{
+        "max_phase_work_at_v045_rate_per_seed_minutes":round(five_phases/60,1),
+        "five_parallel_seed_pairs_all_at_cap_minutes":round(five_phases/60*2,1),
+        "interpretation":"LOW-FIDELITY compute-only estimate; mixed-period T1 evaluation, installation, GitHub queue, CPU variance excluded. Preflight itself is shorter. No training approved."
+    })
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--preflight-only",action="store_true",required=True)
+    args=parser.parse_args()
+    assert args.preflight_only
+    start=time.perf_counter()
+    torch.set_num_threads(2)
+    spec,legacy=verify_frozen()
+    sets=make_splits()
+    inspect_audit(sets)
+    verify_batch_and_model(sets,legacy)
+    time_estimate()
+    print("ENVIRONMENT_FULL_JSON",json.dumps(environment(),sort_keys=True))
+    print("V046_IN_RUNNER_PREFLIGHT_PASS_ZERO_OPTIMIZER_STEPS",
+          "elapsed_seconds",round(time.perf_counter()-start,3),flush=True)
+    print("STOP_AWAIT_OWNER_REVIEW_NO_TRAINING",flush=True)
+
+if __name__=="__main__":
+    main()

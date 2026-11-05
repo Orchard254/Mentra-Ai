@@ -1,0 +1,22 @@
+name: Mentra JSON integrity gate
+on:
+  push:
+    paths:
+      - '**/*.json'
+      - '*.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strict-json:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Parse all benchmark JSON and every changed JSON except owner quarantine
+        run: python mentra/v042_a4_verify_json.py --strict

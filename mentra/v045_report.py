@@ -75,7 +75,7 @@ def observed_median(values):
     # 10 subjects share the same administrative censor threshold.
     # Median is identified iff both fifth and sixth order statistics observed.
     observed = sorted(x for x in values if x is not None)
-    return statistics.median(observed[:6]) if len(observed) >= 6 else None
+    return (observed[4] + observed[5]) / 2 if len(observed) >= 6 else None
 
 
 def ratio_interval(a,b):

@@ -132,7 +132,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python -m mentra.v046_gate --records-dir v046_calibration_downloads --out v046_gate_artifact
+          python mentra/v046_gate.py --records-dir v046_calibration_downloads --out v046_gate_artifact
           (cd v046_gate_artifact && sha256sum -c calibration_gate.sha256)
       - name: Always save gate artifact
         if: always()
@@ -235,7 +235,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$(git branch --show-current)" = "main"
-          python -m mentra.v046_publish --branch main \
+          python mentra/v046_publish.py --branch main \
             --preflight-trace v046_preflight_download/v046_a2_full_trace.txt \
             --calibration-records v046_calibration_downloads \
             --main-records v046_main_downloads \

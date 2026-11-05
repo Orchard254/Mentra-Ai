@@ -13,8 +13,8 @@ import subprocess
 import time
 from pathlib import Path
 
-from .v046_report import SEEDS,CALIB,ARMS,sha,check_record,outputs
-from .v046_gate import EXPECTED_A2
+from v046_report import SEEDS,CALIB,ARMS,sha,check_record,outputs
+from v046_gate import EXPECTED_A2
 
 ROOT=Path(__file__).resolve().parent.parent
 SHA=re.compile(r"[0-9a-f]{64}\Z")

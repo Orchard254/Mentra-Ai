@@ -1,0 +1,8 @@
+V0.46 a2 RUN AUTHORIZATION — 2026-11-05
+Owner adjudication: verified a2 strict-mask preflight accepted; calibration and conditional main authorized.
+Base protocol blob: 30745331cb19ebde0a468353e1d148bc4a9281bb
+A1 blob: bb1fff8b86fc4c3586c35c114002643d681e0171
+A2 committed BEFORE any training: 83290a8818db9bcd82e0613c57dc5e832faff061 / blob faf5e9621502a13b84bd8736a72fc4d7fd0f5f70
+Accepted preflight GH run 42087870060: 1563012 unique-answer scored prefixes, 0 discarded, 3 seeds x 200 M/N batches exact metadata match, no optimizers.
+This push triggers an independently repeatable ZERO-STEP audit -> A-only calibration seeds 4490-4499 -> 10-record SHA/median/censor stop-or-proceed gate -> conditional 4401-4410 A/M/N/A_idx3 -> single serial SHA publisher -> STOP.
+Do not run main if calibration censored or median > 20000. Do not release partial scores.

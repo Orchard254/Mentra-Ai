@@ -93,7 +93,7 @@ jobs:
   publisher:
     name: Sequential artifact publisher — no training
     needs: lost-seeds
-    if: needs.lost-seeds.result == 'success'
+    if: ${{ needs['lost-seeds'].result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     concurrency:

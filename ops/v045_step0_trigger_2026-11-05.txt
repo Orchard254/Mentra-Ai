@@ -1,1 +1,2 @@
 V0.45 STEP0 ONLY. Deliberate failure + dependent gate + isolated no-training publisher dry-run. No V0.45 training authorized by this trigger.
+RERUN 1: isolated publisher after torch-free fix.

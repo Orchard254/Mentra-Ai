@@ -3,3 +3,6 @@ Date: 2026-11-05
 Use original seed 4201 artifacts from run 41987322416.
 Publish only to mentra/a5-publisher-smoke-2026-11-05 under a5_publisher_smoke/; never touch benchmarks or launch training.
 Amendment a5 committed before trigger at 35a4231e923bcd17a54d745d9464324e6a8fd153.
+
+SECOND NO-TRAINING PUBLISHER SMOKE after a5b append-only correction commit 25948853bc2f2d20d515f3fc37240300fa32c8c1.
+Branch mentra/a5-publisher-smoke-b-2026-11-05. Accept only if exact real Python exit 0 and GH remote SHA readback pass.

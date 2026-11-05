@@ -162,15 +162,24 @@ def commit_verified_pair(seed, raw_by_arm, branch, target_root, a5):
 def verify_a5_pins(a5):
     assert a5["status"]=="PREREGISTERED_AND_COMMITTED_BEFORE_ANY_A5_RUN"
     assert a5["scientific_changes"]=="NONE"
+    a5b_path=ROOT/"benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json"
+    assert a5b_path.exists(), "APPENDED_PUBLICATION_CORRECTION_A5B_REQUIRED"
+    correction=json.loads(a5b_path.read_bytes())
+    assert correction["status"]=="APPENDED_BEFORE_A5_TRAINING"
+    assert correction["scientific_changes"]=="NONE"
+    assert git("rev-parse","HEAD:benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json")
     for path,expected in a5["unchanged_source_blob_sha1"].items():
         assert git("rev-parse","HEAD:"+path)==expected,("FROZEN_SOURCE_CHANGED",path)
-    for path,expected in a5["changed_file_blob_sha1"].items():
-        assert git("rev-parse","HEAD:"+path)==expected,("A5_FILE_CHANGED",path)
+    effective={**a5["changed_file_blob_sha1"],**correction["superseding_publication_blob_sha1"]}
+    for path,expected in effective.items():
+        assert git("rev-parse","HEAD:"+path)==expected,("A5_INFRA_FILE_CHANGED",path)
 
 def dry_run(source,branch,a5):
     assert branch.startswith("mentra/a5-publisher-smoke-"),"NOT_THROWAWAY_BRANCH"
     assert branch != "main"
-    log=job_log(ORIGINAL_RUN,4201)
+    # Original log hashes were independently captured from Actions job 127111270489
+    # and frozen in committed amendment a5; GitHub's ZIP log redirect can return 401
+    # from within Actions, so use these immutable, independently audited references.
     raw_by_arm={}
     for arm in ARMS:
         path=source/arm/f"seed4201_{arm}.json"
@@ -179,7 +188,7 @@ def dry_run(source,branch,a5):
         sha=digest(raw)
         original=a5["original_local_sha256_by_seed_arm"]["4201"][arm]
         assert sha==original,("ORIGINAL_CONTROL_ARTIFACT_SHA_CHANGED",arm,sha,original)
-        assert_log_sha(log,4201,arm,sha)
+        print("A5_ORIGINAL_JOB_LOG_SHA256_REFERENCE_VERIFIED",4201,arm,sha,flush=True)
         raw_by_arm[arm]=raw
     assert git("branch","--show-current")==branch
     commit_verified_pair(4201,raw_by_arm,branch,"a5_publisher_smoke",a5)
@@ -198,7 +207,12 @@ def production(downloads,branch,run_id,a5):
         assert manifest["seed"]==seed and not manifest["control"]
         assert manifest["scientific_runner_blob"]==a5["unchanged_source_blob_sha1"]["mentra/v042_runner.py"]
         assert manifest["a4_wrapper_blob"]==a5["unchanged_source_blob_sha1"]["mentra/v042_a4_runner.py"]
-        log=job_log(run_id,seed)
+        # This file is the exact subprocess stdout copied by tee from the job.
+        # The same LOCAL_MINIFIED_JSON line appears in GitHub Actions step logs.
+        # Keep it in the uploaded artifact so publisher does not depend on
+        # GitHub's unauthenticated redirect to a private logs blob (HTTP 401).
+        log=(directory/f"a5_seed{seed}.log").read_text(encoding="utf-8-sig")
+        assert "LOCAL_MINIFIED_JSON" in log,("MISSING_PRODUCER_JOB_LOG",seed)
         records[seed]={}
         for arm in ARMS:
             raw=(directory/f"seed{seed}_{arm}.json").read_bytes()

@@ -7,7 +7,7 @@
   "tracks": {
     "sequence_rules": {
       "label": "Sequence rules — active research track, training held",
-      "status": "ACTIVE_PREREGISTRATION_ONLY_AWAITING_OWNER",
+      "status": "BLOCKED_PREFLIGHT_INVALID_FROZEN_SPLIT",
       "latest_rule_evaluation": {
         "version": "V0.41",
         "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
@@ -98,7 +98,7 @@
         "experiment_protocol_and_results_unchanged": true,
         "negative_transfer_unproven": true
       },
-      "evaluation_hold": "V0.41 final: transfer criterion not met. V0.42 a2 committed and read-only preflight passed. No optimizer training authorized; await owner confirmation.",
+      "evaluation_hold": "V0.42 a3 committed and authorized; actual GitHub Actions run aborted before optimizer at frozen V0.40 split JSON parse (line 1001). 0/20 runs. See abort report. Do not train until owner resolves blocker.",
       "v042_protocols_in_precedence_order": [
         "benchmarks/v0.42_preregistered_thresholds.json",
         "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
@@ -310,7 +310,7 @@
     "version": "V0.42",
     "track": "sequence_rules",
     "type": "SCRATCH_CYCLE3_PAIRED_POSITION_OFFSET_ABLATION",
-    "status": "A2_PREREGISTERED_PREFLIGHT_PASSED_AWAITING_OWNER_TRAINING_CONFIRMATION",
+    "status": "ABORTED_PREFLIGHT_FROZEN_SPLIT_JSON_TRUNCATED",
     "training_authorized": false,
     "original_protocol": "benchmarks/v0.42_preregistered_thresholds.json",
     "dated_amendment": "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
@@ -346,7 +346,8 @@
     "amendment_order": [
       "base",
       "a1",
-      "a2"
+      "a2",
+      "a3"
     ],
     "durable_learning_gate": ">=8/10 durable passes per arm, each includes first joint pass and all 10 persistence grids",
     "offset_effect_gate": ">=3-seed durable-pass count advantage, with no paired discordant seeds in opposing direction",
@@ -360,7 +361,14 @@
       "memorizer": "4840/59400 arm-independent; gate pass",
       "optimizer_steps": 0,
       "trainer_assertions_must_be_rechecked_before_future_optimization": true
-    }
+    },
+    "owner_authorization_a3_received": true,
+    "amendment_a3": "benchmarks/v0.42_amended_thresholds_a3_2026-11-05.json",
+    "a3_committed_before_attempt": "c2bc76900d81756c80c14b8626434f8a90be5bfc",
+    "execution_abort_report": "benchmarks/v0.42_a3_ABORTED_preflight_2026-11-05.json",
+    "optimizer_steps_executed": 0,
+    "completed_runs": 0,
+    "resumption_rule": "STOP; require owner adjudication of invalid pinned frozen split before any new attempt; do not alter source data automatically"
   },
   "open_issues": [
     {

@@ -6,90 +6,17 @@
   "active_track": "sequence_rules",
   "tracks": {
     "sequence_rules": {
-      "label": "Sequence rules — active research track, training held",
-      "status": "OWNER_AUTHORIZED_V042_A4_PREFLIGHT_PENDING",
+      "label": "Sequence rules — V0.43 read-only analysis; V0.42 provisional and not certified",
+      "status": "V042_COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED__V043_READ_ONLY",
       "latest_rule_evaluation": {
-        "version": "V0.41",
-        "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
+        "version": "V0.42",
+        "status": "COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED",
         "evaluation_only": true,
-        "protocol": "benchmarks/sequence_rules_preflight_thresholds.json",
-        "code": "mentra/forward_transfer_v041.py",
-        "summary": "benchmarks/v0.41_compact_summary.json",
-        "existing_repeat_baseline_V040": {
-          "examples_mean": 1100,
-          "population_sd": 200,
-          "short_length_6_errors": "12/170"
-        },
-        "repeat_no_offset_V041": {
-          "threshold_examples": [
-            750,
-            750,
-            750,
-            1000,
-            1000
-          ],
-          "offset_arm_examples": [
-            1000,
-            1000,
-            1000,
-            1000,
-            1250
-          ],
-          "pooled_memorizer": "261/3400; gate pass",
-          "T1xT2_offset_mean": 0.9882352941176471,
-          "T1xT2_nooffset_mean": 0.9740484429065744
-        },
-        "cycle3_transfer": {
-          "seeds": [
-            4101,
-            4102,
-            4103,
-            4104,
-            4105
-          ],
-          "evaluation_grid": 250,
-          "scratch_examples_to_threshold": [
-            null,
-            3250,
-            4750,
-            null,
-            6250
-          ],
-          "repeat_pretraining_examples": [
-            1000,
-            1000,
-            1000,
-            1000,
-            1250
-          ],
-          "repeat_then_cycle3_examples_to_threshold": [
-            19250,
-            null,
-            null,
-            19750,
-            null
-          ],
-          "constant_pretraining_examples": [
-            250,
-            250,
-            250,
-            250,
-            250
-          ],
-          "constant_then_cycle3_examples_to_threshold": [
-            null,
-            5000,
-            null,
-            null,
-            null
-          ],
-          "null_means_censored_after_20000_cycle3_examples": true,
-          "pooled_memorizer": "2446/29700; gate pass",
-          "paired_B_faster_than_A": 2,
-          "preregistered_transfer_criterion_met": false,
-          "mean_SD_condition_unidentifiable_due_to_censoring": true
-        },
-        "restrictions": "No replay, successor, T3, composite repairs or frozen checkpoint work performed; no existing checkpoint modified; no new checkpoints saved."
+        "summary": "benchmarks/v0.42_runs/v0.42_a4_final_summary.json",
+        "certified": false,
+        "confirmed_v041_transfer_decision": "TRANSFER_CRITERION_NOT_MET",
+        "a3_label_provisional": "OFFSET_HELPS",
+        "a4_label_provisional": "CYCLE3_NOT_RELIABLY_LEARNED_UNDER_THIS_SETUP"
       },
       "v041_final_adjudication": {
         "date": "2026-11-05",
@@ -98,12 +25,57 @@
         "experiment_protocol_and_results_unchanged": true,
         "negative_transfer_unproven": true
       },
-      "evaluation_hold": "V0.42 a4 owner-authorized: historical three JSONs quarantined; repaired V0.40 frozen split must pass in-runner strict preflight before 10 paired-seed jobs. No new training has started under a4.",
+      "evaluation_hold": "All training, retries, transfer/replay/successor/T3 blocked pending separate owner authorization; V0.43 read-only analysis only.",
       "v042_protocols_in_precedence_order": [
         "benchmarks/v0.42_preregistered_thresholds.json",
         "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
         "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json"
-      ]
+      ],
+      "v042_final_owner_adjudication": {
+        "date": "2026-11-05",
+        "version": "V0.42",
+        "status": "COMPLETED_WITH_DEVIATION",
+        "certified": false,
+        "result_class": "PROVISIONAL",
+        "training_closed": true,
+        "original_run": 41987322416,
+        "recovery_run": 41999116660,
+        "records_remote_verified": 20,
+        "seed_pairs_remote_verified": 10,
+        "final_summary": "benchmarks/v0.42_runs/v0.42_a4_final_summary.json",
+        "final_summary_sha256": "c7ed0432396cb10cf2b5571339a61c450501c1e3c37786b096cd55f7a8cfec29",
+        "pinned_repaired_split_sha256": "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5",
+        "provisional_a3_position_effect_label": "OFFSET_HELPS",
+        "provisional_a4_overall_label": "CYCLE3_NOT_RELIABLY_LEARNED_UNDER_THIS_SETUP",
+        "durable_by_arm": {
+          "A_offset": 6,
+          "D_no_offset": 0
+        },
+        "first_pass_by_arm": {
+          "A_offset": 7,
+          "D_no_offset": 0
+        },
+        "reliability_gate_pass": false,
+        "deviation": "Required a5 seed4201 control scientific equality FAILED, beginning with curve[7].train_batch_loss 1.6972849369049072 vs 1.6972848176956177; intermediate T2 also differed in no-offset arm (61,500 examples 172/408 vs 171/408). Gated python | tee shell step lacked pipefail/exit propagation and incorrectly let dependent nine-seed matrix proceed.",
+        "implication": "Data complete and remote-integrity-verified but failed a5 scientific control gate; preserve provisional labels without retroactive protocol modifications.",
+        "source_code_unchanged": true,
+        "no_weights_saved": true,
+        "transfer_experiments_blocked": true,
+        "future_infrastructure_lessons_RECORD_ONLY": [
+          "Every gated shell step: set -o pipefail / preserve Python exit",
+          "Control as separate prerequisite job with needs and if: success(), with failing status genuinely propagated",
+          "Hosted runners did not yield bit-exact record reproduction; future outcome control (first-pass index, durable flag, terminal T2 tolerance) must be specified and preregistered before use"
+        ],
+        "protocols_frozen": [
+          "benchmarks/v0.42_preregistered_thresholds.json",
+          "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
+          "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json",
+          "benchmarks/v0.42_amended_thresholds_a3_2026-11-05.json",
+          "benchmarks/v0.42_amended_thresholds_a4_2026-11-05.json",
+          "benchmarks/v0.42_amended_thresholds_a5_2026-11-05.json",
+          "benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json"
+        ]
+      }
     },
     "text_roles": {
       "label": "Text roles — paused historical research track",
@@ -307,76 +279,33 @@
     "update_workstate_in_place": true
   },
   "next_task": {
-    "version": "V0.42",
+    "version": "V0.43",
     "track": "sequence_rules",
-    "type": "SCRATCH_CYCLE3_PAIRED_POSITION_OFFSET_ABLATION",
-    "status": "A4_PREREGISTRATION_AND_PREFLIGHT_PENDING",
-    "training_authorized": true,
-    "original_protocol": "benchmarks/v0.42_preregistered_thresholds.json",
-    "dated_amendment": "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
-    "effective_rule": "Read the original protocol and then apply the dated amendment; original V0.42 content remains immutable.",
-    "arms": [
-      "A_offset",
-      "D_no_offset"
+    "type": "READ_ONLY_ANALYSIS",
+    "status": "AUTHORIZED_READ_ONLY_ANALYSIS_ONLY",
+    "training_authorized": false,
+    "workflow_launch_authorized": false,
+    "source_summary": "benchmarks/v0.42_runs/v0.42_a4_final_summary.json",
+    "source_records": "benchmarks/v0.42_runs/seed{4201..4210}_{A_offset,D_no_offset}.json",
+    "source_run": 41999116660,
+    "scientific_result_certified": false,
+    "scope": [
+      "T1 terminal per arm and seed, total lengths 7-24",
+      "Terminal T1/T2/T2b per seed",
+      "Four non-durable offset seeds: best T1/T2 checkpoints, T2b curves, terminal per-length T2, training-loss curves, failure classification",
+      "Terminal and best-checkpoint T2b per-length (25..47) by arm",
+      "T2 gap by length across 48..64",
+      "Original/control/rerun Python torch numpy CPU and thread provenance if in logs"
     ],
-    "same_initial_weights_and_example_stream_within_seed": true,
-    "seeds": [
-      4201,
-      4202,
-      4203,
-      4204,
-      4205,
-      4206,
-      4207,
-      4208,
-      4209,
-      4210
-    ],
-    "max_examples_per_seed_per_arm": 200000,
-    "evaluation_grid_examples": 250,
-    "first_joint_threshold": "First same-grid unrestricted T1 >= 0.95 AND T2 >= 0.95",
-    "persistence": "After first joint pass, 10 additional grid points (2500 examples), bounded by original 200000 cap; report all dips and incomplete follow-ups.",
-    "T2b_total_lengths_including_answer": "25..47 (diagnostic only)",
-    "per_position_gradient_exposure": true,
-    "per_length_T2_every_grid": true,
-    "memorizer_gate_unchanged": true,
-    "no_pretrained_arms": true,
-    "no_architecture_or_optimizer_changes": true,
-    "dated_amendment_a2": "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json",
-    "amendment_order": [
-      "base",
-      "a1",
-      "a2",
-      "a3",
-      "a4"
-    ],
-    "durable_learning_gate": ">=8/10 durable passes per arm, each includes first joint pass and all 10 persistence grids",
-    "offset_effect_gate": ">=3-seed durable-pass count advantage, with no paired discordant seeds in opposing direction",
-    "sealed_T2": "24 preregistered distinct seen triples, lengths 48..64, once per run at terminal stop, NEVER for training or stopping",
-    "integrity_preflight": {
-      "status": "PASSED_NONTRAINING_OFFLINE_CODE_MIRROR",
-      "report": "benchmarks/v0.42_a2_preflight_results_2026-11-05.json",
-      "paired_initial_sha_match": "10/10",
-      "paired_example_stream_sha_match": "10/10 first-100-batch prefixes",
-      "no_offset_gradient": "3/3 short backward-only probes; rows 0..22 positive, >=23 zero",
-      "memorizer": "4840/59400 arm-independent; gate pass",
-      "optimizer_steps": 0,
-      "trainer_assertions_must_be_rechecked_before_future_optimization": true
-    },
-    "owner_authorization_a3_received": true,
-    "amendment_a3": "benchmarks/v0.42_amended_thresholds_a3_2026-11-05.json",
-    "a3_committed_before_attempt": "c2bc76900d81756c80c14b8626434f8a90be5bfc",
-    "execution_abort_report": "benchmarks/v0.42_a3_ABORTED_preflight_2026-11-05.json",
-    "optimizer_steps_executed": 0,
-    "completed_runs": 0,
-    "resumption_rule": "If a per-seed job fails, rerun only that seed from new scratch initialization; do not change scientific protocol mid-run.",
-    "authorization_condition": "Only after dated a4 commit and all runner preflight assertions pass",
-    "amendment_a4": "benchmarks/v0.42_amended_thresholds_a4_2026-11-05.json",
-    "repaired_split": "benchmarks/v0.40_heldout_symbol_sets_repaired.json",
-    "repaired_split_sha256": "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5",
-    "sealed_a3_rederived_equal": true,
-    "output_protocol": "Minified one-line per-arm JSON, post-commit GitHub readback+json.loads+SHA256 match, GitHub Actions artifact per arm, no weights.",
-    "per_seed_jobs": 10
+    "no_training": true,
+    "no_retries": true,
+    "no_new_workflows": true,
+    "no_protocol_edits": true,
+    "transfer_blocked": true,
+    "mastery_claims_blocked": true,
+    "prior_task_archived_as": "tracks.sequence_rules.v042_final_owner_adjudication",
+    "completed_v042_seed_pairs": 10,
+    "completed_v042_arm_json_records": 20
   },
   "open_issues": [
     {

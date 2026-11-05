@@ -37,3 +37,9 @@ V0.42 **protocol only**: 10 scratch cycle3 seeds, 200,000-example cap, 250 grid,
 - V0.42 20 records verified, but **PROVISIONAL / NOT CERTIFIED** because the 4201 scientific equality control failed and a missing `set -o pipefail` masked the control assertion, releasing dependent runs against the owner STOP condition. Preserve all protocol amendments and exact frozen provisional labels `OFFSET_HELPS` and `CYCLE3_NOT_RELIABLY_LEARNED_UNDER_THIS_SETUP` without promotion.
 - Stage 2 next task: **V0.43 read-only analysis** of the 20 existing records only. No new training or re-runs. Transfer research and next stages remain BLOCKED.
 - Future study design notes only: all gated steps use `set -o pipefail`; separate control prerequisite job with `needs` and `if: success()`; preregister outcome-level control (first-pass index, durable flag, terminal T2 tolerance) because hosted CPU runners did not reproduce bit-identical numerical records. No future run is authorized by these notes.
+
+
+## 2026-11-05 — V0.45 accepted; Stage 3 sequential single-rule transfer FAILED
+- Older roadmap statuses / immediate tasks above are historical snapshots, superseded by this dated owner adjudication. **Stage 3 (sequential single-rule curriculum → forward transfer) FAILED UNDER V0.45 PROTOCOL.** A median 3,750; B repeat-pretrained 17,125; C constant-pretrained 13,375; 4.30× and 3.34× slower, 10/10 paired seeds slower for each (p=0.001953125). **NEGATIVE_TRANSFER_CONFIRMED** for B and C. Does not establish failure for every possible curriculum.
+- V0.41 unchanged; V0.42 remains provisional NOT CERTIFIED. Official model V0.3 unchanged; no weights saved/promoted.
+- **Only authorized next task:** V0.46 preregistration and zero-optimizer-step in-runner preflight for A scratch period3, M uncued mixed periods {2,4,5}, N equal-count random warm-start; seeds 4401–4410. No training; STOP for owner review. Other new training and successor/retention/T3 tasks blocked.

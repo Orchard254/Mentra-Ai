@@ -7,7 +7,7 @@
   "tracks": {
     "sequence_rules": {
       "label": "Sequence rules — active research track, training held",
-      "status": "BLOCKED_PREFLIGHT_INVALID_FROZEN_SPLIT",
+      "status": "OWNER_AUTHORIZED_V042_A4_PREFLIGHT_PENDING",
       "latest_rule_evaluation": {
         "version": "V0.41",
         "status": "COMPLETE_FINAL_TRANSFER_CRITERION_NOT_MET",
@@ -98,7 +98,7 @@
         "experiment_protocol_and_results_unchanged": true,
         "negative_transfer_unproven": true
       },
-      "evaluation_hold": "V0.42 a3 committed and authorized; actual GitHub Actions run aborted before optimizer at frozen V0.40 split JSON parse (line 1001). 0/20 runs. See abort report. Do not train until owner resolves blocker.",
+      "evaluation_hold": "V0.42 a4 owner-authorized: historical three JSONs quarantined; repaired V0.40 frozen split must pass in-runner strict preflight before 10 paired-seed jobs. No new training has started under a4.",
       "v042_protocols_in_precedence_order": [
         "benchmarks/v0.42_preregistered_thresholds.json",
         "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
@@ -310,8 +310,8 @@
     "version": "V0.42",
     "track": "sequence_rules",
     "type": "SCRATCH_CYCLE3_PAIRED_POSITION_OFFSET_ABLATION",
-    "status": "ABORTED_PREFLIGHT_FROZEN_SPLIT_JSON_TRUNCATED",
-    "training_authorized": false,
+    "status": "A4_PREREGISTRATION_AND_PREFLIGHT_PENDING",
+    "training_authorized": true,
     "original_protocol": "benchmarks/v0.42_preregistered_thresholds.json",
     "dated_amendment": "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
     "effective_rule": "Read the original protocol and then apply the dated amendment; original V0.42 content remains immutable.",
@@ -347,7 +347,8 @@
       "base",
       "a1",
       "a2",
-      "a3"
+      "a3",
+      "a4"
     ],
     "durable_learning_gate": ">=8/10 durable passes per arm, each includes first joint pass and all 10 persistence grids",
     "offset_effect_gate": ">=3-seed durable-pass count advantage, with no paired discordant seeds in opposing direction",
@@ -368,7 +369,14 @@
     "execution_abort_report": "benchmarks/v0.42_a3_ABORTED_preflight_2026-11-05.json",
     "optimizer_steps_executed": 0,
     "completed_runs": 0,
-    "resumption_rule": "STOP; require owner adjudication of invalid pinned frozen split before any new attempt; do not alter source data automatically"
+    "resumption_rule": "If a per-seed job fails, rerun only that seed from new scratch initialization; do not change scientific protocol mid-run.",
+    "authorization_condition": "Only after dated a4 commit and all runner preflight assertions pass",
+    "amendment_a4": "benchmarks/v0.42_amended_thresholds_a4_2026-11-05.json",
+    "repaired_split": "benchmarks/v0.40_heldout_symbol_sets_repaired.json",
+    "repaired_split_sha256": "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5",
+    "sealed_a3_rederived_equal": true,
+    "output_protocol": "Minified one-line per-arm JSON, post-commit GitHub readback+json.loads+SHA256 match, GitHub Actions artifact per arm, no weights.",
+    "per_seed_jobs": 10
   },
   "open_issues": [
     {
@@ -406,5 +414,45 @@
       "note": "V0.41 established no verified positive transfer, not a formal proof that pretraining causes harm; censored paired runs prevent full means and SDs.",
       "track": "sequence_rules"
     }
-  ]
+  ],
+  "integrity_quarantine": {
+    "decision": "OWNER_APPROVED_KNOWN_TRUNCATED_AND_EXEMPT_FROM_V042_INPUTS",
+    "date": "2026-11-05",
+    "files": [
+      {
+        "path": "benchmarks/v0.37_results.json",
+        "size_bytes": 25281,
+        "status": "KNOWN_TRUNCATED",
+        "truncation_line": 1000,
+        "restore_allowed": false,
+        "surviving_headline": "V0.37 seed3601 144/144; seed3602 127/144 with 3/6 cells <22/24; survives in logs/EXPERIMENT_LOG.md and MENTRA_WORKSTATE.json; exact full raw metrics unavailable."
+      },
+      {
+        "path": "benchmarks/v0.39_frozen_T1.json",
+        "size_bytes": 25678,
+        "status": "KNOWN_TRUNCATED",
+        "truncation_line": 1000,
+        "restore_allowed": false,
+        "surviving_headline": "Frozen repeat2/cycle3 checkpoints failed 95% gate (logs/EXPERIMENT_LOG.md); separate unaffected V0.39 constant pilot 425/425. Full frozen T1 raw not reproducible from truncated JSON."
+      },
+      {
+        "path": "benchmarks/v0.40_heldout_symbol_sets.json",
+        "size_bytes": 10874,
+        "status": "KNOWN_TRUNCATED",
+        "truncation_line": 1000,
+        "restore_allowed": false,
+        "surviving_headline": "Heldout sets 17/55 unordered, 34/330 ordered; repeat threshold 1100 +/- 200 and constant 425/425 in logs/EXPERIMENT_LOG.md / benchmarks/v0.40_summary.json; original split itself nonparseable."
+      }
+    ],
+    "exception_scope": "These three historical corrupt JSON paths only. Every newly committed JSON must parse and match local SHA256 after GitHub readback.",
+    "repaired_split": "benchmarks/v0.40_heldout_symbol_sets_repaired.json",
+    "repaired_sha256": "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5",
+    "output_probe": {
+      "commit": "fe89a82d0d1e8c6e3e09097f3f2090d1a3f50303",
+      "lines": 2000,
+      "fetch_lines": 2000,
+      "parse_pass": true,
+      "exact_content_match": true
+    }
+  }
 }

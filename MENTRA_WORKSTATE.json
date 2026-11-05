@@ -128,6 +128,23 @@
         "v041_unchanged": true,
         "v042_provisional_not_certified": true,
         "pre_cycle3_step0_loss_stored": false
+      },
+      "v046_pre_registration_and_preflight": {
+        "date": "2026-11-05",
+        "phase": "PREFLIGHT_TRIGGER_COMMITTED_RESULT_NOT_YET_VERIFIED",
+        "protocol": "benchmarks/v0.46_preregistered_thresholds.json",
+        "protocol_commit": "87173b7341f76dbfe82f039da81090976d7a582b",
+        "protocol_git_blob_sha1": "30745331cb19ebde0a468353e1d148bc4a9281bb",
+        "protocol_sha256": "91ce8f81799b3588b84525ed092851395b0ca92013687d4e1f2e03ed61ecd0c2",
+        "runner": "mentra/v046_preflight.py",
+        "workflow": ".github/workflows/mentra-v046-preflight-only.yml",
+        "trigger": "ops/v046_preflight_launch_2026-11-05.txt",
+        "trigger_commit": "46cdfc58ac6f2fe36a80ef095c790887d1e32c86",
+        "training_authorized": false,
+        "optimizer_steps_authorized": 0,
+        "audit_result": "NOT_VERIFIED_FROM_ACTIONS_LOG",
+        "result_verdict": "NONE",
+        "stop_for_owner_review": true
       }
     },
     "text_roles": {
@@ -335,14 +352,14 @@
     "version": "V0.46",
     "track": "sequence_rules",
     "type": "PREREGISTER_AND_PREFLIGHT_ONLY",
-    "status": "AUTHORIZED_NO_TRAINING",
+    "status": "PREFLIGHT_TRIGGERED_AWAITING_ACTIONS_RESULT_OWNER_REVIEW",
     "training_authorized": false,
-    "workflow_launch_authorized": true,
+    "workflow_launch_authorized": false,
     "workflow_scope": "ZERO_OPTIMIZER_PREFLIGHT_ONLY",
     "no_training": true,
     "transfer_training_blocked": true,
     "stop_after_preflight": true,
-    "note": "Owner authorized A/M/N seeds 4401-4410 protocol creation and zero-step runner preflight. Separate approval required for optimizer steps; V0.45 unchanged, V0.42 uncertified."
+    "note": "V0.46 protocol committed with SHA256 91ce8f81799b3588b84525ed092851395b0ca92013687d4e1f2e03ed61ecd0c2. Preflight-only trigger committed 46cdfc58ac6f2fe36a80ef095c790887d1e32c86; GitHub Actions run status not yet independently readable via connector. No training authorization; STOP for owner review."
   },
   "open_issues": [
     {

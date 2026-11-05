@@ -77,8 +77,6 @@ def summary():
             "first_pass_examples_with_censoring":[
                 {"seed":r["seed"],"examples":r["first_joint_examples"],
                  "censored_gt_200000":r["first_joint_examples"] is None} for r in rows],
-            "observed_median_first_pass_examples":(statistics.median(observed) if len(observed)==10 else
-                (statistics.median(sorted(observed)[:6]) if False else None)),
             "first_pass_median_fully_identified": len(observed)>=6,
             "median_first_pass_examples":statistics.median(observed[:6]) if False else
                 ((observed[4]+observed[5])/2 if len(observed)>=6 else None),
@@ -158,6 +156,11 @@ def summary():
     return result
 
 def main():
+    import os
+    import subprocess
+    import time
+    import urllib.request
+    import base64
     value=summary()
     path=OUT/"v0.42_a4_final_summary.json"
     payload=(json.dumps(value,separators=(",",":"),allow_nan=False)+"\n").encode()
@@ -166,7 +169,38 @@ def main():
         f.write(payload)
     print("FINAL_SUMMARY_WRITTEN",path,"bytes",len(payload),"SHA256",hashlib.sha256(payload).hexdigest())
     print("DURABLE_COUNTS",{k:v["durable_pass_count"] for k,v in value["per_arm"].items()})
-    print("A3_VERDICT",value["a3_position_effect_verdict"])
+    print("A3_VERDICT",value["a3_position_effect_verdict"],flush=True)
+    if os.getenv("MENTRA_V042_PUBLISH_SUMMARY")=="1":
+        rel=path.relative_to(ROOT).as_posix()
+        def git(*args):
+            subprocess.run(["git",*args],cwd=ROOT,check=True)
+        git("add","--",rel)
+        git("-c","user.name=mentra-v042-a4",
+            "-c","user.email=actions@users.noreply.github.com",
+            "commit","-m","V0.42 a4 final aggregate of 20 verified paired-arm runs")
+        git("push","origin","HEAD:main")
+        token=os.environ["GITHUB_TOKEN"]
+        headers={"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json",
+                 "User-Agent":"Mentra-v042-a4-final","X-GitHub-Api-Version":"2022-11-28"}
+        def get(url):
+            with urllib.request.urlopen(urllib.request.Request(url,headers=headers),timeout=60) as resp:
+                return json.loads(resp.read())
+        url="https://api.github.com/repos/Orchard254/Mentra-Ai/contents/"+rel+"?ref=main"
+        info=None
+        for attempt in range(8):
+            try:
+                info=get(url)
+                break
+            except (OSError,ValueError):
+                if attempt==7: raise
+                time.sleep(1+attempt)
+        assert info is not None and info["type"]=="file"
+        blob=get("https://api.github.com/repos/Orchard254/Mentra-Ai/git/blobs/"+info["sha"])
+        assert blob["encoding"]=="base64"
+        remote=base64.b64decode(blob["content"])
+        assert json.loads(remote)==value, "FINAL_REMOTE_PARSE_OR_CONTENT_FAILED"
+        assert hashlib.sha256(remote).digest()==hashlib.sha256(payload).digest(), "FINAL_REMOTE_SHA_MISMATCH"
+        print("FINAL_SUMMARY_REMOTE_READBACK_SHA256_VERIFIED",hashlib.sha256(payload).hexdigest(),flush=True)
     print("NO_OTHER_EXPERIMENTS_RUN")
 
 if __name__=="__main__":

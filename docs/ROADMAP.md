@@ -31,3 +31,9 @@ Random position offsets have not been ablated on cycle3. Repeat2 may be solvable
 
 ## Immediate next task
 V0.42 **protocol only**: 10 scratch cycle3 seeds, 200,000-example cap, 250 grid, intermediate-length T2b (25–47), retain T1/T2 and exact memorizer gate. Wait for owner authorization before executing. Official V0.3 remains unchanged.
+
+## 2026-11-05 — V0.42 owner final: COMPLETED_WITH_DEVIATION
+
+- V0.42 20 records verified, but **PROVISIONAL / NOT CERTIFIED** because the 4201 scientific equality control failed and a missing `set -o pipefail` masked the control assertion, releasing dependent runs against the owner STOP condition. Preserve all protocol amendments and exact frozen provisional labels `OFFSET_HELPS` and `CYCLE3_NOT_RELIABLY_LEARNED_UNDER_THIS_SETUP` without promotion.
+- Stage 2 next task: **V0.43 read-only analysis** of the 20 existing records only. No new training or re-runs. Transfer research and next stages remain BLOCKED.
+- Future study design notes only: all gated steps use `set -o pipefail`; separate control prerequisite job with `needs` and `if: success()`; preregister outcome-level control (first-pass index, durable flag, terminal T2 tolerance) because hosted CPU runners did not reproduce bit-identical numerical records. No future run is authorized by these notes.

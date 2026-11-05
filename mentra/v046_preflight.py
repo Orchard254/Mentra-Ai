@@ -26,6 +26,8 @@ REPAIRED = ROOT / "benchmarks/v0.40_heldout_symbol_sets_repaired.json"
 BASE_SHA = "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5"
 SPEC_BLOB = "30745331cb19ebde0a468353e1d148bc4a9281bb"
 SPEC_COMMIT = "87173b7341f76dbfe82f039da81090976d7a582b"
+A2_COMMIT = "83290a8818db9bcd82e0613c57dc5e832faff061"
+A2_BLOB = "faf5e9621502a13b84bd8736a72fc4d7fd0f5f70"
 SEEDS = range(4401,4411)
 PERIODS = (2,4,5)
 CANDIDATES = (2,3,4,5,6)
@@ -149,6 +151,9 @@ def durable_streak(points:list[bool],followups:int=10):
 
 def verify_frozen():
     assert git("merge-base","--is-ancestor",SPEC_COMMIT,"HEAD")==""
+    assert git("merge-base","--is-ancestor",A2_COMMIT,"HEAD")==""
+    assert git("rev-parse","HEAD:benchmarks/v0.46_amendment_a2_2026-11-05.md")==A2_BLOB
+    print("A2_COMMITTED_BEFORE_TRAINING",A2_COMMIT,A2_BLOB,flush=True)
     assert git("rev-parse","HEAD:benchmarks/v0.46_preregistered_thresholds.json")==SPEC_BLOB
     assert git("rev-parse",SPEC_COMMIT+":benchmarks/v0.46_preregistered_thresholds.json")==SPEC_BLOB
     expected_git_bytes=git("show",SPEC_COMMIT+":benchmarks/v0.46_preregistered_thresholds.json").encode()+b"\n"
@@ -282,9 +287,12 @@ def audit_a1_exhaustive(sets, legacy):
                   "target_index_zero_based_start",2*p,
                   "mask",score_mask(p,total))
     for total in range(6,25):
-        print("A1_CYCLE3_MASK", "total",total,
-              "target_index_zero_based_start",3,
-              "mask",[int(i>=3) for i in range(1,total)])
+        print("A2_CYCLE3_MASK", "total",total,
+              "target_index_zero_based_start",6,
+              "mask",[int(i>=6) for i in range(1,total)])
+    print("A2_UNSCORED_ONE_PERIOD_ABC",json.dumps(a1_audit_prefix("abc","a"),sort_keys=True),flush=True)
+    print("A2_UNSCORED_SHORT_PREFIX_DIAGNOSTICS",[
+       {"target_index":j,**a1_audit_prefix("abcabc"[:j],"abcabc"[j])} for j in (3,4,5)],flush=True)
     all_count=collections.Counter()
     bad_scored=[]
     for p in (2,4,5,3,6):
@@ -293,7 +301,7 @@ def audit_a1_exhaustive(sets, legacy):
                 continue
             if p==3:
                 words=legacy["train_cycle3" if split=="train" else "heldout_cycle3"]
-                first_index=3
+                first_index=6
                 last_index=23 if split=="train" else 63
             elif p==6:
                 words=sets[p]["heldout_ordered_eval"]
@@ -346,6 +354,7 @@ def audit_a1_exhaustive(sets, legacy):
               json.dumps(bad_scored,sort_keys=True),flush=True)
         raise AssertionError("A1_ABORT_AMBIGUOUS_SCORED_PREFIX_NO_TRAINING")
     print("A1_HARD_GATE_PASS_NO_AMBIGUOUS_SCORED_PREFIXES",flush=True)
+    print("A2_HARD_GATE_PASS_ZERO_SCORED_DISCARDS",flush=True)
 
 
 def verify_batch_and_model(sets,legacy):
@@ -361,6 +370,29 @@ def verify_batch_and_model(sets,legacy):
         assert streams[0]==streams[1]==streams[2]
         print("INITIAL_MODEL_AND_CYCLE3_FIRST100_STREAMS_IDENTICAL",seed,
               hashes[0],streams[0][0],streams[0][1])
+    for seed in (4401,4402,4403):
+        matched=0
+        distinct_N=set()
+        first_examples=[]
+        for index in range(200):
+            b=mixed_training_batch(seed,index,sets)
+            p,total,keys,rows,offsets,mask=b
+            n=random_control_rows(seed,index,b)
+            m_metadata=(p,total,tuple(offsets),tuple(mask))
+            n_metadata=(n["p_for_mask_only"],n["total"],tuple(n["offsets"]),tuple(n["loss_mask"]))
+            assert m_metadata==n_metadata
+            assert len(n["rows"])==BATCH and all(len(x)==total and set(x)<=set(ALPHABET) for x in n["rows"])
+            assert n["rows"]!=rows,("N_COPIED_PERIODIC_ROWS",seed,index)
+            distinct_N.update("".join(n["rows"]))
+            if index in (0,1,2,199):
+                first_examples.append({"batch":index,"period":p,"total":total,"offsets":offsets,
+                      "mask":mask,"M_first_row":rows[0],"N_first_row":n["rows"][0],
+                      "M_N_metadata_identical":True})
+            matched+=1
+        assert matched==200 and distinct_N==set(ALPHABET)
+        print("A2_N_MATCHED_200_BATCHES_ZERO_OPTIMIZER",seed,"matched",matched,
+              "alphabet_seen","".join(sorted(distinct_N)), "examples",json.dumps(first_examples),flush=True)
+    print("A2_N_DRY_CHECK_PASS",flush=True)
     for p in PERIODS:
         found=False
         for idx in range(30):
@@ -418,6 +450,7 @@ def main():
     time_estimate()
     print("ENVIRONMENT_FULL_JSON",json.dumps(environment(),sort_keys=True),flush=True)
     audit_a1_exhaustive(sets,legacy)
+    print("A2_PREFLIGHT_STRICT_MASK_INDEX_6_N_DRY_CHECK_200_PER_SEED",flush=True)
     print("V046_IN_RUNNER_PREFLIGHT_PASS_ZERO_OPTIMIZER_STEPS",
           "elapsed_seconds",round(time.perf_counter()-start,3),flush=True)
     print("STOP_AWAIT_OWNER_REVIEW_NO_TRAINING",flush=True)

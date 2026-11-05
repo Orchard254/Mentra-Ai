@@ -47,3 +47,14 @@ Historical reconstruction from repository README, results, frozen protocols, liv
 
 ## Locked V0.41 adjudication — 2026-11-05
 Owner finalized **TRANSFER CRITERION NOT MET**. V0.41 code/protocol/raw/summary are immutable. V0.42 protocol is preregistered only; no training, successor, replay, composites, T3 or checkpoint promotion authorized.
+
+## 2026-11-05 — V0.42 a4 owner adjudication, quarantine, data recovery and output channel
+
+**NO new training results recorded by this entry.**
+
+- `benchmarks/v0.37_results.json`: **KNOWN_TRUNCATED**, invalid JSON at line 1000, 25,281 bytes. Historical headline independently retained only in `MENTRA_WORKSTATE.json` and this experiment log: seed3601 **144/144**, seed3602 **127/144**, three of six cells under 22/24; no full per-example raw reconstruction claimed.
+- `benchmarks/v0.39_frozen_T1.json`: **KNOWN_TRUNCATED**, invalid JSON at line 1000, 25,678 bytes. Surviving headline in this log: frozen repeat/cycle3 checkpoints failed joint 95%; separate valid `benchmarks/v0.39_constant_offset_pilot.json` covers constant-scratch **425/425** across five seeds. Broken frozen T1 raw distribution cannot be recovered from the report.
+- `benchmarks/v0.40_heldout_symbol_sets.json`: **KNOWN_TRUNCATED**, invalid JSON at line 1000, 10,874 bytes. Original split counts from this log and `benchmarks/v0.40_summary.json` survive: 17 unordered pair holdouts (34 ordered), 55 unordered triple holdouts (330 ordered), and V0.40 repeat threshold **1100 ± 200** examples; constant **425/425**. The original path is immutable.
+- Accepted recovery: `benchmarks/v0.40_heldout_symbol_sets_repaired.json` (new file), historically complete Library copy with provenance, original generator seed matching, and **independent** literal V0.40 report-text heldout-set equality. a3 sealed selection Python seed4299 re-derives the exact committed 24 keys; no replacement.
+- A throwaway 2,000-line commit test (`fe89a82d0d1e8c6e3e09097f3f2090d1a3f50303`) returned **2,000/2,000 lines**, parse succeeded and content matched exactly; no observed 1,000-line commit truncation. New V0.42 run output must be minified one-line JSON, paired-seed Jobs, uploaded as Actions artifacts and Git-committed with readback/parse/SHA verification.
+- The three explicitly quarantined historical JSONs are not required by V0.42. Any other parse/hash/stream/gradient/memorizer failure remains blocking. **No V0.37/V0.39 repairs, no altered architecture/optimizer/dataset or mid-run research changes.**

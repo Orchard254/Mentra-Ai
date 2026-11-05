@@ -78,8 +78,7 @@ def summary():
                 {"seed":r["seed"],"examples":r["first_joint_examples"],
                  "censored_gt_200000":r["first_joint_examples"] is None} for r in rows],
             "first_pass_median_fully_identified": len(observed)>=6,
-            "median_first_pass_examples":statistics.median(observed[:6]) if False else
-                ((observed[4]+observed[5])/2 if len(observed)>=6 else None),
+            "median_first_pass_examples":((observed[4]+observed[5])/2 if len(observed)>=6 else None),
             "persistence_by_seed":[{"seed":r["seed"],"outcome":r["persistence"],
                 "earliest_failure_examples":r["persistence_earliest_fail_examples"],
                 "followup_points":r["persistence_followup_count"],

@@ -136,19 +136,20 @@ def push_bounded(branch):
             time.sleep(min(attempt*2,8))
 
 def commit_verified_pair(seed, raw_by_arm, branch, target_root, a5):
-    paths=[]
-    for arm in ARMS:
-        rel=f"seed{seed}_{arm}.json"
-        target=ROOT/target_root/rel
-        if target.exists():
-            # Never overwrite an original or previously published seed.
-            remote,_=remote_blob(target,branch)
-            assert remote==raw_by_arm[arm],("ALREADY_PUBLISHED_WITH_DIFFERENT_BYTES",str(target))
+    paths=[ROOT/target_root/f"seed{seed}_{arm}.json" for arm in ARMS]
+    already=[p.exists() for p in paths]
+    assert not any(already) or all(already),("PARTIAL_LOCAL_PAIR_REFUSE",seed,already)
+    if all(already):
+        # Never replace the original 4201 or a previously verified pair.
+        for arm,path in zip(ARMS,paths):
+            remote,_=remote_blob(path,branch)
+            assert remote==raw_by_arm[arm],("ALREADY_PUBLISHED_WITH_DIFFERENT_BYTES",str(path))
+            verify_remote(path,branch,raw_by_arm[arm])
             print("A5_PAIR_ALREADY_PRESENT_IDENTICAL",seed,arm,flush=True)
-            return False
-        target.parent.mkdir(parents=True,exist_ok=True)
-        with target.open("xb") as f:f.write(raw_by_arm[arm])
-        paths.append(target)
+        return False
+    for arm,path in zip(ARMS,paths):
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with path.open("xb") as f:f.write(raw_by_arm[arm])
     git("add","--",*[x.relative_to(ROOT).as_posix() for x in paths])
     git("-c","user.name=mentra-v042-a5-publisher",
         "-c","user.email=actions@users.noreply.github.com",

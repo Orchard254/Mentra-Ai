@@ -175,7 +175,8 @@ def verify_frozen():
 def inspect_audit(sets):
     print("GENERATOR_CODE_BEGIN")
     for f in (generate_period,score_mask,compatible_predictions,ambiguity_check,
-              sorted_by_hash,make_splits,mixed_training_batch,random_control_rows):
+              sorted_by_hash,make_splits,mixed_training_batch,random_control_rows,
+              a1_candidate_predictions,a1_audit_prefix,audit_a1_exhaustive):
         print(inspect.getsource(f))
     print("GENERATOR_CODE_END")
     for p in (2,4,5,6):
@@ -225,6 +226,127 @@ def inspect_audit(sets):
         s=generate_period(sample,2*p+1)
         print("ZERO_SHOT_AMBIGUITY_SAMPLE",p,s,ambiguity_check(p,s))
         assert ambiguity_check(p,s)["status"]=="KEPT"
+
+
+def a1_candidate_predictions(prefix: str) -> dict[str, str]:
+    """Enumerate complete AND not-yet-complete distinct-symbol candidate rules.
+
+    The value is the SORTED SET of all possible next symbols, not a guessed
+    single token. A partial p-period must have pairwise distinct prefix bytes;
+    its next unseen base-period symbol can be any remaining alphabet byte.
+    """
+    out = {}
+    n = len(prefix)
+    for p in CANDIDATES:
+        if n < p:
+            if len(set(prefix)) == n:
+                out[f"period_{p}"] = "".join(sorted(set(ALPHABET)-set(prefix)))
+        elif len(set(prefix[:p])) == p and all(
+            prefix[i] == prefix[i % p] for i in range(n)
+        ):
+            out[f"period_{p}"] = prefix[n % p]
+    if len(set(prefix)) == n and n < len(ALPHABET):
+        out["distinct-symbol"] = "".join(sorted(set(ALPHABET)-set(prefix)))
+    return out
+
+
+def a1_audit_prefix(prefix: str, true_next: str) -> dict:
+    """Unique next byte under *all* prefix-consistent candidate rules."""
+    choices = a1_candidate_predictions(prefix)
+    union = set("".join(choices.values()))
+    keep = bool(choices) and union == {true_next}
+    return {
+        "status": "KEPT" if keep else "DISCARDED",
+        "prefix": prefix,
+        "true_next": true_next,
+        "candidates": choices,
+        "all_possible_next": "".join(sorted(union)),
+        "reason": "" if keep else ("NO_CANDIDATE" if not choices else
+                                 "AMBIGUOUS_OR_INCORRECT_NEXT")
+    }
+
+
+def audit_a1_exhaustive(sets, legacy):
+    """Full ordered-tuples x scored-prefix-index enumeration; no sampling.
+
+    Audit M p2/4/5 every permutation of EVERY training and held-out set;
+    legacy cycle3 p3 all 990 train/330 heldout ordered tuples;
+    p6 heldout zero-shot diagnostic orderings. Exact one-period examples
+    are printed separately as necessarily non-gating short-prefix probes.
+    """
+    print("A1_FULL_AUDIT_BEGIN", flush=True)
+    print("A1_CANDIDATE_RULES", list(CANDIDATES)+["distinct-symbol"],flush=True)
+    for p in (2,4,5,6):
+        for total in range(2*p+1, 25):
+            print("A1_MASK", "period",p,"total",total,
+                  "target_index_zero_based_start",2*p,
+                  "mask",score_mask(p,total))
+    for total in range(6,25):
+        print("A1_CYCLE3_MASK", "total",total,
+              "target_index_zero_based_start",3,
+              "mask",[int(i>=3) for i in range(1,total)])
+    all_count=collections.Counter()
+    bad_scored=[]
+    for p in (2,4,5,3,6):
+        for split in ("train","heldout"):
+            if p==6 and split=="train":
+                continue
+            if p==3:
+                words=legacy["train_cycle3" if split=="train" else "heldout_cycle3"]
+                first_index=3
+                last_index=23 if split=="train" else 63
+            elif p==6:
+                words=sets[p]["heldout_ordered_eval"]
+                first_index=2*p
+                last_index=23
+            else:
+                keys=sets[p]["train_unordered" if split=="train" else "heldout_unordered"]
+                words=("".join(q) for w in keys for q in itertools.permutations(w))
+                first_index=2*p
+                last_index=23
+            counts=collections.Counter()
+            by_index=collections.defaultdict(collections.Counter)
+            examples={"KEPT":[],"DISCARDED":[]}
+            num_words=0
+            for word in words:
+                num_words += 1
+                assert len(word)==p and len(set(word))==p
+                # Deliberately include a prefix of exactly one period; it is
+                # NOT scored unless the frozen loss mask says otherwise.
+                if num_words==1:
+                    prefix=generate_period(word,2*p+1)[:p]
+                    print("A1_ONE_PERIOD_PREFIX",p,split,
+                          json.dumps(a1_audit_prefix(prefix,word[0]),sort_keys=True))
+                full=generate_period(word,last_index+1)
+                for j in range(first_index,last_index+1):
+                    result=a1_audit_prefix(full[:j],full[j])
+                    status=result["status"]
+                    counts[status]+=1
+                    by_index[j][status]+=1
+                    all_count[status]+=1
+                    if len(examples[status])<3:
+                        examples[status].append({"period":p,"split":split,
+                                                  "target_index":j,**result})
+                    if status=="DISCARDED" and len(bad_scored)<12:
+                        bad_scored.append({"period":p,"split":split,
+                                          "word":word,"target_index":j,**result})
+            print("A1_AUDIT_COUNTS",p,split,"ordered_tuples",num_words,
+                  "scored_prefixes",sum(counts.values()),
+                  json.dumps(dict(counts),sort_keys=True),flush=True)
+            print("A1_AUDIT_BY_INDEX",p,split,
+                  json.dumps({str(j):dict(c) for j,c in sorted(by_index.items())},
+                             sort_keys=True),flush=True)
+            for status in ("KEPT","DISCARDED"):
+                print("A1_AUDIT_EXAMPLES",p,split,status,
+                      json.dumps(examples[status],sort_keys=True),flush=True)
+    print("A1_GLOBAL_AUDIT_COUNTS",json.dumps(dict(all_count),sort_keys=True),flush=True)
+    if all_count["DISCARDED"]:
+        print("A1_HARD_GATE_FAIL_AMBIGUOUS_SCORED_PREFIXES",
+              all_count["DISCARDED"],"FIRST_CASES",
+              json.dumps(bad_scored,sort_keys=True),flush=True)
+        raise AssertionError("A1_ABORT_AMBIGUOUS_SCORED_PREFIX_NO_TRAINING")
+    print("A1_HARD_GATE_PASS_NO_AMBIGUOUS_SCORED_PREFIXES",flush=True)
+
 
 def verify_batch_and_model(sets,legacy):
     assert durable_streak([True]*10)==None
@@ -294,7 +416,8 @@ def main():
     inspect_audit(sets)
     verify_batch_and_model(sets,legacy)
     time_estimate()
-    print("ENVIRONMENT_FULL_JSON",json.dumps(environment(),sort_keys=True))
+    print("ENVIRONMENT_FULL_JSON",json.dumps(environment(),sort_keys=True),flush=True)
+    audit_a1_exhaustive(sets,legacy)
     print("V046_IN_RUNNER_PREFLIGHT_PASS_ZERO_OPTIMIZER_STEPS",
           "elapsed_seconds",round(time.perf_counter()-start,3),flush=True)
     print("STOP_AWAIT_OWNER_REVIEW_NO_TRAINING",flush=True)

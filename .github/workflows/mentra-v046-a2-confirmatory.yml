@@ -1,0 +1,237 @@
+name: Mentra V0.46 a2 - preflight, calibration, conditional main, publisher
+
+on:
+  push:
+    paths:
+      - ops/v046_a2_launch_2026-11-05.txt
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: mentra-v046-a2-main-pipeline
+  cancel-in-progress: false
+
+jobs:
+  strict_preflight:
+    name: Exhaustive strict audit and 600 N matched batches - zero optimizer
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install V0.45 CPU-only runtime
+        run: |
+          set -euo pipefail
+          python -m pip install "numpy>=1.26,<3"
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify a2 committed and compile every stage before any training
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:benchmarks/v0.46_preregistered_thresholds.json)" = "30745331cb19ebde0a468353e1d148bc4a9281bb"
+          test "$(git rev-parse HEAD:benchmarks/v0.46_amendment_a1_2026-11-05.md)" = "bb1fff8b86fc4c3586c35c114002643d681e0171"
+          test "$(git rev-parse HEAD:benchmarks/v0.46_amendment_a2_2026-11-05.md)" = "faf5e9621502a13b84bd8736a72fc4d7fd0f5f70"
+          git merge-base --is-ancestor 83290a8818db9bcd82e0613c57dc5e832faff061 HEAD
+          python -m py_compile mentra/v046_preflight.py mentra/v046_runner.py mentra/v046_gate.py mentra/v046_report.py mentra/v046_publish.py
+          python - <<'PY'
+          import torch
+          from mentra.v046_runner import verify_source,prepare_cycle_cells,prepare_pretrain_cells
+          from mentra.v046_preflight import make_splits
+          torch.set_num_threads(2)
+          _,legacy=verify_source()
+          cycle=prepare_cycle_cells(legacy)
+          pre=prepare_pretrain_cells(make_splits())
+          assert len(cycle["T1"])==18 and sorted(pre)==[2,4,5]
+          print("V046_A2_RUNNER_IMPORT_AND_READ_ONLY_EVAL_CELLS_VALID")
+          PY
+      - name: Strict exhaustive audit and matching; fail closed
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m mentra.v046_preflight --preflight-only 2>&1 | tee v046_a2_full_trace.txt
+          grep -q "A2_HARD_GATE_PASS_ZERO_SCORED_DISCARDS" v046_a2_full_trace.txt
+          grep -q "A2_N_DRY_CHECK_PASS" v046_a2_full_trace.txt
+          grep -q "V046_IN_RUNNER_PREFLIGHT_PASS_ZERO_OPTIMIZER_STEPS" v046_a2_full_trace.txt
+          grep -q "TRAINING_STEPS 0 OPTIMIZERS_INSTANTIATED 0" v046_a2_full_trace.txt
+          if grep -q "V046_TRAINING_STARTED" v046_a2_full_trace.txt; then exit 1; fi
+      - name: Always save trace artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v046-a2-preflight-trace
+          path: v046_a2_full_trace.txt
+          if-no-files-found: warn
+
+  calibration:
+    name: "Calibration A strict seed ${{ matrix.seed }}"
+    needs: strict_preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        seed: [4490,4491,4492,4493,4494,4495,4496,4497,4498,4499]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install V0.45 CPU-only runtime
+        run: |
+          set -euo pipefail
+          python -m pip install "numpy>=1.26,<3"
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - name: Execute A with strict mask, never push
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:benchmarks/v0.46_amendment_a2_2026-11-05.md)" = "faf5e9621502a13b84bd8736a72fc4d7fd0f5f70"
+          python -m mentra.v046_runner --mode calibration --seed ${{ matrix.seed }} --out v046_calibration_staging
+          test -s v046_calibration_staging/seed${{ matrix.seed }}_A_cal/result.json
+          test -s v046_calibration_staging/seed${{ matrix.seed }}_A_cal/manifest.json
+      - name: Always upload records and manifests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v046-a2-calibration-${{ matrix.seed }}
+          path: v046_calibration_staging/
+          if-no-files-found: warn
+
+  calibration_gate:
+    name: SHA-check ten calibration records, write pre-main band, STOP if needed
+    needs: calibration
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      proceed: ${{ steps.gate.outputs.proceed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v046-a2-calibration-*
+          merge-multiple: true
+          path: v046_calibration_downloads
+      - name: Evaluate committed gate - persist before main
+        id: gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m mentra.v046_gate --records-dir v046_calibration_downloads --out v046_gate_artifact
+          (cd v046_gate_artifact && sha256sum -c calibration_gate.sha256)
+      - name: Always save gate artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v046-a2-calibration-gate
+          path: v046_gate_artifact/
+          if-no-files-found: warn
+
+  main:
+    name: "Main A/M/N/A_idx3 seed ${{ matrix.seed }}"
+    needs: calibration_gate
+    if: ${{ needs.calibration_gate.outputs.proceed == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        seed: [4401,4402,4403,4404,4405,4406,4407,4408,4409,4410]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install V0.45 CPU-only runtime
+        run: |
+          set -euo pipefail
+          python -m pip install "numpy>=1.26,<3"
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - uses: actions/download-artifact@v4
+        with:
+          name: v046-a2-calibration-gate
+          path: v046_gate_download
+      - name: Train four same-stream arms; no Git push
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd v046_gate_download && sha256sum -c calibration_gate.sha256)
+          python - <<'PY'
+          import json
+          x=json.load(open('v046_gate_download/calibration_gate.json'))
+          assert x["proceed"] is True and x["calibration_count"]==10
+          assert not x["calibration_right_censored_seeds"] and x["calibration_median"]<=20000
+          PY
+          python -m mentra.v046_runner --mode main --seed ${{ matrix.seed }} --calibration-gate v046_gate_download/calibration_gate.json --out v046_main_staging
+          for a in A M N A_idx3; do
+            test -s "v046_main_staging/seed${{ matrix.seed }}_$a/result.json"
+            test -s "v046_main_staging/seed${{ matrix.seed }}_$a/manifest.json"
+          done
+      - name: Always upload four records and manifests
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v046-a2-main-${{ matrix.seed }}
+          path: v046_main_staging/
+          if-no-files-found: warn
+
+  publisher:
+    name: SHA-check complete set; serialize commits, bounded retries, fetchback
+    needs: [strict_preflight, calibration, calibration_gate, main]
+    if: ${{ always() && needs.strict_preflight.result == 'success' && needs.calibration.result == 'success' && needs.calibration_gate.result == 'success' && (needs.main.result == 'success' || needs.main.result == 'skipped') }}
+    concurrency:
+      group: mentra-v046-a2-serialized-publisher
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: true
+      - uses: actions/download-artifact@v4
+        with:
+          name: v046-a2-preflight-trace
+          path: v046_preflight_download
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v046-a2-calibration-*
+          merge-multiple: true
+          path: v046_calibration_downloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: v046-a2-calibration-gate
+          path: v046_gate_download
+      - name: Prepare downloads
+        run: |
+          set -euo pipefail
+          mkdir -p v046_main_downloads
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.calibration_gate.outputs.proceed == 'true' }}
+        with:
+          pattern: v046-a2-main-*
+          merge-multiple: true
+          path: v046_main_downloads
+      - name: Verify all 10+40 before any main scores; serialize Git + fetchback
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git branch --show-current)" = "main"
+          python -m mentra.v046_publish --branch main \
+            --preflight-trace v046_preflight_download/v046_a2_full_trace.txt \
+            --calibration-records v046_calibration_downloads \
+            --main-records v046_main_downloads \
+            --gate v046_gate_download/calibration_gate.json \
+            --gate-sha v046_gate_download/calibration_gate.sha256
+          echo "V046_A2_TERMINATED_AFTER_FINAL_REPORT"

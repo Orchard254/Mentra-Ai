@@ -77,17 +77,18 @@ jobs:
         run: python mentra/v042_a4_verify_json.py --strict
       - name: Re-run frozen scientific code; stage JSON WITHOUT ANY git push
         run: |
-          set -o pipefail
+          set +e
           python -m mentra.v042_a5_train --seed "${{ matrix.seed }}" 2>&1 | tee a5_seed${{ matrix.seed }}.log
-      - name: Upload BOTH arm JSONs and their local SHA manifest FIRST, even on failure
+          status=${PIPESTATUS[0]}
+          mkdir -p a5_staging/lost/seed${{ matrix.seed }}
+          cp a5_seed${{ matrix.seed }}.log a5_staging/lost/seed${{ matrix.seed }}/a5_seed${{ matrix.seed }}.log
+          exit "$status"
+      - name: Upload BOTH arm JSONs, local SHA manifest AND exact tee-captured job stdout FIRST, even on failure
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: v042-a5-seed${{ matrix.seed }}
-          path: |
-            a5_staging/lost/seed${{ matrix.seed }}/seed${{ matrix.seed }}_A_offset.json
-            a5_staging/lost/seed${{ matrix.seed }}/seed${{ matrix.seed }}_D_no_offset.json
-            a5_staging/lost/seed${{ matrix.seed }}/manifest.json
+          path: a5_staging/lost/seed${{ matrix.seed }}/*
           if-no-files-found: warn
 
   publisher:

@@ -120,7 +120,7 @@ jobs:
         run: |
           set -euo pipefail
           git switch -c mentra/v045-publisher-step0-smoke-2026-11-05
-          python -m mentra.v045_publish \
+          python mentra/v045_publish.py \
             --mode dryrun \
             --downloads v045_step0_downloads \
             --branch mentra/v045-publisher-step0-smoke-2026-11-05 2>&1 | tee v045_step0_publisher_trace.txt

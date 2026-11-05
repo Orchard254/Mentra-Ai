@@ -82,7 +82,7 @@ def terminal_period_cases(model, words, p, lengths):
             for offset in range(0,len(words),330):
                 keys=words[offset:offset+330]
                 if not keys: continue
-                seqs=[generate_period(w,total) for w in keys]
+                seqs=["".join(w[i%p] for i in range(total)) for w in keys]
                 x=torch.tensor([[ord(c) for c in z[:-1]] for z in seqs],dtype=torch.long)
                 logits,_=model(x)
                 preds=logits[:,-1,:].argmax(-1).tolist()
@@ -161,7 +161,6 @@ def phase_cycle3(model, seed, train_words, cells, *, strict:bool):
     assert examples<=CAP and len(curve)==examples//GRID
     assert steps+zero_scored_batches==examples//BATCH
     final={k:score(model,cells[k]) for k in ("T1","T2","T2b","SEALED")}
-    t1cases=terminal_predictions(model,list(cells["T1"][str(7)][1].new_empty((0,)).tolist()),range(7,8)) if False else None
     short=terminal_period_cases(model, cells["heldout_keys"],3,range(4,7))
     long=terminal_period_cases(model, cells["heldout_keys"],3,range(7,25))
     t2=terminal_predictions(model,cells["seen_keys"],range(48,65))

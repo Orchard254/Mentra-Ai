@@ -1,0 +1,51 @@
+{
+  "a2_blob_sha1": "faf5e9621502a13b84bd8736a72fc4d7fd0f5f70",
+  "calibration_acquisition_by_seed": {
+    "4490": 7750,
+    "4491": 9250,
+    "4492": 4750,
+    "4493": 4750,
+    "4494": 5000,
+    "4495": 3750,
+    "4496": 3750,
+    "4497": 4750,
+    "4498": 6000,
+    "4499": 4750
+  },
+  "calibration_count": 10,
+  "calibration_median": 4750.0,
+  "calibration_right_censored_seeds": [],
+  "calibration_seeds": [
+    4490,
+    4491,
+    4492,
+    4493,
+    4494,
+    4495,
+    4496,
+    4497,
+    4498,
+    4499
+  ],
+  "calibration_sha256_by_seed": {
+    "4490": "9ca99abeef962d05351b17b4fd4159bfdcf16cb8015f3b3954b9a1118ee7934e",
+    "4491": "71ef086dfcc3a128c5308d8ed29e52f5e483411cc1aaa09e7a4a375bbb1a6d7e",
+    "4492": "d466e3bc0f329e721623564aa506d222ef4d4aeb3fcd7488c7a2a2faf68f25dc",
+    "4493": "c771a540f51b5ea1ec0bf128b9e71786f43769491ea71e72a96b4b3df924aa76",
+    "4494": "df522fa5a6ec26c3fb0237049a45887e9d84ddda35ccd6426034206c00c8b5de",
+    "4495": "8c154f52532bf3ca3278eee1ba300eac4c466c8b8c997c8d0fe3b4afb7952314",
+    "4496": "cf916fd8f17e54f8eba539009eea69a787f04879b46c819ccefb069c770ea33a",
+    "4497": "84d5e2055272c4e58d54d3102cf4a2b2bf3c2859d324d2cc39c39b4500b5b1c9",
+    "4498": "0ff4697d67099308ff1a7e79b6737c0592d8f03d0cec3ed28d99730711c508d9",
+    "4499": "90395d2e93e2a2aa78919ea8f7c8a55e8adc174b0733af85ba2db44c0b5d600b"
+  },
+  "pre_main_written": true,
+  "proceed": true,
+  "reason": "CALIBRATION_PASS",
+  "record_completeness": "10/10_SHA256_VERIFIED_BEFORE_DECISION",
+  "scratch_sanity_band": {
+    "high": 7600.0,
+    "low": 2850.0
+  },
+  "version": "V0.46-a2-calibration-gate"
+}

@@ -6,8 +6,8 @@
   "active_track": "sequence_rules",
   "tracks": {
     "sequence_rules": {
-      "label": "Sequence rules — V0.43 read-only analysis; V0.42 provisional and not certified",
-      "status": "V042_COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED__V043_READ_ONLY",
+      "label": "Sequence rules — V0.44 exploratory post-hoc read-only analysis complete; V0.42 remains provisional and uncertified",
+      "status": "V042_COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED__V044_EXPLORATORY_POST_HOC_READ_ONLY_COMPLETE",
       "latest_rule_evaluation": {
         "version": "V0.42",
         "status": "COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED",
@@ -25,7 +25,7 @@
         "experiment_protocol_and_results_unchanged": true,
         "negative_transfer_unproven": true
       },
-      "evaluation_hold": "All training, retries, transfer/replay/successor/T3 blocked pending separate owner authorization; V0.43 read-only analysis only.",
+      "evaluation_hold": "V0.44 exploratory post-hoc analysis is complete. STOP: no training, retries, new inference, transfer/replay/successor/T3, additional experiments or follow-up analysis authorized; V0.42 remains uncertified. Separate owner approval required for future work.",
       "v042_protocols_in_precedence_order": [
         "benchmarks/v0.42_preregistered_thresholds.json",
         "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
@@ -75,6 +75,30 @@
           "benchmarks/v0.42_amended_thresholds_a5_2026-11-05.json",
           "benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json"
         ]
+      },
+      "v043_owner_adjudication": {
+        "date": "2026-11-05",
+        "decision": "ACCEPTED_AS_READ_ONLY_ANALYSIS",
+        "v041_and_v042_verdicts_unchanged": true
+      },
+      "v044_exploratory_read_only_analysis": {
+        "date": "2026-11-05",
+        "status": "COMPLETED_EXPLORATORY_POST_HOC_NON_ADJUDICATIVE",
+        "spec": "docs/V0.44_EXPLORATORY_POST_HOC_ANALYSIS_SPEC.md",
+        "spec_commit_before_computation": "e6fac29dd32f781d88fe805839820e62f790b017",
+        "results": "docs/V0.44_EXPLORATORY_POST_HOC_ANALYSIS_REPORT.md",
+        "derived_counts": "benchmarks/v0.44_exploratory_posthoc_derived.json",
+        "results_report_commit": "c77df257aee53a365ac23f2d56b0a1e5308a8e9a",
+        "v041_verdict_unchanged": true,
+        "v042_status_unchanged": "COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED",
+        "training_executed": false,
+        "models_evaluated": false,
+        "new_runs_executed": false,
+        "transfer_blocked": true,
+        "v041_n_runs": 15,
+        "v042_n_runs": 20,
+        "acquisition_censored": 0,
+        "all_results_exploratory": true
       }
     },
     "text_roles": {
@@ -279,33 +303,19 @@
     "update_workstate_in_place": true
   },
   "next_task": {
-    "version": "V0.43",
+    "version": null,
     "track": "sequence_rules",
-    "type": "READ_ONLY_ANALYSIS",
-    "status": "AUTHORIZED_READ_ONLY_ANALYSIS_ONLY",
+    "type": "NONE",
+    "status": "STOP_NO_AUTHORIZED_NEXT_TASK",
     "training_authorized": false,
     "workflow_launch_authorized": false,
-    "source_summary": "benchmarks/v0.42_runs/v0.42_a4_final_summary.json",
-    "source_records": "benchmarks/v0.42_runs/seed{4201..4210}_{A_offset,D_no_offset}.json",
-    "source_run": 41999116660,
     "scientific_result_certified": false,
-    "scope": [
-      "T1 terminal per arm and seed, total lengths 7-24",
-      "Terminal T1/T2/T2b per seed",
-      "Four non-durable offset seeds: best T1/T2 checkpoints, T2b curves, terminal per-length T2, training-loss curves, failure classification",
-      "Terminal and best-checkpoint T2b per-length (25..47) by arm",
-      "T2 gap by length across 48..64",
-      "Original/control/rerun Python torch numpy CPU and thread provenance if in logs"
-    ],
     "no_training": true,
     "no_retries": true,
     "no_new_workflows": true,
     "no_protocol_edits": true,
     "transfer_blocked": true,
-    "mastery_claims_blocked": true,
-    "prior_task_archived_as": "tracks.sequence_rules.v042_final_owner_adjudication",
-    "completed_v042_seed_pairs": 10,
-    "completed_v042_arm_json_records": 20
+    "note": "V0.44 read-only EXPLORATORY / POST-HOC analysis complete; await separate explicit owner authorization for any future task. V0.41/V0.42 verdicts unchanged."
   },
   "open_issues": [
     {
@@ -341,6 +351,27 @@
       "issue": "Repeat pretraining may yield negative transfer",
       "status": "HYPOTHESIS_UNPROVEN",
       "note": "V0.41 established no verified positive transfer, not a formal proof that pretraining causes harm; censored paired runs prevent full means and SDs.",
+      "track": "sequence_rules"
+    },
+    {
+      "id": "V044_CYCLE3_T1xT2_LONG_TRIPLE",
+      "issue": "No cycle-3 test exists combining held-out triples with long total lengths (T1×T2).",
+      "status": "OPEN",
+      "note": "Observed absence documented in V0.44 read-only post-hoc analysis. No new experiment authorized.",
+      "track": "sequence_rules"
+    },
+    {
+      "id": "V044_DURABLE_GATE_EXCLUDES_T2B",
+      "issue": "The durable learning gate uses T1 and T2 but ignores T2b.",
+      "status": "OPEN",
+      "note": "T2b is diagnostic only in existing V0.42 protocol; no retrospective gate revision is allowed.",
+      "track": "sequence_rules"
+    },
+    {
+      "id": "V044_CPU_TORCH_PROVENANCE",
+      "issue": "CPU model and exact torch configuration string were not logged.",
+      "status": "OPEN",
+      "note": "For a future independently authorized runner, log CPU model and exact torch configuration string. This is a record-only infrastructure lesson; no runner modification or launch is authorized.",
       "track": "sequence_rules"
     }
   ],

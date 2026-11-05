@@ -1,0 +1,154 @@
+{
+  "version": "V0.45",
+  "date": "2026-11-05",
+  "status": "PREREGISTERED_COMMITTED_BEFORE_ANY_V045_OPTIMIZER_STEP",
+  "classification": "CONFIRMATORY_FRESH_SEED",
+  "title": "T1-only durable acquisition: scratch cycle3 versus repeat or constant pretraining",
+  "prior_adjudications": {
+    "V0.41": "UNCHANGED",
+    "V0.42": "COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED",
+    "V0.44": "ACCEPTED_EXPLORATORY_POST_HOC"
+  },
+  "step0_passed": {
+    "run_id": 42028362752,
+    "gate_deliberate_failure": "failure",
+    "dependent_job": "skipped",
+    "gate_assertion": "success",
+    "artifact_fixture": "success",
+    "publisher_throwaway": "success",
+    "dry_run_branch": "mentra/v045-publisher-step0-smoke-2026-11-05",
+    "no_training": true,
+    "note": "Earlier failed smoke from torch package import corrected without changing science; second test passed."
+  },
+  "seeds": [
+    4301,
+    4302,
+    4303,
+    4304,
+    4305,
+    4306,
+    4307,
+    4308,
+    4309,
+    4310
+  ],
+  "arms": [
+    "A",
+    "B",
+    "C"
+  ],
+  "arms_defined": {
+    "A": "fresh-scratch cycle-3",
+    "B": "repeat2 pretraining to unchanged V0.41 joint T1/T2 criterion, then cycle-3",
+    "C": "constant pretraining to unchanged V0.41 joint T1/T2 criterion, then cycle-3"
+  },
+  "initial_random_offset": true,
+  "shared_within_seed": {
+    "fresh_initial_model_weights": "identical A/B/C",
+    "cycle3_training_example_stream": "identical A/B/C per seed deterministic seed*1499+1234",
+    "cycle3_offsets": "identical A/B/C per seed",
+    "preflight_stream_batches_checked": 100
+  },
+  "v041_architecture_repr": "ModelConfig(vocab_size=256, context_size=64, n_layers=2, n_heads=4, d_model=96, dropout=0.0)",
+  "optimizer": "AdamW",
+  "learning_rate": 0.0005,
+  "batch_size": 25,
+  "torch_threads": 2,
+  "pretraining": {
+    "criterion": "UNCHANGED_V0.41: first 250-grid point unrestricted T1 >= 0.95 AND unrestricted T2 >= 0.95",
+    "cap_examples": 20000,
+    "offset": true,
+    "train_total_lengths": {
+      "repeat2": "4..24",
+      "constant": "4..24"
+    },
+    "lr": 0.0005,
+    "batch_size": 25,
+    "optimizer_reset_at_cycle3": true,
+    "cost_counted_in_primary": false,
+    "censoring": "same V0.41 pretraining cap treatment; still proceed cycle3"
+  },
+  "split": "benchmarks/v0.40_heldout_symbol_sets_repaired.json",
+  "repaired_split_sha256": "2589e0daace1f3ee848f9491516e1e35a1e4ec6dfa91b64854e5f5688a2ed1e5",
+  "frozen_source_git_blob_sha1": {
+    "benchmarks/v0.40_heldout_symbol_sets_repaired.json": "3e6b715e6226e175f2dccfd8f426ee56d51d856f",
+    "benchmarks/v0.42_amended_thresholds_a3_2026-11-05.json": "6a1d7be32d4c087333bc9a6771daf198bbb88eff",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/sequence_rules_v040.py": "14271ce369981251261cf8916a6235eebf3d1e5f",
+    "mentra/forward_transfer_v041.py": "93800aa1a4623dace2b3587438c624b4f2f64636",
+    "mentra/constant_position_offset_pilot_v039.py": "077c6b4052e7b47bd1198eb8928144b6c2829df2",
+    "mentra/v045_runner.py": "eeed2625feafa5e02f3ba08c86ac29d459b9ceb9",
+    "mentra/v045_publish.py": "f189e98138cfee78203c2c644ac9bb8b7b0841a6",
+    "mentra/v045_report.py": "50ced85cffd8a312b0103dcb499fc2d099119706"
+  },
+  "cycle3_train_total_lengths_including_answer": "6..24",
+  "T1": {
+    "heldout_ordered_triples": 330,
+    "total_lengths": "7..24",
+    "n": 5940,
+    "unrestricted_full_256_token_argmax": true
+  },
+  "cap_cycle3_examples": 60000,
+  "grid_examples": 250,
+  "primary": {
+    "name": "cycle3_examples_to_T1_acquisition",
+    "unrestricted_T1_accuracy_min": 0.95,
+    "required_following_grid_points": 10,
+    "definition": "FIRST 250-grid checkpoint with unrestricted T1>=.95 and all next ten 250-grid checkpoints >=.95",
+    "stop": "acquisition checkpoint plus 10 followup points (end of qualifying 11-point streak); else at 60000",
+    "censoring": "RIGHT-CENSORED at 60000 if no qualifying 11-point window; never impute, no replacement by 60000"
+  },
+  "paired_analysis": {
+    "comparison": "B vs A and C vs A separately, 10 paired seeds",
+    "slower": "pretrained acquisition > A; if pretrained censored and A acquired, count slower",
+    "faster": "pretrained acquisition < A; if A censored and pretrained acquired, count faster",
+    "tie": "both observed and equal; excluded from sign test",
+    "both_censored": "unresolved; excluded from sign test",
+    "paired_difference": "pretrained - A only for two observed times; otherwise missing (no imputation)",
+    "ratio": "pretrained/A only if both observed; for censoring use mathematically valid interval bounds, never substitute cap",
+    "median_ratio": "median of ten ratio intervals, using fifth and sixth order values and interval bounds; point estimate only if identified",
+    "exact_two_sided_sign_test": "ties/unresolved excluded; two-sided min(1,2*sum(binomial(n,i),i=0..min(faster,slower))/2^n)",
+    "NEGATIVE_TRANSFER_CONFIRMED": "pretrained slower in >=9/10 AND median ratio >=1.5, conservatively confirmed only if interval lower bound >=1.5",
+    "POSITIVE_TRANSFER": "pretrained faster in >=9/10 AND median ratio <=0.67, conservatively confirmed only if interval upper bound <=0.67",
+    "INCONCLUSIVE": "all remaining cases; including ratio not identified with sufficient bound"
+  },
+  "sanity_band": {
+    "arm": "A",
+    "median_min_inclusive": 3000,
+    "median_max_inclusive": 6000,
+    "reference_v041_scratch_mean": 4250,
+    "reference_v042_offset_mean": 4175,
+    "outside": "FLAG and NO VERDICT until owner adjudicates",
+    "unidentified_scratch_median": "FLAG and NO VERDICT"
+  },
+  "secondary_not_gating": {
+    "T1_persistence_failures": "checkpoint dips after a passing streak, record each broken streak",
+    "T2": {
+      "seen_train_triples": "original V0.41 deterministic 24",
+      "total_lengths": "48..64",
+      "per_case_target_predicted_byte": true
+    },
+    "T2b": {
+      "seen_train_triples": "same 24 as T2",
+      "total_lengths": "25..47",
+      "per_case_target_predicted_byte": true
+    },
+    "answer_index_strata": "(total_length-1) mod 3, report by length and grouped 0,1,2",
+    "sealed_T2": "EXACT A3 24 committed triples, lengths 48..64; evaluated only once terminal, never for model selection",
+    "training_loss": "record last-batch loss at every 250-grid point",
+    "pretraining_cost": "reported as a separate count, excluded from cycle3 acquisition"
+  },
+  "infrastructure": {
+    "gated_steps": "set -euo pipefail; deliberate false|tee blocks dependent job",
+    "training_artifacts": "upload if always(); no training job git pushes",
+    "publisher": "ONE concurrency-protected job; download 30 artifacts; parse all and verify SHA256 before any result commit; sequential commits; max 5 push attempts with full stderr; git fetch remote per commit and byte-for-byte SHA256 verify",
+    "failed_seed": "rerun ONLY failed seed from scratch with same protocol, no resume from weights",
+    "result_environment": "lscpu model/full, torch.__config__.show(), num_threads, runner image, Python/torch/numpy",
+    "weights_saved": false,
+    "no_interim_scores": "never report scores before all 30 records present and hash-matched"
+  },
+  "final_report": {
+    "requirements": "10 seed table A/B/C with censoring, differences, medians, two-sided sign p; sanity band, verdict; secondary length/position, sealed T2, loss curves, pretrain costs, 30/30 hash check, environment, deviations",
+    "followup": "STOP; do not propose/launch further experiments"
+  }
+}

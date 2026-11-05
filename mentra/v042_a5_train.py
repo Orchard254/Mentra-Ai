@@ -32,9 +32,16 @@ def verify_a5_code_pins():
     assert committed_blob("benchmarks/v0.42_amended_thresholds_a5_2026-11-05.json"), "A5_NOT_COMMITTED"
     a5=json.loads(A5.read_bytes())
     assert a5["status"]=="PREREGISTERED_AND_COMMITTED_BEFORE_ANY_A5_RUN"
+    a5b_path=ROOT/"benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json"
+    assert a5b_path.exists(), "APPENDED_PUBLICATION_CORRECTION_A5B_REQUIRED"
+    assert committed_blob("benchmarks/v0.42_amended_thresholds_a5b_2026-11-05.json")
+    a5b=json.loads(a5b_path.read_bytes())
+    assert a5b["status"]=="APPENDED_BEFORE_A5_TRAINING"
+    assert a5b["scientific_changes"]=="NONE"
     for path,pin in a5["unchanged_source_blob_sha1"].items():
         assert committed_blob(path)==pin,("FROZEN_SCIENTIFIC_SOURCE_CHANGED",path)
-    for path,pin in a5["changed_file_blob_sha1"].items():
+    effective={**a5["changed_file_blob_sha1"],**a5b["superseding_publication_blob_sha1"]}
+    for path,pin in effective.items():
         assert committed_blob(path)==pin,("A5_INFRASTRUCTURE_SOURCE_CHANGED",path)
     assert a5["scientific_changes"]=="NONE"
     return a5

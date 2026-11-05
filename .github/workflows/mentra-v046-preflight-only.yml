@@ -34,9 +34,13 @@ jobs:
           git merge-base --is-ancestor 87173b7341f76dbfe82f039da81090976d7a582b HEAD
           test "$(git rev-parse HEAD:benchmarks/v0.46_preregistered_thresholds.json)" = "30745331cb19ebde0a468353e1d148bc4a9281bb"
           test "$(git rev-parse 87173b7341f76dbfe82f039da81090976d7a582b:benchmarks/v0.46_preregistered_thresholds.json)" = "30745331cb19ebde0a468353e1d148bc4a9281bb"
+          test "$(git rev-parse HEAD:benchmarks/v0.46_amendment_a2_2026-11-05.md)" = "faf5e9621502a13b84bd8736a72fc4d7fd0f5f70"
+          git merge-base --is-ancestor 83290a8818db9bcd82e0613c57dc5e832faff061 HEAD
           sha256sum benchmarks/v0.46_preregistered_thresholds.json
           python -m py_compile mentra/v046_preflight.py
           python -m mentra.v046_preflight --preflight-only 2>&1 | tee v046_preflight_full_trace.txt
+          grep -q "A2_HARD_GATE_PASS_ZERO_SCORED_DISCARDS" v046_preflight_full_trace.txt
+          grep -q "A2_N_DRY_CHECK_PASS" v046_preflight_full_trace.txt
           grep -q "V046_IN_RUNNER_PREFLIGHT_PASS_ZERO_OPTIMIZER_STEPS" v046_preflight_full_trace.txt
           grep -q "STOP_AWAIT_OWNER_REVIEW_NO_TRAINING" v046_preflight_full_trace.txt
           if grep -Eq "optimizer.step\(|V046_TRAINING_STARTED" v046_preflight_full_trace.txt; then

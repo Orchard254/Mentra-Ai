@@ -1,0 +1,7 @@
+V0.46 STRICT PREFLIGHT-ONLY LAUNCH — 2026-11-05
+Owner authorization: PREREGISTER and ZERO optimizer step in-runner PREFLIGHT only.
+Frozen protocol commit: 87173b7341f76dbfe82f039da81090976d7a582b
+Frozen protocol Git blob SHA1: 30745331cb19ebde0a468353e1d148bc4a9281bb
+Preflight runner: mentra/v046_preflight.py (no training mode)
+Workflow: .github/workflows/mentra-v046-preflight-only.yml (single job, no optimizer construction or training)
+Explicit prohibition: DO NOT RUN V0.46 TRAINING. STOP for owner review after preflight.

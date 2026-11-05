@@ -292,3 +292,11 @@ The CPU in-sample overfit sanity test passed (**4/4 complete tiny training sente
 - [ ] Continue monitoring and explicitly retaining the official checkpoint's confirmed familiar Action? performance and simple language behavior; do not claim full multi-pattern preservation from tiny historical sentinels.
 - [ ] Gate new pattern introduction on per-format fresh generalization, an independent sealed final, and preservation of older established capabilities. Only then move to action/role composition, patient, voice, negation and eventual question generation.
 - [ ] Keep model size, source checkpoints, infrastructure and release weights unchanged unless clear, reproducible evidence supports a change.
+
+## 2026-11-05 — V0.42 adjudicated; active V0.43 read-only
+
+- V0.42 status: **COMPLETED_WITH_DEVIATION; PROVISIONAL / NOT CERTIFIED**. Retain the unmodified a3 label `OFFSET_HELPS` (6 offset-only durable) and overall label `CYCLE3_NOT_RELIABLY_LEARNED_UNDER_THIS_SETUP` (6/10 offset and 0/10 no-offset durable). No relabeling or retroactive tolerance.
+- Control 4201 had scientific numeric differences beyond wall-clock. A shell pipeline masked the failed control assertion; dependent training proceeded despite the STOP condition. Fully published JSONs do not resolve this deviation.
+- **Next: V0.43 read-only analysis of existing 20 records**, no training, reruns, workflow launches, protocol changes or model weights.
+- Future infrastructure lessons only: `set -o pipefail` on all gated shell steps, separate control prerequisite job with `needs` and `if: success()`; preregister any outcome-level control with first-pass index, durable flag and terminal T2 tolerance. Hosted runners were not bit-exact on control.
+- **Transfer remains BLOCKED**, as do replay/successor/T3. The official V0.3 release remains unchanged.

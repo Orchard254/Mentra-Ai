@@ -1,0 +1,40 @@
+{
+  "amendment_id": "mentra-v0.42-a5-publication-correction-b",
+  "date": "2026-11-05",
+  "status": "APPENDED_BEFORE_A5_TRAINING",
+  "parent": "benchmarks/v0.42_amended_thresholds_a5_2026-11-05.json",
+  "append_only": true,
+  "scientific_changes": "NONE",
+  "precedence": "base -> a1 -> a2 -> a3 -> a4 -> a5 -> a5b publication-only correction",
+  "trigger": "First no-training publisher smoke workflow 41998386085 falsely concluded success because tee pipeline masked Python exit; real publisher failed while fetching original GitHub Actions job-log redirect with HTTP 401. No training launched and no smoke-branch data published.",
+  "forensic_error": "RuntimeError: JOB_LOG_READBACK_UNAVAILABLE 4201: HTTP Error 401: Server failed to authenticate the request. Please refer to the information in the www-authenticate header.",
+  "correction": {
+    "no_scientific_code_edit": true,
+    "stage_workflow": "Preserve exact tee-captured training subprocess stdout a5_seed{seed}.log in each seed artifact alongside two JSON files and SHA manifest. Propagate actual Python exit with PIPESTATUS despite tee, then upload artifacts with if:always().",
+    "publisher": "Independently verify each artifact JSON SHA against a5_seed{seed}.log's LOCAL_MINIFIED_JSON lines and manifest. For original seed 4201 dry-run, use independently previously captured and committed original GitHub log SHA references in immutable a5 (original job 127111270489). Keep Git stdout/stderr full and SHA256 remote readback.",
+    "smoke_workflow": "set -o pipefail so Python failure cannot produce misleading workflow success; use clean throwaway branch mentra/a5-publisher-smoke-b-2026-11-05",
+    "reasons_log_auth": "Inside GitHub Actions the redirected original job-log endpoint returned HTTP 401; this was not a scientific integrity failure.",
+    "no_change_to_training": "Imports and invokes the exact pre-existing a4.run_seed() and a3 one_run(); retains all frozen source hashes."
+  },
+  "superseding_publication_blob_sha1": {
+    "mentra/v042_a5_train.py": "fe7d6ccbc83fed21a20cfe2099a458fc7df3f57b",
+    "mentra/v042_a5_publish.py": "ba781a56a0ebb36e9b65c27bdc88615a122519df",
+    ".github/workflows/mentra-v042-a5-publisher-smoke.yml": "b135fcc9992e8a7741297892eb487bff0fa4308b",
+    ".github/workflows/mentra-v042-a5-recovery.yml": "6f9a894093552361fb5d52137921091b9e42394a"
+  },
+  "unchanged_compared_to_a5": [
+    "mentra/v042_runner.py",
+    "mentra/v042_a4_runner.py",
+    "mentra/model.py",
+    "mentra/sequence_rules_v040.py",
+    "mentra/forward_transfer_v041.py",
+    "mentra/constant_position_offset_pilot_v039.py",
+    "benchmarks/v0.40_heldout_symbol_sets_repaired.json",
+    "benchmarks/v0.42_preregistered_thresholds.json",
+    "benchmarks/v0.42_amended_thresholds_2026-11-05.json",
+    "benchmarks/v0.42_amended_thresholds_a2_2026-11-05.json",
+    "benchmarks/v0.42_amended_thresholds_a3_2026-11-05.json",
+    "benchmarks/v0.42_amended_thresholds_a4_2026-11-05.json"
+  ],
+  "launch_gate": "Only once new smoke test exits code 0, logs A5_PUBLISHER_DRY_RUN_PASSED, and two remote files outside benchmarks match original 4201 SHA256."
+}

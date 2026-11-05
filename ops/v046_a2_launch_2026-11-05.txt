@@ -6,3 +6,5 @@ A2 committed BEFORE any training: 83290a8818db9bcd82e0613c57dc5e832faff061 / blo
 Accepted preflight GH run 42087870060: 1563012 unique-answer scored prefixes, 0 discarded, 3 seeds x 200 M/N batches exact metadata match, no optimizers.
 This push triggers an independently repeatable ZERO-STEP audit -> A-only calibration seeds 4490-4499 -> 10-record SHA/median/censor stop-or-proceed gate -> conditional 4401-4410 A/M/N/A_idx3 -> single serial SHA publisher -> STOP.
 Do not run main if calibration censored or median > 20000. Do not release partial scores.
+
+RETRY trigger 2026-11-05: diagnostic-only short-prefix generation fixed at commit 1d63a9bdd930f6b6d05743200288caeb6b89885e; preflight smoke at c0b4810592038106dafb5e5aebbba8ef05c6cafa. Previous calibration attempted training but failed before any valid records due diagnostic assertion. Original prereg, a1, a2, masks and learning parameters remain unchanged; repeat all calibration seeds cleanly.

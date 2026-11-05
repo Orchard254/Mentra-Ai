@@ -48,6 +48,13 @@ jobs:
           cycle=prepare_cycle_cells(legacy)
           pre=prepare_pretrain_cells(make_splits())
           assert len(cycle["T1"])==18 and sorted(pre)==[2,4,5]
+          from mentra.v046_runner import terminal_period_cases
+          from mentra.forward_transfer_v041 import new_model
+          model=new_model(4490)
+          short=terminal_period_cases(model,legacy["heldout_cycle3"][:2],3,range(4,7))
+          long=terminal_period_cases(model,legacy["heldout_cycle3"][:2],3,range(7,9))
+          assert len(short)==6 and len(long)==4
+          print("V046_A2_SHORT_DIAGNOSTIC_GENERATOR_SMOKE_PASS")
           print("V046_A2_RUNNER_IMPORT_AND_READ_ONLY_EVAL_CELLS_VALID")
           PY
       - name: Strict exhaustive audit and matching; fail closed

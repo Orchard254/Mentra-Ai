@@ -154,7 +154,7 @@ def main():
     if args.mode == "dryrun":
         print("V045_INFRA_PUBLISHER_DRY_RUN_PASSED", flush=True)
     else:
-        from .v045_report import make_report
+        from v045_report import make_report
         outputs = make_report(ROOT, all_checked, args.protocol_sha256)
         for path, raw in outputs.items():
             commit_bytes(args.branch, path, raw, "V0.45 final complete confirmatory report")

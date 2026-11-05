@@ -18,7 +18,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: mentra/a5-publisher-smoke-2026-11-05
+          ref: mentra/a5-publisher-smoke-b-2026-11-05
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
@@ -26,7 +26,7 @@ jobs:
       - name: Verify source module compiles and is on throwaway branch
         run: |
           python -m py_compile mentra/v042_a5_publish.py
-          test "$(git branch --show-current)" = "mentra/a5-publisher-smoke-2026-11-05"
+          test "$(git branch --show-current)" = "mentra/a5-publisher-smoke-b-2026-11-05"
       - name: Download ORIGINAL verified seed 4201 artifacts from run 41987322416
         env:
           GH_TOKEN: ${{ github.token }}
@@ -40,10 +40,11 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
+          set -o pipefail
           python mentra/v042_a5_publish.py \
             --dry-run \
             --source "${RUNNER_TEMP}/a5-control-source" \
-            --branch mentra/a5-publisher-smoke-2026-11-05 \
+            --branch mentra/a5-publisher-smoke-b-2026-11-05 \
             2>&1 | tee a5_publisher_smoke_trace.txt
       - name: Preserve smoke test trace even when publisher fails
         if: always()

@@ -1,0 +1,5 @@
+V0.45 CONFIRMATORY LAUNCH AUTHORIZED BY OWNER ON 2026-11-05.
+Pre-registration commit: 1c8e1c155a57acc1708eba2e3e70b0a208f4bed5
+Pinned protocol SHA256: 4cd38b1365d14e68cd20c946ac74bd31ef18425f5bfe18cd0971d557ed5037b5
+Step0 verified: 42028362752 (failed pipe control; skipped dependent; successful throwaway publisher remote verification).
+Fresh seeds 4301-4310 x arms A B C only. No score reports before 30/30 hash-verified records. No successor experiments.

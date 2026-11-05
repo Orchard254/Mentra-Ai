@@ -1,0 +1,112 @@
+name: Mentra V0.42 a4 - ten paired CPU seed jobs
+on:
+  push:
+    paths:
+      - .github/workflows/mentra-v042-a4-train.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mentra-v042-a4-training-only
+  cancel-in-progress: false
+
+jobs:
+  strict-preflight:
+    name: Final preoptimizer gate (no training)
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install unchanged CPU model dependencies
+        run: |
+          python -m pip install "numpy>=1.26,<3"
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify code parses
+        run: |
+          python -m py_compile mentra/v042_a4_runner.py mentra/v042_a4_summary.py mentra/v042_a4_verify_json.py
+      - name: Parse every new benchmark JSON, except exact owner quarantine
+        run: python mentra/v042_a4_verify_json.py --strict
+      - name: Recompute repaired split, sealed T2, paired streams, gradients and memorizer
+        run: python -m mentra.v042_a4_runner --preflight-only | tee v042_a4_workflow_preflight.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v042-a4-final-preflight
+          path: v042_a4_workflow_preflight.txt
+          if-no-files-found: error
+
+  paired-seed:
+    name: Seed ${{ matrix.seed }} (offset and no-offset)
+    needs: strict-preflight
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        seed: [4201, 4202, 4203, 4204, 4205, 4206, 4207, 4208, 4209, 4210]
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install unchanged CPU model dependencies
+        run: |
+          python -m pip install "numpy>=1.26,<3"
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - name: Strict read-only JSON integrity gate
+        run: python mentra/v042_a4_verify_json.py --strict
+      - name: Recheck complete preoptimizer preflight, then exactly one seed's two arms
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python -m mentra.v042_a4_runner --seed "${{ matrix.seed }}"
+      - name: Archive offset arm JSON as GitHub Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v042-seed${{ matrix.seed }}-A_offset
+          path: benchmarks/v0.42_runs/seed${{ matrix.seed }}_A_offset.json
+          if-no-files-found: error
+      - name: Archive no-offset arm JSON as GitHub Actions artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v042-seed${{ matrix.seed }}-D_no_offset
+          path: benchmarks/v0.42_runs/seed${{ matrix.seed }}_D_no_offset.json
+          if-no-files-found: error
+
+  report:
+    name: Aggregate all 20 verified records and STOP
+    needs: paired-seed
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Read all per-seed result commits from remote main
+        run: |
+          git fetch origin main
+          git checkout --detach origin/main
+      - name: Parse all current non-quarantined JSON
+        run: python mentra/v042_a4_verify_json.py --strict
+      - name: Aggregate 20 runs, commit one-line summary and SHA-verify GitHub readback
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          MENTRA_V042_PUBLISH_SUMMARY: "1"
+        run: python mentra/v042_a4_summary.py
+      - name: Upload final V0.42 a4 report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: v042-a4-final-summary
+          path: benchmarks/v0.42_runs/v0.42_a4_final_summary.json
+          if-no-files-found: error

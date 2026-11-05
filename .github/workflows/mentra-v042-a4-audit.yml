@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Sweep every benchmark JSON without training
-        run: python -m mentra.v042_a4_integrity
+        run: python mentra/v042_a4_integrity.py
       - name: Commit immutable integrity report
         run: |
           git config user.name "mentra-a4-audit"

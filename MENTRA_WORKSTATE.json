@@ -332,7 +332,7 @@
     },
     "foundation_v1": {
       "label": "Continual learning and falling marginal cost — new foundation",
-      "status": "RUNTIME_SELFTEST_BLOCKED_AT_RUNNER_BEFORE_FIRST_STEP",
+      "status": "A1_COMMITTED_LOCAL_PREFLIGHT_PASS_CI_RUNTIME_BLOCKED",
       "primary_chain": [
         "S01",
         "S02",
@@ -354,17 +354,45 @@
       "weights_saved": false,
       "source_static_checks_passed": 23,
       "source_static_checks_total": 23,
-      "committed_unit_test_count": 14,
+      "committed_unit_test_count": 22,
       "python_selftests_executed": false,
       "forgetting_injection_runtime_verified": false,
       "workflow_runs": [
         42179952542,
         42180916901,
-        42180920752
+        42180920752,
+        42183434915,
+        42183590928
       ],
-      "runner_failure": "fail-closed-gate: failure, 0 steps; selftest: skipped, 0 steps; logs retrieval HTTP 404 BlobNotFound",
+      "runner_failure": "fail-closed-gate failure steps=[]; downstream selftest skipped steps=[]; log download 404 BlobNotFound; cause unknown",
       "baseline_approved": false,
-      "stopped_for_owner_review": true
+      "stopped_for_owner_review": true,
+      "amendment": "docs/foundation_v1/AMENDMENT_a1_2026-11-06.md",
+      "amendment_json": "benchmarks/foundation_v1_amendment_a1.json",
+      "a1_first_commit": "06a725bec490a48993b8a4e27afb3c416d753008",
+      "reviewer_summary": "docs/foundation_v1/REVIEWER_SUMMARY.md",
+      "local_ambiguity_audit": {
+        "pairs": 45,
+        "enumerated_pair_level_starts": 6840900,
+        "compatible_jointly_scored_prefixes": 1752,
+        "contradictory_jointly_scored_targets": 0,
+        "cue_supported_weaker_evidence": true,
+        "source_identical_repo_execution": false
+      },
+      "static_checks_inventory": "docs/foundation_v1/STATIC_CHECKS_23.md",
+      "original_14_local_mirror_passed": true,
+      "forgetting_injection_local_mirror_verified": true,
+      "actionlint_verified": false,
+      "understanding_probes_completed": false,
+      "zero_old_data_rehearsal_claim_verified": false,
+      "five_arms_prepared_not_trained": [
+        "naive",
+        "gap_only",
+        "frozen_base_adapter",
+        "importance_regularized",
+        "replay_reference"
+      ],
+      "zero_optimizer_runs": true
     }
   },
   "official_release": {
@@ -387,15 +415,16 @@
   "next_task": {
     "version": "FOUNDATION_V1",
     "track": "foundation_v1",
-    "type": "PREREGISTER_HARNESS_SELFTEST_ONLY",
-    "status": "HARNESS_SOURCE_COMMITTED_RUNTIME_SELFTEST_BLOCKED_NO_ACTIONS_STEPS",
+    "type": "A1_RUNTIME_AND_UNDERSTANDING_PREFLIGHT_REVIEW_ONLY",
+    "status": "A1_COMMITTED_RUNTIME_SOURCE_NOT_CERTIFIED_NO_TRAINING",
     "training_authorized": false,
     "optimizer_steps_authorized": 0,
     "baseline_authorized": false,
-    "stop_after": "HARNESS_SELFTEST_AND_OWNER_REVIEW",
+    "stop_after": "A_B_C_COMMITTED_REVIEWER_SUMMARY",
     "protocol": "benchmarks/foundation_v1_thresholds.json",
     "replaces_next_job": "V0.47",
-    "note": "Foundation V1 threshold prereg commit cb163cea953b2a1601ab9925d77c00a3009891b4. Harness + 14 tests committed. Static source contract checks 23/23 pass; GitHub Actions runs 42179952542, 42180916901 and 42180920752 all fail before any job steps, selftest skipped; logs endpoint returns BlobNotFound. NO Python self-test run evidence, NO baseline, no optimizer steps or weights. STOP awaiting CI/runtime self-test and owner approval."
+    "note": "A1 committed before execution. Local 45-pair exhaustive rule audit 0 contradictory scored targets, cue-assisted weaker evidence. Original 14 tests passed against reconstructed local mirror only; GitHub Actions (original 3 and reruns) failed before steps. actionlint/check annotations unavailable. Four understanding probes and shortcut control incomplete; baseline explicitly hard-blocked. No training or weights. See docs/foundation_v1/REVIEWER_SUMMARY.md.",
+    "amendment": "benchmarks/foundation_v1_amendment_a1.json"
   },
   "open_issues": [
     {

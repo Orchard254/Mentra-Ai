@@ -45,7 +45,7 @@ def protocol() -> dict:
     assert obj["data"]["long_T2_payload_total"] == [48, 63]
     assert obj["mastery"]["max_examples_per_skill"] % obj["mastery"]["evaluation_every_examples"] == 0
     assert obj["mastery"]["evaluation_every_examples"] % obj["model"]["batch_size"] == 0
-    return obj
+    return apply_amendment_a1(obj)
 
 
 @dataclass(frozen=True)
@@ -477,3 +477,213 @@ def run_naive_baseline(seed: int, owner_approval: str | None = None,
             "protocol_sha256":expected_protocol_sha256, "records":records,
             "terminal_sealed_primary":sealed,"environment":resource_environment(),
             "weights_saved":False}
+
+
+# Foundation V1 amendment a1: forward-looking contract and fail-closed API.
+# The previous code and its tests retain their historical signatures.
+AMENDMENT_A1_PATH = ROOT / "benchmarks" / "foundation_v1_amendment_a1.json"
+ARM_NAMES = ("naive", "gap_only", "frozen_base_adapter",
+             "importance_regularized", "replay_reference")
+
+
+def apply_amendment_a1(base: dict) -> dict:
+    """Load the committed *separate* a1 contract; never mutate frozen base JSON."""
+    from copy import deepcopy
+    amendment = json.loads(AMENDMENT_A1_PATH.read_text(encoding="utf-8"))
+    if (amendment.get("version") != "FOUNDATION_V1_A1"
+            or amendment.get("skill_count") != 10
+            or [x["id"] for x in amendment["arms"]] != list(ARM_NAMES)):
+        raise AssertionError("AMENDMENT_A1_CONTRACT_INVALID")
+    spec = deepcopy(base)
+    spec["a1"] = amendment
+    spec["breakthrough"]["maximum_marginal_examples_ratio_to_scratch"] = .80
+    spec["breakthrough"]["maximum_marginal_steps_ratio_to_scratch"] = .80
+    spec["breakthrough"]["maximum_marginal_wall_seconds_ratio_to_scratch"] = None
+    spec["breakthrough"]["maximum_marginal_trainable_slots_ratio_to_scratch"] = None
+    spec["breakthrough"]["maximum_cumulative_examples_ratio_to_sum_of_scratch"] = .80
+    spec["breakthrough"]["maximum_cumulative_steps_ratio_to_sum_of_scratch"] = .80
+    spec["breakthrough"]["maximum_cumulative_wall_seconds_ratio_to_sum_of_scratch"] = None
+    spec["breakthrough"]["maximum_cumulative_parameter_update_events_ratio_to_sum_of_scratch"] = None
+    spec["breakthrough"]["all_four_dimensions_must_pass_within_same_paired_seed"] = False
+    spec["breakthrough"]["both_cost_dimensions_jointly_required"] = True
+    spec["breakthrough"]["rehearsal_old_examples_must_be_zero"] = True
+    spec["breakthrough"]["real_text_bridge_required_for_mentra_claim"] = True
+    return spec
+
+
+def prepare_arm(arm: str, *, old_training_examples: int = 0,
+                confidence_threshold: float | None = None,
+                adapter_parameter_slots: int | None = None,
+                importance_source: str | None = None) -> dict:
+    """Validate the five planned arms WITHOUT building a model or an optimizer.
+
+    This is an arm planning boundary, not permission or a completed trainer.
+    Implementations of non-naive arms remain blocked pending separate owner approval.
+    """
+    spec = protocol()["a1"]
+    info = next((x for x in spec["arms"] if x["id"] == arm), None)
+    if info is None:
+        raise ValueError("UNKNOWN_FOUNDATION_ARM")
+    if not isinstance(old_training_examples, int) or old_training_examples < 0:
+        raise ValueError("INVALID_REHEARSAL_COUNT")
+    if arm != "replay_reference" and old_training_examples != 0:
+        raise ValueError("ZERO_REHEARSAL_VIOLATION")
+    if arm == "gap_only":
+        if confidence_threshold is None or not 0 <= confidence_threshold <= 1:
+            raise ValueError("GAP_CONFIDENCE_THRESHOLD_REQUIRED")
+    if arm == "frozen_base_adapter":
+        if adapter_parameter_slots is None or adapter_parameter_slots <= 0:
+            raise ValueError("ADAPTER_CAPACITY_NOT_DECLARED")
+    if arm == "importance_regularized":
+        if not importance_source or importance_source == "old_data_rehearsal":
+            raise ValueError("FROZEN_IMPORTANCE_SOURCE_REQUIRED")
+    return {
+        "arm": arm, "uses_old_data_for_training": old_training_examples != 0,
+        "old_training_examples": old_training_examples,
+        "breakthrough_candidate": bool(info["candidate"]),
+        "base_frozen": bool(info["base_frozen"]),
+        "requires_future_authorization": True,
+        "optimizer_steps": 0, "weights_saved": False,
+        "confidence_threshold": confidence_threshold,
+        "adapter_parameter_slots": adapter_parameter_slots,
+        "importance_source": importance_source,
+        "status": "PREPARED_NOT_TRAINED",
+    }
+
+
+def choose_gap_examples(candidates: list[dict], confidence_threshold: float) -> dict:
+    """Frozen pre-update predictions only. Dedupe; select only wrong/uncertain.
+
+    Candidate dict fields: id, correct (bool), confidence (0..1); no old examples.
+    The screening denominator is reported independently of optimizer examples.
+    """
+    if not 0 <= confidence_threshold <= 1:
+        raise ValueError("GAP_CONFIDENCE_THRESHOLD_INVALID")
+    seen = set()
+    selected = []
+    duplicates = 0
+    for row in candidates:
+        if row.get("old_skill", False):
+            raise AssertionError("ZERO_REHEARSAL_VIOLATION")
+        key = row["id"]
+        if key in seen:
+            duplicates += 1
+            continue
+        seen.add(key)
+        conf = float(row["confidence"])
+        if not 0 <= conf <= 1:
+            raise ValueError("INVALID_CONFIDENCE")
+        if not bool(row["correct"]) or conf < confidence_threshold:
+            selected.append(row)
+    screened = len(seen)
+    return {
+        "selected_ids": [r["id"] for r in selected],
+        "selected_wrong_or_uncertain": len(selected),
+        "screened_distinct_new_skill_candidates": screened,
+        "duplicate_candidate_ids": duplicates,
+        "gap_fill_efficiency": (len(selected) / screened if screened else None),
+        "optimizer_samples": len(selected),
+        "selection_inference_calls": len(candidates),
+        "status": ("GAPS_SELECTED" if selected else "NO_GAPS_STOP"),
+    }
+
+
+def retained_or_fail(original: dict, retest: dict, spec: dict) -> dict:
+    """Mandatory fail-closed retention gate, including injectable negative control."""
+    result = retention_check(original, retest, spec)
+    if not result["retained"]:
+        raise AssertionError("RETENTION_GATE_FAILED_FORGETTING_DETECTED")
+    return result
+
+
+def confirm_zero_overlap_by_start_keys(skill: dict) -> dict:
+    """Exact full encoded sequence separation follows from disjoint initial tuples.
+
+    Every complete sequence starts with ~cue followed by its first p symbols;
+    distinct train and heldout initial tuples imply no exact sequence overlap.
+    For recurrence p=2, the full initial pair is held out in both orders.
+    This is not proof of unseen internal transitions or semantic understanding.
+    """
+    split = split_for(skill)
+    assert not set(split.train).intersection(split.heldout_all), "TRAIN_TEST_START_OVERLAP"
+    assert not set(split.selection).intersection(split.sealed), "SEALED_SELECTION_OVERLAP"
+    return {"exact_full_sequence_overlap": 0,
+            "proof": "distinct full initial start tuple under fixed two-byte cue",
+            "unseen_internal_transitions_certified": False}
+
+
+def full_mastery_gate(t1: dict, t2: dict, spec: dict,
+                      probes: dict | None,
+                      shortcut_results: dict | None,
+                      exact_train_test_overlap: int | None) -> dict:
+    """Scientific mastery requires four genuine generalization probes and controls.
+
+    No probe data is fabricated. Missing probes cause NOT_CERTIFIED, not a pass.
+    The existing passes_mastery() is the *numerical* sub-gate only.
+    """
+    if not passes_mastery(t1, t2, spec):
+        return {"pass": False, "label": "NUMERIC_MASTERY_NOT_MET"}
+    if exact_train_test_overlap is None or exact_train_test_overlap != 0:
+        return {"pass": False, "label": "ZERO_EXACT_SEQUENCE_OVERLAP_NOT_VERIFIED"}
+    required = spec["a1"]["understanding"]["probes"]
+    if (probes is None or shortcut_results is None
+            or any(name not in probes for name in required)):
+        return {"pass": False, "label": "UNDERSTANDING_PROBES_MISSING"}
+    for name in required:
+        result = probes[name]
+        if (not result.get("valid", False)
+                or result.get("n", 0) < 1
+                or result.get("accuracy", 0) < .95
+                or not result.get("by_length")
+                or any(x.get("accuracy", 0) < .90
+                       for x in result["by_length"].values())):
+            return {"pass": False, "label": "UNDERSTANDING_PROBE_FAILED",
+                    "probe": name}
+        shortcut = shortcut_results.get(name, {})
+        if not shortcut or not shortcut.get("fixed_lookback") or not shortcut.get("lookup"):
+            return {"pass": False, "label": "SHORTCUT_CONTROL_MISSING",
+                    "probe": name}
+        for shortcut_name in ("fixed_lookback", "lookup"):
+            sc = shortcut[shortcut_name]
+            if (sc.get("accuracy", 0) >= .95
+                    and sc.get("by_length")
+                    and all(x.get("accuracy", 0) >= .90
+                            for x in sc["by_length"].values())):
+                return {"pass": False,
+                        "label": "UNDERSTANDING_NOT_CERTIFIABLE_SHORTCUT_PASSES",
+                        "probe": name, "shortcut": shortcut_name}
+    return {"pass": True, "label": "RULE_LEVEL_UNDERSTANDING_PROBES_PASS"}
+
+
+def scientific_cost_gate(candidate: dict, scratch: dict) -> dict:
+    """Only examples and actual optimizer steps gate a1; 0.50 is a label."""
+    ratio = cost_ratio(candidate, scratch)
+    if ratio["status"] != "OBSERVED_BOTH_MASTERED":
+        return {"pass": False, "label": "INCONCLUSIVE_CENSORED", **ratio}
+    ex = ratio["ratios"]["examples_seen"]
+    st = ratio["ratios"]["optimizer_steps"]
+    if ex is None or st is None:
+        return {"pass": False, "label": "COST_RATIO_UNDEFINED", **ratio}
+    ok = ex <= .80 and st <= .80
+    strong = ex <= .50 and st <= .50
+    return {"pass": bool(ok),
+            "label": ("STRONG_COST_WIN" if ok and strong else
+                      "COST_GATE_PASS" if ok else "COST_GATE_FAIL"),
+            "examples_ratio": ex, "optimizer_steps_ratio": st,
+            "strong_non_gating": bool(strong),
+            "reported_only": {k: ratio["ratios"][k]
+                              for k in ("trainable_parameters_touched",
+                                        "parameter_update_events",
+                                        "wall_seconds", "cpu_seconds")}}
+
+
+def rehearsal_need(required_old_examples_to_retain: int | None) -> dict:
+    """Report an actual observed value only; no invented minimum."""
+    if required_old_examples_to_retain is None:
+        return {"verified": False, "breakthrough_eligible": False,
+                "rehearsal_needed": None}
+    if required_old_examples_to_retain < 0:
+        raise ValueError("NEGATIVE_REHEARSAL_COUNT")
+    return {"verified": True,
+            "breakthrough_eligible": required_old_examples_to_retain == 0,
+            "rehearsal_needed": required_old_examples_to_retain}

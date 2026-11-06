@@ -1,0 +1,123 @@
+{
+  "version": "FOUNDATION_V1_A1",
+  "date": "2026-11-06",
+  "supersedes_conflicting_prospective_thresholds_only": true,
+  "base_protocol": "benchmarks/foundation_v1_thresholds.json",
+  "training_authorized": false,
+  "skill_count": 10,
+  "primary_skill_ids": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05"
+  ],
+  "minimum_rule_families": 2,
+  "ambiguity": {
+    "all_pairs_required": 45,
+    "positions": "all joint scored lengths max(min_prefix_i,min_prefix_j)..62",
+    "uncued_contradictions_allowed": 0,
+    "cue_supported_label": "CUE_SUPPORTED_WEAKER_EVIDENCE",
+    "if_conflicts_without_safe_cue": "STOP_RETENTION_IMPOSSIBLE"
+  },
+  "understanding": {
+    "required": true,
+    "probes": [
+      "unseen_symbols_for_skill",
+      "extrapolated_lengths",
+      "absolute_position_shift",
+      "unseen_compositions_of_known_rules"
+    ],
+    "min_aggregate_accuracy": 0.95,
+    "min_each_length_accuracy": 0.9,
+    "shortcut_controls": [
+      "fixed_lookback",
+      "lookup"
+    ],
+    "shortcut_pass_label": "UNDERSTANDING_NOT_CERTIFIABLE_SHORTCUT_PASSES",
+    "zero_exact_sequence_overlap": true,
+    "missing_probe_is_fail": true
+  },
+  "costs": {
+    "gating": [
+      "examples_seen",
+      "optimizer_steps"
+    ],
+    "marginal_max_ratio": 0.8,
+    "cumulative_max_ratio": 0.8,
+    "strong_non_gating_ratio": 0.5,
+    "reported_only": [
+      "trainable_parameters_touched",
+      "parameter_update_events",
+      "wall_seconds",
+      "cpu_seconds",
+      "method_storage_bytes"
+    ],
+    "pretraining_in_cumulative": true,
+    "min_joint_passing_fresh_seeds": 8,
+    "total_fresh_seeds": 10,
+    "never_impute_censored": true
+  },
+  "retention": {
+    "zero_old_training_examples": true,
+    "rehearsal_need_must_equal": 0,
+    "measurement_old_skill_retests_allowed": true,
+    "per_skill_T1_floor": 0.95,
+    "per_skill_T2_floor": 0.95,
+    "per_length_floor": 0.9,
+    "max_absolute_drop": 0.02
+  },
+  "gap_only": {
+    "must_train_only_wrong_or_uncertain": true,
+    "confidence_threshold_predeclare": true,
+    "selection_screening_overhead_reported": true,
+    "deduplicate": true,
+    "efficiency_numerator": "selected_new_skill_examples_wrong_or_uncertain",
+    "efficiency_denominator": "all_new_skill_examples_presented_for_training"
+  },
+  "arms": [
+    {
+      "id": "naive",
+      "candidate": true,
+      "rehearsal": false,
+      "base_frozen": false
+    },
+    {
+      "id": "gap_only",
+      "candidate": true,
+      "rehearsal": false,
+      "base_frozen": false
+    },
+    {
+      "id": "frozen_base_adapter",
+      "candidate": true,
+      "rehearsal": false,
+      "base_frozen": true
+    },
+    {
+      "id": "importance_regularized",
+      "candidate": true,
+      "rehearsal": false,
+      "base_frozen": false
+    },
+    {
+      "id": "replay_reference",
+      "candidate": false,
+      "rehearsal": true,
+      "base_frozen": false
+    }
+  ],
+  "bridge": {
+    "required_before_mentra_claim": true,
+    "id": "REAL_TEXT_BRIDGE",
+    "label_before_pass": "RULE_LEVEL_ONLY"
+  },
+  "month2": {
+    "if_no_zero_rehearsal_mechanism_beats_scratch_on_retention_and_both_costs": "ARCHITECTURE_REVIEW_TRIGGERED"
+  },
+  "risks": [
+    "254592_parameter_capacity",
+    "scale_revalidation_two_to_three_sizes",
+    "cue_is_oracle_skill_routing"
+  ]
+}

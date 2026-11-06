@@ -44,3 +44,6 @@ If by month 2 no zero-rehearsal mechanism beats scratch jointly on **retention a
 
 ## Infrastructure and safety locks
 Preserve: pipefail in every gated shell step with deliberate failure detection; independent prerequisite jobs with `needs`/`if: success()`; artifacts with `if: always()`; training jobs never push; single concurrency-limited publisher with parsed SHA-256 verification before and after fetch-back, bounded retry and full stderr; full CPU/lscpu/Python/torch/numpy/runner/torch.__config__ provenance; preregistered outcome-level controls; no weights saved, historical checkpoints untouched, exact sign tests and never impute censored values. No old decision or existing protocol is retroactively rewritten. **STOP after A, B, C; baseline and all training remain unauthorized.**
+
+## a1 dated erratum — 2026-11-06 (append-only; examples only)
+The S04 illustrative row above contains a transcription error. The operative law `(a-b) mod 12` is unchanged. For seed `bc` (indices 1,2), the correct sequence starts `bcld`: 1,2,11,3. Disregard the erroneous illustrative string `blj` and the associated incorrect indices. Executable generation always uses the formula, not the illustration.

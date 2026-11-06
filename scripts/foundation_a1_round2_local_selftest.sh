@@ -16,7 +16,7 @@ if [[ "$(git rev-parse HEAD)" != "$1" ]]; then
   exit 2
 fi
 echo "ZERO_OPTIMIZER_NO_BASELINE"
-for f in test_foundation_harness.py test_foundation_a1.py test_foundation_a1_round2.py; do
+for f in test_foundation_harness.py test_foundation_a1.py test_foundation_a1_round2.py test_foundation_a2_round3.py; do
   echo "git rev-parse HEAD: $(git rev-parse HEAD)"
   echo "RUN: python -m unittest discover -s tests -p $f -v"
   python -m unittest discover -s tests -p "$f" -v

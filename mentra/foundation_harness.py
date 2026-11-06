@@ -267,12 +267,18 @@ def sum_costs(phases: list[dict], prior_pretraining: dict | None = None) -> dict
 
 
 def cost_ratio(value: dict, scratch: dict) -> dict:
-    """Do not impute censored acquisition points; no ratio from two unknown crossings."""
+    """Observed cost ratios; acquisition ratios are REPORT-ONLY, never gates."""
     keys = ("examples_seen", "optimizer_steps", "trainable_parameters_touched",
             "parameter_update_events", "wall_seconds", "cpu_seconds")
     if value["right_censored"] or scratch["right_censored"]:
         return {"status": "INCONCLUSIVE_CENSORED", "ratios": None}
     ratios = {key: value[key] / scratch[key] if scratch[key] > 0 else None for key in keys}
+    for key in ("acquisition_examples", "acquisition_steps"):
+        numerator, denominator = value.get(key), scratch.get(key)
+        ratios[key] = (numerator / denominator
+                       if isinstance(numerator, (int, float)) and
+                       isinstance(denominator, (int, float)) and denominator > 0
+                       else None)
     return {"status": "OBSERVED_BOTH_MASTERED", "ratios": ratios}
 
 
@@ -399,7 +405,9 @@ def train_skill(model, seed: int, skill: dict, spec: dict) -> dict:
     return {
         "skill":skill["id"], "seed":seed,
         "right_censored":not observed, "durable":observed,
-        "acquisition_examples":acquired, "examples_seen":examples,
+        "acquisition_examples":acquired,
+        "acquisition_steps": (acquired // spec["model"]["batch_size"] if acquired is not None else None),
+        "examples_seen":examples,
         "optimizer_steps":updates, "trainable_parameters_touched":touched,
         "parameter_update_events":touched * updates,
         "wall_seconds":time.perf_counter() - started_wall,
@@ -595,6 +603,7 @@ def choose_gap_examples(candidates: list[dict], confidence_threshold: float) -> 
         "screened_distinct_new_skill_candidates": screened,
         "duplicate_candidate_ids": duplicates,
         "gap_fill_efficiency": (len(selected) / screened if screened else None),
+        "needed_screen_share": (len(selected) / screened if screened else None),
         "optimizer_samples": len(selected),
         "selection_inference_calls": len(candidates),
         "status": ("GAPS_SELECTED" if selected else "NO_GAPS_STOP"),
@@ -668,26 +677,128 @@ def full_mastery_gate(t1: dict, t2: dict, spec: dict,
     return {"pass": True, "label": "RULE_LEVEL_UNDERSTANDING_PROBES_PASS"}
 
 
-def scientific_cost_gate(candidate: dict, scratch: dict) -> dict:
-    """Only examples and actual optimizer steps gate a1; 0.50 is a label."""
+def scientific_cost_gate(candidate: dict, scratch: dict,
+                         spec: dict | None = None) -> dict:
+    """Keep the a1 0.80 examples/steps gate; classify censoring without imputation.
+
+    The bounded scratch-censored exception applies to a single skill's 60k cap,
+    not to a five-skill cumulative ratio. Nothing in this helper trains a model.
+    """
+    if spec is None:
+        spec = protocol()
+    candidate_censored = candidate["right_censored"]
+    scratch_censored = scratch["right_censored"]
+    if candidate_censored and scratch_censored:
+        return {"pass": False, "label": "INCONCLUSIVE_BOTH_CENSORED",
+                "status": "INCONCLUSIVE_BOTH_CENSORED", "ratios": None}
+    if candidate_censored:
+        # Historical a1 label retained for fixture compatibility; now explicit FAIL.
+        return {"pass": False, "label": "INCONCLUSIVE_CENSORED",
+                "status": "CANDIDATE_CENSORED_FAIL", "ratios": None}
+    if scratch_censored:
+        cap_examples = spec["mastery"]["max_examples_per_skill"]
+        batch_size = spec["model"]["batch_size"]
+        assert cap_examples % batch_size == 0, "NONINTEGER_MAX_STEPS"
+        cap_steps = cap_examples // batch_size
+        ceiling = spec["a1"]["costs"]["marginal_max_ratio"]
+        examples_ok = (0 <= candidate["examples_seen"] <= ceiling * cap_examples)
+        steps_ok = (0 <= candidate["optimizer_steps"] <= ceiling * cap_steps)
+        bounded = examples_ok and steps_ok
+        return {
+            "pass": bool(bounded),
+            "label": ("PASS_BOUNDED_SCRATCH_CENSORED" if bounded
+                      else "FAIL_BOUNDED_SCRATCH_CENSORED"),
+            "status": "SCRATCH_CENSORED_CANDIDATE_OBSERVED",
+            "ratios": None, "scratch_cost_is_lower_bound": True,
+            "candidate_examples_seen": candidate["examples_seen"],
+            "candidate_optimizer_steps": candidate["optimizer_steps"],
+            "max_allowed_examples": ceiling * cap_examples,
+            "max_allowed_optimizer_steps": ceiling * cap_steps,
+        }
     ratio = cost_ratio(candidate, scratch)
-    if ratio["status"] != "OBSERVED_BOTH_MASTERED":
-        return {"pass": False, "label": "INCONCLUSIVE_CENSORED", **ratio}
     ex = ratio["ratios"]["examples_seen"]
     st = ratio["ratios"]["optimizer_steps"]
     if ex is None or st is None:
         return {"pass": False, "label": "COST_RATIO_UNDEFINED", **ratio}
-    ok = ex <= .80 and st <= .80
-    strong = ex <= .50 and st <= .50
+    ceiling = spec["a1"]["costs"]["marginal_max_ratio"]
+    strong_ceiling = spec["a1"]["costs"]["strong_non_gating_ratio"]
+    ok = ex <= ceiling and st <= ceiling
+    strong = ex <= strong_ceiling and st <= strong_ceiling
     return {"pass": bool(ok),
             "label": ("STRONG_COST_WIN" if ok and strong else
                       "COST_GATE_PASS" if ok else "COST_GATE_FAIL"),
             "examples_ratio": ex, "optimizer_steps_ratio": st,
             "strong_non_gating": bool(strong),
-            "reported_only": {k: ratio["ratios"][k]
-                              for k in ("trainable_parameters_touched",
-                                        "parameter_update_events",
-                                        "wall_seconds", "cpu_seconds")}}
+            "reported_only": {
+                **{k: ratio["ratios"][k]
+                   for k in ("trainable_parameters_touched",
+                             "parameter_update_events", "wall_seconds", "cpu_seconds")},
+                "acquisition_examples_ratio": ratio["ratios"]["acquisition_examples"],
+                "acquisition_steps_ratio": ratio["ratios"]["acquisition_steps"],
+            }}
+
+
+SEED_GATE_NAMES = ("mastery", "retention", "zero_rehearsal",
+                   "marginal_cost", "cumulative_cost")
+
+
+def _seed_gate_value(value) -> bool:
+    """Only explicit True or {"pass": True} may pass a gate."""
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, dict):
+        return (value.get("pass") is True
+                and not value.get("right_censored", False)
+                and value.get("status") not in
+                    ("INCONCLUSIVE_CENSORED", "CANDIDATE_CENSORED_FAIL",
+                     "INCONCLUSIVE_BOTH_CENSORED"))
+    return False
+
+
+def seed_tally(seed_results: list[dict], spec: dict | None = None) -> dict:
+    """Fail closed across all five gates of the ten preregistered fresh seeds.
+
+    Each record has seed and five boolean or {"pass": bool} gate fields.
+    Missing gates, candidate censoring, unexpected/duplicate seeds cannot pass.
+    Fewer than ten supplied records is INCONCLUSIVE, never a pass.
+    """
+    if spec is None:
+        spec = protocol()
+    expected = tuple(spec["seeds"]["fresh_confirmation"])
+    required = spec["breakthrough"]["min_passing_seeds_of_10"]
+    assert len(expected) == 10 and required == spec["a1"]["costs"]["min_joint_passing_fresh_seeds"] == 8
+    if len(seed_results) < len(expected):
+        return {"pass": False, "label": "INCONCLUSIVE_INSUFFICIENT_SEEDS",
+                "received_seeds": len(seed_results), "required_seeds": len(expected),
+                "passing_seeds": 0, "failing_seeds": len(expected),
+                "denominator": len(expected)}
+    if (len(seed_results) != len(expected)
+            or any(not isinstance(r, dict) or r.get("seed") not in expected
+                   for r in seed_results)
+            or len({r["seed"] for r in seed_results}) != len(expected)):
+        return {"pass": False, "label": "FAIL_INVALID_FRESH_SEED_SET",
+                "received_seeds": len(seed_results), "required_seeds": len(expected),
+                "passing_seeds": 0, "failing_seeds": len(expected),
+                "denominator": len(expected)}
+    passing_ids = []
+    failing = {}
+    for row in seed_results:
+        failures = [name for name in SEED_GATE_NAMES
+                    if not _seed_gate_value(row.get(name))]
+        if (row.get("candidate_right_censored") is True
+                or row.get("candidate_censored") is True):
+            failures.append("candidate_censored")
+        if failures:
+            failing[str(row["seed"])] = sorted(set(failures))
+        else:
+            passing_ids.append(row["seed"])
+    passes = len(passing_ids)
+    return {"pass": passes >= required,
+            "label": "PASS_8_OF_10_JOINT_GATES" if passes >= required
+                     else "FAIL_BELOW_8_OF_10_JOINT_GATES",
+            "passing_seeds": passes, "failing_seeds": len(expected) - passes,
+            "passing_seed_ids": sorted(passing_ids), "failure_by_seed": failing,
+            "denominator": len(expected), "minimum_required": required}
 
 
 def rehearsal_need(required_old_examples_to_retain: int | None) -> dict:
@@ -795,6 +906,8 @@ def gap_fill_diagnostic(screened: list[dict], training: list[dict],
         "needed_wrong_or_uncertain": needed,
         "already_correct_and_confident": handled,
         "needed_fraction_screened": needed / len(reference) if reference else None,
+        "needed_screen_share": needed / len(reference) if reference else None,
+        "purity_informative": bool(reference) and needed < len(reference),
         "already_handled_fraction_screened": handled / len(reference) if reference else None,
         "actual_new_skill_training_rows": total,
         "needed_training_rows": needed_training,
@@ -831,14 +944,20 @@ def uncued_candidate_predictions(prefix: str) -> dict:
 def cue_ablation_cases(skill: dict, keys: tuple[str, ...], long: bool) -> list[dict]:
     """No-grad data transformations only; evaluation NOT performed."""
     out = []
+    rotated_cue = str((int(skill["cue"]) + 1) % 10)
+    rotated_skill = next(s for s in protocol()["skills"] if s["cue"] == rotated_cue)
     for total, x, target, offset in case_specs(skill, keys, long):
         prefix = "".join(chr(c) for c in x[2:])
         label = uncued_candidate_predictions(prefix)
+        alternative = label["compatible_rules"].get(rotated_skill["id"])
         out.append({
             "skill": skill["id"], "length": total, "target": target,
             "offset": offset, "original_x": x,
             "cue_free_x": [x[0], ord("?"), *x[2:]],
-            "scrambled_x": [x[0], ord(str((int(skill["cue"]) + 1) % 10)), *x[2:]],
+            "scrambled_x": [x[0], ord(rotated_cue), *x[2:]],
+            "rotated_skill_id": rotated_skill["id"],
+            "rotated_rule_target": (ord(alternative) if alternative is not None else None),
+            "cue_following_discriminating": (alternative is not None and ord(alternative) != target),
             "ambiguous_across_skills": label["ambiguous_across_skills"],
             "insufficient_evidence": label["insufficient_evidence"],
             "compatible_skill_count": len(label["compatible_rules"]),

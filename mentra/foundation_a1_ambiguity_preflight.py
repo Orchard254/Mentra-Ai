@@ -46,6 +46,7 @@ def audit_pair(first, second):
     floor = max(first[4], second[4])
     compatible = Counter()
     contradictory = Counter()
+    cue_resolved_either_scored = Counter()
     examples = []
     admissible = 0
     enumerated = 0
@@ -70,6 +71,11 @@ def audit_pair(first, second):
         last = 62 if first_diff is None else min(62, first_diff)
         for length in range(floor, last + 1):
             compatible[length] += 1
+        # Earliest divergence is a shared payload prefix followed by different
+        # targets. Either-scored includes rows where only one rule scores there;
+        # jointly-scored requires BOTH rules to score at that position.
+        if first_diff is not None and min(first[4], second[4]) <= first_diff <= 62:
+            cue_resolved_either_scored[first_diff] += 1
         if first_diff is not None and floor <= first_diff <= 62:
             contradictory[first_diff] += 1
             if len(examples) < 3:
@@ -85,8 +91,11 @@ def audit_pair(first, second):
         'both_scored_from_prefix_length': floor,
         'compatible_scored_prefixes': sum(compatible.values()),
         'contradictory_scored_prefixes': sum(contradictory.values()),
+        'cue_resolved_either_scored_divergences': sum(cue_resolved_either_scored.values()),
         'compatible_by_length': {str(k): compatible.get(k,0) for k in range(floor,63)},
         'contradictory_by_length': {str(k): contradictory.get(k,0) for k in range(floor,63)},
+        'cue_resolved_either_scored_by_length': {str(k): cue_resolved_either_scored.get(k,0)
+                                                  for k in range(min(first[4], second[4]),63)},
         'contradictory_examples': examples}
 
 def main():
@@ -102,18 +111,21 @@ def main():
         rows.append(row)
         print('PAIR', *row['pair'], 'starts', row['enumerated_starts'],
               'common',row['compatible_scored_prefixes'],
-              'contradictory',row['contradictory_scored_prefixes'],flush=True)
+              'contradictory_joint',row['contradictory_scored_prefixes'],
+              'cue_resolved_either',row['cue_resolved_either_scored_divergences'],flush=True)
     report = {
       'audit':'FOUNDATION_V1_A1_ALL_45_PAIRS_ALL_JOINT_SCORED_PREFIXES',
       'date':'2026-11-06', 'rule_count':10, 'pair_count':len(rows),
       'complete_input_cue_collisions':0,
+      'complete_input_cue_collisions_reason':'zero by construction: all ten cue bytes differ',
       'enumerated_starts_over_pair_projections':sum(r['enumerated_starts'] for r in rows),
       'compatible_jointly_scored_prefixes':sum(r['compatible_scored_prefixes'] for r in rows),
       'contradictory_jointly_scored_prefixes':sum(r['contradictory_scored_prefixes'] for r in rows),
+      'cue_resolved_either_scored_divergences':sum(r['cue_resolved_either_scored_divergences'] for r in rows),
       'pairs':rows,
       'evidence_label':'CUE_SUPPORTED_WEAKER_EVIDENCE',
-      'proof':'For each generator initial tuple, its deterministic continuation is fixed. Once predictions diverge, no longer prefix is jointly consistent. All distinct initial tuples of the larger-arity generator are enumerated, covering every compatible prefix at every jointly scored length.',
-      'limitations':'Unscored early prefixes are not certified; cue-assisted rule routing is weaker than uncued understanding; no model trained.'
+      'proof':'For each generator initial tuple its deterministic continuation is fixed. The first different next target follows a shared payload-only prefix. After that mismatch, no longer shared prefix can reappear. All distinct initial tuples of the larger-arity rule are enumerated.',
+      'limitations':'The joint-scored zero is NOT zero all ambiguous payloads. Either-scored divergence counts include positions where only one rule is scored, so they are not simultaneous two-label conflicts. Distinct cue bytes make complete-input collisions impossible by construction. No model trained.'
     }
     print('SUMMARY',json.dumps({k:v for k,v in report.items() if k!='pairs'},sort_keys=True),flush=True)
     if report['contradictory_jointly_scored_prefixes']:

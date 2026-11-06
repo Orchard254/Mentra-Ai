@@ -1,0 +1,106 @@
+{
+  "version": "FOUNDATION_V1_A2",
+  "date": "2026-11-06",
+  "base_commit": "e1a0cb2ec783ce99e5c9c059ddf7dada294480c4",
+  "frozen_threshold_blob": "9e29c876ec584a629da3aa2fc056b532be0d47bf",
+  "owner_approved": false,
+  "training_authorized": false,
+  "additive_only": true,
+  "costs": {
+    "a1_gates_unchanged": true,
+    "effective_bar": "A_c <= 0.8*A_s - 500",
+    "general_formula": "(A_c+2500)/(A_s+2500)<=0.8",
+    "confirm_examples": 2500,
+    "minimum_scratch_acquisition_examples_for_potential_pass": 937.5,
+    "strong_label_non_gating_formula": "A_c <= 0.5*A_s - 1250",
+    "minimum_scratch_acquisition_examples_for_strong_label": 3000,
+    "reporting_only": [
+      "acquisition_examples_ratio",
+      "acquisition_steps_ratio"
+    ]
+  },
+  "censoring": {
+    "candidate_censored": {
+      "pass": false,
+      "status": "CANDIDATE_CENSORED_FAIL",
+      "include_in_denominator": true
+    },
+    "both_censored": {
+      "pass": false,
+      "label": "INCONCLUSIVE_BOTH_CENSORED",
+      "include_in_denominator": true
+    },
+    "scratch_censored_candidate_observed": {
+      "label_if_pass": "PASS_BOUNDED_SCRATCH_CENSORED",
+      "candidate_max_examples_seen": 48000,
+      "candidate_max_optimizer_steps": 1920,
+      "ratio_imputed": false,
+      "per_stage_only": true
+    }
+  },
+  "seed_tally": {
+    "expected_fresh_seeds": [
+      4801,
+      4802,
+      4803,
+      4804,
+      4805,
+      4806,
+      4807,
+      4808,
+      4809,
+      4810
+    ],
+    "min_passing_seeds_of_10": 8,
+    "jointly_required": [
+      "mastery",
+      "retention",
+      "zero_rehearsal",
+      "marginal_cost",
+      "cumulative_cost"
+    ],
+    "missing_gate": "FAIL",
+    "candidate_censored": "FAIL",
+    "fewer_than_10": "INCONCLUSIVE",
+    "excluded_seeds_allowed": 0
+  },
+  "preflight": {
+    "existing_zero_means": "zero first target divergences where both rules score at same payload-only prefix",
+    "either_scored_count_field": "cue_resolved_either_scored_divergences",
+    "either_scored_definition": "first divergent targets after same payload-only prefix at L >= min(min_prefixes), L<=62",
+    "jointly_scored_definition": "first divergent targets after same payload-only prefix at L >= max(min_prefixes), L<=62",
+    "complete_input_cue_collisions": "zero by construction of distinct cue bytes",
+    "preliminary_either_scored_divergences_from_deterministic_mirror": 164,
+    "generated_counts_path": "benchmarks/foundation_v1_ambiguity_counts.json"
+  },
+  "gap_only": {
+    "proposed_confidence_cutoff": 0.8,
+    "owner_approved": false,
+    "frozen_before_screen_required": true,
+    "needed_definition": "incorrect or top1_confidence < 0.80",
+    "needed_screen_share_required_alongside_gap_purity": true,
+    "purity_informative_only_if_needed_screen_share_lt": 1,
+    "cutoff_status": "PROPOSAL_NOT_SCREENED"
+  },
+  "cue_ablation": {
+    "scoring_status": "PREDECLARED_NON_GATING_NOT_RUN",
+    "original": {
+      "target": "original",
+      "score": "top1 accuracy vs original target",
+      "expectation": "high if intended skill learned"
+    },
+    "neutral_question_mark": {
+      "target": "original",
+      "score": "top1 accuracy vs original target",
+      "expectation": "may drop if cue routing; possibly stable on unambiguous prefixes"
+    },
+    "digit_rotated_plus_one": {
+      "target": "original kept not recomputed",
+      "score": "cue_following_rate vs rotated-law next token AND payload_following_rate vs original next token",
+      "denominator": "only shared payload prefixes with distinct original and rotated targets",
+      "expectation": "cue-driven model favors rotated target; payload-driven model favors original target",
+      "zero_denominator": "N/A"
+    }
+  },
+  "hard_test_dependency": "torch; mentra/__init__.py imports model which imports torch"
+}

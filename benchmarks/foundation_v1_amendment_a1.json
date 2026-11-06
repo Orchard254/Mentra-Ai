@@ -119,5 +119,68 @@
     "254592_parameter_capacity",
     "scale_revalidation_two_to_three_sizes",
     "cue_is_oracle_skill_routing"
-  ]
+  ],
+  "round2": {
+    "date": "2026-11-06",
+    "status": "PROPOSED_ADDITIONS_NO_THRESHOLD_CHANGES_NOT_RUN",
+    "owner_approved": false,
+    "training_authorized": false,
+    "scratch_reference": {
+      "basis": "matched_within_seed_and_skill",
+      "initialization": "independent scratch seed = 100*seed + one_based_skill_index",
+      "stream": "same hashed seed-and-skill training stream, same architecture, splits, cap and evaluation schedule",
+      "stop": "observed total examples and optimizer steps through 11 consecutive qualifying 250-example checks",
+      "marginal_ratio": "candidate(seed,k) / scratch(seed,k), separately for examples and steps",
+      "cumulative_ratio": "sum(candidate S01..S05 + pretraining) / sum(scratch S01..S05) within identical seed",
+      "pooled_median_not_denominator": true,
+      "censoring": "INCONCLUSIVE_CENSORED; do not impute"
+    },
+    "non_gating_diagnostics": {
+      "slots_wall_time": {
+        "status": "REPORT_ONLY",
+        "fields": [
+          "trainable_parameters_touched",
+          "parameter_update_events",
+          "wall_seconds",
+          "cpu_seconds",
+          "method_storage_bytes"
+        ]
+      },
+      "rehearsal_need": {
+        "status": "REPORT_ONLY_NOT_MEASURED",
+        "on_forgetting": "minimum old examples needed to restore original retention on isolated disposable shadow study; separately authorize; if not observed report null and censored",
+        "no_old_data_in_candidate_training": true,
+        "no_training_authorized_this_round": true
+      },
+      "gap_fill": {
+        "status": "REPORT_ONLY_NOT_MEASURED",
+        "frozen_screen_needed": "wrong OR confidence below a separately preregistered cutoff",
+        "frozen_screen_already_handled": "correct AND confidence at or above cutoff",
+        "needed_screen_share": "N_screen_needed/N_screen_distinct",
+        "already_handled_screen_share": "N_screen_already_handled/N_screen_distinct",
+        "training_gap_purity": "N_actual_optimizer_new_skill_rows_needed/N_actual_optimizer_new_skill_rows",
+        "unneeded_training_fraction": "N_actual_optimizer_new_skill_rows_already_handled/N_actual_optimizer_new_skill_rows",
+        "gap_filling_only_numeric": "purity=1.0, unneeded_training_fraction=0.0, old_training_rows=0, positive needed rows or NO_GAPS_STOP",
+        "screen_inference_cost_report_separately": true
+      },
+      "cue_ablation": {
+        "status": "NON_GATING_NOT_RUN",
+        "variants": [
+          "original_cue",
+          "neutral_question_mark_cue",
+          "digit_rotated_plus_one_cue"
+        ],
+        "same_payload_offset_target": true,
+        "report_accuracy_by": [
+          "skill",
+          "payload_length",
+          "variant",
+          "ambiguous_across_skills",
+          "insufficient_evidence"
+        ],
+        "ambiguous_rule_prefixes_reported_separately": true,
+        "label_until_executed": "CUE_SUPPORTED_WEAKER_EVIDENCE"
+      }
+    }
+  }
 }

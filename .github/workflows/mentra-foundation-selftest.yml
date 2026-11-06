@@ -1,0 +1,54 @@
+name: Mentra foundation V1 (zero-step self-tests only)
+on:
+  push:
+    branches: ["research/foundation-v1-2026-11-06"]
+    paths:
+      - "mentra/foundation_harness.py"
+      - "tests/test_foundation_harness.py"
+      - "benchmarks/foundation_v1_thresholds.json"
+      - ".github/workflows/mentra-foundation-selftest.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fail-closed-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Prove pipefail detects a deliberately failing command
+        shell: bash
+        run: |
+          set -euo pipefail
+          if (set -euo pipefail; python -c 'raise SystemExit(41)' | tee deliberate_failure.log); then
+            echo "ERROR: FAILURE_PROPAGATION_BROKEN"
+            exit 1
+          else
+            echo "EXPECTED_GATE_FAILURE_CAUGHT"
+          fi
+      - name: Gate summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "FOUNDATION_PREFLIGHT_PASS_NO_TRAINING"
+  selftest:
+    needs: [fail-closed-gate]
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify frozen machine-readable contract and run self-tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_foundation_harness.py' -v 2>&1 | tee foundation_selftest.log
+          echo "NO_OPTIMIZER_STEPS_NO_BASELINE" | tee -a foundation_selftest.log
+      - name: Upload actual trace even when tests fail
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-v1-zero-step-selftest-trace
+          path: foundation_selftest.log
+          if-no-files-found: warn
+          retention-days: 30

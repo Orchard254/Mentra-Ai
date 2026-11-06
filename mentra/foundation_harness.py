@@ -1,0 +1,470 @@
+"""Mentra Foundation V1 — prospective continual-learning harness.
+
+This module does not run training at import, and has no authorized training CLI.
+The only scheduled job in this phase invokes stdlib self-tests (zero optimizer steps).
+Training calls are blocked by explicit approval and a committed protocol digest.
+No weights are loaded, saved or promoted; the historical Mentra architecture is reused.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+from hashlib import sha256
+from itertools import combinations, permutations
+from pathlib import Path
+import json
+import math
+import os
+import platform
+import random
+import subprocess
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL_PATH = ROOT / "benchmarks" / "foundation_v1_thresholds.json"
+ALPHABET = "abcdefghijkl"
+CONTEXT = 64
+HEADER = "~"
+ALLOWED_APPROVAL = "OWNER_APPROVED_FOUNDATION_V1_BASELINE"
+
+
+def digest(blob: bytes) -> str:
+    return sha256(blob).hexdigest()
+
+
+def protocol() -> dict:
+    obj = json.loads(PROTOCOL_PATH.read_text(encoding="utf-8"))
+    assert obj["version"] == "FOUNDATION_V1"
+    assert obj["owner_gate"].startswith("STOP_AFTER_ZERO_OPTIMIZER")
+    assert obj["model"]["parameters"] == 254592
+    assert len(obj["skills"]) == 10
+    assert [x["id"] for x in obj["skills"]] == [f"S{i:02d}" for i in range(1, 11)]
+    assert len(set(x["cue"] for x in obj["skills"])) == 10
+    assert [x["family"] for x in obj["skills"][:5]].count("modular_recurrence") >= 2
+    assert obj["data"]["alphabet"] == ALPHABET
+    assert obj["model"]["context_size"] == CONTEXT
+    assert obj["data"]["long_T2_payload_total"] == [48, 63]
+    assert obj["mastery"]["max_examples_per_skill"] % obj["mastery"]["evaluation_every_examples"] == 0
+    assert obj["mastery"]["evaluation_every_examples"] % obj["model"]["batch_size"] == 0
+    return obj
+
+
+@dataclass(frozen=True)
+class Split:
+    train: tuple[str, ...]
+    selection: tuple[str, ...]
+    sealed: tuple[str, ...]
+    heldout_all: tuple[str, ...]
+
+
+def rank_key(skill_id: str, key: str) -> str:
+    return digest(f"mentra-foundation-v1|{skill_id}|{key}".encode("ascii"))
+
+
+def split_for(skill: dict) -> Split:
+    n = skill["period"] if skill["family"] == "periodic" else 2
+    keys = ["".join(k) for k in combinations(ALPHABET, n)]
+    ranked = sorted(keys, key=lambda key: (rank_key(skill["id"], key), key))
+    held_n = math.ceil(len(keys) / 4)
+    held = ranked[:held_n]
+    train = ranked[held_n:]
+    # Keys in selection and sealed audit are disjoint and predetermined.
+    eval_n = min(16, len(held) // 2)
+    assert eval_n >= 1
+    selection = held[:eval_n]
+    sealed = held[eval_n:2 * eval_n]
+    assert set(train).isdisjoint(held)
+    assert set(selection).isdisjoint(sealed)
+    assert len(keys) == len(train) + len(held)
+    assert len(selection) == len(sealed) == eval_n
+    assert len({c for key in train for c in key}) == len(ALPHABET), "SYMBOL_TRAIN_COVERAGE_FAIL"
+    return Split(tuple(train), tuple(selection), tuple(sealed), tuple(held))
+
+
+def orders(key: str, skill_id: str) -> tuple[str, str]:
+    """Exactly two deterministic distinct start-tuple permutations per key."""
+    choices = ["".join(x) for x in permutations(key)]
+    choices.sort(key=lambda x: (digest(f"mentra-foundation-v1-eval|{skill_id}|{x}".encode()), x))
+    assert len(choices) >= 2 and choices[0] != choices[1]
+    return (choices[0], choices[1])
+
+
+def payload(skill: dict, start: str, total: int) -> str:
+    minimum = skill["min_prefix"]
+    if not (minimum + 1 <= total <= 63):
+        raise ValueError(f"INVALID_PAYLOAD_LENGTH {skill['id']} {total}")
+    if skill["family"] == "periodic":
+        p = skill["period"]
+        if len(start) != p or len(set(start)) != p:
+            raise ValueError("PERIODIC_START_MUST_BE_DISTINCT")
+        return (start * (1 + total // p))[:total]
+    if len(start) != 2 or len(set(start)) != 2:
+        raise ValueError("RECURRENCE_START_MUST_BE_DISTINCT_PAIR")
+    out = [ALPHABET.index(x) for x in start]
+    for _ in range(total - 2):
+        a, b = out[-2:]
+        operation = skill["operation"]
+        if operation == "sum":
+            next_idx = (a + b) % 12
+        elif operation == "difference":
+            next_idx = (a - b) % 12
+        elif operation == "weighted_ab":
+            next_idx = (a + 2 * b) % 12
+        elif operation == "weighted_ba":
+            next_idx = (2 * a + b) % 12
+        elif operation == "affine":
+            next_idx = (a + 2 * b + 1) % 12
+        else:
+            raise ValueError(f"UNKNOWN_RECURRENCE {operation}")
+        out.append(next_idx)
+    return "".join(ALPHABET[x] for x in out)
+
+
+def encode(skill: dict, start: str, total: int) -> tuple[list[int], list[int]]:
+    """Prefix and next-byte targets including header; never predict header."""
+    sequence = HEADER + skill["cue"] + payload(skill, start, total)
+    x = [ord(char) for char in sequence[:-1]]
+    y = [ord(char) for char in sequence[1:]]
+    assert len(x) == total + 1 <= CONTEXT
+    assert y[-1] == ord(sequence[-1])
+    return x, y
+
+
+def masked_target_indices(skill: dict, total: int) -> tuple[int, ...]:
+    """Logit index i predicts sequence[i+1]; payload answer index>=min_prefix."""
+    start = 1 + skill["min_prefix"]
+    indices = tuple(range(start, total + 1))
+    assert len(indices) == total - skill["min_prefix"]
+    assert indices and indices[-1] == total
+    assert all((i + 1 - 2) >= skill["min_prefix"] for i in indices)
+    return indices
+
+
+def eval_lengths(skill: dict, long: bool) -> range:
+    return range(48, 64) if long else range(skill["min_prefix"] + 1, 25)
+
+
+def _dataset_row_specs(skill: dict, keys: tuple[str, ...], long: bool):
+    """Yield fixed records; evaluate at two distinct offsets when available."""
+    for total in eval_lengths(skill, long):
+        for key in keys:
+            for start in orders(key, skill["id"]):
+                x, y = encode(skill, start, total)
+                max_offset = CONTEXT - len(x)
+                assert max_offset >= 0
+                for offset in sorted({0, max_offset}):
+                    yield (total, x, y[-1], offset)
+
+
+def case_specs(skill: dict, keys: tuple[str, ...], long: bool):
+    return list(_dataset_row_specs(skill, keys, long))
+
+
+def per_length_report(correct: dict[int, int], totals: dict[int, int]) -> dict:
+    n = sum(totals.values())
+    assert n > 0
+    return {
+        "correct": sum(correct.values()), "n": n,
+        "accuracy": sum(correct.values()) / n,
+        "by_length": {str(k): {"correct":correct.get(k, 0), "n": totals[k],
+                               "accuracy": correct.get(k, 0) / totals[k]}
+                      for k in sorted(totals)}
+    }
+
+
+def _forward_offsets(model, x, offset):
+    # Same absolute-offset semantics as the V0.39–V0.46 scratch studies.
+    import torch
+    batch, length = x.shape
+    positions = offset[:, None] + torch.arange(length, device=x.device)[None, :]
+    assert int(positions.min()) >= 0 and int(positions.max()) < CONTEXT
+    hidden = model.token_embedding(x) + model.position_embedding(positions)
+    return model.head(model.final_norm(model.blocks(hidden)))
+
+
+def score(model, skill: dict, keys: tuple[str, ...], long: bool) -> dict:
+    import torch
+    model.eval()
+    correct, total = {}, {}
+    with torch.inference_mode():
+        # Group by sequence length to keep batches rectangular.
+        for length in eval_lengths(skill, long):
+            rows = [row for row in _dataset_row_specs(skill, keys, long) if row[0] == length]
+            assert rows
+            correct[length] = 0
+            total[length] = 0
+            for i in range(0, len(rows), 256):
+                group = rows[i:i + 256]
+                x = torch.tensor([row[1] for row in group], dtype=torch.long)
+                y = torch.tensor([row[2] for row in group], dtype=torch.long)
+                offset = torch.tensor([row[3] for row in group], dtype=torch.long)
+                pred = _forward_offsets(model, x, offset)[:, -1, :].argmax(-1)
+                correct[length] += int((pred == y).sum().item())
+                total[length] += len(group)
+    return per_length_report(correct, total)
+
+
+def passes_score(result: dict, spec: dict) -> bool:
+    floor = spec["mastery"]["min_unrestricted_per_payload_length_T1"]
+    return (result["accuracy"] >= spec["mastery"]["min_unrestricted_T1"] and
+            len(result["by_length"]) > 0 and
+            all(cell["accuracy"] >= floor for cell in result["by_length"].values()))
+
+
+def passes_mastery(t1: dict, t2: dict, spec: dict) -> bool:
+    return passes_score(t1, spec) and (
+        t2["accuracy"] >= spec["mastery"]["min_unrestricted_T2"] and
+        all(cell["accuracy"] >= spec["mastery"]["min_unrestricted_per_payload_length_T2"]
+            for cell in t2["by_length"].values()))
+
+
+def streak_acquisition(grids: list[tuple[int, bool]], spec: dict) -> int | None:
+    required = spec["mastery"]["required_consecutive_grid_points"]
+    grid = spec["mastery"]["evaluation_every_examples"]
+    consecutive = 0
+    for index, (examples, passed) in enumerate(grids):
+        if examples != (index + 1) * grid:
+            raise AssertionError("GRID_NOT_CONTIGUOUS")
+        consecutive = consecutive + 1 if passed else 0
+        if consecutive >= required:
+            return examples - (required - 1) * grid
+    return None
+
+
+def retention_check(original: dict, retest: dict, spec: dict) -> dict:
+    requirements = spec["retention"]
+    t1, t2 = retest["T1"], retest["T2"]
+    valid = (
+        t1["accuracy"] >= requirements["per_skill_T1_floor"] and
+        t2["accuracy"] >= requirements["per_skill_T2_floor"] and
+        all(cell["accuracy"] >= requirements["per_length_floor"]
+            for score_result in (t1, t2)
+            for cell in score_result["by_length"].values()) and
+        t1["accuracy"] + requirements["max_absolute_drop_from_original_mastery_T1"] >= original["T1"]["accuracy"] and
+        t2["accuracy"] + requirements["max_absolute_drop_from_original_mastery_T2"] >= original["T2"]["accuracy"]
+    )
+    return {
+        "retained": bool(valid),
+        "label": "RETAINED" if valid else requirements["fail_label"],
+        "T1_accuracy": t1["accuracy"],
+        "T2_accuracy": t2["accuracy"],
+        "T1_drop": original["T1"]["accuracy"] - t1["accuracy"],
+        "T2_drop": original["T2"]["accuracy"] - t2["accuracy"],
+    }
+
+
+def sum_costs(phases: list[dict], prior_pretraining: dict | None = None) -> dict:
+    keys = ("examples_seen", "optimizer_steps", "parameter_update_events",
+            "wall_seconds", "cpu_seconds")
+    result = {key: 0 for key in keys}
+    all_phases = ([prior_pretraining] if prior_pretraining is not None else []) + list(phases)
+    for phase in all_phases:
+        for key in keys:
+            result[key] += phase[key]
+    # Unique parameter slots is a per-phase measure: do NOT sum as unique slots.
+    result["sum_trainable_parameter_slots_per_phase"] = sum(
+        p["trainable_parameters_touched"] for p in all_phases)
+    return result
+
+
+def cost_ratio(value: dict, scratch: dict) -> dict:
+    """Do not impute censored acquisition points; no ratio from two unknown crossings."""
+    keys = ("examples_seen", "optimizer_steps", "trainable_parameters_touched",
+            "parameter_update_events", "wall_seconds", "cpu_seconds")
+    if value["right_censored"] or scratch["right_censored"]:
+        return {"status": "INCONCLUSIVE_CENSORED", "ratios": None}
+    ratios = {key: value[key] / scratch[key] if scratch[key] > 0 else None for key in keys}
+    return {"status": "OBSERVED_BOTH_MASTERED", "ratios": ratios}
+
+
+def outcome_level_control(original: dict, rerun: dict, spec: dict) -> dict:
+    bounds = spec["infrastructure"]["outcome_control"]
+    # Control fields are measured performance outcomes, NOT float-identical losses.
+    max_grid = spec["mastery"]["evaluation_every_examples"]
+    issues = []
+    if original["durable"] != rerun["durable"]:
+        issues.append("DURABLE_FLAG_MISMATCH")
+    if original["first_pass_examples"] is None or rerun["first_pass_examples"] is None:
+        if original["first_pass_examples"] != rerun["first_pass_examples"]:
+            issues.append("FIRST_PASS_CENSOR_MISMATCH")
+    elif abs(original["first_pass_examples"] - rerun["first_pass_examples"]) > max_grid:
+        issues.append("FIRST_PASS_EXCEEDS_ONE_GRID")
+    for key in ("terminal_T1", "terminal_T2"):
+        if abs(original[key] - rerun[key]) > .02 + 1e-12:
+            issues.append(f"{key.upper()}_EXCEEDS_0.02")
+    assert "250" in bounds and "0.02" in bounds, "CONTROL_TOLERANCE_NOT_FROZEN"
+    return {"pass": not issues, "errors": issues}
+
+
+def verify_authorization(owner_approval: str | None, expected_protocol_sha256: str | None) -> dict:
+    """Called before any optimizer/model setup; not invoked by the self-test workflow."""
+    if (owner_approval != ALLOWED_APPROVAL or
+            os.environ.get("MENTRA_FOUNDATION_OWNER_APPROVAL") != ALLOWED_APPROVAL):
+        raise PermissionError("BASELINE_BLOCKED_OWNER_APPROVAL_REQUIRED")
+    if not expected_protocol_sha256 or len(expected_protocol_sha256) != 64:
+        raise PermissionError("BASELINE_BLOCKED_PROTOCOL_HASH_REQUIRED")
+    actual = digest(PROTOCOL_PATH.read_bytes())
+    if actual != expected_protocol_sha256:
+        raise PermissionError("BASELINE_BLOCKED_PROTOCOL_SHA256_MISMATCH")
+    try:
+        tracked = subprocess.run(["git", "show", "HEAD:benchmarks/foundation_v1_thresholds.json"],
+                                 cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, check=True)
+    except (FileNotFoundError, subprocess.CalledProcessError) as exc:
+        raise PermissionError("BASELINE_BLOCKED_NO_COMMITTED_PROTOCOL") from exc
+    if tracked.stdout != PROTOCOL_PATH.read_bytes():
+        raise PermissionError("BASELINE_BLOCKED_PROTOCOL_UNCOMMITTED_CHANGE")
+    return protocol()
+
+
+def new_model(seed: int, spec: dict):
+    import torch
+    from mentra.model import MentraLM, ModelConfig
+    torch.manual_seed(seed)
+    cfg = ModelConfig(vocab_size=256, context_size=64, n_layers=2,
+                      n_heads=4, d_model=96, dropout=0.0)
+    model = MentraLM(cfg)
+    assert model.parameter_count() == spec["model"]["parameters"]
+    return model
+
+
+def _phase_batch(skill: dict, split: Split, rng: random.Random, count: int):
+    import torch
+    total = rng.randint(skill["min_prefix"] + 1, 24)
+    xrows, yrows, offsets = [], [], []
+    for _ in range(count):
+        key = rng.choice(split.train)
+        start = "".join(rng.sample(key, len(key)))
+        x, y = encode(skill, start, total)
+        xrows.append(x); yrows.append(y)
+        offsets.append(rng.randint(0, CONTEXT - len(x)))
+    return (torch.tensor(xrows, dtype=torch.long),
+            torch.tensor(yrows, dtype=torch.long),
+            torch.tensor(offsets, dtype=torch.long), total)
+
+
+def train_skill(model, seed: int, skill: dict, spec: dict) -> dict:
+    """Real CPU training method; intentionally NEVER called by phase-V1 self-tests."""
+    import torch
+    from torch.nn import functional as F
+    torch.set_num_threads(spec["model"]["threads"])
+    split = split_for(skill)
+    rng_seed = int(digest(f"{seed}|{skill['id']}|foundation-v1-stream".encode())[:16], 16)
+    rng = random.Random(rng_seed)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=spec["model"]["learning_rate"])
+    slots = {}
+    examples, updates = 0, 0
+    grid_results = []
+    started_wall, started_cpu = time.perf_counter(), time.process_time()
+    last_t1 = last_t2 = None
+    while examples < spec["mastery"]["max_examples_per_skill"]:
+        x, y, offsets, total = _phase_batch(skill, split, rng, spec["model"]["batch_size"])
+        indices = masked_target_indices(skill, total)
+        model.train()
+        logits = _forward_offsets(model, x, offsets)
+        loss = F.cross_entropy(logits[:, indices, :].reshape(-1, 256),
+                               y[:, indices].reshape(-1))
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        for parameter in model.parameters():
+            if parameter.grad is not None:
+                slots[id(parameter)] = parameter.numel()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), spec["model"]["gradient_clip_norm"])
+        optimizer.step()
+        updates += 1
+        examples += len(x)
+        if examples % spec["mastery"]["evaluation_every_examples"]:
+            continue
+        last_t1 = score(model, skill, split.selection, long=False)
+        last_t2 = score(model, skill, split.selection, long=True)
+        passed = passes_mastery(last_t1, last_t2, spec)
+        grid_results.append((examples, passed))
+        acquire = streak_acquisition(grid_results, spec)
+        if acquire is not None:
+            break
+    acquired = streak_acquisition(grid_results, spec)
+    observed = acquired is not None
+    touched = sum(slots.values())
+    return {
+        "skill":skill["id"], "seed":seed,
+        "right_censored":not observed, "durable":observed,
+        "acquisition_examples":acquired, "examples_seen":examples,
+        "optimizer_steps":updates, "trainable_parameters_touched":touched,
+        "parameter_update_events":touched * updates,
+        "wall_seconds":time.perf_counter() - started_wall,
+        "cpu_seconds":time.process_time() - started_cpu,
+        "T1":last_t1, "T2":last_t2,
+        "grid_results":[{"examples":n, "passed":ok} for n,ok in grid_results],
+        "stream_rng_sha256":digest(str(rng_seed).encode()),
+        "weights_saved":False
+    }
+
+
+def resource_environment() -> dict:
+    import torch
+    try:
+        import numpy as np
+        numpy_version = np.__version__
+    except ImportError:
+        numpy_version = None
+    details = subprocess.run(["lscpu"], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True, check=True).stdout
+    model_name = next((line.partition(":")[2].strip() for line in details.splitlines()
+                       if line.startswith("Model name:")), "")
+    if not model_name:
+        raise RuntimeError("LSCPU_MODEL_MISSING")
+    return {
+        "lscpu_full":details, "lscpu_model":model_name,
+        "torch_config":torch.__config__.show(), "torch_threads":torch.get_num_threads(),
+        "runner_image":{"ImageOS":os.getenv("ImageOS"),"ImageVersion":os.getenv("ImageVersion"),
+                        "RUNNER_OS":os.getenv("RUNNER_OS"),"RUNNER_NAME":os.getenv("RUNNER_NAME")},
+        "python":platform.python_version(), "torch":torch.__version__,
+        "numpy":numpy_version,
+    }
+
+
+def run_naive_baseline(seed: int, owner_approval: str | None = None,
+                       expected_protocol_sha256: str | None = None) -> dict:
+    """BLOCKED in this job. Owner approval + pinned committed SHA required to enter."""
+    spec = verify_authorization(owner_approval, expected_protocol_sha256)
+    if seed not in spec["seeds"]["development"]:
+        raise PermissionError("UNAUTHORIZED_BASELINE_SEED")
+    import torch
+    torch.set_num_threads(spec["model"]["threads"])
+    model = new_model(seed, spec)
+    records = []
+    snapshots = {}
+    for idx, skill in enumerate(spec["skills"]):
+        # Independent fresh scratch comparator; same skill-specific training RNG.
+        scratch_model = new_model(seed * 100 + idx + 1, spec)
+        scratch = train_skill(scratch_model, seed, skill, spec)
+        active = train_skill(model, seed, skill, spec)
+        previous_retention = {}
+        for old in spec["skills"][:idx]:
+            original = snapshots.get(old["id"])
+            if original is None:
+                continue
+            old_split = split_for(old)
+            retest = {"T1":score(model, old, old_split.selection, False),
+                      "T2":score(model, old, old_split.selection, True)}
+            previous_retention[old["id"]] = retention_check(original, retest, spec)
+        if not active["right_censored"]:
+            snapshots[skill["id"]] = {"T1":active["T1"], "T2":active["T2"]}
+        records.append({
+            "skill":skill["id"], "active":active, "scratch":scratch,
+            "ratio_vs_scratch":cost_ratio(active, scratch),
+            "retention_earlier":previous_retention,
+            "cumulative_active":sum_costs([r["active"] for r in records] + [active]),
+            "cumulative_scratch":sum_costs([r["scratch"] for r in records] + [scratch]),
+        })
+        if active["right_censored"]:
+            break
+    # Sealed audit is terminal-only; it never influences optimizer checkpoint selection.
+    sealed = {}
+    if len(records) >= 5 and all(not r["active"]["right_censored"] for r in records):
+        for old in spec["skills"][:5]:
+            frozen = split_for(old)
+            sealed[old["id"]] = {"T1":score(model, old, frozen.sealed, False),
+                                  "T2":score(model, old, frozen.sealed, True)}
+    return {"version":spec["version"],"seed":seed,"method":"NAIVE",
+            "protocol_sha256":expected_protocol_sha256, "records":records,
+            "terminal_sealed_primary":sealed,"environment":resource_environment(),
+            "weights_saved":False}

@@ -421,6 +421,14 @@ def resource_environment() -> dict:
     }
 
 
+def primary_chain_ready(records: list[dict], spec: dict) -> bool:
+    """Primary first-five scientific gate cannot depend on extension S06–S10."""
+    primary = spec["chain"]["primary"]
+    return (len(records) >= len(primary)
+            and [r["skill"] for r in records[:len(primary)]] == primary
+            and all(not r["active"]["right_censored"] for r in records[:len(primary)]))
+
+
 def run_naive_baseline(seed: int, owner_approval: str | None = None,
                        expected_protocol_sha256: str | None = None) -> dict:
     """BLOCKED in this job. Owner approval + pinned committed SHA required to enter."""
@@ -432,6 +440,7 @@ def run_naive_baseline(seed: int, owner_approval: str | None = None,
     model = new_model(seed, spec)
     records = []
     snapshots = {}
+    sealed = {}
     for idx, skill in enumerate(spec["skills"]):
         # Independent fresh scratch comparator; same skill-specific training RNG.
         scratch_model = new_model(seed * 100 + idx + 1, spec)
@@ -455,15 +464,15 @@ def run_naive_baseline(seed: int, owner_approval: str | None = None,
             "cumulative_active":sum_costs([r["active"] for r in records] + [active]),
             "cumulative_scratch":sum_costs([r["scratch"] for r in records] + [scratch]),
         })
+        # Open the first-five sealed evaluation exactly once, at S05 completion.
+        # The extension must neither retroactively block nor rescue the primary gate.
+        if idx == 4 and primary_chain_ready(records, spec):
+            for old in spec["skills"][:5]:
+                frozen = split_for(old)
+                sealed[old["id"]] = {"T1":score(model, old, frozen.sealed, False),
+                                      "T2":score(model, old, frozen.sealed, True)}
         if active["right_censored"]:
             break
-    # Sealed audit is terminal-only; it never influences optimizer checkpoint selection.
-    sealed = {}
-    if len(records) >= 5 and all(not r["active"]["right_censored"] for r in records):
-        for old in spec["skills"][:5]:
-            frozen = split_for(old)
-            sealed[old["id"]] = {"T1":score(model, old, frozen.sealed, False),
-                                  "T2":score(model, old, frozen.sealed, True)}
     return {"version":spec["version"],"seed":seed,"method":"NAIVE",
             "protocol_sha256":expected_protocol_sha256, "records":records,
             "terminal_sealed_primary":sealed,"environment":resource_environment(),

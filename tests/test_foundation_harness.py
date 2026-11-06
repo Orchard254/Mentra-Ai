@@ -157,6 +157,15 @@ class FoundationV1ZeroStepTests(unittest.TestCase):
             with self.assertRaisesRegex(PermissionError,"BASELINE_BLOCKED_PROTOCOL_HASH_REQUIRED"):
                 h.run_naive_baseline(4701,owner_approval=h.ALLOWED_APPROVAL)
 
+    def test_primary_seal_is_decided_at_fifth_skill_not_extension(self):
+        records = [{"skill":s["id"],"active":{"right_censored":False}}
+                   for s in self.skills[:5]]
+        self.assertTrue(h.primary_chain_ready(records,self.spec))
+        records.append({"skill":"S06","active":{"right_censored":True}})
+        self.assertTrue(h.primary_chain_ready(records,self.spec))
+        records[4]["active"]["right_censored"] = True
+        self.assertFalse(h.primary_chain_ready(records,self.spec))
+
     def test_model_signature_static_and_no_checkpoint_writes(self):
         c=self.spec["model"]
         self.assertEqual((c["vocab_size"],c["context_size"],c["n_layers"],

@@ -49,3 +49,6 @@ Each line records a locked or explicitly deferred rule, not a post-result reinte
 - **Stage 3 — sequential single-rule curriculum → forward transfer: FAILED UNDER THIS PROTOCOL.** No universal claim about curricula or mixed-period learning. No model promotion; no weights saved.
 - **V0.41 unchanged** (TRANSFER_CRITERION_NOT_MET); **V0.42 remains COMPLETED_WITH_DEVIATION, provisional, NOT CERTIFIED**. No retrospective threshold changes.
 - Owner authorizes **V0.46 preregistration and zero-optimizer-step in-runner PREFLIGHT ONLY**: A scratch period3; M uncued mixed {2,4,5}→period3; N equal-count no-rule random-sequence warm-start→period3; seeds 4401–4410. STOP after preflight; no V0.46 training.
+
+## 2026-11-06 — Foundation V1 prospective lock
+Owner replaces V0.47 as next job with foundation charter/protocol/roadmap and zero-optimizer harness selftests only. Numeric mastery, retention, cost, breakthrough and fresh-seed rules are fixed in benchmarks/foundation_v1_thresholds.json and docs/foundation_v1/DECISIONS.md; no baseline until owner approves. Prior V0.41/V0.42/V0.45 decisions remain untouched; V0.46 a2 final primary verdict is INCONCLUSIVE_PRETRAIN, with no reinterpretation. Existing safety, provenance, outcome-level controls, no saved weights and censor integrity remain mandatory.

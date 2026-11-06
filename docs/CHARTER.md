@@ -19,3 +19,6 @@ Keep the official V0.3 checkpoint and qualified V0.36 research lineage distinct 
 
 ## Current boundary
 V0.39–V0.41 rule experiments are closed. V0.41's forward-transfer criterion was **not met**. V0.42 cycle-3 scratch-only protocol has been preregistered; no training is authorized.
+
+## 2026-11-06 — New foundation directive (forward-looking only)
+The owner replaces V0.47 as the next job with foundation V1: retain all previously mastered skills while reducing marginal examples/steps/parameter exposure and time, across >=5 fixed skills in >=2 families. See docs/foundation_v1/CHARTER.md. Above V0.42 boundary is historic, not the current authorization. No baseline authorized before harness self-test and approval.

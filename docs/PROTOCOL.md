@@ -25,3 +25,6 @@
 
 ## Current stop rule
 V0.41 is final: **transfer criterion not met**. V0.42 has a **preregistered protocol only**. Do not train until fresh owner authorization.
+
+## 2026-11-06 — Foundation authorization update
+Historical V0.42 stop paragraphs above are not edited. Newest owner authorizes only preregistration + zero-step selftest for the foundation; V0.46 final a2 remains INCONCLUSIVE_PRETRAIN. New fixed threshold contract: benchmarks/foundation_v1_thresholds.json and docs/foundation_v1/PROTOCOL.md. All older workflow safeguards preserved. Naive baseline **not** authorized.

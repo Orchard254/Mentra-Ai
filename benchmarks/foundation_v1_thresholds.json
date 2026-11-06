@@ -1,0 +1,284 @@
+{
+  "version": "FOUNDATION_V1",
+  "date": "2026-11-06",
+  "status": "PROPOSED_THRESHOLDS_COMMIT_BEFORE_ANY_FOUNDATION_TRAINING",
+  "owner_gate": "STOP_AFTER_ZERO_OPTIMIZER_SELFTESTS_AWAIT_OWNER_APPROVAL",
+  "scope": "New scratch 254592-parameter Mentra causal Transformer; no inherited or saved weights",
+  "supersedes_next_job": "V0.47",
+  "prior_decisions_unchanged": {
+    "V041": "TRANSFER_CRITERION_NOT_MET",
+    "V042": "COMPLETED_WITH_DEVIATION_PROVISIONAL_NOT_CERTIFIED",
+    "V045": "NEGATIVE_TRANSFER_CONFIRMED_FOR_B_AND_C",
+    "V046": "INCONCLUSIVE_PRETRAIN"
+  },
+  "model": {
+    "vocab_size": 256,
+    "context_size": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "d_model": 96,
+    "dropout": 0,
+    "parameters": 254592,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0005,
+    "batch_size": 25,
+    "gradient_clip_norm": 1,
+    "threads": 2,
+    "random_position_offsets": true,
+    "cpu_only": true
+  },
+  "data": {
+    "alphabet": "abcdefghijkl",
+    "header_prefix": "~",
+    "header_size": 2,
+    "skill_cue_bytes": "0123456789",
+    "train_payload_total_including_answer_max": 24,
+    "short_T1_payload_total": "min_prefix+1..24",
+    "long_T2_payload_total": [
+      48,
+      63
+    ],
+    "score_only_payload_target_index_at_least_min_prefix": true,
+    "split_sha256_rule": "sha256('mentra-foundation-v1|'+skill_id+'|'+sorted_unordered_key)",
+    "heldout_fraction": "ceil(25% of unordered start tuples), deterministic SHA256 rank",
+    "validation_keys": "first min(16,floor(heldout/2)) keys after independent SHA256 rank",
+    "sealed_keys": "next equal number of heldout keys, terminal only",
+    "evaluated_orderings": "two deterministic distinct permutations per heldout unordered key",
+    "evaluation_position_offsets": "0 and maximum permitted for each payload length; deduplicate when equal",
+    "train_lengths": "uniform min_prefix+1..24",
+    "train_keys": "sample unordered training key then uniform permutation",
+    "seed_pair_recurrence": "two distinct initial symbols; pair held out as unordered set, both orders excluded as initial conditions",
+    "caveat": "For recurrence, held-out starting pairs can occur internally in other trajectories; this is not an unseen-transition proof. Explicit task cue changes question relative to V0.46 uncued period inference."
+  },
+  "skills": [
+    {
+      "id": "S01",
+      "cue": "0",
+      "family": "periodic",
+      "operation": "repeat",
+      "period": 2,
+      "min_prefix": 4,
+      "description": "Repeat-2, distinct symbol pair"
+    },
+    {
+      "id": "S02",
+      "cue": "1",
+      "family": "modular_recurrence",
+      "operation": "sum",
+      "min_prefix": 6,
+      "description": "Two-back modular sum (a+b)%12"
+    },
+    {
+      "id": "S03",
+      "cue": "2",
+      "family": "periodic",
+      "operation": "repeat",
+      "period": 3,
+      "min_prefix": 6,
+      "description": "Repeat-3, distinct triple"
+    },
+    {
+      "id": "S04",
+      "cue": "3",
+      "family": "modular_recurrence",
+      "operation": "difference",
+      "min_prefix": 6,
+      "description": "Two-back modular difference (a-b)%12"
+    },
+    {
+      "id": "S05",
+      "cue": "4",
+      "family": "periodic",
+      "operation": "repeat",
+      "period": 4,
+      "min_prefix": 8,
+      "description": "Repeat-4, distinct tuple"
+    },
+    {
+      "id": "S06",
+      "cue": "5",
+      "family": "modular_recurrence",
+      "operation": "weighted_ab",
+      "min_prefix": 6,
+      "description": "Two-back (a+2b)%12"
+    },
+    {
+      "id": "S07",
+      "cue": "6",
+      "family": "periodic",
+      "operation": "repeat",
+      "period": 5,
+      "min_prefix": 10,
+      "description": "Repeat-5, distinct tuple"
+    },
+    {
+      "id": "S08",
+      "cue": "7",
+      "family": "modular_recurrence",
+      "operation": "weighted_ba",
+      "min_prefix": 6,
+      "description": "Two-back (2a+b)%12"
+    },
+    {
+      "id": "S09",
+      "cue": "8",
+      "family": "periodic",
+      "operation": "repeat",
+      "period": 6,
+      "min_prefix": 12,
+      "description": "Repeat-6, distinct tuple"
+    },
+    {
+      "id": "S10",
+      "cue": "9",
+      "family": "modular_recurrence",
+      "operation": "affine",
+      "min_prefix": 6,
+      "description": "Two-back (a+2b+1)%12"
+    }
+  ],
+  "mastery": {
+    "max_examples_per_skill": 60000,
+    "evaluation_every_examples": 250,
+    "required_consecutive_grid_points": 11,
+    "min_unrestricted_T1": 0.95,
+    "min_unrestricted_T2": 0.95,
+    "min_unrestricted_per_payload_length_T1": 0.9,
+    "min_unrestricted_per_payload_length_T2": 0.9,
+    "acquisition": "first grid of 11 uninterrupted full passes",
+    "cost_to_stop": "all batches through the eleventh qualifying grid, not only acquisition grid",
+    "censor_rule": "if no 11-grid streak by cap, RIGHT_CENSORED; no extrapolation; stop chain",
+    "selection_cannot_use_sealed": true,
+    "independent_terminal_sealed_floor": 0.95,
+    "independent_terminal_sealed_per_length_floor": 0.9
+  },
+  "retention": {
+    "when": "immediately after every skill mastery or censor: retest all earlier mastered skills before proceeding",
+    "per_skill_T1_floor": 0.95,
+    "per_skill_T2_floor": 0.95,
+    "per_length_floor": 0.9,
+    "max_absolute_drop_from_original_mastery_T1": 0.02,
+    "max_absolute_drop_from_original_mastery_T2": 0.02,
+    "fail_label": "FORGETTING_DETECTED",
+    "all_earlier_skills_required": true,
+    "one_terminal_test_of_sealed_only_after_full_chain": true
+  },
+  "costs": {
+    "count_examples": "all samples processed including masked samples and confirmations",
+    "count_optimizer_steps": "actual optimizer.step invocations only",
+    "trainable_parameters_touched": "unique scalar slots of parameters with gradients present and under optimizer control in phase",
+    "parameter_update_events": "trainable_parameter_slots_touched * actual optimizer_steps; additionally report exact unique slots",
+    "wall_clock_seconds": "perf_counter measured training phase inclusive evaluations",
+    "cpu_seconds": "process_time same phase",
+    "marginal": "new skill stage training, excludes earlier stages",
+    "cumulative": "sum all previous training and one-time pretraining; add method storage/add-on cost separately",
+    "scratch_control": "fresh same architecture, same seed-specific skill stream/cap/evaluation, independently initialized weights"
+  },
+  "seeds": {
+    "development": [
+      4701,
+      4702,
+      4703,
+      4704,
+      4705,
+      4706,
+      4707,
+      4708,
+      4709,
+      4710
+    ],
+    "fresh_confirmation": [
+      4801,
+      4802,
+      4803,
+      4804,
+      4805,
+      4806,
+      4807,
+      4808,
+      4809,
+      4810
+    ],
+    "shared_data_stream_within_seed": true,
+    "never_reuse_development_as_confirmation": true
+  },
+  "chain": {
+    "primary": [
+      "S01",
+      "S02",
+      "S03",
+      "S04",
+      "S05"
+    ],
+    "extension": [
+      "S06",
+      "S07",
+      "S08",
+      "S09",
+      "S10"
+    ],
+    "minimum_families": 2,
+    "first_skill_is_setup_cost_not_forward_savings": true,
+    "prohibit_cherry_picked_subchains": true
+  },
+  "breakthrough": {
+    "replicate_on_fresh_confirmation_seeds": true,
+    "min_passing_seeds_of_10": 8,
+    "all_primary_five_skills_mastered_and_retained": true,
+    "independent_sealed_T1_T2_at_terminal": true,
+    "for_each_skill_S02_to_S05_min_seeds_with_ratio_pass": 8,
+    "maximum_marginal_examples_ratio_to_scratch": 0.8,
+    "maximum_marginal_steps_ratio_to_scratch": 0.8,
+    "maximum_marginal_wall_seconds_ratio_to_scratch": 0.8,
+    "maximum_marginal_trainable_slots_ratio_to_scratch": 0.75,
+    "all_four_dimensions_must_pass_within_same_paired_seed": true,
+    "by_end_S05_min_seeds_passing_cumulative": 8,
+    "maximum_cumulative_examples_ratio_to_sum_of_scratch": 0.8,
+    "maximum_cumulative_steps_ratio_to_sum_of_scratch": 0.8,
+    "maximum_cumulative_wall_seconds_ratio_to_sum_of_scratch": 0.8,
+    "maximum_cumulative_parameter_update_events_ratio_to_sum_of_scratch": 0.8,
+    "pretraining_counted_in_cumulative": true,
+    "indeterminate_if_censored_comparison": "INCONCLUSIVE_CENSORED; report bounds, never use cap as observed acquisition",
+    "label_if_all_conditions_met": "BREAKTHROUGH_CONFIRMED_IN_SYNTHETIC_RULE_CHAIN_ONLY",
+    "label_if_measured_and_failed": "NO_BREAKTHROUGH",
+    "no_general_language_claim": true
+  },
+  "experimental_order": [
+    "foundation docs and threshold commit",
+    "harness and zero-step self-tests",
+    "owner review and approval",
+    "naive sequential baseline plus paired scratch, ten development seeds",
+    "owner baseline adjudication",
+    "replay-only with own preregistration and go/no-go",
+    "frozen-base-plus-small-addons with own preregistration and go/no-go",
+    "combinations only after separately approved independent gates",
+    "fresh confirmation if a mechanism qualifies"
+  ],
+  "future_mechanism_gates": {
+    "baseline_label": "NAIVE_BASELINE_REFERENCE_ONLY",
+    "additional_mechanism_relative_to_baseline": "must improve all-old-skill retention by at least 2/10 paired seeds and not worsen any primary skill median cost vs naive; also satisfy formal breakthrough vs scratch; owner go/no-go before each mechanism"
+  },
+  "infrastructure": {
+    "every_gated_shell_step": "set -o pipefail and deliberate-failure abort test",
+    "gate_dependencies": "separate prerequisite job with needs and if: success()",
+    "artifact_upload": "if: always(); training jobs do not push",
+    "publication": "single concurrency-limited publisher job; download artifacts; parse+verify SHA-256 before commit; fetch back+verify SHA-256 after commit; bounded retries full stderr",
+    "outcome_control": "predeclared first-pass grid difference <=250 examples, durable-pass equality, terminal unrestricted T1 and T2 each <=0.02 absolute; fail blocks dependent jobs",
+    "repro_metadata": [
+      "full lscpu",
+      "CPU model",
+      "torch.__config__.show()",
+      "torch threads",
+      "runner image",
+      "Python",
+      "torch",
+      "numpy",
+      "git SHA",
+      "protocol SHA256"
+    ],
+    "model_weight_saves": false,
+    "historical_quarantine_unmodified": true,
+    "no_censored_imputation": true,
+    "default_run_authorized": false
+  }
+}

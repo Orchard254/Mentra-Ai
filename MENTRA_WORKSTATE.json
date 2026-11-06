@@ -1,9 +1,9 @@
 {
   "schema_version": "mentra-active-state-v2",
-  "as_of": "2026-11-05",
+  "as_of": "2026-11-06",
   "purpose": "Canonical machine-readable continuation state: only next_task at root is active; tracks segregate paused text-role research from sequence-rule research.",
   "repository": "Orchard254/Mentra-Ai",
-  "active_track": "sequence_rules",
+  "active_track": "foundation_v1",
   "tracks": {
     "sequence_rules": {
       "label": "Sequence rules — V0.45 accepted; Stage 3 sequential single-rule transfer FAILED; V0.46 preflight only",
@@ -329,6 +329,29 @@
         ],
         "claim_limit": "A verified rationale contract demonstrates answer consistency and data-grounded support, not literal access to hidden neural thought or proof of causal reasoning."
       }
+    },
+    "foundation_v1": {
+      "label": "Continual learning and falling marginal cost — new foundation",
+      "status": "THRESHOLDS_PREREGISTERED_HARNESS_NOT_YET_VERIFIED",
+      "primary_chain": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S05"
+      ],
+      "extended_chain": [
+        "S06",
+        "S07",
+        "S08",
+        "S09",
+        "S10"
+      ],
+      "historical_verdicts_unmodified": true,
+      "protocol": "benchmarks/foundation_v1_thresholds.json",
+      "owner_approval_required_before_baseline": true,
+      "training_performed": false,
+      "weights_saved": false
     }
   },
   "official_release": {
@@ -349,17 +372,17 @@
     "update_workstate_in_place": true
   },
   "next_task": {
-    "version": "V0.46",
-    "track": "sequence_rules",
-    "type": "PREREGISTER_AND_PREFLIGHT_ONLY",
-    "status": "PREFLIGHT_TRIGGERED_AWAITING_ACTIONS_RESULT_OWNER_REVIEW",
+    "version": "FOUNDATION_V1",
+    "track": "foundation_v1",
+    "type": "PREREGISTER_HARNESS_SELFTEST_ONLY",
+    "status": "THRESHOLDS_COMMIT_PENDING_ZERO_STEP_HARNESS_SELFTEST",
     "training_authorized": false,
-    "workflow_launch_authorized": false,
-    "workflow_scope": "ZERO_OPTIMIZER_PREFLIGHT_ONLY",
-    "no_training": true,
-    "transfer_training_blocked": true,
-    "stop_after_preflight": true,
-    "note": "V0.46 protocol committed with SHA256 91ce8f81799b3588b84525ed092851395b0ca92013687d4e1f2e03ed61ecd0c2. Preflight-only trigger committed 46cdfc58ac6f2fe36a80ef095c790887d1e32c86; GitHub Actions run status not yet independently readable via connector. No training authorization; STOP for owner review."
+    "optimizer_steps_authorized": 0,
+    "baseline_authorized": false,
+    "stop_after": "HARNESS_SELFTEST_AND_OWNER_REVIEW",
+    "protocol": "benchmarks/foundation_v1_thresholds.json",
+    "replaces_next_job": "V0.47",
+    "note": "V0.46 a2 final INCONCLUSIVE_PRETRAIN unchanged; all prior tracks and checkpoints intact."
   },
   "open_issues": [
     {

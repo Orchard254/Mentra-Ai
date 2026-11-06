@@ -1,0 +1,11 @@
+# Foundation V1 — Prospective Decision Ledger
+
+2026-11-06, owner request (superseding **V0.47 as next job**, not altering historic records):
+
+1. A true breakthrough requires **retention and declining marginal cost** together across the fixed first-five-skill chain, two distinct rule families, and new-seed confirmation. No lone negative/positive transfer result is generalizable to the chain.
+2. These are proposed, locked-before-training numeric gates in `benchmarks/foundation_v1_thresholds.json`: 95% T1 and T2, >=90% on every T1/T2 length, eleven consecutive 250-example checkpoints, cap 60,000 examples/skill; earlier-skill retention >=95% each split, >=90% every length and <=2 percentage point absolute loss relative to original mastery. Censored runs remain censored.
+3. Formal new-skill cost gate: each skill S02–S05 must be <=0.80 scratch examples/steps/wall time and <=0.75 scratch trainable slots within the same matched seed, for >=8/10 fresh confirmation seeds for **each** skill. Full-chain retention+sealed pass and cumulative ratios <=0.80 also require >=8/10. Full model training by itself cannot show parameter-slot savings; that is intentionally a demanding gate for future add-ons.
+4. Distinguish unique trainable scalar slots, parameter-update events, actual optimizer steps, examples including masked batches, CPU time and wall time; report both marginal and cumulative including any pretraining. Report primary first-five chain before ten-skill extension. No cherry-picked subchains.
+5. Task cues are explicit. Recurrent initial-tuple holds do not prove unseen interior transitions; all claims must be scoped as synthetic task-cued learning. Same architecture, independent scratch init only; no checkpoint promotion or saved weights.
+6. This job includes only harness build and **zero optimizer step** tests, deliberately corrupted retention and failure-propagation tests. The naive baseline is blocked until owner approves commit-locked thresholds; replay, add-ons, combinations and confirmation remain blocked until their dedicated stages.
+7. Existing V0.41, V0.42, V0.45 final outcomes and V0.46 final `INCONCLUSIVE_PRETRAIN` stay unchanged. All prior source/JSON quarantine and infrastructure protections apply unchanged.

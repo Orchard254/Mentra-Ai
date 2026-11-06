@@ -333,16 +333,18 @@ def new_model(seed: int, spec: dict):
 def _phase_batch(skill: dict, split: Split, rng: random.Random, count: int):
     import torch
     total = rng.randint(skill["min_prefix"] + 1, 24)
-    xrows, yrows, offsets = [], [], []
+    xrows, yrows, offsets, provenance = [], [], [], []
     for _ in range(count):
         key = rng.choice(split.train)
         start = "".join(rng.sample(key, len(key)))
         x, y = encode(skill, start, total)
         xrows.append(x); yrows.append(y)
         offsets.append(rng.randint(0, CONTEXT - len(x)))
+        provenance.append({"origin_skill_id": skill["id"], "source_split": "train",
+                           "start": start, "total": total})
     return (torch.tensor(xrows, dtype=torch.long),
             torch.tensor(yrows, dtype=torch.long),
-            torch.tensor(offsets, dtype=torch.long), total)
+            torch.tensor(offsets, dtype=torch.long), total, tuple(provenance))
 
 
 def train_skill(model, seed: int, skill: dict, spec: dict) -> dict:
@@ -360,7 +362,14 @@ def train_skill(model, seed: int, skill: dict, spec: dict) -> dict:
     started_wall, started_cpu = time.perf_counter(), time.process_time()
     last_t1 = last_t2 = None
     while examples < spec["mastery"]["max_examples_per_skill"]:
-        x, y, offsets, total = _phase_batch(skill, split, rng, spec["model"]["batch_size"])
+        x, y, offsets, total, provenance = _phase_batch(
+            skill, split, rng, spec["model"]["batch_size"])
+        # Check the actual tensors and provenance just before forward/backward.
+        audit_training_batch(skill, [
+            {**record, "x": x[i].tolist(), "y": y[i].tolist(),
+             "offset": int(offsets[i])}
+            for i, record in enumerate(provenance)
+        ])
         indices = masked_target_indices(skill, total)
         model.train()
         logits = _forward_offsets(model, x, offsets)
@@ -691,3 +700,147 @@ def rehearsal_need(required_old_examples_to_retain: int | None) -> dict:
     return {"verified": True,
             "breakthrough_eligible": required_old_examples_to_retain == 0,
             "rehearsal_needed": required_old_examples_to_retain}
+
+
+# Foundation V1 a1 Round 2: pure provenance and non-gating diagnostic helpers.
+# No optimizer, model initialization, or weight mutation in these functions.
+
+def audit_training_batch(skill: dict, rows: list[dict]) -> dict:
+    """Reject old-skill, held-out, and untrusted shared-buffer rows at optimizer boundary.
+
+    Recompute canonical x/y instead of believing a changed origin tag. Every
+    permitted future optimizer path must invoke this guard on actual tensor
+    contents. Guard coverage of unknown future trainers is not yet certified.
+    """
+    spec = protocol()
+    registered = next((s for s in spec["skills"] if s["id"] == skill.get("id")), None)
+    if registered != skill:
+        raise AssertionError("UNKNOWN_OR_MUTATED_SKILL")
+    if not rows:
+        raise AssertionError("EMPTY_TRAINING_BATCH")
+    allowed = set(split_for(skill).train)
+    fields = {"origin_skill_id", "source_split", "start", "total",
+              "x", "y", "offset"}
+    for i, row in enumerate(rows):
+        if not isinstance(row, dict) or not fields.issubset(row):
+            raise AssertionError(f"PROVENANCE_MISSING_ROW_{i}")
+        if row["origin_skill_id"] != skill["id"]:
+            raise AssertionError(f"ZERO_REHEARSAL_VIOLATION_ROW_{i}")
+        if row["source_split"] != "train":
+            raise AssertionError(f"EVAL_OR_BUFFER_DATA_IN_TRAINING_ROW_{i}")
+        start = row["start"]
+        if not isinstance(start, str) or "".join(sorted(start)) not in allowed:
+            raise AssertionError(f"TRAIN_START_NOT_IN_ACTIVE_SPLIT_ROW_{i}")
+        total, offset = row["total"], row["offset"]
+        if not isinstance(total, int) or not skill["min_prefix"] + 1 <= total <= 24:
+            raise AssertionError(f"TRAIN_LENGTH_VIOLATION_ROW_{i}")
+        if not isinstance(offset, int) or offset < 0:
+            raise AssertionError(f"INVALID_OFFSET_ROW_{i}")
+        ex, ey = encode(skill, start, total)
+        if (list(row["x"]) != ex or list(row["y"]) != ey
+                or offset + len(ex) > CONTEXT):
+            raise AssertionError(f"NONCANONICAL_OR_REUSED_DATA_ROW_{i}")
+    return {"status": "ZERO_REHEARSAL_BATCH_AUDIT_PASS",
+            "skill": skill["id"], "verified_rows": len(rows)}
+
+
+def scratch_reference_plan(seed: int, skill_id: str) -> dict:
+    """Per-seed/per-skill scratch comparator identity, without running scratch."""
+    spec = protocol()
+    permitted = set(spec["seeds"]["development"] + spec["seeds"]["fresh_confirmation"])
+    if seed not in permitted:
+        raise ValueError("SCRATCH_SEED_NOT_PREDECLARED")
+    skills = [s["id"] for s in spec["skills"]]
+    if skill_id not in skills:
+        raise ValueError("SCRATCH_SKILL_NOT_PREDECLARED")
+    i = skills.index(skill_id)
+    stream = int(digest(f"{seed}|{skill_id}|foundation-v1-stream".encode())[:16], 16)
+    return {"seed": seed, "skill": skill_id,
+            "scratch_initialization_seed": seed * 100 + i + 1,
+            "training_stream_rng_sha256": digest(str(stream).encode()),
+            "reference": "same seed and skill, independent scratch, observed 11-grid stop cost",
+            "gating_fields": ["examples_seen", "optimizer_steps"],
+            "no_censored_imputation": True}
+
+
+def gap_fill_diagnostic(screened: list[dict], training: list[dict],
+                        confidence_threshold: float) -> dict:
+    """Pure fixture arithmetic, not an observed model/optimizer measurement."""
+    if not 0 <= confidence_threshold <= 1:
+        raise ValueError("GAP_CONFIDENCE_THRESHOLD_INVALID")
+    reference = {}
+    for row in screened:
+        if row.get("old_skill", False) or not row.get("origin_skill_id"):
+            raise AssertionError("UNATTESTED_OR_OLD_CANDIDATE")
+        if row["id"] in reference:
+            raise AssertionError("SCREEN_DUPLICATE_ID")
+        if not isinstance(row["correct"], bool) or not 0 <= row["confidence"] <= 1:
+            raise ValueError("INVALID_FROZEN_PREUPDATE_PREDICTION")
+        reference[row["id"]] = row
+    used = set()
+    needed_training = 0
+    for row in training:
+        key = row["id"]
+        if key in used or key not in reference or row != reference[key]:
+            raise AssertionError("TRAIN_ROW_NOT_SCREENED_OR_DUPLICATE")
+        used.add(key)
+        if not row["correct"] or row["confidence"] < confidence_threshold:
+            needed_training += 1
+    needed = sum(not r["correct"] or r["confidence"] < confidence_threshold
+                 for r in reference.values())
+    handled = len(reference) - needed
+    total = len(training)
+    return {
+        "screened_new_skill": len(reference),
+        "needed_wrong_or_uncertain": needed,
+        "already_correct_and_confident": handled,
+        "needed_fraction_screened": needed / len(reference) if reference else None,
+        "already_handled_fraction_screened": handled / len(reference) if reference else None,
+        "actual_new_skill_training_rows": total,
+        "needed_training_rows": needed_training,
+        "unneeded_training_rows": total - needed_training,
+        "training_gap_purity": needed_training / total if total else None,
+        "unneeded_training_fraction": (total - needed_training) / total if total else None,
+        "gap_only_fixture": total > 0 and needed_training == total,
+        "no_gaps_stop": needed == 0,
+        "screening_inference_calls": len(screened),
+        "status": "FIXTURE_ONLY_NOT_MODEL_OBSERVATION",
+    }
+
+
+def uncued_candidate_predictions(prefix: str) -> dict:
+    """Identify cross-rule next-target contradictions for a cue-free prefix."""
+    if not prefix or len(prefix) >= 63 or any(c not in ALPHABET for c in prefix):
+        raise ValueError("INVALID_UNCUED_PREFIX")
+    predictions = {}
+    for skill in protocol()["skills"]:
+        arity = skill["period"] if skill["family"] == "periodic" else 2
+        if len(prefix) < arity or len(set(prefix[:arity])) != arity:
+            continue
+        total = max(skill["min_prefix"] + 1, len(prefix) + 1)
+        sequence = payload(skill, prefix[:arity], total)
+        if sequence[:len(prefix)] == prefix:
+            predictions[skill["id"]] = sequence[len(prefix)]
+    return {
+        "compatible_rules": predictions,
+        "ambiguous_across_skills": len(set(predictions.values())) > 1,
+        "insufficient_evidence": len(predictions) == 0,
+    }
+
+
+def cue_ablation_cases(skill: dict, keys: tuple[str, ...], long: bool) -> list[dict]:
+    """No-grad data transformations only; evaluation NOT performed."""
+    out = []
+    for total, x, target, offset in case_specs(skill, keys, long):
+        prefix = "".join(chr(c) for c in x[2:])
+        label = uncued_candidate_predictions(prefix)
+        out.append({
+            "skill": skill["id"], "length": total, "target": target,
+            "offset": offset, "original_x": x,
+            "cue_free_x": [x[0], ord("?"), *x[2:]],
+            "scrambled_x": [x[0], ord(str((int(skill["cue"]) + 1) % 10)), *x[2:]],
+            "ambiguous_across_skills": label["ambiguous_across_skills"],
+            "insufficient_evidence": label["insufficient_evidence"],
+            "compatible_skill_count": len(label["compatible_rules"]),
+        })
+    return out

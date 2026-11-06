@@ -4,51 +4,84 @@ on:
     branches: ["research/foundation-v1-2026-11-06"]
     paths:
       - "mentra/foundation_harness.py"
+      - "mentra/foundation_a1_ambiguity_preflight.py"
       - "tests/test_foundation_harness.py"
+      - "tests/test_foundation_a1.py"
       - "benchmarks/foundation_v1_thresholds.json"
+      - "benchmarks/foundation_v1_amendment_a1.json"
       - ".github/workflows/mentra-foundation-selftest.yml"
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   fail-closed-gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
-      - name: Prove pipefail detects a deliberately failing command
+      - name: Prove pipefail blocks deliberate failing command
         shell: bash
         run: |
           set -euo pipefail
-          if (set -euo pipefail; python -c 'raise SystemExit(41)' | tee deliberate_failure.log); then
+          if (set -euo pipefail; python3 -c 'raise SystemExit(41)' | tee deliberate_failure.log); then
             echo "ERROR: FAILURE_PROPAGATION_BROKEN"
             exit 1
           else
             echo "EXPECTED_GATE_FAILURE_CAUGHT"
           fi
-      - name: Gate summary
+      - name: Prove dependency gate completed successfully
         shell: bash
         run: |
           set -euo pipefail
-          echo "FOUNDATION_PREFLIGHT_PASS_NO_TRAINING"
+          echo "FAIL_CLOSED_DEPENDENCY_PASS_NO_TRAINING"
+      - name: Upload failure proof even when a step fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundation-v1-pipefail-proof
+          path: deliberate_failure.log
+          if-no-files-found: warn
+          retention-days: 30
   selftest:
     needs: [fail-closed-gate]
     if: success()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Verify frozen machine-readable contract and run self-tests
+      - name: Validate workflow with actionlint
         shell: bash
         run: |
           set -euo pipefail
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 .github/workflows/mentra-foundation-selftest.yml 2>&1 | tee actionlint.log
+      - name: Compile source and run original fourteen tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile mentra/foundation_harness.py mentra/foundation_a1_ambiguity_preflight.py tests/test_foundation_harness.py tests/test_foundation_a1.py
           python -m unittest discover -s tests -p 'test_foundation_harness.py' -v 2>&1 | tee foundation_selftest.log
+      - name: Run amendment a1 eight no-optimizer tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p 'test_foundation_a1.py' -v 2>&1 | tee -a foundation_selftest.log
+      - name: Run exhaustive a1 ambiguity preflight without model creation
+        shell: bash
+        run: |
+          set -euo pipefail
+          python mentra/foundation_a1_ambiguity_preflight.py 2>&1 | tee ambiguity_preflight.log
           echo "NO_OPTIMIZER_STEPS_NO_BASELINE" | tee -a foundation_selftest.log
-      - name: Upload actual trace even when tests fail
+      - name: Upload actual traces even if any checks fail
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: foundation-v1-zero-step-selftest-trace
-          path: foundation_selftest.log
+          name: foundation-v1-a1-zero-step-selftest-trace
+          path: |
+            actionlint.log
+            foundation_selftest.log
+            ambiguity_preflight.log
+            benchmarks/foundation_v1_ambiguity_counts.json
           if-no-files-found: warn
           retention-days: 30

@@ -312,7 +312,11 @@ def verify_authorization(owner_approval: str | None, expected_protocol_sha256: s
         raise PermissionError("BASELINE_BLOCKED_NO_COMMITTED_PROTOCOL") from exc
     if tracked.stdout != PROTOCOL_PATH.read_bytes():
         raise PermissionError("BASELINE_BLOCKED_PROTOCOL_UNCOMMITTED_CHANGE")
-    return protocol()
+    # a1 requires four real understanding probes and shortcut controls BEFORE
+    # future baseline authorization.  The current runner lacks those probes;
+    # never silently fall back to old numeric-only passes_mastery().
+    raise PermissionError("BASELINE_BLOCKED_A1_UNDERSTANDING_PROBES_UNIMPLEMENTED")
+
 
 
 def new_model(seed: int, spec: dict):

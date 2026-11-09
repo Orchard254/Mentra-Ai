@@ -1,0 +1,47 @@
+name: Mentra research static preflights (no training)
+
+on:
+  push:
+    branches:
+      - research/architecture-reuse-feasibility-2026-11-09
+    paths:
+      - 'mentra/architecture_feasibility.py'
+      - 'mentra/understanding_probe_feasibility.py'
+      - 'mentra/transition_coverage_feasibility.py'
+      - 'mentra/recurrence_orbit_feasibility.py'
+      - 'mentra/pair_query_probe_preflight.py'
+      - 'tests/test_*feasibility.py'
+      - 'tests/test_rule_query_research_preflight.py'
+      - '.github/workflows/research-static-feasibility.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pure-static-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout the exact research commit
+        uses: actions/checkout@v4
+
+      - name: Pure standard-library source tests only (no Torch or optimizer)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          python3 -m unittest discover -s tests -p 'test_architecture_feasibility.py' -v
+          python3 -m unittest discover -s tests -p 'test_understanding_probe_feasibility.py' -v
+          python3 -m unittest discover -s tests -p 'test_transition_coverage_feasibility.py' -v
+          python3 -m unittest discover -s tests -p 'test_rule_query_research_preflight.py' -v
+
+      - name: Print zero-optimizer static feasibility summaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m mentra.architecture_feasibility
+          python3 -m mentra.understanding_probe_feasibility
+          python3 -m mentra.transition_coverage_feasibility
+          python3 -m mentra.recurrence_orbit_feasibility
+          python3 -m mentra.pair_query_probe_preflight

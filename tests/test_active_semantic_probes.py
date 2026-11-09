@@ -135,6 +135,10 @@ class ActiveProbeContracts(unittest.TestCase):
             self.assertLessEqual(a['labels'],12)
             self.assertTrue(a['audit_passed'])
             self.assertEqual(a['audit_labels'],2)
+            self.assertEqual(a['interventions'],
+                             a['selection_interventions']+a['audit_interventions'])
+            self.assertEqual(a['audit_interventions'],
+                             sum(row[0].bit_count() for row in a['audit_trace']))
             self.assertTrue(a['whole_domain_equivalent'])
             self.assertEqual(a['candidate_count'],144)
             self.assertEqual(result['results']['active']['target']['correct'],64)

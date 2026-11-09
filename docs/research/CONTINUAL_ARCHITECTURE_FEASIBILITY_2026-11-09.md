@@ -110,3 +110,22 @@ Additional reading:
 - Wang et al., *Self-Expansion of Pre-trained Models with Mixture of Adapters for Continual Learning*, CVPR (2025), reuse-vs-expand architecture with explicit model growth accounting. https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Self-Expansion_of_Pre-trained_Models_with_Mixture_of_Adapters_for_Continual_CVPR_2025_paper.html
 
 **Execution boundary:** New tests are checked into the draft research branch, but have not been run from a checked-out repository. Static split counts were independently recomputed; they are not a substitute for exact-source test execution.
+
+
+## Stronger result: all five recurrence selection sets have full two-back lookup coverage
+
+`python -m mentra.transition_coverage_feasibility` is another pure-standard-library, **zero-model, zero-optimizer** diagnostic. It uses the existing task-specific train-start support and original allowable 7..24 training lengths, enumerates each *scored* two-back context and its next-symbol target, builds a finite context→target dictionary for each recurrence skill, then evaluates **selection-only** T1 and T2 last-token cases (not sealed). A separate independent reimplementation enumerated the same deterministic rules and produced:
+
+| Recurrence skill | Training-support distinct two-back states / 144 | Selection T1 lookup correct | Selection T2 lookup correct |
+| --- | ---: | ---: | ---: |
+| S02 sum | 143 | 288/288 | 256/256 |
+| S04 difference | 143 | 288/288 | 256/256 |
+| S06 weighted a+2b | 142 | 288/288 | 256/256 |
+| S08 weighted 2a+b | 36 | 288/288 | 256/256 |
+| S10 affine | 144 | 288/288 | 256/256 |
+
+**Interpretation:** every two-token state used by the current recurrence selection prompts is in the **reachable scored training-example support** for that skill. A deterministic task-aware finite lookup can achieve 100% without inferring the modular arithmetic law at test time. This is **not** a trained model's measured performance. Actual stochastic training batches may see fewer states; the calculation establishes possible exposure, not actual exposure.
+
+Do not conclude the periodic-task family has the same defect: its train/holdout splits exclude *entire unordered p-symbol sets*, so a literal stored p-token-context dictionary cannot simply retrieve heldout sets; copying from p positions earlier is a different, generalizing algorithm. Each family needs its own genuine shortcut comparator.
+
+**Decision implication:** existing recurrence T1/T2 scores, even if a future neural model attains them, cannot be called unseen-transition mathematical generalization without additional disjoint-transition or causally informative probes. The proposed frozen-base transfer experiment must include an anti-lookup recurrence condition **before** training, with documented feasibility and sampling coverage, and must label old evaluation as `KNOWN_TRANSITIONS_TASK_AWARE`. The locked Foundation protocol and earlier results are not rewritten. New prospective tests require approval and separate preregistration.

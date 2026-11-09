@@ -77,3 +77,36 @@ To claim **system efficiency**, compare marginal AND cumulative examples and opt
 - *From task-aware to task-agnostic parameter isolation for incremental learning* (2025), task identity/routing distinction. https://link.springer.com/article/10.1007/s11063-025-11792-4
 
 **Current empirical outcome: NONE.** This is an architectural hypothesis, budget calculation, and pre-experiment design; zero optimizer steps are part of its scope.
+
+
+## Follow-up: current Foundation understanding probes are not merely missing code
+
+The pure-data feasibility audit `python -m mentra.understanding_probe_feasibility` calls Foundation's actual deterministic split and payload generator. It checks the exact frozen protocol SHA and makes no model/optimizer calls. Current static results independently recomputed from the split algorithm:
+
+| Skill | Unordered training starts | Existing validation starts | Unique training-start symbols | New validation symbols |
+| --- | ---: | ---: | ---: | --- |
+| S01 | 49 | 8 | 12/12 | 0 |
+| S02 | 49 | 8 | 12/12 | 0 |
+| S03 | 165 | 16 | 12/12 | 0 |
+| S04 | 49 | 8 | 12/12 | 0 |
+| S05 | 371 | 16 | 12/12 | 0 |
+| S06 | 49 | 8 | 12/12 | 0 |
+| S07 | 594 | 16 | 12/12 | 0 |
+| S08 | 49 | 8 | 12/12 | 0 |
+| S09 | 693 | 16 | 12/12 | 0 |
+| S10 | 49 | 8 | 12/12 | 0 |
+
+Therefore the current validation cannot prove unseen-symbol generalization within *any* skill; it tests held-out initial tuples, not alphabet novelty. For recurrence S02, even `ef` (no `j`) generates `efj...` by `(4+5)%12=9`, so excluding novel tokens from *starting tuples only* would leak them through outputs. A new prospective generator/split must audit the **entire scored training stream**, not just its initial conditions. Do not inspect sealed test keys when designing the revision.
+
+Other distinct features: training payload length is at most 24, and T2 is 48–63, so T2 does offer length extrapolation. However the length-63 T2 input already consumes 64 positions including header, making an additional absolute positional shift impossible for that length. The current one-skill-per-sequence generator cannot evaluate novel two-rule compositions without a separately specified composition task.
+
+**Warning about anti-shortcut certification:** For an exact periodic-p task, an adaptive p-step lookback is *the true rule*, not necessarily an invalid shortcut. A gate that automatically rejects any fixed-lookback result performing well on each probe can reject an exact legitimate periodic-rule solver. Predeclare what distinguishes an uninformative memorizer from the target algorithm, and test novel combinations/interventions that separate them, rather than declaring every successful compact algorithm a disqualifying shortcut. This is a protocol-design risk, **not** a new historical experimental verdict.
+
+These findings mean future feasibility work must be designed before owner authorization of optimizer work. They do not justify relaxing the locked a1/a2 breakthrough requirements or using confirmation/sealed rows for design.
+
+Additional reading:
+- van de Ven, Tuytelaars and Tolias, *Three types of incremental learning*, Nature Machine Intelligence (2022), task-aware vs task-agnostic distinction. https://pmc.ncbi.nlm.nih.gov/articles/PMC9771807/
+- Geirhos et al., *Shortcut learning in deep neural networks*, Nature Machine Intelligence (2020), test robust generalization beyond easy shortcuts. https://doi.org/10.1038/s42256-020-00257-z
+- Wang et al., *Self-Expansion of Pre-trained Models with Mixture of Adapters for Continual Learning*, CVPR (2025), reuse-vs-expand architecture with explicit model growth accounting. https://openaccess.thecvf.com/content/CVPR2025/html/Wang_Self-Expansion_of_Pre-trained_Models_with_Mixture_of_Adapters_for_Continual_CVPR_2025_paper.html
+
+**Execution boundary:** New tests are checked into the draft research branch, but have not been run from a checked-out repository. Static split counts were independently recomputed; they are not a substitute for exact-source test execution.

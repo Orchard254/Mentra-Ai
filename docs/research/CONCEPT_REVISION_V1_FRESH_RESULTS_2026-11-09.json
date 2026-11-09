@@ -1,0 +1,3469 @@
+{
+  "failed_seeds": 0,
+  "modes": [
+    "OR",
+    "AND",
+    "IMPLIES",
+    "UNCHANGED"
+  ],
+  "results": [
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 44,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 23,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "7ffb786027c9cffeaca46b4bcf8af605ae454af6a5226bb1bedf192e4b2148f8"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c1684659f3fbbb2745f351d166d0448630c6025c28e6abfacf2847c8959ee089",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "0f758a18daecfcea5fd6d676e621d852f28f795bea30ea65a271d6598fc0ff5e",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "e323932a29c031fb6d9930106b71adf08b55395682566c5e3b0b97dd5baf9375",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1110",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "80bc4efb3b62da83a040e98677d8921bdabb256d9dc053aad989de934fb40cd1",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "OR",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 23,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1110",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "80bc4efb3b62da83a040e98677d8921bdabb256d9dc053aad989de934fb40cd1",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.598,
+      "seed": 12701,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 33
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 22,
+          "state_mask": 86
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 12,
+          "state_mask": 162
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 6,
+          "state_mask": 42
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 3,
+          "state_mask": 113
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 1,
+          "state_mask": 15
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 14,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 18,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "a60e6ca654a588afbe93f2492a06b386993660ccf0d87c6d5feb1f6120418c0a"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c1684659f3fbbb2745f351d166d0448630c6025c28e6abfacf2847c8959ee089",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "0f758a18daecfcea5fd6d676e621d852f28f795bea30ea65a271d6598fc0ff5e",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "e323932a29c031fb6d9930106b71adf08b55395682566c5e3b0b97dd5baf9375",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1000",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "6caeda2cb427d106b1cc26cd2e0c59a98560dc7823cb078fec006d781d621465",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "AND",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 18,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1000",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "6caeda2cb427d106b1cc26cd2e0c59a98560dc7823cb078fec006d781d621465",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.607,
+      "seed": 12701,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 33
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 86
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 11,
+          "state_mask": 144
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 5,
+          "state_mask": 56
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 17
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 36
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 66
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 11,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 23,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "0f5991b4569f420df509d5f4631a33392ce5880aff9bb117d54048b0beff82dd"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c1684659f3fbbb2745f351d166d0448630c6025c28e6abfacf2847c8959ee089",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "0f758a18daecfcea5fd6d676e621d852f28f795bea30ea65a271d6598fc0ff5e",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "e323932a29c031fb6d9930106b71adf08b55395682566c5e3b0b97dd5baf9375",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1011",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "3538124f055d2ebeee17036e93cdd0f3465ad9522af8146a30514011938b24d5",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "IMPLIES",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 23,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1011",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "3538124f055d2ebeee17036e93cdd0f3465ad9522af8146a30514011938b24d5",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.586,
+      "seed": 12701,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": true,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 33
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 86
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 10,
+          "state_mask": 144
+        },
+        {
+          "label": true,
+          "physical_activations": 7,
+          "remaining": 5,
+          "state_mask": 127
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 66
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 1,
+          "state_mask": 42
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "guard": {
+        "accepted": false,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 20,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": false,
+        "old_version_revalidated_within_grammar": true,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": false,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED",
+        "stored_query_labels": 0,
+        "transcript_digest": "3eb3543129701cd2fd5e17cda119c00d1923c5a94f8dbcf80b2d2370120e400d"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "9c6a3a5d89e86cc1107c150efac90243f53e2b3499c555bf65a41b7921bf5271",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c1684659f3fbbb2745f351d166d0448630c6025c28e6abfacf2847c8959ee089",
+            "status": "AWAITING_TARGET_CHECK"
+          },
+          "stale_target": {
+            "original_sha256": "0f758a18daecfcea5fd6d676e621d852f28f795bea30ea65a271d6598fc0ff5e",
+            "status": "ACTIVE_REVALIDATED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "e323932a29c031fb6d9930106b71adf08b55395682566c5e3b0b97dd5baf9375",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "provisional": true,
+          "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+        }
+      },
+      "mode": "UNCHANGED",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 20,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "provisional": true,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.369,
+      "seed": 12701,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 33
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 86
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 10,
+          "state_mask": 144
+        },
+        {
+          "label": true,
+          "physical_activations": 7,
+          "remaining": 5,
+          "state_mask": 127
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 36
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 40,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 9,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 17,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "71e6deca3e381fbe52b1da4ffd06f4e2229566b37d30733386c5eeb56c6232d1"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "5a8623f8a3455d771dd4c27fde4535bd39ed9726b9d2a9e54ef8b37a8202844e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "91ba69d0c45504c42a60777fe494fab842ba9ecfa945872da642430bbc4eead8",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a577b9c47e85f282422f124d01334b4c65b4b5a6f2d29b0922f8de644b00cc85",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1110",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "38952d8f78a2be241bb313d36cc72c674640a64414a1ab9505871cc9b745b672",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "OR",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 17,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 9,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1110",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "38952d8f78a2be241bb313d36cc72c674640a64414a1ab9505871cc9b745b672",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.525,
+      "seed": 12702,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 1
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 48
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 23,
+          "state_mask": 24
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 11,
+          "state_mask": 90
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 6,
+          "state_mask": 20
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 160
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 9
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 130
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 16,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 9,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 19,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "62dc283c88ae01e5cce42671447113fc1df79b51395563f8a406cb0c1ab4d5fd"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "5a8623f8a3455d771dd4c27fde4535bd39ed9726b9d2a9e54ef8b37a8202844e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "91ba69d0c45504c42a60777fe494fab842ba9ecfa945872da642430bbc4eead8",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a577b9c47e85f282422f124d01334b4c65b4b5a6f2d29b0922f8de644b00cc85",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1000",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "00bb3df38309afad01bf28755f58bc641ea68798bfe954c4c9f5f5eacee5772c",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "AND",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 19,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 9,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1000",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "00bb3df38309afad01bf28755f58bc641ea68798bfe954c4c9f5f5eacee5772c",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.443,
+      "seed": 12702,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 1
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 48
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 20,
+          "state_mask": 24
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 70
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 5,
+          "state_mask": 148
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 130
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 2,
+          "state_mask": 19
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 1,
+          "state_mask": 76
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 15,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 9,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 20,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "09cc15ee19e2d11f1e62f7725490a8ad8ce0d4a3fac574438af3d1da320fb0a2"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "5a8623f8a3455d771dd4c27fde4535bd39ed9726b9d2a9e54ef8b37a8202844e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "91ba69d0c45504c42a60777fe494fab842ba9ecfa945872da642430bbc4eead8",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a577b9c47e85f282422f124d01334b4c65b4b5a6f2d29b0922f8de644b00cc85",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1011",
+          "evidence_labels": 7,
+          "independent_audit_labels": 2,
+          "new_version_id": "e406458b12b120b63c447d16142cd12fa1acfc8d527669ea40910ad777ec656e",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "IMPLIES",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 20,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 9,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1011",
+        "evidence_labels": 7,
+        "independent_audit_labels": 2,
+        "new_version_id": "e406458b12b120b63c447d16142cd12fa1acfc8d527669ea40910ad777ec656e",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.441,
+      "seed": 12702,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": true,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 1
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 48
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 18,
+          "state_mask": 67
+        },
+        {
+          "label": true,
+          "physical_activations": 6,
+          "remaining": 9,
+          "state_mask": 219
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 4,
+          "state_mask": 76
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 2,
+          "state_mask": 148
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 130
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "guard": {
+        "accepted": false,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 9,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 18,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": false,
+        "old_version_revalidated_within_grammar": true,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": false,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED",
+        "stored_query_labels": 0,
+        "transcript_digest": "87ca8b14c9ccd47af1030d2e3befccdd669b4c938f72cecb626dfd8889e29d9b"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "2ff67d008af6abd39953351fb8f08c3c1760be8a2b076dc7ab165ba9648e4d33",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "5a8623f8a3455d771dd4c27fde4535bd39ed9726b9d2a9e54ef8b37a8202844e",
+            "status": "AWAITING_TARGET_CHECK"
+          },
+          "stale_target": {
+            "original_sha256": "91ba69d0c45504c42a60777fe494fab842ba9ecfa945872da642430bbc4eead8",
+            "status": "ACTIVE_REVALIDATED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a577b9c47e85f282422f124d01334b4c65b4b5a6f2d29b0922f8de644b00cc85",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "provisional": true,
+          "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+        }
+      },
+      "mode": "UNCHANGED",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 18,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 9,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "provisional": true,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.388,
+      "seed": 12702,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 1
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 48
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 18,
+          "state_mask": 67
+        },
+        {
+          "label": true,
+          "physical_activations": 6,
+          "remaining": 9,
+          "state_mask": 219
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 5,
+          "state_mask": 9
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 130
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 20
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 41,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 10,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 17,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "29b7d9d5686259913f2b56465003b5df03a2a51bdcaca8bdd6152f7299f9db94"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c3a19770beaa2e19e577d2ab98917efce28e8c8d4be47bbb1e473afb0776d6b2",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "54f17c5329b4e59bb5722b017d422d472a7fcb4e0e7799741d3c67c2ef2bb336",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9eba2c8fd4e09f8d0078815003aaefb952dcedcd1b747d736dd6c1182abdf1cc",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1110",
+          "evidence_labels": 7,
+          "independent_audit_labels": 2,
+          "new_version_id": "a258005c3d9ed6152be0b88aed1e80fc6d99f3e49e61c00215beb294e6dfedd9",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "OR",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 17,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 10,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1110",
+        "evidence_labels": 7,
+        "independent_audit_labels": 2,
+        "new_version_id": "a258005c3d9ed6152be0b88aed1e80fc6d99f3e49e61c00215beb294e6dfedd9",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.479,
+      "seed": 12703,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 22,
+          "state_mask": 54
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 12,
+          "state_mask": 72
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 6,
+          "state_mask": 15
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 160
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 17
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 12,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 10,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 19,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "802104cb0f1d01baf532dd57d6aa6d7ac73a5c65c54589e44a1dc8f95251c3f3"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c3a19770beaa2e19e577d2ab98917efce28e8c8d4be47bbb1e473afb0776d6b2",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "54f17c5329b4e59bb5722b017d422d472a7fcb4e0e7799741d3c67c2ef2bb336",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9eba2c8fd4e09f8d0078815003aaefb952dcedcd1b747d736dd6c1182abdf1cc",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1000",
+          "evidence_labels": 7,
+          "independent_audit_labels": 2,
+          "new_version_id": "05c89a08a099caf4d4e1bec8b4f1dcf9728e94a5717836bc95675d9c92d555c3",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "AND",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 19,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 10,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1000",
+        "evidence_labels": 7,
+        "independent_audit_labels": 2,
+        "new_version_id": "05c89a08a099caf4d4e1bec8b4f1dcf9728e94a5717836bc95675d9c92d555c3",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.427,
+      "seed": 12703,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 129
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 54
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 49
+        },
+        {
+          "label": true,
+          "physical_activations": 5,
+          "remaining": 5,
+          "state_mask": 248
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 144
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 17
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 14,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 10,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 20,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "9d141857c38483ea8d007214373b435f74e2e9b58bc8c5e553b5b5cceca059e1"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c3a19770beaa2e19e577d2ab98917efce28e8c8d4be47bbb1e473afb0776d6b2",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "54f17c5329b4e59bb5722b017d422d472a7fcb4e0e7799741d3c67c2ef2bb336",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9eba2c8fd4e09f8d0078815003aaefb952dcedcd1b747d736dd6c1182abdf1cc",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1011",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "b058e6fd9341f9ef46b00746bc17980e5b9dd34898577aa7ac368a86af9bcc14",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "IMPLIES",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 20,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 10,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1011",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "b058e6fd9341f9ef46b00746bc17980e5b9dd34898577aa7ac368a86af9bcc14",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.546,
+      "seed": 12703,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": true,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 54
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 11,
+          "state_mask": 49
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 6,
+          "state_mask": 170
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 72
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 144
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "guard": {
+        "accepted": false,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 10,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 18,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": false,
+        "old_version_revalidated_within_grammar": true,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": false,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED",
+        "stored_query_labels": 0,
+        "transcript_digest": "cae3ce7e430fa9ad47c1f6fa11c93c5277a5d73bbd8b4436082f66e8cc6b238a"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "be789c7d5d469bc5e686e885aec99c654b067745d270de97ac14793a33ee9629",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "c3a19770beaa2e19e577d2ab98917efce28e8c8d4be47bbb1e473afb0776d6b2",
+            "status": "AWAITING_TARGET_CHECK"
+          },
+          "stale_target": {
+            "original_sha256": "54f17c5329b4e59bb5722b017d422d472a7fcb4e0e7799741d3c67c2ef2bb336",
+            "status": "ACTIVE_REVALIDATED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9eba2c8fd4e09f8d0078815003aaefb952dcedcd1b747d736dd6c1182abdf1cc",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "provisional": true,
+          "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+        }
+      },
+      "mode": "UNCHANGED",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 18,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 10,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "provisional": true,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.435,
+      "seed": 12703,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 54
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 11,
+          "state_mask": 49
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 6,
+          "state_mask": 170
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 72
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 17
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 41,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 22,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "a6d7450072a1e0a21de3c233f65ea3edfac30e1e084c626795560700f5a5a6d7"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "49089f520ff9f16807cc43d65ab01cc6bb5b05a77b0e762a3e37b5b8c0845868",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "7395acdb3a85e09c51d53f37fe0dc8cc3f3a8e0c11bc7cf7b99f8635d3a3dfd4",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "534db559cadcbe2c420048aec7337ee66d27f854d10bd9cf0a7ac995aff74d11",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1110",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "a633c14a5e028c6da0b671aefcf2f9b9c0c3d7f63fabff94944acc53f991b434",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "OR",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 22,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1110",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "a633c14a5e028c6da0b671aefcf2f9b9c0c3d7f63fabff94944acc53f991b434",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.526,
+      "seed": 12704,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 20,
+          "state_mask": 168
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 76
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 5,
+          "state_mask": 23
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 3,
+          "state_mask": 14
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 2,
+          "state_mask": 146
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 1,
+          "state_mask": 208
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 15,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 26,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "36de3d525ec0eb0fc5ef31645dd237c810e45050d568d996640370df954541b7"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "49089f520ff9f16807cc43d65ab01cc6bb5b05a77b0e762a3e37b5b8c0845868",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "7395acdb3a85e09c51d53f37fe0dc8cc3f3a8e0c11bc7cf7b99f8635d3a3dfd4",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "534db559cadcbe2c420048aec7337ee66d27f854d10bd9cf0a7ac995aff74d11",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1000",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "ff8390cde535d0482932bfec546b7aad7f9cb4604c4b73101f6dc1fb4b8f11a5",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "AND",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 26,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1000",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "ff8390cde535d0482932bfec546b7aad7f9cb4604c4b73101f6dc1fb4b8f11a5",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.448,
+      "seed": 12704,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 129
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 24,
+          "state_mask": 195
+        },
+        {
+          "label": true,
+          "physical_activations": 5,
+          "remaining": 12,
+          "state_mask": 55
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 6,
+          "state_mask": 71
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 3,
+          "state_mask": 146
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 2,
+          "state_mask": 21
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 1,
+          "state_mask": 57
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 14,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 18,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "616bcd49911c9f40d46a00014d5775ede9be1c2c057f17dde92a1188ac51a4ca"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "49089f520ff9f16807cc43d65ab01cc6bb5b05a77b0e762a3e37b5b8c0845868",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "7395acdb3a85e09c51d53f37fe0dc8cc3f3a8e0c11bc7cf7b99f8635d3a3dfd4",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "534db559cadcbe2c420048aec7337ee66d27f854d10bd9cf0a7ac995aff74d11",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1011",
+          "evidence_labels": 7,
+          "independent_audit_labels": 2,
+          "new_version_id": "3994e73551b7781498921cfdaaf281c21da194f0145226077c01fc6bf96c98c3",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "IMPLIES",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 18,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1011",
+        "evidence_labels": 7,
+        "independent_audit_labels": 2,
+        "new_version_id": "3994e73551b7781498921cfdaaf281c21da194f0145226077c01fc6bf96c98c3",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.423,
+      "seed": 12704,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": true,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 20,
+          "state_mask": 168
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 76
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 5,
+          "state_mask": 23
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 2,
+          "state_mask": 146
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 130
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "guard": {
+        "accepted": false,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 7,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 19,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": false,
+        "old_version_revalidated_within_grammar": true,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": false,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED",
+        "stored_query_labels": 0,
+        "transcript_digest": "11470a9253198e97b50221b3d6292f2ef7ed08a74429b9e06b5d36bdbab31b48"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "cc03a51e26bfda9ffe1dec7043249ba6b6c5493f9158a7d3b0ea293d6ec94076",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "49089f520ff9f16807cc43d65ab01cc6bb5b05a77b0e762a3e37b5b8c0845868",
+            "status": "AWAITING_TARGET_CHECK"
+          },
+          "stale_target": {
+            "original_sha256": "7395acdb3a85e09c51d53f37fe0dc8cc3f3a8e0c11bc7cf7b99f8635d3a3dfd4",
+            "status": "ACTIVE_REVALIDATED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "534db559cadcbe2c420048aec7337ee66d27f854d10bd9cf0a7ac995aff74d11",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "provisional": true,
+          "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+        }
+      },
+      "mode": "UNCHANGED",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 19,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 7,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "provisional": true,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.312,
+      "seed": 12704,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 129
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 20,
+          "state_mask": 168
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 76
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 5,
+          "state_mask": 23
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 3,
+          "state_mask": 14
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 1,
+          "state_mask": 146
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 35,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 6,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 17,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "2b3216949e4682f62d580cec55008211d108ba8170e21236db91850de9a0bd5c"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "a719ae7826cef2f4bba8f5421680e220e4789944a105c436168d0f23fe166fad",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "48451612520a2ede1ba822b387cf48ea00ccda62e7edaad3ab1758048f444614",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a285b7612426880480833eabf7f4d18d5c57fdfae8ab92cfbd122eea349e13bb",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1110",
+          "evidence_labels": 7,
+          "independent_audit_labels": 2,
+          "new_version_id": "0d8941ab12e2ac21bcc69de50bfbdb765f87bc6a1aebe3a28bf7e8968aa79c92",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "OR",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 17,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 6,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1110",
+        "evidence_labels": 7,
+        "independent_audit_labels": 2,
+        "new_version_id": "0d8941ab12e2ac21bcc69de50bfbdb765f87bc6a1aebe3a28bf7e8968aa79c92",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.396,
+      "seed": 12705,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 48
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 22,
+          "state_mask": 135
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 11,
+          "state_mask": 76
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 5,
+          "state_mask": 168
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 3
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 17
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 13,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 6,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 21,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "a5e9f68f41930cbca9bc6edde584b296231f46b1888d09b984968728a12e1333"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "a719ae7826cef2f4bba8f5421680e220e4789944a105c436168d0f23fe166fad",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "48451612520a2ede1ba822b387cf48ea00ccda62e7edaad3ab1758048f444614",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a285b7612426880480833eabf7f4d18d5c57fdfae8ab92cfbd122eea349e13bb",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1000",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "dd03fbf630600d3fc978f8d455dcc6687eb1d8fd905f65ad92e51e5cc8246ea2",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "AND",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 21,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 6,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1000",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "dd03fbf630600d3fc978f8d455dcc6687eb1d8fd905f65ad92e51e5cc8246ea2",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.466,
+      "seed": 12705,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 43,
+          "state_mask": 48
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 135
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 11,
+          "state_mask": 40
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 6,
+          "state_mask": 38
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 3,
+          "state_mask": 168
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 1,
+          "state_mask": 120
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 10,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "guard": {
+        "accepted": true,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 6,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 22,
+        "new_target_query_labels": 8,
+        "old_and_descendants_quarantined": true,
+        "old_version_revalidated_within_grammar": false,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": true,
+        "status": "REPAIRED_WITH_QUARANTINE",
+        "stored_query_labels": 0,
+        "transcript_digest": "b220e3ffd630bb517e51871d6c936751b39903ec02bee455b6ce61dc1c3f2325"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "a719ae7826cef2f4bba8f5421680e220e4789944a105c436168d0f23fe166fad",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "48451612520a2ede1ba822b387cf48ea00ccda62e7edaad3ab1758048f444614",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a285b7612426880480833eabf7f4d18d5c57fdfae8ab92cfbd122eea349e13bb",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "accompanying_feature": 3,
+          "boolean_truth_table": "1011",
+          "evidence_labels": 8,
+          "independent_audit_labels": 2,
+          "new_version_id": "db757a05bc4b749fb78e0f5050cdc8882466337202116299fb4088f00770e1fb",
+          "old_target_snapshot_retained_for_provenance": true,
+          "old_target_valid_for_prediction": false,
+          "provisional": true,
+          "quarantined_concepts": [
+            "stale_target",
+            "stale_descendant"
+          ],
+          "retained_concepts": [
+            "learned_parent",
+            "unaffected_sibling"
+          ],
+          "source_concept": "learned_parent",
+          "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+          "status": "REPAIRED_WITH_QUARANTINE"
+        }
+      },
+      "mode": "IMPLIES",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 8,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 22,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 6,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "accompanying_feature": 3,
+        "boolean_truth_table": "1011",
+        "evidence_labels": 8,
+        "independent_audit_labels": 2,
+        "new_version_id": "db757a05bc4b749fb78e0f5050cdc8882466337202116299fb4088f00770e1fb",
+        "old_target_snapshot_retained_for_provenance": true,
+        "old_target_valid_for_prediction": false,
+        "provisional": true,
+        "quarantined_concepts": [
+          "stale_target",
+          "stale_descendant"
+        ],
+        "retained_concepts": [
+          "learned_parent",
+          "unaffected_sibling"
+        ],
+        "source_concept": "learned_parent",
+        "source_fingerprint": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+        "status": "REPAIRED_WITH_QUARANTINE"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.483,
+      "seed": 12705,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": true,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 48
+        },
+        {
+          "label": false,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 135
+        },
+        {
+          "label": false,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 35
+        },
+        {
+          "label": true,
+          "physical_activations": 6,
+          "remaining": 5,
+          "state_mask": 95
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 36
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 2,
+          "state_mask": 17
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 40
+        }
+      ]
+    },
+    {
+      "all_old_knowledge_unchanged": true,
+      "blind_stale_target": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "guard": {
+        "accepted": false,
+        "anchor_supervised_labels": 16,
+        "anchors_tested": true,
+        "anchors_valid": true,
+        "audit_action_activations": 6,
+        "audit_supervised_labels": 2,
+        "new_target_probe_action_activations": 20,
+        "new_target_query_labels": 7,
+        "old_and_descendants_quarantined": false,
+        "old_version_revalidated_within_grammar": true,
+        "remaining_functional_explanations": 1,
+        "saved_training_examples": 0,
+        "sources_unchanged": true,
+        "stale_old_target_detected": false,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED",
+        "stored_query_labels": 0,
+        "transcript_digest": "b313332a42a14d5952f9ac0957a41abc729d42c0a52cbf0c90eea75b80d59a0e"
+      },
+      "knowledge_registry": {
+        "nodes": {
+          "learned_parent": {
+            "original_sha256": "871d2804f78fd3d80c72c1b278c855a2ff629afe3674197c638db0c1e11e2235",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "a719ae7826cef2f4bba8f5421680e220e4789944a105c436168d0f23fe166fad",
+            "status": "AWAITING_TARGET_CHECK"
+          },
+          "stale_target": {
+            "original_sha256": "48451612520a2ede1ba822b387cf48ea00ccda62e7edaad3ab1758048f444614",
+            "status": "ACTIVE_REVALIDATED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "a285b7612426880480833eabf7f4d18d5c57fdfae8ab92cfbd122eea349e13bb",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "old_target_used_for_application_predictions": false,
+        "raw_old_snapshots_still_immutable": true,
+        "replacement_definition": {
+          "provisional": true,
+          "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+        }
+      },
+      "mode": "UNCHANGED",
+      "parent_poison_rejected": true,
+      "parent_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "physical_costs": {
+        "new_anchor_verification_labels": 16,
+        "new_repair_audit_labels": 2,
+        "new_repair_labels": 7,
+        "new_world_test_labels_used_for_training": 0,
+        "old_descendant_train_labels": 64,
+        "old_sibling_train_labels": 64,
+        "old_target_train_labels": 64,
+        "physical_active_query_activations": 20,
+        "physical_anchor_activations": 9,
+        "physical_audit_activations": 6,
+        "raw_scratch_has_same_target_labels_as_revision": true,
+        "source_train_labels": 80
+      },
+      "quarantine": {
+        "provisional": true,
+        "status": "NO_TARGET_CONTRADICTION_OBSERVED"
+      },
+      "repair": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "same_label_raw_arity4_scratch": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "seconds": 1.424,
+      "seed": 12705,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "trace": [
+        {
+          "label": false,
+          "physical_activations": 1,
+          "remaining": 85,
+          "state_mask": 4
+        },
+        {
+          "label": false,
+          "physical_activations": 2,
+          "remaining": 42,
+          "state_mask": 48
+        },
+        {
+          "label": true,
+          "physical_activations": 4,
+          "remaining": 21,
+          "state_mask": 135
+        },
+        {
+          "label": true,
+          "physical_activations": 3,
+          "remaining": 10,
+          "state_mask": 35
+        },
+        {
+          "label": false,
+          "physical_activations": 6,
+          "remaining": 5,
+          "state_mask": 95
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 3,
+          "state_mask": 36
+        },
+        {
+          "label": true,
+          "physical_activations": 2,
+          "remaining": 1,
+          "state_mask": 17
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    12701,
+    12702,
+    12703,
+    12704,
+    12705
+  ],
+  "study": "MENTRA_COUNTEREXAMPLE_CONCEPT_REVISION_V1_20261109"
+}

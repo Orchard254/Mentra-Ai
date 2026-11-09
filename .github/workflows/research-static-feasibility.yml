@@ -12,6 +12,10 @@ on:
       - 'mentra/pair_query_probe_preflight.py'
       - 'mentra/neutral_rule_probe_preflight.py'
       - 'mentra/affine_meta_probe_preflight.py'
+      - 'mentra/shared_relation_inducer.py'
+      - 'mentra/relational_student.py'
+      - 'tests/test_shared_relation_inducer.py'
+      - 'tests/test_relational_student_static.py'
       - 'tests/test_*feasibility.py'
       - 'tests/test_rule_query_research_preflight.py'
       - 'tests/test_neutral_rule_probe_preflight.py'
@@ -41,6 +45,9 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_rule_query_research_preflight.py' -v
           python3 -m unittest discover -s tests -p 'test_neutral_rule_probe_preflight.py' -v
           python3 -m unittest discover -s tests -p 'test_affine_meta_probe_preflight.py' -v
+          python3 -m unittest discover -s tests -p 'test_shared_relation_inducer.py' -v
+          python3 -m unittest discover -s tests -p 'test_relational_student_static.py' -v
+          python3 -m py_compile mentra/shared_relation_inducer.py mentra/relational_student.py
 
       - name: Print zero-optimizer static feasibility summaries
         shell: bash

@@ -32,7 +32,7 @@ Each task enumerates the 64 possible Boolean feature configurations, then uses a
 
 ## Measured results — local standard-library experiment
 
-Twelve local unit tests pass using Python 3.13.5, without a neural model, GPU or optimizer. The learned hypothesis achieves **96/96 correct held-out predictions across four concepts** (24 per concept) with full positive recall and negative specificity. After 40 observations, its top-hypothesis definitions match the generating teacher rules.
+Twelve isolated local unit tests pass using Python 3.13.5, without a neural model, GPU or optimizer. This local workspace has a lightweight placeholder `mentra/__init__.py`; the actual repository package imports PyTorch in `mentra/__init__.py`, so full-repository import/runtime verification remains outstanding. The learned hypothesis achieves **96/96 correct held-out predictions across four concepts** (24 per concept) with full positive recall and negative specificity. After 40 observations, its top-hypothesis definitions match the generating teacher rules.
 
 | Concept | Learned belief on 24 held-out inputs | 1-nearest-example baseline | Majority-class baseline |
 | --- | ---: | ---: | ---: |

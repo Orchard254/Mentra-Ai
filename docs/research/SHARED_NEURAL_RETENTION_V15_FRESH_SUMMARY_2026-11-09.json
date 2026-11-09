@@ -1,0 +1,443 @@
+{
+  "families": [
+    "XOR",
+    "AND",
+    "OR",
+    "XOR",
+    "AND"
+  ],
+  "full_json_sha256": "46c61890fa44a38894af45420f4de88bebb8904483a65a74113ae7aff7accae1",
+  "full_retention_gate_passed": false,
+  "per_seed": [
+    {
+      "consolidated_shared": {
+        "and_bit2": {
+          "after_all_five": 15,
+          "at_acquisition": 15
+        },
+        "and_bit3": {
+          "after_all_five": 12,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 13,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 4,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 14,
+          "at_acquisition": 16
+        }
+      },
+      "frozen_per_skill": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 14,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        }
+      },
+      "naive_shared": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 11,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 9,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 1,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 12,
+          "at_acquisition": 10
+        }
+      },
+      "old_examples_replayed": 0,
+      "seed": 32601,
+      "source_correct": 16,
+      "source_total": 16,
+      "source_unchanged": true
+    },
+    {
+      "consolidated_shared": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 10,
+          "at_acquisition": 15
+        },
+        "or_bit4": {
+          "after_all_five": 13,
+          "at_acquisition": 14
+        },
+        "xor_bit2": {
+          "after_all_five": 9,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 11,
+          "at_acquisition": 13
+        }
+      },
+      "frozen_per_skill": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 12,
+          "at_acquisition": 12
+        },
+        "or_bit4": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 14,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        }
+      },
+      "naive_shared": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 10,
+          "at_acquisition": 11
+        },
+        "or_bit4": {
+          "after_all_five": 6,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 2,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 13,
+          "at_acquisition": 15
+        }
+      },
+      "old_examples_replayed": 0,
+      "seed": 32602,
+      "source_correct": 16,
+      "source_total": 16,
+      "source_unchanged": true
+    },
+    {
+      "consolidated_shared": {
+        "and_bit2": {
+          "after_all_five": 12,
+          "at_acquisition": 12
+        },
+        "and_bit3": {
+          "after_all_five": 8,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 15,
+          "at_acquisition": 15
+        },
+        "xor_bit2": {
+          "after_all_five": 6,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 11,
+          "at_acquisition": 14
+        }
+      },
+      "frozen_per_skill": {
+        "and_bit2": {
+          "after_all_five": 12,
+          "at_acquisition": 12
+        },
+        "and_bit3": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 14,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        }
+      },
+      "naive_shared": {
+        "and_bit2": {
+          "after_all_five": 12,
+          "at_acquisition": 12
+        },
+        "and_bit3": {
+          "after_all_five": 6,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 14,
+          "at_acquisition": 15
+        },
+        "xor_bit2": {
+          "after_all_five": 8,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 11,
+          "at_acquisition": 16
+        }
+      },
+      "old_examples_replayed": 0,
+      "seed": 32603,
+      "source_correct": 16,
+      "source_total": 16,
+      "source_unchanged": true
+    },
+    {
+      "consolidated_shared": {
+        "and_bit2": {
+          "after_all_five": 12,
+          "at_acquisition": 12
+        },
+        "and_bit3": {
+          "after_all_five": 12,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 12,
+          "at_acquisition": 13
+        },
+        "xor_bit2": {
+          "after_all_five": 6,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 10,
+          "at_acquisition": 10
+        }
+      },
+      "frozen_per_skill": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 14,
+          "at_acquisition": 14
+        },
+        "xor_bit2": {
+          "after_all_five": 14,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 13,
+          "at_acquisition": 13
+        }
+      },
+      "naive_shared": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 9,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 9,
+          "at_acquisition": 13
+        },
+        "xor_bit2": {
+          "after_all_five": 2,
+          "at_acquisition": 14
+        },
+        "xor_bit5": {
+          "after_all_five": 8,
+          "at_acquisition": 14
+        }
+      },
+      "old_examples_replayed": 0,
+      "seed": 32604,
+      "source_correct": 16,
+      "source_total": 16,
+      "source_unchanged": true
+    },
+    {
+      "consolidated_shared": {
+        "and_bit2": {
+          "after_all_five": 13,
+          "at_acquisition": 13
+        },
+        "and_bit3": {
+          "after_all_five": 13,
+          "at_acquisition": 14
+        },
+        "or_bit4": {
+          "after_all_five": 12,
+          "at_acquisition": 15
+        },
+        "xor_bit2": {
+          "after_all_five": 11,
+          "at_acquisition": 16
+        },
+        "xor_bit5": {
+          "after_all_five": 13,
+          "at_acquisition": 12
+        }
+      },
+      "frozen_per_skill": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "or_bit4": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "xor_bit5": {
+          "after_all_five": 13,
+          "at_acquisition": 13
+        }
+      },
+      "naive_shared": {
+        "and_bit2": {
+          "after_all_five": 16,
+          "at_acquisition": 16
+        },
+        "and_bit3": {
+          "after_all_five": 6,
+          "at_acquisition": 15
+        },
+        "or_bit4": {
+          "after_all_five": 10,
+          "at_acquisition": 16
+        },
+        "xor_bit2": {
+          "after_all_five": 5,
+          "at_acquisition": 16
+        },
+        "xor_bit5": {
+          "after_all_five": 10,
+          "at_acquisition": 15
+        }
+      },
+      "old_examples_replayed": 0,
+      "seed": 32605,
+      "source_correct": 16,
+      "source_total": 16,
+      "source_unchanged": true
+    }
+  ],
+  "prereg_relative_gate_passed": true,
+  "seeds": [
+    32601,
+    32602,
+    32603,
+    32604,
+    32605
+  ],
+  "skills": [
+    "xor_bit2",
+    "and_bit3",
+    "or_bit4",
+    "xor_bit5",
+    "and_bit2"
+  ],
+  "source_correct": 80,
+  "study": "MENTRA_V15_NATIVE_SHARED_NEURAL_RETENTION",
+  "summary": {
+    "at_acquisition": {
+      "consolidated_shared": {
+        "and_bit2": 68,
+        "and_bit3": 77,
+        "or_bit4": 73,
+        "xor_bit2": 72,
+        "xor_bit5": 65
+      },
+      "frozen_per_skill": {
+        "and_bit2": 76,
+        "and_bit3": 76,
+        "or_bit4": 78,
+        "xor_bit2": 72,
+        "xor_bit5": 74
+      },
+      "naive_shared": {
+        "and_bit2": 76,
+        "and_bit3": 74,
+        "or_bit4": 76,
+        "xor_bit2": 72,
+        "xor_bit5": 70
+      }
+    },
+    "final": {
+      "consolidated_shared": {
+        "and_bit2": 68,
+        "and_bit3": 55,
+        "or_bit4": 65,
+        "xor_bit2": 36,
+        "xor_bit5": 59
+      },
+      "frozen_per_skill": {
+        "and_bit2": 76,
+        "and_bit3": 76,
+        "or_bit4": 78,
+        "xor_bit2": 72,
+        "xor_bit5": 74
+      },
+      "naive_shared": {
+        "and_bit2": 76,
+        "and_bit3": 42,
+        "or_bit4": 48,
+        "xor_bit2": 18,
+        "xor_bit5": 54
+      }
+    }
+  }
+}

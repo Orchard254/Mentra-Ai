@@ -124,7 +124,10 @@ def run_policy(models,world,mode,seed):
                   'selection_labels':len(transcript),
                   'audit_labels':len(audited),
                   'audit_passed':report['independent_audit_passed'] if mode=='active' else None,
-                  'interventions':sum(m.bit_count() for m,_,_ in transcript),
+                  'interventions':sum(m.bit_count() for m,_,_ in transcript)
+                                  +sum(m.bit_count() for m,_,_,_ in audited),
+                  'selection_interventions':sum(m.bit_count() for m,_,_ in transcript),
+                  'audit_interventions':sum(m.bit_count() for m,_,_,_ in audited),
                   'candidate_count':report['remaining_action_mappings'],
                   'whole_domain_equivalent':report['whole_domain_functionally_equivalent'],
                   'transcript_sha256':sha256(json.dumps(transcript).encode()).hexdigest(),

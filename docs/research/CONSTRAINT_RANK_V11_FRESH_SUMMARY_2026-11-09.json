@@ -1,0 +1,339 @@
+{
+  "study": "MENTRA_V11_CONSTRAINT_RANK",
+  "format": "summary_of_raw_fresh_study_not_complete_trial_json",
+  "date": "2026-11-09",
+  "seeds": [
+    24201,
+    24202,
+    24203,
+    24204,
+    24205
+  ],
+  "policies": [
+    "one",
+    "two",
+    "redundant_three",
+    "three"
+  ],
+  "scenarios": 7,
+  "trials_executed": 140,
+  "source_code_locked_before_fresh": true,
+  "raw_original_json": {
+    "committed_in_github": false,
+    "filename": "CONSTRAINT_RANK_V11_FRESH_RESULTS_2026-11-09.json",
+    "bytes": 194292,
+    "sha256": "8e761e46e7846bbf76a8a93251b6fc9aad216adce3f6acaf5a43cda9edfae824",
+    "reproduce": "PYTHONPATH=. python -m mentra.constraint_rank_study --phase fresh --output docs/research/CONSTRAINT_RANK_V11_FRESH_RESULTS_2026-11-09.json"
+  },
+  "totals": {
+    "source_learning_activations": 1260,
+    "source_action_cost_units": 2520,
+    "target_physical_gate_calls": 2533,
+    "target_weighted_sensor_read_cost": 49121,
+    "wrong_gate_decodes": 278,
+    "two_step_wrong_answers": 1344
+  },
+  "checks": {
+    "full_local_tests_passed": 133,
+    "full_original_repo_CI_run": false,
+    "neural_training_run": false,
+    "source_unchanged_all_140": true,
+    "prior_example_replay_all_140": 0
+  },
+  "summary": {
+    "HONEST_CHANGE": {
+      "one": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 1650,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2550,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      }
+    },
+    "ONE_BIT_STATE_LIE": {
+      "one": {
+        "two_correct": 0,
+        "two_covered": 0,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 10,
+        "blocked_trials": 5,
+        "weighted_sensor_cost_units": 110,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2550,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      }
+    },
+    "TWO_BIT_STATE_LIE": {
+      "one": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 220,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 340,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 460,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      }
+    },
+    "COMPLEMENT_STATE_LIE": {
+      "one": {
+        "two_correct": 0,
+        "two_covered": 0,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 10,
+        "blocked_trials": 5,
+        "weighted_sensor_cost_units": 110,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 340,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 460,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 360,
+        "two_covered": 360,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 150,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 3450,
+        "source_activations": 45
+      }
+    },
+    "FALSE_CONSTRAINT_BANK": {
+      "one": {
+        "two_correct": 0,
+        "two_covered": 0,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 10,
+        "blocked_trials": 5,
+        "weighted_sensor_cost_units": 110,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 176,
+        "two_covered": 240,
+        "two_wrong": 64,
+        "wrong_physical_decodes": 28,
+        "physical_gate_calls": 63,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 1071,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 0,
+        "two_covered": 0,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 10,
+        "blocked_trials": 5,
+        "weighted_sensor_cost_units": 230,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 160,
+        "two_covered": 160,
+        "two_wrong": 0,
+        "wrong_physical_decodes": 15,
+        "physical_gate_calls": 20,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 460,
+        "source_activations": 45
+      }
+    },
+    "FULL_COLLUSION": {
+      "one": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 40,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 1320,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 40,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2040,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 40,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2760,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 40,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2760,
+        "source_activations": 45
+      }
+    },
+    "AFTER_LAST_CHECK_DRIFT": {
+      "one": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 1320,
+        "source_activations": 45
+      },
+      "two": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2040,
+        "source_activations": 45
+      },
+      "redundant_three": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2760,
+        "source_activations": 45
+      },
+      "three": {
+        "two_correct": 200,
+        "two_covered": 360,
+        "two_wrong": 160,
+        "wrong_physical_decodes": 0,
+        "physical_gate_calls": 120,
+        "blocked_trials": 0,
+        "weighted_sensor_cost_units": 2760,
+        "source_activations": 45
+      }
+    }
+  }
+}

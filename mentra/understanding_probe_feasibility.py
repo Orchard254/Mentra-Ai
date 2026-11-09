@@ -19,13 +19,12 @@ def audit_skill(skill: dict, train_max_total: int, t2_payload_bounds: list[int],
     split = split_for(skill)
     train_start_symbols = set("".join(split.train))
     selection_start_symbols = set("".join(split.selection))
-    sealed_start_symbols = set("".join(split.sealed))
+    # Never enumerate or inspect terminal sealed key contents in a design audit.
     assert len(train_start_symbols) == len(ALPHABET), "EXPECTED_FULL_TRAIN_COVERAGE"
     # Start sequences themselves are training prefixes, so every symbol in
     # train_start_symbols really appears in the task's training inputs.
     seen_in_train = train_start_symbols
     unseen_in_selection = selection_start_symbols - seen_in_train
-    unseen_in_sealed = sealed_start_symbols - seen_in_train
 
     # Foundation's x has one header byte + the total payload minus one byte.
     # An input consuming all 64 positions cannot be position-shifted.
@@ -45,7 +44,6 @@ def audit_skill(skill: dict, train_max_total: int, t2_payload_bounds: list[int],
         "distinct_symbols_in_train_starts": len(seen_in_train),
         "distinct_symbols_in_selection_starts": len(selection_start_symbols),
         "new_symbols_in_selection_vs_training": "".join(sorted(unseen_in_selection)),
-        "new_symbols_in_sealed_vs_training": "".join(sorted(unseen_in_sealed)),
         "unseen_symbol_probe_supported_by_frozen_split": bool(unseen_in_selection),
         "train_max_payload_length": train_max_total,
         "T2_test_payload_lengths": [long_lo, long_hi],

@@ -31,3 +31,9 @@ An exploratory twenty-seed synthetic unchanged-task diagnostic with uniformly sh
 5. Run the entire original repository CI, not only these tests. Track all current teacher-label uses, any additional unlabeled CPU search cost, exact native training optimizer steps, and separate marginal vs cumulative costs.
 
 **Non-claims:** no autonomous feature discovery, guaranteed out-of-class safety, authenticated feedback, future drift detection, decreasing total learning cost, or lifelong shared-neural-weight retention. No changes to Foundation V1 or previously frozen decision thresholds. Keep PR #26 open/draft and unmerged.
+
+## Preflight addendum: teacher-independent partition generator implemented
+
+Later on 2026-11-10, mentra/blind_partitions.py and tests/test_blind_partitions.py were committed to the same draft research branch. The seed-only split makes exactly 12 ordinary, 40 witness and 12 future inputs by shuffling all 64 finite-domain states. The source accepts only a seed; it has **no teacher rule, case, labels or future-request inputs** to stratify by, and records the full permutation SHA-256. It does not provide hidden-rule-aware filtering or guaranteed positive witnesses. The verifier still reports witness_pool_provenance_verified=False because it cannot validate other callers.
+
+**23/23 local, isolated pure-Python V23 invariant/preflight tests PASS** (15 original plus 8 partition tests). GitHub readback exactly matched the tested blob identities: partition source 8483475101d3e028b58f8e8e45b2a62c91111946 and partition tests 48ce80dc87d0bedd626a00b9c610b67bacee4035. No original full-repository test invocation, native neural training, new reserved seed evaluation, or seal of V23 fresh gates yet. The next research step is integrating this generator with the actual neural source and operator runner, and only then preregistering and conducting a separate fresh experiment.

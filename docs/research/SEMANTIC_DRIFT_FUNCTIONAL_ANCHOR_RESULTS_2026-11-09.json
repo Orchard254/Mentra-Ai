@@ -1,0 +1,278 @@
+{
+  "failed_seeds": 0,
+  "results": [
+    {
+      "anchor_verdict": {
+        "possible_action_permutations": 144,
+        "raw_example_rows_saved": 0,
+        "reason": "FUNCTIONAL_EQUIVALENCE_NOT_PHYSICAL_IDENTITY",
+        "scope": "CONSENSUS_FOR_THIS_FROZEN_CONCEPT_PORTFOLIO_ONLY",
+        "source_concepts_modified": false,
+        "status": "VERIFIED_FOR_FROZEN_CONCEPTS",
+        "trusted_probe_labels": 16
+      },
+      "elapsed_s": 0.828,
+      "misleading_temporal_signature": {
+        "correct": 55,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "missing_probe_rejected": true,
+      "no_repair": {
+        "correct": 55,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "real_costs": {
+        "new_room_anchor_labels": 16,
+        "new_room_concept_training_labels": 0,
+        "new_room_evaluation_rows": 104,
+        "sensor_frames_per_temporal_trial": 45,
+        "source_concept_labels": 80,
+        "target_concept_labels": 64,
+        "unlabelled_intervention_before_after_pairs": 768,
+        "unlabelled_temporal_trials": 192
+      },
+      "seed": 10201,
+      "source_frozen": true,
+      "source_retention": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target_frozen": true,
+      "temporal_status": "SEMANTIC_DRIFT_DETECTED",
+      "trusted_probe_labels": 16,
+      "wrong_timing_mapping": true
+    },
+    {
+      "anchor_verdict": {
+        "possible_action_permutations": 144,
+        "raw_example_rows_saved": 0,
+        "reason": "FUNCTIONAL_EQUIVALENCE_NOT_PHYSICAL_IDENTITY",
+        "scope": "CONSENSUS_FOR_THIS_FROZEN_CONCEPT_PORTFOLIO_ONLY",
+        "source_concepts_modified": false,
+        "status": "VERIFIED_FOR_FROZEN_CONCEPTS",
+        "trusted_probe_labels": 16
+      },
+      "elapsed_s": 0.786,
+      "misleading_temporal_signature": {
+        "correct": 49,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "missing_probe_rejected": true,
+      "no_repair": {
+        "correct": 52,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "real_costs": {
+        "new_room_anchor_labels": 16,
+        "new_room_concept_training_labels": 0,
+        "new_room_evaluation_rows": 104,
+        "sensor_frames_per_temporal_trial": 45,
+        "source_concept_labels": 80,
+        "target_concept_labels": 64,
+        "unlabelled_intervention_before_after_pairs": 768,
+        "unlabelled_temporal_trials": 192
+      },
+      "seed": 10202,
+      "source_frozen": true,
+      "source_retention": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target_frozen": true,
+      "temporal_status": "SEMANTIC_DRIFT_DETECTED",
+      "trusted_probe_labels": 16,
+      "wrong_timing_mapping": true
+    },
+    {
+      "anchor_verdict": {
+        "possible_action_permutations": 144,
+        "raw_example_rows_saved": 0,
+        "reason": "FUNCTIONAL_EQUIVALENCE_NOT_PHYSICAL_IDENTITY",
+        "scope": "CONSENSUS_FOR_THIS_FROZEN_CONCEPT_PORTFOLIO_ONLY",
+        "source_concepts_modified": false,
+        "status": "VERIFIED_FOR_FROZEN_CONCEPTS",
+        "trusted_probe_labels": 16
+      },
+      "elapsed_s": 0.862,
+      "misleading_temporal_signature": {
+        "correct": 55,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "missing_probe_rejected": true,
+      "no_repair": {
+        "correct": 55,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "real_costs": {
+        "new_room_anchor_labels": 16,
+        "new_room_concept_training_labels": 0,
+        "new_room_evaluation_rows": 104,
+        "sensor_frames_per_temporal_trial": 45,
+        "source_concept_labels": 80,
+        "target_concept_labels": 64,
+        "unlabelled_intervention_before_after_pairs": 768,
+        "unlabelled_temporal_trials": 192
+      },
+      "seed": 10203,
+      "source_frozen": true,
+      "source_retention": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target_frozen": true,
+      "temporal_status": "SEMANTIC_DRIFT_DETECTED",
+      "trusted_probe_labels": 16,
+      "wrong_timing_mapping": true
+    },
+    {
+      "anchor_verdict": {
+        "possible_action_permutations": 144,
+        "raw_example_rows_saved": 0,
+        "reason": "FUNCTIONAL_EQUIVALENCE_NOT_PHYSICAL_IDENTITY",
+        "scope": "CONSENSUS_FOR_THIS_FROZEN_CONCEPT_PORTFOLIO_ONLY",
+        "source_concepts_modified": false,
+        "status": "VERIFIED_FOR_FROZEN_CONCEPTS",
+        "trusted_probe_labels": 16
+      },
+      "elapsed_s": 0.826,
+      "misleading_temporal_signature": {
+        "correct": 48,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "missing_probe_rejected": true,
+      "no_repair": {
+        "correct": 48,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "real_costs": {
+        "new_room_anchor_labels": 16,
+        "new_room_concept_training_labels": 0,
+        "new_room_evaluation_rows": 104,
+        "sensor_frames_per_temporal_trial": 45,
+        "source_concept_labels": 80,
+        "target_concept_labels": 64,
+        "unlabelled_intervention_before_after_pairs": 768,
+        "unlabelled_temporal_trials": 192
+      },
+      "seed": 10204,
+      "source_frozen": true,
+      "source_retention": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target_frozen": true,
+      "temporal_status": "ACTION_IDENTITIES_STABLE",
+      "trusted_probe_labels": 16,
+      "wrong_timing_mapping": true
+    },
+    {
+      "anchor_verdict": {
+        "possible_action_permutations": 144,
+        "raw_example_rows_saved": 0,
+        "reason": "FUNCTIONAL_EQUIVALENCE_NOT_PHYSICAL_IDENTITY",
+        "scope": "CONSENSUS_FOR_THIS_FROZEN_CONCEPT_PORTFOLIO_ONLY",
+        "source_concepts_modified": false,
+        "status": "VERIFIED_FOR_FROZEN_CONCEPTS",
+        "trusted_probe_labels": 16
+      },
+      "elapsed_s": 0.901,
+      "misleading_temporal_signature": {
+        "correct": 49,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "missing_probe_rejected": true,
+      "no_repair": {
+        "correct": 52,
+        "covered": 104,
+        "mastered": false,
+        "n": 104
+      },
+      "real_costs": {
+        "new_room_anchor_labels": 16,
+        "new_room_concept_training_labels": 0,
+        "new_room_evaluation_rows": 104,
+        "sensor_frames_per_temporal_trial": 45,
+        "source_concept_labels": 80,
+        "target_concept_labels": 64,
+        "unlabelled_intervention_before_after_pairs": 768,
+        "unlabelled_temporal_trials": 192
+      },
+      "seed": 10205,
+      "source_frozen": true,
+      "source_retention": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target": {
+        "correct": 104,
+        "covered": 104,
+        "mastered": true,
+        "n": 104
+      },
+      "target_frozen": true,
+      "temporal_status": "SEMANTIC_DRIFT_DETECTED",
+      "trusted_probe_labels": 16,
+      "wrong_timing_mapping": true
+    }
+  ],
+  "seeds": [
+    10201,
+    10202,
+    10203,
+    10204,
+    10205
+  ],
+  "version": "MENTRA_FUNCTIONAL_SEMANTIC_ANCHOR_V1_20261109"
+}

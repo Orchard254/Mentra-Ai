@@ -12,7 +12,7 @@ from mentra.shared_relation_inducer import (
 class SharedRelationInducerTests(unittest.TestCase):
     def test_exhaustive_mod12_laws_generalize_from_variable_demonstrations(self):
         # Strong structural check: all 1728 laws, two deterministic contexts,
-        # and at least three different previously unseen query pairs.
+        # and an unseen query per context (no stored task IDs).
         for u, v, c in product(range(12), repeat=3):
             law = Relation(u, v, c)
             demos1, query1, answer1 = deterministic_episode(law, 'first', demonstration_count=3)
@@ -23,6 +23,19 @@ class SharedRelationInducerTests(unittest.TestCase):
             self.assertEqual(infer_relation(demos2).predict(*query2), answer2)
             self.assertNotIn(query1, [(row.a, row.b) for row in demos1])
             self.assertNotIn(query2, [(row.a, row.b) for row in demos2])
+
+    def test_reserved_pairs_never_appear_in_demonstrations_or_queries(self):
+        law = Relation(2, 5, 9)
+        baseline_demos, baseline_query, _ = deterministic_episode(law, 'reserve-me')
+        withheld = (baseline_query, (baseline_demos[0].a, baseline_demos[0].b))
+        demos, query, target = deterministic_episode(
+            law, 'reserve-me', demonstration_count=6, reserved_queries=withheld)
+        self.assertNotIn(query, withheld)
+        self.assertTrue(all((row.a, row.b) not in withheld for row in demos))
+        self.assertEqual(target, law.predict(*query))
+        with self.assertRaisesRegex(ValueError, 'INSUFFICIENT_NONRESERVED'):
+            deterministic_episode(law, 'reserve-me', reserved_queries=tuple(
+                (a, b) for a in range(12) for b in range(12) if (a, b) != (0, 0)))
 
     def test_ambiguous_demonstrations_fail_closed(self):
         rows = (Example(0, 0, 1), Example(0, 1, 2), Example(0, 2, 3))

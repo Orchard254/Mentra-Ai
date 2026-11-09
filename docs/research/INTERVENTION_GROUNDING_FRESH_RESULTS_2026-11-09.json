@@ -1,0 +1,569 @@
+{
+  "failed_seeds": 0,
+  "results": [
+    {
+      "actual_costs": {
+        "intervention_transition_pairs": 1024,
+        "new_world_heldout_test_cases": 112,
+        "new_world_supervised_labels": 0,
+        "raw_sensor_channels": 26,
+        "sensor_readouts_per_case": 5,
+        "source_supervised_labels": 80,
+        "target_supervised_labels": 64
+      },
+      "grounding": {
+        "new": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "source": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "target": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        }
+      },
+      "metrics": {
+        "grounded_source_retention": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "grounded_target_transfer": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "no_target_room_alignment": {
+          "correct": 60,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "raw_scratch_from_target_labels": {
+          "correct": 0,
+          "covered": 0,
+          "mastered": false,
+          "n": 112
+        },
+        "single_channel_decode": {
+          "correct": 86,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "wrong_action_identity": {
+          "correct": 55,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "seconds": 0.479,
+      "seed": 9421,
+      "source_fingerprint": "dbdba36355aa70998821cfd055406c363854ace7ba16362b9918023d9a8003d0",
+      "source_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "target_inputs": [
+        "feature:3",
+        "concept:source_parity"
+      ],
+      "target_status": "SUPPORTED_COMPOSITE"
+    },
+    {
+      "actual_costs": {
+        "intervention_transition_pairs": 1024,
+        "new_world_heldout_test_cases": 112,
+        "new_world_supervised_labels": 0,
+        "raw_sensor_channels": 26,
+        "sensor_readouts_per_case": 5,
+        "source_supervised_labels": 80,
+        "target_supervised_labels": 64
+      },
+      "grounding": {
+        "new": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "source": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "target": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        }
+      },
+      "metrics": {
+        "grounded_source_retention": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "grounded_target_transfer": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "no_target_room_alignment": {
+          "correct": 54,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "raw_scratch_from_target_labels": {
+          "correct": 0,
+          "covered": 0,
+          "mastered": false,
+          "n": 112
+        },
+        "single_channel_decode": {
+          "correct": 86,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "wrong_action_identity": {
+          "correct": 50,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "seconds": 0.419,
+      "seed": 9422,
+      "source_fingerprint": "33ea29018d402bc2472ef82c6fdac87416021204c53be456fdfa1e0ed4c82f16",
+      "source_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "target_inputs": [
+        "feature:3",
+        "concept:source_parity"
+      ],
+      "target_status": "SUPPORTED_COMPOSITE"
+    },
+    {
+      "actual_costs": {
+        "intervention_transition_pairs": 1024,
+        "new_world_heldout_test_cases": 112,
+        "new_world_supervised_labels": 0,
+        "raw_sensor_channels": 26,
+        "sensor_readouts_per_case": 5,
+        "source_supervised_labels": 80,
+        "target_supervised_labels": 64
+      },
+      "grounding": {
+        "new": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "source": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "target": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        }
+      },
+      "metrics": {
+        "grounded_source_retention": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "grounded_target_transfer": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "no_target_room_alignment": {
+          "correct": 54,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "raw_scratch_from_target_labels": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "single_channel_decode": {
+          "correct": 89,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "wrong_action_identity": {
+          "correct": 48,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "seconds": 1.034,
+      "seed": 9423,
+      "source_fingerprint": "73650244410e3223ac34797475328ed4dd534437219f9584ba25f411ea6866fc",
+      "source_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "target_inputs": [
+        "feature:3",
+        "concept:source_parity"
+      ],
+      "target_status": "SUPPORTED_COMPOSITE"
+    },
+    {
+      "actual_costs": {
+        "intervention_transition_pairs": 1024,
+        "new_world_heldout_test_cases": 112,
+        "new_world_supervised_labels": 0,
+        "raw_sensor_channels": 26,
+        "sensor_readouts_per_case": 5,
+        "source_supervised_labels": 80,
+        "target_supervised_labels": 64
+      },
+      "grounding": {
+        "new": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "source": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "target": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        }
+      },
+      "metrics": {
+        "grounded_source_retention": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "grounded_target_transfer": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "no_target_room_alignment": {
+          "correct": 56,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "raw_scratch_from_target_labels": {
+          "correct": 0,
+          "covered": 0,
+          "mastered": false,
+          "n": 112
+        },
+        "single_channel_decode": {
+          "correct": 83,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "wrong_action_identity": {
+          "correct": 63,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "seconds": 0.431,
+      "seed": 9424,
+      "source_fingerprint": "8e852165bb429db3890f5fad9f1e8bdb6070b391ae1b3138dab09637a00d5263",
+      "source_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "target_inputs": [
+        "feature:3",
+        "concept:source_parity"
+      ],
+      "target_status": "SUPPORTED_COMPOSITE"
+    },
+    {
+      "actual_costs": {
+        "intervention_transition_pairs": 1024,
+        "new_world_heldout_test_cases": 112,
+        "new_world_supervised_labels": 0,
+        "raw_sensor_channels": 26,
+        "sensor_readouts_per_case": 5,
+        "source_supervised_labels": 80,
+        "target_supervised_labels": 64
+      },
+      "grounding": {
+        "new": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "source": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        },
+        "target": {
+          "assumption": "STABLE_ACTION_ID_SETS_ONE_FACTOR_HIGH",
+          "interventions_per_action": [
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32,
+            32
+          ],
+          "scalar_change_counters": 208,
+          "selected_sensors": 24,
+          "status": "GROUNDED",
+          "stored_raw_transition_rows": 0
+        }
+      },
+      "metrics": {
+        "grounded_source_retention": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "grounded_target_transfer": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "no_target_room_alignment": {
+          "correct": 55,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "raw_scratch_from_target_labels": {
+          "correct": 112,
+          "covered": 112,
+          "mastered": true,
+          "n": 112
+        },
+        "single_channel_decode": {
+          "correct": 84,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        },
+        "wrong_action_identity": {
+          "correct": 48,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "seconds": 1.038,
+      "seed": 9425,
+      "source_fingerprint": "9ed3b1d26a86509670eb6fcce16cddcd5a9d73a4c4be200103659ced12d32e46",
+      "source_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "target_inputs": [
+        "feature:3",
+        "concept:source_parity"
+      ],
+      "target_status": "SUPPORTED_COMPOSITE"
+    }
+  ],
+  "seconds": 3.406,
+  "seeds": [
+    9421,
+    9422,
+    9423,
+    9424,
+    9425
+  ],
+  "version": "MENTRA_GROUNDED_TRANSFER_V1_20261109"
+}

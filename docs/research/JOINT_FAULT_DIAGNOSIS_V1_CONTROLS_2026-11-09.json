@@ -1,0 +1,1935 @@
+{
+  "results": [
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 1,
+        "new_room_distinct_concept_questions": 2,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 10,
+        "new_room_teacher_response_bits": 18,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 33,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "MISNAMED_INTERVENTIONS",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 1,
+        "physical_sensor_frames_read": 10,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_DECODING_CONTRADICTS_REQUESTED_ACTION",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 2,
+        "teacher_responses": 18,
+        "vote_transcript_sha256": "8af2caa6fa04222aaa59c91966bfd5674adedc26f3c0f642fafb2c9f481cf16d"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.959,
+      "seed": 13601,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": true,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 0,
+        "new_room_distinct_concept_questions": 0,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 0,
+        "new_room_teacher_response_bits": 0,
+        "new_room_unlabelled_transition_pairs": 64,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 37,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "RULE_ONLY",
+      "control": "INSUFFICIENT_CALIBRATION",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 64,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 0,
+        "physical_sensor_frames_read": 0,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": false,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_GROUNDING_UNRESOLVED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 0,
+        "teacher_responses": 0,
+        "vote_transcript_sha256": "0e81422a14010eb5369a20bcb4c2461e4be974008ac373f84833e58df8a42913"
+      },
+      "grounder_calibrated": false,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.874,
+      "seed": 13601,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": true,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 38,
+        "new_room_distinct_concept_questions": 25,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 85,
+        "new_room_teacher_response_bits": 225,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 33,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_INDEPENDENT_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 12,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "e17850f4b1a38f8c429874e3dfff5d69251ab532708f7a2d182e25f708004563",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "abc84e89e869b310eeb3c3a1659fed8ba45d2bce98ba9ffd7179cfc59d9e0e5e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "78097e3775a90e54c8f8fb9f6ae98addf12346e4ff427f5bb1cfe9ee199204c8",
+            "status": "QUARANTINED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9653edada34859189dff3442378d87cec578c882d3c8cae0dbf87c3099ea7270",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 38,
+        "physical_sensor_frames_read": 85,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "REVISED_CONCEPT_FAILED_AUDIT",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 7,
+          "audit_supervised_labels": 1,
+          "new_target_probe_action_activations": 22,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "NEW_RULE_FAILED_INDEPENDENT_AUDIT",
+          "stored_query_labels": 0,
+          "transcript_digest": "dad3fe918a7992151835b1921555af731fe0d3fea4d4dfc888ebd6f09f5b967d"
+        },
+        "teacher_questions": 25,
+        "teacher_responses": 225,
+        "vote_transcript_sha256": "9847d14255119ac97a281fadc3f2bb4d193fc747cae586383c137e018ea45857"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 12,
+        "target_probes": 8
+      },
+      "seconds": 1.077,
+      "seed": 13601,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 41,
+        "new_room_distinct_concept_questions": 26,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 90,
+        "new_room_teacher_response_bits": 234,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 33,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_SAME_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 12,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "e17850f4b1a38f8c429874e3dfff5d69251ab532708f7a2d182e25f708004563",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "abc84e89e869b310eeb3c3a1659fed8ba45d2bce98ba9ffd7179cfc59d9e0e5e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "78097e3775a90e54c8f8fb9f6ae98addf12346e4ff427f5bb1cfe9ee199204c8",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "9653edada34859189dff3442378d87cec578c882d3c8cae0dbf87c3099ea7270",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 41,
+        "physical_sensor_frames_read": 90,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSORS_AND_CONCEPT_UPDATED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": true,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 10,
+          "audit_supervised_labels": 2,
+          "new_target_probe_action_activations": 22,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "REPAIRED_WITH_QUARANTINE",
+          "stored_query_labels": 0,
+          "transcript_digest": "682c5104b8c27123ab56403c0a2df936d8fbc632965979f978741e300b0fc14a"
+        },
+        "teacher_questions": 26,
+        "teacher_responses": 234,
+        "vote_transcript_sha256": "6a5e0eab4fcba4b79a4c4f7ca4d7c5df256f6a68cdcdd02c74288d57df1ed08b"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": false,
+      "query_summary": {
+        "label_vote_disagreements": 12,
+        "target_probes": 8
+      },
+      "seconds": 1.995,
+      "seed": 13601,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 1,
+        "new_room_distinct_concept_questions": 2,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 10,
+        "new_room_teacher_response_bits": 18,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 24,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "MISNAMED_INTERVENTIONS",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 2,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 1,
+        "physical_sensor_frames_read": 10,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_DECODING_CONTRADICTS_REQUESTED_ACTION",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 2,
+        "teacher_responses": 18,
+        "vote_transcript_sha256": "7c5e46723ca31718d556dc0a9a18d952b920e0c70c855912d0de471bf58f5fbf"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 2,
+        "target_probes": 0
+      },
+      "seconds": 1.015,
+      "seed": 13602,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": true,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 0,
+        "new_room_distinct_concept_questions": 0,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 0,
+        "new_room_teacher_response_bits": 0,
+        "new_room_unlabelled_transition_pairs": 64,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 43,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "RULE_ONLY",
+      "control": "INSUFFICIENT_CALIBRATION",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 64,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 0,
+        "physical_sensor_frames_read": 0,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": false,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_GROUNDING_UNRESOLVED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 0,
+        "teacher_responses": 0,
+        "vote_transcript_sha256": "0e81422a14010eb5369a20bcb4c2461e4be974008ac373f84833e58df8a42913"
+      },
+      "grounder_calibrated": false,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.936,
+      "seed": 13602,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": true,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 32,
+        "new_room_distinct_concept_questions": 24,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 80,
+        "new_room_teacher_response_bits": 216,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 24,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_INDEPENDENT_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 10,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "825d2780d367dabc2de66175ec9999a59b38b2e626335eaf89bbd0cd5fbddf89",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "fff29a3f6796aef8b7180974bdb1faa7e00b5c7a691170a7e49eca32b83827c9",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "fa75147723f2dd1ea7f739e0972c0356377e7529a42aa1a2e6f79e0612bafa8f",
+            "status": "QUARANTINED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "725cd4fcf2dfc7303d4beb38309ffd96adb8d441fd06a3d793a064f779ef59bd",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 32,
+        "physical_sensor_frames_read": 80,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "REVISED_CONCEPT_FAILED_AUDIT",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 6,
+          "audit_supervised_labels": 1,
+          "new_target_probe_action_activations": 17,
+          "new_target_query_labels": 7,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "NEW_RULE_FAILED_INDEPENDENT_AUDIT",
+          "stored_query_labels": 0,
+          "transcript_digest": "79e035377b083106cedac588de8570ae9eed509f187960ddaa6de4ebfd7f4715"
+        },
+        "teacher_questions": 24,
+        "teacher_responses": 216,
+        "vote_transcript_sha256": "5c12d1a1eb817659e6171217e1dc2c55821af82f588ba41d121bdd51215019e9"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 10,
+        "target_probes": 7
+      },
+      "seconds": 1.102,
+      "seed": 13602,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 37,
+        "new_room_distinct_concept_questions": 25,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 85,
+        "new_room_teacher_response_bits": 225,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 24,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_SAME_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 10,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "825d2780d367dabc2de66175ec9999a59b38b2e626335eaf89bbd0cd5fbddf89",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "fff29a3f6796aef8b7180974bdb1faa7e00b5c7a691170a7e49eca32b83827c9",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "fa75147723f2dd1ea7f739e0972c0356377e7529a42aa1a2e6f79e0612bafa8f",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "725cd4fcf2dfc7303d4beb38309ffd96adb8d441fd06a3d793a064f779ef59bd",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 37,
+        "physical_sensor_frames_read": 85,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSORS_AND_CONCEPT_UPDATED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": true,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 11,
+          "audit_supervised_labels": 2,
+          "new_target_probe_action_activations": 17,
+          "new_target_query_labels": 7,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "REPAIRED_WITH_QUARANTINE",
+          "stored_query_labels": 0,
+          "transcript_digest": "a9cca98b6199211b16b3f772bc91ec5f1337f2ec70ee29e4ba80b195959f79bd"
+        },
+        "teacher_questions": 25,
+        "teacher_responses": 225,
+        "vote_transcript_sha256": "23126297e26a815b0081295c0eb1172c3040c626834f2754013d56101cb06a2b"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": false,
+      "query_summary": {
+        "label_vote_disagreements": 10,
+        "target_probes": 7
+      },
+      "seconds": 1.974,
+      "seed": 13602,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 1,
+        "new_room_distinct_concept_questions": 2,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 10,
+        "new_room_teacher_response_bits": 18,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 18,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "MISNAMED_INTERVENTIONS",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 1,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 1,
+        "physical_sensor_frames_read": 10,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_DECODING_CONTRADICTS_REQUESTED_ACTION",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 2,
+        "teacher_responses": 18,
+        "vote_transcript_sha256": "62da56a95e307555cc2d8b13e0ec1f134c11c52be4d37b417012124b60020b67"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 1,
+        "target_probes": 0
+      },
+      "seconds": 0.904,
+      "seed": 13603,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": true,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 0,
+        "new_room_distinct_concept_questions": 0,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 0,
+        "new_room_teacher_response_bits": 0,
+        "new_room_unlabelled_transition_pairs": 64,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 41,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "RULE_ONLY",
+      "control": "INSUFFICIENT_CALIBRATION",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 64,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 0,
+        "physical_sensor_frames_read": 0,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": false,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_GROUNDING_UNRESOLVED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 0,
+        "teacher_responses": 0,
+        "vote_transcript_sha256": "0e81422a14010eb5369a20bcb4c2461e4be974008ac373f84833e58df8a42913"
+      },
+      "grounder_calibrated": false,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.852,
+      "seed": 13603,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": true,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 43,
+        "new_room_distinct_concept_questions": 25,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 85,
+        "new_room_teacher_response_bits": 225,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 18,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_INDEPENDENT_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 8,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "21c645d6f9d52ef2300142244a5db14aee082223e6f94602fd7c154349905216",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "3c32a4905ca5d150c388bd74abf3e62db8249110ff352a9f7e6a9e01b3bbce97",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "741b9ca4de38338a8cc195e7168554e0f2235fea911210a61455f90e69f556b1",
+            "status": "QUARANTINED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "b6e27e8b84db08f7ceed937005fa3da38e994f73a5b34dcd66e039d1b397f86e",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 43,
+        "physical_sensor_frames_read": 85,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "REVISED_CONCEPT_FAILED_AUDIT",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 5,
+          "audit_supervised_labels": 1,
+          "new_target_probe_action_activations": 29,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "NEW_RULE_FAILED_INDEPENDENT_AUDIT",
+          "stored_query_labels": 0,
+          "transcript_digest": "e09212e31ca5176f2e3c418c19d6b602205d7ca4e569f48cbfb8533287b93ac1"
+        },
+        "teacher_questions": 25,
+        "teacher_responses": 225,
+        "vote_transcript_sha256": "8fd566b4691d677f9b339a602e8ba7a793e7e39677a144d703868e45cd6c5aed"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 8,
+        "target_probes": 8
+      },
+      "seconds": 1.072,
+      "seed": 13603,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 49,
+        "new_room_distinct_concept_questions": 26,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 90,
+        "new_room_teacher_response_bits": 234,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 18,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_SAME_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 8,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "21c645d6f9d52ef2300142244a5db14aee082223e6f94602fd7c154349905216",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "3c32a4905ca5d150c388bd74abf3e62db8249110ff352a9f7e6a9e01b3bbce97",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "741b9ca4de38338a8cc195e7168554e0f2235fea911210a61455f90e69f556b1",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "b6e27e8b84db08f7ceed937005fa3da38e994f73a5b34dcd66e039d1b397f86e",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 49,
+        "physical_sensor_frames_read": 90,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSORS_AND_CONCEPT_UPDATED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": true,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 11,
+          "audit_supervised_labels": 2,
+          "new_target_probe_action_activations": 29,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "REPAIRED_WITH_QUARANTINE",
+          "stored_query_labels": 0,
+          "transcript_digest": "832bdefd0f68ff2e7b10cb51a82ff57b0c25355cc1e83ea1c1993ec24362292f"
+        },
+        "teacher_questions": 26,
+        "teacher_responses": 234,
+        "vote_transcript_sha256": "9e5e7faf49f74476660a4918c2d5dc1ace149bf28e0b8dfc02234b7106da09f5"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": false,
+      "query_summary": {
+        "label_vote_disagreements": 8,
+        "target_probes": 8
+      },
+      "seconds": 2.041,
+      "seed": 13603,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 1,
+        "new_room_distinct_concept_questions": 2,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 10,
+        "new_room_teacher_response_bits": 18,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 30,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "MISNAMED_INTERVENTIONS",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 1,
+        "physical_sensor_frames_read": 10,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_DECODING_CONTRADICTS_REQUESTED_ACTION",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 2,
+        "teacher_responses": 18,
+        "vote_transcript_sha256": "8af2caa6fa04222aaa59c91966bfd5674adedc26f3c0f642fafb2c9f481cf16d"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.91,
+      "seed": 13604,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": true,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 0,
+        "new_room_distinct_concept_questions": 0,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 0,
+        "new_room_teacher_response_bits": 0,
+        "new_room_unlabelled_transition_pairs": 64,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 44,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "RULE_ONLY",
+      "control": "INSUFFICIENT_CALIBRATION",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 64,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 0,
+        "physical_sensor_frames_read": 0,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": false,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_GROUNDING_UNRESOLVED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 0,
+        "teacher_responses": 0,
+        "vote_transcript_sha256": "0e81422a14010eb5369a20bcb4c2461e4be974008ac373f84833e58df8a42913"
+      },
+      "grounder_calibrated": false,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.927,
+      "seed": 13604,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": true,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 37,
+        "new_room_distinct_concept_questions": 25,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 85,
+        "new_room_teacher_response_bits": 225,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 30,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_INDEPENDENT_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 8,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "d85b3bf9b5470b63c0432977415d87245418eac434b9121cfbc3fa979529b492",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "028e83024a6efc33d34a9766a0481b5aa1354994937e0b385881ece721d0d795",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "5d27aa1c7cbe6e41a690d8a78edc6629f9d5e06c8c67f3cedb955791a41e23c4",
+            "status": "QUARANTINED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "4bb58801b6f382e32e826bd753f5ed6e2437adc6055a3c4c97b34e549e752ea7",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 37,
+        "physical_sensor_frames_read": 85,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "REVISED_CONCEPT_FAILED_AUDIT",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 4,
+          "audit_supervised_labels": 1,
+          "new_target_probe_action_activations": 24,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "NEW_RULE_FAILED_INDEPENDENT_AUDIT",
+          "stored_query_labels": 0,
+          "transcript_digest": "741ef846bae1e92f6f85756c2518c361b1876d494d3172ab305085f78971052f"
+        },
+        "teacher_questions": 25,
+        "teacher_responses": 225,
+        "vote_transcript_sha256": "a3b9dcef0e4f52b47dcbd5cec588d038bb904445ab660a70f8531fcfacc294f8"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 8,
+        "target_probes": 8
+      },
+      "seconds": 1.098,
+      "seed": 13604,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 42,
+        "new_room_distinct_concept_questions": 26,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 90,
+        "new_room_teacher_response_bits": 234,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 30,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_SAME_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 7,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "d85b3bf9b5470b63c0432977415d87245418eac434b9121cfbc3fa979529b492",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "028e83024a6efc33d34a9766a0481b5aa1354994937e0b385881ece721d0d795",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "5d27aa1c7cbe6e41a690d8a78edc6629f9d5e06c8c67f3cedb955791a41e23c4",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "4bb58801b6f382e32e826bd753f5ed6e2437adc6055a3c4c97b34e549e752ea7",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 42,
+        "physical_sensor_frames_read": 90,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSORS_AND_CONCEPT_UPDATED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": true,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 9,
+          "audit_supervised_labels": 2,
+          "new_target_probe_action_activations": 24,
+          "new_target_query_labels": 8,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "REPAIRED_WITH_QUARANTINE",
+          "stored_query_labels": 0,
+          "transcript_digest": "13e550163fe473d6ac6fe16a5c5db65445936b0790e80efb4293858cedd34306"
+        },
+        "teacher_questions": 26,
+        "teacher_responses": 234,
+        "vote_transcript_sha256": "115432a127c4e9711098aa496f9a29938b81d3adaf4b2ce51c6a2b170e6e56fc"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": false,
+      "query_summary": {
+        "label_vote_disagreements": 7,
+        "target_probes": 8
+      },
+      "seconds": 1.977,
+      "seed": 13604,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 1,
+        "new_room_distinct_concept_questions": 2,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 10,
+        "new_room_teacher_response_bits": 18,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 29,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "MISNAMED_INTERVENTIONS",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 1,
+        "physical_sensor_frames_read": 10,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_DECODING_CONTRADICTS_REQUESTED_ACTION",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 2,
+        "teacher_responses": 18,
+        "vote_transcript_sha256": "8af2caa6fa04222aaa59c91966bfd5674adedc26f3c0f642fafb2c9f481cf16d"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.936,
+      "seed": 13605,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": true,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 0,
+        "new_room_distinct_concept_questions": 0,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 0,
+        "new_room_teacher_response_bits": 0,
+        "new_room_unlabelled_transition_pairs": 64,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 39,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "RULE_ONLY",
+      "control": "INSUFFICIENT_CALIBRATION",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 64,
+        "contradictory_teacher_votes": 0,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": null,
+        "physical_probe_action_activations": 0,
+        "physical_sensor_frames_read": 0,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": false,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSOR_GROUNDING_UNRESOLVED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 0,
+          "anchors_tested": false,
+          "anchors_valid": false,
+          "audit_action_activations": 0,
+          "audit_supervised_labels": 0,
+          "new_target_probe_action_activations": 0,
+          "new_target_query_labels": 0,
+          "old_and_descendants_quarantined": false,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 170,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": false,
+          "status": "UNVERIFIED_ANCHORS",
+          "stored_query_labels": 0,
+          "transcript_digest": "d8926d38da828f18c393bc48b42a26799ddfc59418e50afdf60d20c98515129f"
+        },
+        "teacher_questions": 0,
+        "teacher_responses": 0,
+        "vote_transcript_sha256": "0e81422a14010eb5369a20bcb4c2461e4be974008ac373f84833e58df8a42913"
+      },
+      "grounder_calibrated": false,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 0,
+        "target_probes": 0
+      },
+      "seconds": 0.879,
+      "seed": 13605,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": false,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": false,
+      "stress_insufficient_calibration": true,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 31,
+        "new_room_distinct_concept_questions": 24,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 80,
+        "new_room_teacher_response_bits": 216,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 29,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_INDEPENDENT_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 6,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "65332913b2e9e8f433935cc2807a280d4293ce4116f6ddb740c8880d4ca6ef26",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "886382322e484b6bf394e19b912cd14894d8fd4dfb3ae64fc22a31245f785d3e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "ac060f73cacaff67d9d2f2a342fb8239c53ca44031baa414c4532b3a170b1b01",
+            "status": "QUARANTINED_OLD_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "8009ac314e87ebe8952e0994765074bb75fa497d2518ec5e9609676005838718",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 31,
+        "physical_sensor_frames_read": 80,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "REVISED_CONCEPT_FAILED_AUDIT",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": false,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 3,
+          "audit_supervised_labels": 1,
+          "new_target_probe_action_activations": 19,
+          "new_target_query_labels": 7,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "NEW_RULE_FAILED_INDEPENDENT_AUDIT",
+          "stored_query_labels": 0,
+          "transcript_digest": "104a0c02c5ce393a7b67ba814ee2e9690c3ca9a120b1ee9e65c013c1df93f2b8"
+        },
+        "teacher_questions": 24,
+        "teacher_responses": 216,
+        "vote_transcript_sha256": "473ac7565141ecd160ab6fdac455d087d0a26073193c86ab7697b099d73628b6"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": true,
+      "query_summary": {
+        "label_vote_disagreements": 6,
+        "target_probes": 7
+      },
+      "seconds": 1.024,
+      "seed": 13605,
+      "sibling_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": false,
+        "n": 54
+      }
+    },
+    {
+      "actual_costs": {
+        "new_room_active_probe_action_activations": 34,
+        "new_room_distinct_concept_questions": 25,
+        "new_room_sensor_frames_for_evaluation": 270,
+        "new_room_sensor_frames_in_queries_and_anchors": 85,
+        "new_room_teacher_response_bits": 225,
+        "new_room_unlabelled_transition_pairs": 256,
+        "previous_source_and_concepts_labels": 272,
+        "reference_unlabelled_transition_pairs": 256,
+        "source_and_target_labels_from_heldout_used_for_training": 0
+      },
+      "blind_old_knowledge": {
+        "correct": 29,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      },
+      "condition": "BOTH",
+      "control": "CORRELATED_LIES_SAME_AUDIT",
+      "descendant_predictions_exposed": 0,
+      "diagnosis": {
+        "calibration_transition_pairs": 256,
+        "contradictory_teacher_votes": 5,
+        "correlated_teacher_poisoning_ruled_out": false,
+        "knowledge_status": {
+          "learned_parent": {
+            "original_sha256": "65332913b2e9e8f433935cc2807a280d4293ce4116f6ddb740c8880d4ca6ef26",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          },
+          "stale_descendant": {
+            "original_sha256": "886382322e484b6bf394e19b912cd14894d8fd4dfb3ae64fc22a31245f785d3e",
+            "status": "TAINTED_DESCENDANT_REQUIRES_OWN_RELEARNING"
+          },
+          "stale_target": {
+            "original_sha256": "ac060f73cacaff67d9d2f2a342fb8239c53ca44031baa414c4532b3a170b1b01",
+            "status": "ACTIVE_REVISED_VERSION"
+          },
+          "unaffected_sibling": {
+            "original_sha256": "8009ac314e87ebe8952e0994765074bb75fa497d2518ec5e9609676005838718",
+            "status": "ACTIVE_VERIFIED_UNCHANGED"
+          }
+        },
+        "physical_probe_action_activations": 34,
+        "physical_sensor_frames_read": 85,
+        "prior_snapshots_modified": false,
+        "sensor_mapping_changed": true,
+        "stable_intervention_id_assumption": true,
+        "status": "SENSORS_AND_CONCEPT_UPDATED",
+        "stored_raw_examples": 0,
+        "target_learner": {
+          "accepted": true,
+          "anchor_supervised_labels": 16,
+          "anchors_tested": true,
+          "anchors_valid": true,
+          "audit_action_activations": 6,
+          "audit_supervised_labels": 2,
+          "new_target_probe_action_activations": 19,
+          "new_target_query_labels": 7,
+          "old_and_descendants_quarantined": true,
+          "old_version_revalidated_within_grammar": false,
+          "remaining_functional_explanations": 1,
+          "saved_training_examples": 0,
+          "sources_unchanged": true,
+          "stale_old_target_detected": true,
+          "status": "REPAIRED_WITH_QUARANTINE",
+          "stored_query_labels": 0,
+          "transcript_digest": "8d34cf2ae5039068ba139c0441220e3a762484813b798ed811d4cb35f552db16"
+        },
+        "teacher_questions": 25,
+        "teacher_responses": 225,
+        "vote_transcript_sha256": "6b66b825fb95abd8bfb93a2eb77d7360a8ff0f3e9f167482969fa634cdb896ad"
+      },
+      "grounder_calibrated": true,
+      "immutable_old_model_snapshots": true,
+      "independent_audit_teacher_assumed": false,
+      "query_summary": {
+        "label_vote_disagreements": 5,
+        "target_probes": 7
+      },
+      "seconds": 1.917,
+      "seed": 13605,
+      "sibling_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "source_anchors_passed": true,
+      "source_retention": {
+        "correct": 54,
+        "covered": 54,
+        "mastered": true,
+        "n": 54
+      },
+      "stress_correlated_teacher": true,
+      "stress_insufficient_calibration": false,
+      "stress_scrambled_action_names": false,
+      "target": {
+        "correct": 0,
+        "covered": 54,
+        "mastered": false,
+        "n": 54
+      }
+    }
+  ],
+  "trial_group": "PREDECLARED_JOINT_DIAGNOSIS_NEGATIVE_CONTROLS"
+}

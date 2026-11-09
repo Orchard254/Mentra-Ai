@@ -65,6 +65,8 @@ class AffineMetaProbePreflightTests(unittest.TestCase):
         self.assertEqual(r["rows"], {"train": 5184, "selection": 768})
         self.assertEqual(r["symbolic_basis_oracle_correct"], r["rows"])
         self.assertEqual(r["duplicate_prompts"], {"train": 0, "selection": 0})
+        self.assertEqual(r["cross_phase_exact_prompt_overlap"], 0)
+        self.assertEqual(r["known_original_five_rule_library_selection_coverage"], 0)
         self.assertEqual(r["last_demo_copy_correct"], {"train": 648, "selection": 96})
         self.assertTrue(r["selection_rule_shapes_absent_from_all_training"])
         self.assertFalse(r["cryptographically_sealed_terminal"])

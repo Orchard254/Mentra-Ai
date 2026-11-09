@@ -200,7 +200,7 @@ def run_seed(seed: int):
               'temporal_probe_trials_per_action':TEMPORAL_TRIALS,
               'temporal_probe_phases_per_trial':PHASES,
               'frames_per_probe_phase':READS,
-              'temporal_rooms_observed':4},
+              'temporal_rooms_observed':5},
             'elapsed_s':round(perf_counter()-t0,3)}
 
 

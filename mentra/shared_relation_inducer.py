@@ -152,6 +152,10 @@ def deterministic_episode(
     rng = Random(int(sha256(raw.encode('utf-8')).hexdigest(), 16))
     states = list(product(range(law.modulus), repeat=2))
     rng.shuffle(states)
+    # Exclude withheld states from BOTH demos and queries, not just queries.
+    states = [pair for pair in states if pair not in reserved]
+    if len(states) <= demonstration_count:
+        raise ValueError("INSUFFICIENT_NONRESERVED_STATES")
     chosen = None
     # Scan incrementally for an invertible triple. This is deterministic and
     # bounded; no probabilistic assumption about a particular seed is needed.
@@ -161,8 +165,8 @@ def deterministic_episode(
             chosen = [a, b, c]
             break
     if chosen is None:
-        # Robust deterministic fallback; never pretend failure is a pass.
-        chosen = [(0, 0), (1, 0), (0, 1)]
+        # A fixed-basis fallback would reintroduce the shortcut we are testing.
+        raise AmbiguousRelationError("NO_INVERTIBLE_RANDOMIZED_TRIPLE")
     for pair in states:
         if len(chosen) >= demonstration_count:
             break
@@ -173,8 +177,7 @@ def deterministic_episode(
     demos = tuple(Example(x, y, law.predict(x, y)) for x, y in chosen)
     if infer_relation(demos, law.modulus) != law:
         raise AssertionError("EPISODE_COEFFICIENT_RECOVERY_FAILED")
-    query = next(
-        (pair for pair in states if pair not in chosen and pair not in reserved), None)
+    query = next((pair for pair in states if pair not in chosen), None)
     if query is None:
         raise ValueError("NO_AVAILABLE_QUERY")
     return demos, query, law.predict(*query)
@@ -187,6 +190,8 @@ def encode_episode(
     _check_modulus(modulus)
     if modulus != 12:
         raise ValueError("BYTE_ALPHABET_FOR_THIS_PROBE_REQUIRES_MODULUS_12")
+    if not isinstance(query, tuple) or len(query) != 2:
+        raise ValueError("INVALID_QUERY_PAIR")
     for x in query:
         _check_residue(x, modulus)
     alphabet = "abcdefghijkl"

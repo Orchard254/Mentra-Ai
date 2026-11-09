@@ -1,0 +1,775 @@
+{
+  "five_feature_parity_unrepresented": {
+    "development": {
+      "correct": 0,
+      "coverage": 0.0,
+      "covered": 0,
+      "full_grid_correct_fraction": 0.0,
+      "n": 86,
+      "selective_accuracy": null
+    },
+    "status": "NO_SUPPORTED_COMPOSITION"
+  },
+  "frozen_foundation_modified": false,
+  "incremental_fourway_parity": [
+    {
+      "development_count": 86,
+      "fixed3": {
+        "correct": 0,
+        "coverage": 0.0,
+        "covered": 0,
+        "full_grid_correct_fraction": 0.0,
+        "n": 86,
+        "selective_accuracy": null
+      },
+      "formula": {
+        "minimum_context_support": 6,
+        "observations": 170,
+        "revision_is_possible": true,
+        "terms": [
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ]
+        ],
+        "type": "COMPOSED_DNF_HYPOTHESIS"
+      },
+      "fresh_additional_observations": 130,
+      "grown": {
+        "correct": 86,
+        "coverage": 1.0,
+        "covered": 86,
+        "full_grid_correct_fraction": 1.0,
+        "n": 86,
+        "selective_accuracy": 1.0
+      },
+      "grown_counts": {
+        "base_hypothesis_slots": 577,
+        "composed_rule_active": true,
+        "interaction_aggregate_slots": 3394,
+        "observations": 170,
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "stored_raw_examples": 0
+      },
+      "growth_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "initial_observations": 40,
+      "new_fourway_stats_started_empty": true,
+      "seed": 6101,
+      "state_after_initial": "NO_SUPPORTED_COMPOSITION"
+    },
+    {
+      "development_count": 86,
+      "fixed3": {
+        "correct": 0,
+        "coverage": 0.0,
+        "covered": 0,
+        "full_grid_correct_fraction": 0.0,
+        "n": 86,
+        "selective_accuracy": null
+      },
+      "formula": {
+        "minimum_context_support": 5,
+        "observations": 170,
+        "revision_is_possible": true,
+        "terms": [
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ]
+        ],
+        "type": "COMPOSED_DNF_HYPOTHESIS"
+      },
+      "fresh_additional_observations": 130,
+      "grown": {
+        "correct": 86,
+        "coverage": 1.0,
+        "covered": 86,
+        "full_grid_correct_fraction": 1.0,
+        "n": 86,
+        "selective_accuracy": 1.0
+      },
+      "grown_counts": {
+        "base_hypothesis_slots": 577,
+        "composed_rule_active": true,
+        "interaction_aggregate_slots": 3394,
+        "observations": 170,
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "stored_raw_examples": 0
+      },
+      "growth_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "initial_observations": 40,
+      "new_fourway_stats_started_empty": true,
+      "seed": 6102,
+      "state_after_initial": "NO_SUPPORTED_COMPOSITION"
+    },
+    {
+      "development_count": 86,
+      "fixed3": {
+        "correct": 0,
+        "coverage": 0.0,
+        "covered": 0,
+        "full_grid_correct_fraction": 0.0,
+        "n": 86,
+        "selective_accuracy": null
+      },
+      "formula": {
+        "minimum_context_support": 5,
+        "observations": 170,
+        "revision_is_possible": true,
+        "terms": [
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": false,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": false,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": false,
+              "property": "c"
+            },
+            {
+              "equals": true,
+              "property": "d"
+            }
+          ],
+          [
+            {
+              "equals": true,
+              "property": "a"
+            },
+            {
+              "equals": true,
+              "property": "b"
+            },
+            {
+              "equals": true,
+              "property": "c"
+            },
+            {
+              "equals": false,
+              "property": "d"
+            }
+          ]
+        ],
+        "type": "COMPOSED_DNF_HYPOTHESIS"
+      },
+      "fresh_additional_observations": 130,
+      "grown": {
+        "correct": 86,
+        "coverage": 1.0,
+        "covered": 86,
+        "full_grid_correct_fraction": 1.0,
+        "n": 86,
+        "selective_accuracy": 1.0
+      },
+      "grown_counts": {
+        "base_hypothesis_slots": 577,
+        "composed_rule_active": true,
+        "interaction_aggregate_slots": 3394,
+        "observations": 170,
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "stored_raw_examples": 0
+      },
+      "growth_status": "PROVISIONAL_COMPOSED_DEFINITION",
+      "initial_observations": 40,
+      "new_fourway_stats_started_empty": true,
+      "seed": 6103,
+      "state_after_initial": "NO_SUPPORTED_COMPOSITION"
+    }
+  ],
+  "interpretation": "Demonstrates bounded rule synthesis from aggregate evidence, not open-ended feature/meaning discovery. Expansion to order 4 requires 130 fresh observations after 40 initial examples; older examples are not replayed into new interaction counters. Definitions remain provisional and a four-way lookalike false positive survives the guard.",
+  "known_misspecification_failure": {
+    "concept": "four_way_and_or",
+    "development": {
+      "correct": 20,
+      "coverage": 1.0,
+      "covered": 24,
+      "full_grid_correct_fraction": 0.8333333333333334,
+      "n": 24,
+      "selective_accuracy": 0.8333333333333334
+    },
+    "meaning": "A too-simple expression can fit observed data yet fail on unfamiliar combinations.",
+    "status": "PROVISIONAL_DEFINITION"
+  },
+  "learned_natural_language_or_causality": false,
+  "neural_training_or_optimizer_steps": 0,
+  "new_threeway_or_less_expressions": [
+    {
+      "definition": {
+        "expression": {
+          "minimum_context_support": 8,
+          "observations": 40,
+          "revision_is_possible": true,
+          "terms": [
+            [
+              {
+                "equals": false,
+                "property": "has_cavity"
+              },
+              {
+                "equals": true,
+                "property": "watertight"
+              }
+            ],
+            [
+              {
+                "equals": true,
+                "property": "has_cavity"
+              },
+              {
+                "equals": false,
+                "property": "watertight"
+              }
+            ]
+          ],
+          "type": "COMPOSED_DNF_HYPOTHESIS"
+        },
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "words": "My revisable hypothesis for xor_01: (NOT has cavity AND watertight) OR (has cavity AND NOT watertight). It summarizes observed feedback, not verified causal meaning."
+      },
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "name": "xor_01",
+      "observations": 40,
+      "retained_examples": 0
+    },
+    {
+      "definition": {
+        "expression": {
+          "minimum_context_support": 8,
+          "observations": 40,
+          "revision_is_possible": true,
+          "terms": [
+            [
+              {
+                "equals": true,
+                "property": "has_cavity"
+              }
+            ],
+            [
+              {
+                "equals": true,
+                "property": "watertight"
+              }
+            ]
+          ],
+          "type": "COMPOSED_DNF_HYPOTHESIS"
+        },
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "words": "My revisable hypothesis for or_01: (has cavity) OR (watertight). It summarizes observed feedback, not verified causal meaning."
+      },
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "name": "or_01",
+      "observations": 40,
+      "retained_examples": 0
+    },
+    {
+      "definition": {
+        "expression": {
+          "minimum_context_support": 2,
+          "observations": 40,
+          "revision_is_possible": true,
+          "terms": [
+            [
+              {
+                "equals": true,
+                "property": "has_cavity"
+              },
+              {
+                "equals": true,
+                "property": "watertight"
+              }
+            ],
+            [
+              {
+                "equals": true,
+                "property": "has_opening"
+              }
+            ]
+          ],
+          "type": "COMPOSED_DNF_HYPOTHESIS"
+        },
+        "status": "PROVISIONAL_COMPOSED_DEFINITION",
+        "words": "My revisable hypothesis for and_or_01_2: (has cavity AND watertight) OR (has opening). It summarizes observed feedback, not verified causal meaning."
+      },
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "name": "and_or_01_2",
+      "observations": 40,
+      "retained_examples": 0
+    }
+  ],
+  "preexisting_four_concepts": [
+    {
+      "definition_status": "PROVISIONAL_DEFINITION",
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "expansion_used": false,
+      "name": "can_hold_liquid",
+      "source_observations": 40
+    },
+    {
+      "definition_status": "PROVISIONAL_DEFINITION",
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "expansion_used": false,
+      "name": "can_absorb_liquid",
+      "source_observations": 40
+    },
+    {
+      "definition_status": "PROVISIONAL_DEFINITION",
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "expansion_used": false,
+      "name": "can_pour_liquid",
+      "source_observations": 40
+    },
+    {
+      "definition_status": "PROVISIONAL_DEFINITION",
+      "development": {
+        "correct": 24,
+        "coverage": 1.0,
+        "covered": 24,
+        "full_grid_correct_fraction": 1.0,
+        "n": 24,
+        "selective_accuracy": 1.0
+      },
+      "expansion_used": false,
+      "name": "can_fold",
+      "source_observations": 40
+    }
+  ],
+  "raw_examples_in_learner": 0,
+  "reported_trials_not_model_selection": true,
+  "status": "PUBLIC_SYNTHETIC_RESEARCH_NOT_CONFIRMATORY",
+  "study": "MENTRA_CONCEPT_COMPOSITION_AND_INCREMENTAL_CAPACITY_DEVELOPMENT_V1",
+  "teacher_provides_features_and_binary_outcomes": true
+}

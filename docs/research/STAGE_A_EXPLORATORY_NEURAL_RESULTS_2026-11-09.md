@@ -43,5 +43,19 @@ Initial (epoch 0) untrained models score approximately **8.3%** overall and new 
 - Raw result JSON SHA-256: `397a109340315bdfe07a7eeec0a8b7329c417ff2c78cae8cfdaf30db5f5e2685`; contains every seed, arm and checkpoint, optimizer step count, exposure count, initialization hash, final weight hash, per-epoch loss/accuracy, and source/negative development strata.
 - Independent result integrity check verified all 6 runs completed; per arm per seed **1,296 steps / 82,944 exposures / 6,144 development predictions**; each seed's pair of arms has identical initialization fingerprints; all 24 developmental checkpoint records at epochs **0,2,4,8** have complete denominators.
 - Before execution, mounted research module tests **59/59 passed** (includes new experiment runner smoke tests), and the saved source matched the preregistered hash. These were targeted tests in a mounted research workspace, **not the full original Foundation repo checkout**.
-- Full exact local runner and raw output are preserved as conversation artifacts. Their bytes should be uploaded as GitHub research artifacts for durable reproduction; do not claim the experiment is completely self-contained in the GitHub PR until that is done.
+- Full exact local runner and raw output are preserved as conversation artifacts and were subsequently committed byte-for-byte to the research branch (see archive section below).
 - GitHub Actions was not used; the research workflow stays manually dispatched due to the user's lack of Actions credits.
+
+
+## Exact research artifacts now committed (2026-11-09)
+
+The preregistered learner runner, raw source-file unit test and full six-run results are now present on **the same draft research branch**:
+
+- `mentra/stage_a_authorized_experiment.py` — git blob **a7ce3e6cf02aacaf4c8d7878ce1d5a404e4b6673**, matching the preregistered local runner SHA-256 `e2e0ae61c4d0e89a7f9daee59fe73774999aa778e83fe84e3cd618772bbc8bb1`.
+- `tests/test_stage_a_authorized_experiment.py` — git blob **0531c777303e330b6c6959b74cbffbad00036757** matching the pre-run tests.
+- `docs/research/results/stage_a_2026_11_09_raw.json` — git blob **df16c1071fdc6b82067b9462532a02005614a145**, matching local SHA-256 `397a109340315bdfe07a7eeec0a8b7329c417ff2c78cae8cfdaf30db5f5e2685`.
+- `docs/research/results/stage_a_2026_11_09_train.log` — git blob **c116f1dd2e95e1ff2402ca87a6e20bda9a83d0ba**, matching the original local console log exactly.
+
+After training, the same local mounted research workspace ran **59/59 tests PASS** again (Python 3.13.5 / torch 2.10.0+cpu); this does not claim a full original repository or GitHub Actions test pass. A zipped snapshot of the mounted research modules, unit tests, exact result JSON, per-checkpoint CSV, logs and preregistration is provided as a conversation artifact. No private terminal-test confirmation exists. GitHub Actions remains manual-only due to exhausted credits. **The research PR stays draft and unmerged.**
+
+**Correction to the earlier provisional provenance note:** The original runner and full raw results have now been committed byte-for-byte, so the GitHub research branch is no longer missing those two artifacts. The mounted workspace still is not a complete clone of the original Foundation repository.

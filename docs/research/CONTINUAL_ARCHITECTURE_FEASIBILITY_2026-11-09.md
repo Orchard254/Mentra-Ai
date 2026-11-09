@@ -1,0 +1,79 @@
+# Mentra research direction: protected knowledge **and** verified reuse
+Date: 2026-11-09. Status: **EXPLORATORY DESIGN ONLY / NOT OWNER-APPROVED FOR TRAINING**.
+
+## Research question
+
+Can Mentra acquire a skill from new examples while (1) preserving earlier behavior with **zero old-skill optimizer exposure**, (2) demonstrably reusing existing learned representations rather than merely attaching independent task specialists, and (3) reducing both marginal and cumulative examples/optimizer steps under a fair, bounded capacity budget?
+
+**A protected skill is not necessarily shared knowledge.** The present Foundation V1 synthetic suite has a different unique two-byte cue for each task. A router or independent expert can exploit this. Per-task modules guarantee behavior preservation only with an immutable base, immutable old modules, and unchanged task selection; they do not prove forward transfer, autonomous rule discovery, or natural-language understanding.
+
+This research note does **not** replace Foundation V1, change its frozen contract, amend a1/a2, promote a model, or authorize optimizer steps. Existing historical adjudications remain intact: V0.41 forward transfer not met; V0.42 provisional; V0.45 negative B/C transfer under its protocol; V0.46 inconclusive pretraining. The Foundation V1 understanding preflight and verified runtime gate are unfinished. The current stop boundary continues to apply.
+
+## Mechanism decision: start from a minimal protected-feature comparator
+
+**Candidate: frozen shared Transformer after the first learned skill, with small trainable modules on later skills.** Given original MentraLM dimensions (vocabulary 256, context 64, d=96, two blocks), use one frozen token/position embedding, shared attention/MLP stack, and tied output head. For each subsequent skill, install a low-rank residual update on selected linear projections, train only its new adapter, and freeze it after acquisition. Old adapters are never touched when a new skill arrives.
+
+The task-aware function is `y_k = F(x; theta_base, phi_k)`, where `theta_base` and prior `phi_1..phi_(k-1)` are immutable. The input cue can select `phi_k` in the early experiment, but this must be labelled **TASK_AWARE / CUE_SUPPORTED**, not uncued inference.
+
+**Preservation invariant:** if the base and all prior modules/buffers are unchanged, task selection for earlier inputs stays fixed, and inference is deterministic, their outputs remain identical before and after installing a new module. This is protection by construction, not experimental proof of shared intelligence. A learned skill-routing system would add an additional mutable failure point and must be evaluated independently.
+
+**Critical concern:** after learning only S01 repeat-2, the base may contain little useful structure for S02 modular arithmetic. The new module might have to learn S02 independently, or might fail because embeddings/head are frozen. This is an intended falsification opportunity, not an excuse to increase capacity after seeing held-out results.
+
+## Capacity accounting before experiments
+
+`mentra/architecture_feasibility.py` is a pure-standard-library, zero-optimizer preflight that reads the exact frozen Foundation V1 git blob (`9e29c876ec584a629da3aa2fc056b532be0d47bf`), verifies MentraLM's **254,592** unique tied-head parameters, verifies 10 distinct cues, and estimates LoRA-style A/B weight counts. It does not construct, train, evaluate, or save a model.
+
+For rank 4, two layers:
+
+| Candidate placement | New scalar parameters per later skill | Extra slots for S02–S05 | Total base + modules after five skills |
+| --- | ---: | ---: | ---: |
+| Q and V projections only | 3,072 | 12,288 | 266,880 |
+| QKV, attention output, MLP up/down | 12,288 | 49,152 | 303,744 |
+
+These numbers exclude router implementation, buffers, optimizer state, wall/CPU time, and model checkpoint overhead. They describe **parameter slots, not learning efficiency or accuracy**. Full rank-4 placement adds 19.3% base parameters after four new modules; Q/V placement adds 4.8%. Both must report actual runtime/adapter and routing/storage costs in any future experiment. Capacity should be precommitted before seeing performance.
+
+## Fair and falsifiable comparator ladder
+
+**No rows below represent completed training.** Comparison is a proposed separate, owner-authorized future research protocol, not a replacement for Foundation V1's locked primary criteria.
+
+1. **Scratch/full model** — independently initialized same 254,592-parameter model per new skill. Baseline for learning cost; no claimed retention.
+2. **Independent specialist per skill** — allocate a complete fresh model with cue-based selection. Strong task-aware retention control, but no sharing and substantial cumulative storage.
+3. **Protected learned base + small module** — learn S01 then freeze it; train a fixed-capacity new adapter on S02, S03, etc. The candidate of interest.
+4. **Random frozen base + same module** — same frozen architecture and module capacity, but no useful learned S01 representation. Controls for a new module's independent ability to solve a skill.
+5. **Unrelated learned base + same module** — matched prior training exposure on an unrelated skill, same capacity/data budget and fresh independent seeds. Controls for generic optimization/pretraining benefits unrelated to transferable structure.
+
+Include paired fresh seeds, identical downstream examples, identical optimizer allowance, uniform evaluation schedule, independent initialization and predeclared adapter placements. Compare **within-family** pairs (e.g. periodic-2 to periodic-3; modular-sum to modular-difference) and **cross-family** negative controls (periodic-2 to modular-sum). Such exploratory pairs **must not** replace or cherry-pick the frozen S01→S05 primary Foundation chain. Never inspect Foundation confirmation or sealed examples while selecting designs.
+
+To claim **representation reuse**, the protected *learned* base should outperform both random and irrelevant learned-base controls on new-skill generalization **at identical adapter capacity and on comparable sample/step budgets**. A faster adapter alone is not enough; account for source pretraining, old retention, added parameter storage and source-task correctness. Optional representation interventions should be preregistered (freeze, replace, or ablate learned features without retraining), and their causal interpretations should be limited to the interventions tested. Hidden-state similarity alone is not a reusable-knowledge proof.
+
+To claim **system efficiency**, compare marginal AND cumulative examples and optimizer steps including the first skill/pretraining, score all old skills after each stage and report right-censoring. A zero-forgetting specialist without sample savings is a storage-for-stability tradeoff. Old-skill test examples may be used for read-only evaluation but **must never** enter a new-skill optimizer batch in breakthrough-candidate arms.
+
+## Failure interpretation
+
+- **Retention passes, reused base = random base:** modular storage works, but no evidence of useful shared representations.
+- **Reused base beats random but not unrelated pretrained:** potential generic pretraining benefit; no source-specific reuse evidence.
+- **Faster acquisition but more cumulative cost:** local positive transfer, not an economically efficient lifelong learner.
+- **High task-cued accuracy, poor cue-neutral evaluation:** task-aware routing, not task inference; check whether inputs are genuinely distinguishable without cue. Never demand uncued prediction of contradictory targets for identical inputs.
+- **S01 protected but S02 cannot learn with frozen head/embedding:** insufficient plasticity or missing primitives; do not change capacity after observing a confirmatory failure.
+- **Shortcut baseline passes unseen-symbol/length/composition tests:** understanding is **not certified**, regardless of retention.
+- **Synthetic passing results:** `RULE_LEVEL_ONLY` pending independently approved genuine-text bridge.
+
+## Go/no-go sequence (research proposal, no training authorization)
+
+**Gate A — static, allowed now:** verify exact source/contract identity, parameter-count algebra, unique cues, immutable files, deterministic capacity limits and all simple no-optimizer unit tests. Run in an actual checked-out branch, recording exact commands/output. A static PASS is *not* a model benchmark.
+
+**Gate B — complete Foundation V1 understanding feasibility, still zero optimizer:** fully specify unseen-symbol-within-skill (symbols available outside target skill), beyond-train lengths, shifts, unseen compositions, target/mask definitions, split-hash and lookup/fixed-lookback shortcut controls. Fix runtime test execution; distinguish a genuine checked-out run from mirrored checks. Stop if impossible to construct within 12-symbol/64-position restrictions.
+
+**Gate C — separate explicit owner approval required:** preregister task-aware architecture and capacity, actual optimizer/train paths, paired development streams/seeds, fairness controls, source-base acquisition cost, old-data exclusion, and fail-closed evaluation. Do **not** modify original Foundation threshold blob/a1/a2 or unlock `verify_authorization` by a workaround.
+
+**Gate D — only after authorized positive evidence:** compare variants on new independent seeds, run the unchanged five-skill Foundation primary criteria if appropriate, then separately design the real-text bridge. Do not report a breakthrough from exploratory or task-cued retention alone.
+
+## Literature grounding (mechanisms, not Mentra observations)
+
+- Rusu et al., *Progressive Neural Networks* (2016), frozen task columns plus lateral connections. https://arxiv.org/abs/1606.04671
+- Mallya and Lazebnik, *PackNet* (CVPR 2018), protected parameters via iterative pruning. https://openaccess.thecvf.com/content_cvpr_2018/html/Mallya_PackNet_Adding_Multiple_CVPR_2018_paper.html
+- Kirkpatrick et al., *Elastic Weight Consolidation* (PNAS 2017), protecting important shared weights with a penalty; imperfect stability remains possible. https://doi.org/10.1073/pnas.1611835114
+- Farajtabar et al., *Orthogonal Gradient Descent* (AISTATS 2020), protecting previous outputs by gradient projection; memory and scope need separate accounting. https://proceedings.mlr.press/v108/farajtabar20a.html
+- *From task-aware to task-agnostic parameter isolation for incremental learning* (2025), task identity/routing distinction. https://link.springer.com/article/10.1007/s11063-025-11792-4
+
+**Current empirical outcome: NONE.** This is an architectural hypothesis, budget calculation, and pre-experiment design; zero optimizer steps are part of its scope.

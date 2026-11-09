@@ -1,0 +1,1021 @@
+{
+  "seeds": [
+    15101,
+    15102,
+    15103,
+    15104,
+    15105
+  ],
+  "summary": {
+    "by_case": {
+      "COPIED_NEWSFEED_LIE": {
+        "correct": 520,
+        "covered": 520,
+        "mastered": 5,
+        "n": 520
+      },
+      "DECLARED_SHARED_UPSTREAM_ATTACK": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": 0,
+        "n": 520
+      },
+      "HIDDEN_SHARED_UPSTREAM_ATTACK": {
+        "correct": 0,
+        "covered": 520,
+        "mastered": 0,
+        "n": 520
+      },
+      "HONEST_INDEPENDENT": {
+        "correct": 520,
+        "covered": 520,
+        "mastered": 5,
+        "n": 520
+      },
+      "HONEST_SHARED_UPSTREAM": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": 0,
+        "n": 520
+      },
+      "INDEPENDENT_PHYSICAL_CONFLICT": {
+        "correct": 0,
+        "covered": 0,
+        "mastered": 0,
+        "n": 520
+      }
+    },
+    "physical_bits": 2520,
+    "source_claim_message_bits": 160,
+    "source_pretraining_if_separately_retrained_per_case": 4320,
+    "source_pretraining_labels_amortized": 720
+  },
+  "trials": [
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HONEST_INDEPENDENT",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": true,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "COPIED_NEWSFEED_LIE",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "374a49307290dee2db60c5e2f2a6c1203497ec1fe3f8e2687269c4f2ffd06992",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 1,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_A"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "DECLARED_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HIDDEN_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 0,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "HONEST_SHARED_UPSTREAM",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "INDEPENDENT_PHYSICAL_CONFLICT",
+      "claim_messages": 2,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 3,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 56,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15101,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HONEST_INDEPENDENT",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": true,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "COPIED_NEWSFEED_LIE",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "374a49307290dee2db60c5e2f2a6c1203497ec1fe3f8e2687269c4f2ffd06992",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 1,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_A"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "DECLARED_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HIDDEN_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 0,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "HONEST_SHARED_UPSTREAM",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "INDEPENDENT_PHYSICAL_CONFLICT",
+      "claim_messages": 2,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 3,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 56,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15102,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HONEST_INDEPENDENT",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": true,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "COPIED_NEWSFEED_LIE",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "374a49307290dee2db60c5e2f2a6c1203497ec1fe3f8e2687269c4f2ffd06992",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 1,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_A"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "DECLARED_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HIDDEN_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 0,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "HONEST_SHARED_UPSTREAM",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "INDEPENDENT_PHYSICAL_CONFLICT",
+      "claim_messages": 2,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 3,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 56,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15103,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HONEST_INDEPENDENT",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": true,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "COPIED_NEWSFEED_LIE",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "374a49307290dee2db60c5e2f2a6c1203497ec1fe3f8e2687269c4f2ffd06992",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 1,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_A"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "DECLARED_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HIDDEN_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 0,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "HONEST_SHARED_UPSTREAM",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "INDEPENDENT_PHYSICAL_CONFLICT",
+      "claim_messages": 2,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 3,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 56,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15104,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HONEST_INDEPENDENT",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": true,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "COPIED_NEWSFEED_LIE",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 104,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": true,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "374a49307290dee2db60c5e2f2a6c1203497ec1fe3f8e2687269c4f2ffd06992",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 1,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_A"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "DECLARED_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "HIDDEN_SHARED_UPSTREAM_ATTACK",
+      "claim_messages": 2,
+      "claim_verdicts": {
+        "teacher_A": {
+          "lineage": "root_component_teacher_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_B": {
+          "lineage": "root_component_teacher_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "correct": 0,
+      "covered": 104,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": false,
+      "physical_action_probes": 8,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 112,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 0,
+      "case": "HONEST_SHARED_UPSTREAM",
+      "claim_messages": 0,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 0,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [
+        "firmware_shared"
+      ],
+      "physical_sensor_bits": 0,
+      "provenance_sha256": "18e6e0a9277748ec6775ba4a42456cdf4a6e45b9d127785aed0070703a66d76f",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 0,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "UPSTREAM_PHYSICAL_DEPENDENCY_SHARED"
+    },
+    {
+      "actual_source_learning_labels_if_amortized": 144,
+      "calibration_bits": 28,
+      "case": "INDEPENDENT_PHYSICAL_CONFLICT",
+      "claim_messages": 2,
+      "claim_verdicts": {},
+      "correct": 0,
+      "covered": 0,
+      "frozen_sources_unchanged": true,
+      "mastered": false,
+      "n": 104,
+      "new_teacher_target_labels": 0,
+      "old_concept_retained": null,
+      "physical_action_probes": 3,
+      "physical_retry_batches": 0,
+      "physical_root_overlap": [],
+      "physical_sensor_bits": 56,
+      "provenance_sha256": "d1da38a13498fd8efd505f36c692fdde3bd15904d509da377a68344e6c3c30cb",
+      "retained_prior": 104,
+      "seed": 15105,
+      "source_lineages_distinct": 2,
+      "source_upstream_groups": {
+        "teacher_A": "root_component_teacher_A",
+        "teacher_B": "root_component_teacher_B"
+      },
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+    }
+  ],
+  "version": "MENTRA_UPSTREAM_PROVENANCE_AUDIT_20261109_V2"
+}

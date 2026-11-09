@@ -71,6 +71,20 @@ class FitGuardTests(unittest.TestCase):
         self.assertFalse(any(key in state for key in ('features_seen', 'raw_labels', 'sample_ids')))
         self.assertEqual(len(json.dumps(state)) > 100, True)
 
+    def test_explanations_distinguish_model_failure_from_low_confidence(self):
+        early = GuardedConceptBelief('early', FEATURES)
+        self.assertIn('more reliable observations', early.explain())
+        xor = GuardedConceptBelief('xor', FEATURES)
+        for x in outclass_split()[:40]:
+            xor.observe(x, x[0] != x[1])
+        self.assertIn('contradicted repeatedly', xor.explain())
+        self.assertNotIn('My current hypothesis:', xor.explain())
+        normal = GuardedConceptBelief(WORLDS[0].name, FEATURES)
+        train, _ = split_world(WORLDS[0])
+        for x in train:
+            normal.observe(x, WORLDS[0].outcome(x))
+        self.assertIn('My current hypothesis:', normal.explain())
+
     def test_no_definition_certified_with_fewer_than_twenty_observations(self):
         m = GuardedConceptBelief('early', FEATURES)
         for x in split_world(WORLDS[0])[0][:12]:

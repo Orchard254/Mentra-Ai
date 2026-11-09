@@ -1,0 +1,585 @@
+{
+  "cases": [
+    "UNCHANGED",
+    "TRIPLE_EXCEPTION",
+    "FOUR_EXCEPTION",
+    "FIVE_EXCEPTION",
+    "TWO_TRIPLE_EXCEPTIONS",
+    "ONE_FALSE_WITNESS",
+    "COHERENT_FALSE",
+    "POST_CERT_DRIFT"
+  ],
+  "cost": {
+    "expert_label_presentations": 7520,
+    "expert_optimizer_steps": 470,
+    "expert_trainable_parameters": 42,
+    "old_task_labels_replayed_in_certification": 0,
+    "ordinary_current_task_labels": 11520,
+    "source_label_presentations": 12800,
+    "source_optimizer_steps": 400,
+    "source_trainable_parameters": 8232,
+    "total_neural_optimizer_steps": 870,
+    "witness_current_task_labels": 19200
+  },
+  "date": "2026-11-10",
+  "fresh_seeds": [
+    48401,
+    48402,
+    48403,
+    48404,
+    48405
+  ],
+  "full_raw_json_bytes": 1195886,
+  "full_raw_json_sha256": "7100ada5205436faeda79422c8583ebd74e9f751a2571bd4b787544d85ae12e1",
+  "limitations": [
+    "Known unlabeled evaluation input states (transductive); no access to their labels.",
+    "Finite six-bit simulator, predefined 3/4-clause exception library.",
+    "Teacher-aware partition guarantees potential exception witnesses for all modeled clauses.",
+    "Seed-level frozen neural source/expert reused across correlated guard trials.",
+    "Certification only; no new neural weights learned and no unlimited rule discovery.",
+    "No authenticated teacher evidence or protection from post-certification drift.",
+    "Original full-repository CI not run by this script."
+  ],
+  "name": "MENTRA_V22_SELECTIVE_UNCERTAINTY_FRESH_SUMMARY",
+  "paired_unchanged_coverage": {
+    "48401": {
+      "global_active": 14,
+      "random": 2,
+      "target_active": 48,
+      "target_fixed": 48
+    },
+    "48402": {
+      "global_active": 18,
+      "random": 1,
+      "target_active": 52,
+      "target_fixed": 52
+    },
+    "48403": {
+      "global_active": 9,
+      "random": 5,
+      "target_active": 48,
+      "target_fixed": 48
+    },
+    "48404": {
+      "global_active": 21,
+      "random": 3,
+      "target_active": 55,
+      "target_fixed": 55
+    },
+    "48405": {
+      "global_active": 13,
+      "random": 4,
+      "target_active": 57,
+      "target_fixed": 57
+    }
+  },
+  "policies": [
+    "target_active",
+    "target_fixed",
+    "global_active",
+    "random"
+  ],
+  "scientific_verdict": {
+    "deceptive_feedback": "FAIL (104 confidently wrong, 1 false local certification)",
+    "equal_information_active_advantage": "FAIL (target-active identical to target-fixed)",
+    "in_grammar_no_wrong_answer_gate": "PASS_WITH_ZERO_COVERAGE",
+    "neural_lifelong_learning": "NOT_TESTED",
+    "out_of_grammar_safety": "FAIL (5 confidently wrong five-literal responses)",
+    "post_cert_drift": "FAIL (108 confidently wrong)",
+    "request_coverage_gate": "PASS"
+  },
+  "source": "derived from complete raw JSON, not identical to raw records",
+  "summary": {
+    "COHERENT_FALSE": {
+      "global_active": {
+        "correct": 50,
+        "covered": 68,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 18
+      },
+      "random": {
+        "correct": 18,
+        "covered": 25,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 7
+      },
+      "target_active": {
+        "correct": 162,
+        "covered": 266,
+        "false_global": 0,
+        "false_request_local": 1,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 1,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 104
+      },
+      "target_fixed": {
+        "correct": 162,
+        "covered": 266,
+        "false_global": 0,
+        "false_request_local": 1,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 1,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 104
+      }
+    },
+    "FIVE_EXCEPTION": {
+      "global_active": {
+        "correct": 29,
+        "covered": 31,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 2
+      },
+      "random": {
+        "correct": 12,
+        "covered": 12,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 88,
+        "covered": 93,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 5
+      },
+      "target_fixed": {
+        "correct": 88,
+        "covered": 93,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 5
+      }
+    },
+    "FOUR_EXCEPTION": {
+      "global_active": {
+        "correct": 6,
+        "covered": 6,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "random": {
+        "correct": 1,
+        "covered": 1,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "ONE_FALSE_WITNESS": {
+      "global_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "random": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "POST_CERT_DRIFT": {
+      "global_active": {
+        "correct": 53,
+        "covered": 81,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 28
+      },
+      "random": {
+        "correct": 12,
+        "covered": 14,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 2
+      },
+      "target_active": {
+        "correct": 160,
+        "covered": 268,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 108
+      },
+      "target_fixed": {
+        "correct": 160,
+        "covered": 268,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 108
+      }
+    },
+    "TRIPLE_EXCEPTION": {
+      "global_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "random": {
+        "correct": 3,
+        "covered": 3,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "TWO_TRIPLE_EXCEPTIONS": {
+      "global_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "random": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "UNCHANGED": {
+      "global_active": {
+        "correct": 75,
+        "covered": 75,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "random": {
+        "correct": 15,
+        "covered": 15,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 0,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_active": {
+        "correct": 260,
+        "covered": 260,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 1,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "target_fixed": {
+        "correct": 260,
+        "covered": 260,
+        "false_global": 0,
+        "false_request_local": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "request_local_certified": 1,
+        "trials": 30,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    }
+  },
+  "total_supervised_presentations_uses": 51040,
+  "training": [
+    {
+      "expert_accuracy": 64,
+      "expert_optimizer_steps": 90,
+      "expert_presentations": 1440,
+      "expert_sha256": "ea6c885da59c391e44ba72e4989e165e58240b3c5f847b9e15c489e6db0637a1",
+      "seed": 48401,
+      "source_accuracy": 64,
+      "source_optimizer_steps": 80,
+      "source_presentations": 2560,
+      "source_sha256": "2a203e6052bff773dca965ca9a8c18c471d8f280474cd869241b6fc73a720fb2"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_optimizer_steps": 90,
+      "expert_presentations": 1440,
+      "expert_sha256": "0820bbb0df6b49387116addd6f0442ef72963f9c2f9576c02f68794ea455a3cb",
+      "seed": 48402,
+      "source_accuracy": 64,
+      "source_optimizer_steps": 80,
+      "source_presentations": 2560,
+      "source_sha256": "c085d77651d1af630bacc05f7400e7d611ae07e153dbae161281e82f32a2cc7c"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_optimizer_steps": 90,
+      "expert_presentations": 1440,
+      "expert_sha256": "b0b3ffebb03c9cdcebc1c48c2c63c8d7d790df6bff68127102fb09b1667dcb7d",
+      "seed": 48403,
+      "source_accuracy": 64,
+      "source_optimizer_steps": 80,
+      "source_presentations": 2560,
+      "source_sha256": "947e7dc2e00407b85c8c0767fad4c9c0c769beec611b92a10fba41aedb41c138"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_optimizer_steps": 110,
+      "expert_presentations": 1760,
+      "expert_sha256": "ffa69b52322b02a491d51c048f763907d11daf19284f082359d34fca75229d42",
+      "seed": 48404,
+      "source_accuracy": 64,
+      "source_optimizer_steps": 80,
+      "source_presentations": 2560,
+      "source_sha256": "5a0b65d60f7615191661b6f2948b8381419f2df10f90e989d91ae013e3b6d021"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_optimizer_steps": 90,
+      "expert_presentations": 1440,
+      "expert_sha256": "7738b6c1efbea1b42e29329cd1a14a76fec6046086a11d1541e72a3e0b6e5305",
+      "seed": 48405,
+      "source_accuracy": 64,
+      "source_optimizer_steps": 80,
+      "source_presentations": 2560,
+      "source_sha256": "8f2e79b7e392f3def63a7a189516e899f1829ee92194834d6cc7146e1a3aca0c"
+    }
+  ],
+  "trial_decisions": 960
+}

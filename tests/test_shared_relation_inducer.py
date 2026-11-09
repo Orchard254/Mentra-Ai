@@ -91,6 +91,16 @@ class SharedRelationInducerTests(unittest.TestCase):
             self.assertTrue(prompt.endswith('>'))
             self.assertFalse('~1|' in prompt)
 
+    def test_prompt_does_not_allow_query_or_demonstration_leakage(self):
+        law = Relation(2, 3, 1)
+        demos, query, _ = deterministic_episode(law, 'encoded-leakage')
+        with self.assertRaisesRegex(ValueError, 'QUERY_ALREADY_DEMONSTRATED'):
+            encode_episode(demos, (demos[0].a, demos[0].b))
+        with self.assertRaisesRegex(ValueError, 'DUPLICATED_DEMONSTRATION'):
+            encode_episode((demos[0], demos[0], demos[1]), query)
+        with self.assertRaisesRegex(ValueError, 'INVALID_DEMONSTRATION_COUNT'):
+            encode_episode(demos[:2], query)
+
     def test_invalid_input_values_not_silently_reduced(self):
         with self.assertRaises(ValueError):
             Relation(1, 1, 1).predict(-1, 1)

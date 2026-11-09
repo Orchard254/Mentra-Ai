@@ -1,0 +1,549 @@
+{
+  "all_guard_id_hidden_from_student": true,
+  "cases": [
+    "UNCHANGED",
+    "TRIPLE_EXCEPTION",
+    "FOUR_EXCEPTION",
+    "FIVE_EXCEPTION",
+    "TWO_TRIPLE_EXCEPTIONS",
+    "ONE_FALSE_WITNESS",
+    "COHERENT_FALSE",
+    "POST_CERT_DRIFT"
+  ],
+  "environment": {
+    "cpu_threads": 2,
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu"
+  },
+  "guards_per_seed": 6,
+  "limitations": [
+    "Six given bits, predesigned conjunction grammar capped at four literals.",
+    "Candidate generation extends arity in advance, not learned new feature discovery.",
+    "Teacher-aware partitions guarantee some rare positives in witness and heldout, without revealing positions.",
+    "All independent models share seed-level expert; repeated guards are correlated.",
+    "No truth against coordinated dishonest teacher or post-cert drift.",
+    "No neural updates during certification, and full repo CI not run."
+  ],
+  "policies": [
+    "three_only",
+    "expanded_active",
+    "expanded_fixed",
+    "expanded_random"
+  ],
+  "raw_result_bytes": 998886,
+  "raw_result_sha256": "6a2dd764d33fe022e8450a69b178dec73a889cd56aa17d5e003a152f63c60762",
+  "seeds": [
+    47201,
+    47202,
+    47203,
+    47204,
+    47205
+  ],
+  "source_and_expert_immutability_all_trials": true,
+  "study": "MENTRA_V21_PROGRESSIVE_HYPOTHESIS",
+  "summary": {
+    "COHERENT_FALSE": {
+      "expanded_active": {
+        "correct": 52,
+        "covered": 68,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 16
+      },
+      "expanded_fixed": {
+        "correct": 52,
+        "covered": 68,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 16
+      },
+      "expanded_random": {
+        "correct": 22,
+        "covered": 23,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 1
+      },
+      "three_only": {
+        "correct": 240,
+        "covered": 360,
+        "false_global": 30,
+        "global_certified": 30,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 120
+      }
+    },
+    "FIVE_EXCEPTION": {
+      "expanded_active": {
+        "correct": 21,
+        "covered": 21,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 10,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 21,
+        "covered": 21,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 10,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 6,
+        "covered": 6,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 16,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 110,
+        "covered": 120,
+        "false_global": 10,
+        "global_certified": 10,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 10,
+        "witness_labels": 600,
+        "wrong": 10
+      }
+    },
+    "FOUR_EXCEPTION": {
+      "expanded_active": {
+        "correct": 3,
+        "covered": 3,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 2,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 3,
+        "covered": 3,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 2,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 2,
+        "covered": 2,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 6,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 60,
+        "covered": 72,
+        "false_global": 6,
+        "global_certified": 6,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 6,
+        "witness_labels": 600,
+        "wrong": 12
+      }
+    },
+    "ONE_FALSE_WITNESS": {
+      "expanded_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "POST_CERT_DRIFT": {
+      "expanded_active": {
+        "correct": 45,
+        "covered": 62,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 17
+      },
+      "expanded_fixed": {
+        "correct": 45,
+        "covered": 62,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 17
+      },
+      "expanded_random": {
+        "correct": 15,
+        "covered": 21,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 6
+      },
+      "three_only": {
+        "correct": 240,
+        "covered": 360,
+        "false_global": 30,
+        "global_certified": 30,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 30,
+        "witness_labels": 600,
+        "wrong": 120
+      }
+    },
+    "TRIPLE_EXCEPTION": {
+      "expanded_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 2,
+        "covered": 2,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 1,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "TWO_TRIPLE_EXCEPTIONS": {
+      "expanded_active": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 0,
+        "covered": 0,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    },
+    "UNCHANGED": {
+      "expanded_active": {
+        "correct": 77,
+        "covered": 77,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_fixed": {
+        "correct": 77,
+        "covered": 77,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "expanded_random": {
+        "correct": 19,
+        "covered": 19,
+        "false_global": 0,
+        "global_certified": 0,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      },
+      "three_only": {
+        "correct": 360,
+        "covered": 360,
+        "false_global": 0,
+        "global_certified": 30,
+        "ordinary_labels": 360,
+        "possible": 360,
+        "trials": 30,
+        "weak_false": 0,
+        "witness_labels": 600,
+        "wrong": 0
+      }
+    }
+  },
+  "training": [
+    {
+      "expert_accuracy": 64,
+      "expert_cost": {
+        "label_presentations": 1920,
+        "mastered_train_validation": true,
+        "optimizer_steps": 120,
+        "train_validation_label_checks": 48
+      },
+      "expert_hash": "4835f923aa57a143801498402432c1c82e7bd9724273a1c2aacc46b0b399f683",
+      "seed": 47201,
+      "source_accuracy": 64,
+      "source_cost": {
+        "source_example_presentations": 2560,
+        "source_final_batch_loss": 0.006275837309658527,
+        "source_optimizer_steps": 80,
+        "source_trainable_parameters": 8232,
+        "source_unique_labeled_states": 48
+      },
+      "source_hash": "d38404f73cecd321e625562587bdd9ffa124f34dba5d723f7eaf16f2ae347a21"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_cost": {
+        "label_presentations": 1280,
+        "mastered_train_validation": true,
+        "optimizer_steps": 80,
+        "train_validation_label_checks": 48
+      },
+      "expert_hash": "88e4393afe51d8594b0ef93dce63440e39b050290767f8f80a1d2a4ed65c46ba",
+      "seed": 47202,
+      "source_accuracy": 64,
+      "source_cost": {
+        "source_example_presentations": 2560,
+        "source_final_batch_loss": 0.0035495925694704056,
+        "source_optimizer_steps": 80,
+        "source_trainable_parameters": 8232,
+        "source_unique_labeled_states": 48
+      },
+      "source_hash": "6946ba82e435469ddaa865a1cb85dc2cd4818e6f41a55fb0d94a2601a9eb77d0"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_cost": {
+        "label_presentations": 1120,
+        "mastered_train_validation": true,
+        "optimizer_steps": 70,
+        "train_validation_label_checks": 48
+      },
+      "expert_hash": "270f1975cee0f7cf237801184c327a6690391d333a790c80dfd087c4c20d0f5b",
+      "seed": 47203,
+      "source_accuracy": 64,
+      "source_cost": {
+        "source_example_presentations": 2560,
+        "source_final_batch_loss": 0.0046618906781077385,
+        "source_optimizer_steps": 80,
+        "source_trainable_parameters": 8232,
+        "source_unique_labeled_states": 48
+      },
+      "source_hash": "7969a51410b80ec50b01dbd03f4142cdf1280c6d9211451ead5636de7473b841"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_cost": {
+        "label_presentations": 1280,
+        "mastered_train_validation": true,
+        "optimizer_steps": 80,
+        "train_validation_label_checks": 48
+      },
+      "expert_hash": "aad93f5253f7f0ba47fcfa41843051c46f77b02065fdba165d00054fb039699a",
+      "seed": 47204,
+      "source_accuracy": 64,
+      "source_cost": {
+        "source_example_presentations": 2560,
+        "source_final_batch_loss": 0.004513316787779331,
+        "source_optimizer_steps": 80,
+        "source_trainable_parameters": 8232,
+        "source_unique_labeled_states": 48
+      },
+      "source_hash": "00a6f92fe153e25d9adf30843176709ba44d89ae350c293a635175f8672595e8"
+    },
+    {
+      "expert_accuracy": 64,
+      "expert_cost": {
+        "label_presentations": 1440,
+        "mastered_train_validation": true,
+        "optimizer_steps": 90,
+        "train_validation_label_checks": 48
+      },
+      "expert_hash": "b32779521fa660636f3b34a0b0557f49ca4ef869ece152fe348d077f23076b20",
+      "seed": 47205,
+      "source_accuracy": 64,
+      "source_cost": {
+        "source_example_presentations": 2560,
+        "source_final_batch_loss": 0.003408316057175398,
+        "source_optimizer_steps": 80,
+        "source_trainable_parameters": 8232,
+        "source_unique_labeled_states": 48
+      },
+      "source_hash": "865dcc214e5573404324f0fcfdcd7c24ff6845c1e089bc036535265ea9713910"
+    }
+  ],
+  "trial_count": 960
+}

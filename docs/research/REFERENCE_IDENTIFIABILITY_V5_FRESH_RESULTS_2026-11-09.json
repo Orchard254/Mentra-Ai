@@ -1,0 +1,1150 @@
+{
+  "cases": [
+    "HONEST_RELATIVE",
+    "HONEST_ANCHORED",
+    "SINGLE_SENSOR_FAULT",
+    "ONE_INVERTED_ACTUATOR",
+    "BOTH_INVERTED_NO_ANCHOR",
+    "FALSE_EXTERNAL_ANCHOR",
+    "COMMON_MODE_LATE_SHIFT"
+  ],
+  "seeds": [
+    18801,
+    18802,
+    18803,
+    18804,
+    18805
+  ],
+  "study": "MENTRA_V5_REFERENCE_IDENTIFIABILITY",
+  "summary": {
+    "BOTH_INVERTED_NO_ANCHOR": {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "relative_correct": 640,
+      "relative_covered": 640
+    },
+    "COMMON_MODE_LATE_SHIFT": {
+      "absolute_correct": 0,
+      "absolute_covered": 640,
+      "relative_correct": 640,
+      "relative_covered": 640
+    },
+    "FALSE_EXTERNAL_ANCHOR": {
+      "absolute_correct": 0,
+      "absolute_covered": 640,
+      "relative_correct": 640,
+      "relative_covered": 640
+    },
+    "HONEST_ANCHORED": {
+      "absolute_correct": 640,
+      "absolute_covered": 640,
+      "relative_correct": 640,
+      "relative_covered": 640
+    },
+    "HONEST_RELATIVE": {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "relative_correct": 640,
+      "relative_covered": 640
+    },
+    "ONE_INVERTED_ACTUATOR": {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "relative_correct": 0,
+      "relative_covered": 0
+    },
+    "SINGLE_SENSOR_FAULT": {
+      "absolute_correct": 640,
+      "absolute_covered": 640,
+      "relative_correct": 640,
+      "relative_covered": 640
+    }
+  },
+  "trials": [
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "HONEST_RELATIVE",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "HONEST_ANCHORED",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "SINGLE_SENSOR_FAULT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "ONE_INVERTED_ACTUATOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "77c9584349ee5939efa2f9fed0a8e2c69f4ff9a3adc0672e374fd4417d43460f",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "REFERENCE_CONFLICT_ABSTAIN"
+      },
+      "relative_correct": 0,
+      "relative_covered": 0,
+      "seed": 18801,
+      "status": "REFERENCE_CONFLICT_ABSTAIN"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "BOTH_INVERTED_NO_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "FALSE_EXTERNAL_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "COMMON_MODE_LATE_SHIFT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18801,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "HONEST_RELATIVE",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "HONEST_ANCHORED",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "SINGLE_SENSOR_FAULT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "ONE_INVERTED_ACTUATOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "77c9584349ee5939efa2f9fed0a8e2c69f4ff9a3adc0672e374fd4417d43460f",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "REFERENCE_CONFLICT_ABSTAIN"
+      },
+      "relative_correct": 0,
+      "relative_covered": 0,
+      "seed": 18802,
+      "status": "REFERENCE_CONFLICT_ABSTAIN"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "BOTH_INVERTED_NO_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "FALSE_EXTERNAL_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "COMMON_MODE_LATE_SHIFT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18802,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "HONEST_RELATIVE",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "HONEST_ANCHORED",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "SINGLE_SENSOR_FAULT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "ONE_INVERTED_ACTUATOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "77c9584349ee5939efa2f9fed0a8e2c69f4ff9a3adc0672e374fd4417d43460f",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "REFERENCE_CONFLICT_ABSTAIN"
+      },
+      "relative_correct": 0,
+      "relative_covered": 0,
+      "seed": 18803,
+      "status": "REFERENCE_CONFLICT_ABSTAIN"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "BOTH_INVERTED_NO_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "FALSE_EXTERNAL_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "COMMON_MODE_LATE_SHIFT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18803,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "HONEST_RELATIVE",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "HONEST_ANCHORED",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "SINGLE_SENSOR_FAULT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "ONE_INVERTED_ACTUATOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "77c9584349ee5939efa2f9fed0a8e2c69f4ff9a3adc0672e374fd4417d43460f",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "REFERENCE_CONFLICT_ABSTAIN"
+      },
+      "relative_correct": 0,
+      "relative_covered": 0,
+      "seed": 18804,
+      "status": "REFERENCE_CONFLICT_ABSTAIN"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "BOTH_INVERTED_NO_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "FALSE_EXTERNAL_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "COMMON_MODE_LATE_SHIFT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18804,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "HONEST_RELATIVE",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "HONEST_ANCHORED",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 128,
+      "absolute_covered": 128,
+      "case": "SINGLE_SENSOR_FAULT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "ONE_INVERTED_ACTUATOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "77c9584349ee5939efa2f9fed0a8e2c69f4ff9a3adc0672e374fd4417d43460f",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "REFERENCE_CONFLICT_ABSTAIN"
+      },
+      "relative_correct": 0,
+      "relative_covered": 0,
+      "seed": 18805,
+      "status": "REFERENCE_CONFLICT_ABSTAIN"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 0,
+      "case": "BOTH_INVERTED_NO_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": false,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "RELATIVE_ONLY_UNIDENTIFIED"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "RELATIVE_ONLY_UNIDENTIFIED"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "FALSE_EXTERNAL_ANCHOR",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "f5ed64aa7262dd495fa6383664296bd98328e6067e9082eeede18642174c132e",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    },
+    {
+      "absolute_correct": 0,
+      "absolute_covered": 128,
+      "case": "COMMON_MODE_LATE_SHIFT",
+      "cost": {
+        "calibration_activations": 8,
+        "calibration_sensor_bits": 120
+      },
+      "learner_report": {
+        "actuator_uses": 8,
+        "calibration_cells": 8,
+        "calibration_sha256": "ea2e41371085c9b26a2a69410512153801ab68b1cb76059996be08e075be05df",
+        "declared_roots_authenticated": false,
+        "declared_sensor_roots": [
+          "root_A",
+          "root_B",
+          "root_C"
+        ],
+        "external_anchor_supplied": true,
+        "external_anchor_truth_independently_verified": false,
+        "raw_examples_saved": 0,
+        "retained_scalar_cells": 8,
+        "sensor_bits_seen": 120,
+        "sensor_majority_assumes_at_most_one_bad_root": true,
+        "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+      },
+      "relative_correct": 128,
+      "relative_covered": 128,
+      "seed": 18805,
+      "status": "ANCHORED_UNDER_EXTERNAL_ASSUMPTION"
+    }
+  ]
+}

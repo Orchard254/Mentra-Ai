@@ -1,0 +1,3408 @@
+{
+  "ablation_masteries_by_40": 0,
+  "all_runs_cumulative_label_presentations": 1800,
+  "chain_passes": 5,
+  "chain_total": 5,
+  "cumulative_label_presentations_per_seed": 360,
+  "first_mastery_checkpoints": [
+    24,
+    24,
+    24,
+    24,
+    24,
+    32,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    40
+  ],
+  "full_256_state_unlabeled_enumeration": true,
+  "heldout_correct": 840,
+  "heldout_total": 840,
+  "mean_observed_first_full_heldout_checkpoint": 25.6,
+  "misleading_prior_stage2_coverage": 0,
+  "misleading_prior_stage2_full_masteries": 0,
+  "new_concept_masteries": 15,
+  "new_concepts_total": 15,
+  "no_general_semantic_meaning_claim": true,
+  "no_parameter_optimizer_steps": true,
+  "no_sealed_terminal_test": true,
+  "per_seed_results": [
+    {
+      "all_examples_disjoint_between_sources_targets_and_heldout": true,
+      "all_source_and_target_labels": 360,
+      "earlier_concepts_frozen_unchanged": true,
+      "feature_permutation": [
+        6,
+        3,
+        4,
+        0,
+        1,
+        7,
+        2,
+        5
+      ],
+      "heldout_n_per_target": 56,
+      "raw_example_rows_stored": 0,
+      "seconds": 8.95,
+      "seed": 7931,
+      "source_concepts_pretrained": 3,
+      "source_pretraining_label_presentations": 240,
+      "status": "COMPLETE_3_TARGET_CHAIN",
+      "target_label_presentations": 120,
+      "targets": [
+        {
+          "candidate_pairs": 55,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 9,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 990,
+          "source_candidates": 3,
+          "source_nodes_selected": [
+            "concept:parity_abc",
+            "concept:parity_efg"
+          ],
+          "stage": 1,
+          "stored_examples": 0,
+          "target": "combine_two_sources"
+        },
+        {
+          "candidate_pairs": 66,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:0",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:0",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:0",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": {
+            "abstained": 56,
+            "correct": 0,
+            "covered": 0,
+            "mastered": false,
+            "n": 56
+          },
+          "scalar_slots": 1188,
+          "source_candidates": 4,
+          "source_nodes_selected": [
+            "feature:0",
+            "concept:combine_two_sources"
+          ],
+          "stage": 2,
+          "stored_examples": 0,
+          "target": "use_learned_source_and_feature"
+        },
+        {
+          "candidate_pairs": 78,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0",
+                  "use_learned_source_and_feature": "732d91912887563891413a02a0c692e15d4177bf7fd87fa5d056fcdf6e087404"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0",
+                  "use_learned_source_and_feature": "732d91912887563891413a02a0c692e15d4177bf7fd87fa5d056fcdf6e087404"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "a57efd7af4c09034a1f9283f34013289d2e5c987fd8a7d6e734e1b5fb074c45f",
+                  "parity_abc": "74310fc9becb5fdbff0e32148081f94e6d23bd63605cf44e4af5af6030d40a8a",
+                  "parity_beh": "05f30d9d4eb385eda3b88665a7311098f25d5a3f66f48a848d8c567cb6597fd4",
+                  "parity_efg": "badffe48098aab8b332fd955150712361bf30c1b9e34e7f532d1e3ede21ee2b0",
+                  "use_learned_source_and_feature": "732d91912887563891413a02a0c692e15d4177bf7fd87fa5d056fcdf6e087404"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 1404,
+          "source_candidates": 5,
+          "source_nodes_selected": [
+            "concept:parity_beh",
+            "concept:use_learned_source_and_feature"
+          ],
+          "stage": 3,
+          "stored_examples": 0,
+          "target": "use_two_learned_source_levels"
+        }
+      ]
+    },
+    {
+      "all_examples_disjoint_between_sources_targets_and_heldout": true,
+      "all_source_and_target_labels": 360,
+      "earlier_concepts_frozen_unchanged": true,
+      "feature_permutation": [
+        3,
+        6,
+        1,
+        5,
+        0,
+        2,
+        7,
+        4
+      ],
+      "heldout_n_per_target": 56,
+      "raw_example_rows_stored": 0,
+      "seconds": 9.423,
+      "seed": 7932,
+      "source_concepts_pretrained": 3,
+      "source_pretraining_label_presentations": 240,
+      "status": "COMPLETE_3_TARGET_CHAIN",
+      "target_label_presentations": 120,
+      "targets": [
+        {
+          "candidate_pairs": 55,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 990,
+          "source_candidates": 3,
+          "source_nodes_selected": [
+            "concept:parity_abc",
+            "concept:parity_efg"
+          ],
+          "stage": 1,
+          "stored_examples": 0,
+          "target": "combine_two_sources"
+        },
+        {
+          "candidate_pairs": 66,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "b07ac59ffccfcbd63512e4dc530f9bb9748a42dbab0160a299a384f71bc88482",
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "b07ac59ffccfcbd63512e4dc530f9bb9748a42dbab0160a299a384f71bc88482",
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "b07ac59ffccfcbd63512e4dc530f9bb9748a42dbab0160a299a384f71bc88482",
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": {
+            "abstained": 56,
+            "correct": 0,
+            "covered": 0,
+            "mastered": false,
+            "n": 56
+          },
+          "scalar_slots": 1188,
+          "source_candidates": 4,
+          "source_nodes_selected": [
+            "feature:5",
+            "concept:combine_two_sources"
+          ],
+          "stage": 2,
+          "stored_examples": 0,
+          "target": "use_learned_source_and_feature"
+        },
+        {
+          "candidate_pairs": 78,
+          "checkpoints": [
+            {
+              "definition": {
+                "observations": 24,
+                "provisional": true,
+                "status": "NO_SUPPORTED_TWO_NODE_RELATION",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "b07ac59ffccfcbd63512e4dc530f9bb9748a42dbab0160a299a384f71bc88482",
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf",
+                  "use_learned_source_and_feature": "59f1d14061c31478f8ef0f00092e7dd0e4e640bae0b924fa59dc721fdc253265"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "b07ac59ffccfcbd63512e4dc530f9bb9748a42dbab0160a299a384f71bc88482",
+                  "parity_abc": "d7dd6ebc95ee58c6bd8d46ce25e19227007de26a4069946c21331dec30b5fbae",
+                  "parity_beh": "ea49bb5f69df852ef6bec5d5828043378df020e05c456b900df9c6126df5c640",
+                  "parity_efg": "ee2af56f2e88c7b1e2962a003cfbbb56edf236ba130d0502c93ffc92b1a42bbf",
+                  "use_learned_source_and_feature": "59f1d14061c31478f8ef0f00092e7dd0e4e640bae0b924fa59dc721fdc253265"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 32
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 1404,
+          "source_candidates": 5,
+          "source_nodes_selected": [
+            "concept:parity_beh",
+            "concept:use_learned_source_and_feature"
+          ],
+          "stage": 3,
+          "stored_examples": 0,
+          "target": "use_two_learned_source_levels"
+        }
+      ]
+    },
+    {
+      "all_examples_disjoint_between_sources_targets_and_heldout": true,
+      "all_source_and_target_labels": 360,
+      "earlier_concepts_frozen_unchanged": true,
+      "feature_permutation": [
+        6,
+        3,
+        0,
+        5,
+        4,
+        2,
+        1,
+        7
+      ],
+      "heldout_n_per_target": 56,
+      "raw_example_rows_stored": 0,
+      "seconds": 9.339,
+      "seed": 7933,
+      "source_concepts_pretrained": 3,
+      "source_pretraining_label_presentations": 240,
+      "status": "COMPLETE_3_TARGET_CHAIN",
+      "target_label_presentations": 120,
+      "targets": [
+        {
+          "candidate_pairs": 55,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 990,
+          "source_candidates": 3,
+          "source_nodes_selected": [
+            "concept:parity_abc",
+            "concept:parity_efg"
+          ],
+          "stage": 1,
+          "stored_examples": 0,
+          "target": "combine_two_sources"
+        },
+        {
+          "candidate_pairs": 66,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:5",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": {
+            "abstained": 56,
+            "correct": 0,
+            "covered": 0,
+            "mastered": false,
+            "n": 56
+          },
+          "scalar_slots": 1188,
+          "source_candidates": 4,
+          "source_nodes_selected": [
+            "feature:5",
+            "concept:combine_two_sources"
+          ],
+          "stage": 2,
+          "stored_examples": 0,
+          "target": "use_learned_source_and_feature"
+        },
+        {
+          "candidate_pairs": 78,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4",
+                  "use_learned_source_and_feature": "92810165cfaf3500c5601947c3a6fba571bc38ecdde649d2f78f4cc862d2f084"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 2,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4",
+                  "use_learned_source_and_feature": "92810165cfaf3500c5601947c3a6fba571bc38ecdde649d2f78f4cc862d2f084"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "15038555953e12efbf6d41aabc37e477243a83834c6985df89cbea08933ae21d",
+                  "parity_abc": "b950e76af0b373be68c4e82c18aeb5c756755193842789d666b67300694ae64c",
+                  "parity_beh": "666eadb21760916670a7d73f9823b7b8a71b27ef6b5142ba4a87ac1f911a2c11",
+                  "parity_efg": "c3e1950065338290bcada2188bf8d873349588979fb0aca5ff7d2352060d74d4",
+                  "use_learned_source_and_feature": "92810165cfaf3500c5601947c3a6fba571bc38ecdde649d2f78f4cc862d2f084"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 1404,
+          "source_candidates": 5,
+          "source_nodes_selected": [
+            "concept:parity_beh",
+            "concept:use_learned_source_and_feature"
+          ],
+          "stage": 3,
+          "stored_examples": 0,
+          "target": "use_two_learned_source_levels"
+        }
+      ]
+    },
+    {
+      "all_examples_disjoint_between_sources_targets_and_heldout": true,
+      "all_source_and_target_labels": 360,
+      "earlier_concepts_frozen_unchanged": true,
+      "feature_permutation": [
+        1,
+        3,
+        4,
+        2,
+        6,
+        5,
+        0,
+        7
+      ],
+      "heldout_n_per_target": 56,
+      "raw_example_rows_stored": 0,
+      "seconds": 9.408,
+      "seed": 7934,
+      "source_concepts_pretrained": 3,
+      "source_pretraining_label_presentations": 240,
+      "status": "COMPLETE_3_TARGET_CHAIN",
+      "target_label_presentations": 120,
+      "targets": [
+        {
+          "candidate_pairs": 55,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 9,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 990,
+          "source_candidates": 3,
+          "source_nodes_selected": [
+            "concept:parity_abc",
+            "concept:parity_efg"
+          ],
+          "stage": 1,
+          "stored_examples": 0,
+          "target": "combine_two_sources"
+        },
+        {
+          "candidate_pairs": 66,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:2",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:2",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:2",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": {
+            "abstained": 56,
+            "correct": 0,
+            "covered": 0,
+            "mastered": false,
+            "n": 56
+          },
+          "scalar_slots": 1188,
+          "source_candidates": 4,
+          "source_nodes_selected": [
+            "feature:2",
+            "concept:combine_two_sources"
+          ],
+          "stage": 2,
+          "stored_examples": 0,
+          "target": "use_learned_source_and_feature"
+        },
+        {
+          "candidate_pairs": 78,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 3,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f",
+                  "use_learned_source_and_feature": "acfa32c3279a14ac6dbbcdb85005e188de599b70a5f2c24521d5d35a51265af9"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 3,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f",
+                  "use_learned_source_and_feature": "acfa32c3279a14ac6dbbcdb85005e188de599b70a5f2c24521d5d35a51265af9"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 3,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "3b5c506a5fbe3cc726f0d8502aeacfdfda0fb91690714714275500633765f945",
+                  "parity_abc": "d746b1bb251b9cfb8713d25b7ad64cb921d4f8d6b9ae74f166a7409ca3b50c85",
+                  "parity_beh": "f3ebd1d09bf55c9bde7c7eaeae2ce27f65ff68cd7ddce2117a0a49281f4731b8",
+                  "parity_efg": "4891e53a23a08a875b92476f239dcbe83ed551fd6ac188a7aabaef5230b3081f",
+                  "use_learned_source_and_feature": "acfa32c3279a14ac6dbbcdb85005e188de599b70a5f2c24521d5d35a51265af9"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 1404,
+          "source_candidates": 5,
+          "source_nodes_selected": [
+            "concept:parity_beh",
+            "concept:use_learned_source_and_feature"
+          ],
+          "stage": 3,
+          "stored_examples": 0,
+          "target": "use_two_learned_source_levels"
+        }
+      ]
+    },
+    {
+      "all_examples_disjoint_between_sources_targets_and_heldout": true,
+      "all_source_and_target_labels": 360,
+      "earlier_concepts_frozen_unchanged": true,
+      "feature_permutation": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        0,
+        6,
+        7
+      ],
+      "heldout_n_per_target": 56,
+      "raw_example_rows_stored": 0,
+      "seconds": 9.428,
+      "seed": 7935,
+      "source_concepts_pretrained": 3,
+      "source_pretraining_label_presentations": 240,
+      "status": "COMPLETE_3_TARGET_CHAIN",
+      "target_label_presentations": 120,
+      "targets": [
+        {
+          "candidate_pairs": 55,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_abc",
+                  "concept:parity_efg"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 990,
+          "source_candidates": 3,
+          "source_nodes_selected": [
+            "concept:parity_abc",
+            "concept:parity_efg"
+          ],
+          "stage": 1,
+          "stored_examples": 0,
+          "target": "combine_two_sources"
+        },
+        {
+          "candidate_pairs": 66,
+          "checkpoints": [
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:4",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 24,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "228698015373202eacfbff8aa0fb093772a80c7dbc928e77aa3a9550581ec798",
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:4",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 32,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "228698015373202eacfbff8aa0fb093772a80c7dbc928e77aa3a9550581ec798",
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "feature:4",
+                  "concept:combine_two_sources"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "228698015373202eacfbff8aa0fb093772a80c7dbc928e77aa3a9550581ec798",
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 24
+          },
+          "mastered": true,
+          "misleading_prior_control": {
+            "abstained": 56,
+            "correct": 0,
+            "covered": 0,
+            "mastered": false,
+            "n": 56
+          },
+          "scalar_slots": 1188,
+          "source_candidates": 4,
+          "source_nodes_selected": [
+            "feature:4",
+            "concept:combine_two_sources"
+          ],
+          "stage": 2,
+          "stored_examples": 0,
+          "target": "use_learned_source_and_feature"
+        },
+        {
+          "candidate_pairs": 78,
+          "checkpoints": [
+            {
+              "definition": {
+                "observations": 24,
+                "provisional": true,
+                "status": "NO_SUPPORTED_TWO_NODE_RELATION",
+                "stored_example_rows": 0
+              },
+              "n": 24,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "observations": 32,
+                "provisional": true,
+                "status": "NO_SUPPORTED_TWO_NODE_RELATION",
+                "stored_example_rows": 0
+              },
+              "n": 32,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                }
+              }
+            },
+            {
+              "definition": {
+                "expression": {
+                  "minimum_context_support": 4,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": true,
+                        "property": "node_right"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "node_left"
+                      },
+                      {
+                        "equals": false,
+                        "property": "node_right"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "inputs": [
+                  "concept:parity_beh",
+                  "concept:use_learned_source_and_feature"
+                ],
+                "observations": 40,
+                "provisional": true,
+                "source_fingerprints": {
+                  "combine_two_sources": "228698015373202eacfbff8aa0fb093772a80c7dbc928e77aa3a9550581ec798",
+                  "parity_abc": "7b16dc9f8953d7c3a56ad1cc91cbf06d0e30232b97896e0ed7ec003f401004f6",
+                  "parity_beh": "8d429696994baf18083b5140fb71d1e65d54e3f376f9872fb2845fe8a2faf151",
+                  "parity_efg": "bccd64c99900ab4194565c11c11d77f60419488e22de9f4237c5a83bab476de0",
+                  "use_learned_source_and_feature": "0f70b5c97f85319d00337d696c2ccf19d6bc9f13db71c7e13b23dd0c8f9a7c71"
+                },
+                "status": "SUPPORTED_COMPOSITE",
+                "stored_example_rows": 0
+              },
+              "n": 40,
+              "scores": {
+                "ablation": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "raw_scratch": {
+                  "abstained": 56,
+                  "correct": 0,
+                  "covered": 0,
+                  "mastered": false,
+                  "n": 56
+                },
+                "reuse": {
+                  "abstained": 0,
+                  "correct": 56,
+                  "covered": 56,
+                  "mastered": true,
+                  "n": 56
+                }
+              }
+            }
+          ],
+          "first_mastery_checkpoint": {
+            "ablation": null,
+            "raw_scratch": null,
+            "reuse": 40
+          },
+          "mastered": true,
+          "misleading_prior_control": null,
+          "scalar_slots": 1404,
+          "source_candidates": 5,
+          "source_nodes_selected": [
+            "concept:parity_beh",
+            "concept:use_learned_source_and_feature"
+          ],
+          "stage": 3,
+          "stored_examples": 0,
+          "target": "use_two_learned_source_levels"
+        }
+      ]
+    }
+  ],
+  "per_target_heldout_n": 56,
+  "pre_registered_fresh_seeds": [
+    7931,
+    7932,
+    7933,
+    7934,
+    7935
+  ],
+  "previous_frozen_concept_states_unchanged": true,
+  "raw_scratch_masteries_by_40": 0,
+  "source_and_composition_grammar_predefined": true,
+  "source_labels_per_seed": 240,
+  "status": "SYNTHETIC_THREE_HOP_COMPOSITION_FEASIBILITY_PASS_NOT_SEMANTIC_BREAKTHROUGH",
+  "stored_raw_training_rows": 0,
+  "study": "MENTRA_CONCEPT_GRAPH_CHAIN_V1_20261109",
+  "target_labels_per_seed": 120,
+  "test_world": "finite synthetic Boolean features with teacher truth functions",
+  "wall_seconds_sum_per_seed_reports": 46.548
+}

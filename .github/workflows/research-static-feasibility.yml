@@ -32,9 +32,11 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_relation_study_v2_trial.py' -v
           python3 -m unittest discover -s tests -p 'test_relation_study_v2_dev_scoring.py' -v
           python3 -m unittest discover -s tests -p 'test_relation_study_v2_controls.py' -v
+          python3 -m unittest discover -s tests -p 'test_relation_study_v2_dryrun.py' -v
           python3 -m py_compile mentra/shared_relation_inducer.py mentra/relational_student.py
           python3 -m py_compile mentra/relation_study_v2.py mentra/relation_study_v2_trial.py
           python3 -m py_compile mentra/relation_study_v2_controls.py
+          python3 -m py_compile mentra/relation_study_v2_dryrun.py
 
       - name: Print zero-optimizer static feasibility summaries
         shell: bash

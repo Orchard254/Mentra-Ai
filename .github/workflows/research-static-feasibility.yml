@@ -10,8 +10,12 @@ on:
       - 'mentra/transition_coverage_feasibility.py'
       - 'mentra/recurrence_orbit_feasibility.py'
       - 'mentra/pair_query_probe_preflight.py'
+      - 'mentra/neutral_rule_probe_preflight.py'
+      - 'mentra/affine_meta_probe_preflight.py'
       - 'tests/test_*feasibility.py'
       - 'tests/test_rule_query_research_preflight.py'
+      - 'tests/test_neutral_rule_probe_preflight.py'
+      - 'tests/test_affine_meta_probe_preflight.py'
       - '.github/workflows/research-static-feasibility.yml'
   workflow_dispatch:
 
@@ -35,6 +39,8 @@ jobs:
           python3 -m unittest discover -s tests -p 'test_understanding_probe_feasibility.py' -v
           python3 -m unittest discover -s tests -p 'test_transition_coverage_feasibility.py' -v
           python3 -m unittest discover -s tests -p 'test_rule_query_research_preflight.py' -v
+          python3 -m unittest discover -s tests -p 'test_neutral_rule_probe_preflight.py' -v
+          python3 -m unittest discover -s tests -p 'test_affine_meta_probe_preflight.py' -v
 
       - name: Print zero-optimizer static feasibility summaries
         shell: bash
@@ -45,3 +51,5 @@ jobs:
           python3 -m mentra.transition_coverage_feasibility
           python3 -m mentra.recurrence_orbit_feasibility
           python3 -m mentra.pair_query_probe_preflight
+          python3 -m mentra.neutral_rule_probe_preflight
+          python3 -m mentra.affine_meta_probe_preflight

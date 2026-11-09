@@ -148,7 +148,9 @@ def deterministic_episode(
             raise ValueError("INVALID_RESERVED_QUERY")
         for value in pair:
             _check_residue(value, law.modulus)
-    raw = f"MENTRA_SHARED_RELATION_V1|{law.modulus}|{law.u}|{law.v}|{law.c}|{case_id}"
+    # The example positions must not identify the hidden rule. Only the
+    # observed target values may differ between laws for the same case_id.
+    raw = f"MENTRA_SHARED_RELATION_V1|{law.modulus}|{case_id}"
     rng = Random(int(sha256(raw.encode('utf-8')).hexdigest(), 16))
     states = list(product(range(law.modulus), repeat=2))
     rng.shuffle(states)

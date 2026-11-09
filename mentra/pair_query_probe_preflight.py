@@ -123,7 +123,7 @@ def build_rows(skill: dict, alphabet: str, phase: str) -> list[dict]:
     ]
 
 
-def audit_skill(skill: dict, alphabet: str) -> dict:
+def audit_skill(skill: dict, alphabet: str, candidate_rules: tuple[dict, ...]) -> dict:
     split = partition(skill["id"], alphabet)
     train = build_rows(skill, alphabet, "train")
     selection = build_rows(skill, alphabet, "selection")
@@ -155,6 +155,29 @@ def audit_skill(skill: dict, alphabet: str) -> dict:
     last_demo_copy_correct = sum(
         case["target"] == correct_target(skill, case["demo_pairs"][-1], alphabet)
         for case in selection)
+    if len(candidate_rules) != 5 or len({r["id"] for r in candidate_rules}) != 5:
+        raise AssertionError("CANDIDATE_RULE_FAMILY_CHANGED")
+    # Pure structural feasibility: could the *demonstrations* identify the
+    # generating operation without the unique digit cue? No model is evaluated.
+    neutral_id = {}
+    for count in DEMO_COUNTS:
+        subset = [row for row in selection if row["demo_count"] == count]
+        identifiable = 0
+        for row in subset:
+            matches = [
+                candidate["id"] for candidate in candidate_rules
+                if all(correct_target(candidate, state, alphabet)
+                       == correct_target(skill, state, alphabet)
+                       for state in row["demo_pairs"])
+            ]
+            if skill["id"] not in matches:
+                raise AssertionError("TRUE_RULE_EXCLUDED_BY_DEMONSTRATIONS")
+            identifiable += int(len(matches) == 1)
+        neutral_id[str(count)] = {
+            "unique_rule_demonstration_sets": identifiable,
+            "total_demonstration_sets": len(subset),
+            "identifiable_fraction": identifiable / len(subset),
+        }
     return {
         "skill": skill["id"],
         "task_cue": "~" + skill["cue"],
@@ -171,6 +194,7 @@ def audit_skill(skill: dict, alphabet: str) -> dict:
         "majority_label_selection_accuracy": majority_correct / len(selection),
         "copy_last_demo_selection_accuracy": last_demo_copy_correct / len(selection),
         "generator_analytic_formula_accuracy": 1.0,
+        "neutral_cue_identifiability_structural_only": neutral_id,
         "train_query_split_sha256": fingerprint("|".join(split.train)),
         "selection_query_split_sha256": fingerprint("|".join(split.selection)),
         "sealed_query_key_hash_only": fingerprint("|".join(split.sealed)),
@@ -185,9 +209,10 @@ def audit_skill(skill: dict, alphabet: str) -> dict:
 def audit() -> dict:
     spec = read_contract()
     alphabet = spec["data"]["alphabet"]
+    candidate_rules = tuple(s for s in spec["skills"] if s["family"] == "modular_recurrence")
     rows = [
-        audit_skill(skill, alphabet)
-        for skill in spec["skills"] if skill["family"] == "modular_recurrence"
+        audit_skill(skill, alphabet, candidate_rules)
+        for skill in candidate_rules
     ]
     if len(rows) != 5:
         raise AssertionError("EXPECTED_FIVE_RECURRENCE_SKILLS")

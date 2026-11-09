@@ -1,0 +1,3486 @@
+{
+  "all_selected_source_composition": "concept_parity_abc",
+  "direct_observed_wall_seconds_all_seed_runs": 34.053,
+  "first_mastery_checkpoints": {
+    "reuse": [
+      32,
+      16,
+      16,
+      16,
+      24,
+      16,
+      24,
+      16,
+      16,
+      16
+    ],
+    "scratch": [
+      48
+    ],
+    "wrong_source": []
+  },
+  "full_heldout_mastery_at_last_checkpoint": {
+    "reuse": 10,
+    "scratch": 1,
+    "wrong_source": 0
+  },
+  "individual_seed_rows": [
+    {
+      "earlier_target_remained_unmodified_after_next_target": true,
+      "elapsed_seconds_local": 6.544,
+      "hypothesis_state_is_bounded_and_not_example_library": true,
+      "label_exposures": {
+        "independent_scratch_two_targets_at_cap": 96,
+        "new_target1": 48,
+        "new_target2": 48,
+        "source_pretraining_all_three": 240,
+        "source_pretraining_useful_one": 80,
+        "three_sources_plus_two_targets": 336,
+        "useful_source_plus_two_targets": 176
+      },
+      "no_prior_target_rows_replayed": true,
+      "old_source_retained_exact_snapshot": true,
+      "seed": 7301,
+      "source_tasks": [
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_abc",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_efg",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_beh",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        }
+      ],
+      "target_tasks": [
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 32,
+            "scratch": 48,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "observations": 16,
+                "provisional": true,
+                "status": "INSUFFICIENT_OR_CONFLICTING_REUSE_EVIDENCE"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "observations": 24,
+                "provisional": true,
+                "status": "INSUFFICIENT_OR_CONFLICTING_REUSE_EVIDENCE"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 4,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 8,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_and",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+              "concept_parity_beh": "d6d9ef1e530fd4fef42cbc7d2a95c7d94f853d854323ca73e1917a88aabfa8e4",
+              "concept_parity_efg": "c649d46b45e3a8a0da1227b1feb84cdb892bea2bd8e0bbd3dff8098805a78b55"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        },
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 4,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 7,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_xor",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "a0a73ef75d9613a8881cfbebb3001bcf6d502f1d018ad22ca285b9376631ec54",
+              "concept_parity_beh": "d6d9ef1e530fd4fef42cbc7d2a95c7d94f853d854323ca73e1917a88aabfa8e4",
+              "concept_parity_efg": "c649d46b45e3a8a0da1227b1feb84cdb892bea2bd8e0bbd3dff8098805a78b55"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        }
+      ]
+    },
+    {
+      "earlier_target_remained_unmodified_after_next_target": true,
+      "elapsed_seconds_local": 6.749,
+      "hypothesis_state_is_bounded_and_not_example_library": true,
+      "label_exposures": {
+        "independent_scratch_two_targets_at_cap": 96,
+        "new_target1": 48,
+        "new_target2": 48,
+        "source_pretraining_all_three": 240,
+        "source_pretraining_useful_one": 80,
+        "three_sources_plus_two_targets": 336,
+        "useful_source_plus_two_targets": 176
+      },
+      "no_prior_target_rows_replayed": true,
+      "old_source_retained_exact_snapshot": true,
+      "seed": 7302,
+      "source_tasks": [
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_abc",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_efg",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_beh",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        }
+      ],
+      "target_tasks": [
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 3,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 11,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_and",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+              "concept_parity_beh": "50df10b34dcea2d14d9a0caea76668f0f097d61e57c44255586456cf147dd558",
+              "concept_parity_efg": "f91f1d1206b51877dbcddccc0dbe80f3f3bb2273517693828df8fc2b19234c51"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        },
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 10,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_xor",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "3a7da78d4b199aeed14c6e37d88515a06b59b215dcc545e84876b096ea71f329",
+              "concept_parity_beh": "50df10b34dcea2d14d9a0caea76668f0f097d61e57c44255586456cf147dd558",
+              "concept_parity_efg": "f91f1d1206b51877dbcddccc0dbe80f3f3bb2273517693828df8fc2b19234c51"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        }
+      ]
+    },
+    {
+      "earlier_target_remained_unmodified_after_next_target": true,
+      "elapsed_seconds_local": 6.535,
+      "hypothesis_state_is_bounded_and_not_example_library": true,
+      "label_exposures": {
+        "independent_scratch_two_targets_at_cap": 96,
+        "new_target1": 48,
+        "new_target2": 48,
+        "source_pretraining_all_three": 240,
+        "source_pretraining_useful_one": 80,
+        "three_sources_plus_two_targets": 336,
+        "useful_source_plus_two_targets": 176
+      },
+      "no_prior_target_rows_replayed": true,
+      "old_source_retained_exact_snapshot": true,
+      "seed": 7303,
+      "source_tasks": [
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_abc",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_efg",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_beh",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        }
+      ],
+      "target_tasks": [
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 24,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "observations": 16,
+                "provisional": true,
+                "status": "INSUFFICIENT_OR_CONFLICTING_REUSE_EVIDENCE"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 9,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_and",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+              "concept_parity_beh": "7fec523176644403076d8f0517d8712b132fdd87db0e7456ac8a04475acbe963",
+              "concept_parity_efg": "c9648a4afec26562225077009648abd066328ba05d6a234fd148eb08b4cbbed5"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        },
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 10,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_xor",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "908537778e4efb5e844a751d94e741e15844e9b4743f97fd2c633a48502e1051",
+              "concept_parity_beh": "7fec523176644403076d8f0517d8712b132fdd87db0e7456ac8a04475acbe963",
+              "concept_parity_efg": "c9648a4afec26562225077009648abd066328ba05d6a234fd148eb08b4cbbed5"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        }
+      ]
+    },
+    {
+      "earlier_target_remained_unmodified_after_next_target": true,
+      "elapsed_seconds_local": 7.028,
+      "hypothesis_state_is_bounded_and_not_example_library": true,
+      "label_exposures": {
+        "independent_scratch_two_targets_at_cap": 96,
+        "new_target1": 48,
+        "new_target2": 48,
+        "source_pretraining_all_three": 240,
+        "source_pretraining_useful_one": 80,
+        "three_sources_plus_two_targets": 336,
+        "useful_source_plus_two_targets": 176
+      },
+      "no_prior_target_rows_replayed": true,
+      "old_source_retained_exact_snapshot": true,
+      "seed": 7304,
+      "source_tasks": [
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_abc",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_efg",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_beh",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        }
+      ],
+      "target_tasks": [
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 24,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "observations": 16,
+                "provisional": true,
+                "status": "INSUFFICIENT_OR_CONFLICTING_REUSE_EVIDENCE"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 4,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 9,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_and",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+              "concept_parity_beh": "be5607c8a48fbf3e98bd616408d94e817c478339eacfe49bc81d3051a77682c3",
+              "concept_parity_efg": "61a0aad2434992c9bbfbc014b0f799440e6c9f061a802b5867a8dd73cb1449fd"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        },
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 3,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 9,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 11,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_xor",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "a6ff15434dff392dd543ba5aa68ad0f05817313de85913380fa06af992c0aaea",
+              "concept_parity_beh": "be5607c8a48fbf3e98bd616408d94e817c478339eacfe49bc81d3051a77682c3",
+              "concept_parity_efg": "61a0aad2434992c9bbfbc014b0f799440e6c9f061a802b5867a8dd73cb1449fd"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        }
+      ]
+    },
+    {
+      "earlier_target_remained_unmodified_after_next_target": true,
+      "elapsed_seconds_local": 7.197,
+      "hypothesis_state_is_bounded_and_not_example_library": true,
+      "label_exposures": {
+        "independent_scratch_two_targets_at_cap": 96,
+        "new_target1": 48,
+        "new_target2": 48,
+        "source_pretraining_all_three": 240,
+        "source_pretraining_useful_one": 80,
+        "three_sources_plus_two_targets": 336,
+        "useful_source_plus_two_targets": 176
+      },
+      "no_prior_target_rows_replayed": true,
+      "old_source_retained_exact_snapshot": true,
+      "seed": 7305,
+      "source_tasks": [
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_abc",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_efg",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        },
+        {
+          "pretraining_label_exposures": 80,
+          "source": "concept_parity_beh",
+          "unseen_rows_scored": {
+            "correct": 176,
+            "n": 176
+          }
+        }
+      ],
+      "target_tasks": [
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 3,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 6,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 7,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "d",
+                "hypothesis": {
+                  "minimum_context_support": 8,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "d_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_and",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+              "concept_parity_beh": "cd47a2edb70b80505238db78c915c18d4214a5d8e04e911fc015e367aa79fd8f",
+              "concept_parity_efg": "1eabd97440cabbc4a910c46e65b4cca714ac0e2758eb0a43ff4425716ba9fadc"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        },
+        {
+          "first_full_heldout_checkpoint": {
+            "reuse": 16,
+            "scratch": null,
+            "wrong_source": null
+          },
+          "fixed_checkpoints": [
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 2,
+                  "observations": 16,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 16,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 16
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 3,
+                  "observations": 24,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 24,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 24
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 5,
+                  "observations": 32,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 32,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 32
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 8,
+                  "observations": 40,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 40,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 40
+            },
+            {
+              "scores": {
+                "reuse": {
+                  "correct": 80,
+                  "coverage": 1.0,
+                  "covered": 80,
+                  "full_grid_fraction": 1.0,
+                  "n": 80,
+                  "selective_accuracy": 1.0
+                },
+                "scratch": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                },
+                "wrong_source": {
+                  "correct": 0,
+                  "coverage": 0.0,
+                  "covered": 0,
+                  "full_grid_fraction": 0.0,
+                  "n": 80,
+                  "selective_accuracy": null
+                }
+              },
+              "selected_definition": {
+                "accompanying_feature": "h",
+                "hypothesis": {
+                  "minimum_context_support": 10,
+                  "observations": 48,
+                  "revision_is_possible": true,
+                  "terms": [
+                    [
+                      {
+                        "equals": false,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": true,
+                        "property": "h_property"
+                      }
+                    ],
+                    [
+                      {
+                        "equals": true,
+                        "property": "concept_parity_abc_concept"
+                      },
+                      {
+                        "equals": false,
+                        "property": "h_property"
+                      }
+                    ]
+                  ],
+                  "type": "COMPOSED_DNF_HYPOTHESIS"
+                },
+                "observations": 48,
+                "provisional": true,
+                "source_concept": "concept_parity_abc",
+                "source_sha256": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+                "status": "SUPPORTED_REUSE_HYPOTHESIS"
+              },
+              "target_examples": 48
+            }
+          ],
+          "raw_examples_in_learner": 0,
+          "target": "target_combine_xor",
+          "target_examples_seen": 48,
+          "target_summary": {
+            "observations": 48,
+            "source_concepts": [
+              "concept_parity_abc",
+              "concept_parity_beh",
+              "concept_parity_efg"
+            ],
+            "source_versions": {
+              "concept_parity_abc": "3454d469c9f4233ec5fb890c82978b5bf93ed042db8ac18f61d40257da22517d",
+              "concept_parity_beh": "cd47a2edb70b80505238db78c915c18d4214a5d8e04e911fc015e367aa79fd8f",
+              "concept_parity_efg": "1eabd97440cabbc4a910c46e65b4cca714ac0e2758eb0a43ff4425716ba9fadc"
+            },
+            "status": "SUPPORTED_REUSE_HYPOTHESIS",
+            "stored_raw_examples": 0,
+            "target_candidate_count": 24,
+            "target_scalar_count_slots": 432
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "Finite synthetic Boolean transfer with externally supervised source concepts. Reuse has fewer marginal target labels at covered mastery than a censored scratch learner, but source pretraining is a substantial cumulative cost. Not evidence of unbounded semantic learning, causal meaning, or neural continual learning.",
+  "portfolio_plus_target_cumulative_exposures_per_seed": 336,
+  "protocol": "docs/research/CONCEPT_REUSE_V1_PREREG_2026-11-09.md",
+  "raw_examples_stored_in_learned_models": 0,
+  "replication_seeds": [
+    7301,
+    7302,
+    7303,
+    7304,
+    7305
+  ],
+  "scratch_two_targets_at_cap_exposures_per_seed": 96,
+  "source_and_earlier_target_snapshots_unchanged_all_seeds": true,
+  "source_sha256": {
+    "mentra/concept_reuse.py": "a911ac11113242a30acefde85267ebaf59cc78e28a419abf74234a17265532f5",
+    "mentra/concept_reuse_study.py": "d72fa337065a2fca92d9e63af08d997fc4bcab208b40da438944b0cf57058e60",
+    "tests/test_concept_reuse.py": "903271f3b630362a8f33e9255b9443f2febaf6d4f2d17e84c9705c26d88f127b"
+  },
+  "source_train_target1_target2_heldout_input_partitions_disjoint_all_seeds": true,
+  "source_training_label_exposures_per_seed_all_3": 240,
+  "source_training_label_exposures_per_seed_useful_one": 80,
+  "status": "PROSPECTIVE_PUBLIC_SEED_REPLICATION_NOT_SEALED_CONFIRMATION",
+  "study": "MENTRA_CONCEPT_REUSE_V1_SYNTHETIC_PUBLIC_FEASIBILITY",
+  "target_training_label_exposures_per_seed": 96,
+  "useful_source_plus_targets_cumulative_exposures_per_seed": 176,
+  "zero_neural_optimizer_steps": true
+}

@@ -1,0 +1,159 @@
+{
+  "study": "MENTRA_V14_NATIVE_NEURAL_CONCEPT_BRIDGE",
+  "record_type": "derived_compact_fresh_summary",
+  "seeds": [
+    31601,
+    31602,
+    31603,
+    31604,
+    31605
+  ],
+  "raw_sha256": "50d75faf16551c739bf2f5822c591a117799f476966401e0584a999b92ea2a4b",
+  "archive": "docs/research/NATIVE_NEURAL_CONCEPT_BRIDGE_V14_FRESH_RESULTS_2026-11-09.json.gz.b64",
+  "heldout_per_skill_per_seed": 16,
+  "source_heldout": {
+    "31601": "16/16",
+    "31602": "16/16",
+    "31603": "16/16",
+    "31604": "16/16",
+    "31605": "16/16"
+  },
+  "reuse_concept_channel": {
+    "31601": {
+      "source_xor_bit2": 14,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31602": {
+      "source_xor_bit2": 15,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31603": {
+      "source_xor_bit2": 16,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31604": {
+      "source_xor_bit2": 15,
+      "source_and_bit3": 16,
+      "source_or_bit4": 14
+    },
+    "31605": {
+      "source_xor_bit2": 15,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    }
+  },
+  "masked_concept_channel": {
+    "31601": {
+      "source_xor_bit2": 13,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31602": {
+      "source_xor_bit2": 13,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31603": {
+      "source_xor_bit2": 16,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    },
+    "31604": {
+      "source_xor_bit2": 15,
+      "source_and_bit3": 16,
+      "source_or_bit4": 14
+    },
+    "31605": {
+      "source_xor_bit2": 15,
+      "source_and_bit3": 16,
+      "source_or_bit4": 16
+    }
+  },
+  "scratch_random_backbone": {
+    "31601": {
+      "source_xor_bit2": 11,
+      "source_and_bit3": 15,
+      "source_or_bit4": 15
+    },
+    "31602": {
+      "source_xor_bit2": 11,
+      "source_and_bit3": 16,
+      "source_or_bit4": 13
+    },
+    "31603": {
+      "source_xor_bit2": 14,
+      "source_and_bit3": 16,
+      "source_or_bit4": 15
+    },
+    "31604": {
+      "source_xor_bit2": 14,
+      "source_and_bit3": 14,
+      "source_or_bit4": 13
+    },
+    "31605": {
+      "source_xor_bit2": 12,
+      "source_and_bit3": 14,
+      "source_or_bit4": 16
+    }
+  },
+  "shared_naive": {
+    "immediately_after_xor": [
+      14,
+      15,
+      16,
+      15,
+      15
+    ],
+    "xor_after_three_skills": [
+      7,
+      10,
+      6,
+      7,
+      8
+    ],
+    "and_immediately_after_and": [
+      16,
+      16,
+      16,
+      16,
+      16
+    ],
+    "and_after_three_skills": [
+      6,
+      11,
+      4,
+      7,
+      11
+    ],
+    "or_after_three_skills": [
+      15,
+      16,
+      15,
+      14,
+      15
+    ]
+  },
+  "checks": {
+    "frozen_source_unchanged": 5,
+    "previous_adapter_hashes_unchanged": 5,
+    "old_target_labels_replayed": 0,
+    "source_16_of_16": 5,
+    "transfer_strict_xor_seed_wins": 5,
+    "explicit_channel_xor_seed_wins": 2,
+    "regression_tests_passed": 193
+  },
+  "cost_per_seed": {
+    "source_train_unique_labels": 48,
+    "source_optimizer_steps": 80,
+    "source_label_presentations": 2560,
+    "target_train_unique_labels_per_skill": 24,
+    "target_optimizer_steps_per_skill": 180,
+    "target_label_presentations_per_skill": 2880,
+    "source_native_parameters": 8232,
+    "each_target_adapter_parameters": 594
+  },
+  "interpretation": "Pretrained neural representation transfers on this bounded XOR target; exposed concept scalar adds little; no shared plastic retention or lower cumulative cost established"
+}

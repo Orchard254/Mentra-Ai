@@ -100,5 +100,6 @@ class TemporalActionDriftTests(unittest.TestCase):
             self.assertTrue(report['ambiguous_fingerprint']['abstained'])
             self.assertFalse(report['adversarial_physical_timing_changed']['transfer']['mastered'])
             self.assertEqual(report['real_label_cost']['drift_room_concept_labels'],0)
+            self.assertEqual(report['intervention_cost']['temporal_rooms_observed'],5)
 
 if __name__=='__main__':unittest.main()

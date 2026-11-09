@@ -90,10 +90,13 @@ def query_pair(u: int, v: int, c: int, replica: int) -> tuple[int, int]:
         raise ValueError("INVALID_REPLICA")
     candidates = list(product(range(1, MODULUS), repeat=2))
     # Both inputs are nonzero: no direct anchor output is the requested target.
-    return min(candidates, key=lambda pair: (
+    # Rank ONCE per law, then take distinct indices. Independent per-replica
+    # draws can collide, inflating sample budgets with duplicate prompts.
+    ranked = sorted(candidates, key=lambda pair: (
         fingerprint(
-            f"{STUDY_ID}|query|{u}|{v}|{c}|{replica}|{pair[0]}|{pair[1]}"
+            f"{STUDY_ID}|query_rank|{u}|{v}|{c}|{pair[0]}|{pair[1]}"
         ), pair))
+    return ranked[replica]
 
 
 def make_case(u: int, v: int, c: int, replica: int,
@@ -139,6 +142,7 @@ def audit() -> dict:
     oracle_correct = {}
     last_demo_copy_correct = {}
     distinct_prompt_hashes = {}
+    duplicate_prompts = {}
     for phase, pairs in (("train", split.train), ("selection", split.selection)):
         count, solved, copy_correct = 0, 0, 0
         prompt_targets = {}
@@ -156,6 +160,9 @@ def audit() -> dict:
                     prompt_targets[row["prompt"]] = row["target"]
                     count += 1
         nrows[phase], oracle_correct[phase] = count, solved
+        duplicate_prompts[phase] = count - len(prompt_targets)
+        if duplicate_prompts[phase]:
+            raise AssertionError("DUPLICATE_QUERY_REPLICAS_OR_PROMPTS")
         last_demo_copy_correct[phase] = copy_correct
         distinct_prompt_hashes[phase] = fingerprint("|".join(sorted(prompt_targets)))
     if nrows != {"train": 5184, "selection": 768}:
@@ -182,6 +189,7 @@ def audit() -> dict:
         "training_distinct_rules_with_constant_offsets": len(split.train) * MODULUS,
         "selection_distinct_rules_with_constant_offsets": len(split.selection) * MODULUS,
         "rows": nrows,
+        "duplicate_prompts": duplicate_prompts,
         "symbolic_basis_oracle_correct": oracle_correct,
         "last_demo_copy_correct": last_demo_copy_correct,
         "example_prompt_positions": 21,

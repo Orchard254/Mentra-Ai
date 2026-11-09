@@ -66,7 +66,7 @@ def audit_recurrence(skill: dict, train_total_max: int) -> dict:
             "evaluated_prefix_rows_excluding_position_duplicates": rows,
             "support_covered_rows": correct,
             "lookup_coverage_fraction": correct / rows,
-            "unseen_two_back_contexts": "".join([]) if not unseen else sorted(unseen),
+            "unseen_two_back_contexts": sorted(unseen),
             "all_selection_states_in_training_support": correct == rows,
         }
     return {

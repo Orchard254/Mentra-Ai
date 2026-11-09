@@ -1,0 +1,92 @@
+===== test_witness_discovery.py =====
+test_bad_argument_types (test_witness_discovery.WitnessDiscoveryTests.test_bad_argument_types) ... ok
+test_bad_reference_clamp_makes_confident_error (test_witness_discovery.WitnessDiscoveryTests.test_bad_reference_clamp_makes_confident_error) ... ok
+test_cannot_append_after_selection (test_witness_discovery.WitnessDiscoveryTests.test_cannot_append_after_selection) ... ok
+test_context_drift_never_certified (test_witness_discovery.WitnessDiscoveryTests.test_context_drift_never_certified) ... ok
+test_corrupted_output_group_repaired (test_witness_discovery.WitnessDiscoveryTests.test_corrupted_output_group_repaired) ... ok
+test_corrupted_primary_repaired (test_witness_discovery.WitnessDiscoveryTests.test_corrupted_primary_repaired) ... ok
+test_detects_disclosed_shared_upstream_root (test_witness_discovery.WitnessDiscoveryTests.test_detects_disclosed_shared_upstream_root) ... ok
+test_discovers_the_two_distinct_instruments_without_names (test_witness_discovery.WitnessDiscoveryTests.test_discovers_the_two_distinct_instruments_without_names) ... ok
+test_duplicate_calibration_rejected (test_witness_discovery.WitnessDiscoveryTests.test_duplicate_calibration_rejected) ... ok
+test_hidden_common_root_makes_confident_error (test_witness_discovery.WitnessDiscoveryTests.test_hidden_common_root_makes_confident_error) ... ok
+test_honest_heldout_and_retention (test_witness_discovery.WitnessDiscoveryTests.test_honest_heldout_and_retention) ... ok
+test_invalid_measurement_rejected_without_modifying_counters (test_witness_discovery.WitnessDiscoveryTests.test_invalid_measurement_rejected_without_modifying_counters) ... ok
+test_missing_reference_cells_fails_closed (test_witness_discovery.WitnessDiscoveryTests.test_missing_reference_cells_fails_closed) ... ok
+test_new_relation_learned_without_target_labels (test_witness_discovery.WitnessDiscoveryTests.test_new_relation_learned_without_target_labels) ... ok
+test_only_one_independent_valid_instrument_fails_closed (test_witness_discovery.WitnessDiscoveryTests.test_only_one_independent_valid_instrument_fails_closed) ... ok
+test_outcome_sensors_must_have_shared_root (test_witness_discovery.WitnessDiscoveryTests.test_outcome_sensors_must_have_shared_root) ... ok
+test_rejects_nuisance_correlations_and_noncausal_correlates (test_witness_discovery.WitnessDiscoveryTests.test_rejects_nuisance_correlations_and_noncausal_correlates) ... ok
+test_three_seed_developmental_reproduction (test_witness_discovery.WitnessDiscoveryTests.test_three_seed_developmental_reproduction) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 5.480s
+
+OK
+===== test_causal_triangulation.py =====
+test_ambiguous_calibration_refused (test_causal_triangulation.TriangulationTests.test_ambiguous_calibration_refused) ... ok
+test_audit_detects_changed_concept (test_causal_triangulation.TriangulationTests.test_audit_detects_changed_concept) ... ok
+test_bad_reading_type_fails_without_advancing (test_causal_triangulation.TriangulationTests.test_bad_reading_type_fails_without_advancing) ... ok
+test_calibration_learns_different_consequences_and_active_actions (test_causal_triangulation.TriangulationTests.test_calibration_learns_different_consequences_and_active_actions) ... ok
+test_common_mode_output_fault_recovered (test_causal_triangulation.TriangulationTests.test_common_mode_output_fault_recovered) ... ok
+test_device_conflict_quarantined (test_causal_triangulation.TriangulationTests.test_device_conflict_quarantined) ... ok
+test_disclosed_overlap_refuses (test_causal_triangulation.TriangulationTests.test_disclosed_overlap_refuses) ... ok
+test_duplicate_calibration_refused (test_causal_triangulation.TriangulationTests.test_duplicate_calibration_refused) ... ok
+test_extra_root_is_not_authentication (test_causal_triangulation.TriangulationTests.test_extra_root_is_not_authentication) ... ok
+test_honest_requires_no_extra_mechanism (test_causal_triangulation.TriangulationTests.test_honest_requires_no_extra_mechanism) ... ok
+test_missing_second_mechanism_refuses_instead_of_guessing (test_causal_triangulation.TriangulationTests.test_missing_second_mechanism_refuses_instead_of_guessing) ... ok
+test_older_concept_snapshots_immutable_after_attack (test_causal_triangulation.TriangulationTests.test_older_concept_snapshots_immutable_after_attack) ... ok
+test_out_of_order_questions_rejected (test_causal_triangulation.TriangulationTests.test_out_of_order_questions_rejected) ... ok
+test_predictions_abstain_before_independent_audit (test_causal_triangulation.TriangulationTests.test_predictions_abstain_before_independent_audit) ... ok
+test_primary_mechanism_fault_does_not_poison_concept (test_causal_triangulation.TriangulationTests.test_primary_mechanism_fault_does_not_poison_concept) ... ok
+test_second_witness_cannot_be_inserted_without_disagreement (test_causal_triangulation.TriangulationTests.test_second_witness_cannot_be_inserted_without_disagreement) ... ok
+test_shared_honest_sensors_also_refuse (test_causal_triangulation.TriangulationTests.test_shared_honest_sensors_also_refuse) ... ok
+test_two_coordinated_witness_failures_are_not_solved (test_causal_triangulation.TriangulationTests.test_two_coordinated_witness_failures_are_not_solved) ... ok
+test_uninformative_calibration_refused (test_causal_triangulation.TriangulationTests.test_uninformative_calibration_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 3.038s
+
+OK
+===== test_evidence_provenance.py =====
+test_copied_false_newsfeed_deduplicated (test_evidence_provenance.ProvenanceResearchTests.test_copied_false_newsfeed_deduplicated) ... ok
+test_cycles_rejected (test_evidence_provenance.ProvenanceResearchTests.test_cycles_rejected) ... ok
+test_declared_common_mode_attack_refused (test_evidence_provenance.ProvenanceResearchTests.test_declared_common_mode_attack_refused) ... ok
+test_development_truthful_independent_works (test_evidence_provenance.ProvenanceResearchTests.test_development_truthful_independent_works) ... ok
+test_duplicate_reporter_names_cannot_fake_two_sources (test_evidence_provenance.ProvenanceResearchTests.test_duplicate_reporter_names_cannot_fake_two_sources) ... ok
+test_hidden_shared_dependency_still_beats_verifier (test_evidence_provenance.ProvenanceResearchTests.test_hidden_shared_dependency_still_beats_verifier) ... ok
+test_honest_shared_dependency_conservatively_refused (test_evidence_provenance.ProvenanceResearchTests.test_honest_shared_dependency_conservatively_refused) ... ok
+test_independent_ancestry_allows_probe (test_evidence_provenance.ProvenanceResearchTests.test_independent_ancestry_allows_probe) ... ok
+test_missing_physical_manifest_rejected (test_evidence_provenance.ProvenanceResearchTests.test_missing_physical_manifest_rejected) ... ok
+test_missing_source_manifest_rejected (test_evidence_provenance.ProvenanceResearchTests.test_missing_source_manifest_rejected) ... ok
+test_transitive_shared_root_detected_despite_different_sensor_names (test_evidence_provenance.ProvenanceResearchTests.test_transitive_shared_root_detected_despite_different_sensor_names) ... ok
+test_unknown_parent_rejected (test_evidence_provenance.ProvenanceResearchTests.test_unknown_parent_rejected) ... ok
+test_unregistered_claim_fails_before_audit (test_evidence_provenance.ProvenanceResearchTests.test_unregistered_claim_fails_before_audit) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 4.380s
+
+OK
+===== test_causal_evidence.py =====
+test_bad_calibration_fails_closed (test_causal_evidence.IndependentEvidenceTests.test_bad_calibration_fails_closed) ... ok
+test_bad_question_or_non_binary_rejected (test_causal_evidence.IndependentEvidenceTests.test_bad_question_or_non_binary_rejected) ... ok
+test_claims_cannot_certify_without_physical_evidence (test_causal_evidence.IndependentEvidenceTests.test_claims_cannot_certify_without_physical_evidence) ... ok
+test_copying_two_lies_is_one_independent_lineage (test_causal_evidence.IndependentEvidenceTests.test_copying_two_lies_is_one_independent_lineage) ... ok
+test_developmental_colluding_physical_failure_is_visible (test_causal_evidence.IndependentEvidenceTests.test_developmental_colluding_physical_failure_is_visible) ... ok
+test_developmental_context_misfit_abstains (test_causal_evidence.IndependentEvidenceTests.test_developmental_context_misfit_abstains) ... ok
+test_developmental_copied_teacher_fraud_detected (test_causal_evidence.IndependentEvidenceTests.test_developmental_copied_teacher_fraud_detected) ... ok
+test_disagreement_between_sensors_quarantines (test_causal_evidence.IndependentEvidenceTests.test_disagreement_between_sensors_quarantines) ... ok
+test_inconsistent_copying_source_not_counted_as_credible (test_causal_evidence.IndependentEvidenceTests.test_inconsistent_copying_source_not_counted_as_credible) ... ok
+test_independent_probes_and_audit_form_revisable_definition (test_causal_evidence.IndependentEvidenceTests.test_independent_probes_and_audit_form_revisable_definition) ... ok
+test_nonindependent_colluding_sensors_can_still_fool_model (test_causal_evidence.IndependentEvidenceTests.test_nonindependent_colluding_sensors_can_still_fool_model) ... ok
+test_one_bounded_retry_resolves_sensor_ambiguity (test_causal_evidence.IndependentEvidenceTests.test_one_bounded_retry_resolves_sensor_ambiguity) ... ok
+test_repeated_source_ids_rejected (test_causal_evidence.IndependentEvidenceTests.test_repeated_source_ids_rejected) ... ok
+test_rule_context_shift_audit_quarantines (test_causal_evidence.IndependentEvidenceTests.test_rule_context_shift_audit_quarantines) ... ok
+test_shared_lineage_refuses_calibration_and_prediction (test_causal_evidence.IndependentEvidenceTests.test_shared_lineage_refuses_calibration_and_prediction) ... ok
+test_three_separate_lies_do_not_overrule_measured_effect (test_causal_evidence.IndependentEvidenceTests.test_three_separate_lies_do_not_overrule_measured_effect) ... ok
+test_unresolved_retry_is_fail_closed (test_causal_evidence.IndependentEvidenceTests.test_unresolved_retry_is_fail_closed) ... ok
+test_unsolicited_retry_is_rejected (test_causal_evidence.IndependentEvidenceTests.test_unsolicited_retry_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 2.818s
+
+OK

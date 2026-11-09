@@ -1,0 +1,317 @@
+{
+  "study": "MENTRA_V16_ADAPTIVE_NATIVE_NEURAL_RETENTION",
+  "derivative": true,
+  "original_raw_json_sha256": "887b533419172f7d53b6499c8a68b9f2a11316faf852b6069a2f4dae377ffd3b",
+  "original_raw_bytes": 518696,
+  "fresh_seeds": [
+    33601,
+    33602,
+    33603,
+    33604,
+    33605
+  ],
+  "task_order": [
+    "xor_bit2",
+    "and_bit3",
+    "or_bit4",
+    "xor_bit5",
+    "and_bit2"
+  ],
+  "arm_order": [
+    "naive_shared",
+    "consolidated_shared",
+    "gradient_mask",
+    "fixed_partition",
+    "random_backbone_partition"
+  ],
+  "evaluation": "after five sequential skills; 16 heldout inputs each skill per seed; up to 400 correct per arm",
+  "per_seed": {
+    "33601": {
+      "final_correct": {
+        "naive_shared": 46,
+        "consolidated_shared": 52,
+        "gradient_mask": 46,
+        "fixed_partition": 64,
+        "random_backbone_partition": 70
+      },
+      "fixed_partition_stage_steps": [
+        160,
+        50,
+        70,
+        160,
+        80
+      ],
+      "untrained_partition_stage_steps": [
+        160,
+        160,
+        160,
+        160,
+        60
+      ],
+      "consolidation_beats_naive": true,
+      "fixed_partition_beats_random_backbone": false,
+      "fixed_partition_fewer_target_steps": true,
+      "fixed_partition_fifth_cheaper_than_first": true
+    },
+    "33602": {
+      "final_correct": {
+        "naive_shared": 46,
+        "consolidated_shared": 52,
+        "gradient_mask": 51,
+        "fixed_partition": 66,
+        "random_backbone_partition": 57
+      },
+      "fixed_partition_stage_steps": [
+        160,
+        110,
+        140,
+        160,
+        60
+      ],
+      "untrained_partition_stage_steps": [
+        160,
+        160,
+        160,
+        160,
+        110
+      ],
+      "consolidation_beats_naive": true,
+      "fixed_partition_beats_random_backbone": true,
+      "fixed_partition_fewer_target_steps": true,
+      "fixed_partition_fifth_cheaper_than_first": true
+    },
+    "33603": {
+      "final_correct": {
+        "naive_shared": 50,
+        "consolidated_shared": 54,
+        "gradient_mask": 47,
+        "fixed_partition": 67,
+        "random_backbone_partition": 65
+      },
+      "fixed_partition_stage_steps": [
+        50,
+        70,
+        70,
+        160,
+        100
+      ],
+      "untrained_partition_stage_steps": [
+        90,
+        90,
+        160,
+        160,
+        160
+      ],
+      "consolidation_beats_naive": true,
+      "fixed_partition_beats_random_backbone": true,
+      "fixed_partition_fewer_target_steps": true,
+      "fixed_partition_fifth_cheaper_than_first": false
+    },
+    "33604": {
+      "final_correct": {
+        "naive_shared": 45,
+        "consolidated_shared": 49,
+        "gradient_mask": 54,
+        "fixed_partition": 65,
+        "random_backbone_partition": 54
+      },
+      "fixed_partition_stage_steps": [
+        160,
+        110,
+        60,
+        160,
+        160
+      ],
+      "untrained_partition_stage_steps": [
+        160,
+        110,
+        160,
+        160,
+        160
+      ],
+      "consolidation_beats_naive": true,
+      "fixed_partition_beats_random_backbone": true,
+      "fixed_partition_fewer_target_steps": true,
+      "fixed_partition_fifth_cheaper_than_first": false
+    },
+    "33605": {
+      "final_correct": {
+        "naive_shared": 61,
+        "consolidated_shared": 50,
+        "gradient_mask": 46,
+        "fixed_partition": 65,
+        "random_backbone_partition": 71
+      },
+      "fixed_partition_stage_steps": [
+        160,
+        80,
+        20,
+        160,
+        160
+      ],
+      "untrained_partition_stage_steps": [
+        160,
+        80,
+        20,
+        160,
+        100
+      ],
+      "consolidation_beats_naive": false,
+      "fixed_partition_beats_random_backbone": false,
+      "fixed_partition_fewer_target_steps": false,
+      "fixed_partition_fifth_cheaper_than_first": false
+    }
+  },
+  "per_arm": {
+    "naive_shared": {
+      "correct": 248,
+      "steps": 2710,
+      "masteries": 16,
+      "skill_final": [
+        30,
+        51,
+        56,
+        48,
+        63
+      ],
+      "skill_acquired": [
+        69,
+        75,
+        70,
+        67,
+        63
+      ],
+      "final_possible": 400,
+      "source_steps": 400,
+      "source_label_presentations": 12800,
+      "target_label_presentations": 43360,
+      "combined_label_presentations": 56160,
+      "parameter_update_exposures": 4989260
+    },
+    "consolidated_shared": {
+      "correct": 257,
+      "steps": 2720,
+      "masteries": 15,
+      "skill_final": [
+        30,
+        50,
+        64,
+        49,
+        64
+      ],
+      "skill_acquired": [
+        69,
+        75,
+        73,
+        59,
+        64
+      ],
+      "final_possible": 400,
+      "source_steps": 400,
+      "source_label_presentations": 12800,
+      "target_label_presentations": 43520,
+      "combined_label_presentations": 56320,
+      "parameter_update_exposures": 4995520
+    },
+    "gradient_mask": {
+      "correct": 244,
+      "steps": 2940,
+      "masteries": 14,
+      "skill_final": [
+        23,
+        50,
+        60,
+        48,
+        63
+      ],
+      "skill_acquired": [
+        69,
+        71,
+        71,
+        65,
+        63
+      ],
+      "final_possible": 400,
+      "source_steps": 400,
+      "source_label_presentations": 12800,
+      "target_label_presentations": 47040,
+      "combined_label_presentations": 59840,
+      "parameter_update_exposures": 5133240
+    },
+    "fixed_partition": {
+      "correct": 327,
+      "steps": 2830,
+      "masteries": 14,
+      "skill_final": [
+        69,
+        72,
+        73,
+        54,
+        59
+      ],
+      "skill_acquired": [
+        69,
+        72,
+        73,
+        54,
+        59
+      ],
+      "final_possible": 400,
+      "source_steps": 400,
+      "source_label_presentations": 12800,
+      "target_label_presentations": 45280,
+      "combined_label_presentations": 58080,
+      "parameter_update_exposures": 5064380
+    },
+    "random_backbone_partition": {
+      "correct": 317,
+      "steps": 3380,
+      "masteries": 8,
+      "skill_final": [
+        64,
+        65,
+        69,
+        51,
+        68
+      ],
+      "skill_acquired": [
+        64,
+        65,
+        69,
+        51,
+        68
+      ],
+      "final_possible": 400,
+      "source_steps": 0,
+      "source_label_presentations": 0,
+      "target_label_presentations": 54080,
+      "combined_label_presentations": 54080,
+      "parameter_update_exposures": 2115880
+    }
+  },
+  "adjudication": {
+    "source_correct": "80/80",
+    "source_fingerprints_all_unchanged": true,
+    "no_prior_skill_label_replay": true,
+    "relative_consolidation_vs_naive": "PASS 4/5; tiny aggregate gain +9/400, no broad retention claim",
+    "partition_exact_retention": "PASS 5/5 (engineered disjoint parameter groups)",
+    "partition_all_five_at_least_15_of_16": "FAIL 0/5",
+    "pretrained_accuracy_vs_untrained": "FAIL 3/5",
+    "pretrained_fewer_target_steps_vs_untrained": "PASS 4/5; combined transfer gate FAIL",
+    "last_stage_less_than_first": "FAIL 2/5",
+    "strictly_decreasing_cost_all_five_stages": "FAIL 0/5",
+    "shared_forgetting_free": "FAIL both shared arms",
+    "gradient_mask": "NO SUPERIORITY DEMONSTRATED"
+  },
+  "limits": [
+    "engineered six-bit Boolean tasks",
+    "native backbone frozen between skills",
+    "no real language understanding evaluated",
+    "all heldout inputs in small 64-state finite domain",
+    "source pretraining incurs more computational parameter updates",
+    "four-state validation repeated",
+    "full repository CI not run",
+    "five public fresh seeds not sealed external replication"
+  ],
+  "record_source": "Full untouched fresh JSON emitted by committed learner+runner; all full traces/validation checkpoints available in conversation artifact; summary is a distinct derived file."
+}

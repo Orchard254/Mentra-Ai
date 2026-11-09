@@ -36,3 +36,15 @@ The research-only GitHub Actions workflow remains **manual dispatch** because th
 6. Do not modify `benchmarks/foundation_v1_thresholds.json` or bypass `mentra/foundation_harness.py::verify_authorization`.
 
 **Current decision: GO for code/design review; NO-GO for optimizer execution, lifelong-learning claims, Foundation certification or merge until separate authorization and protocol readiness.**
+
+## 2026-11-09 follow-on: exact batch feasibility repair and measured no-gradient controls
+
+The first training-only proposal used a flat shuffle of 3-demo and 6-demo cases; direct slicing into batch-size 64 would construct mixed-length samples incompatible with the present rectangular tensor interface. Fixed in `planned_epoch` and the new `planned_batches`: each demo count has 5,184 distinct source rows, divisible by 64 into **81 homogeneous batches**; these 162 batches are then shuffled at batch level with a deterministic seed/epoch salt. Neither sample inclusion nor the proposed 1,296 steps/8 epochs changes. Source and shuffled-target arms must consume the same order for matched seed/epoch. One new batch-integrity test covers counts, exact membership, determinism and cross-seed variation.
+
+Added `mentra/relation_study_v2_controls.py` for **training-free** controls:
+- Seeded within-stratum permutation of query targets only, preserving all eight geometry-by-demo-count target histograms (exactly 108 examples per target class in each stratum), with a fixed label per train case across epochs. This is not a globally invertible relabeling. It never changes examples, query inputs, seed, or ordering. Seed 5201 matches the original target by coincidence for 886/10,368 cases (8.55%); seed 5202 for 891/10,368 (8.59%).
+- Full-grid read-only development shortcuts, on **selection only**: analytic relation solver **1,536/1,536**; copy-last demonstration output **240/1,536** (180/768 familiar versus 60/768 new layouts); most frequent demonstration output **207/1,536**; fixed symbol zero **128/1,536**. An exact training-signature dictionary has **0% coverage**, abstaining on all 1,536 selection prompts; this is *not* 0% conditional accuracy. These are not neural results.
+
+The strong copy-last score on familiar layouts (23.44%) is a measurable shortcut risk, requiring separately reported familiar/new layout performance and performance against the strongest trivial control. The source-trained arm must beat a *paired* shuffled-target arm under identical initialization, sample order, optimizer settings and update budget before any evidence of useful relationship learning can be inferred. The shuffled-target arm is a negative control, **not** a replacement for the still-missing matched unrelated-pretraining representation arm.
+
+After both additions the isolated local research suite ran **51/51 tests PASSED** with zero optimizer steps. Latest source/test files match the exact Git blobs locally executed. Original Foundation test suite is not claimed as run. GitHub Actions remains manual-only, and no training or public reserved evaluation was performed.

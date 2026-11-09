@@ -51,7 +51,6 @@ class TrialStudyContractTests(unittest.TestCase):
         self.assertNotEqual(groups, planned_batches(5202, 0))
         self.assertEqual(tuple(x for batch in groups for x in batch), planned_epoch(5201, 0))
 
-
     def test_control_plane_key_fails_closed_for_heldout_laws(self):
         part = split()
         for forbidden in (part.selection[0], part.public_reserved[0]):

@@ -1,0 +1,191 @@
+{
+  "causal_understanding_proven": false,
+  "foundation_v1_changed": false,
+  "free_form_language_generation": false,
+  "model_type": "finite_hypothesis_bayesian_updater_not_neural",
+  "neural_optimizer_steps": 0,
+  "out_of_class_diagnostic": {
+    "confidence_is_not_proof_of_correct_meaning": true,
+    "correct": 17,
+    "description": "XOR of two observed features cannot be a single conjunction",
+    "heldout": 24,
+    "heldout_accuracy": 0.7083333333333334,
+    "out_of_hypothesis_class": true,
+    "potentially_misleading_definition_confidence": 0.9982630093876116,
+    "seen": 40
+  },
+  "results": [
+    {
+      "abstentions": 0,
+      "belief_state": {
+        "best_hypothesis_probability": 0.99991104,
+        "candidate_hypotheses": 233,
+        "concept": "can_hold_liquid",
+        "observations": 40,
+        "scalar_belief_slots": 233,
+        "stored_raw_examples": 0
+      },
+      "concept": "can_hold_liquid",
+      "derived_definition": {
+        "concept_name": "can_hold_liquid",
+        "conditions": [
+          [
+            "has_cavity",
+            true
+          ],
+          [
+            "watertight",
+            true
+          ],
+          [
+            "damaged",
+            false
+          ]
+        ],
+        "hypothesis_mass": 0.9999110429789022,
+        "observations": 40,
+        "status": "PROVISIONAL_DEFINITION"
+      },
+      "heldout_accuracy": 1.0,
+      "heldout_negatives": 20,
+      "heldout_positives": 4,
+      "heldout_unique_inputs": 24,
+      "majority_baseline_accuracy": 0.8333333333333334,
+      "negative_specificity": 1.0,
+      "one_nearest_exemplar_accuracy": 0.9583333333333334,
+      "own_words": "My current hypothesis: can_hold_liquid applies when has cavity and watertight and not damaged. This remains testable and revisable.",
+      "positive_recall": 1.0,
+      "train_examples_seen": 40,
+      "true_negatives": 20,
+      "true_positives": 4
+    },
+    {
+      "abstentions": 0,
+      "belief_state": {
+        "best_hypothesis_probability": 0.999945,
+        "candidate_hypotheses": 233,
+        "concept": "can_absorb_liquid",
+        "observations": 40,
+        "scalar_belief_slots": 233,
+        "stored_raw_examples": 0
+      },
+      "concept": "can_absorb_liquid",
+      "derived_definition": {
+        "concept_name": "can_absorb_liquid",
+        "conditions": [
+          [
+            "watertight",
+            false
+          ],
+          [
+            "absorbent",
+            true
+          ]
+        ],
+        "hypothesis_mass": 0.9999450017620684,
+        "observations": 40,
+        "status": "PROVISIONAL_DEFINITION"
+      },
+      "heldout_accuracy": 1.0,
+      "heldout_negatives": 16,
+      "heldout_positives": 8,
+      "heldout_unique_inputs": 24,
+      "majority_baseline_accuracy": 0.6666666666666666,
+      "negative_specificity": 1.0,
+      "one_nearest_exemplar_accuracy": 0.8333333333333334,
+      "own_words": "My current hypothesis: can_absorb_liquid applies when not watertight and absorbent. This remains testable and revisable.",
+      "positive_recall": 1.0,
+      "train_examples_seen": 40,
+      "true_negatives": 16,
+      "true_positives": 8
+    },
+    {
+      "abstentions": 0,
+      "belief_state": {
+        "best_hypothesis_probability": 0.99997679,
+        "candidate_hypotheses": 233,
+        "concept": "can_pour_liquid",
+        "observations": 40,
+        "scalar_belief_slots": 233,
+        "stored_raw_examples": 0
+      },
+      "concept": "can_pour_liquid",
+      "derived_definition": {
+        "concept_name": "can_pour_liquid",
+        "conditions": [
+          [
+            "has_cavity",
+            true
+          ],
+          [
+            "watertight",
+            true
+          ],
+          [
+            "has_opening",
+            true
+          ]
+        ],
+        "hypothesis_mass": 0.9999767893578617,
+        "observations": 40,
+        "status": "PROVISIONAL_DEFINITION"
+      },
+      "heldout_accuracy": 1.0,
+      "heldout_negatives": 20,
+      "heldout_positives": 4,
+      "heldout_unique_inputs": 24,
+      "majority_baseline_accuracy": 0.8333333333333334,
+      "negative_specificity": 1.0,
+      "one_nearest_exemplar_accuracy": 0.9166666666666666,
+      "own_words": "My current hypothesis: can_pour_liquid applies when has cavity and watertight and has opening. This remains testable and revisable.",
+      "positive_recall": 1.0,
+      "train_examples_seen": 40,
+      "true_negatives": 20,
+      "true_positives": 4
+    },
+    {
+      "abstentions": 0,
+      "belief_state": {
+        "best_hypothesis_probability": 0.99785072,
+        "candidate_hypotheses": 233,
+        "concept": "can_fold",
+        "observations": 40,
+        "scalar_belief_slots": 233,
+        "stored_raw_examples": 0
+      },
+      "concept": "can_fold",
+      "derived_definition": {
+        "concept_name": "can_fold",
+        "conditions": [
+          [
+            "flexible",
+            true
+          ],
+          [
+            "damaged",
+            false
+          ]
+        ],
+        "hypothesis_mass": 0.997850718337008,
+        "observations": 40,
+        "status": "PROVISIONAL_DEFINITION"
+      },
+      "heldout_accuracy": 1.0,
+      "heldout_negatives": 16,
+      "heldout_positives": 8,
+      "heldout_unique_inputs": 24,
+      "majority_baseline_accuracy": 0.6666666666666666,
+      "negative_specificity": 1.0,
+      "one_nearest_exemplar_accuracy": 0.875,
+      "own_words": "My current hypothesis: can_fold applies when flexible and not damaged. This remains testable and revisable.",
+      "positive_recall": 1.0,
+      "train_examples_seen": 40,
+      "true_negatives": 16,
+      "true_positives": 8
+    }
+  ],
+  "status": "BOUNDED_SYNTHETIC_CONCEPT_INDUCTION_ONLY",
+  "study": "MENTRA_CONCEPT_FORMATION_V1_SYMBOLIC_PREFLIGHT",
+  "teacher_provides_meaningful_binary_feedback": true,
+  "unsupervised_concept_discovery": false
+}

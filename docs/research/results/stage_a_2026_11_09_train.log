@@ -1,0 +1,49 @@
+PROGRESS seed=5201 arm=source epoch=1/8 train_loss=1.9773 train_accuracy=0.1724
+PROGRESS seed=5201 arm=source epoch=2/8 train_loss=1.5510 train_accuracy=0.2538 dev=0.1947 dev_new=0.1107
+PROGRESS seed=5201 arm=source epoch=3/8 train_loss=1.3717 train_accuracy=0.2951
+PROGRESS seed=5201 arm=source epoch=4/8 train_loss=1.2544 train_accuracy=0.3303 dev=0.2083 dev_new=0.0951
+PROGRESS seed=5201 arm=source epoch=5/8 train_loss=1.1184 train_accuracy=0.3866
+PROGRESS seed=5201 arm=source epoch=6/8 train_loss=1.0386 train_accuracy=0.4540
+PROGRESS seed=5201 arm=source epoch=7/8 train_loss=0.9383 train_accuracy=0.4889
+PROGRESS seed=5201 arm=source epoch=8/8 train_loss=0.8782 train_accuracy=0.5038 dev=0.2363 dev_new=0.1315
+PROGRESS seed=5201 arm=shuffled_targets epoch=1/8 train_loss=2.4935 train_accuracy=0.0758
+PROGRESS seed=5201 arm=shuffled_targets epoch=2/8 train_loss=2.4889 train_accuracy=0.0797 dev=0.0827 dev_new=0.0833
+PROGRESS seed=5201 arm=shuffled_targets epoch=3/8 train_loss=2.4878 train_accuracy=0.0811
+PROGRESS seed=5201 arm=shuffled_targets epoch=4/8 train_loss=2.4861 train_accuracy=0.0857 dev=0.0729 dev_new=0.0677
+PROGRESS seed=5201 arm=shuffled_targets epoch=5/8 train_loss=2.4831 train_accuracy=0.0894
+PROGRESS seed=5201 arm=shuffled_targets epoch=6/8 train_loss=2.4801 train_accuracy=0.0997
+PROGRESS seed=5201 arm=shuffled_targets epoch=7/8 train_loss=2.4762 train_accuracy=0.1009
+PROGRESS seed=5201 arm=shuffled_targets epoch=8/8 train_loss=2.4714 train_accuracy=0.1079 dev=0.0716 dev_new=0.0469
+PROGRESS seed=5202 arm=source epoch=1/8 train_loss=2.0471 train_accuracy=0.1563
+PROGRESS seed=5202 arm=source epoch=2/8 train_loss=1.5108 train_accuracy=0.2863 dev=0.2012 dev_new=0.1107
+PROGRESS seed=5202 arm=source epoch=3/8 train_loss=1.1735 train_accuracy=0.3992
+PROGRESS seed=5202 arm=source epoch=4/8 train_loss=1.0357 train_accuracy=0.4434 dev=0.2246 dev_new=0.1549
+PROGRESS seed=5202 arm=source epoch=5/8 train_loss=0.9473 train_accuracy=0.4948
+PROGRESS seed=5202 arm=source epoch=6/8 train_loss=0.8828 train_accuracy=0.5258
+PROGRESS seed=5202 arm=source epoch=7/8 train_loss=0.8295 train_accuracy=0.5533
+PROGRESS seed=5202 arm=source epoch=8/8 train_loss=0.7765 train_accuracy=0.5925 dev=0.2526 dev_new=0.1380
+PROGRESS seed=5202 arm=shuffled_targets epoch=1/8 train_loss=2.4934 train_accuracy=0.0797
+PROGRESS seed=5202 arm=shuffled_targets epoch=2/8 train_loss=2.4880 train_accuracy=0.0808 dev=0.0840 dev_new=0.0833
+PROGRESS seed=5202 arm=shuffled_targets epoch=3/8 train_loss=2.4869 train_accuracy=0.0814
+PROGRESS seed=5202 arm=shuffled_targets epoch=4/8 train_loss=2.4855 train_accuracy=0.0788 dev=0.0944 dev_new=0.1042
+PROGRESS seed=5202 arm=shuffled_targets epoch=5/8 train_loss=2.4837 train_accuracy=0.0877
+PROGRESS seed=5202 arm=shuffled_targets epoch=6/8 train_loss=2.4818 train_accuracy=0.0930
+PROGRESS seed=5202 arm=shuffled_targets epoch=7/8 train_loss=2.4795 train_accuracy=0.0938
+PROGRESS seed=5202 arm=shuffled_targets epoch=8/8 train_loss=2.4765 train_accuracy=0.1003 dev=0.0885 dev_new=0.0846
+PROGRESS seed=5203 arm=source epoch=1/8 train_loss=2.0096 train_accuracy=0.1790
+PROGRESS seed=5203 arm=source epoch=2/8 train_loss=1.5001 train_accuracy=0.2879 dev=0.2090 dev_new=0.1250
+PROGRESS seed=5203 arm=source epoch=3/8 train_loss=1.2752 train_accuracy=0.3454
+PROGRESS seed=5203 arm=source epoch=4/8 train_loss=1.1569 train_accuracy=0.3725 dev=0.2057 dev_new=0.1120
+PROGRESS seed=5203 arm=source epoch=5/8 train_loss=1.1234 train_accuracy=0.3930
+PROGRESS seed=5203 arm=source epoch=6/8 train_loss=1.0546 train_accuracy=0.4563
+PROGRESS seed=5203 arm=source epoch=7/8 train_loss=0.9853 train_accuracy=0.4931
+PROGRESS seed=5203 arm=source epoch=8/8 train_loss=0.9300 train_accuracy=0.5385 dev=0.3053 dev_new=0.1198
+PROGRESS seed=5203 arm=shuffled_targets epoch=1/8 train_loss=2.4941 train_accuracy=0.0781
+PROGRESS seed=5203 arm=shuffled_targets epoch=2/8 train_loss=2.4894 train_accuracy=0.0788 dev=0.0729 dev_new=0.0768
+PROGRESS seed=5203 arm=shuffled_targets epoch=3/8 train_loss=2.4873 train_accuracy=0.0789
+PROGRESS seed=5203 arm=shuffled_targets epoch=4/8 train_loss=2.4858 train_accuracy=0.0871 dev=0.0742 dev_new=0.0859
+PROGRESS seed=5203 arm=shuffled_targets epoch=5/8 train_loss=2.4838 train_accuracy=0.0858
+PROGRESS seed=5203 arm=shuffled_targets epoch=6/8 train_loss=2.4809 train_accuracy=0.0930
+PROGRESS seed=5203 arm=shuffled_targets epoch=7/8 train_loss=2.4775 train_accuracy=0.1051
+PROGRESS seed=5203 arm=shuffled_targets epoch=8/8 train_loss=2.4739 train_accuracy=0.1039 dev=0.0651 dev_new=0.0599
+{"completed": true, "runs": 6, "study": "MENTRA_STAGE_A_2026_11_09_OWNER_APPROVED_EXPLORATORY_V1", "total_steps": 7776}

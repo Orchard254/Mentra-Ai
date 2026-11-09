@@ -1,0 +1,32 @@
+# Mentra Adaptive Teacher Evidence V2 — locked prospective paired experiment
+
+Date: 2026-11-09. This is a **new exploratory experiment conceived after the preregistered V1 failure on seed 13602**. **V1 remains NOT PASSED**; V2 success cannot retroactively change its verdict. Register this document and source/test hashes on draft PR #26 **before** examining fresh V2 seeds 13801–13805. Development seeds 13781–13783 are already explored and excluded from prospective inference.
+
+## Single intervention
+When the original `JointFaultDiagnosis` receives nine teacher responses split 5:4 or 4:5, `AdaptiveEvidenceDiagnosis` requests **exactly nine more responses from the same teacher** for that question. Accept an 18-answer result only if at least 11 agree; otherwise **abstain**. The extra batch is **not** fabricated unanimous feedback; it is a separate deterministic pseudorandom set of response events indexed 9–17. No retries for initially decisive 9-response observations. One retry maximum per question. Retain source verification, 8-property grounding, frozen old concept portfolio, 2-input grammar, independent audit, no raw example histories, and old-child quarantine unchanged.
+
+## Matched arms, training and labels
+- **Arms:** `fixed9` is the original V1 learner, with 9 votes per teacher question; `adaptive9plus9` is its subclass with the single bounded retry. The initial nine teacher answers for the **same concept/state** are exactly identical across arms, although later query sequences can diverge after one arm abstains. Two existing frozen source concepts and the old target are shared immutable objects; each trial creates **one** old portfolio, not one per arm.
+- **New independent SHA split per seed:** 8 source-anchor states, 80 previous source-training, 64 previous target/sibling/child-training, 48 permitted new target questions, 2 independent target audits, and 54 held-out evaluation states. No held-out labels enter model training or query selection. Frozen earlier portfolio cost **272 labeled presentations per trial**, counted toward cumulative resources.
+- **Three predefined conditions in order:** `BOTH` (new noisy permuted 26-channel sensor room and target XOR→OR), `NOISE_ONLY` (unchanged sensors, unchanged target XOR), `CLEAN` (unchanged sensors, unchanged target, noiseless feedback).
+- **Response channel:** teacher responses have **independent p=0.15 flips** in BOTH and NOISE_ONLY, p=0 in CLEAN. Eight source-anchor configurations × two source concept questions, followed by adaptive target questions, then **two independent truthful audit questions**. The independent audit uses an assumed separate reliable source, an explicit external supervision benefit. Each room calibrates 8 known stable action IDs ×32 before/after pairs; each predicted feature vector uses 5 noisy frames and 3 redundant channels per factor.
+- **Controls:** both arms fully run and report coverage and correctness independently; no baseline is given extra retries. No mock full-domain labels fed to the learner. Retained parent/sibling must score 54/54 whenever the target is accepted, unchanged old fingerprints, no descendant leakage. Raw sensor label permutations and teacher laws remain in the teacher-only study module.
+
+## Fresh seeds and fixed decision
+**Untouched prospective seeds**: **13801, 13802, 13803, 13804, 13805**. Fifteen paired trials (3 conditions × 5 seeds), executed in seed/order above. A **GO for V2 feasibility** requires all 15 adaptive cases with 54/54 held-out target full correctness/coverage; both old-source retentions 54/54; no false target revision on NOISE_ONLY/CLEAN; valid sensor/relation diagnosis on BOTH; immutable old states; no stale descendant exposed; and at least one case where adaptive yields strictly higher **correct-and-covered** predictions than fixed9. One adaptive failure or missing pairing => NO-GO, with no dropping difficult seeds. If both perform equally, label "NO MEASURABLE BENEFIT", not breakthrough. Disclose total new-room trusted-response counts, additional nine-response blocks, sensor calibrations and physical action activations. Right-censored baseline outcomes are abstentions, not incorrect predicted labels.
+
+## Safety and interpretability caveats
+- This is **not** a sealed independent benchmark: the seed list is committed, not cryptographically hidden. All features, action semantics and rule grammar are engineered. No LLM/new weights, no real-world language meaning, and no proof of zero-rehearsal neural continual learning.
+- The two-trial-protocol arms share prior knowledge, so the old setup cost must be counted **once per paired seed-condition**, not double-counted in each arm. Same-query first responses are matched; query sequences can diverge. Per-query retries cost 9 additional supervised answers and no extra new concept definition information otherwise.
+- This **cannot solve systematic, correlated, or identically poisoned testimony**; previous V1 negative controls showed 0/270 correct despite confident predictions when dishonest feedback and audits came from the same source. The assumption of an independent truthful audit is not self-verifying.
+- Do not modify V1, its protocol, result JSONs, old frozen Foundation V1 thresholds, or original GitHub Actions. Research remains **additive, draft PR #26**, unmerged.
+
+## Exact source files and local preflight before replication
+- `mentra/adaptive_evidence.py` SHA-256 `847d90b26321b5999c541774294d7865c52e6668122b4d8ceb797cb9d663c6b2`
+- `mentra/adaptive_evidence_study.py` SHA-256 `07b67c714ddf7d14d82d96632eb428690c3bdecaa9fb7d37e99cd31bd4cce4e0`
+- `tests/test_adaptive_evidence.py` SHA-256 `1609f0f41ce7ad60b852dd7f50ffe47b0026bf4958cf760f3b2a9e40b7e84a01`
+- `scripts/run_adaptive_evidence_cpu.sh` SHA-256 `490e231548eb89d1735adddbb15f6124765e9547a67d13a27074fa0e2fa8f8c5`
+- Local Python 3.13.5, 10/10 targeted V2 tests pass using only the standard library; full original Mentra repository integration not executed.
+- Frozen Foundation threshold Git blob SHA-1 `9e29c876ec584a629da3aa2fc056b532be0d47bf` must remain unchanged.
+
+If execution is interrupted, preserve all completed per-seed records, run only the not-yet-evaluated cells and label administrative continuation. Do not adjust label-flip probability, quorum, grammar, audit budget or seed list after seeing fresh results. Reproducible code and complete raw per-seed output must be committed, including failures.

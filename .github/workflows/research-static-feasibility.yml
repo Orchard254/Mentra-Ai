@@ -1,26 +1,7 @@
 name: Mentra research static preflights (no training)
 
+# Manual only: repository Actions credits are unavailable; do not queue on push.
 on:
-  push:
-    branches:
-      - research/architecture-reuse-feasibility-2026-11-09
-    paths:
-      - 'mentra/architecture_feasibility.py'
-      - 'mentra/understanding_probe_feasibility.py'
-      - 'mentra/transition_coverage_feasibility.py'
-      - 'mentra/recurrence_orbit_feasibility.py'
-      - 'mentra/pair_query_probe_preflight.py'
-      - 'mentra/neutral_rule_probe_preflight.py'
-      - 'mentra/affine_meta_probe_preflight.py'
-      - 'mentra/shared_relation_inducer.py'
-      - 'mentra/relational_student.py'
-      - 'tests/test_shared_relation_inducer.py'
-      - 'tests/test_relational_student_static.py'
-      - 'tests/test_*feasibility.py'
-      - 'tests/test_rule_query_research_preflight.py'
-      - 'tests/test_neutral_rule_probe_preflight.py'
-      - 'tests/test_affine_meta_probe_preflight.py'
-      - '.github/workflows/research-static-feasibility.yml'
   workflow_dispatch:
 
 permissions:

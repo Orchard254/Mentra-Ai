@@ -213,5 +213,4 @@ def main():
     out.write_text(json.dumps(result,sort_keys=True,indent=2)+'\n')
     print(json.dumps(result['summary'],sort_keys=True))
 
-
 if __name__=='__main__':main()

@@ -5,7 +5,7 @@ import unittest
 from mentra.relation_study_v2 import split
 from mentra.relation_study_v2_trial import (
     CostRecord, TrainCaseKey, TrialProposal, canonical_train_case,
-    planned_epoch, proposed_costs, start_training, study_receipt, train_keys,
+    planned_epoch, planned_batches, proposed_costs, start_training, study_receipt, train_keys,
 )
 
 
@@ -37,6 +37,20 @@ class TrialStudyContractTests(unittest.TestCase):
             planned_epoch(5201, 8)
         with self.assertRaises(ValueError):
             planned_epoch(True, 0)
+
+    def test_optimizer_batch_proposals_are_rectangular_and_paired(self):
+        groups = planned_batches(5201, 0)
+        self.assertEqual(len(groups), 162)
+        self.assertEqual(sum(len(batch) for batch in groups), 10368)
+        self.assertEqual({len(batch) for batch in groups}, {64})
+        self.assertEqual(sorted([batch[0].demonstrations for batch in groups]).count(3), 81)
+        self.assertEqual(sorted([batch[0].demonstrations for batch in groups]).count(6), 81)
+        self.assertTrue(all(len({x.demonstrations for x in batch}) == 1 for batch in groups))
+        self.assertEqual(groups, planned_batches(5201, 0))
+        self.assertNotEqual(groups, planned_batches(5201, 1))
+        self.assertNotEqual(groups, planned_batches(5202, 0))
+        self.assertEqual(tuple(x for batch in groups for x in batch), planned_epoch(5201, 0))
+
 
     def test_control_plane_key_fails_closed_for_heldout_laws(self):
         part = split()

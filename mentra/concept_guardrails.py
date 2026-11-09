@@ -84,6 +84,21 @@ class GuardedConceptBelief:
             return replace(candidate, status=status, conditions=())
         return candidate
 
+    def explain(self) -> str:
+        """Readable *uncertainty* explanation; not free-form language understanding."""
+        status = self.fit_status()
+        name = self._belief.concept_name
+        if status == "MODEL_FIT_MISMATCH_SUSPECTED":
+            return (f"I cannot justify my definition of {name}: my current model "
+                    "has been contradicted repeatedly. I need to verify the "
+                    "observations or consider a broader explanation.")
+        if status == "EVIDENCE_REAUDIT_REQUIRED":
+            return (f"My belief about {name} was corrected, but its previous "
+                    "reliability score is no longer valid. It needs fresh validation.")
+        if status == "INSUFFICIENT_FIT_EVIDENCE":
+            return f"I need more reliable observations before defining {name}."
+        return self.define().in_words()
+
     def predict_probability(self, features: tuple[bool, ...]) -> float:
         """In-class probability for diagnostics only, not reliability-adjusted."""
         return self._belief.predict_probability(features)

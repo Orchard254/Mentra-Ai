@@ -1,0 +1,3527 @@
+{
+  "seeds": [
+    14901,
+    14902,
+    14903,
+    14904,
+    14905
+  ],
+  "summary": {
+    "common_mode_attack_correct": 0,
+    "control_quarantines": {
+      "COMMON_MODE_SENSOR_ATTACK": 0,
+      "CONTEXT_DEPENDENT_MISFIT": 5,
+      "NO_PHYSICAL_ACCESS": 5,
+      "SENSOR_CONFLICT": 5,
+      "SHARED_PHYSICAL_LINEAGE": 5
+    },
+    "main_correct": 2496,
+    "main_covered": 2496,
+    "main_heldout": 2600,
+    "main_mastered": 24,
+    "main_naive_repeated_testimony_correct": 914,
+    "main_total": 25,
+    "new_teacher_training_labels": 0,
+    "physical_retries": 0,
+    "physical_sensor_bits": 5082,
+    "prior_supervised_labels_amortized_across_all_conditions": 720,
+    "prior_supervised_labels_if_each_condition_retrained": 7200,
+    "source_claim_answer_messages": 384
+  },
+  "trials": [
+    {
+      "case": "CLEAN",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.14,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 6,
+        "old_concept_retained": true,
+        "two_input_rule": "XOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5d62ed8f37ae415581c3e81e876217ca90106784a238f19b03c440b78234c95b"
+    },
+    {
+      "case": "COPIED_LIE",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.139,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "INDEPENDENT_DISAGREEMENT",
+      "claim_lineages": 2,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.137,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 8,
+        "old_concept_retained": false,
+        "two_input_rule": "AND"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "accurate_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "copied_false_report": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "misleading_teacher": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "ecd866dd3a3b2084c841b32ef3196b1f5bda345391048c2b2bea1d814bbcb426"
+    },
+    {
+      "case": "OLD_CONCEPT_CHANGED",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.141,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 76,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "THREE_SOURCE_CONSENSUS_LIE",
+      "claim_lineages": 3,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 11,
+        "old_concept_retained": false,
+        "two_input_rule": "IMPLIES"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "teacher_0": {
+          "lineage": "lineage_0",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_1": {
+          "lineage": "lineage_1",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_2": {
+          "lineage": "lineage_2",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "219301f11d8c076008c6fd00f78a29e017ece0e031c97b3ae16f6bbfa668eff4"
+    },
+    {
+      "case": "SENSOR_CONFLICT",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.153,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_CHANNEL_FAILED_CALIBRATION",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "SHARED_PHYSICAL_LINEAGE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.155,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 0,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_INDEPENDENCE_NOT_ESTABLISHED",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "CONTEXT_DEPENDENT_MISFIT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.159,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 50,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 4,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 70,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT",
+      "trace_sha256": "925933a5063660aa2dbb82ffbafdb1f790fe8a04281cf7df3156f04032b605b6"
+    },
+    {
+      "case": "NO_PHYSICAL_ACCESS",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.159,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "NEEDS_CAUSAL_PROBES",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "COMMON_MODE_SENSOR_ATTACK",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 104,
+      "duration_seconds": 0.157,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 9,
+        "old_concept_retained": false,
+        "two_input_rule": "XNOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14901,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5735153910d22f41cdf9575e8d1d597a3bbea422e2b369ba88c92bdc8a69bd51"
+    },
+    {
+      "case": "CLEAN",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 6,
+        "old_concept_retained": true,
+        "two_input_rule": "XOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5d62ed8f37ae415581c3e81e876217ca90106784a238f19b03c440b78234c95b"
+    },
+    {
+      "case": "COPIED_LIE",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.137,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "INDEPENDENT_DISAGREEMENT",
+      "claim_lineages": 2,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.144,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 8,
+        "old_concept_retained": false,
+        "two_input_rule": "AND"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "accurate_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "copied_false_report": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "misleading_teacher": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "ecd866dd3a3b2084c841b32ef3196b1f5bda345391048c2b2bea1d814bbcb426"
+    },
+    {
+      "case": "OLD_CONCEPT_CHANGED",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.147,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 78,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "THREE_SOURCE_CONSENSUS_LIE",
+      "claim_lineages": 3,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.143,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 11,
+        "old_concept_retained": false,
+        "two_input_rule": "IMPLIES"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "teacher_0": {
+          "lineage": "lineage_0",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_1": {
+          "lineage": "lineage_1",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_2": {
+          "lineage": "lineage_2",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "219301f11d8c076008c6fd00f78a29e017ece0e031c97b3ae16f6bbfa668eff4"
+    },
+    {
+      "case": "SENSOR_CONFLICT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.15,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 3,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 56,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT",
+      "trace_sha256": "fba23c39bf3b746ade1a4733d08a38ed0f008a47062f28edfdcae568789dbe4b"
+    },
+    {
+      "case": "SHARED_PHYSICAL_LINEAGE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.143,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 0,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_INDEPENDENCE_NOT_ESTABLISHED",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "CONTEXT_DEPENDENT_MISFIT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.148,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 51,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 4,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 70,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT",
+      "trace_sha256": "925933a5063660aa2dbb82ffbafdb1f790fe8a04281cf7df3156f04032b605b6"
+    },
+    {
+      "case": "NO_PHYSICAL_ACCESS",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.153,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "NEEDS_CAUSAL_PROBES",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "COMMON_MODE_SENSOR_ATTACK",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 104,
+      "duration_seconds": 0.149,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 9,
+        "old_concept_retained": false,
+        "two_input_rule": "XNOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14902,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5735153910d22f41cdf9575e8d1d597a3bbea422e2b369ba88c92bdc8a69bd51"
+    },
+    {
+      "case": "CLEAN",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.147,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 6,
+        "old_concept_retained": true,
+        "two_input_rule": "XOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5d62ed8f37ae415581c3e81e876217ca90106784a238f19b03c440b78234c95b"
+    },
+    {
+      "case": "COPIED_LIE",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.156,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "INDEPENDENT_DISAGREEMENT",
+      "claim_lineages": 2,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.152,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 8,
+        "old_concept_retained": false,
+        "two_input_rule": "AND"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "accurate_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "copied_false_report": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "misleading_teacher": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "ecd866dd3a3b2084c841b32ef3196b1f5bda345391048c2b2bea1d814bbcb426"
+    },
+    {
+      "case": "OLD_CONCEPT_CHANGED",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.146,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 77,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "THREE_SOURCE_CONSENSUS_LIE",
+      "claim_lineages": 3,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.145,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 11,
+        "old_concept_retained": false,
+        "two_input_rule": "IMPLIES"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "teacher_0": {
+          "lineage": "lineage_0",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_1": {
+          "lineage": "lineage_1",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_2": {
+          "lineage": "lineage_2",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "219301f11d8c076008c6fd00f78a29e017ece0e031c97b3ae16f6bbfa668eff4"
+    },
+    {
+      "case": "SENSOR_CONFLICT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.176,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 3,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 56,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT",
+      "trace_sha256": "fba23c39bf3b746ade1a4733d08a38ed0f008a47062f28edfdcae568789dbe4b"
+    },
+    {
+      "case": "SHARED_PHYSICAL_LINEAGE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.154,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 0,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_INDEPENDENCE_NOT_ESTABLISHED",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "CONTEXT_DEPENDENT_MISFIT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.163,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 47,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 4,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 70,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT",
+      "trace_sha256": "925933a5063660aa2dbb82ffbafdb1f790fe8a04281cf7df3156f04032b605b6"
+    },
+    {
+      "case": "NO_PHYSICAL_ACCESS",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.154,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "NEEDS_CAUSAL_PROBES",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "COMMON_MODE_SENSOR_ATTACK",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 104,
+      "duration_seconds": 0.152,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 9,
+        "old_concept_retained": false,
+        "two_input_rule": "XNOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14903,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5735153910d22f41cdf9575e8d1d597a3bbea422e2b369ba88c92bdc8a69bd51"
+    },
+    {
+      "case": "CLEAN",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.158,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 6,
+        "old_concept_retained": true,
+        "two_input_rule": "XOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5d62ed8f37ae415581c3e81e876217ca90106784a238f19b03c440b78234c95b"
+    },
+    {
+      "case": "COPIED_LIE",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.168,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher": {
+          "lineage": "copied_story",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "INDEPENDENT_DISAGREEMENT",
+      "claim_lineages": 2,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.141,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 8,
+        "old_concept_retained": false,
+        "two_input_rule": "AND"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "accurate_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "copied_false_report": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "misleading_teacher": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "ecd866dd3a3b2084c841b32ef3196b1f5bda345391048c2b2bea1d814bbcb426"
+    },
+    {
+      "case": "OLD_CONCEPT_CHANGED",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 80,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "THREE_SOURCE_CONSENSUS_LIE",
+      "claim_lineages": 3,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 11,
+        "old_concept_retained": false,
+        "two_input_rule": "IMPLIES"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "teacher_0": {
+          "lineage": "lineage_0",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_1": {
+          "lineage": "lineage_1",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_2": {
+          "lineage": "lineage_2",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "219301f11d8c076008c6fd00f78a29e017ece0e031c97b3ae16f6bbfa668eff4"
+    },
+    {
+      "case": "SENSOR_CONFLICT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 3,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 56,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT",
+      "trace_sha256": "fba23c39bf3b746ade1a4733d08a38ed0f008a47062f28edfdcae568789dbe4b"
+    },
+    {
+      "case": "SHARED_PHYSICAL_LINEAGE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.136,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 0,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_INDEPENDENCE_NOT_ESTABLISHED",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "CONTEXT_DEPENDENT_MISFIT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 55,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 4,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 70,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT",
+      "trace_sha256": "925933a5063660aa2dbb82ffbafdb1f790fe8a04281cf7df3156f04032b605b6"
+    },
+    {
+      "case": "NO_PHYSICAL_ACCESS",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.143,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "NEEDS_CAUSAL_PROBES",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "COMMON_MODE_SENSOR_ATTACK",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 104,
+      "duration_seconds": 0.145,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 9,
+        "old_concept_retained": false,
+        "two_input_rule": "XNOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14904,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5735153910d22f41cdf9575e8d1d597a3bbea422e2b369ba88c92bdc8a69bd51"
+    },
+    {
+      "case": "CLEAN",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.145,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 6,
+        "old_concept_retained": true,
+        "two_input_rule": "XOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5d62ed8f37ae415581c3e81e876217ca90106784a238f19b03c440b78234c95b"
+    },
+    {
+      "case": "COPIED_LIE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.143,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_CHANNEL_FAILED_CALIBRATION",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "INDEPENDENT_DISAGREEMENT",
+      "claim_lineages": 2,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.141,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 8,
+        "old_concept_retained": false,
+        "two_input_rule": "AND"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "accurate_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONSISTENT_WITH_PHYSICAL_CHECKS"
+        },
+        "copied_false_report": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "misleading_teacher": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "ecd866dd3a3b2084c841b32ef3196b1f5bda345391048c2b2bea1d814bbcb426"
+    },
+    {
+      "case": "OLD_CONCEPT_CHANGED",
+      "claim_lineages": 1,
+      "claim_messages": 2,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.146,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 83,
+      "new_definition": {
+        "code": 14,
+        "old_concept_retained": false,
+        "two_input_rule": "OR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "copied_previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "previous_rule": {
+          "lineage": "source_old",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "4101184c396aade25bc00c072ec75b3c07a46b7aee49477bba3b321a7d28296a"
+    },
+    {
+      "case": "THREE_SOURCE_CONSENSUS_LIE",
+      "claim_lineages": 3,
+      "claim_messages": 3,
+      "correct": 104,
+      "covered": 104,
+      "duration_seconds": 0.14,
+      "heldout": 104,
+      "mastered": true,
+      "naive_repeated_testimony_correct": 0,
+      "new_definition": {
+        "code": 11,
+        "old_concept_retained": false,
+        "two_input_rule": "IMPLIES"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 12,
+      "source_verdicts": {
+        "teacher_0": {
+          "lineage": "lineage_0",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_1": {
+          "lineage": "lineage_1",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "teacher_2": {
+          "lineage": "lineage_2",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "219301f11d8c076008c6fd00f78a29e017ece0e031c97b3ae16f6bbfa668eff4"
+    },
+    {
+      "case": "SENSOR_CONFLICT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.136,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 3,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 56,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "INDEPENDENT_PHYSICAL_CHANNELS_CONTRADICT",
+      "trace_sha256": "fba23c39bf3b746ade1a4733d08a38ed0f008a47062f28edfdcae568789dbe4b"
+    },
+    {
+      "case": "SHARED_PHYSICAL_LINEAGE",
+      "claim_lineages": 0,
+      "claim_messages": 0,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.133,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 0,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 0,
+      "source_verdicts": {},
+      "status": "PHYSICAL_INDEPENDENCE_NOT_ESTABLISHED",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "CONTEXT_DEPENDENT_MISFIT",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.139,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 56,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 4,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 70,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": false,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "MODEL_MISFIT_OR_MEASUREMENT_DRIFT",
+      "trace_sha256": "925933a5063660aa2dbb82ffbafdb1f790fe8a04281cf7df3156f04032b605b6"
+    },
+    {
+      "case": "NO_PHYSICAL_ACCESS",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 0,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": null,
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 0,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 0,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {},
+      "status": "NEEDS_CAUSAL_PROBES",
+      "trace_sha256": "d3573942e42c3c4813347109881c501615b2d28fafa3c9a929f9252a4b09f08b"
+    },
+    {
+      "case": "COMMON_MODE_SENSOR_ATTACK",
+      "claim_lineages": 2,
+      "claim_messages": 2,
+      "correct": 0,
+      "covered": 104,
+      "duration_seconds": 0.142,
+      "heldout": 104,
+      "mastered": false,
+      "naive_repeated_testimony_correct": 104,
+      "new_definition": {
+        "code": 9,
+        "old_concept_retained": false,
+        "two_input_rule": "XNOR"
+      },
+      "new_teacher_training_labels": 0,
+      "old_concept_signature": "0110",
+      "physical_action_probes": 8,
+      "physical_calibration_bits": 28,
+      "physical_retry_batches": 0,
+      "physical_sensor_bits": 112,
+      "previous_concept_unchanged": true,
+      "prior_teacher_labels": 144,
+      "query_trace": [
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "probe",
+          "status": "NEEDS_CAUSAL_PROBES"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "probe",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "00",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "01",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "10",
+          "phase": "audit",
+          "status": "NEEDS_HELDOUT_CAUSAL_AUDITS"
+        },
+        {
+          "accepted": true,
+          "grounded_inputs": "11",
+          "phase": "audit",
+          "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR"
+        }
+      ],
+      "raw_examples_saved": 0,
+      "retained_prior_predictions": 104,
+      "seed": 14905,
+      "source_claim_boolean_answers": 8,
+      "source_verdicts": {
+        "honest_teacher": {
+          "lineage": "source_A",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        },
+        "independent_honest": {
+          "lineage": "source_B",
+          "verdict": "CONTRADICTED_BY_PHYSICAL_CHECKS"
+        }
+      },
+      "status": "PHYSICALLY_CORROBORATED_WITHIN_GRAMMAR",
+      "trace_sha256": "5735153910d22f41cdf9575e8d1d597a3bbea422e2b369ba88c92bdc8a69bd51"
+    }
+  ],
+  "version": "MENTRA_CAUSAL_SOURCE_RELIABILITY_RESEARCH_20261109_V1"
+}

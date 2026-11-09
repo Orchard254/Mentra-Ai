@@ -102,11 +102,43 @@ def planned_epoch(seed: int, epoch: int, proposal: TrialProposal | None = None
         raise ValueError("SEED_OUTSIDE_EXPLORATORY_SET")
     if type(epoch) is not int or not 0 <= epoch < proposal.epochs:
         raise ValueError("EPOCH_OUTSIDE_PROPOSAL")
-    ordered = list(train_keys())
-    salt = f"{STUDY}|seed:{seed}|epoch:{epoch}"
-    rng = Random(int.from_bytes(sha256(salt.encode()).digest(), "big"))
-    rng.shuffle(ordered)
-    return tuple(ordered)
+    # The neural tensor boundary cannot stack different demo counts in one
+    # batch. Mix batches, not individual 3-demo and 6-demo samples.
+    keys = train_keys()
+    batches = []
+    for count in DEMONSTRATION_COUNTS:
+        members = [key for key in keys if key.demonstrations == count]
+        salt = f"{STUDY}|seed:{seed}|epoch:{epoch}|demos:{count}"
+        Random(int.from_bytes(sha256(salt.encode()).digest(), "big")).shuffle(members)
+        if len(members) % proposal.batch_size:
+            raise AssertionError("DEMO_COUNT_STRATUM_NOT_DIVISIBLE_BY_BATCH")
+        batches.extend(tuple(members[i:i + proposal.batch_size])
+                       for i in range(0, len(members), proposal.batch_size))
+    salt = f"{STUDY}|seed:{seed}|epoch:{epoch}|batch-order"
+    Random(int.from_bytes(sha256(salt.encode()).digest(), "big")).shuffle(batches)
+    flattened = tuple(key for batch in batches for key in batch)
+    if len(flattened) != len(keys) or set(flattened) != set(keys):
+        raise AssertionError("TRAINING_ORDER_LOST_OR_DUPLICATED_CASE")
+    return flattened
+
+
+def planned_batches(seed: int, epoch: int,
+                    proposal: TrialProposal | None = None) -> tuple[tuple[TrainCaseKey, ...], ...]:
+    """Canonical optimizer batch proposals, all homogeneous in 3/6 demos.
+
+    Source and shuffled-target arms MUST use these same batches for a paired
+    seed. No actual optimizer is instantiated or stepped by this helper.
+    """
+    proposal = proposal or TrialProposal()
+    stream = planned_epoch(seed, epoch, proposal)
+    width = proposal.batch_size
+    result = tuple(tuple(stream[i:i + width])
+                   for i in range(0, len(stream), width))
+    if len(result) != 162 or any(len(group) != width or
+                                 len({key.demonstrations for key in group}) != 1
+                                 for group in result):
+        raise AssertionError("INVALID_PROPOSED_OPTIMIZER_BATCHES")
+    return result
 
 
 def canonical_train_case(key: TrainCaseKey):

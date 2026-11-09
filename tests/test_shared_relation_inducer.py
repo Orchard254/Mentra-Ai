@@ -24,6 +24,17 @@ class SharedRelationInducerTests(unittest.TestCase):
             self.assertNotIn(query1, [(row.a, row.b) for row in demos1])
             self.assertNotIn(query2, [(row.a, row.b) for row in demos2])
 
+    def test_demo_locations_do_not_encode_hidden_law(self):
+        laws = (Relation(1, 1, 0), Relation(7, 9, 4), Relation(11, 0, 10))
+        episodes = [deterministic_episode(law, 'shared-case', demonstration_count=6)
+                    for law in laws]
+        pairs = [tuple((row.a, row.b) for row in ep[0]) for ep in episodes]
+        queries = [ep[1] for ep in episodes]
+        self.assertTrue(all(x == pairs[0] for x in pairs))
+        self.assertTrue(all(x == queries[0] for x in queries))
+        self.assertNotEqual(tuple(row.answer for row in episodes[0][0]),
+                            tuple(row.answer for row in episodes[1][0]))
+
     def test_reserved_pairs_never_appear_in_demonstrations_or_queries(self):
         law = Relation(2, 5, 9)
         baseline_demos, baseline_query, _ = deterministic_episode(law, 'reserve-me')

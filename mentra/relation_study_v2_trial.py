@@ -225,7 +225,6 @@ def start_training(*_args, **_kwargs):
 if __name__ == "__main__":
     print(json.dumps(study_receipt(), sort_keys=True, indent=2))
 
-
 @dataclass(frozen=True)
 class DevelopmentPrediction:
     """Prediction-only row; law metadata is used solely for scoring audits.

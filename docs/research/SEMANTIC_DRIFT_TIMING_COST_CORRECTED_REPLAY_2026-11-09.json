@@ -1,0 +1,733 @@
+{
+  "failed_seeds": 0,
+  "results": [
+    {
+      "adversarial_physical_timing_changed": {
+        "alignment_status": "SEMANTIC_DRIFT_DETECTED",
+        "transfer": {
+          "correct": 58,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "ambiguous_fingerprint": {
+        "abstained": true,
+        "reason": "NON_BIJECTIVE_ACTION_MAPPING",
+        "status": "AMBIGUOUS"
+      },
+      "elapsed_s": 0.918,
+      "frozen_source_intact": true,
+      "frozen_target_intact": true,
+      "intervention_cost": {
+        "frames_per_probe_phase": 5,
+        "main_rooms_calibrated": 4,
+        "other_controls_calibrated": 2,
+        "per_room_before_after_pairs": 256,
+        "temporal_probe_phases_per_trial": 9,
+        "temporal_probe_trials_per_action": 12,
+        "temporal_rooms_observed": 5
+      },
+      "model_status": {
+        "source": "PROVISIONAL_COMPOSED_DEFINITION",
+        "target": "SUPPORTED_COMPOSITE"
+      },
+      "real_label_cost": {
+        "drift_room_concept_labels": 0,
+        "old_source_labels": 80,
+        "old_target_labels": 64
+      },
+      "seed": 10201,
+      "stages": [
+        {
+          "actual_mapping": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1
+          ],
+          "drift_verdict": {
+            "mapping": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 61,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 2,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 1,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        },
+        {
+          "actual_mapping": [
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "drift_verdict": {
+            "mapping": [
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 49,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 5,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 2,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        }
+      ]
+    },
+    {
+      "adversarial_physical_timing_changed": {
+        "alignment_status": "SEMANTIC_DRIFT_DETECTED",
+        "transfer": {
+          "correct": 58,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "ambiguous_fingerprint": {
+        "abstained": true,
+        "reason": "NON_BIJECTIVE_ACTION_MAPPING",
+        "status": "AMBIGUOUS"
+      },
+      "elapsed_s": 0.843,
+      "frozen_source_intact": true,
+      "frozen_target_intact": true,
+      "intervention_cost": {
+        "frames_per_probe_phase": 5,
+        "main_rooms_calibrated": 4,
+        "other_controls_calibrated": 2,
+        "per_room_before_after_pairs": 256,
+        "temporal_probe_phases_per_trial": 9,
+        "temporal_probe_trials_per_action": 12,
+        "temporal_rooms_observed": 5
+      },
+      "model_status": {
+        "source": "PROVISIONAL_COMPOSED_DEFINITION",
+        "target": "SUPPORTED_COMPOSITE"
+      },
+      "real_label_cost": {
+        "drift_room_concept_labels": 0,
+        "old_source_labels": 80,
+        "old_target_labels": 64
+      },
+      "seed": 10202,
+      "stages": [
+        {
+          "actual_mapping": [
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "drift_verdict": {
+            "mapping": [
+              7,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 57,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 7,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 1,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        },
+        {
+          "actual_mapping": [
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "drift_verdict": {
+            "mapping": [
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 56,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 5,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 2,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        }
+      ]
+    },
+    {
+      "adversarial_physical_timing_changed": {
+        "alignment_status": "SEMANTIC_DRIFT_DETECTED",
+        "transfer": {
+          "correct": 61,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "ambiguous_fingerprint": {
+        "abstained": true,
+        "reason": "NON_BIJECTIVE_ACTION_MAPPING",
+        "status": "AMBIGUOUS"
+      },
+      "elapsed_s": 0.849,
+      "frozen_source_intact": true,
+      "frozen_target_intact": true,
+      "intervention_cost": {
+        "frames_per_probe_phase": 5,
+        "main_rooms_calibrated": 4,
+        "other_controls_calibrated": 2,
+        "per_room_before_after_pairs": 256,
+        "temporal_probe_phases_per_trial": 9,
+        "temporal_probe_trials_per_action": 12,
+        "temporal_rooms_observed": 5
+      },
+      "model_status": {
+        "source": "PROVISIONAL_COMPOSED_DEFINITION",
+        "target": "SUPPORTED_COMPOSITE"
+      },
+      "real_label_cost": {
+        "drift_room_concept_labels": 0,
+        "old_source_labels": 80,
+        "old_target_labels": 64
+      },
+      "seed": 10203,
+      "stages": [
+        {
+          "actual_mapping": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1,
+            2
+          ],
+          "drift_verdict": {
+            "mapping": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1,
+              2
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 54,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 3,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 1,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        },
+        {
+          "actual_mapping": [
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "drift_verdict": {
+            "mapping": [
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 53,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 5,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 2,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        }
+      ]
+    },
+    {
+      "adversarial_physical_timing_changed": {
+        "alignment_status": "SEMANTIC_DRIFT_DETECTED",
+        "transfer": {
+          "correct": 57,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "ambiguous_fingerprint": {
+        "abstained": true,
+        "reason": "NON_BIJECTIVE_ACTION_MAPPING",
+        "status": "AMBIGUOUS"
+      },
+      "elapsed_s": 0.901,
+      "frozen_source_intact": true,
+      "frozen_target_intact": true,
+      "intervention_cost": {
+        "frames_per_probe_phase": 5,
+        "main_rooms_calibrated": 4,
+        "other_controls_calibrated": 2,
+        "per_room_before_after_pairs": 256,
+        "temporal_probe_phases_per_trial": 9,
+        "temporal_probe_trials_per_action": 12,
+        "temporal_rooms_observed": 5
+      },
+      "model_status": {
+        "source": "PROVISIONAL_COMPOSED_DEFINITION",
+        "target": "SUPPORTED_COMPOSITE"
+      },
+      "real_label_cost": {
+        "drift_room_concept_labels": 0,
+        "old_source_labels": 80,
+        "old_target_labels": 64
+      },
+      "seed": 10204,
+      "stages": [
+        {
+          "actual_mapping": [
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            0,
+            1
+          ],
+          "drift_verdict": {
+            "mapping": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              0,
+              1
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 61,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 2,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 1,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        },
+        {
+          "actual_mapping": [
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "drift_verdict": {
+            "mapping": [
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 55,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 5,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 2,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        }
+      ]
+    },
+    {
+      "adversarial_physical_timing_changed": {
+        "alignment_status": "ACTION_IDENTITIES_STABLE",
+        "transfer": {
+          "correct": 61,
+          "covered": 112,
+          "mastered": false,
+          "n": 112
+        }
+      },
+      "ambiguous_fingerprint": {
+        "abstained": true,
+        "reason": "NON_BIJECTIVE_ACTION_MAPPING",
+        "status": "AMBIGUOUS"
+      },
+      "elapsed_s": 0.86,
+      "frozen_source_intact": true,
+      "frozen_target_intact": true,
+      "intervention_cost": {
+        "frames_per_probe_phase": 5,
+        "main_rooms_calibrated": 4,
+        "other_controls_calibrated": 2,
+        "per_room_before_after_pairs": 256,
+        "temporal_probe_phases_per_trial": 9,
+        "temporal_probe_trials_per_action": 12,
+        "temporal_rooms_observed": 5
+      },
+      "model_status": {
+        "source": "PROVISIONAL_COMPOSED_DEFINITION",
+        "target": "SUPPORTED_COMPOSITE"
+      },
+      "real_label_cost": {
+        "drift_room_concept_labels": 0,
+        "old_source_labels": 80,
+        "old_target_labels": 64
+      },
+      "seed": 10205,
+      "stages": [
+        {
+          "actual_mapping": [
+            5,
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "drift_verdict": {
+            "mapping": [
+              5,
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 56,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 5,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 1,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        },
+        {
+          "actual_mapping": [
+            6,
+            7,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "drift_verdict": {
+            "mapping": [
+              6,
+              7,
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "max_distance": 0.0,
+            "new_room_task_labels_used_to_repair": 0,
+            "reason": "DISTINCT_STABLE_CAUSAL_TIMING",
+            "reference_temporal_scalar_counters": 80,
+            "source_signature_sha256": "e1c4caf073fb48d583fee26aa5195c76a89bc4331a042b828b9febdb218574d3",
+            "status": "SEMANTIC_DRIFT_DETECTED",
+            "stored_raw_observation_rows": 0
+          },
+          "mapping_recovered": true,
+          "no_identity_repair": {
+            "correct": 61,
+            "covered": 112,
+            "mastered": false,
+            "n": 112
+          },
+          "shift": 6,
+          "source_retention": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          },
+          "stage": 2,
+          "target": {
+            "correct": 112,
+            "covered": 112,
+            "mastered": true,
+            "n": 112
+          }
+        }
+      ]
+    }
+  ],
+  "seeds": [
+    10201,
+    10202,
+    10203,
+    10204,
+    10205
+  ],
+  "version": "MENTRA_CAUSAL_TIMING_DRIFT_V1_20261109"
+}

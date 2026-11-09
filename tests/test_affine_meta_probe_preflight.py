@@ -48,11 +48,24 @@ class AffineMetaProbePreflightTests(unittest.TestCase):
                                          "abcdefghijkl"[mod_value(
                                              u, v, c, *row["query_pair"])])
 
+    def test_four_query_replicas_have_distinct_prompts_per_law(self):
+        sp = coefficient_split()
+        for phase, pairs in (("train", sp.train), ("selection", sp.selection)):
+            for u, v in pairs:
+                for c in range(12):
+                    cases = [make_case(u, v, c, replica,
+                                       "abcdefghijkl", phase, sp)
+                             for replica in REPLICAS]
+                    self.assertEqual(len({r["query_pair"] for r in cases}), 4)
+                    self.assertEqual(len({r["prompt"] for r in cases}), 4)
+
     def test_controls_and_counts_are_explicitly_non_neural(self):
         r = audit()
         self.assertEqual(r["candidate_rule_count"], 1728)
         self.assertEqual(r["rows"], {"train": 5184, "selection": 768})
         self.assertEqual(r["symbolic_basis_oracle_correct"], r["rows"])
+        self.assertEqual(r["duplicate_prompts"], {"train": 0, "selection": 0})
+        self.assertEqual(r["last_demo_copy_correct"], {"train": 648, "selection": 96})
         self.assertTrue(r["selection_rule_shapes_absent_from_all_training"])
         self.assertFalse(r["cryptographically_sealed_terminal"])
         self.assertFalse(r["training_authorized"])

@@ -69,3 +69,19 @@ A closely related pre-existing study is **He, Doshi, Das & Gromov, NeurIPS 2024,
 The demonstration set representation follows the permutation-invariance motivation in Zaheer et al., _Deep Sets_ (NeurIPS 2017), https://papers.neurips.cc/paper_files/paper/2017/hash/f22e4747da1aa27e363d86d40ff442fe-Abstract.html , and Lee et al., _Set Transformer_ (ICML 2019), https://proceedings.mlr.press/v97/lee19d.html . Our specific implementation is **not** their full architecture and has no measured predictive performance.
 
 **Next gate:** actual separate approval for a neural *study* requires source-identical architecture-shape verification, no-gradient provenance guards, locked task-law and episode splits, a true external sealed terminal, and fair matched scratch/random/unrelated-base comparators. For a fair efficiency claim, include pretraining cost and actual optimizer steps, not just the 16,588 model slots. A perfect symbolic oracle is the upper reference but not a scratch-neural cost baseline. Old synthetic five-skill and real-language gates remain distinct and unchanged.
+
+
+## 2026-11-09 follow-on: V2 law-neutral layouts and strict read-only tensor boundary
+
+An exploratory V1 benchmark defect was identified **before neural training**: query pair selection and demonstration ordering in affine_meta_probe_preflight.py both depend on the hidden (u,v,c) coefficients. A neural student might use these input-layout correlations instead of inferring the rule from observed input-output relationships. The original file is preserved as an exploratory reference, but should not be treated as a leakage-safe neural test.
+
+New additive V2 implementation:
+- mentra/relation_study_v2.py: Geometry identifiers contain no law coefficients, target or phase. Every rule with a fixed geometry identifier and 3 or 6 demonstrations gets precisely the same demonstration input positions and query position. Only output values vary with the law.
+- Split: 108 training, 16 development-selection, 20 publicly reserved coefficient pairs; all 12 constants of each pair stay within the same partition. This yields 10,368 candidate train cases and 1,536 selection cases (4 geometry layouts times two demo counts per coefficient triple). Geometry IDs g0/g1 are shared across partitions; h0/h1 appear only in selection, allowing distinct in-distribution and changed-layout analyses.
+- Case.learner_payload returns only demonstrations, query and target. mentra/relation_study_v2_tensors.py reconstructs every case canonically, blocks forged labels, changed queries, unknown records and cross-phase cases, and supplies only demonstrations and queries to the neural model; reference targets are isolated from the forward inputs.
+- require_training_authorization raises RELATION_STUDY_V2_TRAINING_NOT_AUTHORIZED regardless of caller-supplied values. No optimizer or training path exists in the V2 module.
+- Publicly reserved keys are not a private terminal test. They have not been evaluated. A valid confirmatory protocol needs independently held private terminal keys and separate authorization.
+
+**Exact-source local verification:** Python 3.13.5, torch 2.10.0+cpu, two threads. In the isolated mounted research workspace, python -m unittest discover -s tests -v returned 33/33 PASS in about 4.2 seconds. It is not a complete checkout or complete Foundation V1 test-suite claim. The four newly committed source/test files' Git blob SHA-1 values exactly matched the local tested bytes. No neural optimizer or training was run.
+
+Next research gate: independent terminal custodian, approved paired seed protocol, comparison to random/unrelated representations and scratch, new-layout and new-law generalization as separate strata, old-skill retention without optimizer rehearsal, and full cumulative learning cost. Foundation V1 frozen owner gates and historical verdicts remain unchanged.

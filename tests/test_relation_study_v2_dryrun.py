@@ -22,7 +22,8 @@ class V2PairedPreflightTests(unittest.TestCase):
         self.assertEqual(len(candidate.model_inputs()), 2)
         self.assertTrue(torch.equal(features, candidate.batch.demonstrations))
         self.assertTrue(torch.equal(query, candidate.batch.queries))
-        expected = torch.tensor([shuffled_target_control(seed).for_key(k)
+        control = shuffled_target_control(seed)
+        expected = torch.tensor([control.for_key(k)
                                  for k in candidate.keys], dtype=torch.long)
         self.assertTrue(torch.equal(candidate.corrupted_targets(), expected))
 

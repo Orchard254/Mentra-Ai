@@ -117,6 +117,16 @@ class PairQueryFeasibilityTests(unittest.TestCase):
             self.assertLess(skill["copy_last_demo_selection_accuracy"], .95)
             self.assertEqual(skill["input_lengths"], [16, 36])
             self.assertEqual(skill["demo_counts"], list(DEMO_COUNTS))
+            self.assertEqual(
+                skill["neutral_cue_identifiability_structural_only"]["6"]
+                ["unique_rule_demonstration_sets"], 32)
+        two_demo_expected = {"S02": 30, "S04": 26, "S06": 29, "S08": 31, "S10": 32}
+        self.assertEqual({
+            skill["skill"]:
+                skill["neutral_cue_identifiability_structural_only"]["2"]
+                ["unique_rule_demonstration_sets"]
+            for skill in result["skills"]
+        }, two_demo_expected)
 
 
 if __name__ == "__main__":

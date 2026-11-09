@@ -29,7 +29,7 @@ The *explicit concept scalar* improved XOR scores in only **2 seeds**, tied in t
 
 ## Retention and the difficult negative result
 
-Frozen backbone fingerprints and all older head fingerprints stayed byte-for-byte unchanged in **5/5 seeds**. Source never replayed training examples; each new target head used only its own current skill labels. Earlier isolated skills retained their exact held-out scores. This is **structural retention by freezing and allocating separate heads**, with memory growing linearly per skill; it is NOT a learned shared-parameter solution to catastrophic forgetting.
+Frozen backbone fingerprints and all older head fingerprints stayed byte-for-byte unchanged in **5/5 seeds**. Source pretraining resampled its 48 labeled states (2,560 presentations, counted below); after that phase, source and older target labels were NOT replayed while learning new skills. Each new target head used only its current skill labels. Earlier isolated skills retained their exact held-out scores. This is **structural retention by freezing and allocating separate heads**, with memory growing linearly per skill; it is NOT a learned shared-parameter solution to catastrophic forgetting.
 
 The **single shared-head control** had an explicit task identity in its inputs and no replay. It scored **75/80** on XOR immediately after learning XOR and **80/80** on AND immediately after AND; after the third target it had declined to **38/80 XOR**, **39/80 AND**, while scoring **75/80 OR**. This vividly reproduces forgetting in the limited shared-head control. It is **not a capacity-matched** comparison to the three isolated heads.
 

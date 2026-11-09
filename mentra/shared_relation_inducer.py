@@ -196,6 +196,13 @@ def encode_episode(
         raise ValueError("INVALID_QUERY_PAIR")
     for x in query:
         _check_residue(x, modulus)
+    if not 3 <= len(demonstrations) <= 6:
+        raise ValueError("INVALID_DEMONSTRATION_COUNT")
+    seen_pairs = [(row.a, row.b) for row in demonstrations]
+    if len(set(seen_pairs)) != len(seen_pairs):
+        raise ValueError("DUPLICATED_DEMONSTRATION_PAIR")
+    if query in seen_pairs:
+        raise ValueError("QUERY_ALREADY_DEMONSTRATED")
     alphabet = "abcdefghijkl"
     segments = []
     for row in demonstrations:

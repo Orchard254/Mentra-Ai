@@ -1,0 +1,1835 @@
+{
+  "approval_source": "USER_EXPLICIT_APPROVAL_2026_11_09_CURRENT_CONVERSATION",
+  "arms": [
+    "source",
+    "shuffled_targets"
+  ],
+  "batch_size": 64,
+  "completed_all_preregistered_arms": true,
+  "cpu_threads": 2,
+  "cuda_used": false,
+  "deterministic_algorithms": true,
+  "dev_is_public_not_sealed": true,
+  "development_rows": 1536,
+  "epochs": 8,
+  "evaluations_at_epochs": [
+    0,
+    2,
+    4,
+    8
+  ],
+  "foundation_v1_unchanged": true,
+  "initial_data_preparation_s": 4.492,
+  "model_parameters": 16588,
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip_grad_norm": "none",
+    "eps": 1e-08,
+    "lr": 0.001,
+    "name": "AdamW",
+    "scheduler": "none",
+    "weight_decay": 0.0
+  },
+  "python_version": "3.13.5",
+  "run_walltime_s": 40.446,
+  "runs": [
+    {
+      "arm": "source",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "67f0722f230109aba896fd933bea65e9d038fa14549e3c96ac2d45f8aba3f3df",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "0b31122d31c899fe8c975c7b212b780ec05dc487e5e805d301600d5301851041",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08268229166666667,
+              "correct": 127,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.17235725308641975,
+          "train_preupdate_loss": 1.9772604166725536
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.2864583333333333,
+                "correct": 110,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.2708333333333333,
+                "correct": 104,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.09375,
+                "correct": 36,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.12760416666666666,
+                "correct": 49,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.2786458333333333,
+                "correct": 214,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.11067708333333333,
+                "correct": 85,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.23046875,
+                "correct": 177,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.15885416666666666,
+                "correct": 122,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.19466145833333334,
+              "correct": 299,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.25376157407407407,
+          "train_preupdate_loss": 1.5509587504245617
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.2951388888888889,
+          "train_preupdate_loss": 1.3717303489461357
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3098958333333333,
+                "correct": 119,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.3333333333333333,
+                "correct": 128,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.07291666666666667,
+                "correct": 28,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.1171875,
+                "correct": 45,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.3216145833333333,
+                "correct": 247,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.09505208333333333,
+                "correct": 73,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.22135416666666666,
+                "correct": 170,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.1953125,
+                "correct": 150,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.20833333333333334,
+              "correct": 320,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.33034336419753085,
+          "train_preupdate_loss": 1.2544316193203868
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.38657407407407407,
+          "train_preupdate_loss": 1.118387159374025
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.4539930555555556,
+          "train_preupdate_loss": 1.0386259662516324
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.4889081790123457,
+          "train_preupdate_loss": 0.9383482565114527
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3203125,
+                "correct": 123,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.3619791666666667,
+                "correct": 139,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.15885416666666666,
+                "correct": 61,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.10416666666666667,
+                "correct": 40,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.3411458333333333,
+                "correct": 262,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.13151041666666666,
+                "correct": 101,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.265625,
+                "correct": 204,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.20703125,
+                "correct": 159,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.236328125,
+              "correct": 363,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.5037615740740741,
+          "train_preupdate_loss": 0.8781659849631933
+        }
+      ],
+      "seed": 5201,
+      "training_time_including_dev_s": 6.5
+    },
+    {
+      "arm": "shuffled_targets",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "3347250ed6a9ce52f8edd9eaa90f6b3611e2e4e0ede25ccd16b9f61414e4fc78",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "0b31122d31c899fe8c975c7b212b780ec05dc487e5e805d301600d5301851041",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08268229166666667,
+              "correct": 127,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.07581018518518519,
+          "train_preupdate_loss": 2.493485979091974
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.078125,
+                "correct": 30,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.0859375,
+                "correct": 33,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08854166666666667,
+                "correct": 68,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.07682291666666667,
+                "correct": 59,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08268229166666667,
+              "correct": 127,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.07966820987654322,
+          "train_preupdate_loss": 2.488946049301713
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.08111496913580248,
+          "train_preupdate_loss": 2.487811992197861
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08854166666666667,
+                "correct": 34,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.06770833333333333,
+                "correct": 26,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08854166666666667,
+                "correct": 34,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.046875,
+                "correct": 18,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.078125,
+                "correct": 60,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.06770833333333333,
+                "correct": 52,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.06770833333333333,
+                "correct": 52,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.078125,
+                "correct": 60,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.07291666666666667,
+              "correct": 112,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.0857445987654321,
+          "train_preupdate_loss": 2.4860975624602517
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.08940972222222222,
+          "train_preupdate_loss": 2.48314497794634
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.09972993827160494,
+          "train_preupdate_loss": 2.480113262011681
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.10088734567901235,
+          "train_preupdate_loss": 2.4762383346204406
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.10416666666666667,
+                "correct": 40,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08854166666666667,
+                "correct": 34,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.044270833333333336,
+                "correct": 17,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.049479166666666664,
+                "correct": 19,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.09635416666666667,
+                "correct": 74,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.046875,
+                "correct": 36,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.061197916666666664,
+                "correct": 47,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.07161458333333333,
+              "correct": 110,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.10792824074074074,
+          "train_preupdate_loss": 2.4713573735437278
+        }
+      ],
+      "seed": 5201,
+      "training_time_including_dev_s": 6.452
+    },
+    {
+      "arm": "source",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "2c6d2fa043bd3cfe4e5c157018dcdecdf34e90d907dd9f696b9d184baf4d35d8",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "8f0a7d091867a98e865fb93d73a5f3af7ea64cf97b078bc2a0042cc6822f96ba",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08268229166666667,
+              "correct": 127,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.15634645061728394,
+          "train_preupdate_loss": 2.047063097541715
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3151041666666667,
+                "correct": 121,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.2682291666666667,
+                "correct": 103,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.140625,
+                "correct": 54,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.2916666666666667,
+                "correct": 224,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.11067708333333333,
+                "correct": 85,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.23697916666666666,
+                "correct": 182,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.16536458333333334,
+                "correct": 127,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.201171875,
+              "correct": 309,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.2862654320987654,
+          "train_preupdate_loss": 1.5108206713641132
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.3992091049382716,
+          "train_preupdate_loss": 1.1734599548357505
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3307291666666667,
+                "correct": 127,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.2578125,
+                "correct": 99,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.09375,
+                "correct": 36,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.21614583333333334,
+                "correct": 83,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.2942708333333333,
+                "correct": 226,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.15494791666666666,
+                "correct": 119,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.2760416666666667,
+                "correct": 212,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.17317708333333334,
+                "correct": 133,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.224609375,
+              "correct": 345,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.443383487654321,
+          "train_preupdate_loss": 1.03570630999259
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.4947916666666667,
+          "train_preupdate_loss": 0.9473138760637354
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.5258487654320988,
+          "train_preupdate_loss": 0.8828080228449385
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.5533371913580247,
+          "train_preupdate_loss": 0.8295130374622933
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3411458333333333,
+                "correct": 131,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.3932291666666667,
+                "correct": 151,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.13020833333333334,
+                "correct": 50,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.14583333333333334,
+                "correct": 56,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.3671875,
+                "correct": 282,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.13802083333333334,
+                "correct": 106,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.33984375,
+                "correct": 261,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.16536458333333334,
+                "correct": 127,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.2526041666666667,
+              "correct": 388,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.5924961419753086,
+          "train_preupdate_loss": 0.77650339110398
+        }
+      ],
+      "seed": 5202,
+      "training_time_including_dev_s": 5.975
+    },
+    {
+      "arm": "shuffled_targets",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "aed9cfe8248f173d36421ff1fd186a8597ca19489333f3c7c08ab9e31b3f1bc1",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "8f0a7d091867a98e865fb93d73a5f3af7ea64cf97b078bc2a0042cc6822f96ba",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08203125,
+                "correct": 63,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08268229166666667,
+              "correct": 127,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.07966820987654322,
+          "train_preupdate_loss": 2.4933864702413113
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.0859375,
+                "correct": 33,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.083984375,
+              "correct": 129,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.08082561728395062,
+          "train_preupdate_loss": 2.488009985582328
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.08140432098765432,
+          "train_preupdate_loss": 2.486922871919326
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.09635416666666667,
+                "correct": 37,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.07291666666666667,
+                "correct": 28,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.1171875,
+                "correct": 45,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.09114583333333333,
+                "correct": 35,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.10416666666666667,
+                "correct": 80,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.09765625,
+                "correct": 75,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.09114583333333333,
+                "correct": 70,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.09440104166666667,
+              "correct": 145,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.07880015432098765,
+          "train_preupdate_loss": 2.485473010275099
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.0876736111111111,
+          "train_preupdate_loss": 2.4837192326416204
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.09297839506172839,
+          "train_preupdate_loss": 2.481774831995552
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.09375,
+          "train_preupdate_loss": 2.479467016679269
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.10416666666666667,
+                "correct": 40,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.0859375,
+                "correct": 33,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.09244791666666667,
+                "correct": 71,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.0859375,
+                "correct": 66,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.09114583333333333,
+                "correct": 70,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.08854166666666667,
+              "correct": 136,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.10030864197530864,
+          "train_preupdate_loss": 2.4764815981005444
+        }
+      ],
+      "seed": 5202,
+      "training_time_including_dev_s": 5.349
+    },
+    {
+      "arm": "source",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "cce8f0338198cd2c630d351ef9dae86e061b3726939004c4a0283f15515f0b61",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "f5dde5f7708ebc9169887f0189717ac77a09823b3260e6dae7b693c61c9f6e72",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.0859375,
+                "correct": 33,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.083984375,
+              "correct": 129,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.17901234567901234,
+          "train_preupdate_loss": 2.009596018879502
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3333333333333333,
+                "correct": 128,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.2526041666666667,
+                "correct": 97,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.15625,
+                "correct": 60,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.09375,
+                "correct": 36,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.29296875,
+                "correct": 225,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.125,
+                "correct": 96,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.2513020833333333,
+                "correct": 193,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.16666666666666666,
+                "correct": 128,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.208984375,
+              "correct": 321,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.2879050925925926,
+          "train_preupdate_loss": 1.500134105299726
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.34538966049382713,
+          "train_preupdate_loss": 1.2751711231690865
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.3515625,
+                "correct": 135,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.24739583333333334,
+                "correct": 95,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.12760416666666666,
+                "correct": 49,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.09635416666666667,
+                "correct": 37,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.2994791666666667,
+                "correct": 230,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.11197916666666667,
+                "correct": 86,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.24869791666666666,
+                "correct": 191,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.16276041666666666,
+                "correct": 125,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.20572916666666666,
+              "correct": 316,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.3724922839506173,
+          "train_preupdate_loss": 1.156856349956842
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.39303626543209874,
+          "train_preupdate_loss": 1.1233514002811762
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.45630787037037035,
+          "train_preupdate_loss": 1.0546069686059598
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.4930555555555556,
+          "train_preupdate_loss": 0.9853019350104861
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.5130208333333334,
+                "correct": 197,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.46875,
+                "correct": 180,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.125,
+                "correct": 48,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.11458333333333333,
+                "correct": 44,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.4908854166666667,
+                "correct": 377,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.11979166666666667,
+                "correct": 92,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.42578125,
+                "correct": 327,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.18489583333333334,
+                "correct": 142,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.3053385416666667,
+              "correct": 469,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.5384837962962963,
+          "train_preupdate_loss": 0.930005743915652
+        }
+      ],
+      "seed": 5203,
+      "training_time_including_dev_s": 5.841
+    },
+    {
+      "arm": "shuffled_targets",
+      "evaluation_predictions": 6144,
+      "final_model_weights_sha256": "d3737aec84e58daad20ba9ae97a837b75c67b9e83e199ea56e73ad4ea16a1ac9",
+      "optimizer_example_presentations": 82944,
+      "optimizer_steps_executed": 1296,
+      "paired_initialization_sha256": "f5dde5f7708ebc9169887f0189717ac77a09823b3260e6dae7b693c61c9f6e72",
+      "records": [
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.0859375,
+                "correct": 33,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.08333333333333333,
+                "correct": 64,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.08463541666666667,
+                "correct": 65,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.083984375,
+              "correct": 129,
+              "n": 1536
+            }
+          },
+          "epoch": 0,
+          "presentations": 0,
+          "steps": 0
+        },
+        {
+          "epoch": 1,
+          "presentations": 10368,
+          "steps": 162,
+          "train_preupdate_accuracy": 0.078125,
+          "train_preupdate_loss": 2.4940652391056957
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.0546875,
+                "correct": 21,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.08333333333333333,
+                "correct": 32,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.07291666666666667,
+                "correct": 28,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.08072916666666667,
+                "correct": 31,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.06901041666666667,
+                "correct": 53,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.07682291666666667,
+                "correct": 59,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.06770833333333333,
+                "correct": 52,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.078125,
+                "correct": 60,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.07291666666666667,
+              "correct": 112,
+              "n": 1536
+            }
+          },
+          "epoch": 2,
+          "presentations": 20736,
+          "steps": 324,
+          "train_preupdate_accuracy": 0.07880015432098765,
+          "train_preupdate_loss": 2.4894105917141762
+        },
+        {
+          "epoch": 3,
+          "presentations": 31104,
+          "steps": 486,
+          "train_preupdate_accuracy": 0.07889660493827161,
+          "train_preupdate_loss": 2.487316436237759
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.049479166666666664,
+                "correct": 19,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.07552083333333333,
+                "correct": 29,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.07552083333333333,
+                "correct": 29,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.09635416666666667,
+                "correct": 37,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.0625,
+                "correct": 48,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.0859375,
+                "correct": 66,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.07682291666666667,
+                "correct": 59,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.07161458333333333,
+                "correct": 55,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.07421875,
+              "correct": 114,
+              "n": 1536
+            }
+          },
+          "epoch": 4,
+          "presentations": 41472,
+          "steps": 648,
+          "train_preupdate_accuracy": 0.08709490740740741,
+          "train_preupdate_loss": 2.4857533434290944
+        },
+        {
+          "epoch": 5,
+          "presentations": 51840,
+          "steps": 810,
+          "train_preupdate_accuracy": 0.08584104938271606,
+          "train_preupdate_loss": 2.4837581228326866
+        },
+        {
+          "epoch": 6,
+          "presentations": 62208,
+          "steps": 972,
+          "train_preupdate_accuracy": 0.09297839506172839,
+          "train_preupdate_loss": 2.4809167738314026
+        },
+        {
+          "epoch": 7,
+          "presentations": 72576,
+          "steps": 1134,
+          "train_preupdate_accuracy": 0.10513117283950617,
+          "train_preupdate_loss": 2.4775472025812406
+        },
+        {
+          "dev": {
+            "by_geometry": {
+              "g0": {
+                "accuracy": 0.06510416666666667,
+                "correct": 25,
+                "n": 384
+              },
+              "g1": {
+                "accuracy": 0.07552083333333333,
+                "correct": 29,
+                "n": 384
+              },
+              "h0": {
+                "accuracy": 0.057291666666666664,
+                "correct": 22,
+                "n": 384
+              },
+              "h1": {
+                "accuracy": 0.0625,
+                "correct": 24,
+                "n": 384
+              }
+            },
+            "by_stratum": {
+              "known_layout": {
+                "accuracy": 0.0703125,
+                "correct": 54,
+                "n": 768
+              },
+              "new_layout": {
+                "accuracy": 0.059895833333333336,
+                "correct": 46,
+                "n": 768
+              },
+              "six_demos": {
+                "accuracy": 0.059895833333333336,
+                "correct": 46,
+                "n": 768
+              },
+              "three_demos": {
+                "accuracy": 0.0703125,
+                "correct": 54,
+                "n": 768
+              }
+            },
+            "global_mastery_certified": false,
+            "never_used_public_reserved": true,
+            "optimizer_steps_executed_by_this_function": 0,
+            "source": "MENTRA_V2_STAGE_A_DEV_PREFLIGHT_ONLY",
+            "status": "DEVELOPMENT_ONLY_NOT_CONFIRMATORY",
+            "total": {
+              "accuracy": 0.06510416666666667,
+              "correct": 100,
+              "n": 1536
+            }
+          },
+          "epoch": 8,
+          "presentations": 82944,
+          "steps": 1296,
+          "train_preupdate_accuracy": 0.10387731481481481,
+          "train_preupdate_loss": 2.4739437971586065
+        }
+      ],
+      "seed": 5203,
+      "training_time_including_dev_s": 5.528
+    }
+  ],
+  "scope": "OWNER_APPROVED_EXPLORATORY_STAGE_A_ONLY",
+  "seeds": [
+    5201,
+    5202,
+    5203
+  ],
+  "source_data_rows": 10368,
+  "study": "MENTRA_STAGE_A_2026_11_09_OWNER_APPROVED_EXPLORATORY_V1",
+  "terminal_rows_evaluated": 0,
+  "torch_version": "2.10.0+cpu",
+  "total_dev_predictions": 36864,
+  "total_optimizer_presentations": 497664,
+  "total_optimizer_steps_executed": 7776
+}

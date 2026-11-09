@@ -143,6 +143,7 @@ def audit() -> dict:
     last_demo_copy_correct = {}
     distinct_prompt_hashes = {}
     duplicate_prompts = {}
+    prompts_by_phase = {}
     for phase, pairs in (("train", split.train), ("selection", split.selection)):
         count, solved, copy_correct = 0, 0, 0
         prompt_targets = {}
@@ -160,6 +161,7 @@ def audit() -> dict:
                     prompt_targets[row["prompt"]] = row["target"]
                     count += 1
         nrows[phase], oracle_correct[phase] = count, solved
+        prompts_by_phase[phase] = frozenset(prompt_targets)
         duplicate_prompts[phase] = count - len(prompt_targets)
         if duplicate_prompts[phase]:
             raise AssertionError("DUPLICATE_QUERY_REPLICAS_OR_PROMPTS")
@@ -169,6 +171,8 @@ def audit() -> dict:
         raise AssertionError("EXPECTED_AFFINE_ROW_COUNTS")
     if oracle_correct != nrows:
         raise AssertionError("SYMBOLIC_ALGEBRA_ORACLE_FAILURE")
+    if prompts_by_phase["train"] & prompts_by_phase["selection"]:
+        raise AssertionError("EXACT_PROMPT_OVERLAP_ACROSS_PHASES")
     # Rule-family holdout is independent of the query pair: same raw inputs
     # can occur in training for other rules, but no withheld (u,v,c) rule does.
     source_five_shapes = set(ORIGINAL_FAMILY_COEFFICIENT_PAIRS)
@@ -190,6 +194,8 @@ def audit() -> dict:
         "selection_distinct_rules_with_constant_offsets": len(split.selection) * MODULUS,
         "rows": nrows,
         "duplicate_prompts": duplicate_prompts,
+        "cross_phase_exact_prompt_overlap": 0,
+        "known_original_five_rule_library_selection_coverage": 0,
         "symbolic_basis_oracle_correct": oracle_correct,
         "last_demo_copy_correct": last_demo_copy_correct,
         "example_prompt_positions": 21,

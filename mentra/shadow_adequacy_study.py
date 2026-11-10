@@ -186,6 +186,5 @@ def main():
                       'known_label_presentations':result['known_label_presentations']},
                      sort_keys=True), flush=True)
 
-
 if __name__ == '__main__':
     main()

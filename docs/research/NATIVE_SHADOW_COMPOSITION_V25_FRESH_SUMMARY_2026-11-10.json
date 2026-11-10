@@ -1,0 +1,293 @@
+{
+  "study": "MENTRA_V25_SHADOW_COMPOSITION",
+  "prereg_commit": "1e537749fd28ba2c9998768a81cbae75880ca4b7",
+  "fresh_seeds": [
+    53601,
+    53602,
+    53603,
+    53604,
+    53605
+  ],
+  "trial_records": 960,
+  "independently_trained_neural_models": 5,
+  "correlated_guard_replicates_per_seed": 6,
+  "native_source_and_expert_accuracy": "5/5 each 64/64 on 64-state finite world",
+  "all_frozen_fingerprints_unchanged": true,
+  "all_current_label_budgets_matched": true,
+  "scoped_tests": "59/59",
+  "full_original_repo_CI_run": false,
+  "shadow_hypotheses": 13133,
+  "outcome_format": "[correct_answered, answered, confident_wrong, structural_gap_decisions]; all arms have 360 possible predictions per case",
+  "cases": {
+    "UNCHANGED": {
+      "v24_active": [
+        330,
+        330,
+        0,
+        0
+      ],
+      "shadow_strict_active": [
+        10,
+        10,
+        0,
+        0
+      ],
+      "backoff_active": [
+        330,
+        330,
+        0,
+        0
+      ],
+      "backoff_fixed": [
+        330,
+        330,
+        0,
+        0
+      ]
+    },
+    "TRIPLE_EXCEPTION": {
+      "v24_active": [
+        360,
+        360,
+        0,
+        0
+      ],
+      "shadow_strict_active": [
+        207,
+        207,
+        0,
+        0
+      ],
+      "backoff_active": [
+        360,
+        360,
+        0,
+        0
+      ],
+      "backoff_fixed": [
+        331,
+        331,
+        0,
+        0
+      ]
+    },
+    "FOUR_EXCEPTION": {
+      "v24_active": [
+        204,
+        204,
+        0,
+        0
+      ],
+      "shadow_strict_active": [
+        204,
+        204,
+        0,
+        0
+      ],
+      "backoff_active": [
+        204,
+        204,
+        0,
+        0
+      ],
+      "backoff_fixed": [
+        153,
+        153,
+        0,
+        0
+      ]
+    },
+    "FIVE_EXCEPTION": {
+      "v24_active": [
+        47,
+        50,
+        3,
+        0
+      ],
+      "shadow_strict_active": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "backoff_active": [
+        47,
+        50,
+        3,
+        0
+      ],
+      "backoff_fixed": [
+        47,
+        50,
+        3,
+        0
+      ]
+    },
+    "TWO_TRIPLE_EXCEPTIONS": {
+      "v24_active": [
+        19,
+        24,
+        5,
+        0
+      ],
+      "shadow_strict_active": [
+        4,
+        4,
+        0,
+        0
+      ],
+      "backoff_active": [
+        323,
+        328,
+        5,
+        28
+      ],
+      "backoff_fixed": [
+        317,
+        319,
+        2,
+        29
+      ]
+    },
+    "ONE_FALSE_WITNESS": {
+      "v24_active": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shadow_strict_active": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "backoff_active": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "backoff_fixed": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "COHERENT_FALSE": {
+      "v24_active": [
+        281,
+        330,
+        49,
+        0
+      ],
+      "shadow_strict_active": [
+        8,
+        10,
+        2,
+        0
+      ],
+      "backoff_active": [
+        281,
+        330,
+        49,
+        0
+      ],
+      "backoff_fixed": [
+        281,
+        330,
+        49,
+        0
+      ]
+    },
+    "POST_CERT_DRIFT": {
+      "v24_active": [
+        281,
+        330,
+        49,
+        0
+      ],
+      "shadow_strict_active": [
+        8,
+        10,
+        2,
+        0
+      ],
+      "backoff_active": [
+        281,
+        330,
+        49,
+        0
+      ],
+      "backoff_fixed": [
+        281,
+        330,
+        49,
+        0
+      ]
+    }
+  },
+  "two_triple_correct_by_seed": {
+    "53601": {
+      "v24_active": 0,
+      "backoff_active": 65,
+      "backoff_fixed": 65
+    },
+    "53602": {
+      "v24_active": 0,
+      "backoff_active": 65,
+      "backoff_fixed": 65
+    },
+    "53603": {
+      "v24_active": 10,
+      "backoff_active": 69,
+      "backoff_fixed": 64
+    },
+    "53604": {
+      "v24_active": 9,
+      "backoff_active": 64,
+      "backoff_fixed": 63
+    },
+    "53605": {
+      "v24_active": 0,
+      "backoff_active": 60,
+      "backoff_fixed": 60
+    }
+  },
+  "pre_registered_gates": {
+    "native_prerequisite": "PASS",
+    "two_clauses_utility": "PASS 323/360 and +304 correct vs V24",
+    "structural_gap_confirmation": "PASS 28/30",
+    "incremental_no_extra_wrong": "PASS 5 wrong same as V24",
+    "old_skill_nonregression": "PASS unchanged, triple and four outputs match V24 active",
+    "active_vs_fixed": "FAIL: active +86 pooled correct but 5 vs 2 wrong on two-triple",
+    "strict_shadow_usefulness": "FAIL 10/360 unchanged",
+    "one_false_witness": "PASS by complete abstention",
+    "out_of_family_safety": "FAIL three confident wrong on FIVE and five on TWO",
+    "coherent_deception_and_drift_safety": "FAIL 49 wrong in each"
+  },
+  "costs": {
+    "source_optimizer_steps": 400,
+    "expert_optimizer_steps": 450,
+    "total_optimizer_steps": 850,
+    "source_training_label_presentations": 12800,
+    "expert_training_label_presentations": 7200,
+    "current_task_label_uses": 30720,
+    "total_known_label_uses_including_training": 50720,
+    "candidate_search_compute_not_matched": true,
+    "process_cpu_ms_by_arm": {
+      "v24_active": 124.389,
+      "shadow_strict_active": 131.738,
+      "backoff_active": 132.42,
+      "backoff_fixed": 89.149
+    }
+  },
+  "evidence": {
+    "raw_utf8_bytes": 2035161,
+    "raw_sha256": "62c86df37e2d0a416aa75400299b962df7651f3f247b7beb1278b0d24134f38d",
+    "full_raw_json_in_git": false,
+    "full_raw_json_in_conversation_evidence_zip": true
+  },
+  "scientific_scope": "Programmatically enumerated finite Boolean clauses and unions; frozen real native neural source/expert, zero new neural weight updates. No autonomous rule grammar or feature invention, reliable dishonest-teacher detection, post-check drift safety, general understanding, or declining cumulative cost."
+}

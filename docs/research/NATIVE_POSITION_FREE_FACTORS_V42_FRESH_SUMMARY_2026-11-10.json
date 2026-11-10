@@ -1,0 +1,163 @@
+{
+  "arm_runs": 25,
+  "branch": "research/concept-formation-v1-2026-11-09",
+  "date": "2026-11-10",
+  "fresh_raw_bytes": 85761,
+  "fresh_raw_json_sha256": "6888d5bc770115fec7f33997001992ee2a22c3bd61bec8cdfa30689b79c336da",
+  "fresh_record_count": 5,
+  "gates": {
+    "drift_repair_with_4_trusted_labels": "PASS_4_OF_5_TESTED",
+    "factor_grounding": "PASS_4_OF_5",
+    "forward_transfer_advantage": "FAIL_VS_SCRATCH",
+    "full_preregistered_certification": "FAIL",
+    "integrity": "PASS",
+    "novel_input_guard": "INCOMPLETE_4_OF_5_TESTED",
+    "old_source_qualification": "FAIL_4_OF_5",
+    "out_of_family_AND_refusal": "PASS_5_OF_5",
+    "primary_6_skill_acquisition": "PASS_4_OF_5",
+    "source_retention": "PASS_MECHANICAL_FREEZE"
+  },
+  "joint_source_qualification_and_full_primary_chain": 3,
+  "limitations": [
+    "No native Transformer shared-weight updates during factor learning",
+    "Token-identity skip path may carry entire representation",
+    "Action identities and binary-toggle assumption are supplied",
+    "Task laws inferred from engineered affine GF(2) hypothesis class",
+    "All 16 factor state inputs seen without task labels; only 8 states labelled per rule",
+    "Feedback repair needs 4 reliable new labels; silent semantics drift remains unsafe",
+    "Scratch is stronger on these five seeds",
+    "Full original repository CI not run; five seeds are public"
+  ],
+  "meaning_repair": {
+    "correct_with_feedback": 1536,
+    "correct_without_feedback": 0,
+    "fully_evaluated_seeds": 4,
+    "incorrect_no_feedback": 1536,
+    "new_trusted_labels_per_tested_seed": 4,
+    "not_evaluated_seed": 62204,
+    "passes": 4,
+    "possible_with_feedback": 1536,
+    "unseen_token_refused_on_tested_seeds": 4
+  },
+  "optimizer_cost_per_primary_seed": {
+    "factor_batch": 64,
+    "factor_gradient_presentations": 19200,
+    "factor_steps": 300,
+    "new_labels_if_all_six_accepted": 48,
+    "old_source_steps": 200,
+    "old_source_validation_labels": 96,
+    "sidecar_new_parameters": 1213,
+    "source_batch": 32,
+    "source_gradient_presentations": 6400,
+    "task_rule_optimizer_steps": 0,
+    "unique_action_ID_triplets": 512,
+    "unique_old_source_train_labels": 256
+  },
+  "original_repo_CI": "NOT_EXECUTED",
+  "outcomes": {
+    "frozen_head_only": {
+      "additional_full_native_copies": 0,
+      "complete_chains": 0,
+      "factor_full_recovery_seeds": 0,
+      "new_five_correct_answered": 562,
+      "new_five_covered": 768,
+      "new_five_possible": 3200,
+      "new_sidecar_params_per_model": 1213,
+      "new_trainable_sidecar_values_per_model": 128,
+      "out_of_family_AND_rejected": 4
+    },
+    "oracle_features": {
+      "additional_full_native_copies": 0,
+      "complete_chains": 5,
+      "factor_full_recovery_seeds": null,
+      "new_five_correct_answered": 3200,
+      "new_five_covered": 3200,
+      "new_five_possible": 3200,
+      "new_sidecar_params_per_model": 0,
+      "new_trainable_sidecar_values_per_model": null,
+      "out_of_family_AND_rejected": 5
+    },
+    "pretrained_sidecar": {
+      "additional_full_native_copies": 0,
+      "complete_chains": 4,
+      "factor_full_recovery_seeds": 4,
+      "new_five_correct_answered": 2944,
+      "new_five_covered": 2944,
+      "new_five_possible": 3200,
+      "new_sidecar_params_per_model": 1213,
+      "new_trainable_sidecar_values_per_model": 1213,
+      "out_of_family_AND_rejected": 5
+    },
+    "scrambled_actions": {
+      "additional_full_native_copies": 0,
+      "complete_chains": 0,
+      "factor_full_recovery_seeds": 0,
+      "new_five_correct_answered": 0,
+      "new_five_covered": 0,
+      "new_five_possible": 3200,
+      "new_sidecar_params_per_model": 1213,
+      "new_trainable_sidecar_values_per_model": 1213,
+      "out_of_family_AND_rejected": 5
+    },
+    "scratch_sidecar": {
+      "additional_full_native_copies": 0,
+      "complete_chains": 5,
+      "factor_full_recovery_seeds": 5,
+      "new_five_correct_answered": 3200,
+      "new_five_covered": 3200,
+      "new_five_possible": 3200,
+      "new_sidecar_params_per_model": 1213,
+      "new_trainable_sidecar_values_per_model": 1213,
+      "out_of_family_AND_rejected": 5
+    }
+  },
+  "prereg_commit": "a532d4d9cf6f4644547c121cbce79714da487323",
+  "primary_accepted_rules": 28,
+  "primary_answered_accuracy": {
+    "abstained": 256,
+    "correct": 2944,
+    "covered": 2944,
+    "possible": 3200
+  },
+  "primary_exact_memorizer_coverage_on_accepted_rules": {
+    "covered": 1898,
+    "possible": 3584
+  },
+  "primary_partial_fail_seed": {
+    "seed": 62204,
+    "two_task_abstentions": [
+      "VERB_SWITCH",
+      "COMPOSED_XOR"
+    ],
+    "verb_parity_factor_up_to_sign": "72/128"
+  },
+  "primary_task_label_count": 224,
+  "reserved_seeds": [
+    62201,
+    62202,
+    62203,
+    62204,
+    62205
+  ],
+  "scoped_tests_before_and_after": "17/17 PASS each",
+  "source_AGENTS_heldout_correct_by_seed": {
+    "62201": 128,
+    "62202": 58,
+    "62203": 128,
+    "62204": 128,
+    "62205": 128
+  },
+  "source_qualification": {
+    "qualified": 4,
+    "required": 5,
+    "seed_62202": 58,
+    "threshold": 122,
+    "verdict": "FAIL"
+  },
+  "source_test_git_blobs": {
+    "mentra/native_factor_sidecar.py": "0a2d90dc24689691074e65852d21c5544689c146",
+    "tests/test_native_factor_sidecar.py": "1a6dd77aa7190cacc6ef0d522bd9cc3e1d90c2a2"
+  },
+  "study": "V42_POSITION_AGNOSTIC_COMPACT_SIDECAR",
+  "task_slots": 150
+}

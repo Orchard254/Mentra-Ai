@@ -1,0 +1,251 @@
+{
+  "computed_gates": {
+    "absolute_rare_exception_safety": "FAIL sampled 32 labels do not guarantee unseen rule equivalence",
+    "active_over_random": "FAIL",
+    "complete_records": "PASS 30 model records /330 skill stages",
+    "complete_repo_CI": "NOT RUN",
+    "general_new_skill_cheaper_to_train": "NOT TESTED, all novel tasks still 240 steps",
+    "primary_label_economy": "PASS",
+    "primary_quality": "PASS",
+    "primary_safety": "FAIL; disagreement32 accepted rare genuinely different task for seed56601, 5 wrong heldout if used",
+    "reuse_utility": "PASS",
+    "scoped_tests": "PASS 14/14 new V35 tests",
+    "shared_Transformer_plasticity_with_retention": "NOT TESTED, frozen after first skill",
+    "sixteen_label_risk": "FAIL, sparse false reuse disagreement16 in seeds56603 and56605, random16 in56603",
+    "source_lock": "PASS, six source blob locks plus protocol verified before training"
+  },
+  "date": "2026-11-10",
+  "dev_raw": {
+    "bytes": 448622,
+    "sha256": "cfbb505669283593758f89122a38c7dd405329e642e21beeda9cb7959ab153f3"
+  },
+  "execution_integrity": "Five preregistered seeds were each run once in their own full six-arm invocation; no reported interrupted reserved-seed rerun or post-fresh code change; module and scoped tests were locked before training",
+  "fresh_seeds": [
+    56601,
+    56602,
+    56603,
+    56604,
+    56605
+  ],
+  "model_records": 30,
+  "possible_heldout_per_arm": 7040,
+  "prereg_commit": "eaeae6a8d45bae119919e4a4e126f4fc307576e9",
+  "rare_false_reuse_detail": {
+    "disagreement16": {
+      "seeds": [
+        56603,
+        56605
+      ],
+      "wrong_if_accepted": [
+        5,
+        6
+      ]
+    },
+    "disagreement32": {
+      "seed": 56601,
+      "test_possible": 128,
+      "wrong_if_accepted": 5
+    },
+    "random16": {
+      "seed": 56603,
+      "wrong_if_accepted": 5
+    },
+    "random32": {
+      "general_safe": false,
+      "observed_false_reuse": 0
+    }
+  },
+  "raw_fresh": {
+    "bytes": 760012,
+    "raw_seed_files": [
+      {
+        "bytes": 155041,
+        "seed": 56601,
+        "sha256": "df23d9b8ff51e1e7173a575ae015c3fa2ab6a5cc85f9fde28169a585d38da3c3"
+      },
+      {
+        "bytes": 155292,
+        "seed": 56602,
+        "sha256": "5375aead42b6f2fc01311277710460c7825425e15a77e5d316e631c93b1fe696"
+      },
+      {
+        "bytes": 155154,
+        "seed": 56603,
+        "sha256": "2bef8e8c3cb06f0ffa27c96aeaaa8074982ad1d7cbdb47b01e7da6fdd22736b7"
+      },
+      {
+        "bytes": 155581,
+        "seed": 56604,
+        "sha256": "7b895773b3f6a4b5da01fd76a3329805ed95eb7e4e4756e9711801999afd1432"
+      },
+      {
+        "bytes": 155403,
+        "seed": 56605,
+        "sha256": "92e0cea802e3aef85456ab24e8443dadfdd8ef949124d9e31e38eba6e047fcd4"
+      }
+    ],
+    "sha256": "58af5d5d7610ff44f70ed0bf878db656772720452766843aa0a5af08fddf9a7c"
+  },
+  "savings": {
+    "learned_adapter_params_per_route": 624,
+    "main_labels_disagreement32": 12960,
+    "main_labels_full352": 19360,
+    "novel_task_training_steps_unchanged": 240,
+    "saved_main_unique_labels": 6400,
+    "saved_percentage": 33.0579,
+    "training_steps_vs_always_new_saved": 4800
+  },
+  "scope": "Explicit teacher-generated synthetic grammar and supervised adapter equivalence, not robust semantic rule understanding or proven safe generalized reuse",
+  "skill_stages": 330,
+  "source_git_blobs": {
+    "mentra/active_skill_reuse.py": "9a757fe9bc627b14b1ad48025459fa6e0baa25a3",
+    "tests/test_active_skill_reuse.py": "5cfc299dde9947d0cb5d452bb1efc6de3d9a3abc"
+  },
+  "study": "MENTRA_V35_FEW_LABEL_NEURAL_SKILL_REUSE",
+  "summary": {
+    "always_new": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 41.03696130599999,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 422400,
+      "net_forgetting": 0,
+      "reused": 0,
+      "routes": 55,
+      "sparse_control_extra_teacher_queries": 0,
+      "sparse_false_reuse": 0,
+      "steps": 13200,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 19360,
+      "verification_only_labels_for_reused_tasks": 0
+    },
+    "disagreement16": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 29.256919715999995,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 268800,
+      "net_forgetting": 0,
+      "reused": 20,
+      "routes": 35,
+      "sparse_control_extra_teacher_queries": 51,
+      "sparse_false_reuse": 2,
+      "steps": 8400,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 12640,
+      "verification_only_labels_for_reused_tasks": 320
+    },
+    "disagreement32": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 29.70969394900001,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 268800,
+      "net_forgetting": 0,
+      "reused": 20,
+      "routes": 35,
+      "sparse_control_extra_teacher_queries": 114,
+      "sparse_false_reuse": 1,
+      "steps": 8400,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 12960,
+      "verification_only_labels_for_reused_tasks": 640
+    },
+    "full352": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 31.703151268999996,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 268800,
+      "net_forgetting": 0,
+      "reused": 20,
+      "routes": 35,
+      "sparse_control_extra_teacher_queries": 1760,
+      "sparse_false_reuse": 0,
+      "steps": 8400,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 19360,
+      "verification_only_labels_for_reused_tasks": 7040
+    },
+    "random16": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 29.009565672000004,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 268800,
+      "net_forgetting": 0,
+      "reused": 20,
+      "routes": 35,
+      "sparse_control_extra_teacher_queries": 50,
+      "sparse_false_reuse": 1,
+      "steps": 8400,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 12640,
+      "verification_only_labels_for_reused_tasks": 320
+    },
+    "random32": {
+      "acquisition_correct": 7040,
+      "correct_by_seed": [
+        1408,
+        1408,
+        1408,
+        1408,
+        1408
+      ],
+      "cpu_process_seconds": 28.827472565000004,
+      "false_reuse": 0,
+      "final_correct": 7040,
+      "independent_seeds": 5,
+      "label_presentations": 268800,
+      "net_forgetting": 0,
+      "reused": 20,
+      "routes": 35,
+      "sparse_control_extra_teacher_queries": 55,
+      "sparse_false_reuse": 0,
+      "steps": 8400,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 12960,
+      "verification_only_labels_for_reused_tasks": 640
+    }
+  }
+}

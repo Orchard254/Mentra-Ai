@@ -208,8 +208,7 @@ def main():
     a=p.parse_args()
     data=study(DEV_SEEDS if a.phase=='dev' else FRESH_SEEDS,a.source_steps,a.factor_steps)
     dest=Path(a.output);dest.parent.mkdir(parents=True,exist_ok=True)
-    dest.write_text(json.dumps(data,sort_keys=True,indent=2)+'
-')
+    dest.write_text(json.dumps(data,sort_keys=True,indent=2)+'\n')
     print(json.dumps({'seeds':data['seeds'],'source_qualified':data['source_qualified'],
                       'summary':data['summary']},sort_keys=True))
 if __name__=='__main__':main()

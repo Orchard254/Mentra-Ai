@@ -1,0 +1,809 @@
+{
+  "arms": {
+    "all40": {
+      "acquisition_correct": 381,
+      "final_correct": 375,
+      "forgotten": 6,
+      "importance_cpu_sec": 0.4550984310000219,
+      "per_seed": [
+        {
+          "acquisition_correct": 74,
+          "by_skill_acquisition": [
+            16,
+            16,
+            15,
+            11,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            15,
+            11,
+            16
+          ],
+          "final_correct": 74,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54801
+        },
+        {
+          "acquisition_correct": 73,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            9,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            9,
+            16
+          ],
+          "final_correct": 73,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54802
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            13,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            10,
+            16
+          ],
+          "final_correct": 74,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            3,
+            0
+          ],
+          "seed": 54803
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            14,
+            16,
+            14,
+            15,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54804
+        },
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            15,
+            16
+          ],
+          "final_correct": 79,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "seed": 54805
+        }
+      ],
+      "retention_cells_le_one": 23,
+      "shared_updates_all_later_stages": true,
+      "total_process_cpu_seconds": 6.332114251000024,
+      "training_cpu_sec": 5.877015820000002
+    },
+    "confident8": {
+      "acquisition_correct": 392,
+      "final_correct": 376,
+      "forgotten": 16,
+      "importance_cpu_sec": 0.09459722900000767,
+      "per_seed": [
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            14,
+            15,
+            14,
+            12,
+            16
+          ],
+          "final_correct": 71,
+          "loss_per_skill": [
+            2,
+            1,
+            2,
+            4,
+            0
+          ],
+          "seed": 54801
+        },
+        {
+          "acquisition_correct": 75,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            11,
+            16
+          ],
+          "by_skill_final": [
+            15,
+            16,
+            14,
+            12,
+            16
+          ],
+          "final_correct": 73,
+          "loss_per_skill": [
+            1,
+            0,
+            2,
+            -1,
+            0
+          ],
+          "seed": 54802
+        },
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "final_correct": 80,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54803
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            13,
+            16,
+            13,
+            15,
+            16
+          ],
+          "final_correct": 73,
+          "loss_per_skill": [
+            3,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seed": 54804
+        },
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            15,
+            16
+          ],
+          "final_correct": 79,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          "seed": 54805
+        }
+      ],
+      "retention_cells_le_one": 20,
+      "shared_updates_all_later_stages": true,
+      "total_process_cpu_seconds": 6.212458594999998,
+      "training_cpu_sec": 6.117861365999991
+    },
+    "diverse8": {
+      "acquisition_correct": 383,
+      "final_correct": 380,
+      "forgotten": 3,
+      "importance_cpu_sec": 0.09794595399999029,
+      "per_seed": [
+        {
+          "acquisition_correct": 75,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            11,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            15,
+            11,
+            16
+          ],
+          "final_correct": 74,
+          "loss_per_skill": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seed": 54801
+        },
+        {
+          "acquisition_correct": 74,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            10,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            15,
+            10,
+            16
+          ],
+          "final_correct": 73,
+          "loss_per_skill": [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          "seed": 54802
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            13,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            14,
+            16
+          ],
+          "final_correct": 78,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            -1,
+            0
+          ],
+          "seed": 54803
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            14,
+            16,
+            14,
+            15,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            2,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54804
+        },
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "final_correct": 80,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54805
+        }
+      ],
+      "retention_cells_le_one": 24,
+      "shared_updates_all_later_stages": true,
+      "total_process_cpu_seconds": 6.1616801719999845,
+      "training_cpu_sec": 6.063734217999994
+    },
+    "first8": {
+      "acquisition_correct": 388,
+      "final_correct": 378,
+      "forgotten": 10,
+      "importance_cpu_sec": 0.10136158899999925,
+      "per_seed": [
+        {
+          "acquisition_correct": 79,
+          "by_skill_acquisition": [
+            16,
+            16,
+            15,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            14,
+            13,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            0,
+            0,
+            1,
+            3,
+            0
+          ],
+          "seed": 54801
+        },
+        {
+          "acquisition_correct": 75,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            11,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            11,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54802
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            13,
+            16
+          ],
+          "by_skill_final": [
+            14,
+            16,
+            15,
+            14,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            2,
+            0,
+            1,
+            -1,
+            0
+          ],
+          "seed": 54803
+        },
+        {
+          "acquisition_correct": 78,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            13,
+            16,
+            15,
+            14,
+            16
+          ],
+          "final_correct": 74,
+          "loss_per_skill": [
+            3,
+            0,
+            -1,
+            2,
+            0
+          ],
+          "seed": 54804
+        },
+        {
+          "acquisition_correct": 79,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            15,
+            16
+          ],
+          "final_correct": 79,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54805
+        }
+      ],
+      "retention_cells_le_one": 21,
+      "shared_updates_all_later_stages": true,
+      "total_process_cpu_seconds": 6.100837570999996,
+      "training_cpu_sec": 5.999475981999996
+    },
+    "uncertain8": {
+      "acquisition_correct": 381,
+      "final_correct": 366,
+      "forgotten": 15,
+      "importance_cpu_sec": 0.10687913199999999,
+      "per_seed": [
+        {
+          "acquisition_correct": 68,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            6,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            14,
+            6,
+            16
+          ],
+          "final_correct": 68,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54801
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            13,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            16,
+            13,
+            16
+          ],
+          "final_correct": 77,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "seed": 54802
+        },
+        {
+          "acquisition_correct": 79,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            14,
+            16,
+            16,
+            9,
+            16
+          ],
+          "final_correct": 71,
+          "loss_per_skill": [
+            2,
+            0,
+            0,
+            6,
+            0
+          ],
+          "seed": 54803
+        },
+        {
+          "acquisition_correct": 77,
+          "by_skill_acquisition": [
+            16,
+            16,
+            14,
+            15,
+            16
+          ],
+          "by_skill_final": [
+            16,
+            16,
+            14,
+            13,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            0,
+            0,
+            0,
+            2,
+            0
+          ],
+          "seed": 54804
+        },
+        {
+          "acquisition_correct": 80,
+          "by_skill_acquisition": [
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "by_skill_final": [
+            12,
+            16,
+            16,
+            15,
+            16
+          ],
+          "final_correct": 75,
+          "loss_per_skill": [
+            4,
+            0,
+            0,
+            1,
+            0
+          ],
+          "seed": 54805
+        }
+      ],
+      "retention_cells_le_one": 21,
+      "shared_updates_all_later_stages": true,
+      "total_process_cpu_seconds": 6.0689798210000045,
+      "training_cpu_sec": 5.962100689000005
+    }
+  },
+  "cpu_ratios": {
+    "all40_to_first8": 1.0379090046749302,
+    "diverse8_to_first8": 1.009972827548991
+  },
+  "full_original_repo_ci": false,
+  "gates": {
+    "all40_strict_retention": {
+      "detail": "acquisition 381/400, net lost 6, protected cells 23/25",
+      "pass": true
+    },
+    "cpu_efficiency": {
+      "detail": "all40/first8 CPU 1.0379x, diverse8/first8 1.0100x",
+      "pass": true
+    },
+    "diverse8_equal_gradient_advantage": {
+      "detail": "diverse8 380 vs first8 378, +2, lost 3 vs 10, paired wins 3/5",
+      "pass": false
+    },
+    "native_prerequisite": {
+      "detail": "5/5 64/64 native sources frozen, old readouts unchanged, no old target labels replayed",
+      "pass": true
+    },
+    "original_repository_full_ci": {
+      "detail": "NOT RUN: 34/34 scoped tests only",
+      "pass": false
+    },
+    "primary_all40_advantage": {
+      "detail": "all40 375 vs first8 378, gain -3, net loss 6 vs 10, paired wins 1/5",
+      "pass": false
+    },
+    "reduced_marginal_skill_cost": {
+      "detail": "NOT ESTABLISHED: 220 optimization steps fixed for each skill",
+      "pass": false
+    },
+    "shared_plasticity_and_capacity": {
+      "detail": "all five arms update shared torso in all later stages, frozen prior readouts, 1354 parameters +2048 floats protection",
+      "pass": true
+    }
+  },
+  "known_costs": {
+    "all_study_label_presentations": 452800,
+    "all_study_steps": 27900,
+    "head_optimizer_steps": 27500,
+    "source_training_label_presentations": 12800,
+    "source_training_steps": 400,
+    "target_label_presentations": 440000
+  },
+  "limitations": [
+    "Five hand-defined six-bit tasks with explicit task route.",
+    "Pretrained native Transformer and entire 64-state feature bank frozen.",
+    "Importance selected from current-task training inputs only, no old targets replayed.",
+    "Uniform supervised training steps and parameters, different Jacobian computation cost."
+  ],
+  "phase": "prospective fresh",
+  "prereg_commit": "349ced0633612f31fd77fe9c4c1c98a91369ba92",
+  "raw": {
+    "bytes": 187212,
+    "sha256": "005f56e37b733050b59e7fdef5fe3bc26dddc0b088f4f475f266f7f30664c788"
+  },
+  "scoped_tests": "34/34 passed",
+  "source_seeds": [
+    54801,
+    54802,
+    54803,
+    54804,
+    54805
+  ],
+  "sources": [
+    [
+      54801,
+      64,
+      true
+    ],
+    [
+      54802,
+      64,
+      true
+    ],
+    [
+      54803,
+      64,
+      true
+    ],
+    [
+      54804,
+      64,
+      true
+    ],
+    [
+      54805,
+      64,
+      true
+    ]
+  ],
+  "study": "MENTRA_V30_NEURAL_IMPORTANCE_SAMPLE_SELECTION"
+}

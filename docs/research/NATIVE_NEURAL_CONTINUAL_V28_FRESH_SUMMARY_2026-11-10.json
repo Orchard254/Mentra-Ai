@@ -1,0 +1,514 @@
+{
+  "costs": {
+    "native_source_optimizer_steps_total": 400,
+    "note": "source trained once per seed and reused across arms; validation checks omitted",
+    "source_training_presentations": 12800,
+    "task_head_optimizer_steps_all_7_arms": 38500,
+    "task_label_presentations_all_7_arms": 616000,
+    "total_known_label_presentations_across_7_arms_plus_sources": 628800,
+    "total_optimizer_steps_across_all_7_arms_and_shared_sources": 38900
+  },
+  "cpu_ratio_consolidated_over_naive_routed": 1.2708734849561485,
+  "gates": {
+    "cpu_efficiency": {
+      "detail": "consolidated/naive routed process CPU training ratio 1.2709x",
+      "pass": true
+    },
+    "declining_marginal_learning_cost": {
+      "detail": "NOT ESTABLISHED: 220 steps per skill fixed by design",
+      "pass": false
+    },
+    "full_original_repository_CI": {
+      "detail": "NOT RUN: locally scoped 20/20 tests only",
+      "pass": false
+    },
+    "native_source_prerequisite": {
+      "detail": "5 of 5 source models 64/64 and frozen",
+      "pass": true
+    },
+    "new_skill_acquisition": {
+      "detail": "387/400 acquisition; all 5 seeds >=70/80",
+      "pass": true
+    },
+    "old_skill_retention": {
+      "detail": "23/25 skill cells drop <=1; net forgotten 11 vs cap 8; FAIL",
+      "pass": false
+    },
+    "persistent_capacity": {
+      "detail": "1,354 model + 2,048 additional floats=3,402 vs 6,250 independent parameters",
+      "pass": true
+    },
+    "primary_final_retention_utility": {
+      "detail": "376/400; +83 vs naive; +23 vs frozen",
+      "pass": true
+    },
+    "shared_plasticity": {
+      "detail": "5/5 shared torso updated at every later skill; 5/5 frozen controls did not; all readouts stable",
+      "pass": true
+    }
+  },
+  "limitations": [
+    "Five hand-defined six-bit teacher classification tasks, explicit supervised task routing.",
+    "Native MentraLM source pretrained then frozen; only a smaller shared neural head/torso updates across later tasks.",
+    "Online consolidation stores old-task output-Jacobian importance and parameter anchors; old labeled rows are not replayed.",
+    "Small task-specific readouts are frozen when completed; this creates a capacity/memory overhead.",
+    "Full 64-state feature bank computed from frozen source (unlabeled future coordinates).",
+    "Raw input coordinates overlap across tasks; old task labels never re-used during new-task gradient updates.",
+    "Validation and test checks are evaluation-only; never used to select training step count during fresh runs.",
+    "Frozen-torso control has zero shared neural updates after first skill.",
+    "Sequential skill mastery, no-forgetting and decreasing learning costs are distinct gates.",
+    "Five independent neural source seeds, not 400 independent replications.",
+    "Explicit task routing and 5 task readouts add capacity; not constant-capacity architecture.",
+    "Old source model and its 64-state feature bank remain frozen.",
+    "Online importance memory is not old labeled-example replay, but is extra persistent information.",
+    "Development-chosen EWC strength cannot be retuned from these results."
+  ],
+  "native_source": [
+    {
+      "seed": 54401,
+      "source_correct_64": 64,
+      "source_presentations": 2560,
+      "source_steps": 80,
+      "source_unchanged": true
+    },
+    {
+      "seed": 54402,
+      "source_correct_64": 64,
+      "source_presentations": 2560,
+      "source_steps": 80,
+      "source_unchanged": true
+    },
+    {
+      "seed": 54403,
+      "source_correct_64": 64,
+      "source_presentations": 2560,
+      "source_steps": 80,
+      "source_unchanged": true
+    },
+    {
+      "seed": 54404,
+      "source_correct_64": 64,
+      "source_presentations": 2560,
+      "source_steps": 80,
+      "source_unchanged": true
+    },
+    {
+      "seed": 54405,
+      "source_correct_64": 64,
+      "source_presentations": 2560,
+      "source_steps": 80,
+      "source_unchanged": true
+    }
+  ],
+  "per_seed_multihead_consolidated": [
+    {
+      "acquisition_by_skill": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "all_old_readout_hashes_unchanged": true,
+      "drop_per_skill": [
+        4,
+        0,
+        0,
+        4,
+        0
+      ],
+      "final_by_skill": [
+        12,
+        16,
+        16,
+        12,
+        16
+      ],
+      "frozen_update_l2_stages_2_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 54401,
+      "shared_update_l2_stages_2_to_5": [
+        7.032464504241943,
+        4.342041492462158,
+        4.8178582191467285,
+        4.641520023345947
+      ],
+      "val_mastery_steps": [
+        60,
+        40,
+        20,
+        60,
+        20
+      ]
+    },
+    {
+      "acquisition_by_skill": [
+        15,
+        16,
+        16,
+        15,
+        16
+      ],
+      "all_old_readout_hashes_unchanged": true,
+      "drop_per_skill": [
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_by_skill": [
+        14,
+        16,
+        16,
+        15,
+        16
+      ],
+      "frozen_update_l2_stages_2_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 54402,
+      "shared_update_l2_stages_2_to_5": [
+        7.800118923187256,
+        3.5697290897369385,
+        5.671442031860352,
+        0.6713554859161377
+      ],
+      "val_mastery_steps": [
+        180,
+        60,
+        20,
+        130,
+        20
+      ]
+    },
+    {
+      "acquisition_by_skill": [
+        16,
+        15,
+        16,
+        9,
+        16
+      ],
+      "all_old_readout_hashes_unchanged": true,
+      "drop_per_skill": [
+        0,
+        1,
+        0,
+        -1,
+        0
+      ],
+      "final_by_skill": [
+        16,
+        14,
+        16,
+        10,
+        16
+      ],
+      "frozen_update_l2_stages_2_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 54403,
+      "shared_update_l2_stages_2_to_5": [
+        6.582828998565674,
+        4.085460662841797,
+        3.3847455978393555,
+        0.5783962607383728
+      ],
+      "val_mastery_steps": [
+        120,
+        40,
+        50,
+        null,
+        20
+      ]
+    },
+    {
+      "acquisition_by_skill": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "all_old_readout_hashes_unchanged": true,
+      "drop_per_skill": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "final_by_skill": [
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "frozen_update_l2_stages_2_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 54404,
+      "shared_update_l2_stages_2_to_5": [
+        7.83519983291626,
+        4.23862361907959,
+        6.402416229248047,
+        2.2196342945098877
+      ],
+      "val_mastery_steps": [
+        100,
+        70,
+        90,
+        120,
+        20
+      ]
+    },
+    {
+      "acquisition_by_skill": [
+        14,
+        16,
+        16,
+        15,
+        16
+      ],
+      "all_old_readout_hashes_unchanged": true,
+      "drop_per_skill": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "final_by_skill": [
+        13,
+        16,
+        15,
+        15,
+        16
+      ],
+      "frozen_update_l2_stages_2_to_5": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seed": 54405,
+      "shared_update_l2_stages_2_to_5": [
+        3.863525152206421,
+        2.290877342224121,
+        1.4165006875991821,
+        0.16228953003883362
+      ],
+      "val_mastery_steps": [
+        50,
+        50,
+        null,
+        150,
+        20
+      ]
+    }
+  ],
+  "phase": "fresh, preregistered",
+  "prereg_commit": "406f010376ac298d4568fbc5748b3678612ca266",
+  "raw_evidence": {
+    "bytes": 245810,
+    "sha256": "32f9abf8370f946b9e8c5f57f800a8f3029be01aea8a721f52e8f54cef965370"
+  },
+  "retained_skill_cells_le1": 23,
+  "retained_skill_cells_total": 25,
+  "seeds": [
+    54401,
+    54402,
+    54403,
+    54404,
+    54405
+  ],
+  "study": "MENTRA_V28_FIVE_SKILL_NEURAL_CONTINUAL",
+  "summary": {
+    "independent_heads": {
+      "acquisition": 397,
+      "final": 397,
+      "memory_floats": 0,
+      "net_forgetting": 0,
+      "params": 6250,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        80,
+        79,
+        80,
+        80,
+        78
+      ],
+      "seed_final": [
+        80,
+        79,
+        80,
+        80,
+        78
+      ],
+      "steps": 5500
+    },
+    "multihead_ewc": {
+      "acquisition": 387,
+      "cpu_training_sec": 5.905589257000009,
+      "final": 376,
+      "memory_floats": 2048,
+      "net_forgetting": 11,
+      "params": 1354,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        80,
+        78,
+        72,
+        80,
+        77
+      ],
+      "seed_final": [
+        72,
+        77,
+        72,
+        80,
+        75
+      ],
+      "steps": 5500
+    },
+    "multihead_frozen": {
+      "acquisition": 353,
+      "cpu_training_sec": 4.175951156000009,
+      "final": 353,
+      "memory_floats": 0,
+      "net_forgetting": 0,
+      "params": 1354,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        70,
+        70,
+        75,
+        66,
+        72
+      ],
+      "seed_final": [
+        70,
+        70,
+        75,
+        66,
+        72
+      ],
+      "steps": 5500
+    },
+    "multihead_naive": {
+      "acquisition": 393,
+      "cpu_training_sec": 4.646874238000001,
+      "final": 293,
+      "memory_floats": 0,
+      "net_forgetting": 100,
+      "params": 1354,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        78,
+        79,
+        79,
+        80,
+        77
+      ],
+      "seed_final": [
+        54,
+        60,
+        62,
+        56,
+        61
+      ],
+      "steps": 5500
+    },
+    "naive": {
+      "acquisition": 392,
+      "final": 273,
+      "memory_floats": 0,
+      "net_forgetting": 119,
+      "params": 1250,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        80,
+        77,
+        79,
+        79,
+        77
+      ],
+      "seed_final": [
+        55,
+        54,
+        50,
+        58,
+        56
+      ],
+      "steps": 5500
+    },
+    "online_ewc": {
+      "acquisition": 345,
+      "final": 336,
+      "memory_floats": 2500,
+      "net_forgetting": 9,
+      "params": 1250,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        71,
+        70,
+        64,
+        65,
+        75
+      ],
+      "seed_final": [
+        68,
+        65,
+        65,
+        66,
+        72
+      ],
+      "steps": 5500
+    },
+    "protected_updates": {
+      "acquisition": 391,
+      "final": 275,
+      "memory_floats": 75000,
+      "net_forgetting": 116,
+      "params": 1250,
+      "possible": 400,
+      "presentations": 88000,
+      "seed_acquisition": [
+        80,
+        77,
+        79,
+        79,
+        76
+      ],
+      "seed_final": [
+        55,
+        54,
+        50,
+        60,
+        56
+      ],
+      "steps": 5500
+    }
+  }
+}

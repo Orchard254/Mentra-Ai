@@ -1,0 +1,76 @@
+{
+  "study": "MENTRA_V33_NATIVE_COMPOSITIONAL_LANGUAGE_FRESH",
+  "preregistered_at_commit": "0a949e6a3cd725985497c2300daeef072aa21dda",
+  "fresh_seeds": [56201, 56202, 56203, 56204, 56205],
+  "independently_initialized_native_transformers": 5,
+  "arms_per_seed": 6,
+  "complete_model_runs": 30,
+  "complete_sequential_skill_stages": 150,
+  "skills": ["AGENT", "PATIENT", "ACTION", "POLARITY", "TENSE"],
+  "evaluation_per_seed_and_arm": 640,
+  "evaluation_per_arm": 3200,
+  "grammar": {
+    "noun_tokens": 8,
+    "verb_tokens": 4,
+    "voices": 2,
+    "polarities": 2,
+    "tenses": 2,
+    "train_directed_noun_pairs": 32,
+    "validation_directed_noun_pairs": 8,
+    "unseen_test_directed_noun_pairs": 16,
+    "training_examples_per_skill": 256,
+    "validation_examples_per_skill": 96,
+    "test_examples_per_skill": 128,
+    "task_ids_explicit": true,
+    "pointer_extraction_architecture": true,
+    "new_vocabulary_items_held_out": false
+  },
+  "outcomes": {
+    "routed_naive": {"acquisition_correct": 3200, "final_correct": 921, "net_forgetting": 2279, "model_params": 8952, "extra_float_memory": 0, "cpu_training_seconds": 23.84},
+    "routed_ewc": {"acquisition_correct": 3200, "final_correct": 1259, "net_forgetting": 1941, "model_params": 8952, "extra_float_memory": 17664, "cpu_training_seconds": 26.32},
+    "routed_frozen": {"acquisition_correct": 1875, "final_correct": 1875, "net_forgetting": 0, "model_params": 8952, "extra_float_memory": 0, "cpu_training_seconds": 19.56},
+    "routed_independent": {"acquisition_correct": 3200, "final_correct": 3200, "net_forgetting": 0, "model_params": 44760, "extra_float_memory": 0, "cpu_training_seconds": 24.46},
+    "adapter_shared": {"acquisition_correct": 3138, "final_correct": 1466, "net_forgetting": 1672, "model_params": 11352, "extra_float_memory": 0, "cpu_training_seconds": 23.51},
+    "adapter_frozen": {"acquisition_correct": 3162, "final_correct": 3162, "net_forgetting": 0, "model_params": 11352, "extra_float_memory": 0, "cpu_training_seconds": 20.85}
+  },
+  "frozen_adapter_by_seed_final_correct_of_640": [620, 638, 630, 640, 634],
+  "shared_adapter_by_seed_final_correct_of_640": [302, 384, 234, 382, 164],
+  "forward_transfer_later_skill_mastery": {
+    "frozen_adapter_steps_censored_at_240": 1920,
+    "scratch_steps_censored_at_240": 520,
+    "frozen_unmastered_tasks": 1,
+    "scratch_unmastered_tasks": 0,
+    "frozen_faster_paired_seed_count": 0,
+    "positive_forward_transfer": false,
+    "actual_training_steps_reduced": false
+  },
+  "falsifiable_gates": {
+    "input_and_test_integrity": "PASS",
+    "frozen_adapter_structural_retention": "PASS",
+    "frozen_adapter_skill_acquisition": "PASS",
+    "continually_updated_native_transformer_no_forgetting": "FAIL",
+    "ewc_relative_utility_over_naive": "PASS (+338 correct, but 1941 forgotten)",
+    "ewc_absolute_retention": "FAIL",
+    "positive_forward_transfer": "FAIL",
+    "declining_realized_training_steps": "NOT_TESTED: fixed 240 steps per skill",
+    "general_natural_language_understanding": "NOT_TESTED"
+  },
+  "training_budget": {
+    "steps_per_task": 240,
+    "labels_per_optimizer_step": 32,
+    "steps_per_seed_and_arm": 1200,
+    "total_optimizer_steps": 36000,
+    "total_supervised_label_presentations": 1152000,
+    "prior_target_label_replay": 0
+  },
+  "scoped_local_tests": "15/15 pass",
+  "full_original_github_repo_ci": "NOT RUN",
+  "raw_evidence": {
+    "complete_fresh_raw_filename": "NATIVE_COMPOSITIONAL_LANGUAGE_V33_FRESH_RAW_2026-11-10.json",
+    "bytes": 159019,
+    "sha256": "6554172cdf5040ead924264a8888e845af752aafa8dc3b47e5c422287f140b59",
+    "raw_result_in_github": false,
+    "full_raw_available_in_conversation_zip": true
+  },
+  "verdict": "SYNTHETIC_STRUCTURAL_RETENTION_PASS; SHARED_NATIVE_WEIGHT_NO_FORGETTING_FAIL; NO_FORWARD_TRANSFER; EWC_RELATIVE_GAIN_ONLY"
+}

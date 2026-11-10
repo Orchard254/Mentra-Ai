@@ -1,0 +1,56 @@
+name: Mentra V46 verifier feedback preflight (no fresh seeds)
+on:
+  push:
+    branches: [research/concept-formation-v1-2026-11-09]
+    paths:
+      - mentra/native_verifier_feedback_v46.py
+      - tests/test_native_verifier_feedback_v46.py
+      - .github/workflows/mentra-v46-feedback-preflight.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mentra-v46-preflight-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only PyTorch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile V46 research and run focused tests against real Mentra modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile mentra/native_verifier_feedback_v46.py tests/test_native_verifier_feedback_v46.py
+          python -m unittest discover -s tests -p 'test_native_verifier_feedback_v46.py' -v
+      - name: Short native end-to-end smoke using DEVELOPMENT seed only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from mentra.native_verifier_feedback_v46 import study_seed, DEV_SEEDS
+          report = study_seed(DEV_SEEDS[0], source_steps=2, factor_steps=2,
+                              arms=('source_feedback', 'scratch_feedback', 'source_action_only'))
+          assert report['source_digest_unchanged']
+          assert report['old_route_digest_unchanged']
+          assert report['non_affine_control_refused']
+          assert set(report['runs']) == {'source_feedback', 'scratch_feedback', 'source_action_only'}
+          for arm, outcome in report['runs'].items():
+              assert len(outcome['stages']) == 6
+              assert outcome['factor_cost']['steps'] == 2
+              assert outcome['factor_cost']['action_presentations'] == 128
+              assert outcome['factor_cost']['distinct_teacher_equivalence_labels_available'] == 512
+          assert report['runs']['source_action_only']['factor_cost']['distinct_teacher_equivalence_labels_used'] == 0
+          print(json.dumps({'development_seed': DEV_SEEDS[0], 'native_smoke': 'PASS',
+                            'arm_names': list(report['runs'])}, sort_keys=True))
+          PY

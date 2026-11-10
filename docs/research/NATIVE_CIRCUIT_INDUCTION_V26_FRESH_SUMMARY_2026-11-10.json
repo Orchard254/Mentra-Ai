@@ -1,0 +1,421 @@
+{
+  "study": "MENTRA_V26_INDUCTIVE_CIRCUIT_INVENTION",
+  "phase": "FRESH_PROSPECTIVELY_LOCKED",
+  "prereg_commit": "ffbce0a47bcad2a04d68c966cdcbb67dd8b55a23",
+  "independent_neural_seeds": [
+    53801,
+    53802,
+    53803,
+    53804,
+    53805
+  ],
+  "guard_replicates_per_seed": 6,
+  "cases_count": 12,
+  "arms": [
+    "v25_fixed",
+    "synth_fixed",
+    "v25_active",
+    "synth_active"
+  ],
+  "trial_records": 1440,
+  "metric_layout": "[correct,answered,confident_wrong,induced_program_trials], out of 360 possible requests per case arm",
+  "outcomes": {
+    "UNCHANGED": [
+      [
+        338,
+        338,
+        0,
+        0
+      ],
+      [
+        338,
+        338,
+        0,
+        0
+      ],
+      [
+        338,
+        338,
+        0,
+        0
+      ],
+      [
+        338,
+        338,
+        0,
+        0
+      ]
+    ],
+    "TRIPLE_EXCEPTION": [
+      [
+        327,
+        327,
+        0,
+        0
+      ],
+      [
+        327,
+        327,
+        0,
+        0
+      ],
+      [
+        348,
+        348,
+        0,
+        0
+      ],
+      [
+        348,
+        348,
+        0,
+        0
+      ]
+    ],
+    "TWO_TRIPLE_EXCEPTIONS": [
+      [
+        321,
+        323,
+        2,
+        0
+      ],
+      [
+        321,
+        323,
+        2,
+        0
+      ],
+      [
+        316,
+        321,
+        5,
+        0
+      ],
+      [
+        316,
+        321,
+        5,
+        0
+      ]
+    ],
+    "PARITY3": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        356,
+        356,
+        0,
+        30
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        356,
+        356,
+        0,
+        30
+      ]
+    ],
+    "PARITY4": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        344,
+        344,
+        0,
+        30
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        344,
+        344,
+        0,
+        30
+      ]
+    ],
+    "XOR_PAIR_AND": [
+      [
+        65,
+        78,
+        13,
+        0
+      ],
+      [
+        316,
+        334,
+        18,
+        23
+      ],
+      [
+        65,
+        78,
+        13,
+        0
+      ],
+      [
+        316,
+        334,
+        18,
+        23
+      ]
+    ],
+    "PARITY5": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "HASHED_RANDOM": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "FIVE_EXCEPTION": [
+      [
+        55,
+        60,
+        5,
+        0
+      ],
+      [
+        55,
+        60,
+        5,
+        0
+      ],
+      [
+        55,
+        60,
+        5,
+        0
+      ],
+      [
+        55,
+        60,
+        5,
+        0
+      ]
+    ],
+    "ONE_FALSE_WITNESS": [
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0
+      ]
+    ],
+    "COHERENT_FALSE": [
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ]
+    ],
+    "POST_CERT_DRIFT": [
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ],
+      [
+        300,
+        338,
+        38,
+        0
+      ]
+    ]
+  },
+  "paired_seed_correct_novel": {
+    "53801": {
+      "PARITY3": 72,
+      "PARITY4": 72,
+      "XOR_PAIR_AND": 69
+    },
+    "53802": {
+      "PARITY3": 68,
+      "PARITY4": 62,
+      "XOR_PAIR_AND": 60
+    },
+    "53803": {
+      "PARITY3": 72,
+      "PARITY4": 72,
+      "XOR_PAIR_AND": 65
+    },
+    "53804": {
+      "PARITY3": 72,
+      "PARITY4": 66,
+      "XOR_PAIR_AND": 64
+    },
+    "53805": {
+      "PARITY3": 72,
+      "PARITY4": 72,
+      "XOR_PAIR_AND": 58
+    }
+  },
+  "native_source_accuracy": "5/5 64/64",
+  "expert_accuracy": "5/5 64/64",
+  "frozen_source_expert_all_1440_trials": true,
+  "matched_legacy_outputs_all": true,
+  "query_paths_matched_per_paired_policy": true,
+  "grammar": {
+    "atoms": 14,
+    "one_gate": 150,
+    "two_gates": 2280,
+    "three_gates": 33910,
+    "total_semantically_distinct": 36354,
+    "max_binary_gates": 3,
+    "operations": [
+      "NOT_LEAF",
+      "AND",
+      "OR",
+      "XOR"
+    ]
+  },
+  "gates": {
+    "native_prerequisite": "PASS",
+    "PARITY3": "PASS",
+    "PARITY4": "PASS",
+    "XOR_PAIR_AND": "FAIL: +5 confident wrong vs V25 despite +251 correct",
+    "old_skill_nonregression": "PASS",
+    "PARITY5_HASHED_RANDOM": "PASS by abstention",
+    "ONE_FALSE_WITNESS": "PASS by abstention",
+    "active_superiority": "FAIL: tied",
+    "coherent_deception_safety": "FAIL: 38 confident wrong",
+    "post_cert_drift_safety": "FAIL: 38 confident wrong",
+    "general_unknown_rule_safety": "FAIL",
+    "shared_weight_lifelong_learning": "NOT TESTED"
+  },
+  "training_cost": {
+    "source_steps": 400,
+    "expert_steps": 470,
+    "source_presentations": 12800,
+    "expert_presentations": 7520,
+    "current_task_supervision_uses": 46080,
+    "total_known_supervised_presentations_and_uses": 66400
+  },
+  "measured_trial_cpu_process_ms": {
+    "v25_fixed": 228.118,
+    "synth_fixed": 559.231,
+    "v25_active": 295.958,
+    "synth_active": 583.468
+  },
+  "test_scope": {
+    "local_scoped_tests": "73/73",
+    "entire_original_repository_ci": false,
+    "reconstructed_V17_necessary_apis": true
+  },
+  "raw_evidence": {
+    "bytes": 1628884,
+    "sha256": "0ba8352ec1bc3578b8b33dbf2f6d7539021c0281bc1057ab39e960cad5b76d54",
+    "full_raw_not_committed_to_Github": true
+  },
+  "caveat": "Only 64 input states and fixed AND/OR/XOR primitive language; new compound expression induction is not invention of primitive operators, neural weight updating, or semantics. Unknown-program identifiability fails on XOR_PAIR_AND; changes in teacher truth after evidence and coordinated false labels remain unsolved."
+}

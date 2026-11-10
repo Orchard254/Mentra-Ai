@@ -1,0 +1,157 @@
+{
+  "arms": [
+    "full352",
+    "full_strict",
+    "random32",
+    "disagreement32",
+    "stratified32",
+    "stratified64",
+    "certified96"
+  ],
+  "confidence_claim_scope": "Conditional exact finite-population zero-miss bound, 0.025 per split, for 96% full-pool accuracy, not unconditional semantic equality.",
+  "phase": "EXPLORATORY",
+  "raw_per_seed": [
+    {
+      "bytes": 252257,
+      "filename": "V36_DEV_7ARM_56701.json",
+      "seed": 56701,
+      "sha256": "b5ffaea6f5d10b123bd7eef3807e899709a96e8fa0ca3ca6c7beb585efdc6385"
+    },
+    {
+      "bytes": 279286,
+      "filename": "V36_DEV_7ARM_56702.json",
+      "seed": 56702,
+      "sha256": "2215ef40701e9e58e43dd56467e419a59d70228df3bffe1c58c274f39deee5fa"
+    },
+    {
+      "bytes": 278322,
+      "filename": "V36_DEV_7ARM_56703.json",
+      "seed": 56703,
+      "sha256": "d9fb14aab111592657a5b6b14fb54c718a0de38c51903fd05e86a3ed05794e4a"
+    }
+  ],
+  "seeds": [
+    56701,
+    56702,
+    56703
+  ],
+  "source_locks": {
+    "mentra/stratified_skill_reuse.py": "64f6e12ce4c104b302e2cfa871d2624ba58ca9e8",
+    "tests/test_stratified_skill_reuse.py": "8520cafb810a43fbcf3946acc0f86b3078b768e5"
+  },
+  "study": "MENTRA_V36_GRAMMAR_COVERAGE_FINITE_POOL_CERTIFICATION_DEVELOPMENT",
+  "summary": {
+    "certified96": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 17.735206659000013,
+      "current_labels": 9394,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 0,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "disagreement32": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 18.339138884999993,
+      "current_labels": 8096,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 3,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "full352": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 19.418361577000002,
+      "current_labels": 11616,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 3,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "full_strict": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 17.321901097,
+      "current_labels": 11616,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 0,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "random32": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 17.573108665000014,
+      "current_labels": 8096,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 1,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "stratified32": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 17.832573702999998,
+      "current_labels": 8096,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 3,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "stratified64": {
+      "acquisition_correct": 4207,
+      "cpu_process_seconds": 17.492728919000037,
+      "current_labels": 8448,
+      "final_correct": 4207,
+      "final_possible": 4224,
+      "form_false_reuse": 0,
+      "models": 3,
+      "net_forgetting": 0,
+      "noun_false_reuse": 1,
+      "reused": 11,
+      "routes": 22,
+      "steps": 5280,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    }
+  }
+}

@@ -1,0 +1,385 @@
+{
+  "qualified_sources": [
+    true,
+    true,
+    true
+  ],
+  "seeds": [
+    64501,
+    64502,
+    64503
+  ],
+  "source_heldout_correct_audit": [
+    128,
+    128,
+    128
+  ],
+  "source_val_correct": [
+    96,
+    96,
+    96
+  ],
+  "study": "V45_DEVELOPMENT",
+  "summary": {
+    "scratch": {
+      "chains": 1,
+      "covered": 1408,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          66,
+          128,
+          128
+        ],
+        [
+          128,
+          68,
+          128,
+          128
+        ]
+      ],
+      "new_correct": 1408,
+      "possible": 1920,
+      "seed_new_correct": [
+        640,
+        384,
+        384
+      ],
+      "seed_new_covered": [
+        640,
+        384,
+        384
+      ]
+    },
+    "scratch_with_attention": {
+      "chains": 0,
+      "covered": 1024,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          66,
+          74,
+          79
+        ],
+        [
+          128,
+          93,
+          67,
+          128
+        ],
+        [
+          66,
+          68,
+          80,
+          67
+        ]
+      ],
+      "new_correct": 659,
+      "possible": 1920,
+      "seed_new_correct": [
+        257,
+        402,
+        0
+      ],
+      "seed_new_covered": [
+        384,
+        640,
+        0
+      ]
+    },
+    "scratch_with_embeddings": {
+      "chains": 0,
+      "covered": 640,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          69,
+          67,
+          83
+        ],
+        [
+          128,
+          128,
+          82,
+          114
+        ],
+        [
+          128,
+          68,
+          128,
+          69
+        ]
+      ],
+      "new_correct": 576,
+      "possible": 1920,
+      "seed_new_correct": [
+        0,
+        256,
+        320
+      ],
+      "seed_new_covered": [
+        0,
+        256,
+        384
+      ]
+    },
+    "scratch_with_final_norm": {
+      "chains": 1,
+      "covered": 1664,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          66,
+          128,
+          128
+        ],
+        [
+          128,
+          68,
+          128,
+          128
+        ]
+      ],
+      "new_correct": 1540,
+      "possible": 1920,
+      "seed_new_correct": [
+        640,
+        384,
+        516
+      ],
+      "seed_new_covered": [
+        640,
+        384,
+        640
+      ]
+    },
+    "scratch_with_mlp": {
+      "chains": 0,
+      "covered": 768,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          66,
+          67,
+          69
+        ],
+        [
+          128,
+          128,
+          128,
+          67
+        ],
+        [
+          128,
+          64,
+          128,
+          128
+        ]
+      ],
+      "new_correct": 768,
+      "possible": 1920,
+      "seed_new_correct": [
+        0,
+        384,
+        384
+      ],
+      "seed_new_covered": [
+        0,
+        384,
+        384
+      ]
+    },
+    "source": {
+      "chains": 0,
+      "covered": 256,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          72,
+          67,
+          69
+        ],
+        [
+          128,
+          80,
+          71,
+          74
+        ],
+        [
+          128,
+          64,
+          67,
+          67
+        ]
+      ],
+      "new_correct": 187,
+      "possible": 1920,
+      "seed_new_correct": [
+        0,
+        187,
+        0
+      ],
+      "seed_new_covered": [
+        0,
+        256,
+        0
+      ]
+    },
+    "source_reset_attention": {
+      "chains": 0,
+      "covered": 512,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          94,
+          73,
+          67
+        ],
+        [
+          128,
+          100,
+          69,
+          70
+        ],
+        [
+          128,
+          70,
+          72,
+          65
+        ]
+      ],
+      "new_correct": 412,
+      "possible": 1920,
+      "seed_new_correct": [
+        184,
+        228,
+        0
+      ],
+      "seed_new_covered": [
+        256,
+        256,
+        0
+      ]
+    },
+    "source_reset_embeddings": {
+      "chains": 0,
+      "covered": 128,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          67,
+          64,
+          128
+        ],
+        [
+          128,
+          69,
+          67,
+          70
+        ],
+        [
+          82,
+          68,
+          64,
+          68
+        ]
+      ],
+      "new_correct": 128,
+      "possible": 1920,
+      "seed_new_correct": [
+        128,
+        0,
+        0
+      ],
+      "seed_new_covered": [
+        128,
+        0,
+        0
+      ]
+    },
+    "source_reset_final_norm": {
+      "chains": 0,
+      "covered": 512,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          80,
+          65,
+          71
+        ],
+        [
+          128,
+          69,
+          74,
+          73
+        ],
+        [
+          128,
+          68,
+          68,
+          65
+        ]
+      ],
+      "new_correct": 384,
+      "possible": 1920,
+      "seed_new_correct": [
+        193,
+        0,
+        191
+      ],
+      "seed_new_covered": [
+        256,
+        0,
+        256
+      ]
+    },
+    "source_reset_mlp": {
+      "chains": 0,
+      "covered": 640,
+      "factor_bits_up_to_global_sign": [
+        [
+          128,
+          68,
+          67,
+          69
+        ],
+        [
+          128,
+          74,
+          66,
+          73
+        ],
+        [
+          128,
+          128,
+          77,
+          71
+        ]
+      ],
+      "new_correct": 498,
+      "possible": 1920,
+      "seed_new_correct": [
+        0,
+        128,
+        370
+      ],
+      "seed_new_covered": [
+        0,
+        128,
+        512
+      ]
+    }
+  }
+}

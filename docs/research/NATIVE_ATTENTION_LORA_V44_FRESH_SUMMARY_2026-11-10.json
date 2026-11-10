@@ -1,0 +1,394 @@
+{
+  "costs_per_seed": {
+    "distinct_action_labeled_triplets_per_arm": 512,
+    "head_only_trainable_values": 128,
+    "intervention_presentations_per_arm": 19200,
+    "intervention_steps_per_arm": 300,
+    "old_distinct_train_rows": 256,
+    "old_pretraining_steps": 200,
+    "old_training_presentations": 6400,
+    "rank4_trainable_values": 512,
+    "source_pretraining_required_for_pretrained_arms": true,
+    "source_pretraining_required_for_scratch": false,
+    "task_labels_max_per_arm": 48
+  },
+  "date": "2026-11-10",
+  "dev_json_sha256": "6a6cfb621c772b4f07a21f25cb7bd474ca5bdd5025d70514ecc7bdb23c619fa7",
+  "focused_post_tests": "15/15 pass",
+  "native_source_and_study_git_blob_sha1": {
+    "docs/research/NATIVE_ATTENTION_LORA_V44_PREREG_2026-11-10.md": "f8ba57b70174fc566a6e4b9c9ec8a6209d43a506",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+    "tests/test_native_lora_factors.py": "d3f20199200c2e7fb4bfdf171f50f657d9f6484e",
+    "verify_v44_evidence.py": "3257290b1f8a3e2d91c9ea05d44f96021f691e8b"
+  },
+  "per_seed": [
+    {
+      "arms": {
+        "pretrained_head_only": {
+          "complete_chain": false,
+          "correct": 128,
+          "covered": 128,
+          "factors_correct_up_to_sign": [
+            128,
+            66,
+            67,
+            64
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "pretrained_lora": {
+          "complete_chain": false,
+          "correct": 128,
+          "covered": 128,
+          "factors_correct_up_to_sign": [
+            128,
+            66,
+            67,
+            66
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "scrambled_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            67,
+            76,
+            65,
+            66
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scratch_lora": {
+          "complete_chain": true,
+          "correct": 640,
+          "covered": 640,
+          "factors_correct_up_to_sign": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        }
+      },
+      "seed": 63401
+    },
+    {
+      "arms": {
+        "pretrained_head_only": {
+          "complete_chain": false,
+          "correct": 205,
+          "covered": 256,
+          "factors_correct_up_to_sign": [
+            128,
+            65,
+            79,
+            78
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "pretrained_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            128,
+            67,
+            70,
+            67
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scrambled_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            71,
+            64,
+            70,
+            67
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scratch_lora": {
+          "complete_chain": false,
+          "correct": 514,
+          "covered": 640,
+          "factors_correct_up_to_sign": [
+            128,
+            70,
+            128,
+            128
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        }
+      },
+      "seed": 63402
+    },
+    {
+      "arms": {
+        "pretrained_head_only": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            128,
+            64,
+            67,
+            68
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "pretrained_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            128,
+            87,
+            66,
+            66
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scrambled_lora": {
+          "complete_chain": false,
+          "correct": 87,
+          "covered": 128,
+          "factors_correct_up_to_sign": [
+            87,
+            79,
+            65,
+            67
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "scratch_lora": {
+          "complete_chain": false,
+          "correct": 520,
+          "covered": 640,
+          "factors_correct_up_to_sign": [
+            128,
+            68,
+            128,
+            128
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        }
+      },
+      "seed": 63403
+    },
+    {
+      "arms": {
+        "pretrained_head_only": {
+          "complete_chain": false,
+          "correct": 187,
+          "covered": 256,
+          "factors_correct_up_to_sign": [
+            128,
+            81,
+            78,
+            67
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "pretrained_lora": {
+          "complete_chain": false,
+          "correct": 186,
+          "covered": 256,
+          "factors_correct_up_to_sign": [
+            128,
+            70,
+            80,
+            70
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "scrambled_lora": {
+          "complete_chain": false,
+          "correct": 117,
+          "covered": 128,
+          "factors_correct_up_to_sign": [
+            122,
+            69,
+            68,
+            67
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "scratch_lora": {
+          "complete_chain": true,
+          "correct": 640,
+          "covered": 640,
+          "factors_correct_up_to_sign": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        }
+      },
+      "seed": 63404
+    },
+    {
+      "arms": {
+        "pretrained_head_only": {
+          "complete_chain": false,
+          "correct": 254,
+          "covered": 256,
+          "factors_correct_up_to_sign": [
+            128,
+            126,
+            64,
+            69
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        },
+        "pretrained_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            128,
+            76,
+            67,
+            64
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scrambled_lora": {
+          "complete_chain": false,
+          "correct": 0,
+          "covered": 0,
+          "factors_correct_up_to_sign": [
+            66,
+            67,
+            66,
+            66
+          ],
+          "possible": 640,
+          "teacher_task_labels": 0
+        },
+        "scratch_lora": {
+          "complete_chain": false,
+          "correct": 384,
+          "covered": 384,
+          "factors_correct_up_to_sign": [
+            128,
+            73,
+            128,
+            128
+          ],
+          "possible": 640,
+          "teacher_task_labels": 48
+        }
+      },
+      "seed": 63405
+    }
+  ],
+  "phase": "five_reserved_fresh_seeds",
+  "raw_fresh_json_bytes": 63303,
+  "raw_fresh_json_sha256": "15baccf2ace88e081c14302ca2d450ac0ee9a794bfbf0150105a3b89186ef766",
+  "results_audit": "independent verifier passed 5 seeds, 20 arms, 120 tasks and 512 involutive intervention triples per seed",
+  "seeds": [
+    63401,
+    63402,
+    63403,
+    63404,
+    63405
+  ],
+  "source_qualification_policy": "recorded and evaluated, NOT enforced as training refusal in diagnostic harness",
+  "source_qualified": 4,
+  "source_validation": [
+    {
+      "correct": 96,
+      "heldout_audit": 128,
+      "qualified": true,
+      "seed": 63401,
+      "stable_mastery": 40
+    },
+    {
+      "correct": 96,
+      "heldout_audit": 128,
+      "qualified": true,
+      "seed": 63402,
+      "stable_mastery": 60
+    },
+    {
+      "correct": 96,
+      "heldout_audit": 128,
+      "qualified": false,
+      "seed": 63403,
+      "stable_mastery": null
+    },
+    {
+      "correct": 96,
+      "heldout_audit": 128,
+      "qualified": true,
+      "seed": 63404,
+      "stable_mastery": 60
+    },
+    {
+      "correct": 96,
+      "heldout_audit": 128,
+      "qualified": true,
+      "seed": 63405,
+      "stable_mastery": 40
+    }
+  ],
+  "study": "V44_NATIVE_QKV_LORA_FACTOR_REPRESENTATION",
+  "summary": {
+    "pretrained_head_only": {
+      "chains": 0,
+      "factor_optimizer_steps": 1500,
+      "new_correct": 774,
+      "new_covered": 896,
+      "possible": 3200
+    },
+    "pretrained_lora": {
+      "chains": 0,
+      "factor_optimizer_steps": 1500,
+      "new_correct": 314,
+      "new_covered": 384,
+      "possible": 3200
+    },
+    "scrambled_lora": {
+      "chains": 0,
+      "factor_optimizer_steps": 1500,
+      "new_correct": 204,
+      "new_covered": 256,
+      "possible": 3200
+    },
+    "scratch_lora": {
+      "chains": 2,
+      "factor_optimizer_steps": 1500,
+      "new_correct": 2698,
+      "new_covered": 2944,
+      "possible": 3200
+    }
+  },
+  "whole_repository_ci": "not_run"
+}

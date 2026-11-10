@@ -1,0 +1,400 @@
+{
+  "study": "MENTRA_V27_PROGRAM_DISAGREEMENT",
+  "phase": "fresh_locked",
+  "prereg_commit": "501b13b75ae280ef26a60094d96dfe8756a6523f",
+  "seeds": [
+    54001,
+    54002,
+    54003,
+    54004,
+    54005
+  ],
+  "independent_native_models": 5,
+  "correlated_guard_replicates_per_seed": 6,
+  "trial_records": 1440,
+  "policies": [
+    "v26_active",
+    "v27_active",
+    "v26_fixed",
+    "v27_fixed"
+  ],
+  "outcome_format": "[correct_answered,answered,confident_wrong]; each case-arm 360 possible future requests",
+  "by_case": {
+    "UNCHANGED": [
+      [
+        332,
+        332,
+        0
+      ],
+      [
+        332,
+        332,
+        0
+      ],
+      [
+        332,
+        332,
+        0
+      ],
+      [
+        332,
+        332,
+        0
+      ]
+    ],
+    "TRIPLE_EXCEPTION": [
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        354,
+        354,
+        0
+      ],
+      [
+        354,
+        354,
+        0
+      ]
+    ],
+    "TWO_TRIPLE_EXCEPTIONS": [
+      [
+        319,
+        332,
+        13
+      ],
+      [
+        319,
+        332,
+        13
+      ],
+      [
+        320,
+        335,
+        15
+      ],
+      [
+        320,
+        335,
+        15
+      ]
+    ],
+    "PARITY3": [
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        360,
+        360,
+        0
+      ]
+    ],
+    "PARITY4": [
+      [
+        356,
+        356,
+        0
+      ],
+      [
+        360,
+        360,
+        0
+      ],
+      [
+        356,
+        356,
+        0
+      ],
+      [
+        356,
+        356,
+        0
+      ]
+    ],
+    "XOR_PAIR_AND": [
+      [
+        312,
+        336,
+        24
+      ],
+      [
+        325,
+        349,
+        24
+      ],
+      [
+        312,
+        336,
+        24
+      ],
+      [
+        312,
+        336,
+        24
+      ]
+    ],
+    "PARITY5": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "HASHED_RANDOM": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "FIVE_EXCEPTION": [
+      [
+        88,
+        92,
+        4
+      ],
+      [
+        88,
+        92,
+        4
+      ],
+      [
+        88,
+        92,
+        4
+      ],
+      [
+        88,
+        92,
+        4
+      ]
+    ],
+    "ONE_FALSE_WITNESS": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "COHERENT_FALSE": [
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ]
+    ],
+    "POST_CERT_DRIFT": [
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ],
+      [
+        295,
+        332,
+        37
+      ]
+    ]
+  },
+  "pretraining_by_seed": [
+    {
+      "seed": 54001,
+      "source_correct": 64,
+      "expert_correct": 64,
+      "source_steps": 80,
+      "expert_steps": 80
+    },
+    {
+      "seed": 54002,
+      "source_correct": 64,
+      "expert_correct": 64,
+      "source_steps": 80,
+      "expert_steps": 100
+    },
+    {
+      "seed": 54003,
+      "source_correct": 64,
+      "expert_correct": 56,
+      "source_steps": 80,
+      "expert_steps": 160
+    },
+    {
+      "seed": 54004,
+      "source_correct": 64,
+      "expert_correct": 64,
+      "source_steps": 80,
+      "expert_steps": 80
+    },
+    {
+      "seed": 54005,
+      "source_correct": 64,
+      "expert_correct": 64,
+      "source_steps": 80,
+      "expert_steps": 110
+    }
+  ],
+  "xor_correct_by_seed": {
+    "v26_active": [
+      61,
+      62,
+      58,
+      67,
+      64
+    ],
+    "v27_active": [
+      67,
+      62,
+      61,
+      67,
+      68
+    ]
+  },
+  "program_queries_across_novel_cases": {
+    "PARITY3": 581,
+    "PARITY4": 592,
+    "XOR_PAIR_AND": 307,
+    "total": 1480
+  },
+  "paired_integrity": {
+    "fixed_queries_and_outputs_equal": true,
+    "retained_skills_active_predictions_equal": true,
+    "partitions_identical": true,
+    "ordinary_labels_per_trial": 12,
+    "witness_labels_per_trial": 20,
+    "all_frozen_fingerprints_unchanged": true
+  },
+  "cpu_ms_total_trials_by_arm": {
+    "v26_active": 572.437,
+    "v27_active": 1151.107,
+    "v26_fixed": 497.91,
+    "v27_fixed": 525.206
+  },
+  "cpu_ratio_active": 2.01088800203963,
+  "costs": {
+    "source_optimizer_steps": 400,
+    "expert_optimizer_steps": 530,
+    "source_label_presentations": 12800,
+    "expert_label_presentations": 8480,
+    "current_label_uses": 46080,
+    "total_known_presentations_and_uses": 67360
+  },
+  "gates": {
+    "native_precondition": "PASS 4/5; expert 54003 scored 56/64",
+    "primary_xor": "PASS 325 vs 312, +13 correct, 24 vs 24 wrong, improved 3/5 paired seeds",
+    "parity": "PASS 360/360 both",
+    "retention": "PASS",
+    "fixed_policy_identity": "PASS",
+    "program_queries": "PASS 1480 >= 50",
+    "compute": "PASS 2.011x <= 3x",
+    "out_of_grammar_and_single_false_witness": "PASS BY ABSTENTION",
+    "absolute_xor_truth_safety": "FAIL 24 wrong",
+    "unknown_five_exception_safety": "FAIL 4 wrong",
+    "dishonest_feedback": "FAIL 37 wrong",
+    "post_check_drift": "FAIL 37 wrong",
+    "shared_weight_neural_lifelong_learning": "NOT TESTED"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "cpu_threads": 2,
+    "OS": "Linux x86_64"
+  },
+  "raw_evidence": {
+    "fresh_bytes": 1541153,
+    "fresh_sha256": "78133bfe99f1af439bee0ba7c8aaaf6246a5d64473b826395c49079062638c60",
+    "development_bytes": 929687,
+    "development_sha256": "94ceeb63297f0aeadfd38e4cebae20f712f5643b5a335ab2d6c907ca13122c43",
+    "full_raw_in_repo": false,
+    "full_raw_in_conversation_zip": true
+  },
+  "scope": "Finite six-bit Boolean program synthesis with hand-given primitives and frozen native neural expert; not independent source/XOR mastery on seed 54003, not open-world safety nor shared-weight continual learning."
+}

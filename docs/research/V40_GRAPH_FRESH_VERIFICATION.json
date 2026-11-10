@@ -1,0 +1,11 @@
+{
+  "arm_runs": 30,
+  "primary_full_chains": 5,
+  "raw_sha256": "e89c3de5a5250be4e7832956080e7826b2276ba13ad2ab297e04aca50b3fc2b2",
+  "seeds": 5,
+  "silent_known_token_drift_failure_cases": 15,
+  "source_model_training_is_separate": true,
+  "stage_records": 180,
+  "status": "PASS",
+  "unknown_token_refusals": 5
+}

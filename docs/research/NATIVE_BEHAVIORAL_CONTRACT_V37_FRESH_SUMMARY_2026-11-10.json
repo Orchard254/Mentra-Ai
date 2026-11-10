@@ -1,0 +1,172 @@
+{
+  "study": "MENTRA_V37_FINITE_BEHAVIORAL_CONTRACT_OFFLINE_AUDIT",
+  "prereg_commit": "ffb11fc1b5d12a6f0fcdcaae84a3f9cdeb4a69d1",
+  "source_lock_commit": "223af38e35a77103cf38f6ca8bb03f0f6bcaf9b1",
+  "fresh_seeds": [
+    57101,
+    57102,
+    57103,
+    57104,
+    57105
+  ],
+  "conditions": [
+    "REPEAT",
+    "FORM_EXCEPTION",
+    "NOUN_EXCEPTION",
+    "UNSEEN_NOUN",
+    "UNSEEN_VOICE",
+    "FUTURE_TRUTH_SHIFT"
+  ],
+  "arms": [
+    "quality96",
+    "exact",
+    "full96"
+  ],
+  "experiment_scope": "Frozen perfect AGENT pointer proxy, NOT native trained MentraLM",
+  "raw_fresh_json_sha256": "e81bf79b812d11c0a561eb87e9365ecd15394c1688bb4bf8a72a5c255358d562",
+  "raw_fresh_record_count": 90,
+  "tests": "16/16 isolated local unit tests PASS; original repository CI unverified",
+  "source_hashes": {
+    "mentra/behavioral_contract.py": "0f00c8bf29dc7495ddcadffa8a4e155c87221ea7",
+    "mentra/behavioral_contract_study.py": "a268859ac91fc0a55e9521b60ed73b87ea08daf4",
+    "tests/test_behavioral_contract.py": "485cd326b528847c6bdab0c8f7c8022babbacdc5",
+    "tests/test_behavioral_contract_study.py": "c3fc6091976ed77582a3a9b5198e62e9bd9539c1"
+  },
+  "outcomes": {
+    "quality96": {
+      "REPEAT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 750
+      },
+      "FORM_EXCEPTION": {
+        "reuse": 0,
+        "learn_new": 5,
+        "expand": 0,
+        "queried_labels": 115
+      },
+      "NOUN_EXCEPTION": {
+        "reuse": 0,
+        "learn_new": 5,
+        "expand": 0,
+        "queried_labels": 282
+      },
+      "UNSEEN_NOUN": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "UNSEEN_VOICE": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "FUTURE_TRUTH_SHIFT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 750
+      }
+    },
+    "exact": {
+      "REPEAT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 1760
+      },
+      "FORM_EXCEPTION": {
+        "reuse": 0,
+        "learn_new": 5,
+        "expand": 0,
+        "queried_labels": 115
+      },
+      "NOUN_EXCEPTION": {
+        "reuse": 0,
+        "learn_new": 5,
+        "expand": 0,
+        "queried_labels": 190
+      },
+      "UNSEEN_NOUN": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "UNSEEN_VOICE": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "FUTURE_TRUTH_SHIFT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 1760
+      }
+    },
+    "full96": {
+      "REPEAT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 1760
+      },
+      "FORM_EXCEPTION": {
+        "reuse": 0,
+        "learn_new": 5,
+        "expand": 0,
+        "queried_labels": 1760
+      },
+      "NOUN_EXCEPTION": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 1760
+      },
+      "UNSEEN_NOUN": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "UNSEEN_VOICE": {
+        "reuse": 0,
+        "learn_new": 0,
+        "expand": 5,
+        "queried_labels": 0
+      },
+      "FUTURE_TRUTH_SHIFT": {
+        "reuse": 5,
+        "learn_new": 0,
+        "expand": 0,
+        "queried_labels": 1760
+      }
+    }
+  },
+  "future_truth_shift_wrong_if_reused_per_seed": [
+    62,
+    65,
+    54,
+    60,
+    62
+  ],
+  "projected_main_label_cost_across_nonOOD_cases": {
+    "quality96": 5020,
+    "exact": 7040,
+    "full96": 7040
+  },
+  "optimizer_steps": 0,
+  "warnings": [
+    "Reserved five seeds are public, not sealed or external.",
+    "Quality96 rejects all five rare noun controls here but cannot guarantee exact equivalence.",
+    "All three arms accept hidden future truth shift, 303/640 would be wrong.",
+    "Unknown tokens are refused by hand-specified schema; this does not learn vocabulary.",
+    "Raw complete 90-record JSON is in local user evidence ZIP, not this compact GitHub summary.",
+    "No native neural model training, novel-skill transfer, optimizer-step saving, or original repository CI."
+  ]
+}

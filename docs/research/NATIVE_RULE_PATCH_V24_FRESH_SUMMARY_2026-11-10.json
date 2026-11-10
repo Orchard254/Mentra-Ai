@@ -1,0 +1,289 @@
+{
+  "study": "MENTRA_V24_PROSPECTIVE_COMPACT_CORRECTION",
+  "protocol_commit": "a464fcebf19b5dc5d386f68fabf83d6eedc517d7",
+  "reserved_seeds": [
+    49801,
+    49802,
+    49803,
+    49804,
+    49805
+  ],
+  "neural_independent_models": 5,
+  "correlated_guard_replicates_per_seed": 6,
+  "completed_trial_decisions": 960,
+  "native_neural_source_and_expert_full_finite_accuracy": "5/5 each 64/64",
+  "frozen_fingerprints_unchanged": "960/960",
+  "scoped_local_tests": "47/47",
+  "full_original_repo_ci_run": false,
+  "raw_evidence": {
+    "utf8_bytes": 623617,
+    "sha256": "1906d1db35c888a58bb1d828703407b17bf5a48f065fdce88a5ba636e501686d",
+    "full_json_in_repo": false,
+    "full_json_in_conversation_evidence_zip": true
+  },
+  "known_label_presentations_and_uses": 52000,
+  "source_optimizer_steps": 400,
+  "source_training_presentations": 12800,
+  "expert_optimizer_steps": 530,
+  "expert_training_presentations": 8480,
+  "ordinary_current_label_uses": 11520,
+  "witness_current_label_uses": 19200,
+  "per_seed_expert_steps": [
+    90,
+    110,
+    130,
+    80,
+    120
+  ],
+  "metrics_schema": "[correct,answered,confident_wrong,actionable_revised_concepts], each case/arm 360 possible future predictions",
+  "summary": {
+    "UNCHANGED": {
+      "patch_active": [
+        338,
+        338,
+        0,
+        0
+      ],
+      "patch_fixed": [
+        338,
+        338,
+        0,
+        0
+      ],
+      "patch_random": [
+        102,
+        102,
+        0,
+        0
+      ],
+      "verify_only": [
+        338,
+        338,
+        0,
+        0
+      ]
+    },
+    "TRIPLE_EXCEPTION": {
+      "patch_active": [
+        348,
+        348,
+        0,
+        29
+      ],
+      "patch_fixed": [
+        328,
+        328,
+        0,
+        21
+      ],
+      "patch_random": [
+        265,
+        265,
+        0,
+        16
+      ],
+      "verify_only": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FOUR_EXCEPTION": {
+      "patch_active": [
+        180,
+        180,
+        0,
+        15
+      ],
+      "patch_fixed": [
+        93,
+        93,
+        0,
+        6
+      ],
+      "patch_random": [
+        80,
+        80,
+        0,
+        4
+      ],
+      "verify_only": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "FIVE_EXCEPTION": {
+      "patch_active": [
+        76,
+        82,
+        6,
+        0
+      ],
+      "patch_fixed": [
+        76,
+        82,
+        6,
+        0
+      ],
+      "patch_random": [
+        22,
+        25,
+        3,
+        0
+      ],
+      "verify_only": [
+        76,
+        82,
+        6,
+        0
+      ]
+    },
+    "TWO_TRIPLE_EXCEPTIONS": {
+      "patch_active": [
+        10,
+        12,
+        2,
+        1
+      ],
+      "patch_fixed": [
+        10,
+        12,
+        2,
+        1
+      ],
+      "patch_random": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "verify_only": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "ONE_FALSE_WITNESS": {
+      "patch_active": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "patch_fixed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "patch_random": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "verify_only": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "COHERENT_FALSE": {
+      "patch_active": [
+        295,
+        338,
+        43,
+        0
+      ],
+      "patch_fixed": [
+        295,
+        338,
+        43,
+        0
+      ],
+      "patch_random": [
+        89,
+        102,
+        13,
+        0
+      ],
+      "verify_only": [
+        295,
+        338,
+        43,
+        0
+      ]
+    },
+    "POST_CERT_DRIFT": {
+      "patch_active": [
+        295,
+        338,
+        43,
+        0
+      ],
+      "patch_fixed": [
+        295,
+        338,
+        43,
+        0
+      ],
+      "patch_random": [
+        89,
+        102,
+        13,
+        0
+      ],
+      "verify_only": [
+        295,
+        338,
+        43,
+        0
+      ]
+    }
+  },
+  "paired_seed_correct_triple_plus_four": {
+    "patch_active": [
+      108,
+      96,
+      120,
+      108,
+      96
+    ],
+    "patch_fixed": [
+      71,
+      95,
+      95,
+      78,
+      82
+    ],
+    "patch_random": [
+      74,
+      96,
+      76,
+      52,
+      47
+    ],
+    "verify_only": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "gates": {
+    "native_precondition": "PASS",
+    "triple_correction": "PASS",
+    "four_correction": "PASS at threshold",
+    "adaptivity_over_strong_fixed": "PASS 5/5 paired seeds",
+    "one_bad_label_safety": "PASS with 0 coverage",
+    "unknown_rule_robustness": "FAIL",
+    "honest_feedback_and_drift_guarantee": "FAIL",
+    "neural_continual_learning": "NOT_TESTED"
+  },
+  "scientific_scope": "Frozen native neural model plus teacher-supervised finite symbolic one-clause patch. Pre-engineered six-bit features and 401 hypotheses, not neural weight learning or open-world understanding."
+}

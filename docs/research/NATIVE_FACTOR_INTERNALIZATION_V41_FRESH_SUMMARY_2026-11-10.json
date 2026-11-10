@@ -1,0 +1,160 @@
+{
+  "arm_runs": 40,
+  "arms": [
+    "native_local_branch",
+    "native_local_sparse",
+    "native_local_frozen",
+    "native_local_plastic",
+    "native_local_scrambled",
+    "native_local_scratch",
+    "graph_reference",
+    "oracle_reference"
+  ],
+  "hard_gates": {
+    "branch_factor_recovery": 5,
+    "branch_full_chains": 5,
+    "branch_old_loss_zero": true,
+    "old_pretraining_forward_transfer": false,
+    "ood_refusal": 5,
+    "semantic_drift_affected_wrong": 1920,
+    "source_qualification": true
+  },
+  "independent_models": 5,
+  "raw_concat_bytes": 105680,
+  "raw_concat_sha256": "c2e358eaf44fb382d0cfcad71653b6df3d557529785f7c9e06a7a141739366dd",
+  "raw_per_seed_sha256": {
+    "61201": "49fbd04dc27c8d5c640f34f01bd82569e32914f1d153b6a9d8feace129a68b8c",
+    "61202": "0cd45a4a11227e5487277c26754ab1a290462a204249442081b7aa292faaa283",
+    "61203": "9d0157bcd35c28b097e4900d42cf6fe482dc6873d072be96cc70124a63554a1f",
+    "61204": "edfed16d1140c4beef4a6134181891800ea500030f8ff8b52ed7c225117ebe1e",
+    "61205": "88fa7bb8bd4a4108d94874a729c1dfdb9fb0e94285d0c0e322595c7dd6f9c3db"
+  },
+  "scope": [
+    "Researcher-specified action IDs and four factor positions, including voice-driven noun swapping",
+    "Native model updated via eight factor token embedding rows; source retained by a full separate native copy",
+    "16/16 distinct Boolean factor configurations have task labels; no heldout factor-state generalization",
+    "Degree-four complete polynomial basis engineered, not discovered",
+    "No prior AGENT source-to-target advantage observed against a scratch native factor learner",
+    "Action-triplet IDs, current task labels, source training, parameters and optimizer presentations separately costed",
+    "Five independent seeds, synthetic environment, no natural-language understanding or open-world semantics"
+  ],
+  "seeds": [
+    61201,
+    61202,
+    61203,
+    61204,
+    61205
+  ],
+  "study": "MENTRA_V41_NATIVE_INTERVENTION_FACTORS",
+  "summary": {
+    "graph_reference": {
+      "abstained_stages": 0,
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": 0,
+      "stable_val_masteries": 30
+    },
+    "native_local_branch": {
+      "abstained_stages": 0,
+      "factor_recovery_by_channel": [
+        640,
+        640,
+        640,
+        640
+      ],
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": 0,
+      "stable_val_masteries": 30
+    },
+    "native_local_frozen": {
+      "abstained_stages": 18,
+      "factor_recovery_by_channel": [
+        640,
+        376,
+        418,
+        397
+      ],
+      "full_chains": 0,
+      "new_five_correct": 839,
+      "new_five_potential": 3200,
+      "new_five_scored": 1280,
+      "old_source_answer_delta": 0,
+      "stable_val_masteries": 4
+    },
+    "native_local_plastic": {
+      "abstained_stages": 0,
+      "factor_recovery_by_channel": [
+        640,
+        640,
+        640,
+        640
+      ],
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": -371,
+      "stable_val_masteries": 30
+    },
+    "native_local_scrambled": {
+      "abstained_stages": 30,
+      "factor_recovery_by_channel": [
+        457,
+        349,
+        358,
+        348
+      ],
+      "full_chains": 0,
+      "new_five_correct": 0,
+      "new_five_potential": 3200,
+      "new_five_scored": 0,
+      "old_source_answer_delta": 0,
+      "stable_val_masteries": 0
+    },
+    "native_local_scratch": {
+      "abstained_stages": 0,
+      "factor_recovery_by_channel": [
+        640,
+        640,
+        640,
+        640
+      ],
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": null,
+      "stable_val_masteries": 30
+    },
+    "native_local_sparse": {
+      "abstained_stages": 0,
+      "factor_recovery_by_channel": [
+        640,
+        640,
+        640,
+        640
+      ],
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": -263,
+      "stable_val_masteries": 30
+    },
+    "oracle_reference": {
+      "abstained_stages": 0,
+      "full_chains": 5,
+      "new_five_correct": 3200,
+      "new_five_potential": 3200,
+      "new_five_scored": 3200,
+      "old_source_answer_delta": 0,
+      "stable_val_masteries": 30
+    }
+  },
+  "total_stage_slots": 240
+}

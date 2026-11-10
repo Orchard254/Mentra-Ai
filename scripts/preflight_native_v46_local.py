@@ -16,6 +16,7 @@ import traceback
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))  # Direct script execution must import the repo package.
 LOCKED_BLOBS = {
     "docs/research/NATIVE_VERIFIER_FEEDBACK_V46_PREREG_2026-11-10.md": "b445532b01f043320279722e26c273bf5c7ddb22",
     "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
@@ -75,10 +76,7 @@ def validate_development_data() -> dict:
             "no_heldout_state_in_training_feedback": True}
 
 
-def run_preflight(root: Path) -> dict:
-    report = {"purpose": "V46_NATIVE_DEVELOPMENT_PREFLIGHT_ONLY",
-              "fresh_seed_execution": False, "preregistration_verdict": "UNCHANGED",
-              "python": platform.python_version(), "checks": {}, "status": "FAIL"}
+def run_preflight(root: Path, report: dict) -> dict:
     report["checks"]["committed_blob_locks"] = verify_locks(root)
     cmd = [sys.executable, "-m", "unittest", "discover", "-s", "tests",
            "-p", "test_native_verifier_feedback_v46.py", "-v"]
@@ -125,13 +123,15 @@ def main() -> int:
     parser.add_argument("--output", default="artifacts/v46_native_preflight_local.json")
     args = parser.parse_args()
     output = Path(args.output).resolve()
+    result = {"purpose": "V46_NATIVE_DEVELOPMENT_PREFLIGHT_ONLY",
+              "fresh_seed_execution": False, "preregistration_verdict": "UNCHANGED",
+              "python": platform.python_version(), "checks": {}, "status": "FAIL"}
     try:
-        result = run_preflight(ROOT)
-        status = 0
+        result = run_preflight(ROOT, result)
+        status = 0 if result["status"].startswith("PASS") else 1
     except BaseException as exc:
-        result = {"purpose": "V46_NATIVE_DEVELOPMENT_PREFLIGHT_ONLY", "status": "FAIL",
-                  "fresh_seed_execution": False, "exception": str(exc),
-                  "traceback": traceback.format_exc(), "python": platform.python_version()}
+        result["exception"] = str(exc)
+        result["traceback"] = traceback.format_exc()
         status = 1
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(result, indent=2, sort_keys=True) + "\n", encoding="utf-8")

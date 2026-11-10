@@ -1,0 +1,159 @@
+{
+  "study": "MENTRA_V39_SIX_SKILL_NATIVE_RELATIONAL_COMPOSITION",
+  "date": "2026-11-10",
+  "status": "FRESH_COMPLETED_HARD_CHAIN_GATE_FAILED",
+  "seeds": [
+    59301,
+    59302,
+    59303,
+    59304,
+    59305
+  ],
+  "development_seeds": [
+    59201,
+    59202,
+    59203
+  ],
+  "preregistration": "docs/research/NATIVE_RELATIONAL_CHAIN_V39_PREREG_2026-11-10.md",
+  "program_type": "native repository MentraLM plus supervised five-position pointer routing; synthetic teacher-provided rules",
+  "tasks": [
+    "AGENT",
+    "PATIENT",
+    "NEGATION_SWITCH",
+    "VERB_SWITCH",
+    "TEMPORAL_XOR",
+    "COMPOSED_XOR"
+  ],
+  "families": [
+    "role",
+    "role",
+    "conditional",
+    "conditional",
+    "compositional",
+    "compositional"
+  ],
+  "provenance": {
+    "model_git_blob_sha1": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "source_git_blob_sha1": {
+      "mentra/native_relational_chain.py": "c0a01d17c0fa1a23eeea762081b0f8932aad4616",
+      "mentra/native_composed_transfer.py": "66a0287bd09db14139597512a0d4e5a92227d244",
+      "tests/test_native_relational_chain.py": "0f4afea899ae8c0a793db9ce62ae20b0a317e5a9",
+      "tests/test_native_composed_transfer.py": "89abe4f166b038bdfba8dda925fe65e958fb2f78"
+    },
+    "hashes_checked_on_github_before_fresh": true,
+    "native_exact_original_source": true,
+    "fresh_raw_sha256": {
+      "NATIVE_RELATIONAL_CHAIN_V39_FRESH_RAW.json": "0bde4a73398b0dfea7315202177bcaa92e3a77142e8e02e06d0b135a8d8ff1e5",
+      "NATIVE_COMPOSITION_V39_FRESH_RAW.json": "2a98b7823d0e937dc68ed7f93efb107d684bed95b8647abd34e861003df1ba17"
+    },
+    "verifier": "read-only JSON consistency verifier, 10 seed-record groups /25 model arms verified",
+    "focused_local_tests": "17/17 PASS after fresh",
+    "full_original_repository_CI": "NOT_RUN",
+    "fresh_replays": "NONE"
+  },
+  "model": {
+    "native_base_parameters": 8232,
+    "linear_route_parameters_per_skill": 624,
+    "nonlinear_composer_parameters_per_new_skill": 3362,
+    "frozen_linear_final_parameters": 11976,
+    "frozen_nonlinear_final_parameters": 25666,
+    "training_per_skill": {
+      "unique_train": 256,
+      "validation": 96,
+      "heldout": 128,
+      "optimizer_steps": 200,
+      "batch": 32,
+      "gradient_presentations": 6400
+    },
+    "total_six_skill_gradient_presentations_per_seed": 38400,
+    "total_six_skill_optimizer_steps_per_seed": 1200,
+    "old_example_gradient_replay": 0
+  },
+  "fresh_results": {
+    "frozen_routes": {
+      "per_skill_correct": [
+        640,
+        640,
+        313,
+        309,
+        336,
+        356
+      ],
+      "new_skill_correct": 1954,
+      "new_skill_possible": 3200,
+      "old_answers_lost": 0
+    },
+    "plastic_no_replay": {
+      "per_skill_correct": [
+        640,
+        640,
+        311,
+        347,
+        329,
+        319
+      ],
+      "new_skill_correct": 1946,
+      "new_skill_possible": 3200,
+      "old_answers_lost": 873
+    },
+    "scratch_independent": {
+      "per_skill_correct": [
+        640,
+        640,
+        331,
+        329,
+        325,
+        309
+      ],
+      "new_skill_correct": 1934,
+      "new_skill_possible": 3200,
+      "old_answers_lost": null
+    },
+    "frozen_composer": {
+      "per_skill_correct": [
+        640,
+        640,
+        377,
+        343,
+        339,
+        329
+      ],
+      "new_skill_correct": 2028,
+      "new_skill_possible": 3200,
+      "old_answers_lost": 0
+    },
+    "scratch_composer": {
+      "per_skill_correct": [
+        640,
+        640,
+        602,
+        584,
+        339,
+        336
+      ],
+      "new_skill_correct": 2501,
+      "new_skill_possible": 3200,
+      "old_answers_lost": null
+    }
+  },
+  "gates": {
+    "integrity": "PASS",
+    "source_qualification": "PASS: 640/640 across 5 sources",
+    "six_skill_mastery": "FAIL: no frozen arm mastered both XOR tasks in any fresh seed; required 4/5 full chains",
+    "previous_skill_retention": "PASS via frozen isolated modules, 0 correct answers lost",
+    "marginal_step_efficiency": "NOT_DEMONSTRATED: all new stages consume same fixed 200 steps and XOR mastery absent",
+    "plastic_no_replay_retention": "FAIL: 873 previously correct answers lost",
+    "independent_OOD_or_natural_language": "NOT_TESTED"
+  },
+  "limitations": [
+    "Source AGENT and subsequent PATIENT were mastered; XOR tasks remained close to chance in all arms",
+    "Teacher code supplies symbolic grammar, tasks, and answer functions, not discovered meaning",
+    "Frozen correctness protects old answers structurally; it does not imply good acquisition on novel tasks",
+    "Nonlinear task heads have 3362 vs 624 parameters and must be compared to scratch with same capacity",
+    "The scratch_independent arm evaluates independent acquisition; retaining all scratch models would incur a larger storage portfolio",
+    "Training target arrays for all stages exist in the harness, but only the current-stage targets enter that stage's optimizer",
+    "Five model initialization seeds, not 3200 independent model replicates",
+    "Fresh seeds public and not sealed or externally blinded",
+    "No natural-language generalization, autonomous concept invention, fixed-capacity continual learning or falling cumulative cost"
+  ]
+}

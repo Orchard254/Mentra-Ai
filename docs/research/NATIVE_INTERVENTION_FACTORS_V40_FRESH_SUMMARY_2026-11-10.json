@@ -1,0 +1,894 @@
+{
+  "arms": [
+    "graph_active16",
+    "graph_degree3_active16",
+    "graph_random16",
+    "oracle_active16",
+    "raw_mlp_active16",
+    "raw_mlp_random64"
+  ],
+  "branch": "research/concept-formation-v1-2026-11-09",
+  "cost_per_seed": {
+    "action_ID_labeled_transition_triples": 512,
+    "all_six_task_presentations_per_arm": 30720,
+    "factor_graph_gradient_steps": 0,
+    "native_source_pretraining_presentations_separate": 6400,
+    "native_source_pretraining_steps_separate_not_used_by_readouts": 200,
+    "native_source_unique_training_examples": 256,
+    "per_task_batch": 32,
+    "per_task_readout_optimizer_steps": 160,
+    "per_task_supervised_presentations": 5120,
+    "primary_current_teacher_labels_for_six_tasks": 96,
+    "primary_current_teacher_labels_per_task": 16,
+    "primary_readout_parameters_per_task": 34,
+    "primary_six_readouts_parameters_total": 204,
+    "raw_64_current_teacher_labels_for_six_tasks": 384,
+    "raw_MLP_parameters_per_task": 2498,
+    "sensor_reading_occurrences": 1536
+  },
+  "date": "2026-11-10",
+  "development_json_sha256": "354e325148af4ea9884963fc348f5342cd25834c49a8c66fb78dc1e676e7c9e4",
+  "entire_original_repo_CI": "NOT_RUN",
+  "fresh_complete_seed_runs": 5,
+  "fresh_model_arm_runs": 30,
+  "fresh_stage_records": 180,
+  "per_seed": [
+    {
+      "active_state_coverage": 16,
+      "factor_positions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "per_arm": {
+        "graph_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            60,
+            60,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "graph_degree3_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            40,
+            40,
+            60,
+            40,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            77
+          ]
+        },
+        "graph_random16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            75,
+            71,
+            75,
+            77,
+            90,
+            89
+          ]
+        },
+        "oracle_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            60,
+            60,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "raw_mlp_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            60,
+            60,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            106
+          ]
+        },
+        "raw_mlp_random64": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            40,
+            60,
+            120
+          ],
+          "queried_unique_labels_per_task": 64,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            122
+          ]
+        }
+      },
+      "seed": 60201,
+      "silent_polarity_rewire_correct": {
+        "COMPOSED_XOR": 0,
+        "NEGATION_SWITCH": 0,
+        "TEMPORAL_XOR": 0
+      },
+      "source_old_correct": 128,
+      "unknown_token_refused": true
+    },
+    {
+      "active_state_coverage": 16,
+      "factor_positions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "per_arm": {
+        "graph_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "graph_degree3_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            40,
+            40,
+            40,
+            40,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            52
+          ]
+        },
+        "graph_random16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            71,
+            79,
+            71,
+            71,
+            71,
+            71
+          ]
+        },
+        "oracle_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            60,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "raw_mlp_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            140,
+            80,
+            60,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            125,
+            128,
+            128,
+            98
+          ]
+        },
+        "raw_mlp_random64": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            60,
+            60,
+            null
+          ],
+          "queried_unique_labels_per_task": 64,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            121
+          ]
+        }
+      },
+      "seed": 60202,
+      "silent_polarity_rewire_correct": {
+        "COMPOSED_XOR": 0,
+        "NEGATION_SWITCH": 0,
+        "TEMPORAL_XOR": 0
+      },
+      "source_old_correct": 128,
+      "unknown_token_refused": true
+    },
+    {
+      "active_state_coverage": 16,
+      "factor_positions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "per_arm": {
+        "graph_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            60,
+            60,
+            40,
+            60
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "graph_degree3_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            60,
+            40,
+            40,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            46
+          ]
+        },
+        "graph_random16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            80,
+            80,
+            60,
+            68,
+            74,
+            60
+          ]
+        },
+        "oracle_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            60,
+            60,
+            40,
+            60
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "raw_mlp_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            120,
+            113,
+            81
+          ]
+        },
+        "raw_mlp_random64": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            60,
+            60,
+            null
+          ],
+          "queried_unique_labels_per_task": 64,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            119
+          ]
+        }
+      },
+      "seed": 60203,
+      "silent_polarity_rewire_correct": {
+        "COMPOSED_XOR": 0,
+        "NEGATION_SWITCH": 0,
+        "TEMPORAL_XOR": 0
+      },
+      "source_old_correct": 128,
+      "unknown_token_refused": true
+    },
+    {
+      "active_state_coverage": 16,
+      "factor_positions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "per_arm": {
+        "graph_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "graph_degree3_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            40,
+            60,
+            40,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            45
+          ]
+        },
+        "graph_random16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            52,
+            72,
+            70,
+            69,
+            62,
+            62
+          ]
+        },
+        "oracle_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            40,
+            40,
+            40
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "raw_mlp_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            60,
+            80,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            126,
+            114,
+            88
+          ]
+        },
+        "raw_mlp_random64": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            40,
+            60,
+            80
+          ],
+          "queried_unique_labels_per_task": 64,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            121
+          ]
+        }
+      },
+      "seed": 60204,
+      "silent_polarity_rewire_correct": {
+        "COMPOSED_XOR": 0,
+        "NEGATION_SWITCH": 0,
+        "TEMPORAL_XOR": 0
+      },
+      "source_old_correct": 128,
+      "unknown_token_refused": true
+    },
+    {
+      "active_state_coverage": 16,
+      "factor_positions": [
+        1,
+        3,
+        5,
+        6
+      ],
+      "per_arm": {
+        "graph_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            40,
+            60,
+            40,
+            60
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "graph_degree3_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            40,
+            60,
+            40,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            72
+          ]
+        },
+        "graph_random16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            null,
+            null,
+            null,
+            null,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            77,
+            77,
+            82,
+            77,
+            85,
+            90
+          ]
+        },
+        "oracle_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            60,
+            40,
+            60,
+            40,
+            60
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "raw_mlp_active16": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            60,
+            60,
+            null,
+            null
+          ],
+          "queried_unique_labels_per_task": 16,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            104,
+            106
+          ]
+        },
+        "raw_mlp_random64": {
+          "forgotten_old_correct": 0,
+          "masteries": [
+            40,
+            40,
+            40,
+            60,
+            60,
+            80
+          ],
+          "queried_unique_labels_per_task": 64,
+          "scores": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            115
+          ]
+        }
+      },
+      "seed": 60205,
+      "silent_polarity_rewire_correct": {
+        "COMPOSED_XOR": 0,
+        "NEGATION_SWITCH": 0,
+        "TEMPORAL_XOR": 0
+      },
+      "source_old_correct": 128,
+      "unknown_token_refused": true
+    }
+  ],
+  "pr_number": 26,
+  "pre_fresh_source_lock_commit": "5ec5cf3f0cbc4a99ccbdda662ab96c46baf79315",
+  "prereg_commit": "1cd053c52a90845a25ff75759a690b3456d1892c",
+  "raw_fresh_bytes": 164011,
+  "raw_fresh_json_sha256": "e89c3de5a5250be4e7832956080e7826b2276ba13ad2ab297e04aca50b3fc2b2",
+  "readonly_raw_verifier": "PASS",
+  "scientific_limitations": [
+    "Four intervention action IDs and binary graph-color constraint are supplied by engineer",
+    "Degree-four polynomial interaction basis is explicitly engineered",
+    "Six task rules and pointer target generator are externally supplied",
+    "Active sampling sees all 16 factor patterns; no unseen factor patterns in heldout",
+    "Auxiliary symbolic graph supplies factors; existing native MentraLM is separately trained but unused by readout",
+    "512 action-ID supervision records plus 96 target labels exceed 384 labels of raw64 baseline across six skills",
+    "Old heads are stored independently and frozen, so retention does not prove shared-weight consolidation",
+    "Open-world silent polarity rewiring yields 0/1920 correct on three affected tasks across five seeds",
+    "Only five nonsealed independent model seeds; no human language or autonomous semantics claim"
+  ],
+  "seeds": [
+    60201,
+    60202,
+    60203,
+    60204,
+    60205
+  ],
+  "source_sha1": {
+    "mentra/factor_transfer.py": "b953eeca0c9bf70c76d8b9ef80d7763b781ccaa6",
+    "mentra/interventional_graph.py": "15793fc1bcfa0f75a81a2a8a7904d7301facc36f",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_relational_chain.py": "c0a01d17c0fa1a23eeea762081b0f8932aad4616",
+    "tests/test_interventional_graph.py": "ec0438de617a718a3ffc7dfb7e512fdab2fe95df"
+  },
+  "study": "MENTRA_V40_INTERVENTION_FACTOR_GRAPH_AND_GENERIC_COMPOSITION",
+  "summary": {
+    "graph_active16": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 5,
+      "new_correct": 3200,
+      "per_task_correct": [
+        640,
+        640,
+        640,
+        640,
+        640,
+        640
+      ],
+      "stage_stable_mastery": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "graph_degree3_active16": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 0,
+      "new_correct": 2852,
+      "per_task_correct": [
+        640,
+        640,
+        640,
+        640,
+        640,
+        292
+      ],
+      "stage_stable_mastery": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        0
+      ]
+    },
+    "graph_random16": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 0,
+      "new_correct": 1853,
+      "per_task_correct": [
+        355,
+        379,
+        358,
+        362,
+        382,
+        372
+      ],
+      "stage_stable_mastery": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "oracle_active16": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 5,
+      "new_correct": 3200,
+      "per_task_correct": [
+        640,
+        640,
+        640,
+        640,
+        640,
+        640
+      ],
+      "stage_stable_mastery": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "raw_mlp_active16": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 0,
+      "new_correct": 2973,
+      "per_task_correct": [
+        640,
+        640,
+        637,
+        630,
+        587,
+        479
+      ],
+      "stage_stable_mastery": [
+        5,
+        5,
+        5,
+        4,
+        2,
+        0
+      ]
+    },
+    "raw_mlp_random64": {
+      "forgotten_old_correct": 0,
+      "full_chain_mastered": 1,
+      "new_correct": 3158,
+      "per_task_correct": [
+        640,
+        640,
+        640,
+        640,
+        640,
+        598
+      ],
+      "stage_stable_mastery": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        3
+      ]
+    }
+  },
+  "targeted_tests_pre_and_post": "16/16 passed",
+  "verdict": "FINITE_INTERVENTION_COMPOSITION_PASS; OPEN_WORLD_SEMANTIC_DRIFT_FAIL; NATIVE_WEIGHT_TRANSFER_NOT_TESTED; CUMULATIVE_SAMPLE_EFFICIENCY_NOT_ESTABLISHED"
+}

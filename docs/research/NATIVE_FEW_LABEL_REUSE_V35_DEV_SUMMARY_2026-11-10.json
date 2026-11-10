@@ -1,0 +1,152 @@
+{
+  "arms": [
+    "full352",
+    "random32",
+    "disagreement32",
+    "random16",
+    "disagreement16",
+    "always_new"
+  ],
+  "full_CI": "not run",
+  "independence_unit": "3 independently initialized native neural models; 11 tasks per seed correlated",
+  "interpretation": "32-label approaches reduce 27.5% current-task unique label requests but do not outperform equal-budget random; 16-label approaches have subthreshold reuse and disagreement16 falsely accepts one rare exception",
+  "phase": "DEVELOPMENT_ONLY",
+  "raw_source": {
+    "bytes": 448622,
+    "sha256": "cfbb505669283593758f89122a38c7dd405329e642e21beeda9cb7959ab153f3"
+  },
+  "seeds": [
+    56501,
+    56502,
+    56503
+  ],
+  "study": "MENTRA_V35_FEW_LABEL_NEURAL_SKILL_REUSE",
+  "summary": {
+    "always_new": {
+      "acquisition_correct": 4169,
+      "correct_by_seed": [
+        1363,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 24.882085585000013,
+      "false_reuse": 0,
+      "final_correct": 4169,
+      "label_presentations": 253440,
+      "net_forgetting": 0,
+      "reused": 0,
+      "routes": 33,
+      "sparse_auxiliary_teacher_queries": 0,
+      "sparse_false_reuse": 0,
+      "steps": 7920,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 11616,
+      "verification_only_labels_for_reused_tasks": 0
+    },
+    "disagreement16": {
+      "acquisition_correct": 4206,
+      "correct_by_seed": [
+        1400,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 17.803621916000008,
+      "false_reuse": 0,
+      "final_correct": 4206,
+      "label_presentations": 168960,
+      "net_forgetting": 0,
+      "reused": 11,
+      "routes": 22,
+      "sparse_auxiliary_teacher_queries": 41,
+      "sparse_false_reuse": 1,
+      "steps": 5280,
+      "subthreshold_reuse": 1,
+      "unique_current_labels": 7920,
+      "verification_only_labels_for_reused_tasks": 176
+    },
+    "disagreement32": {
+      "acquisition_correct": 4169,
+      "correct_by_seed": [
+        1363,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 19.88638094599999,
+      "false_reuse": 0,
+      "final_correct": 4169,
+      "label_presentations": 176640,
+      "net_forgetting": 0,
+      "reused": 10,
+      "routes": 23,
+      "sparse_auxiliary_teacher_queries": 34,
+      "sparse_false_reuse": 0,
+      "steps": 5520,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 8416,
+      "verification_only_labels_for_reused_tasks": 320
+    },
+    "full352": {
+      "acquisition_correct": 4169,
+      "correct_by_seed": [
+        1363,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 20.448175820999996,
+      "false_reuse": 0,
+      "final_correct": 4169,
+      "label_presentations": 176640,
+      "net_forgetting": 0,
+      "reused": 10,
+      "routes": 23,
+      "sparse_auxiliary_teacher_queries": 1056,
+      "sparse_false_reuse": 0,
+      "steps": 5520,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 11616,
+      "verification_only_labels_for_reused_tasks": 3520
+    },
+    "random16": {
+      "acquisition_correct": 4206,
+      "correct_by_seed": [
+        1400,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 17.19656580299999,
+      "false_reuse": 0,
+      "final_correct": 4206,
+      "label_presentations": 168960,
+      "net_forgetting": 0,
+      "reused": 11,
+      "routes": 22,
+      "sparse_auxiliary_teacher_queries": 32,
+      "sparse_false_reuse": 0,
+      "steps": 5280,
+      "subthreshold_reuse": 1,
+      "unique_current_labels": 7920,
+      "verification_only_labels_for_reused_tasks": 176
+    },
+    "random32": {
+      "acquisition_correct": 4169,
+      "correct_by_seed": [
+        1363,
+        1408,
+        1398
+      ],
+      "cpu_process_seconds": 18.670976838,
+      "false_reuse": 0,
+      "final_correct": 4169,
+      "label_presentations": 176640,
+      "net_forgetting": 0,
+      "reused": 10,
+      "routes": 23,
+      "sparse_auxiliary_teacher_queries": 51,
+      "sparse_false_reuse": 0,
+      "steps": 5520,
+      "subthreshold_reuse": 0,
+      "unique_current_labels": 8416,
+      "verification_only_labels_for_reused_tasks": 320
+    }
+  }
+}

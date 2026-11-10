@@ -1,0 +1,178 @@
+{
+  "branch": "research/concept-formation-v1-2026-11-09",
+  "budget_per_seed": {
+    "action_supervised_gradient_presentations_per_arm": 19200,
+    "factor_steps_per_arm": 300,
+    "factor_training_model_slots": "See each raw run factor_cost and optimizer_slots; held constant for rank-4 LoRA",
+    "factor_triplets": 512,
+    "source_gradient_presentations": 6400,
+    "source_older_train_labels": 256,
+    "source_steps": 200,
+    "source_validation_labels": 96,
+    "task_law_teacher_labels_max_per_arm": 48
+  },
+  "date": "2026-11-10",
+  "dev_seeds": [
+    64501,
+    64502,
+    64503
+  ],
+  "fresh_seeds": [
+    64601,
+    64602,
+    64603,
+    64604,
+    64605
+  ],
+  "gate": {
+    "full_repository_ci": "NOT_RUN",
+    "integrity": "PASS",
+    "marginal_learning_efficiency": "NOT_DEMONSTRATED",
+    "native_transfer": "FAIL_0_OF_5",
+    "old_skill_retention": "PASS_BY_FROZEN_ISOLATION_ONLY",
+    "single_group_causal_localization": "NOT_ESTABLISHED",
+    "source_qualification": "PASS_5_OF_5"
+  },
+  "independent_verifier": {
+    "checked_arms": 50,
+    "checked_seeds": 5,
+    "checked_skill_slots": 300,
+    "raw_sha256": {
+      "64601": "3c4cb722a3da596f3aacde368b51f96d49109e3bb087a5ace95817853ffcef29",
+      "64602": "a287b8dcbf7c359c89a1b4da7bc8ce857ea5cfe1c227659f21b7a36c232a2592",
+      "64603": "a0ed53a87e0ff5b31cf819dc9c2229524ce13f2f7887d402cc4d3b10319786aa",
+      "64604": "105f6956ed807e5015be9ac5830b32d7c51dbfee83472c496e43ac5b5cdadab0",
+      "64605": "4d871caa966ce8a74cd9492773f0ec40625a5914ce150494c1968ad1fc97638f"
+    },
+    "single_group_candidates": [],
+    "source_qualified": 5,
+    "status": "PASS"
+  },
+  "limitations": [
+    "Factors are synthetic and named actions are supervised",
+    "Transfer groups are transplanted in isolation, potentially disrupting cross-layer co-adaptation",
+    "Success with 2/5 pretrained-final-norm swaps is exploratory multiple comparison, not stable causal benefit",
+    "No new factor labels from an external environment or non-affine relation discovery",
+    "Old-route retention by path isolation, not joint plastic neural learning"
+  ],
+  "pr": 26,
+  "prereg_locked_before_fresh": true,
+  "raw_per_seed": [
+    {
+      "complete_chain_arms": [],
+      "seed": 64601,
+      "source_heldout_audit_correct": 128,
+      "source_mastery_step": 40,
+      "source_val_correct": 96
+    },
+    {
+      "complete_chain_arms": [],
+      "seed": 64602,
+      "source_heldout_audit_correct": 128,
+      "source_mastery_step": 60,
+      "source_val_correct": 96
+    },
+    {
+      "complete_chain_arms": [
+        "scratch_with_final_norm"
+      ],
+      "seed": 64603,
+      "source_heldout_audit_correct": 128,
+      "source_mastery_step": 40,
+      "source_val_correct": 96
+    },
+    {
+      "complete_chain_arms": [],
+      "seed": 64604,
+      "source_heldout_audit_correct": 128,
+      "source_mastery_step": 60,
+      "source_val_correct": 96
+    },
+    {
+      "complete_chain_arms": [
+        "scratch",
+        "scratch_with_final_norm"
+      ],
+      "seed": 64605,
+      "source_heldout_audit_correct": 128,
+      "source_mastery_step": 60,
+      "source_val_correct": 96
+    }
+  ],
+  "source_git_blobs": {
+    "docs/research/NATIVE_WEIGHT_TRANSPLANT_V45_PREREG_2026-11-10.md": "6708e04c343a247f2153cb76b4a251512ac203be",
+    "docs/research/V45_DEVELOPMENT_SUMMARY_2026-11-10.json": "be99e6e529e1fb2f9f7082b75ba21373fd2aae6b",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_layer_transplant.py": "824d72a76642bf660509d1c350bd5c0f1534627f",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+    "tests/test_native_layer_transplant.py": "f623376fda586868ba1c91a790afd38f4cb993e5"
+  },
+  "study": "V45_NATIVE_PRETRAINED_WEIGHT_GROUP_TRANSPLANT",
+  "summary": {
+    "scratch": {
+      "chains": 1,
+      "correct": 2308,
+      "covered": 2432,
+      "possible": 3200
+    },
+    "scratch_with_attention": {
+      "chains": 0,
+      "correct": 1037,
+      "covered": 1152,
+      "possible": 3200
+    },
+    "scratch_with_embeddings": {
+      "chains": 0,
+      "correct": 956,
+      "covered": 1024,
+      "possible": 3200
+    },
+    "scratch_with_final_norm": {
+      "chains": 2,
+      "correct": 2432,
+      "covered": 2432,
+      "possible": 3200
+    },
+    "scratch_with_mlp": {
+      "chains": 0,
+      "correct": 987,
+      "covered": 1152,
+      "possible": 3200
+    },
+    "source": {
+      "chains": 0,
+      "correct": 447,
+      "covered": 512,
+      "possible": 3200
+    },
+    "source_reset_attention": {
+      "chains": 0,
+      "correct": 749,
+      "covered": 1024,
+      "possible": 3200
+    },
+    "source_reset_embeddings": {
+      "chains": 0,
+      "correct": 635,
+      "covered": 768,
+      "possible": 3200
+    },
+    "source_reset_final_norm": {
+      "chains": 0,
+      "correct": 313,
+      "covered": 384,
+      "possible": 3200
+    },
+    "source_reset_mlp": {
+      "chains": 0,
+      "correct": 397,
+      "covered": 512,
+      "possible": 3200
+    }
+  },
+  "toolchain": {
+    "python": "3.13.5",
+    "threads": 2,
+    "torch": "2.10.0+cpu"
+  }
+}

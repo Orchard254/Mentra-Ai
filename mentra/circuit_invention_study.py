@@ -198,6 +198,5 @@ def main():
                       'candidate_counts_by_gate':data['candidate_counts_by_gate']},
                       sort_keys=True),flush=True)
 
-
 if __name__=='__main__':
     main()

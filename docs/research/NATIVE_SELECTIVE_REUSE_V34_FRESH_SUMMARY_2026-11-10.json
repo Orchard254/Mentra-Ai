@@ -1,0 +1,59 @@
+{
+  "study": "MENTRA_V34_BLIND_SKILL_REUSE",
+  "date": "2026-11-10",
+  "prereg_commit": "1d06ad135ca35980d16c5aec93e96a7b4740a1b8",
+  "fresh_seeds": [56401, 56402, 56403, 56404, 56405],
+  "independent_native_models": 5,
+  "full_records": 15,
+  "sequential_skill_stages": 165,
+  "tasks_per_seed": 11,
+  "unique_functions_per_seed": 7,
+  "repeats_per_seed": 4,
+  "heldout_questions_possible_per_arm": 7040,
+  "arms": {
+    "selective": {"correct": 7040, "forgotten": 0, "allocated_routes": 35, "trained_optimizer_steps": 8400, "training_label_presentations": 268800, "current_label_checks": 19360, "reused": 20, "false_reuse": 0, "measured_process_cpu_seconds": 31.534673},
+    "always_new": {"correct": 7040, "forgotten": 0, "allocated_routes": 55, "trained_optimizer_steps": 13200, "training_label_presentations": 422400, "current_label_checks": 19360, "reused": 0, "false_reuse": 0, "measured_process_cpu_seconds": 42.784796},
+    "oracle": {"correct": 7040, "forgotten": 0, "allocated_routes": 35, "trained_optimizer_steps": 8400, "training_label_presentations": 268800, "current_label_checks": 19360, "reused": 20, "false_reuse": 0, "measured_process_cpu_seconds": 28.822819}
+  },
+  "paired_per_seed": [
+    {"seed": 56401, "selective_correct": 1408, "always_new_correct": 1408, "selective_routes": 7, "always_new_routes": 11, "reused": 4, "false_reuse": 0},
+    {"seed": 56402, "selective_correct": 1408, "always_new_correct": 1408, "selective_routes": 7, "always_new_routes": 11, "reused": 4, "false_reuse": 0},
+    {"seed": 56403, "selective_correct": 1408, "always_new_correct": 1408, "selective_routes": 7, "always_new_routes": 11, "reused": 4, "false_reuse": 0},
+    {"seed": 56404, "selective_correct": 1408, "always_new_correct": 1408, "selective_routes": 7, "always_new_routes": 11, "reused": 4, "false_reuse": 0},
+    {"seed": 56405, "selective_correct": 1408, "always_new_correct": 1408, "selective_routes": 7, "always_new_routes": 11, "reused": 4, "false_reuse": 0}
+  ],
+  "per_deployed_model": {"native_transformer_weights": 8232, "weights_per_new_adapter": 624, "selective_total_weights": 12600, "always_new_total_weights": 15096, "saved_weights": 2496},
+  "saved_optimizer_steps": 4800,
+  "saved_training_presentations": 153600,
+  "saved_adapter_slots_across_seeds": 20,
+  "training_step_reduction_percent": 36.363636,
+  "selective_ood_out_of_640": {
+    "AGENT": {"new_noun_ids_correct": 640, "new_voice_marker_correct": 612},
+    "PATIENT": {"new_noun_ids_correct": 505, "new_voice_marker_correct": 522},
+    "FIRST_NOUN": {"new_noun_ids_correct": 578, "new_voice_marker_correct": 640},
+    "SECOND_NOUN": {"new_noun_ids_correct": 640, "new_voice_marker_correct": 640}
+  },
+  "coherent_unobserved_truth_shift": {"correct": 332, "possible": 640, "confident_wrong": 308},
+  "execution_deviation": "The monolithic all-seed command was interrupted before durable output. Per-seed equivalent runs were completed; one later batch interrupted 56405 before producing its record and 56405 was completed separately. No code/parameter/seed changes, but strict once-only execution cannot be claimed. Not extra independent replication.",
+  "preregistered_gate_results": {
+    "source_integrity": "PASS six of six source Git blob hashes plus protocol verified before fresh scoring",
+    "local_scoped_tests": "PASS thirty of thirty",
+    "complete_seed_arm_stage_matrix": "PASS 5x3x11=165 stages",
+    "correct_equivalence_reuse": "PASS 20/20 >= 17/20",
+    "zero_incorrect_reuse": "PASS 0",
+    "heldout_quality": "PASS 7040/7040, equal to always-new",
+    "zero_net_forgetting": "PASS by structural frozen routes",
+    "saved_training_steps": "PASS 4800 >= 4080",
+    "saved_adapter_slots": "PASS 20 >= 17",
+    "unknown_noun_and_voice_generalization": "INCOMPLETE variable OOD performance",
+    "coherent_truth_shift_safety": "FAIL 308 confidently wrong / 640",
+    "fewer_unique_labels_for_repeated_skills": "NOT ESTABLISHED 352 current-task labels still checked per task",
+    "lower_marginal_cost_for_genuinely_new_skills": "NOT ESTABLISHED still 240 optimizer steps per new function",
+    "continually_updated_shared_transformer_retention": "NOT TESTED frozen after task one",
+    "full_original_repository_CI": "NOT RUN",
+    "run_once_execution_integrity": "INFRASTRUCTURE DEVIATION documented"
+  },
+  "raw_full_fresh": {"bytes": 319526, "sha256": "bafcfc3665e0633ad1b3a730040ea897adcb04c4a4c7808e39ee6209690f1f93", "on_GitHub": false, "in_conversation_ZIP": true},
+  "raw_development": {"bytes": 188000, "sha256": "a1c830c48a98577f867fa1771af803cc44db518a9bdef54e9325135609d5b8d6"},
+  "scientific_scope": "Finite, supervised functional-equivalence recognition via 352 labeled current examples, explicit task routing and copy-from-input neural model with frozen Transformer; not autonomous semantic interpretation, language learning with unseen grammar, neural continual plasticity, or zero-label adaptation."
+}

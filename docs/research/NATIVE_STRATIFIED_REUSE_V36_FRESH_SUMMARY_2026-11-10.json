@@ -1,0 +1,188 @@
+{
+  "annotation_savings_pct": 19.824380165289256,
+  "arms": [
+    "full352",
+    "full_strict",
+    "random32",
+    "disagreement32",
+    "stratified32",
+    "certified96"
+  ],
+  "cpu_ratio_vs_full352": 0.8789442931006415,
+  "gates": {
+    "annotation_savings": true,
+    "cpu_ratio": true,
+    "curriculum_reuse": true,
+    "form_exception": true,
+    "heldout_quality": true,
+    "integrity": true,
+    "known_pool_96_percent_quality": true,
+    "noun_exact_equivalence": false
+  },
+  "model_arm_runs": 30,
+  "phase": "prospectively_locked_fresh",
+  "prereg_git_commit": "549120f2f7672d8cb06dc452c0f3def7adb3946f",
+  "raw_file_manifest": [
+    {
+      "bytes": 228571,
+      "file": "V36_FRESH_SEED_56801.json",
+      "seed": 56801,
+      "sha256": "26b82fe220d04aa0ff3013432bdda5266481f208aba9a1e3ea970afbac80958e"
+    },
+    {
+      "bytes": 228470,
+      "file": "V36_FRESH_SEED_56802.json",
+      "seed": 56802,
+      "sha256": "bc44c08ead642f64170c8987413b92ed27240dbdf5798690ef530372b32b88da"
+    },
+    {
+      "bytes": 227924,
+      "file": "V36_FRESH_SEED_56803.json",
+      "seed": 56803,
+      "sha256": "cdb3016dbabd1786360c98e8f5bdd436758213c445a8e8de27a1ca90deda13fb"
+    },
+    {
+      "bytes": 228382,
+      "file": "V36_FRESH_SEED_56804.json",
+      "seed": 56804,
+      "sha256": "55b55a3bd4ab1d96cc8dba7375fa6c97104a6a6dd6e177af80a5bb3ee67fdc0a"
+    },
+    {
+      "bytes": 223288,
+      "file": "V36_FRESH_SEED_56805.json",
+      "seed": 56805,
+      "sha256": "18b718617212c0af1ba5ada6858c63211d7ec8f10ccd45fe815eb6c726aa17e5"
+    }
+  ],
+  "seeds": [
+    56801,
+    56802,
+    56803,
+    56804,
+    56805
+  ],
+  "sequential_skill_stages": 330,
+  "source_integrity": {
+    "mentra/stratified_skill_reuse.py": "64f6e12ce4c104b302e2cfa871d2624ba58ca9e8",
+    "tests/test_stratified_skill_reuse.py": "8520cafb810a43fbcf3946acc0f86b3078b768e5"
+  },
+  "study": "MENTRA_V36_STRATIFIED_REUSE_FRESH",
+  "summary": {
+    "certified96": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 457,
+      "cpu_process_seconds": 29.53417914200001,
+      "current_labels": 15522,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 1,
+      "reused": 19,
+      "routes": 36,
+      "seeds": 5,
+      "steps": 8640,
+      "training_label_presentations": 276480,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "disagreement32": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 143,
+      "cpu_process_seconds": 30.013807933000013,
+      "current_labels": 12960,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 2,
+      "reused": 20,
+      "routes": 35,
+      "seeds": 5,
+      "steps": 8400,
+      "training_label_presentations": 268800,
+      "undertrained_reuse": 1,
+      "wrong_reuse": 0
+    },
+    "full352": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 3520,
+      "cpu_process_seconds": 33.601878269,
+      "current_labels": 19360,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 5,
+      "reused": 19,
+      "routes": 36,
+      "seeds": 5,
+      "steps": 8640,
+      "training_label_presentations": 276480,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "full_strict": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 3520,
+      "cpu_process_seconds": 29.703636334000002,
+      "current_labels": 19360,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 0,
+      "reused": 19,
+      "routes": 36,
+      "seeds": 5,
+      "steps": 8640,
+      "training_label_presentations": 276480,
+      "undertrained_reuse": 0,
+      "wrong_reuse": 0
+    },
+    "random32": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 154,
+      "cpu_process_seconds": 28.957825750999998,
+      "current_labels": 12960,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 1,
+      "reused": 20,
+      "routes": 35,
+      "seeds": 5,
+      "steps": 8400,
+      "training_label_presentations": 268800,
+      "undertrained_reuse": 1,
+      "wrong_reuse": 0
+    },
+    "stratified32": {
+      "acquisition_correct": 7040,
+      "auxiliary_labels": 252,
+      "cpu_process_seconds": 29.56614884700001,
+      "current_labels": 12960,
+      "final_correct": 7040,
+      "final_possible": 7040,
+      "form_false_reuse": 0,
+      "net_forgetting": 0,
+      "noun_false_reuse": 4,
+      "reused": 20,
+      "routes": 35,
+      "seeds": 5,
+      "steps": 8400,
+      "training_label_presentations": 268800,
+      "undertrained_reuse": 1,
+      "wrong_reuse": 0
+    }
+  },
+  "warnings": [
+    "Noun-dependent near-match failed exact equivalence in 1/5 certified seeds",
+    "All fresh models share a researcher-specified finite synthetic grammar and labels assumed honest",
+    "A known-pool 96% statistical certificate is NOT a global exact equivalence certificate",
+    "No shared Transformer weights changed after first skill and genuinely new task cost is unchanged",
+    "Original repository complete CI not run; local 10 new focused tests passed",
+    "Current seeded pseudo-random verification is not adversary-secret and is not robust to adaptive malicious teacher"
+  ]
+}

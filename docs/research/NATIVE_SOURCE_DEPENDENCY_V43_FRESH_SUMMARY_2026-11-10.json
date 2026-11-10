@@ -1,0 +1,108 @@
+{
+  "study": "MENTRA_V43_SOURCE_QUALIFICATION_AND_NATIVE_DEPENDENCY",
+  "date": "2026-11-10",
+  "fresh_seeds": [
+    62401,
+    62402,
+    62403,
+    62404,
+    62405
+  ],
+  "preregistered_fresh_runs": 5,
+  "policy_arm_records": 25,
+  "unique_factor_training_executions": 20,
+  "source_gate_validation_threshold": "92/96 and two consecutive >=95% validation checkpoints",
+  "source_validation_scores": {
+    "62401": 96,
+    "62402": 96,
+    "62403": 96,
+    "62404": 96,
+    "62405": 48
+  },
+  "source_heldout_scores_audit_only": {
+    "62401": 128,
+    "62402": 128,
+    "62403": 128,
+    "62404": 128,
+    "62405": 51
+  },
+  "refused_seed": 62405,
+  "source_qualified_count": 4,
+  "results": {
+    "gated_pretrained": {
+      "complete_chains": 4,
+      "correct": 2560,
+      "covered": 2560,
+      "possible": 3200,
+      "source_refusals": 1,
+      "factor_steps": 1200
+    },
+    "ungated_pretrained": {
+      "complete_chains": 5,
+      "correct": 3200,
+      "covered": 3200,
+      "possible": 3200,
+      "source_refusals": 0,
+      "factor_steps": 1500
+    },
+    "skip_only": {
+      "complete_chains": 5,
+      "correct": 3200,
+      "covered": 3200,
+      "possible": 3200,
+      "source_refusals": 0,
+      "factor_steps": 1500
+    },
+    "native_only": {
+      "complete_chains": 0,
+      "correct": 648,
+      "covered": 896,
+      "possible": 3200,
+      "source_refusals": 0,
+      "factor_steps": 1500
+    },
+    "scratch_full": {
+      "complete_chains": 5,
+      "correct": 3200,
+      "covered": 3200,
+      "possible": 3200,
+      "source_refusals": 0,
+      "factor_steps": 1500
+    }
+  },
+  "raw_fresh_json_sha256": "572ed9717d49513262d7612151751ceffa7f830ec67bf17d08706eac1ed4ce7a",
+  "raw_fresh_bytes": 90596,
+  "raw_json_location": "Separate user evidence archive; not fully uploaded to GitHub",
+  "scoped_local_tests": "10/10 PASS pre and post fresh",
+  "original_repo_CI": "NOT_EXECUTED",
+  "source_blob_sha1": "366b1d6dc455fa17422383641e00c543554b5938",
+  "tests_blob_sha1": "b967eb50b3b489366f78b9747086911a27bd22ad",
+  "prereg_blob_sha1": "2a2527e7e6bfb512b1a078eac35ccf66cfee246d",
+  "frozen_original_model_blob_sha1": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+  "gate_verdicts": {
+    "integrity": "PASS",
+    "source_qualification_refusal": "PASS",
+    "all_five_sources_qualified": "FAIL (4/5)",
+    "bounded_new_skill_acquisition": "PASS with 4/5 chains and 80% coverage",
+    "effective_native_representation_transfer": "NOT DEMONSTRATED (skip-only 5/5, native-only 0/5)",
+    "marginal_and_cumulative_efficiency_vs_scratch": "FAIL",
+    "old_source_retention": "PASS by mechanical freeze",
+    "full_certification": "FAIL"
+  },
+  "costs": {
+    "gated_source_steps_total": 1000,
+    "gated_factor_steps_total": 1200,
+    "gated_gradient_presentations_total": 108800,
+    "scratch_factor_steps_total": 1500,
+    "scratch_gradient_presentations_total": 96000,
+    "action_labelled_triplets_per_factor_training": 512,
+    "task_teacher_labels_per_complete_chain": 48
+  },
+  "caveats": [
+    "Unanswered native-only predictions are abstentions, not incorrect predictions",
+    "Gated and ungated share one trained output on qualified sources; do not double count physical training",
+    "No old labels replayed and no old native/route weight changes",
+    "Model uses fixed action IDs, binary toggle assumption, and engineered affine GF(2) rule search",
+    "No autonomously learned semantics or external open-world evaluation"
+  ]
+}

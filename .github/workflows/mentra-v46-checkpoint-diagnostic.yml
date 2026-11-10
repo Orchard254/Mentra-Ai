@@ -1,0 +1,57 @@
+name: Mentra V46 source checkpoint diagnostic (development only)
+on:
+  push:
+    branches: [research/concept-formation-v1-2026-11-09]
+    paths:
+      - scripts/diagnose_native_v46_checkpoints.py
+      - tests/test_native_v46_checkpoints.py
+      - .github/workflows/mentra-v46-checkpoint-diagnostic.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mentra-v46-checkpoint-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU PyTorch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check torch --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile and test additive checkpoint probes
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/diagnose_native_v46_checkpoints.py tests/test_native_v46_checkpoints.py
+          python -m unittest discover -s tests -p 'test_native_v46_checkpoints.py' -v
+      - name: Development checkpoint and gradient access audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/diagnose_native_v46_checkpoints.py --factor-steps 20 --output artifacts/v46_native_checkpoint_gradient_dev.json
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('artifacts/v46_native_checkpoint_gradient_dev.json').read_text())
+          assert not d['fresh_seed_execution']
+          assert [x['seed'] for x in d['records']]==[64701,64702,64703]
+          assert all([p['source_steps'] for p in r['checkpoint_records']]==[0,20,80,200] for r in d['records'])
+          assert all(p['old_native_unchanged'] and p['old_route_unchanged']
+                     for r in d['records'] for p in r['checkpoint_records'])
+          print('SCOPED_DEVELOPMENT_DIAGNOSTIC_PASS')
+          PY
+      - name: Upload diagnostic artifact (including on failure)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mentra-v46-checkpoint-dev
+          path: artifacts/v46_native_checkpoint_gradient_dev.json
+          if-no-files-found: ignore

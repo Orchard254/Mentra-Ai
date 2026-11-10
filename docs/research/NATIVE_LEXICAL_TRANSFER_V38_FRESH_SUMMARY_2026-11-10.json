@@ -1,0 +1,189 @@
+{
+  "study": "MENTRA_V38_NATIVE_LEXICAL_SYNTAX_TRANSFER",
+  "date": "2026-11-10",
+  "seeds": [
+    58201,
+    58202,
+    58203,
+    58204,
+    58205
+  ],
+  "scope": "Native repository MentraLM and five-position pointer adapter, engineered same AGENT rule using eight new nouns and two new voice markers plus reordered verb/voice positions; no new semantic rule",
+  "prereg_commit": "f0e7bb720cdf1515a5d225c746db7ef151ecd683",
+  "pre_fresh_a1_commit": "adeb8810938fed3d70f284c98cba55425a582160",
+  "source_locks": {
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_lexical_transfer.py": "2f9ad0980ed656f4ada1b3b92d1b150523a634fe",
+    "tests/test_native_lexical_transfer.py": "1099cb64a0736bc204620613be64bec76967425e"
+  },
+  "raw_fresh_sha256": "5250470269a807d86788468c614b1bbc0c705909f7a05b7e38150018191c974a",
+  "raw_fresh_byte_count": 20780,
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "cpu_threads": 2
+  },
+  "source_old_heldout": [
+    128,
+    128,
+    128,
+    128,
+    128
+  ],
+  "results": {
+    "frozen_new_rows": {
+      "new_correct": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "pooled_correct": 640,
+      "possible": 640,
+      "old_retention_delta": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "old_route_frozen_all": true,
+      "old_embedding_rows_frozen_all": true,
+      "new_rows_updated_all": true,
+      "first_two_validation_mastery_steps": [
+        null,
+        120,
+        80,
+        40,
+        40
+      ],
+      "deployed_params_each": 9720,
+      "optimizer_parameter_slots_each": 1632,
+      "effective_updated_slots_each": 864,
+      "new_optimizer_steps_total": 1200,
+      "new_label_presentations_total": 38400,
+      "measured_process_cpu_seconds_total": 9.203
+    },
+    "plastic_no_replay": {
+      "new_correct": [
+        128,
+        128,
+        128,
+        128,
+        128
+      ],
+      "pooled_correct": 640,
+      "possible": 640,
+      "old_retention_delta": [
+        -128,
+        -67,
+        -33,
+        -63,
+        -67
+      ],
+      "old_route_frozen_all": true,
+      "old_embedding_rows_frozen_all": false,
+      "first_two_validation_mastery_steps": [
+        120,
+        220,
+        40,
+        40,
+        40
+      ],
+      "deployed_params_each": 9720,
+      "optimizer_parameter_slots_each": 9096,
+      "new_optimizer_steps_total": 1200,
+      "new_label_presentations_total": 38400,
+      "measured_process_cpu_seconds_total": 14.613
+    },
+    "scratch": {
+      "new_correct": [
+        128,
+        128,
+        128,
+        128,
+        67
+      ],
+      "pooled_correct": 579,
+      "possible": 640,
+      "old_retention_delta": null,
+      "first_two_validation_mastery_steps": [
+        60,
+        60,
+        80,
+        60,
+        null
+      ],
+      "deployed_params_each": 9096,
+      "optimizer_parameter_slots_each": 9096,
+      "new_optimizer_steps_total": 1200,
+      "new_label_presentations_total": 38400,
+      "measured_process_cpu_seconds_total": 14.981
+    },
+    "zero_shot": {
+      "new_correct": [
+        57,
+        66,
+        67,
+        73,
+        62
+      ],
+      "pooled_correct": 325,
+      "possible": 640,
+      "old_retention_delta": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "first_two_validation_mastery_steps": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "deployed_params_each": 9096,
+      "optimizer_parameter_slots_each": 0,
+      "new_optimizer_steps_total": 0,
+      "new_label_presentations_total": 0
+    }
+  },
+  "data_per_seed": {
+    "old_train_unique": 256,
+    "old_val_unique": 96,
+    "old_test": 128,
+    "new_train_unique": 256,
+    "new_val_unique": 96,
+    "new_test": 128,
+    "old_source_steps": 240,
+    "new_steps_each_trained_arm": 240,
+    "batch_size": 32,
+    "source_train_presentations": 7680,
+    "new_train_presentations_each_trained_arm": 7680,
+    "source_cpu_seconds_aggregate": 13.9
+  },
+  "gate_verdicts": {
+    "integrity": "PASS",
+    "source_qualification": "PASS",
+    "frozen_old_retention": "PASS",
+    "frozen_new_95_percent_all_seeds": "PASS",
+    "frozen_within_10_of_scratch": "PASS",
+    "marginal_learning_step_efficiency": "NOT_MET",
+    "plastic_old_forgetting": "358 of 640 old answers lost",
+    "zero_shot_new_mastery": "NOT_MET",
+    "cumulative_cost_advantage": "NOT_ESTABLISHED"
+  },
+  "tests": "11/11 isolated local tests passed after fresh; full original repository CI not run",
+  "limitations": [
+    "Fresh seeds are public, not independent blinded external validation",
+    "No novel semantic rule, only changed lexical IDs and token order",
+    "All training arms received identical fixed 240-step new-task budgets, not actual reduced optimizer steps",
+    "Frozen method paid for old source pretraining; 15360 cumulative presentations per seed vs 7680 scratch",
+    "Five independent model initializations; heldout predictions correlated within seeds",
+    "Scratch deficit concentrated in one seed, do not assert general superiority",
+    "No unsupervised concept or word discovery, natural-language understanding, or fixed-size continual learning"
+  ]
+}

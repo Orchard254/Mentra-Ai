@@ -1,0 +1,19 @@
+{
+  "base_commit": "a45f5d3763634bc736c8ff7528f381e0db3ce6d9",
+  "files": {
+    ".github/workflows/mentra-v46-feedback-preflight.yml": "0cae28f2c2614098699f5efc6e5f19c9f9b30953",
+    "docs/research/NATIVE_VERIFIER_FEEDBACK_V46_PREREG_2026-11-10.md": "b445532b01f043320279722e26c273bf5c7ddb22",
+    "mentra/__init__.py": "8a66cbdcfe157adf51bf0b80a1b755be72276e57",
+    "mentra/factor_transfer.py": "b953eeca0c9bf70c76d8b9ef80d7763b781ccaa6",
+    "mentra/interventional_graph.py": "15793fc1bcfa0f75a81a2a8a7904d7301facc36f",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_factor_sidecar.py": "0a2d90dc24689691074e65852d21c5544689c146",
+    "mentra/native_intervention_factors.py": "f80c17a8bc971a841eee040618ee906492041ceb",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+    "mentra/native_relational_chain.py": "c0a01d17c0fa1a23eeea762081b0f8932aad4616",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "mentra/tokenizer.py": "064298cd83a4a005db1e4841ffebf7396ecea820",
+    "scripts/preflight_native_v46_local.py": "4360ec3f7e393729156273ff4fe17dd8f47b8989",
+    "tests/test_native_verifier_feedback_v46.py": "286a57db00019ba0d2348fa2b42f5fd893f11192"
+  }
+}

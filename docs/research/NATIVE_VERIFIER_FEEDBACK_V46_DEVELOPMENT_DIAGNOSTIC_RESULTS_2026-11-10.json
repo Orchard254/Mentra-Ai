@@ -1,0 +1,2841 @@
+{
+  "scope": "native V46 development diagnostic; not fresh confirmation",
+  "fresh_seed_execution": false,
+  "locked_git_blobs": {
+    "docs/research/NATIVE_VERIFIER_FEEDBACK_V46_PREREG_2026-11-10.md": "b445532b01f043320279722e26c273bf5c7ddb22",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "tests/test_native_verifier_feedback_v46.py": "286a57db00019ba0d2348fa2b42f5fd893f11192",
+    ".github/workflows/mentra-v46-feedback-preflight.yml": "0cae28f2c2614098699f5efc6e5f19c9f9b30953",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab"
+  },
+  "records": [
+    {
+      "seed": 64701,
+      "source_qualified": true,
+      "source_first_mastery": 40,
+      "source_val_correct": 96,
+      "source_test_correct": 128,
+      "source_digest_unchanged": true,
+      "old_route_digest_unchanged": true,
+      "source_steps": 200,
+      "source_presentations": 6400,
+      "teacher_label_budget": {
+        "old_train": 256,
+        "old_val": 96,
+        "new_action_ids": 512,
+        "new_equivalence_bits": 512,
+        "task_law_queries_per_arm_max": 48
+      },
+      "all_heldout_states_absent_in_factor_training": true,
+      "non_affine_control_refused": true,
+      "runs": {
+        "source_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              66,
+              65,
+              74
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            16,
+            17,
+            17
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.526173208
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9961389899253845,
+                0.0012027445482090116,
+                0.0024616376031190157,
+                0.0006399417761713266
+              ],
+              "mean_abs_by_channel": [
+                0.9972423315048218,
+                0.0016893635038286448,
+                0.0025167956482619047,
+                0.0011823584791272879
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 7
+            },
+            "test": {
+              "std_by_channel": [
+                0.9961518049240112,
+                0.001467210822738707,
+                0.0026247664354741573,
+                0.0005786174442619085
+              ],
+              "mean_abs_by_channel": [
+                0.9972561597824097,
+                0.0018115154234692454,
+                0.0026346128433942795,
+                0.001130852964706719
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 4
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 511,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 511,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 511
+          }
+        },
+        "scratch_feedback": {
+          "complete_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 10,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 7,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 26,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 30,
+              "memorizer_coverage": 68,
+              "memorizer_right": 68,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": true
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 11.908880924
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9973304271697998,
+                0.9967624545097351,
+                0.9956753849983215,
+                0.9945987462997437
+              ],
+              "mean_abs_by_channel": [
+                0.9984121918678284,
+                0.9987018704414368,
+                0.9964110255241394,
+                0.9947220087051392
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.9973670244216919,
+                0.9967278838157654,
+                0.9959027767181396,
+                0.9828379154205322
+              ],
+              "mean_abs_by_channel": [
+                0.9984520673751831,
+                0.9986666440963745,
+                0.9963743686676025,
+                0.9951248168945312
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 511,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 511,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 511
+          }
+        },
+        "source_head_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              71,
+              66,
+              73
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            18,
+            18,
+            17
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 128,
+            "cpu_process_seconds": 6.136613672000003
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9939776062965393,
+                0.001324365148320794,
+                0.005920971743762493,
+                0.002072442090138793
+              ],
+              "mean_abs_by_channel": [
+                0.9951102137565613,
+                0.0012684204848483205,
+                0.008522956632077694,
+                0.0019694496877491474
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 5
+            },
+            "test": {
+              "std_by_channel": [
+                0.9940176606178284,
+                0.001439784886315465,
+                0.005824694409966469,
+                0.0020269674714654684
+              ],
+              "mean_abs_by_channel": [
+                0.9951561689376831,
+                0.0012317904038354754,
+                0.00856330618262291,
+                0.0019560304936021566
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 5
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 511,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 511,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 511
+          }
+        },
+        "source_scrambled_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              66,
+              74,
+              73
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            16,
+            18,
+            17
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.452929902999998
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.6833721995353699,
+                0.0016692335484549403,
+                0.0009319224045611918,
+                0.00041796654113568366
+              ],
+              "mean_abs_by_channel": [
+                0.6807586550712585,
+                0.0031635346822440624,
+                0.0009093552944250405,
+                0.0008154441602528095
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            },
+            "test": {
+              "std_by_channel": [
+                0.6818363666534424,
+                0.0017621011938899755,
+                0.0009473636746406555,
+                0.0004615232755895704
+              ],
+              "mean_abs_by_channel": [
+                0.6791638135910034,
+                0.0032255074474960566,
+                0.0008901981054805219,
+                0.0008271424449048936
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 7
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_action_only": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              68,
+              67,
+              67
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            17,
+            19,
+            17
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 5.767529152000002
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9952608346939087,
+                0.006484567187726498,
+                0.0023368585389107466,
+                0.0006676983321085572
+              ],
+              "mean_abs_by_channel": [
+                0.9963585138320923,
+                0.020491622388362885,
+                0.002165981102734804,
+                0.0006910735974088311
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            },
+            "test": {
+              "std_by_channel": [
+                0.9952914118766785,
+                0.006450232118368149,
+                0.0021883402951061726,
+                0.0006554059218615294
+              ],
+              "mean_abs_by_channel": [
+                0.9963911771774292,
+                0.02042769454419613,
+                0.0020241073798388243,
+                0.0006883037858642638
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 511,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 511,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 0
+          }
+        },
+        "scratch_action_only": {
+          "complete_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 10,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 7,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 27,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 31,
+              "memorizer_coverage": 61,
+              "memorizer_right": 61,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": true
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 6.173056403000004
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9963147640228271,
+                0.9943957924842834,
+                0.9945417642593384,
+                0.9934729933738708
+              ],
+              "mean_abs_by_channel": [
+                0.997409462928772,
+                0.9962602853775024,
+                0.995282769203186,
+                0.9935904741287231
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.9961486458778381,
+                0.9944589138031006,
+                0.9946658611297607,
+                0.9818925261497498
+              ],
+              "mean_abs_by_channel": [
+                0.9972484111785889,
+                0.9963240027427673,
+                0.9951327443122864,
+                0.9941185712814331
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 318,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 511,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 318,
+            "distinct_feedback_requests_visited": 511,
+            "verb_feedback_cross_family_records": 68,
+            "distinct_feedback_requests_used": 0
+          }
+        }
+      },
+      "diagnostic_pool_audit": {
+        "action_records": 512,
+        "distinct_action_requests": 318,
+        "feedback_records": 512,
+        "distinct_feedback_requests": 511,
+        "visited_record_indices": 512,
+        "distinct_action_requests_visited": 318,
+        "distinct_feedback_requests_visited": 511,
+        "verb_feedback_cross_family_records": 68
+      },
+      "diagnostic_scope": "development only; original V46 fields preserved, supplemental cost fields authoritative for distinct/used counts"
+    },
+    {
+      "seed": 64702,
+      "source_qualified": true,
+      "source_first_mastery": 40,
+      "source_val_correct": 96,
+      "source_test_correct": 128,
+      "source_digest_unchanged": true,
+      "old_route_digest_unchanged": true,
+      "source_steps": 200,
+      "source_presentations": 6400,
+      "teacher_label_budget": {
+        "old_train": 256,
+        "old_val": 96,
+        "new_action_ids": 512,
+        "new_equivalence_bits": 512,
+        "task_law_queries_per_arm_max": 48
+      },
+      "all_heldout_states_absent_in_factor_training": true,
+      "non_affine_control_refused": true,
+      "runs": {
+        "source_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              68,
+              69,
+              72
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            16,
+            17,
+            18
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.152222695000006
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9977608919143677,
+                0.0038451740983873606,
+                0.0005858512013219297,
+                0.00026346047525294125
+              ],
+              "mean_abs_by_channel": [
+                0.9978808760643005,
+                0.01220565102994442,
+                0.0009171116980724037,
+                0.00028770932112820446
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            },
+            "test": {
+              "std_by_channel": [
+                0.9948397874832153,
+                0.0038779168389737606,
+                0.0005922124837525189,
+                0.0002865683054551482
+              ],
+              "mean_abs_by_channel": [
+                0.997897744178772,
+                0.012557299807667732,
+                0.0009527028305456042,
+                0.00028410222148522735
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "scratch_feedback": {
+          "complete_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 10,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 6,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 27,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 31,
+              "memorizer_coverage": 59,
+              "memorizer_right": 59,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": true
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.159269933000004
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9961411356925964,
+                0.9947271347045898,
+                0.9942507147789001,
+                0.993573009967804
+              ],
+              "mean_abs_by_channel": [
+                0.9962508082389832,
+                0.9952121376991272,
+                0.9947400093078613,
+                0.9940136075019836
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.993195652961731,
+                0.9929254651069641,
+                0.9924702644348145,
+                0.9892542958259583
+              ],
+              "mean_abs_by_channel": [
+                0.9962941408157349,
+                0.9948858022689819,
+                0.994368851184845,
+                0.9937542676925659
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_head_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              68,
+              68,
+              65
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            16,
+            18,
+            16
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 128,
+            "cpu_process_seconds": 6.358432434999997
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9979013204574585,
+                0.008066690526902676,
+                0.0035373445134609938,
+                0.00029118519159965217
+              ],
+              "mean_abs_by_channel": [
+                0.9980072975158691,
+                0.03517928346991539,
+                0.016997842118144035,
+                0.00035425747046247125
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 4
+            },
+            "test": {
+              "std_by_channel": [
+                0.9949640035629272,
+                0.008040119893848896,
+                0.0035290259402245283,
+                0.00031685439171269536
+              ],
+              "mean_abs_by_channel": [
+                0.9980940818786621,
+                0.03592022880911827,
+                0.017326999455690384,
+                0.000355118332663551
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 4
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_scrambled_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              68,
+              73,
+              65
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            16,
+            17,
+            18
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 10.454958914999992
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.6141570210456848,
+                0.0007658631075173616,
+                0.00026159442495554686,
+                0.0006296868086792529
+              ],
+              "mean_abs_by_channel": [
+                0.6142561435699463,
+                0.0022655564825981855,
+                0.00021422465215437114,
+                0.0006022369489073753
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 8
+            },
+            "test": {
+              "std_by_channel": [
+                0.6119890213012695,
+                0.0007886581588536501,
+                0.0002869614399969578,
+                0.0006750451284460723
+              ],
+              "mean_abs_by_channel": [
+                0.6136101484298706,
+                0.0022434440907090902,
+                0.00022615511261392385,
+                0.0006387371686287224
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 8
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_action_only": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              79,
+              68,
+              76
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            18,
+            18,
+            20
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 5.757899336999998
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9990948438644409,
+                0.0004729399224743247,
+                0.0005057858070358634,
+                0.00022897185408510268
+              ],
+              "mean_abs_by_channel": [
+                0.9992223978042603,
+                0.0005255478317849338,
+                0.002214825479313731,
+                0.00022841867757961154
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 8
+            },
+            "test": {
+              "std_by_channel": [
+                0.9961612224578857,
+                0.0003901056479662657,
+                0.000516233965754509,
+                0.00020852767920587212
+              ],
+              "mean_abs_by_channel": [
+                0.999187171459198,
+                0.0004575055791065097,
+                0.002243847120553255,
+                0.00022104178788140416
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 7
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 0
+          }
+        },
+        "scratch_action_only": {
+          "complete_chain": false,
+          "new_correct": 384,
+          "new_covered": 384,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 60,
+              "memorizer_right": 60,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 60,
+              "memorizer_right": 60,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 10,
+              "memorizer_coverage": 60,
+              "memorizer_right": 60,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 27,
+              "memorizer_coverage": 60,
+              "memorizer_right": 60,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              70,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 32,
+          "heldout_factor_recovery_up_to_sign": [
+            32,
+            17,
+            32,
+            32
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 6.507367688000002
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.995280921459198,
+                0.9916831851005554,
+                0.9925997853279114,
+                0.9922122359275818
+              ],
+              "mean_abs_by_channel": [
+                0.9953885674476624,
+                0.9926906824111938,
+                0.9930738210678101,
+                0.9926583170890808
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.992533266544342,
+                0.9927752017974854,
+                0.9911401867866516,
+                0.9883877038955688
+              ],
+              "mean_abs_by_channel": [
+                0.9956241846084595,
+                0.9927703142166138,
+                0.9930515289306641,
+                0.9928325414657593
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 296,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 296,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 69,
+            "distinct_feedback_requests_used": 0
+          }
+        }
+      },
+      "diagnostic_pool_audit": {
+        "action_records": 512,
+        "distinct_action_requests": 296,
+        "feedback_records": 512,
+        "distinct_feedback_requests": 512,
+        "visited_record_indices": 512,
+        "distinct_action_requests_visited": 296,
+        "distinct_feedback_requests_visited": 512,
+        "verb_feedback_cross_family_records": 69
+      },
+      "diagnostic_scope": "development only; original V46 fields preserved, supplemental cost fields authoritative for distinct/used counts"
+    },
+    {
+      "seed": 64703,
+      "source_qualified": true,
+      "source_first_mastery": 60,
+      "source_val_correct": 96,
+      "source_test_correct": 128,
+      "source_digest_unchanged": true,
+      "old_route_digest_unchanged": true,
+      "source_steps": 200,
+      "source_presentations": 6400,
+      "teacher_label_budget": {
+        "old_train": 256,
+        "old_val": 96,
+        "new_action_ids": 512,
+        "new_equivalence_bits": 512,
+        "task_law_queries_per_arm_max": 48
+      },
+      "all_heldout_states_absent_in_factor_training": true,
+      "non_affine_control_refused": true,
+      "runs": {
+        "source_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              69,
+              74,
+              68
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            21,
+            24,
+            22
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.92609801799999
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9951772689819336,
+                0.001780751277692616,
+                0.0008639228763058782,
+                0.0002984532620757818
+              ],
+              "mean_abs_by_channel": [
+                0.99760502576828,
+                0.0016649544704705477,
+                0.0009513706900179386,
+                0.0008410492446273565
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            },
+            "test": {
+              "std_by_channel": [
+                0.9932705163955688,
+                0.001634563086554408,
+                0.0009305579587817192,
+                0.0002937660610768944
+              ],
+              "mean_abs_by_channel": [
+                0.9977223873138428,
+                0.0015814319485798478,
+                0.001019458519294858,
+                0.000846570823341608
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 6
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "scratch_feedback": {
+          "complete_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 11,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 6,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 27,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 30,
+              "memorizer_coverage": 71,
+              "memorizer_right": 71,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": true
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            36,
+            36,
+            36
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 10.169721963
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9946238994598389,
+                0.9971997737884521,
+                0.9975100755691528,
+                0.994874119758606
+              ],
+              "mean_abs_by_channel": [
+                0.9970511198043823,
+                0.9973131418228149,
+                0.9975295066833496,
+                0.9951406717300415
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.9924120903015137,
+                0.9929759502410889,
+                0.9900098443031311,
+                0.9930576086044312
+              ],
+              "mean_abs_by_channel": [
+                0.996868908405304,
+                0.9973922967910767,
+                0.9978575110435486,
+                0.9949617981910706
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_head_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              70,
+              75,
+              68
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            20,
+            24,
+            22
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 128,
+            "cpu_process_seconds": 7.2469663939999975
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9913461804389954,
+                0.002064795233309269,
+                0.0012074274709448218,
+                0.01116385217756033
+              ],
+              "mean_abs_by_channel": [
+                0.9936636686325073,
+                0.003833455266430974,
+                0.001264690887182951,
+                0.05002989247441292
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                0.53515625
+              ],
+              "distinct_sign_states": 4
+            },
+            "test": {
+              "std_by_channel": [
+                0.9894465804100037,
+                0.001914830645546317,
+                0.0013104663230478764,
+                0.011226598173379898
+              ],
+              "mean_abs_by_channel": [
+                0.9940167665481567,
+                0.00387303764000535,
+                0.001433874131180346,
+                0.05189334601163864
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                0.453125
+              ],
+              "distinct_sign_states": 4
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_scrambled_feedback": {
+          "complete_chain": false,
+          "new_correct": 0,
+          "new_covered": 0,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 0,
+              "coefficient": null
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              70,
+              70,
+              68
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            20,
+            21,
+            22
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 19200,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 512,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 9.428408225999988
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.6093077063560486,
+                0.04180711880326271,
+                0.0013774123508483171,
+                0.003832038724794984
+              ],
+              "mean_abs_by_channel": [
+                0.6071065068244934,
+                0.0811707079410553,
+                0.0010615315986797214,
+                0.014673341996967793
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.53515625,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 4
+            },
+            "test": {
+              "std_by_channel": [
+                0.6058460474014282,
+                0.04165181890130043,
+                0.0013203006237745285,
+                0.0037912263069301844
+              ],
+              "mean_abs_by_channel": [
+                0.5964134335517883,
+                0.08786608278751373,
+                0.0011025440180674195,
+                0.01535184308886528
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.453125,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 4
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 512
+          }
+        },
+        "source_action_only": {
+          "complete_chain": false,
+          "new_correct": 192,
+          "new_covered": 256,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 75,
+              "memorizer_right": 75,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 75,
+              "memorizer_right": 75,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": null
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": null
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 0,
+              "right": 0,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": null
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 64,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 27,
+              "memorizer_coverage": 75,
+              "memorizer_right": 38,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              65,
+              76,
+              66
+            ],
+            "possible_each": 128,
+            "joint_full_state": false
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            22,
+            24,
+            21
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 6.445365657999986
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": true,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9938235878944397,
+                0.0017996025271713734,
+                0.0008205587510019541,
+                0.00033647133386693895
+              ],
+              "mean_abs_by_channel": [
+                0.996200680732727,
+                0.0014585601165890694,
+                0.0007379149901680648,
+                0.0002732164575718343
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 15
+            },
+            "test": {
+              "std_by_channel": [
+                0.9919176697731018,
+                0.0017254826379939914,
+                0.0008646433707326651,
+                0.00034348067129030824
+              ],
+              "mean_abs_by_channel": [
+                0.9964268803596497,
+                0.0014597615227103233,
+                0.0007769746007397771,
+                0.0002858801744878292
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 0
+          }
+        },
+        "scratch_action_only": {
+          "complete_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "possible_new": 640,
+          "stages": [
+            {
+              "task": "AGENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 3,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "PATIENT",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 2,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "NEGATION_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 11,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "VERB_SWITCH",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 6,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "TEMPORAL_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 26,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            },
+            {
+              "task": "COMPOSED_XOR",
+              "coverage": 128,
+              "right": 128,
+              "possible": 128,
+              "selected_teacher_labels": 8,
+              "coefficient": 31,
+              "memorizer_coverage": 72,
+              "memorizer_right": 72,
+              "distinct_labelled_factor_states": 8,
+              "distinct_heldout_unlabelled_states": 8
+            }
+          ],
+          "factor_accuracy_audit": {
+            "individual_correct_up_to_sign": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "possible_each": 128,
+            "joint_full_state": true
+          },
+          "heldout_state_examples": 36,
+          "heldout_factor_recovery_up_to_sign": [
+            36,
+            36,
+            36,
+            36
+          ],
+          "factor_cost": {
+            "steps": 300,
+            "action_presentations": 19200,
+            "verifier_presentations": 0,
+            "distinct_action_triplets": 512,
+            "distinct_teacher_equivalence_labels_available": 512,
+            "distinct_teacher_equivalence_labels_used": 0,
+            "trainable_slots": 512,
+            "cpu_process_seconds": 6.080538027000017
+          },
+          "frozen_base_intact": true,
+          "old_labels_replayed": 0,
+          "source_pretrain_charged": false,
+          "diagnostic_telemetry": {
+            "train": {
+              "std_by_channel": [
+                0.9929097294807434,
+                0.9966425895690918,
+                0.9912222623825073,
+                0.991264820098877
+              ],
+              "mean_abs_by_channel": [
+                0.9952841401100159,
+                0.9967455863952637,
+                0.9912378787994385,
+                0.9914999008178711
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            },
+            "test": {
+              "std_by_channel": [
+                0.9908812046051025,
+                0.9923421144485474,
+                0.9840112924575806,
+                0.9897432327270508
+              ],
+              "mean_abs_by_channel": [
+                0.9953821301460266,
+                0.9967945218086243,
+                0.9916911721229553,
+                0.9915854334831238
+              ],
+              "fraction_abs_below_0_05": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "distinct_sign_states": 16
+            }
+          },
+          "audited_pool_accounting": {
+            "action_records": 512,
+            "distinct_action_requests": 325,
+            "feedback_records": 512,
+            "distinct_feedback_requests": 512,
+            "visited_record_indices": 512,
+            "distinct_action_requests_visited": 325,
+            "distinct_feedback_requests_visited": 512,
+            "verb_feedback_cross_family_records": 64,
+            "distinct_feedback_requests_used": 0
+          }
+        }
+      },
+      "diagnostic_pool_audit": {
+        "action_records": 512,
+        "distinct_action_requests": 325,
+        "feedback_records": 512,
+        "distinct_feedback_requests": 512,
+        "visited_record_indices": 512,
+        "distinct_action_requests_visited": 325,
+        "distinct_feedback_requests_visited": 512,
+        "verb_feedback_cross_family_records": 64
+      },
+      "diagnostic_scope": "development only; original V46 fields preserved, supplemental cost fields authoritative for distinct/used counts"
+    }
+  ],
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.15.0+cpu"
+  },
+  "summary": {
+    "source_feedback": {
+      "correct": 0,
+      "covered": 0,
+      "possible": 1920,
+      "chains": 0
+    },
+    "scratch_feedback": {
+      "correct": 1920,
+      "covered": 1920,
+      "possible": 1920,
+      "chains": 3
+    },
+    "source_head_feedback": {
+      "correct": 0,
+      "covered": 0,
+      "possible": 1920,
+      "chains": 0
+    },
+    "source_scrambled_feedback": {
+      "correct": 0,
+      "covered": 0,
+      "possible": 1920,
+      "chains": 0
+    },
+    "source_action_only": {
+      "correct": 192,
+      "covered": 256,
+      "possible": 1920,
+      "chains": 0
+    },
+    "scratch_action_only": {
+      "correct": 1664,
+      "covered": 1664,
+      "possible": 1920,
+      "chains": 2
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "checks": {
+    "committed_blob_locks": {
+      ".github/workflows/mentra-v46-feedback-preflight.yml": "0cae28f2c2614098699f5efc6e5f19c9f9b30953",
+      "docs/research/NATIVE_VERIFIER_FEEDBACK_V46_PREREG_2026-11-10.md": "b445532b01f043320279722e26c273bf5c7ddb22",
+      "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+      "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+      "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+      "tests/test_native_verifier_feedback_v46.py": "286a57db00019ba0d2348fa2b42f5fd893f11192"
+    },
+    "development_data": {
+      "development_seed": 64701,
+      "feedback_per_factor_and_label": 64,
+      "heldout_factor_state_test_rows": 32,
+      "intervention_count": 512,
+      "no_heldout_state_in_training_feedback": true,
+      "split_sizes": [
+        256,
+        96,
+        128
+      ],
+      "verifier_count": 512
+    },
+    "native_2_step_smoke": {
+      "arms": [
+        "source_feedback",
+        "scratch_feedback",
+        "source_head_feedback",
+        "source_scrambled_feedback",
+        "source_action_only",
+        "scratch_action_only"
+      ],
+      "cpu_process_seconds": 1.9082910200000005,
+      "factor_steps": 2,
+      "non_affine_control_refused": true,
+      "route_digest_unchanged": true,
+      "seed": 64701,
+      "source_digest_unchanged": true,
+      "source_qualified_at_2_steps": false,
+      "source_steps": 2,
+      "torch": "2.15.0+cpu"
+    },
+    "real_repo_tests": {
+      "command": [
+        "/workspace/scratch/7a00db552196/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_native_verifier_feedback_v46.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "\ntest_action_triples_respect_heldout_and_involution (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_action_triples_respect_heldout_and_involution) ... ok\ntest_heldout_factor_states_present_in_test_but_not_allowed (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_heldout_factor_states_present_in_test_but_not_allowed) ... ok\ntest_invalid_seed_and_budget_rejected (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_invalid_seed_and_budget_rejected) ... ok\ntest_no_cross_split_noun_pair_leakage (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_no_cross_split_noun_pair_leakage) ... ok\ntest_pairwise_loss_finite_gradient_and_not_constant (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_loss_finite_gradient_and_not_constant) ... ok\ntest_pairwise_loss_rejects_malformed_labels (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_loss_rejects_malformed_labels) ... ok\ntest_pairwise_teacher_truth_balanced_and_bounded (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_teacher_truth_balanced_and_bounded) ... ok\ntest_reproducible_pairs (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_reproducible_pairs) ... ok\ntest_reserved_seed_separation_and_fixed_arms (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_reserved_seed_separation_and_fixed_arms) ... ok\ntest_scramble_keeps_factor_balanced_and_corrupts_truth (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_scramble_keeps_factor_balanced_and_corrupts_truth) ... ok\ntest_teacher_queries_use_only_existing_train_rows (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_teacher_queries_use_only_existing_train_rows) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.119s\n\nOK\n"
+    }
+  },
+  "fresh_seed_execution": false,
+  "preregistration_verdict": "UNCHANGED",
+  "purpose": "V46_NATIVE_DEVELOPMENT_PREFLIGHT_ONLY",
+  "python": "3.12.14",
+  "status": "PASS_DEVELOPMENT_INTEGRATION_ONLY"
+}

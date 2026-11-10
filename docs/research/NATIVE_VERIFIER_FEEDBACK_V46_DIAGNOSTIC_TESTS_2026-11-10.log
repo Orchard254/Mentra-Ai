@@ -1,0 +1,20 @@
+test_duplicate_accounting (test_native_v46_diagnostics.DiagnosticTests.test_duplicate_accounting) ... ok
+test_observation_does_not_change_training (test_native_v46_diagnostics.DiagnosticTests.test_observation_does_not_change_training) ... ok
+test_rejects_non_development_seed_before_training (test_native_v46_diagnostics.DiagnosticTests.test_rejects_non_development_seed_before_training) ... ok
+test_verifier_crosses_verb_families (test_native_v46_diagnostics.DiagnosticTests.test_verifier_crosses_verb_families) ... ok
+test_action_triples_respect_heldout_and_involution (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_action_triples_respect_heldout_and_involution) ... ok
+test_heldout_factor_states_present_in_test_but_not_allowed (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_heldout_factor_states_present_in_test_but_not_allowed) ... ok
+test_invalid_seed_and_budget_rejected (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_invalid_seed_and_budget_rejected) ... ok
+test_no_cross_split_noun_pair_leakage (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_no_cross_split_noun_pair_leakage) ... ok
+test_pairwise_loss_finite_gradient_and_not_constant (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_loss_finite_gradient_and_not_constant) ... ok
+test_pairwise_loss_rejects_malformed_labels (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_loss_rejects_malformed_labels) ... ok
+test_pairwise_teacher_truth_balanced_and_bounded (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_pairwise_teacher_truth_balanced_and_bounded) ... ok
+test_reproducible_pairs (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_reproducible_pairs) ... ok
+test_reserved_seed_separation_and_fixed_arms (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_reserved_seed_separation_and_fixed_arms) ... ok
+test_scramble_keeps_factor_balanced_and_corrupts_truth (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_scramble_keeps_factor_balanced_and_corrupts_truth) ... ok
+test_teacher_queries_use_only_existing_train_rows (test_native_verifier_feedback_v46.VerifiedFeedbackV46Tests.test_teacher_queries_use_only_existing_train_rows) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 2.377s
+
+OK

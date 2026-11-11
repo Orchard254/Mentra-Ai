@@ -1,0 +1,370 @@
+{
+  "constraints": [
+    "Synthetically permuted 8-token rows, no new vocabulary",
+    "Four external action IDs and 512 verifier labels",
+    "Scratch control beats pretrained on reversed layout",
+    "True factor labels for ridge probe ONLY; no V47 gradient labels",
+    "Historical V46 environment mismatch persists"
+  ],
+  "historical_runtime_reproduced": false,
+  "independently_labelled_training_for_ridge_only": 1024,
+  "methods": {
+    "alternating:frozen_reader_shifted_no_factor_updates": {
+      "factor_up_to_sign_per_seed": [
+        [
+          97,
+          99,
+          93,
+          99
+        ],
+        [
+          102,
+          99,
+          94,
+          96
+        ],
+        [
+          101,
+          96,
+          99,
+          95
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 1076,
+      "new_covered": 1408,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "alternating:pretrained": {
+      "factor_up_to_sign_per_seed": [
+        [
+          97,
+          103,
+          95,
+          64
+        ],
+        [
+          71,
+          68,
+          88,
+          93
+        ],
+        [
+          123,
+          80,
+          96,
+          99
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 499,
+      "new_covered": 768,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "alternating:scratch": {
+      "factor_up_to_sign_per_seed": [
+        [
+          93,
+          98,
+          104,
+          102
+        ],
+        [
+          85,
+          91,
+          105,
+          93
+        ],
+        [
+          106,
+          105,
+          102,
+          99
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 119,
+      "new_covered": 256,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "original:pretrained": {
+      "factor_up_to_sign_per_seed": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ]
+      ],
+      "full_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "reversed:frozen_reader_shifted_no_factor_updates": {
+      "factor_up_to_sign_per_seed": [
+        [
+          67,
+          73,
+          67,
+          73
+        ],
+        [
+          73,
+          66,
+          68,
+          70
+        ],
+        [
+          70,
+          68,
+          66,
+          66
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "reversed:pretrained": {
+      "factor_up_to_sign_per_seed": [
+        [
+          70,
+          128,
+          128,
+          128
+        ],
+        [
+          65,
+          105,
+          128,
+          128
+        ],
+        [
+          70,
+          67,
+          128,
+          128
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "reversed:pretrained_cardinality": {
+      "factor_up_to_sign_per_seed": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          105,
+          128,
+          128
+        ],
+        [
+          128,
+          67,
+          128,
+          128
+        ]
+      ],
+      "full_chains": 1,
+      "new_correct": 1732,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "reversed:scratch": {
+      "factor_up_to_sign_per_seed": [
+        [
+          66,
+          128,
+          128,
+          128
+        ],
+        [
+          69,
+          128,
+          128,
+          128
+        ],
+        [
+          68,
+          128,
+          128,
+          128
+        ]
+      ],
+      "full_chains": 0,
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    },
+    "reversed:scratch_cardinality": {
+      "factor_up_to_sign_per_seed": [
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ],
+        [
+          128,
+          128,
+          128,
+          128
+        ]
+      ],
+      "full_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "seeds": [
+        64701,
+        64702,
+        64703
+      ]
+    }
+  },
+  "phase": "development",
+  "posthoc_cardinality_fix_not_independent": true,
+  "read_only_ridge": {
+    "64701": {
+      "pretrained": {
+        "factor_correct": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 128
+      },
+      "scratch": {
+        "factor_correct": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 44
+      }
+    },
+    "64702": {
+      "pretrained": {
+        "factor_correct": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 128
+      },
+      "scratch": {
+        "factor_correct": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 14
+      }
+    },
+    "64703": {
+      "pretrained": {
+        "factor_correct": [
+          128,
+          125,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 128
+      },
+      "scratch": {
+        "factor_correct": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "factor_possible_each": 128,
+        "source_test_correct": 54
+      }
+    }
+  },
+  "sealed_seeds_touched": false,
+  "source_sha1": {
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_factor_recovery_v47.py": "ea5d1f5100cfc7543140084bfb800910dc94ef90",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "mentra/verifier_graph_v47.py": "7e5ded0e7d9dbfc9c3b1518807abfc71dcec87f8"
+  },
+  "study": "V47_POSITION_TRANSFER_DEV_SUMMARY"
+}

@@ -1,0 +1,118 @@
+{
+  "interpretation": "TRUE factor bits used by read-only ridge probes ONLY, not V47 training",
+  "no_sealed_seed_execution": true,
+  "records": [
+    {
+      "arms": {
+        "pretrained": {
+          "factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 128
+        },
+        "scratch": {
+          "factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 44
+        }
+      },
+      "native_source_weights_changed_by_probe": false,
+      "positions": [
+        6,
+        4,
+        2,
+        1
+      ],
+      "seed": 64701,
+      "true_factor_bits_entered_operational_gradients": 0,
+      "true_factor_bits_for_ridge_training_only": 1024
+    },
+    {
+      "arms": {
+        "pretrained": {
+          "factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 128
+        },
+        "scratch": {
+          "factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 14
+        }
+      },
+      "native_source_weights_changed_by_probe": false,
+      "positions": [
+        6,
+        4,
+        2,
+        1
+      ],
+      "seed": 64702,
+      "true_factor_bits_entered_operational_gradients": 0,
+      "true_factor_bits_for_ridge_training_only": 1024
+    },
+    {
+      "arms": {
+        "pretrained": {
+          "factor_correct": [
+            128,
+            125,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 128
+        },
+        "scratch": {
+          "factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "factor_possible_each": 128,
+          "source_test_correct": 54
+        }
+      },
+      "native_source_weights_changed_by_probe": false,
+      "positions": [
+        6,
+        4,
+        2,
+        1
+      ],
+      "seed": 64703,
+      "true_factor_bits_entered_operational_gradients": 0,
+      "true_factor_bits_for_ridge_training_only": 1024
+    }
+  ],
+  "runtime": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu"
+  },
+  "seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "study": "V47_REVERSED_LAYOUT_DIAGNOSTIC_LINEAR_READABILITY"
+}

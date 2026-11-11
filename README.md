@@ -1,5 +1,7 @@
 # Mentra AI — Teach. Test. Learn. Evolve.
 
+> **Project direction and verified status (12 November 2026):** [PROJECT_STATUS.md](PROJECT_STATUS.md). Mentra's main objective is neural lifelong learning: retain old skills without replay, reuse learned knowledge, generalize to unfamiliar rules, and progressively reduce *total* cost to learn successive skills. The current official model is narrow V0.3; newer research PRs are **not** a finished product or proven breakthrough. Teaching is an optional improvement method, not the product goal.
+
 Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
 ## Current status: V0.3 official model; V0.7 research checkpoint (not promoted)

@@ -1,0 +1,116 @@
+{
+  "codebooks": [
+    "A",
+    "B"
+  ],
+  "experiment": "V52_DEV_GRAPH_BRIDGE_INDEPENDENT_CONFIRMATION",
+  "no_pretraining_advantage_demonstrated": true,
+  "no_protected_seeds_used": true,
+  "no_shared_plasticity": true,
+  "per_calibration": [
+    {
+      "bridge_count": 64,
+      "codebook": "A",
+      "cycle_count": 0,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "repaired_bridge": 64
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64701,
+      "verifier_bits": 192
+    },
+    {
+      "bridge_count": 64,
+      "codebook": "B",
+      "cycle_count": 0,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "repaired_bridge": 64
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64701,
+      "verifier_bits": 192
+    },
+    {
+      "bridge_count": 58,
+      "codebook": "A",
+      "cycle_count": 6,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "refused_cycle_contradiction": 6,
+        "repaired_bridge": 58
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64702,
+      "verifier_bits": 180
+    },
+    {
+      "bridge_count": 58,
+      "codebook": "B",
+      "cycle_count": 6,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "refused_cycle_contradiction": 6,
+        "repaired_bridge": 58
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64702,
+      "verifier_bits": 180
+    },
+    {
+      "bridge_count": 64,
+      "codebook": "A",
+      "cycle_count": 0,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "repaired_bridge": 64
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64703,
+      "verifier_bits": 192
+    },
+    {
+      "bridge_count": 64,
+      "codebook": "B",
+      "cycle_count": 0,
+      "full_chain": true,
+      "injected_flip_outcomes": {
+        "repaired_bridge": 64
+      },
+      "new_correct": 640,
+      "new_covered": 640,
+      "seed": 64703,
+      "verifier_bits": 192
+    }
+  ],
+  "seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "status": "development_only",
+  "summary": {
+    "additional_verifier_bits": 744,
+    "base_verifier_bits": 384,
+    "calibration_runs": 6,
+    "complete_chains": 6,
+    "flip_outcomes": {
+      "refused_cycle_contradiction": 12,
+      "repaired_bridge": 372
+    },
+    "new_correct": 3840,
+    "new_covered": 3840,
+    "new_possible": 3840,
+    "silent_wrong_acceptances": 0,
+    "single_corruption_counterfactuals": 384,
+    "total_action_triplets": 1536,
+    "total_verifier_bits": 1128
+  },
+  "threat_model": "at most one erroneous reply per triple; deterministic training oracle; no correlated error robustness"
+}

@@ -4,7 +4,7 @@
 
 Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
-> **New experimental neural core:** [Modular continual-learning runtime](CONTINUAL_RUNTIME.md) trains and saves genuine skill-adapter weights on the original Mentra Transformer, can resume without earlier training files, and refuses unqualified skills. **It has not yet demonstrated transferable lifelong learning or produced a new official model.**
+> **Current experimental neural core:** [Modular continual learning](CONTINUAL_RUNTIME.md) now also supports [optional causal-attention skill adapters](CAUSAL_ATTENTION_USAGE.md), introduced in merged PRs #32–#34. Causal attention improved first-skill validation learnability on two exposed development seeds, but **reuse of prior skills remains inconsistent**. Research PRs #26–#31 were archived closed/unmerged; their evidence remains on GitHub branches. [Canonical status](PROJECT_STATUS.md). **No trained student or lifelong-learning breakthrough has been promoted.**
 
 ## Current status: V0.3 official model; V0.7 research checkpoint (not promoted)
 
@@ -13,7 +13,7 @@ Mentra is an original, incremental teacher–student language-model research pro
 - V0.2: simple sentence generation on a controlled grammar (~90.7% held-out next-byte accuracy; not general English).
 - **V0.3:** a local diagnostic teacher selects a weak skill, generates *verified training-only* lesson examples, supervises actual weight updates, and tests retention before selecting a checkpoint.
 - V0.3 student answers `Who?` and `Action?` correctly on **12/12 and 11/12** held-out examples respectively (restricted grammar; tiny test).
-- **20 automated tests** currently pass.
+- **20 historical V0.3 automated tests** were reported passing; the optional newer neural runtime has additional standalone tests (not a new model graduation gate).
 
 **Important:** The primary demonstrated teacher is a deterministic controller, not a larger LLM. The optional chat-completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
 

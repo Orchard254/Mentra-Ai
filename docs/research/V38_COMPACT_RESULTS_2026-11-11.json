@@ -1,0 +1,2840 @@
+{
+  "adaptive_action_clamps_per_shift_seed": 32,
+  "adaptive_action_known_bit_values_per_shift_seed": 224,
+  "corrected_neural_arms": 27,
+  "explicit_linear_control_arms": 1,
+  "fast_adaptation_optimizer_steps_per_seed": 40,
+  "five_development_seeds": [
+    56001,
+    56002,
+    56003,
+    56004,
+    56005
+  ],
+  "main_caveats": [
+    "No protected fresh seed test; these are exploratory and some conditions were designed after seeing initial runs.",
+    "Four full-clamp actions compare exact old-vs-current raw sensor signatures, using stored prior sensor observations.",
+    "Forced all seven bits are known by direct actuator commands. This is strong privileged intervention supervision.",
+    "Source 48 state labels, 220 source SGD steps and 40 adaptation SGD steps are all counted.",
+    "Native MentraLM Transformer not updated. Only a small separate supervised MLP is updated or replaced.",
+    "No past-world labeled teacher training examples rehearsed; immutable old equations and source decoder retained by cloning.",
+    "Action-based strategy threshold is development-selected and fails on intermediate-shift cases.",
+    "World model assumes binary observed variables, known causal order, at most 2 direct parents, force-all-variable oracle.",
+    "The zero/false mask matching and world scores are purely synthetic; no independent real-world test.",
+    "The first V38 203-parameter all-linear study was invalidated by a truthy tuple coding bug. Corrected all-neural results replace it."
+  ],
+  "paired_comparisons": {
+    "adaptive_mid_32__vs__mid_scratch_32": {
+      "A": "adaptive_mid_32",
+      "B": "mid_scratch_32",
+      "delta_sum": -55,
+      "per_seed": [
+        {
+          "A": 290,
+          "A_minus_B": 10,
+          "B": 280,
+          "seed": 56001
+        },
+        {
+          "A": 266,
+          "A_minus_B": -25,
+          "B": 291,
+          "seed": 56002
+        },
+        {
+          "A": 320,
+          "A_minus_B": 0,
+          "B": 320,
+          "seed": 56003
+        },
+        {
+          "A": 292,
+          "A_minus_B": 0,
+          "B": 292,
+          "seed": 56004
+        },
+        {
+          "A": 252,
+          "A_minus_B": -40,
+          "B": 292,
+          "seed": 56005
+        }
+      ]
+    },
+    "drift_fast_tune_16__vs__drift_fast_scratch_16": {
+      "A": "drift_fast_tune_16",
+      "B": "drift_fast_scratch_16",
+      "delta_sum": 156,
+      "per_seed": [
+        {
+          "A": 320,
+          "A_minus_B": 16,
+          "B": 304,
+          "seed": 56001
+        },
+        {
+          "A": 266,
+          "A_minus_B": 18,
+          "B": 248,
+          "seed": 56002
+        },
+        {
+          "A": 270,
+          "A_minus_B": -5,
+          "B": 275,
+          "seed": 56003
+        },
+        {
+          "A": 302,
+          "A_minus_B": 65,
+          "B": 237,
+          "seed": 56004
+        },
+        {
+          "A": 260,
+          "A_minus_B": 62,
+          "B": 198,
+          "seed": 56005
+        }
+      ]
+    },
+    "drift_fast_tune_32__vs__drift_fast_scratch_32": {
+      "A": "drift_fast_tune_32",
+      "B": "drift_fast_scratch_32",
+      "delta_sum": 58,
+      "per_seed": [
+        {
+          "A": 320,
+          "A_minus_B": 20,
+          "B": 300,
+          "seed": 56001
+        },
+        {
+          "A": 302,
+          "A_minus_B": 0,
+          "B": 302,
+          "seed": 56002
+        },
+        {
+          "A": 320,
+          "A_minus_B": 0,
+          "B": 320,
+          "seed": 56003
+        },
+        {
+          "A": 320,
+          "A_minus_B": 18,
+          "B": 302,
+          "seed": 56004
+        },
+        {
+          "A": 270,
+          "A_minus_B": 20,
+          "B": 250,
+          "seed": 56005
+        }
+      ]
+    },
+    "mid_tune_32__vs__mid_scratch_32": {
+      "A": "mid_tune_32",
+      "B": "mid_scratch_32",
+      "delta_sum": -57,
+      "per_seed": [
+        {
+          "A": 290,
+          "A_minus_B": 10,
+          "B": 280,
+          "seed": 56001
+        },
+        {
+          "A": 266,
+          "A_minus_B": -25,
+          "B": 291,
+          "seed": 56002
+        },
+        {
+          "A": 320,
+          "A_minus_B": 0,
+          "B": 320,
+          "seed": 56003
+        },
+        {
+          "A": 290,
+          "A_minus_B": -2,
+          "B": 292,
+          "seed": 56004
+        },
+        {
+          "A": 252,
+          "A_minus_B": -40,
+          "B": 292,
+          "seed": 56005
+        }
+      ]
+    },
+    "shift_fast_tune_32__vs__shift_fast_scratch_32": {
+      "A": "shift_fast_tune_32",
+      "B": "shift_fast_scratch_32",
+      "delta_sum": -210,
+      "per_seed": [
+        {
+          "A": 320,
+          "A_minus_B": 0,
+          "B": 320,
+          "seed": 56001
+        },
+        {
+          "A": 248,
+          "A_minus_B": -54,
+          "B": 302,
+          "seed": 56002
+        },
+        {
+          "A": 264,
+          "A_minus_B": -56,
+          "B": 320,
+          "seed": 56003
+        },
+        {
+          "A": 249,
+          "A_minus_B": -71,
+          "B": 320,
+          "seed": 56004
+        },
+        {
+          "A": 263,
+          "A_minus_B": -29,
+          "B": 292,
+          "seed": 56005
+        }
+      ]
+    }
+  },
+  "phase": "development_only",
+  "raw_cohort_sha256": {
+    "v38_corrected_neural_adaptive.json": "7bceeba6d77c78cb28a5f37e46cc88836a5778b38349a04a57742e1d4dfa726e",
+    "v38_corrected_neural_cohort_a.json": "9623405d117d75095100e2bc340134d572b9984ae7c9f53ec18f7ea2d413b5ad",
+    "v38_corrected_neural_cohort_b.json": "5239ad01d678ad12e2bd846702fb81895b37aa3ef77253f7b5150e47ce3a314c",
+    "v38_corrected_neural_cohort_c.json": "6827a231a304feaf7698fcf8102f1ae508768d8d51a3d7d4ee2cc419a75fe0b4"
+  },
+  "results": {
+    "adaptive_drift_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 581,
+      "cohort": "adaptive_policy_and_intermediate_drift",
+      "correct": 1532,
+      "exact_equations": 97,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 270,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 741,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "adaptive_mid_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 580,
+      "cohort": "adaptive_policy_and_intermediate_drift",
+      "correct": 1420,
+      "exact_equations": 92,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 290,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            51,
+            47
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 266,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            28,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            36
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "tune",
+          "anchor_mismatches": 4,
+          "correct": 252,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            64,
+            46
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "adaptive_remap_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 580,
+      "cohort": "adaptive_policy_and_intermediate_drift",
+      "correct": 1554,
+      "exact_equations": 98,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": "scratch",
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_fast_scratch_16": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 594,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1262,
+      "exact_equations": 83,
+      "forced_full_clamp_actions": 80,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 304,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            48
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 248,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            47,
+            40,
+            51
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 275,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            53,
+            30,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 237,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            39,
+            50,
+            20
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 198,
+          "exact_equations": 14,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            29,
+            40,
+            29
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 674,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_fast_scratch_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 580,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1474,
+      "exact_equations": 93,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 300,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            54,
+            64,
+            54
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            46
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 250,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            32,
+            54,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_fast_tune_16": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 586,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1418,
+      "exact_equations": 92,
+      "forced_full_clamp_actions": 80,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 266,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            28,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 270,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            14
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            46
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 260,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            54,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 666,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_fast_tune_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 581,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1532,
+      "exact_equations": 97,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 270,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 741,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_guard": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 242,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 594,
+      "exact_equations": 38,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 110,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 100,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 262,
+      "shifted_worlds_accepted": 0,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 10
+    },
+    "drift_noadapt": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 586,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1365,
+      "exact_equations": 87,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 308,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            52,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 246,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            22,
+            64,
+            50
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 299,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            43,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 220,
+          "exact_equations": 15,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            33,
+            19,
+            40
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 606,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_random_16": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 586,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1482,
+      "exact_equations": 94,
+      "forced_full_clamp_actions": 80,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 308,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            52,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 232,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            29,
+            54,
+            49
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 666,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_scratch_16": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 593,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1302,
+      "exact_equations": 85,
+      "forced_full_clamp_actions": 80,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 304,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            48
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 234,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            33,
+            40,
+            51
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 286,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            53,
+            41,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 280,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            54,
+            34
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 198,
+          "exact_equations": 14,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            29,
+            40,
+            29
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 673,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_scratch_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 578,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1492,
+      "exact_equations": 95,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            46
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 248,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            32,
+            52,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 738,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_tune_16": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 584,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1478,
+      "exact_equations": 94,
+      "forced_full_clamp_actions": 80,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 294,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            38
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            46
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 260,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            54,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 664,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "drift_tune_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 580,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1554,
+      "exact_equations": 98,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "mid_scratch_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 577,
+      "cohort": "adaptive_policy_and_intermediate_drift",
+      "correct": 1475,
+      "exact_equations": 93,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 280,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            54,
+            51,
+            47
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 291,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            53,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            36
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 737,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "mid_tune_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 580,
+      "cohort": "adaptive_policy_and_intermediate_drift",
+      "correct": 1418,
+      "exact_equations": 92,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 290,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            51,
+            47
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 266,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            28,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 290,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            34
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 252,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            42,
+            64,
+            46
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_fast_scratch_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 580,
+      "cohort": "complete_sensor_remapping",
+      "correct": 1554,
+      "exact_equations": 98,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_fast_tune_32": {
+      "adapt_optimizer_steps": 200,
+      "causal_teacher_queries": 583,
+      "cohort": "complete_sensor_remapping",
+      "correct": 1344,
+      "exact_equations": 86,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 248,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            41,
+            64,
+            33
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 264,
+          "exact_equations": 16,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            42,
+            52,
+            42
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 249,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            51,
+            35,
+            35
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 40,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 263,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            35,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 743,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_guard": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 242,
+      "cohort": "complete_sensor_remapping",
+      "correct": 594,
+      "exact_equations": 38,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 110,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 128,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            0,
+            0
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 100,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 262,
+      "shifted_worlds_accepted": 0,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 10
+    },
+    "shift_noadapt": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 612,
+      "cohort": "complete_sensor_remapping",
+      "correct": 672,
+      "exact_equations": 40,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 154,
+          "exact_equations": 9,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            15,
+            9,
+            2
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 120,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            4,
+            2,
+            4
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 137,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            3,
+            2,
+            4
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 144,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            3,
+            3,
+            10
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 117,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            9,
+            8,
+            0
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 632,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_probe_only": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 612,
+      "cohort": "complete_sensor_remapping",
+      "correct": 672,
+      "exact_equations": 40,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 154,
+          "exact_equations": 9,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            15,
+            9,
+            2
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 120,
+          "exact_equations": 7,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            4,
+            2,
+            4
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 137,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            3,
+            2,
+            4
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 144,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            3,
+            3,
+            10
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 117,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            9,
+            8,
+            0
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 632,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_random_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 583,
+      "cohort": "complete_sensor_remapping",
+      "correct": 1480,
+      "exact_equations": 93,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 290,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            52,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 300,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            50,
+            58,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 278,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            51,
+            35,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 743,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_scratch_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 580,
+      "cohort": "complete_sensor_remapping",
+      "correct": 1554,
+      "exact_equations": 98,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_tune_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 580,
+      "cohort": "complete_sensor_remapping",
+      "correct": 1503,
+      "exact_equations": 96,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 269,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            46,
+            64,
+            31
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 740,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_tune_linear_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 579,
+      "cohort": "longer_and_linear_controls",
+      "correct": 1431,
+      "exact_equations": 93,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 305,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            49,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 245,
+          "exact_equations": 17,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            40,
+            31,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 269,
+          "exact_equations": 18,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            46,
+            64,
+            31
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 292,
+          "exact_equations": 19,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            64,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 739,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "shift_wrong_32": {
+      "adapt_optimizer_steps": 1100,
+      "causal_teacher_queries": 620,
+      "cohort": "complete_sensor_remapping",
+      "correct": 701,
+      "exact_equations": 40,
+      "forced_full_clamp_actions": 160,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 142,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            6,
+            5,
+            3
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 144,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            46,
+            64,
+            9,
+            11,
+            14
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 151,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            0,
+            14,
+            9
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 146,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            64,
+            18,
+            0,
+            0
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 220,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 4,
+          "correct": 118,
+          "exact_equations": 8,
+          "sensor_shift_detected": true,
+          "world_scores": [
+            64,
+            36,
+            8,
+            1,
+            9
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 780,
+      "shifted_worlds_accepted": 12,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 22
+    },
+    "stable": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 582,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1534,
+      "exact_equations": 96,
+      "forced_full_clamp_actions": 0,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": null,
+          "correct": 308,
+          "exact_equations": 19,
+          "sensor_shift_detected": null,
+          "world_scores": [
+            64,
+            64,
+            64,
+            52,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": null,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": null,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": null,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": null,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": null,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": null,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": null,
+          "correct": 284,
+          "exact_equations": 18,
+          "sensor_shift_detected": null,
+          "world_scores": [
+            64,
+            36,
+            56,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 582,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    },
+    "stable_probe": {
+      "adapt_optimizer_steps": 0,
+      "causal_teacher_queries": 582,
+      "cohort": "original_reuse_and_gradual_drift",
+      "correct": 1534,
+      "exact_equations": 96,
+      "forced_full_clamp_actions": 20,
+      "older_decoders_unchanged": true,
+      "per_seed": {
+        "56001": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 0,
+          "correct": 308,
+          "exact_equations": 19,
+          "sensor_shift_detected": false,
+          "world_scores": [
+            64,
+            64,
+            64,
+            52,
+            64
+          ]
+        },
+        "56002": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 0,
+          "correct": 302,
+          "exact_equations": 19,
+          "sensor_shift_detected": false,
+          "world_scores": [
+            46,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56003": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 0,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": false,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56004": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 0,
+          "correct": 320,
+          "exact_equations": 20,
+          "sensor_shift_detected": false,
+          "world_scores": [
+            64,
+            64,
+            64,
+            64,
+            64
+          ]
+        },
+        "56005": {
+          "adapter_optimizer_steps": 0,
+          "adaptive_selected_policy": null,
+          "anchor_mismatches": 0,
+          "correct": 284,
+          "exact_equations": 18,
+          "sensor_shift_detected": false,
+          "world_scores": [
+            64,
+            36,
+            56,
+            64,
+            64
+          ]
+        }
+      },
+      "possible": 1600,
+      "sensor_frames_total": 602,
+      "shifted_worlds_accepted": 15,
+      "source_steps": 1100,
+      "source_supervised_episodes": 240,
+      "world_models_unchanged": true,
+      "worlds_accepted": 25
+    }
+  },
+  "sealed_seeds_untouched": [
+    56101,
+    56102,
+    56103,
+    56104,
+    56105
+  ],
+  "source_labeled_states_per_seed": 48,
+  "source_labels_per_seed": 336,
+  "source_linear_parameters": 203,
+  "source_nonlinear_parameters": 1735,
+  "source_optimizer_steps_per_seed": 220,
+  "source_source_repeat_unlabeled_frames_per_seed": 4,
+  "version": "V38"
+}

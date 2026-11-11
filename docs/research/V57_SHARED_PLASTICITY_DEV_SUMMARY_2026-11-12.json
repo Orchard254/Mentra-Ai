@@ -1,0 +1,91 @@
+{
+  "experiment": "V57_INDEPENDENT_SYNTHETIC_SHARED_WEIGHT_REHEARSAL_FREE",
+  "status": "development_only_negative",
+  "seeds": [
+    91031,
+    91032,
+    91033
+  ],
+  "engine": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "threads": 2
+  },
+  "interpretations": [
+    "NOT authentic native Mentra V46/V47/V56",
+    "Dev seeds inspected repeatedly; not sealed confirmation",
+    "Teacher provides four factors and both rule families",
+    "Shared-weight plasticity across five skills does not retain entire old-plus-new portfolio"
+  ],
+  "protocol": {
+    "source_steps": 160,
+    "new_task_steps_each": 120,
+    "batch": 128,
+    "test_rows_per_seed": 512,
+    "source_task_binary_outputs": 4,
+    "new_skills": 5,
+    "rule_families": [
+      "parity",
+      "majority"
+    ],
+    "protected_seeds_not_run": [
+      64801,
+      64802,
+      64803,
+      64804,
+      64805
+    ]
+  },
+  "results": [
+    {
+      "method": "naive",
+      "mean_six_task_accuracy": 0.72466,
+      "mean_final_source_accuracy": 0.68783,
+      "all_six_98pct_success": 0,
+      "steps": 760,
+      "binary_labels": 158720,
+      "stored_float_values": 2049
+    },
+    {
+      "method": "ewc",
+      "mean_six_task_accuracy": 0.73142,
+      "mean_final_source_accuracy": 0.80387,
+      "all_six_98pct_success": 0,
+      "steps": 760,
+      "binary_labels": 163328,
+      "stored_float_values": 23937
+    },
+    {
+      "method": "frozen",
+      "mean_six_task_accuracy": 0.76446,
+      "mean_final_source_accuracy": 0.99951,
+      "all_six_98pct_success": 0,
+      "steps": 760,
+      "binary_labels": 158720,
+      "stored_float_values": 2049
+    },
+    {
+      "method": "projected",
+      "mean_six_task_accuracy": 0.75355,
+      "mean_final_source_accuracy": 0.6984,
+      "all_six_98pct_success": 0,
+      "steps": 760,
+      "binary_labels": 158720,
+      "stored_float_values": 330369
+    },
+    {
+      "method": "scratch_independent",
+      "mean_six_task_accuracy": 0.99655,
+      "mean_final_source_accuracy": 0.99951,
+      "all_six_98pct_success": 3,
+      "steps": 760,
+      "binary_labels": 158720,
+      "stored_float_values": 12294
+    }
+  ],
+  "evidence_notes": [
+    "CPU seconds vary by runner and exclude evaluation",
+    "Detailed per-seed trajectory JSON in locally generated evidence archive",
+    "Stored floats omit optimizer state and peak activation memory"
+  ]
+}

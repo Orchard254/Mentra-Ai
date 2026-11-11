@@ -1,0 +1,55 @@
+name: Mentra V53 exploratory cycle-cover gate
+on:
+  push:
+    branches:
+      - research/v53-cycle-cover-dev
+    paths:
+      - 'mentra/active_cycle_v53.py'
+      - 'scripts/benchmark_v53_cycle_queries_dev.py'
+      - 'tests/test_active_cycle_v53_standalone.py'
+      - '.github/workflows/mentra-v53-cycle-cover.yml'
+  pull_request:
+    paths:
+      - 'mentra/active_cycle_v53.py'
+      - 'scripts/benchmark_v53_cycle_queries_dev.py'
+      - 'tests/test_active_cycle_v53_standalone.py'
+      - '.github/workflows/mentra-v53-cycle-cover.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  dev-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install "torch==2.10.0+cpu" --index-url https://download.pytorch.org/whl/cpu
+      - name: Compile and test topology planner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile mentra/active_cycle_v53.py scripts/benchmark_v53_cycle_queries_dev.py tests/test_active_cycle_v53_standalone.py
+          PYTHONPATH=. python -m unittest discover -s tests -p 'test_active_cycle_v53_standalone.py' -v 2>&1 | tee v53_unit_test.log
+      - name: Execute authentic six-calibration development gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          OMP_NUM_THREADS=2 PYTHONPATH=. python -m scripts.benchmark_v53_cycle_queries_dev --seeds 64701 64702 64703 --codebooks A B --output v53_cycle_cover_dev.json 2>&1 | tee v53_benchmark.log
+      - name: Preserve local evidence even if gate fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v53-cycle-cover-development-trace
+          path: |
+            v53_unit_test.log
+            v53_benchmark.log
+            v53_cycle_cover_dev.json
+          if-no-files-found: warn
+          retention-days: 14

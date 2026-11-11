@@ -18,6 +18,13 @@ class NativeReadoutTests(unittest.TestCase):
         self.train=tuple(Example(f'Who is here {i}? Answer: ','Ada') for i in range(5))
         self.val=tuple(Example(f'Who visits {i}? Answer: ','Ada') for i in range(2))
 
+    def test_small_native_hidden_size_uses_valid_default_decoder_rank(self):
+        tiny=MentraLM(ModelConfig(context_size=32,n_layers=1,n_heads=4,d_model=8))
+        learner=ContinualMentra(tiny,rank=4)
+        self.assertEqual(learner.readout_rank,8)
+        learner.add_skill('first')
+        self.assertEqual(learner.skills[0].readout[0].out_features,8)
+
     def test_zero_initialized_readout_does_not_change_initial_predictions(self):
         native=ContinualMentra(self.base,rank=4,readout_rank=0)
         rich=ContinualMentra(MentraLM(self.cfg),rank=4,readout_rank=8)

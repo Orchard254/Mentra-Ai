@@ -61,10 +61,12 @@ class ResidualSkill(nn.Module):
 
 
 class ContinualMentra(nn.Module):
-    def __init__(self, base: MentraLM, *, rank: int = 8, reuse: bool = True, readout_rank: int = 16):
+    def __init__(self, base: MentraLM, *, rank: int = 8, reuse: bool = True, readout_rank: int | None = None):
         super().__init__()
         if type(rank) is not int or not 1 <= rank <= base.cfg.d_model:
             raise ValueError('INVALID_ADAPTER_RANK')
+        if readout_rank is None:
+            readout_rank = min(16,base.cfg.d_model)
         if type(readout_rank) is not int or not 0 <= readout_rank <= base.cfg.d_model:
             raise ValueError('INVALID_READOUT_RANK')
         self.readout_rank = readout_rank
@@ -360,7 +362,7 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,r
                 raise ValueError('REFUSE_RESUME_OF_UNQUALIFIED_PREVIOUS_SKILLS')
     else:
         cm=ContinualMentra(load_base(base_path),rank=rank,reuse=reuse,
-                            readout_rank=16 if readout_rank is None else readout_rank)
+                            readout_rank=readout_rank)
     original_names=tuple(cm.names)
     original_digests=[parameter_digest(m.parameters()) for m in cm.skills]
     source_hash=cm.base_hash
@@ -444,7 +446,7 @@ def main():
     tr.add_argument('--report',required=True)
     tr.add_argument('--rank',type=int,default=8)
     tr.add_argument('--readout-rank',type=int,default=None,
-                    help='new-model default: 16; on resume inherit saved rank; use 0 for v1 semantics')
+                    help='new-model default: min(16,d_model); on resume inherit saved rank; 0 for v1 semantics')
     tr.add_argument('--steps',type=int,default=200)
     tr.add_argument('--batch-size',type=int,default=8)
     tr.add_argument('--reuse',choices=('yes','no'),default='yes')

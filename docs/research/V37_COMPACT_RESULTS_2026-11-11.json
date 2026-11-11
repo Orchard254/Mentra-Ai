@@ -1,0 +1,1403 @@
+{
+  "per_seed": [
+    {
+      "abstained_worlds": 0,
+      "arm": "oracle",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 0,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 117,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_verify",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 119,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_triplicate",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 351,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "neural_uncertainty_guard",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 117,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        0
+      ],
+      "world_correct": 256,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "linear",
+      "exact_nodes": 20,
+      "query_count": 117,
+      "seed": 55801,
+      "sensor_errors": 0,
+      "sensor_frames": 117,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        24,
+        24,
+        24,
+        21,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "shuffled",
+      "exact_nodes": 0,
+      "query_count": 123,
+      "seed": 55801,
+      "sensor_errors": 61,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        3,
+        8,
+        5,
+        6,
+        14
+      ],
+      "world_correct": 36,
+      "world_queried_counts": [
+        24,
+        26,
+        25,
+        25,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "untrained",
+      "exact_nodes": 0,
+      "query_count": 123,
+      "seed": 55801,
+      "sensor_errors": 71,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        7,
+        1,
+        7,
+        9,
+        0
+      ],
+      "world_correct": 24,
+      "world_queried_counts": [
+        27,
+        22,
+        23,
+        23,
+        28
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "sensor_shift",
+      "exact_nodes": 11,
+      "query_count": 114,
+      "seed": 55801,
+      "sensor_errors": 31,
+      "sensor_frames": 114,
+      "world_accuracy": [
+        64,
+        64,
+        23,
+        13,
+        8
+      ],
+      "world_correct": 172,
+      "world_queried_counts": [
+        24,
+        24,
+        23,
+        21,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 3,
+      "arm": "sensor_shift_guard",
+      "exact_nodes": 8,
+      "query_count": 124,
+      "seed": 55801,
+      "sensor_errors": 35,
+      "sensor_frames": 124,
+      "world_accuracy": [
+        64,
+        64,
+        0,
+        0,
+        0
+      ],
+      "world_correct": 128,
+      "world_queried_counts": [
+        24,
+        24,
+        23,
+        26,
+        27
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "oracle",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 0,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 114,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_verify",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 114,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_triplicate",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 342,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_uncertainty_guard",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 114,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "linear",
+      "exact_nodes": 20,
+      "query_count": 114,
+      "seed": 55802,
+      "sensor_errors": 0,
+      "sensor_frames": 114,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        22,
+        21,
+        21,
+        23
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "shuffled",
+      "exact_nodes": 1,
+      "query_count": 126,
+      "seed": 55802,
+      "sensor_errors": 53,
+      "sensor_frames": 126,
+      "world_accuracy": [
+        21,
+        4,
+        9,
+        15,
+        10
+      ],
+      "world_correct": 59,
+      "world_queried_counts": [
+        25,
+        25,
+        27,
+        25,
+        24
+      ]
+    },
+    {
+      "abstained_worlds": 2,
+      "arm": "untrained",
+      "exact_nodes": 3,
+      "query_count": 131,
+      "seed": 55802,
+      "sensor_errors": 60,
+      "sensor_frames": 131,
+      "world_accuracy": [
+        0,
+        4,
+        8,
+        0,
+        16
+      ],
+      "world_correct": 28,
+      "world_queried_counts": [
+        27,
+        26,
+        27,
+        26,
+        25
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "sensor_shift",
+      "exact_nodes": 9,
+      "query_count": 116,
+      "seed": 55802,
+      "sensor_errors": 31,
+      "sensor_frames": 116,
+      "world_accuracy": [
+        64,
+        64,
+        12,
+        37,
+        3
+      ],
+      "world_correct": 180,
+      "world_queried_counts": [
+        27,
+        22,
+        23,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 3,
+      "arm": "sensor_shift_guard",
+      "exact_nodes": 8,
+      "query_count": 116,
+      "seed": 55802,
+      "sensor_errors": 32,
+      "sensor_frames": 116,
+      "world_accuracy": [
+        64,
+        64,
+        0,
+        0,
+        0
+      ],
+      "world_correct": 128,
+      "world_queried_counts": [
+        27,
+        22,
+        23,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "oracle",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 0,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_verify",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_triplicate",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 369,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_uncertainty_guard",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "linear",
+      "exact_nodes": 20,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 0,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        25,
+        28,
+        26,
+        22,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "shuffled",
+      "exact_nodes": 0,
+      "query_count": 125,
+      "seed": 55803,
+      "sensor_errors": 76,
+      "sensor_frames": 125,
+      "world_accuracy": [
+        1,
+        0,
+        7,
+        0,
+        3
+      ],
+      "world_correct": 11,
+      "world_queried_counts": [
+        24,
+        24,
+        25,
+        26,
+        26
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "untrained",
+      "exact_nodes": 0,
+      "query_count": 126,
+      "seed": 55803,
+      "sensor_errors": 72,
+      "sensor_frames": 126,
+      "world_accuracy": [
+        16,
+        2,
+        9,
+        0,
+        2
+      ],
+      "world_correct": 29,
+      "world_queried_counts": [
+        27,
+        23,
+        27,
+        24,
+        25
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "sensor_shift",
+      "exact_nodes": 8,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 41,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        0,
+        1,
+        2
+      ],
+      "world_correct": 131,
+      "world_queried_counts": [
+        25,
+        28,
+        21,
+        23,
+        26
+      ]
+    },
+    {
+      "abstained_worlds": 3,
+      "arm": "sensor_shift_guard",
+      "exact_nodes": 8,
+      "query_count": 123,
+      "seed": 55803,
+      "sensor_errors": 40,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        64,
+        0,
+        0,
+        0
+      ],
+      "world_correct": 128,
+      "world_queried_counts": [
+        25,
+        28,
+        21,
+        23,
+        26
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "oracle",
+      "exact_nodes": 20,
+      "query_count": 116,
+      "seed": 55804,
+      "sensor_errors": 0,
+      "sensor_frames": 0,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        27,
+        25,
+        21,
+        23,
+        20
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural",
+      "exact_nodes": 19,
+      "query_count": 121,
+      "seed": 55804,
+      "sensor_errors": 1,
+      "sensor_frames": 121,
+      "world_accuracy": [
+        64,
+        51,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 307,
+      "world_queried_counts": [
+        27,
+        27,
+        21,
+        24,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_verify",
+      "exact_nodes": 19,
+      "query_count": 121,
+      "seed": 55804,
+      "sensor_errors": 1,
+      "sensor_frames": 125,
+      "world_accuracy": [
+        64,
+        51,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 307,
+      "world_queried_counts": [
+        27,
+        27,
+        21,
+        24,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_triplicate",
+      "exact_nodes": 19,
+      "query_count": 121,
+      "seed": 55804,
+      "sensor_errors": 1,
+      "sensor_frames": 363,
+      "world_accuracy": [
+        64,
+        51,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 307,
+      "world_queried_counts": [
+        27,
+        27,
+        21,
+        24,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 2,
+      "arm": "neural_uncertainty_guard",
+      "exact_nodes": 19,
+      "query_count": 123,
+      "seed": 55804,
+      "sensor_errors": 1,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        64,
+        0,
+        64,
+        64,
+        0
+      ],
+      "world_correct": 192,
+      "world_queried_counts": [
+        27,
+        27,
+        23,
+        26,
+        20
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "linear",
+      "exact_nodes": 19,
+      "query_count": 121,
+      "seed": 55804,
+      "sensor_errors": 1,
+      "sensor_frames": 121,
+      "world_accuracy": [
+        64,
+        51,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 307,
+      "world_queried_counts": [
+        27,
+        27,
+        21,
+        24,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "shuffled",
+      "exact_nodes": 1,
+      "query_count": 117,
+      "seed": 55804,
+      "sensor_errors": 58,
+      "sensor_frames": 117,
+      "world_accuracy": [
+        0,
+        0,
+        16,
+        1,
+        5
+      ],
+      "world_correct": 22,
+      "world_queried_counts": [
+        26,
+        25,
+        21,
+        20,
+        25
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "untrained",
+      "exact_nodes": 0,
+      "query_count": 137,
+      "seed": 55804,
+      "sensor_errors": 75,
+      "sensor_frames": 137,
+      "world_accuracy": [
+        7,
+        10,
+        15,
+        13,
+        2
+      ],
+      "world_correct": 47,
+      "world_queried_counts": [
+        26,
+        28,
+        28,
+        29,
+        26
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "sensor_shift",
+      "exact_nodes": 7,
+      "query_count": 135,
+      "seed": 55804,
+      "sensor_errors": 44,
+      "sensor_frames": 135,
+      "world_accuracy": [
+        64,
+        51,
+        12,
+        5,
+        3
+      ],
+      "world_correct": 135,
+      "world_queried_counts": [
+        27,
+        27,
+        31,
+        23,
+        27
+      ]
+    },
+    {
+      "abstained_worlds": 3,
+      "arm": "sensor_shift_guard",
+      "exact_nodes": 7,
+      "query_count": 137,
+      "seed": 55804,
+      "sensor_errors": 38,
+      "sensor_frames": 137,
+      "world_accuracy": [
+        64,
+        51,
+        0,
+        0,
+        0
+      ],
+      "world_correct": 115,
+      "world_queried_counts": [
+        27,
+        27,
+        31,
+        27,
+        25
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "oracle",
+      "exact_nodes": 20,
+      "query_count": 124,
+      "seed": 55805,
+      "sensor_errors": 0,
+      "sensor_frames": 0,
+      "world_accuracy": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 320,
+      "world_queried_counts": [
+        26,
+        31,
+        20,
+        26,
+        21
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural",
+      "exact_nodes": 19,
+      "query_count": 129,
+      "seed": 55805,
+      "sensor_errors": 1,
+      "sensor_frames": 129,
+      "world_accuracy": [
+        64,
+        50,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 306,
+      "world_queried_counts": [
+        26,
+        31,
+        24,
+        26,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_verify",
+      "exact_nodes": 19,
+      "query_count": 129,
+      "seed": 55805,
+      "sensor_errors": 1,
+      "sensor_frames": 131,
+      "world_accuracy": [
+        64,
+        50,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 306,
+      "world_queried_counts": [
+        26,
+        31,
+        24,
+        26,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "neural_triplicate",
+      "exact_nodes": 19,
+      "query_count": 129,
+      "seed": 55805,
+      "sensor_errors": 1,
+      "sensor_frames": 387,
+      "world_accuracy": [
+        64,
+        50,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 306,
+      "world_queried_counts": [
+        26,
+        31,
+        24,
+        26,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 1,
+      "arm": "neural_uncertainty_guard",
+      "exact_nodes": 19,
+      "query_count": 127,
+      "seed": 55805,
+      "sensor_errors": 1,
+      "sensor_frames": 127,
+      "world_accuracy": [
+        64,
+        0,
+        64,
+        64,
+        64
+      ],
+      "world_correct": 256,
+      "world_queried_counts": [
+        26,
+        31,
+        25,
+        24,
+        21
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "linear",
+      "exact_nodes": 18,
+      "query_count": 129,
+      "seed": 55805,
+      "sensor_errors": 2,
+      "sensor_frames": 129,
+      "world_accuracy": [
+        64,
+        50,
+        62,
+        64,
+        64
+      ],
+      "world_correct": 304,
+      "world_queried_counts": [
+        26,
+        31,
+        24,
+        26,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 2,
+      "arm": "shuffled",
+      "exact_nodes": 0,
+      "query_count": 123,
+      "seed": 55805,
+      "sensor_errors": 65,
+      "sensor_frames": 123,
+      "world_accuracy": [
+        3,
+        8,
+        0,
+        6,
+        0
+      ],
+      "world_correct": 17,
+      "world_queried_counts": [
+        27,
+        23,
+        27,
+        24,
+        22
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "untrained",
+      "exact_nodes": 0,
+      "query_count": 134,
+      "seed": 55805,
+      "sensor_errors": 70,
+      "sensor_frames": 134,
+      "world_accuracy": [
+        4,
+        10,
+        3,
+        0,
+        3
+      ],
+      "world_correct": 20,
+      "world_queried_counts": [
+        26,
+        26,
+        27,
+        27,
+        28
+      ]
+    },
+    {
+      "abstained_worlds": 0,
+      "arm": "sensor_shift",
+      "exact_nodes": 7,
+      "query_count": 132,
+      "seed": 55805,
+      "sensor_errors": 54,
+      "sensor_frames": 132,
+      "world_accuracy": [
+        64,
+        50,
+        4,
+        4,
+        1
+      ],
+      "world_correct": 123,
+      "world_queried_counts": [
+        26,
+        31,
+        27,
+        23,
+        25
+      ]
+    },
+    {
+      "abstained_worlds": 3,
+      "arm": "sensor_shift_guard",
+      "exact_nodes": 7,
+      "query_count": 137,
+      "seed": 55805,
+      "sensor_errors": 56,
+      "sensor_frames": 137,
+      "world_accuracy": [
+        64,
+        50,
+        0,
+        0,
+        0
+      ],
+      "world_correct": 114,
+      "world_queried_counts": [
+        26,
+        31,
+        27,
+        27,
+        26
+      ]
+    }
+  ],
+  "phase": "development_only",
+  "protected_evaluation_seeds_not_run": [
+    55901,
+    55902,
+    55903,
+    55904,
+    55905
+  ],
+  "protocol": "V37 five worlds sensor->causal blind fit",
+  "seeds": [
+    55801,
+    55802,
+    55803,
+    55804,
+    55805
+  ],
+  "source_repo_branch": "research/concept-formation-v1-2026-11-09",
+  "summary": {
+    "linear": {
+      "abstentions": 0,
+      "accepted_worlds": 25,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 97,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 3,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 604,
+      "source_heldout_decoded_bits": 2229,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 604,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 1571,
+      "world_predictions_total": 1600
+    },
+    "neural": {
+      "abstentions": 0,
+      "accepted_worlds": 25,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 98,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 2,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 604,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 604,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 1573,
+      "world_predictions_total": 1600
+    },
+    "neural_triplicate": {
+      "abstentions": 0,
+      "accepted_worlds": 25,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 98,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 2,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 1812,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 604,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 1573,
+      "world_predictions_total": 1600
+    },
+    "neural_uncertainty_guard": {
+      "abstentions": 16,
+      "accepted_worlds": 21,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 98,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 2,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 604,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 604,
+      "uncertainty_abstained_worlds": 4,
+      "world_predictions_correct": 1344,
+      "world_predictions_total": 1600
+    },
+    "neural_verify": {
+      "abstentions": 0,
+      "accepted_worlds": 25,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 98,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 2,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 612,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 604,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 1573,
+      "world_predictions_total": 1600
+    },
+    "oracle": {
+      "abstentions": 0,
+      "accepted_worlds": 25,
+      "calibration_episodes": 0,
+      "calibration_steps": 0,
+      "exact_causal_nodes": 100,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 0,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 0,
+      "source_heldout_decoded_bits": 1143,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 594,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 1600,
+      "world_predictions_total": 1600
+    },
+    "sensor_shift": {
+      "abstentions": 1,
+      "accepted_worlds": 24,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 42,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 201,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 620,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 620,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 741,
+      "world_predictions_total": 1600
+    },
+    "sensor_shift_guard": {
+      "abstentions": 60,
+      "accepted_worlds": 10,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 38,
+      "ood_abstained_worlds": 15,
+      "sensor_bit_errors": 201,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 637,
+      "source_heldout_decoded_bits": 2231,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 637,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 613,
+      "world_predictions_total": 1600
+    },
+    "shuffled": {
+      "abstentions": 3,
+      "accepted_worlds": 22,
+      "calibration_episodes": 240,
+      "calibration_steps": 1100,
+      "exact_causal_nodes": 2,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 313,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 614,
+      "source_heldout_decoded_bits": 1105,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 614,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 145,
+      "world_predictions_total": 1600
+    },
+    "untrained": {
+      "abstentions": 4,
+      "accepted_worlds": 21,
+      "calibration_episodes": 0,
+      "calibration_steps": 0,
+      "exact_causal_nodes": 3,
+      "ood_abstained_worlds": 0,
+      "sensor_bit_errors": 348,
+      "sensor_decoder_unchanged": true,
+      "sensor_frames": 651,
+      "source_heldout_decoded_bits": 1143,
+      "source_heldout_decoded_total": 2240,
+      "stored_causal_models_unchanged": true,
+      "teacher_queries": 651,
+      "uncertainty_abstained_worlds": 0,
+      "world_predictions_correct": 148,
+      "world_predictions_total": 1600
+    }
+  }
+}

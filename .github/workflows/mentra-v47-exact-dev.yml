@@ -1,0 +1,85 @@
+name: Mentra V47 exact-repository native development gate
+on:
+  push:
+    branches:
+      - research/concept-formation-v1-2026-11-09
+    paths:
+      - .github/workflows/mentra-v47-exact-dev.yml
+      - scripts/v47_exact_checkout_gate.py
+      - mentra/native_factor_recovery_v47.py
+      - mentra/verifier_graph_v47.py
+      - tests/test_native_factor_recovery_integration_v47.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mentra-v47-exact-dev-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-native-dev:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONPATH: .
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install CPU-only PyTorch
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install 'torch==2.10.0+cpu' --index-url https://download.pytorch.org/whl/cpu
+      - name: Verify authentic source blob identities, never use reconstructed modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD:mentra/model.py)" = 'ccd3fa1e626a4438bfa4b4417a3b61a0608731ed'
+          test "$(git rev-parse HEAD:mentra/native_relational_chain.py)" = 'c0a01d17c0fa1a23eeea762081b0f8932aad4616'
+          test "$(git rev-parse HEAD:mentra/native_intervention_factors.py)" = 'f80c17a8bc971a841eee040618ee906492041ceb'
+          test "$(git rev-parse HEAD:mentra/native_lora_factors.py)" = 'c925c7f6c1eaaf6111822c2f9332a5f117693fab'
+          test "$(git rev-parse HEAD:mentra/native_factor_sidecar.py)" = '0a2d90dc24689691074e65852d21c5544689c146'
+          test "$(git rev-parse HEAD:mentra/native_verifier_feedback_v46.py)" = 'c5b718c71f11665702692fc444f6be980ea2c41d'
+          test "$(git rev-parse HEAD:mentra/native_factor_recovery_v47.py)" = 'ea5d1f5100cfc7543140084bfb800910dc94ef90'
+          test "$(git rev-parse HEAD:mentra/verifier_graph_v47.py)" = '7e5ded0e7d9dbfc9c3b1518807abfc71dcec87f8'
+          python -m py_compile scripts/v47_exact_checkout_gate.py mentra/native_factor_recovery_v47.py tests/test_native_factor_recovery_integration_v47.py
+          echo EXACT_GITHUB_BLOBS_VERIFIED
+      - name: Validate exact-checkout gate fail-closed behavior without training
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_v47_exact_checkout_gate.py -v
+      - name: Run nine required native integration tests and reject skips
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m unittest discover -s tests -p test_native_factor_recovery_integration_v47.py -v 2>&1 | tee v47_native_integration.log
+          if grep -Eq 'skipped=[1-9]' v47_native_integration.log; then
+            echo 'ERROR_NATIVE_TESTS_SKIPPED'
+            exit 1
+          fi
+          echo 'NATIVE_INTEGRATION_ZERO_SKIPS'
+      - name: Reproduce actual V46 and V47 on three historical development seeds only
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m scripts.v47_exact_checkout_gate --output-dir artifacts/v47_exact_dev 2>&1 | tee v47_exact_dev.log
+          test -s artifacts/v47_exact_dev/summary.json
+      - name: Retain exact-checkout failure or success evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mentra-v47-exact-dev-evidence
+          path: |
+            v47_native_integration.log
+            v47_exact_dev.log
+            artifacts/v47_exact_dev/
+          if-no-files-found: warn
+          retention-days: 30

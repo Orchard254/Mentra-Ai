@@ -1,0 +1,1258 @@
+{
+  "checkpoints": [
+    0,
+    20,
+    80,
+    200
+  ],
+  "diagnostic_probe": {
+    "do_not_compare_as_operational_performance": true,
+    "evaluation_split": "test",
+    "model_gradients_from_probe": 0,
+    "privileged_factor_positions_used_for_localized_probe": true,
+    "ridge_lambda": 1.0,
+    "training_labels_used_only_for_probe": true
+  },
+  "environment": {
+    "backend": "cpu",
+    "python": "3.13.5",
+    "threads": 2,
+    "torch": "2.10.0+cpu"
+  },
+  "fresh_seed_execution": false,
+  "limitations": [
+    "Not historical PyTorch 2.15 CPU runtime",
+    "Factor bit labels used to fit read-only diagnostic probes, never learner",
+    "Evaluation of training checkpoints on test set diagnostic only: no model selection",
+    "Only seed 64703, from pre-existing development set"
+  ],
+  "locked_source_blobs": {
+    "mentra/__init__.py": "8a66cbdcfe157adf51bf0b80a1b755be72276e57",
+    "mentra/factor_transfer.py": "b953eeca0c9bf70c76d8b9ef80d7763b781ccaa6",
+    "mentra/interventional_graph.py": "15793fc1bcfa0f75a81a2a8a7904d7301facc36f",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_factor_sidecar.py": "0a2d90dc24689691074e65852d21c5544689c146",
+    "mentra/native_intervention_factors.py": "f80c17a8bc971a841eee040618ee906492041ceb",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+    "mentra/native_relational_chain.py": "c0a01d17c0fa1a23eeea762081b0f8932aad4616",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "mentra/tokenizer.py": "064298cd83a4a005db1e4841ffebf7396ecea820"
+  },
+  "records": [
+    {
+      "checkpoints": [
+        {
+          "hashes": {
+            "native": "427198832d0f734337ff5b03d8d85539a12e88faad6e5ad5c6029f940e0303d0",
+            "route": "dd54c8abd05cb31feec492df6f59eb91b078676d2796e8f5cfe11e14cf25e996"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 54,
+            "validation": 29
+          },
+          "step": 0
+        },
+        {
+          "hashes": {
+            "native": "67b5cf98277c360446849fd7794d82b81447c38ffa694b1c6ff52feb35aad624",
+            "route": "6c65fa25064742ec42439ab3b12d1a02b40b3bca58624a2fc2742d3e510e492e"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  116,
+                  123,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  125,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 87,
+            "validation": 60
+          },
+          "step": 20
+        },
+        {
+          "hashes": {
+            "native": "4f6d4dedf1fe3e821185aee726a052ee7e93eaa1d73434156a930d93f0df7109",
+            "route": "29ccbde080fc9fb9bebfb003c6a384bf88ac997ce35aced3d0efa684fdacdc34"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  84,
+                  79,
+                  79
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  68,
+                  91,
+                  77
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 128,
+            "validation": 96
+          },
+          "step": 80
+        },
+        {
+          "hashes": {
+            "native": "1a7bd532cb7c8e80bc92be867abad0b5245731de9bed536e885d65ed52404909",
+            "route": "2c2cc979e4097e491850ece67ead0bad16ea5f019bb886899fac721790ff87d6"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  86,
+                  82,
+                  78
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  67,
+                  86,
+                  74
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 128,
+            "validation": 96
+          },
+          "step": 200
+        }
+      ],
+      "source_mkldnn": true
+    },
+    {
+      "checkpoints": [
+        {
+          "hashes": {
+            "native": "427198832d0f734337ff5b03d8d85539a12e88faad6e5ad5c6029f940e0303d0",
+            "route": "dd54c8abd05cb31feec492df6f59eb91b078676d2796e8f5cfe11e14cf25e996"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 54,
+            "validation": 29
+          },
+          "step": 0
+        },
+        {
+          "hashes": {
+            "native": "04d98d1a403e714d8b4eb05103e3748304b74d3cc74fa46d8f4b20b5a3279c31",
+            "route": "9e2be0f9ce01b2d78197d3ab05802da67a24519711c05a2394e9e85ebdd881af"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  116,
+                  123,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  125,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 87,
+            "validation": 60
+          },
+          "step": 20
+        },
+        {
+          "hashes": {
+            "native": "9f1b8e9283605ed3c93c3d35b40e4f646f72e3d636d2abc94423f50e2c8a9496",
+            "route": "5f4c423ce08046f49fab592962ec79441600be0b701433f24433d3559603c37b"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  84,
+                  79,
+                  80
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  68,
+                  91,
+                  76
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 128,
+            "validation": 96
+          },
+          "step": 80
+        },
+        {
+          "hashes": {
+            "native": "3c364b8c2f6180f56a1035e749128933ba684dc92fb0cf66127f8324c5450cc9",
+            "route": "2a4f5e35593a3e5c7f1e6d970939813c5c3e6f0e85c8e9c1b26d89f8a2bcb3fc"
+          },
+          "readability": {
+            "block": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  86,
+                  82,
+                  78
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "embedding": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            },
+            "final_norm": {
+              "all_tokens": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "localized": {
+                "correct_per_factor": [
+                  128,
+                  128,
+                  128,
+                  128
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              },
+              "pooled": {
+                "correct_per_factor": [
+                  128,
+                  67,
+                  86,
+                  74
+                ],
+                "denominator_per_factor": 128,
+                "privileged_posthoc_training_labels": 1024,
+                "rule_labels_added_to_model_training": 0
+              }
+            }
+          },
+          "source_correct": {
+            "test": 128,
+            "validation": 96
+          },
+          "step": 200
+        }
+      ],
+      "source_mkldnn": false
+    }
+  ],
+  "seed": 64703,
+  "study": "V46_NATIVE_SOURCE_CHECKPOINT_READABILITY_DEV",
+  "summary": {
+    "backend_source_divergence": [
+      {
+        "final_norm_test_factor_count": 128,
+        "hidden_test_l2": 1.5047008673718665e-05,
+        "hidden_test_max_abs_delta": 5.364418029785156e-07,
+        "parameter_l2": 0.0,
+        "parameter_max_abs_delta": 0.0,
+        "parameter_relative_l2": 0.0,
+        "step": 0
+      },
+      {
+        "final_norm_test_factor_count": 128,
+        "hidden_test_l2": 0.49622026085853577,
+        "hidden_test_max_abs_delta": 0.007963180541992188,
+        "parameter_l2": 0.017079953104257584,
+        "parameter_max_abs_delta": 0.0079212486743927,
+        "parameter_relative_l2": 0.0014782050857320428,
+        "step": 20
+      },
+      {
+        "final_norm_test_factor_count": 128,
+        "hidden_test_l2": 1.876463770866394,
+        "hidden_test_max_abs_delta": 0.03500187397003174,
+        "parameter_l2": 0.061683911830186844,
+        "parameter_max_abs_delta": 0.026394203305244446,
+        "parameter_relative_l2": 0.004199887625873089,
+        "step": 80
+      },
+      {
+        "final_norm_test_factor_count": 128,
+        "hidden_test_l2": 1.4043699502944946,
+        "hidden_test_max_abs_delta": 0.026877164840698242,
+        "parameter_l2": 0.049093201756477356,
+        "parameter_max_abs_delta": 0.02488684467971325,
+        "parameter_relative_l2": 0.003324975026771426,
+        "step": 200
+      }
+    ],
+    "final_source_test_correct_each": 128,
+    "final_weights_different": true,
+    "initial_weights_identical": true,
+    "readability_at_step_200": {
+      "False": {
+        "block": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              86,
+              82,
+              78
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        },
+        "embedding": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        },
+        "final_norm": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              67,
+              86,
+              74
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        }
+      },
+      "True": {
+        "block": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              86,
+              82,
+              78
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        },
+        "embedding": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        },
+        "final_norm": {
+          "all_tokens": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "localized": {
+            "correct_per_factor": [
+              128,
+              128,
+              128,
+              128
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          },
+          "pooled": {
+            "correct_per_factor": [
+              128,
+              67,
+              86,
+              74
+            ],
+            "denominator_per_factor": 128,
+            "privileged_posthoc_training_labels": 1024,
+            "rule_labels_added_to_model_training": 0
+          }
+        }
+      }
+    }
+  }
+}

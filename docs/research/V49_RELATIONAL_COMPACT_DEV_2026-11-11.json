@@ -1,0 +1,508 @@
+{
+  "assumptions": {
+    "factor_state_bags_identical": true,
+    "latent_binary_factors": 4,
+    "no_fresh_seeds": true,
+    "pair_rule": "factor=which of two channel-specific tokens precedes the other",
+    "pair_token_alphabet": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "permutations_heldout": 12,
+    "permutations_training": 12,
+    "six_task_rule_family": "researcher-engineered affine GF(2)",
+    "token_bag_always_identical": true,
+    "total_input_tokens": 8
+  },
+  "development_seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "experiment": "V49_ANTISYMMETRIC_RELATIONAL_CONTENT_DEVELOPMENT",
+  "learning_curves_20_50_100_200": {
+    "bag_scratch": {
+      "100": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "20": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "200": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "50": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "native_bilinear_pretrained": {
+      "100": {
+        "answered": 256,
+        "correct": 136,
+        "four_factor_correct_up_to_sign": [
+          214,
+          240,
+          243,
+          275
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "200": {
+        "answered": 128,
+        "correct": 61,
+        "four_factor_correct_up_to_sign": [
+          226,
+          230,
+          247,
+          275
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "native_bilinear_random": {
+      "100": {
+        "answered": 1536,
+        "correct": 1360,
+        "four_factor_correct_up_to_sign": [
+          373,
+          354,
+          343,
+          361
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "200": {
+        "answered": 1536,
+        "correct": 1360,
+        "four_factor_correct_up_to_sign": [
+          373,
+          357,
+          344,
+          361
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "order_moment_scratch": {
+      "100": {
+        "answered": 1024,
+        "correct": 928,
+        "four_factor_correct_up_to_sign": [
+          384,
+          353,
+          348,
+          338
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "20": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          258,
+          215,
+          264,
+          239
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "200": {
+        "answered": 1920,
+        "correct": 1896,
+        "four_factor_correct_up_to_sign": [
+          384,
+          380,
+          384,
+          375
+        ],
+        "full_chains": 2,
+        "possible": 1920
+      },
+      "50": {
+        "answered": 384,
+        "correct": 253,
+        "four_factor_correct_up_to_sign": [
+          320,
+          235,
+          325,
+          290
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "pairwise_order_scratch": {
+      "100": {
+        "answered": 1920,
+        "correct": 1920,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          384,
+          384
+        ],
+        "full_chains": 3,
+        "possible": 1920
+      },
+      "20": {
+        "answered": 512,
+        "correct": 445,
+        "four_factor_correct_up_to_sign": [
+          367,
+          281,
+          278,
+          304
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "200": {
+        "answered": 1920,
+        "correct": 1920,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          384,
+          384
+        ],
+        "full_chains": 3,
+        "possible": 1920
+      },
+      "50": {
+        "answered": 1536,
+        "correct": 1520,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          359,
+          366
+        ],
+        "full_chains": 1,
+        "possible": 1920
+      }
+    }
+  },
+  "limitations": [
+    "All development variants reused the same 64701..64703 seeds from V46/V47/V48",
+    "The invented token-pair grammar, four action identities, 8-token vocabulary and GF2 task laws are supplied",
+    "Identical input token bags mean the raw bag comparator cannot solve even one factor; the relational model has a built-in order-sensitive hypothesis class",
+    "The success is lexical token-order recognition, NOT open-language relational reasoning or unknown-rule discovery",
+    "Native source pretraining was on ORIGINAL V46 token grammar, but V49 test input is an out-of-domain synthetic pair grammar",
+    "Native source weights are frozen and retained output does not prove shared-weight continual learning",
+    "Native scratch is frozen RANDOM native features, not a full newly trained scratch Transformer",
+    "No improvement in cumulative compute or paid supervision versus scratch baseline",
+    "Historical Python3.12/PyTorch2.15 V46 zero-coverage discrepancy still unresolved",
+    "Protected evaluation seeds remain untouched and no independent confirmation was done"
+  ],
+  "original_git_blob_hashes": {
+    "mentra/content_reader_v48.py": "6f3a581e91fcc094b9042607c1621fa9eb1da990",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_factor_recovery_v47.py": "ea5d1f5100cfc7543140084bfb800910dc94ef90",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "mentra/verifier_graph_v47.py": "7e5ded0e7d9dbfc9c3b1518807abfc71dcec87f8"
+  },
+  "pr_parent_sha": "f2f600c69b66b0c4466cc11cb87b036e1667c497",
+  "protected_seeds_unopened": [
+    64801,
+    64802,
+    64803,
+    64804,
+    64805
+  ],
+  "research_phase": "development_only",
+  "resources_per_seed_at_100_steps": {
+    "bag_scratch": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 0,
+      "trainable_params": 132,
+      "unlabeled_native_calibration_rows": 0
+    },
+    "native_bilinear_pretrained": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 200,
+      "trainable_params": 2308,
+      "unlabeled_native_calibration_rows": 120
+    },
+    "native_bilinear_random": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 0,
+      "trainable_params": 2308,
+      "unlabeled_native_calibration_rows": 120
+    },
+    "native_order_pretrained": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 200,
+      "trainable_params": 104,
+      "unlabeled_native_calibration_rows": 120
+    },
+    "native_order_random": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 0,
+      "trainable_params": 104,
+      "unlabeled_native_calibration_rows": 120
+    },
+    "order_moment_scratch": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 0,
+      "trainable_params": 132,
+      "unlabeled_native_calibration_rows": 0
+    },
+    "pairwise_order_scratch": {
+      "factor_adamw_updates": 100,
+      "graph_pseudo_anchor_presentations": 25600,
+      "source_adamw_steps_charged": 0,
+      "trainable_params": 260,
+      "unlabeled_native_calibration_rows": 0
+    }
+  },
+  "runtime": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu"
+  },
+  "scores_100": {
+    "bag_scratch": {
+      "test": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          206,
+          206,
+          206,
+          212
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "native_bilinear_pretrained": {
+      "test": {
+        "answered": 256,
+        "correct": 136,
+        "four_factor_correct_up_to_sign": [
+          214,
+          240,
+          243,
+          275
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 256,
+        "correct": 121,
+        "four_factor_correct_up_to_sign": [
+          255,
+          289,
+          239,
+          238
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "native_bilinear_random": {
+      "test": {
+        "answered": 1536,
+        "correct": 1360,
+        "four_factor_correct_up_to_sign": [
+          373,
+          354,
+          343,
+          361
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 1920,
+        "correct": 1902,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          378,
+          384
+        ],
+        "full_chains": 2,
+        "possible": 1920
+      }
+    },
+    "native_order_pretrained": {
+      "test": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          225,
+          252,
+          248,
+          243
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 0,
+        "correct": 0,
+        "four_factor_correct_up_to_sign": [
+          238,
+          269,
+          232,
+          236
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "native_order_random": {
+      "test": {
+        "answered": 512,
+        "correct": 446,
+        "four_factor_correct_up_to_sign": [
+          345,
+          343,
+          347,
+          324
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 1280,
+        "correct": 1174,
+        "four_factor_correct_up_to_sign": [
+          343,
+          344,
+          380,
+          344
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "order_moment_scratch": {
+      "test": {
+        "answered": 1024,
+        "correct": 928,
+        "four_factor_correct_up_to_sign": [
+          384,
+          353,
+          348,
+          338
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 1280,
+        "correct": 1172,
+        "four_factor_correct_up_to_sign": [
+          384,
+          346,
+          337,
+          354
+        ],
+        "full_chains": 0,
+        "possible": 1920
+      }
+    },
+    "pairwise_order_scratch": {
+      "test": {
+        "answered": 1920,
+        "correct": 1920,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          384,
+          384
+        ],
+        "full_chains": 3,
+        "possible": 1920
+      },
+      "train": {
+        "answered": 1920,
+        "correct": 1920,
+        "four_factor_correct_up_to_sign": [
+          384,
+          384,
+          384,
+          384
+        ],
+        "full_chains": 3,
+        "possible": 1920
+      }
+    }
+  },
+  "supervision_per_seed": {
+    "hidden_factor_bit_labels_for_reader": 0,
+    "note": "graph pseudo-anchor presentations are repeated optimizer minibatch views, not paid teacher bits",
+    "physical_action_triplet_records": 512,
+    "task_label_queries": 48,
+    "triplet_token_views": 1536,
+    "verifier_comparison_bits": 512
+  }
+}

@@ -38,8 +38,11 @@ The default branch `main` still calls the narrow V0.3 checkpoint the official st
 
 ## Engineering state
 
+- **Production-core integration:** PR #32 added a real modular neural skill runtime on native `MentraLM` and merged to `main`. PR #33 added backward-compatible trainable per-skill vocabulary readouts, fail-closed resume safety and a native two-seed language-role diagnostic. Both are opt-in engineering improvements, **not** an official model release or a verified transfer win.
+- **Native learnability is the immediate blocker:** seed 722 actor/recipient test 20.1%/30.6% with reuse vs 13.9% no reuse; seed 723 70.1% actor and 25.7% reuse vs 34.0% no reuse. Neither seed met 90% qualification; reuse effect reversed direction across seeds. Official V0.3 weights still unavailable in the repo; experimental source weights were generated separately.
+
 - `main`: stable historical evidence, not an integrated final release; no product service or independently verified downloadable latest student checkpoint.
-- **Six stacked research PRs** currently open/draft: #26 V52, #27 V53, #28 V54, #29 V55, #30 V56, #31 V57. PRs are research records, not a recommended sequential production merge queue. Do **not** merge them en masse.
+- **Research PRs #26–#31 archived CLOSED, unmerged (2026-11-12).** Their source branches, commits, comments, and negative-result evidence remain available. PR #26 has 538 changed files and is not suitable for bulk integration. #27–#29 are unpromoted verifier experiments; #30 lacks exact native execution; #31 is a negative synthetic neural control. **No open PRs remain from that stack.**
 - V47 source-derived mirror and V57 small PyTorch experiment are not equivalent to an exact native Mentra Transformer confirmation. Protected V46 seeds `64801–64805` remain unused in later research.
 
 ## Product-first decisions (no more version inflation)
@@ -54,6 +57,6 @@ The default branch `main` still calls the narrow V0.3 checkpoint the official st
 
 **Gate 5 — Deliver a runnable student.** Produce versioned model weights, documented local install/inference, benchmark card and integration tests. Package only a capability supported by actual results; do not replace the scientific learner with a retrieval/FAQ interface or pretend it is a finished autonomous AI.
 
-**Immediate stop/go rule:** Do not spend further effort on V53–V55 graph-only variants unless they block actual neural learning. Do not promote PR #26–#31 or use protected seeds until an authentic native benchmark and clear learning benefit are established. No invented time-to-breakthrough.
+**Immediate stop/go rule:** Do not spend further effort on V53–V55 graph-only variants unless they block actual neural learning. Keep the closed PR #26–#31 branches as archival evidence; extract only individually verified components through small PRs. Do not promote new weights or use protected seeds until native first-skill qualification, retention and matched transfer gates pass. No invented time-to-breakthrough.
 
-This document summarizes existing reports; it does not alter archived protocols or adjudications. Evidence originates in the repository's `docs/`, `benchmarks/`, `README.md`, and draft PRs #26–#31.
+This document summarizes existing reports; it does not alter archived protocols or adjudications. Evidence originates in the repository's `docs/`, `benchmarks/`, `README.md`, closed research PRs #26–#31 and merged core PRs #32–#33.

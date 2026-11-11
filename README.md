@@ -4,6 +4,8 @@
 
 Mentra is an original, incremental teacher–student language-model research project. The objective is to test whether targeted lessons and verified progress can help small models acquire capabilities efficiently.
 
+> **New experimental neural core:** [Modular continual-learning runtime](CONTINUAL_RUNTIME.md) trains and saves genuine skill-adapter weights on the original Mentra Transformer, can resume without earlier training files, and refuses unqualified skills. **It has not yet demonstrated transferable lifelong learning or produced a new official model.**
+
 ## Current status: V0.3 official model; V0.7 research checkpoint (not promoted)
 
 - 254,592-parameter original decoder-only Transformer with UTF-8 byte tokenization.

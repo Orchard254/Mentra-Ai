@@ -26,7 +26,8 @@ from torch.nn import functional as F
 from .model import ModelConfig, MentraLM
 from .tokenizer import ByteTokenizer
 
-CHECKPOINT_SCHEMA = 'mentra-modular-continual-v1'
+CHECKPOINT_SCHEMA = 'mentra-modular-continual-v2'
+LEGACY_CHECKPOINT_SCHEMA = 'mentra-modular-continual-v1'
 
 
 def parameter_digest(parameters):
@@ -38,7 +39,7 @@ def parameter_digest(parameters):
 
 class ResidualSkill(nn.Module):
     """Small learned corrections to hidden states after each original block."""
-    def __init__(self, config: ModelConfig, rank: int, previous_count: int):
+    def __init__(self, config: ModelConfig, rank: int, previous_count: int, readout_rank: int):
         super().__init__()
         self.down = nn.ModuleList(nn.Linear(config.d_model, rank, bias=False)
                                   for _ in range(config.n_layers))
@@ -46,16 +47,27 @@ class ResidualSkill(nn.Module):
                                 for _ in range(config.n_layers))
         for layer in self.up: nn.init.zeros_(layer.weight)
         self.gates = nn.Parameter(torch.full((previous_count,), -2.0))
+        # The native output head is frozen with the pretrained representation.
+        # This small trainable decoder corrects vocabulary logits for a new skill.
+        # rank=0 reconstructs v1 checkpoints without altering their outputs.
+        self.readout = (nn.Sequential(nn.Linear(config.d_model, readout_rank, bias=False),
+                                      nn.Linear(readout_rank, config.vocab_size, bias=False))
+                        if readout_rank else None)
+        if self.readout is not None:
+            nn.init.zeros_(self.readout[1].weight)
 
     def at(self, hidden: torch.Tensor, layer: int):
         return self.up[layer](torch.tanh(self.down[layer](hidden)))
 
 
 class ContinualMentra(nn.Module):
-    def __init__(self, base: MentraLM, *, rank: int = 8, reuse: bool = True):
+    def __init__(self, base: MentraLM, *, rank: int = 8, reuse: bool = True, readout_rank: int = 16):
         super().__init__()
         if type(rank) is not int or not 1 <= rank <= base.cfg.d_model:
             raise ValueError('INVALID_ADAPTER_RANK')
+        if type(readout_rank) is not int or not 0 <= readout_rank <= base.cfg.d_model:
+            raise ValueError('INVALID_READOUT_RANK')
+        self.readout_rank = readout_rank
         self.native = base
         self.rank = rank
         self.reuse = bool(reuse)
@@ -79,7 +91,7 @@ class ContinualMentra(nn.Module):
             raise ValueError('INVALID_SKILL_NAME')
         if name == 'base' or name in self.names:
             raise ValueError('DUPLICATE_OR_RESERVED_SKILL')
-        self.skills.append(ResidualSkill(self.native.cfg,self.rank,len(self.names)))
+        self.skills.append(ResidualSkill(self.native.cfg,self.rank,len(self.names),self.readout_rank))
         self.names.append(name)
         return len(self.skills)-1
 
@@ -117,7 +129,11 @@ class ContinualMentra(nn.Module):
                         with torch.no_grad(): prior=self.skills[old_idx].at(x.detach(),layer)
                         x=x+gates[old_idx]*prior
                 x=x+current.at(x,layer)
-        return self.native.head(self.native.final_norm(x))
+        features = self.native.final_norm(x)
+        logits = self.native.head(features)
+        if current is not None and current.readout is not None:
+            logits = logits + current.readout(features)
+        return logits
 
     @torch.no_grad()
     def complete(self, prompt: str, *, skill: str, max_bytes: int = 40):
@@ -142,20 +158,25 @@ class ContinualMentra(nn.Module):
     def export(self,path:Path,*,meta:dict|None=None):
         path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
         torch.save({'schema':CHECKPOINT_SCHEMA,'config':asdict(self.native.cfg),
-                    'rank':self.rank,'reuse':self.reuse,'names':tuple(self.names),
+                    'rank':self.rank,'readout_rank':self.readout_rank,
+                    'reuse':self.reuse,'names':tuple(self.names),
                     'state_dict':self.state_dict(),'base_hash':self.base_hash,
                     'meta':meta or {}},path)
 
     @classmethod
     def restore(cls,path:Path):
         payload=torch.load(path,map_location='cpu',weights_only=True)
-        if not isinstance(payload,dict) or payload.get('schema')!=CHECKPOINT_SCHEMA:
+        if not isinstance(payload,dict) or payload.get('schema') not in (
+                LEGACY_CHECKPOINT_SCHEMA, CHECKPOINT_SCHEMA):
             raise ValueError('UNKNOWN_CHECKPOINT_SCHEMA')
+        # Version one did not have a trainable vocabulary readout.
+        readout_rank = (0 if payload['schema'] == LEGACY_CHECKPOINT_SCHEMA
+                        else payload['readout_rank'])
         names=payload['names']
         if not isinstance(names,(tuple,list)) or len(set(names))!=len(names):
             raise ValueError('INVALID_CHECKPOINT_SKILLS')
         config=ModelConfig(**payload['config'])
-        model=cls(MentraLM(config),rank=payload['rank'],reuse=payload['reuse'])
+        model=cls(MentraLM(config),rank=payload['rank'],reuse=payload['reuse'],readout_rank=readout_rank)
         for name in names:model.add_skill(name)
         model.load_state_dict(payload['state_dict'],strict=True)
         if model.base_hash!=payload['base_hash']:
@@ -314,7 +335,7 @@ def load_base(path:Path):
     return model
 
 
-def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,
+def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,readout_rank=None,
                  steps=200,batch_size=8,seed=42,resume=None,
                  allow_unqualified=False,mastery_threshold=.95):
     torch.set_num_threads(2)
@@ -330,16 +351,24 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,
         if checkpoint.resolve()==Path(resume).resolve():
             raise ValueError('RESUME_CHECKPOINT_MUST_BE_IMMUTABLE')
         cm=ContinualMentra.restore(resume)
-        if cm.rank!=rank or cm.reuse!=bool(reuse):
+        if (cm.rank!=rank or cm.reuse!=bool(reuse) or
+                (readout_rank is not None and cm.readout_rank!=readout_rank)):
             raise ValueError('ARCHITECTURE_MISMATCH_RESUME')
+        if not allow_unqualified:
+            payload = torch.load(Path(resume), map_location='cpu', weights_only=True)
+            if payload.get('meta', {}).get('qualified') is not True:
+                raise ValueError('REFUSE_RESUME_OF_UNQUALIFIED_PREVIOUS_SKILLS')
     else:
-        cm=ContinualMentra(load_base(base_path),rank=rank,reuse=reuse)
+        cm=ContinualMentra(load_base(base_path),rank=rank,reuse=reuse,
+                            readout_rank=16 if readout_rank is None else readout_rank)
     original_names=tuple(cm.names)
     original_digests=[parameter_digest(m.parameters()) for m in cm.skills]
     source_hash=cm.base_hash
     # Resolve/validate all new splits before any optimizer update. No old
     # training data is loaded when the resume mode acquires later skills.
     path_root=Path(manifest_path).resolve().parent
+    if not isinstance(manifest['skills'], list) or len(manifest['skills']) > 64:
+        raise ValueError('INVALID_SKILL_COUNT')
     loaded=[]
     names=list(original_names)
     for item in manifest['skills']:
@@ -348,7 +377,18 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,
         name=item['name']
         if not isinstance(name,str) or name in names:raise ValueError('DUPLICATE_SKILL')
         names.append(name)
-        splits=[read_jsonl(path_root/item[k]) for k in ('train','val','test')]
+        paths=[]
+        for key in ('train','val','test'):
+            if not isinstance(item[key], str) or not item[key]:
+                raise ValueError('UNSAFE_DATASET_PATH')
+            rel = Path(item[key])
+            source = path_root / rel
+            full = source.resolve()
+            if (rel.is_absolute() or source.is_symlink() or
+                    not full.is_relative_to(path_root)):
+                raise ValueError('UNSAFE_DATASET_PATH')
+            paths.append(full)
+        splits=[read_jsonl(p) for p in paths]
         validate_splits(*splits,cm.native.cfg.context_size)
         loaded.append((name,*splits))
     measurements=[]
@@ -380,7 +420,7 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,
             'base_checkpoint':str(base_path) if base_path is not None else None,
             'resumed_from':str(resume) if resume is not None else None,
             'previous_skills':list(original_names),
-            'rank':cm.rank,'reuse':cm.reuse,'skills':measurements,
+            'rank':cm.rank,'readout_rank':cm.readout_rank,'reuse':cm.reuse,'skills':measurements,
             'stored_model_parameter_count':sum(p.numel() for p in cm.parameters()),
             'all_old_neural_weights_frozen':True,'old_training_data_replayed':0,
             'limitations':['Task identities supplied by manifest','No claim of decreasing total learning cost',
@@ -403,6 +443,8 @@ def main():
     tr.add_argument('--checkpoint',required=True)
     tr.add_argument('--report',required=True)
     tr.add_argument('--rank',type=int,default=8)
+    tr.add_argument('--readout-rank',type=int,default=None,
+                    help='new-model default: 16; on resume inherit saved rank; use 0 for v1 semantics')
     tr.add_argument('--steps',type=int,default=200)
     tr.add_argument('--batch-size',type=int,default=8)
     tr.add_argument('--reuse',choices=('yes','no'),default='yes')
@@ -416,7 +458,7 @@ def main():
     args=p.parse_args()
     if args.command=='train':
         output=run_manifest(args.manifest,args.base,args.checkpoint,args.report,
-                            rank=args.rank,reuse=args.reuse=='yes',steps=args.steps,
+                            rank=args.rank,reuse=args.reuse=='yes',readout_rank=args.readout_rank,steps=args.steps,
                             batch_size=args.batch_size,seed=args.seed,resume=args.resume,
                             allow_unqualified=args.allow_unqualified)
         print(json.dumps({'status':output['status'], 'skills':[x['name'] for x in output['skills']],

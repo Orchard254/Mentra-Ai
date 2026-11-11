@@ -1,0 +1,203 @@
+{
+  "development_seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "environment": {
+    "original_v46_report_python": "3.12.14",
+    "original_v46_report_torch": "2.15.0+cpu",
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "torch_threads": 2
+  },
+  "execution_scope": "15 Git blob-verified dependency/test files, not entire git checkout",
+  "git_head": "73b9e5f0bb5be441856f59b50913f2bb0073e924",
+  "limitations": [
+    "historical V46 trained with different Python/Torch; cause of seed64703 difference unknown",
+    "learned feature reader is action-localized and teacher-guided, not open-world",
+    "factor accuracy up to sign is posthoc diagnostic, not operational sign selection",
+    "frozen source path, no shared-weight retention demonstrated",
+    "no lower cumulative cost than scratch"
+  ],
+  "native_gate": {
+    "all_seeds_completed": true,
+    "error": "EXACT_V46_REPRODUCTION_MISMATCH_SEE_ARTIFACTS",
+    "exit_code": 1,
+    "original_v46_reproduced": false,
+    "v46_v47_baselines_match": true,
+    "v47_repaired_pretrained_chains_pass": true,
+    "v47_repaired_pretrained_factor_pass": true,
+    "v47_repaired_scratch_chains_pass": true,
+    "v47_repaired_scratch_factor_pass": true
+  },
+  "original_legacy_archive_pretrained": {
+    "correct": 0,
+    "covered": 0,
+    "possible": 1920
+  },
+  "per_seed": [
+    {
+      "all_baseline_task_stages_exact_match": true,
+      "factor_audit_pretrained": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "factor_audit_scratch": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "old_source_correct": 128,
+      "seed": 64701,
+      "v46_pretrained_correct": 0,
+      "v46_pretrained_covered": 0,
+      "v46_scratch_correct": 640,
+      "v46_scratch_covered": 640,
+      "v47_pretrained_repaired_correct": 640,
+      "v47_pretrained_repaired_covered": 640,
+      "v47_scratch_repaired_correct": 640,
+      "v47_scratch_repaired_covered": 640
+    },
+    {
+      "all_baseline_task_stages_exact_match": true,
+      "factor_audit_pretrained": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "factor_audit_scratch": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "old_source_correct": 128,
+      "seed": 64702,
+      "v46_pretrained_correct": 0,
+      "v46_pretrained_covered": 0,
+      "v46_scratch_correct": 640,
+      "v46_scratch_covered": 640,
+      "v47_pretrained_repaired_correct": 640,
+      "v47_pretrained_repaired_covered": 640,
+      "v47_scratch_repaired_correct": 640,
+      "v47_scratch_repaired_covered": 640
+    },
+    {
+      "all_baseline_task_stages_exact_match": true,
+      "factor_audit_pretrained": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "factor_audit_scratch": {
+        "individual_correct_up_to_sign": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "joint_full_state": true,
+        "possible_each": 128
+      },
+      "old_source_correct": 128,
+      "seed": 64703,
+      "v46_pretrained_correct": 264,
+      "v46_pretrained_covered": 384,
+      "v46_scratch_correct": 640,
+      "v46_scratch_covered": 640,
+      "v47_pretrained_repaired_correct": 640,
+      "v47_pretrained_repaired_covered": 640,
+      "v47_scratch_repaired_correct": 640,
+      "v47_scratch_repaired_covered": 640
+    }
+  ],
+  "sealed_seeds_executed": false,
+  "source_blobs": {
+    "mentra/__init__.py": "8a66cbdcfe157adf51bf0b80a1b755be72276e57",
+    "mentra/factor_transfer.py": "b953eeca0c9bf70c76d8b9ef80d7763b781ccaa6",
+    "mentra/interventional_graph.py": "15793fc1bcfa0f75a81a2a8a7904d7301facc36f",
+    "mentra/model.py": "ccd3fa1e626a4438bfa4b4417a3b61a0608731ed",
+    "mentra/native_factor_recovery_v47.py": "ea5d1f5100cfc7543140084bfb800910dc94ef90",
+    "mentra/native_factor_sidecar.py": "0a2d90dc24689691074e65852d21c5544689c146",
+    "mentra/native_intervention_factors.py": "f80c17a8bc971a841eee040618ee906492041ceb",
+    "mentra/native_lora_factors.py": "c925c7f6c1eaaf6111822c2f9332a5f117693fab",
+    "mentra/native_relational_chain.py": "c0a01d17c0fa1a23eeea762081b0f8932aad4616",
+    "mentra/native_verifier_feedback_v46.py": "c5b718c71f11665702692fc444f6be980ea2c41d",
+    "mentra/tokenizer.py": "064298cd83a4a005db1e4841ffebf7396ecea820",
+    "mentra/verifier_graph_v47.py": "7e5ded0e7d9dbfc9c3b1518807abfc71dcec87f8",
+    "scripts/v47_exact_checkout_gate.py": "937ea1d8fdeb785d812037ca09b4c60b92251a92",
+    "scripts/v47_native_test_runner.py": "9b7b2ebcc4a4cb69b620dcb0b39d031eb67ad213",
+    "tests/test_native_factor_recovery_integration_v47.py": "c69cdefa6a8557f98590fe4cec35b640214bbeb1"
+  },
+  "tests": {
+    "local_v47_research_suite": {
+      "passed": 62,
+      "run": 62,
+      "skipped": 0
+    },
+    "native": {
+      "passed": 9,
+      "run": 9,
+      "skipped": 0
+    }
+  },
+  "title": "V47_HASH_VERIFIED_NATIVE_DEV_SOURCE_SUBSET",
+  "total": {
+    "pretrained_baseline": {
+      "complete_chains": 0,
+      "new_correct": 264,
+      "new_covered": 384
+    },
+    "pretrained_repaired": {
+      "complete_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920
+    },
+    "scratch_baseline": {
+      "complete_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920
+    },
+    "scratch_feedback": {
+      "complete_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920
+    },
+    "scratch_repaired": {
+      "complete_chains": 3,
+      "new_correct": 1920,
+      "new_covered": 1920
+    },
+    "source_feedback": {
+      "complete_chains": 0,
+      "new_correct": 264,
+      "new_covered": 384
+    }
+  }
+}

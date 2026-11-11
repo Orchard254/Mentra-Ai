@@ -1,0 +1,3759 @@
+{
+  "data_sha256": {
+    "full_v40_dev": "ff07251f776181141750f65a1db49b68656905b36baafee96b319913eb4ba5e7",
+    "posthoc_query_allocation": "0278358e8f1f38881dfe57e05a5b904f4066f8b6c6a9acb5a9fadd001ac5fcdb"
+  },
+  "five_seed_causal_worlds": true,
+  "limitations": [
+    "data and query policy experiments are developmental, not sealed fresh confirmation",
+    "near-perfect proxy labels in this synthetic sensor setting do not imply global causal accuracy",
+    "known DAG, fixed binary variables, full-state clamping, and <=2-parent rule grammar supplied",
+    "frozen pretrained decoder and immutable world snapshots do not satisfy neural continual plasticity"
+  ],
+  "negative_verdict": "contrastive physical checks are accurate but do not outperform strong matched fixed decoder controls",
+  "per_seed": [
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          5,
+          26,
+          1
+        ],
+        [
+          6,
+          36,
+          1
+        ]
+      ],
+      "domain": "related",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 282,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 117,
+          "world_queries": 117
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        }
+      ],
+      "seed": 56401,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.10254020623281121,
+        "scores_contrast": {
+          "scratch": 0.11503092035022881,
+          "tune": 0.012490714117417603
+        },
+        "scores_sensor": {
+          "scratch": 0.2052384614944458,
+          "tune": 0.007753222249448299
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          5,
+          26,
+          1
+        ],
+        [
+          6,
+          36,
+          1
+        ]
+      ],
+      "domain": "intermediate",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 261,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 111,
+          "world_queries": 111
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 282,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 117,
+          "world_queries": 117
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 281,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 292,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        }
+      ],
+      "seed": 56401,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.15016420066628106,
+        "scores_contrast": {
+          "scratch": 0.1624522684634173,
+          "tune": 0.012288067797136221
+        },
+        "scores_sensor": {
+          "scratch": 0.21564029157161713,
+          "tune": 0.012263246811926365
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          0
+        ],
+        [
+          5,
+          26,
+          1
+        ],
+        [
+          6,
+          36,
+          1
+        ]
+      ],
+      "domain": "remap",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 228,
+          "exact": 14,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 282,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 117,
+          "world_queries": 117
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 293,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        }
+      ],
+      "seed": 56401,
+      "selection": {
+        "contrast": "scratch",
+        "gap": 0.12298269105113502,
+        "scores_contrast": {
+          "scratch": 0.1818612836708018,
+          "tune": 0.3048439747219368
+        },
+        "scores_sensor": {
+          "scratch": 0.15998244285583496,
+          "tune": 0.4845257103443146
+        },
+        "sensor": "scratch"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          5,
+          31,
+          1
+        ],
+        [
+          6,
+          56,
+          0
+        ]
+      ],
+      "domain": "related",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 300,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 111,
+          "world_queries": 111
+        }
+      ],
+      "seed": 56402,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.34491004773172645,
+        "scores_contrast": {
+          "scratch": 0.3552877223499087,
+          "tune": 0.010377674618182222
+        },
+        "scores_sensor": {
+          "scratch": 0.10512329638004303,
+          "tune": 0.01576048508286476
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          5,
+          31,
+          1
+        ],
+        [
+          6,
+          56,
+          0
+        ]
+      ],
+      "domain": "intermediate",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 300,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 111,
+          "world_queries": 111
+        }
+      ],
+      "seed": 56402,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.3314223817610606,
+        "scores_contrast": {
+          "scratch": 0.35104905593269015,
+          "tune": 0.019626674171629544
+        },
+        "scores_sensor": {
+          "scratch": 0.09124527871608734,
+          "tune": 0.05532487481832504
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          7,
+          1
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        [
+          5,
+          31,
+          1
+        ],
+        [
+          6,
+          56,
+          0
+        ]
+      ],
+      "domain": "remap",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 294,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 266,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 294,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 109,
+          "world_queries": 109
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 266,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 285,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 284,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 111,
+          "world_queries": 111
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 285,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 112,
+          "world_queries": 112
+        }
+      ],
+      "seed": 56402,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.16688170243961803,
+        "scores_contrast": {
+          "scratch": 0.41802913804819336,
+          "tune": 0.25114743560857533
+        },
+        "scores_sensor": {
+          "scratch": 0.1103673055768013,
+          "tune": 0.39652878046035767
+        },
+        "sensor": "scratch"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          5,
+          29,
+          1
+        ],
+        [
+          6,
+          7,
+          1
+        ]
+      ],
+      "domain": "related",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 308,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 308,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        }
+      ],
+      "seed": 56403,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.1229850687456842,
+        "scores_contrast": {
+          "scratch": 0.13064147722514824,
+          "tune": 0.007656408479464046
+        },
+        "scores_sensor": {
+          "scratch": 0.1041625365614891,
+          "tune": 0.012389608658850193
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          5,
+          29,
+          1
+        ],
+        [
+          6,
+          7,
+          1
+        ]
+      ],
+      "domain": "intermediate",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 302,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        }
+      ],
+      "seed": 56403,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.19955713745960227,
+        "scores_contrast": {
+          "scratch": 0.21037901209641474,
+          "tune": 0.010821874636812482
+        },
+        "scores_sensor": {
+          "scratch": 0.11175710707902908,
+          "tune": 0.03700900822877884
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          2,
+          0
+        ],
+        [
+          4,
+          1,
+          1
+        ],
+        [
+          5,
+          29,
+          1
+        ],
+        [
+          6,
+          7,
+          1
+        ]
+      ],
+      "domain": "remap",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 276,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 286,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 301,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 114,
+          "world_queries": 114
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 286,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 276,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 286,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 294,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 278,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 116,
+          "world_queries": 116
+        }
+      ],
+      "seed": 56403,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.18271208553395618,
+        "scores_contrast": {
+          "scratch": 0.2899981507952732,
+          "tune": 0.10728606526131702
+        },
+        "scores_sensor": {
+          "scratch": 0.13104116916656494,
+          "tune": 0.32157596945762634
+        },
+        "sensor": "scratch"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          10,
+          1
+        ],
+        [
+          5,
+          21,
+          0
+        ],
+        [
+          6,
+          29,
+          1
+        ]
+      ],
+      "domain": "related",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 256,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 221,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 256,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 256,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 256,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 256,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 298,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 258,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        }
+      ],
+      "seed": 56404,
+      "selection": {
+        "contrast": "tune",
+        "gap": 1.8253310516444967,
+        "scores_contrast": {
+          "scratch": 1.9961681862803689,
+          "tune": 0.1708371346358721
+        },
+        "scores_sensor": {
+          "scratch": 0.1663387268781662,
+          "tune": 0.047151170670986176
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          10,
+          1
+        ],
+        [
+          5,
+          21,
+          0
+        ],
+        [
+          6,
+          29,
+          1
+        ]
+      ],
+      "domain": "intermediate",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 250,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 305,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 120,
+          "world_queries": 120
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 298,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 267,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 121,
+          "world_queries": 121
+        }
+      ],
+      "seed": 56404,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.6103303473422375,
+        "scores_contrast": {
+          "scratch": 0.7071156923838137,
+          "tune": 0.0967853450415762
+        },
+        "scores_sensor": {
+          "scratch": 0.12522053718566895,
+          "tune": 0.08213386684656143
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          4,
+          10,
+          1
+        ],
+        [
+          5,
+          21,
+          0
+        ],
+        [
+          6,
+          29,
+          1
+        ]
+      ],
+      "domain": "remap",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 251,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 290,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 251,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 251,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 118,
+          "world_queries": 118
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 290,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 290,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 320,
+          "exact": 20,
+          "full_mastery": true,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 119,
+          "world_queries": 119
+        }
+      ],
+      "seed": 56404,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.3907657952289354,
+        "scores_contrast": {
+          "scratch": 0.41131876470162404,
+          "tune": 0.02055296947268864
+        },
+        "scores_sensor": {
+          "scratch": 0.13233374059200287,
+          "tune": 0.34694528579711914
+        },
+        "sensor": "scratch"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ],
+        [
+          5,
+          31,
+          0
+        ],
+        [
+          6,
+          30,
+          0
+        ]
+      ],
+      "domain": "related",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 284,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 284,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 284,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        }
+      ],
+      "seed": 56405,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.27288706534619966,
+        "scores_contrast": {
+          "scratch": 0.28475792060805233,
+          "tune": 0.011870855261852642
+        },
+        "scores_sensor": {
+          "scratch": 0.14238283038139343,
+          "tune": 0.015347474254667759
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ],
+        [
+          5,
+          31,
+          0
+        ],
+        [
+          6,
+          30,
+          0
+        ]
+      ],
+      "domain": "intermediate",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 284,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 275,
+          "exact": 17,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 296,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 273,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 299,
+          "exact": 18,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 124,
+          "world_queries": 124
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        }
+      ],
+      "seed": 56405,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.2823746240868391,
+        "scores_contrast": {
+          "scratch": 0.48512437319589397,
+          "tune": 0.20274974910905483
+        },
+        "scores_sensor": {
+          "scratch": 0.18690112233161926,
+          "tune": 0.1348440796136856
+        },
+        "sensor": "tune"
+      }
+    },
+    {
+      "challenge_pseudolabels": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          7,
+          1
+        ],
+        [
+          5,
+          31,
+          0
+        ],
+        [
+          6,
+          30,
+          0
+        ]
+      ],
+      "domain": "remap",
+      "records": [
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "tune",
+          "correct": 238,
+          "exact": 15,
+          "full_mastery": false,
+          "method": "fixed_tune24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch24",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 250,
+          "exact": 16,
+          "full_mastery": false,
+          "method": "fixed_tune32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 121,
+          "world_queries": 121
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch32",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 32,
+          "action_known_bits": 224,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "sensor_bce",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "tune",
+          "correct": 238,
+          "exact": 15,
+          "full_mastery": false,
+          "method": "causal_contrast",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 36,
+          "action_known_bits": 224,
+          "choice": "abstain",
+          "correct": 0,
+          "exact": 0,
+          "full_mastery": false,
+          "method": "causal_contrast_guard",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 0,
+          "world_queries": 0
+        },
+        {
+          "action_count": 24,
+          "action_known_bits": 168,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "oracle_selection",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 300,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "tune",
+          "correct": 261,
+          "exact": 15,
+          "full_mastery": false,
+          "method": "fixed_tune40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 40,
+          "action_known_bits": 280,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch40",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "tune",
+          "correct": 257,
+          "exact": 14,
+          "full_mastery": false,
+          "method": "fixed_tune44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 123,
+          "world_queries": 123
+        },
+        {
+          "action_count": 44,
+          "action_known_bits": 308,
+          "choice": "scratch",
+          "correct": 306,
+          "exact": 19,
+          "full_mastery": false,
+          "method": "fixed_scratch44",
+          "source_labeled_state_count": 48,
+          "source_pretraining_steps": 220,
+          "total_steps": 260,
+          "world_frames": 122,
+          "world_queries": 122
+        }
+      ],
+      "seed": 56405,
+      "selection": {
+        "contrast": "tune",
+        "gap": 0.03749188001838061,
+        "scores_contrast": {
+          "scratch": 0.4138599246362794,
+          "tune": 0.3763680446178988
+        },
+        "scores_sensor": {
+          "scratch": 0.13442030549049377,
+          "tune": 0.22187289595603943
+        },
+        "sensor": "scratch"
+      }
+    }
+  ],
+  "phase": "development_only",
+  "probe_allocation_posthoc": {
+    "active_four": {
+      "intermediate": {
+        "choices": [
+          "scratch",
+          "tune",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      },
+      "related": {
+        "choices": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      },
+      "remap": {
+        "choices": [
+          "scratch",
+          "scratch",
+          "tune",
+          "scratch",
+          "scratch"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      }
+    },
+    "eight_fixed": {
+      "intermediate": {
+        "choices": [
+          "scratch",
+          "tune",
+          "scratch",
+          "tune",
+          "tune"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 40,
+        "pseudolabel_count": 40
+      },
+      "related": {
+        "choices": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 40,
+        "pseudolabel_count": 40
+      },
+      "remap": {
+        "choices": [
+          "scratch",
+          "tune",
+          "tune",
+          "scratch",
+          "tune"
+        ],
+        "diagnostic_actions_total": 120,
+        "known_pseudolabels_posthoc": 40,
+        "pseudolabel_count": 40
+      }
+    },
+    "four_fixed": {
+      "intermediate": {
+        "choices": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "diagnostic_actions_total": 60,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      },
+      "related": {
+        "choices": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "diagnostic_actions_total": 60,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      },
+      "remap": {
+        "choices": [
+          "scratch",
+          "tune",
+          "tune",
+          "scratch",
+          "tune"
+        ],
+        "diagnostic_actions_total": 60,
+        "known_pseudolabels_posthoc": 20,
+        "pseudolabel_count": 20
+      }
+    }
+  },
+  "protected_unused_seeds": [
+    56501,
+    56502,
+    56503,
+    56504,
+    56505
+  ],
+  "seeds": [
+    56401,
+    56402,
+    56403,
+    56404,
+    56405
+  ],
+  "summary": {
+    "intermediate": {
+      "causal_contrast": {
+        "actions": 180,
+        "correct": 1515,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      },
+      "causal_contrast_guard": {
+        "actions": 180,
+        "correct": 305,
+        "full_chains": 0,
+        "selected": [
+          "abstain",
+          "abstain",
+          "abstain",
+          "tune",
+          "abstain"
+        ],
+        "total_steps": 1500
+      },
+      "fixed_scratch24": {
+        "actions": 120,
+        "correct": 1435,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch32": {
+        "actions": 160,
+        "correct": 1558,
+        "full_chains": 3,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch40": {
+        "actions": 200,
+        "correct": 1543,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch44": {
+        "actions": 220,
+        "correct": 1485,
+        "full_chains": 1,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune24": {
+        "actions": 120,
+        "correct": 1515,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune32": {
+        "actions": 160,
+        "correct": 1494,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune40": {
+        "actions": 200,
+        "correct": 1479,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune44": {
+        "actions": 220,
+        "correct": 1500,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "oracle_selection": {
+        "actions": 120,
+        "correct": 1533,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "scratch",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      },
+      "sensor_bce": {
+        "actions": 160,
+        "correct": 1515,
+        "full_chains": 1,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      }
+    },
+    "related": {
+      "causal_contrast": {
+        "actions": 180,
+        "correct": 1473,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      },
+      "causal_contrast_guard": {
+        "actions": 180,
+        "correct": 256,
+        "full_chains": 0,
+        "selected": [
+          "abstain",
+          "abstain",
+          "abstain",
+          "tune",
+          "abstain"
+        ],
+        "total_steps": 1500
+      },
+      "fixed_scratch24": {
+        "actions": 120,
+        "correct": 1427,
+        "full_chains": 1,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch32": {
+        "actions": 160,
+        "correct": 1546,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch40": {
+        "actions": 200,
+        "correct": 1537,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch44": {
+        "actions": 220,
+        "correct": 1477,
+        "full_chains": 1,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune24": {
+        "actions": 120,
+        "correct": 1473,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune32": {
+        "actions": 160,
+        "correct": 1558,
+        "full_chains": 3,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune40": {
+        "actions": 200,
+        "correct": 1540,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune44": {
+        "actions": 220,
+        "correct": 1558,
+        "full_chains": 3,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "oracle_selection": {
+        "actions": 120,
+        "correct": 1485,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "scratch"
+        ],
+        "total_steps": 1500
+      },
+      "sensor_bce": {
+        "actions": 160,
+        "correct": 1473,
+        "full_chains": 2,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      }
+    },
+    "remap": {
+      "causal_contrast": {
+        "actions": 180,
+        "correct": 1352,
+        "full_chains": 0,
+        "selected": [
+          "scratch",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1500
+      },
+      "causal_contrast_guard": {
+        "actions": 180,
+        "correct": 251,
+        "full_chains": 0,
+        "selected": [
+          "abstain",
+          "abstain",
+          "abstain",
+          "tune",
+          "abstain"
+        ],
+        "total_steps": 1500
+      },
+      "fixed_scratch24": {
+        "actions": 120,
+        "correct": 1525,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch32": {
+        "actions": 160,
+        "correct": 1559,
+        "full_chains": 3,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch40": {
+        "actions": 200,
+        "correct": 1510,
+        "full_chains": 1,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_scratch44": {
+        "actions": 220,
+        "correct": 1510,
+        "full_chains": 1,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune24": {
+        "actions": 120,
+        "correct": 1287,
+        "full_chains": 0,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune32": {
+        "actions": 160,
+        "correct": 1400,
+        "full_chains": 0,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune40": {
+        "actions": 200,
+        "correct": 1393,
+        "full_chains": 0,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "fixed_tune44": {
+        "actions": 220,
+        "correct": 1402,
+        "full_chains": 0,
+        "selected": [
+          "tune",
+          "tune",
+          "tune",
+          "tune",
+          "tune"
+        ],
+        "total_steps": 1300
+      },
+      "oracle_selection": {
+        "actions": 120,
+        "correct": 1525,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1500
+      },
+      "sensor_bce": {
+        "actions": 160,
+        "correct": 1525,
+        "full_chains": 2,
+        "selected": [
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch",
+          "scratch"
+        ],
+        "total_steps": 1500
+      }
+    }
+  },
+  "version": "V40"
+}

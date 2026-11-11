@@ -1,0 +1,222 @@
+{
+  "budgets": [
+    16,
+    24
+  ],
+  "explicit_oracle_canonicalization": true,
+  "phase": "development_only",
+  "sealed_seeds_used": [],
+  "seeds": [
+    55201,
+    55202,
+    55203,
+    55204,
+    55205
+  ],
+  "source_full_sha256": "b56cf12f4b216936bda4862faf031316aab4a80be4ca6d4525573d798eb888e1",
+  "source_raw_result_bytes": 337708,
+  "sources": [
+    {
+      "seed": 55201,
+      "source_correct_of_64": 64,
+      "source_param_count": 8232,
+      "source_steps": 80,
+      "source_unique_labels": 24
+    },
+    {
+      "seed": 55202,
+      "source_correct_of_64": 64,
+      "source_param_count": 8232,
+      "source_steps": 80,
+      "source_unique_labels": 24
+    },
+    {
+      "seed": 55203,
+      "source_correct_of_64": 64,
+      "source_param_count": 8232,
+      "source_steps": 80,
+      "source_unique_labels": 24
+    },
+    {
+      "seed": 55204,
+      "source_correct_of_64": 64,
+      "source_param_count": 8232,
+      "source_steps": 80,
+      "source_unique_labels": 24
+    },
+    {
+      "seed": 55205,
+      "source_correct_of_64": 62,
+      "source_param_count": 8232,
+      "source_steps": 80,
+      "source_unique_labels": 24
+    }
+  ],
+  "study": "MENTRA_V34_ORACLE_CANONICALIZATION_UPPER_BOUND",
+  "summary": {
+    "16": {
+      "canonical_cold_0": {
+        "acquired": 331,
+        "final": 331,
+        "net_forgetting": 0,
+        "skill4_acquired": 45,
+        "skill4_pretrain_zero_shot": 45,
+        "steps": 2400
+      },
+      "canonical_cold_120": {
+        "acquired": 351,
+        "final": 351,
+        "net_forgetting": 0,
+        "skill4_acquired": 65,
+        "skill4_pretrain_zero_shot": 45,
+        "steps": 3000
+      },
+      "canonical_cold_20": {
+        "acquired": 335,
+        "final": 335,
+        "net_forgetting": 0,
+        "skill4_acquired": 49,
+        "skill4_pretrain_zero_shot": 45,
+        "steps": 2500
+      },
+      "canonical_copy_120": {
+        "acquired": 354,
+        "final": 354,
+        "net_forgetting": 0,
+        "skill4_acquired": 68,
+        "skill4_pretrain_zero_shot": 65,
+        "steps": 3000
+      },
+      "canonical_raw_xor_copy_0": {
+        "acquired": 349,
+        "final": 349,
+        "net_forgetting": 0,
+        "skill4_acquired": 64,
+        "skill4_pretrain_zero_shot": 64,
+        "steps": 2400
+      },
+      "canonical_wrong_copy_0": {
+        "acquired": 298,
+        "final": 298,
+        "net_forgetting": 0,
+        "skill4_acquired": 12,
+        "skill4_pretrain_zero_shot": 12,
+        "steps": 2400
+      },
+      "canonical_xor_copy_0": {
+        "acquired": 351,
+        "final": 351,
+        "net_forgetting": 0,
+        "skill4_acquired": 65,
+        "skill4_pretrain_zero_shot": 65,
+        "steps": 2400
+      },
+      "canonical_xor_copy_20": {
+        "acquired": 350,
+        "final": 350,
+        "net_forgetting": 0,
+        "skill4_acquired": 64,
+        "skill4_pretrain_zero_shot": 65,
+        "steps": 2500
+      },
+      "unaligned_cold_120": {
+        "acquired": 333,
+        "final": 326,
+        "net_forgetting": 7,
+        "skill4_acquired": 46,
+        "skill4_pretrain_zero_shot": 44,
+        "steps": 3000
+      },
+      "unaligned_xor_copy_0": {
+        "acquired": 326,
+        "final": 320,
+        "net_forgetting": 6,
+        "skill4_acquired": 40,
+        "skill4_pretrain_zero_shot": 40,
+        "steps": 2400
+      }
+    },
+    "24": {
+      "canonical_cold_0": {
+        "acquired": 334,
+        "final": 334,
+        "net_forgetting": 0,
+        "skill4_acquired": 40,
+        "skill4_pretrain_zero_shot": 40,
+        "steps": 2400
+      },
+      "canonical_cold_120": {
+        "acquired": 354,
+        "final": 354,
+        "net_forgetting": 0,
+        "skill4_acquired": 60,
+        "skill4_pretrain_zero_shot": 40,
+        "steps": 3000
+      },
+      "canonical_cold_20": {
+        "acquired": 350,
+        "final": 350,
+        "net_forgetting": 0,
+        "skill4_acquired": 56,
+        "skill4_pretrain_zero_shot": 40,
+        "steps": 2500
+      },
+      "canonical_copy_120": {
+        "acquired": 354,
+        "final": 354,
+        "net_forgetting": 0,
+        "skill4_acquired": 60,
+        "skill4_pretrain_zero_shot": 64,
+        "steps": 3000
+      },
+      "canonical_raw_xor_copy_0": {
+        "acquired": 361,
+        "final": 361,
+        "net_forgetting": 0,
+        "skill4_acquired": 64,
+        "skill4_pretrain_zero_shot": 64,
+        "steps": 2400
+      },
+      "canonical_wrong_copy_0": {
+        "acquired": 306,
+        "final": 306,
+        "net_forgetting": 0,
+        "skill4_acquired": 12,
+        "skill4_pretrain_zero_shot": 12,
+        "steps": 2400
+      },
+      "canonical_xor_copy_0": {
+        "acquired": 358,
+        "final": 358,
+        "net_forgetting": 0,
+        "skill4_acquired": 64,
+        "skill4_pretrain_zero_shot": 64,
+        "steps": 2400
+      },
+      "canonical_xor_copy_20": {
+        "acquired": 354,
+        "final": 354,
+        "net_forgetting": 0,
+        "skill4_acquired": 60,
+        "skill4_pretrain_zero_shot": 64,
+        "steps": 2500
+      },
+      "unaligned_cold_120": {
+        "acquired": 351,
+        "final": 348,
+        "net_forgetting": 3,
+        "skill4_acquired": 58,
+        "skill4_pretrain_zero_shot": 41,
+        "steps": 3000
+      },
+      "unaligned_xor_copy_0": {
+        "acquired": 337,
+        "final": 336,
+        "net_forgetting": 1,
+        "skill4_acquired": 44,
+        "skill4_pretrain_zero_shot": 44,
+        "steps": 2400
+      }
+    }
+  }
+}

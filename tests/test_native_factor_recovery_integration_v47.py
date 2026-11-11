@@ -12,11 +12,13 @@ from mentra.native_factor_recovery_v47 import (
     train_anchors,run_development_seed,
 )
 from mentra.verifier_graph_v47 import infer_verifier_anchors,ContradictoryFeedback
+from scripts.v47_exact_checkout_gate import audit_graph_provenance
 
 try:
     from mentra import native_verifier_feedback_v46 as v46
     from mentra.native_relational_chain import RoutedMentra,learn,tensors,correct,digest
     from mentra.native_factor_sidecar import predicted_factors,factor_accuracy,task_laws
+    from mentra.native_lora_factors import toggle_involution
     AUTHENTIC_V46_IMPORTABLE=True
 except ImportError:
     AUTHENTIC_V46_IMPORTABLE=False
@@ -85,10 +87,15 @@ class V47NativeIntegrationTests(unittest.TestCase):
 
     def test_heldout_factor_states_not_used_to_form_anchors(self):
         anchors=infer_verifier_anchors(self.triples,self.feedback)
-        token_state_map={tuple(r.tokens()):v46.state(r) for r in self.rows['test']}
-        for a in anchors:
-            self.assertFalse(any(tok in token_state_map and token_state_map[tok] in v46.HELDOUT_STATES
-                                 for tok,_ in a.anchors))
+        # Audit the actual training origins and every action-transformed graph
+        # vertex, NOT incidental intersections with disjoint evaluation rows.
+        result=audit_graph_provenance(
+            self.triples,self.feedback,anchors,self.rows['train'],
+            v46.HELDOUT_STATES,v46.state,v46.allowed,toggle_involution)
+        self.assertGreater(result['checked_source_vertices'],0)
+        self.assertGreater(result['checked_transformed_vertices'],0)
+        self.assertGreater(result['checked_anchored_vertices'],0)
+        self.assertEqual(result['checked_records'],1024)
 
     def test_redundant_inconsistent_feedback_fails_closed(self):
         a,b,j,eq=self.feedback[0]

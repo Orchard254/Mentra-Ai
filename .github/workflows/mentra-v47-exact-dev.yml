@@ -6,8 +6,18 @@ on:
     paths:
       - .github/workflows/mentra-v47-exact-dev.yml
       - scripts/v47_exact_checkout_gate.py
+      - scripts/v47_native_test_runner.py
+      - mentra/model.py
+      - mentra/native_relational_chain.py
+      - mentra/native_intervention_factors.py
+      - mentra/native_lora_factors.py
+      - mentra/native_factor_sidecar.py
+      - mentra/native_verifier_feedback_v46.py
+      - mentra/factor_transfer.py
       - mentra/native_factor_recovery_v47.py
       - mentra/verifier_graph_v47.py
+      - tests/test_v47_exact_checkout_gate.py
+      - tests/test_v47_native_test_runner.py
       - tests/test_native_factor_recovery_integration_v47.py
   workflow_dispatch:
 permissions:
@@ -47,25 +57,23 @@ jobs:
           test "$(git rev-parse HEAD:mentra/native_lora_factors.py)" = 'c925c7f6c1eaaf6111822c2f9332a5f117693fab'
           test "$(git rev-parse HEAD:mentra/native_factor_sidecar.py)" = '0a2d90dc24689691074e65852d21c5544689c146'
           test "$(git rev-parse HEAD:mentra/native_verifier_feedback_v46.py)" = 'c5b718c71f11665702692fc444f6be980ea2c41d'
+          test "$(git rev-parse HEAD:mentra/factor_transfer.py)" = 'b953eeca0c9bf70c76d8b9ef80d7763b781ccaa6'
           test "$(git rev-parse HEAD:mentra/native_factor_recovery_v47.py)" = 'ea5d1f5100cfc7543140084bfb800910dc94ef90'
           test "$(git rev-parse HEAD:mentra/verifier_graph_v47.py)" = '7e5ded0e7d9dbfc9c3b1518807abfc71dcec87f8'
-          python -m py_compile scripts/v47_exact_checkout_gate.py mentra/native_factor_recovery_v47.py tests/test_native_factor_recovery_integration_v47.py
+          python -m py_compile scripts/v47_exact_checkout_gate.py scripts/v47_native_test_runner.py mentra/native_factor_recovery_v47.py tests/test_native_factor_recovery_integration_v47.py
           echo EXACT_GITHUB_BLOBS_VERIFIED
       - name: Validate exact-checkout gate fail-closed behavior without training
         shell: bash
         run: |
           set -euo pipefail
           python -m unittest discover -s tests -p test_v47_exact_checkout_gate.py -v
+          python -m unittest discover -s tests -p test_v47_native_test_runner.py -v
       - name: Run nine required native integration tests and reject skips
         shell: bash
         run: |
           set -euo pipefail
-          python -m unittest discover -s tests -p test_native_factor_recovery_integration_v47.py -v 2>&1 | tee v47_native_integration.log
-          if grep -Eq 'skipped=[1-9]' v47_native_integration.log; then
-            echo 'ERROR_NATIVE_TESTS_SKIPPED'
-            exit 1
-          fi
-          echo 'NATIVE_INTEGRATION_ZERO_SKIPS'
+          python -m scripts.v47_native_test_runner 2>&1 | tee v47_native_integration.log
+          grep -q EXACT_NATIVE_INTEGRATION_9_OF_9_PASS_ZERO_SKIPS v47_native_integration.log
       - name: Reproduce actual V46 and V47 on three historical development seeds only
         shell: bash
         run: |

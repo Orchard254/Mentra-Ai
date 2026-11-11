@@ -12,6 +12,14 @@
 - Run prompt completion through a selected learned route, with a maximum generation budget.
 - Record the actual new-skill optimization steps, unique train examples, label presentations, CPU time and model parameter count. Refuse overlapping train/validation/test prompts **within** each new skill.
 
+## Native neural readout and checkpoint compatibility (current)
+
+New skills now use a zero-initialized **trainable rank-16 vocabulary readout** in addition to hidden adapters. The native source output head stays frozen. The extra readout makes it possible to adapt output bytes without overwriting shared lexical weights, but the measured two-seed active/passive role benchmark **did not qualify any learner or establish reliable transfer**. The core still refuses an unqualified skill by default.
+
+Exports use checkpoint schema v2. Original v1 neural checkpoints are still loadable with exactly identical outputs and with **no** newly invented readout weights (`readout_rank=0`). On resume the readout rank is inherited automatically, so existing checkpoint users need not supply an extra argument. For a new model the default is min(16, the native hidden width); pass `--readout-rank 0` for original v1 training semantics. An older model marked unqualified cannot be resumed into a qualified chain except in explicit `--allow-unqualified` development mode. Manifest data files must stay inside the manifest directory.
+
+See [native role-transfer diagnostic](docs/research/NEURAL_TRANSFER_DIAGNOSTIC_2026-11-12.md) and raw [seed 722](benchmarks/native_role_binding_dev_722.json) / [seed 723](benchmarks/native_role_binding_dev_723.json) evidence. The original official V0.3 model weights are still not available in GitHub; no new release checkpoint exists.
+
 ## Requirements
 
 Python 3.10+ and the PyTorch version used by your checkpoint. No third-party API, teacher service, database or paid GitHub Actions service required. Use CPU threads appropriate to your machine. The original `MentraLM` source checkpoint **must exist**; this repository's official V0.3 model weights are not distributed in Git.

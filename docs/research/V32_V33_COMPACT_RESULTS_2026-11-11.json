@@ -1,0 +1,251 @@
+{
+  "limitations": [
+    "No sealed fresh seeds used",
+    "Full native repository tests unavailable",
+    "No strict no-forgetting or progressively declining marginal cost",
+    "Correct source pretrained but native Transformer frozen on all downstream skills"
+  ],
+  "status": "development_only",
+  "v32": {
+    "raw_sha256": "ebd79e09e9cb9f04048a3b2062db70ebea46a83ccd10721c1c6264b9d81f00ac",
+    "seeds": [
+      55001,
+      55002,
+      55003,
+      55004,
+      55005
+    ],
+    "source_correct_of_64": [
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "summary": {
+      "16": {
+        "decision_ewc": {
+          "acquired": 322,
+          "cpu_seconds": 3.1717467810000004,
+          "final": 323,
+          "max_cell_forgetting": 2,
+          "net_forgetting": -1
+        },
+        "hard_decision_ewc": {
+          "acquired": 322,
+          "cpu_seconds": 3.262392547999998,
+          "final": 320,
+          "max_cell_forgetting": 2,
+          "net_forgetting": 2
+        },
+        "logit_ewc": {
+          "acquired": 320,
+          "cpu_seconds": 3.1186342969999976,
+          "final": 319,
+          "max_cell_forgetting": 2,
+          "net_forgetting": 1
+        },
+        "margin_decision_ewc": {
+          "acquired": 329,
+          "cpu_seconds": 4.138431131000001,
+          "final": 324,
+          "max_cell_forgetting": 3,
+          "net_forgetting": 5
+        },
+        "margin_logit_ewc": {
+          "acquired": 322,
+          "cpu_seconds": 3.9743316849999974,
+          "final": 322,
+          "max_cell_forgetting": 1,
+          "net_forgetting": 0
+        }
+      },
+      "24": {
+        "decision_ewc": {
+          "acquired": 366,
+          "cpu_seconds": 3.3757158370000075,
+          "final": 370,
+          "max_cell_forgetting": 2,
+          "net_forgetting": -4
+        },
+        "hard_decision_ewc": {
+          "acquired": 366,
+          "cpu_seconds": 3.3841861379999996,
+          "final": 366,
+          "max_cell_forgetting": 2,
+          "net_forgetting": 0
+        },
+        "logit_ewc": {
+          "acquired": 374,
+          "cpu_seconds": 3.4122937169999963,
+          "final": 372,
+          "max_cell_forgetting": 1,
+          "net_forgetting": 2
+        },
+        "margin_decision_ewc": {
+          "acquired": 371,
+          "cpu_seconds": 4.0666760580000005,
+          "final": 368,
+          "max_cell_forgetting": 2,
+          "net_forgetting": 3
+        },
+        "margin_logit_ewc": {
+          "acquired": 368,
+          "cpu_seconds": 4.075910613000005,
+          "final": 367,
+          "max_cell_forgetting": 1,
+          "net_forgetting": 1
+        }
+      }
+    }
+  },
+  "v33": {
+    "raw_sha256": "2a84602ebc39eaa410245ec433afe63ec601a551d15ecd97f681f49fe25d202c",
+    "seeds": [
+      55021,
+      55022,
+      55023,
+      55024,
+      55025
+    ],
+    "source_correct_of_64": [
+      64,
+      64,
+      64,
+      64,
+      64
+    ],
+    "summary": {
+      "16": {
+        "concept_only": {
+          "acquired": 315,
+          "cpu_seconds": 3.4200113830000003,
+          "final": 316,
+          "max_cell_loss": 0,
+          "net_forgetting": -1
+        },
+        "hidden_pca8": {
+          "acquired": 344,
+          "cpu_seconds": 3.2532547299999965,
+          "final": 345,
+          "max_cell_loss": 0,
+          "net_forgetting": -1
+        },
+        "hidden_scale_0_3": {
+          "acquired": 349,
+          "cpu_seconds": 3.271624594000003,
+          "final": 349,
+          "max_cell_loss": 1,
+          "net_forgetting": 0
+        },
+        "hidden_whiten": {
+          "acquired": 336,
+          "cpu_seconds": 3.2577984560000015,
+          "final": 334,
+          "max_cell_loss": 2,
+          "net_forgetting": 2
+        },
+        "hidden_zscore": {
+          "acquired": 340,
+          "cpu_seconds": 3.2759889709999976,
+          "final": 340,
+          "max_cell_loss": 1,
+          "net_forgetting": 0
+        },
+        "pretrained": {
+          "acquired": 350,
+          "cpu_seconds": 3.3995841060000043,
+          "final": 346,
+          "max_cell_loss": 3,
+          "net_forgetting": 4
+        },
+        "random_native": {
+          "acquired": 305,
+          "cpu_seconds": 3.2396767370000035,
+          "final": 304,
+          "max_cell_loss": 1,
+          "net_forgetting": 1
+        },
+        "raw_only": {
+          "acquired": 309,
+          "cpu_seconds": 3.283060494000004,
+          "final": 308,
+          "max_cell_loss": 1,
+          "net_forgetting": 1
+        },
+        "source_token_boost": {
+          "acquired": 345,
+          "cpu_seconds": 3.3736722420000076,
+          "final": 341,
+          "max_cell_loss": 1,
+          "net_forgetting": 4
+        }
+      },
+      "24": {
+        "concept_only": {
+          "acquired": 337,
+          "cpu_seconds": 3.352478579000003,
+          "final": 339,
+          "max_cell_loss": 0,
+          "net_forgetting": -2
+        },
+        "hidden_pca8": {
+          "acquired": 350,
+          "cpu_seconds": 3.413585068999998,
+          "final": 352,
+          "max_cell_loss": 0,
+          "net_forgetting": -2
+        },
+        "hidden_scale_0_3": {
+          "acquired": 345,
+          "cpu_seconds": 3.355078015000002,
+          "final": 342,
+          "max_cell_loss": 4,
+          "net_forgetting": 3
+        },
+        "hidden_whiten": {
+          "acquired": 348,
+          "cpu_seconds": 3.275750629999994,
+          "final": 344,
+          "max_cell_loss": 1,
+          "net_forgetting": 4
+        },
+        "hidden_zscore": {
+          "acquired": 355,
+          "cpu_seconds": 3.271450202000013,
+          "final": 354,
+          "max_cell_loss": 1,
+          "net_forgetting": 1
+        },
+        "pretrained": {
+          "acquired": 371,
+          "cpu_seconds": 3.303062421999991,
+          "final": 366,
+          "max_cell_loss": 2,
+          "net_forgetting": 5
+        },
+        "random_native": {
+          "acquired": 338,
+          "cpu_seconds": 3.3100330879999973,
+          "final": 332,
+          "max_cell_loss": 3,
+          "net_forgetting": 6
+        },
+        "raw_only": {
+          "acquired": 321,
+          "cpu_seconds": 3.3118819109999986,
+          "final": 322,
+          "max_cell_loss": 1,
+          "net_forgetting": -1
+        },
+        "source_token_boost": {
+          "acquired": 368,
+          "cpu_seconds": 3.452048894000006,
+          "final": 359,
+          "max_cell_loss": 4,
+          "net_forgetting": 9
+        }
+      }
+    }
+  }
+}

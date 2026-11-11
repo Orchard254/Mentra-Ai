@@ -48,6 +48,10 @@ def main():
     execute([sys.executable,'-m','scripts.benchmark_v56_transfer_cost_dev',
              '--seeds',*map(str,a.seeds),'--output',str(result_file)],
             out/'native_benchmark.txt',env)
+    execute([sys.executable, str(ROOT/'scripts/analyze_v56_skill_portfolio_dev.py'),
+             '--input', str(result_file),
+             '--output', str(out/'equal_skill_portfolio.json')],
+            out/'equal_skill_portfolio.log', env)
     evidence=json.loads(result_file.read_text())
     if evidence['seeds']!=list(a.seeds) or len(evidence['records'])!=len(a.seeds):
         raise AssertionError('INCOMPLETE_BENCHMARK_RECORDS')

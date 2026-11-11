@@ -171,7 +171,9 @@ def infer_node(world:World,node:int,inventory:Counter[int],policy:str):
         candidates=tuple(candidates[j] for j in keep)
         weights=[weights[j] for j in keep]
         if not candidates:
-            verdict='out_of_family';break
+            # Fail closed: the former selected hypothesis is now disproved.
+            # Never return it with an out_of_family verdict.
+            selected=None;confidence=0.0;verdict='out_of_family';break
         winner=max(range(len(candidates)),key=lambda j:(weights[j],-len(candidates[j].parents),-j))
         selected=candidates[winner]
         confidence=weights[winner]/sum(weights)

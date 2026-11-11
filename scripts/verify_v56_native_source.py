@@ -4,6 +4,8 @@ import argparse, json, subprocess
 from pathlib import Path
 
 LOCKED = {
+ 'mentra/__init__.py':'8a66cbdcfe157adf51bf0b80a1b755be72276e57',
+ 'mentra/tokenizer.py':'064298cd83a4a005db1e4841ffebf7396ecea820',
  'mentra/model.py':'ccd3fa1e626a4438bfa4b4417a3b61a0608731ed',
  'mentra/native_relational_chain.py':'c0a01d17c0fa1a23eeea762081b0f8932aad4616',
  'mentra/native_lora_factors.py':'c925c7f6c1eaaf6111822c2f9332a5f117693fab',

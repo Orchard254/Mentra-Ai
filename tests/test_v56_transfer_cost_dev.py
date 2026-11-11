@@ -40,6 +40,26 @@ class CostGate(unittest.TestCase):
         self.assertEqual(x['factor_state_truth_labels_supplied_to_optimizer'],0)
         self.assertEqual(x['old_task_labeled_rehearsal'],0)
 
+    def test_expensive_nonoptimizer_phases_are_charged(self):
+        p = charge_cost(pretrained=True, steps=50, stages=stages(),
+                        training_seconds=5.0, source_seconds=12.0,
+                        graph_seconds=2.0, arm_seconds=9.0,
+                        source_qualified=True)
+        self.assertEqual(p['total_training_cpu_seconds'], 17.0)
+        self.assertEqual(p['graph_construction_cpu_seconds'], 2.0)
+        self.assertEqual(p['arm_cpu_seconds_including_eval_and_calibration'], 9.0)
+        self.assertEqual(p['measured_partial_pipeline_cpu_seconds'], 23.0)
+        scratch = charge_cost(pretrained=False, steps=50, stages=stages(),
+                              training_seconds=5.0, source_seconds=12.0,
+                              graph_seconds=2.0, arm_seconds=9.0)
+        self.assertEqual(scratch['measured_partial_pipeline_cpu_seconds'], 11.0)
+        self.assertIsNone(charge_cost(pretrained=False, steps=0, stages=stages(),
+                                      training_seconds=0.0)['measured_partial_pipeline_cpu_seconds'])
+        for bad in (-1, True, 'x'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                charge_cost(pretrained=False, steps=1, stages=stages(),
+                            training_seconds=1.0, graph_seconds=bad)
+
     def test_unqualified_source_refused(self):
         with self.assertRaisesRegex(ValueError, 'UNQUALIFIED_SOURCE'):
             charge_cost(pretrained=True, steps=50, stages=stages(),

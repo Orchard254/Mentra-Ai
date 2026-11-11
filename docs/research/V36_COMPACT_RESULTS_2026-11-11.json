@@ -1,0 +1,265 @@
+{
+  "benchmark_script_sha256": "ca99fbc583abf309e293a9953192c1915846bba0c73aac23334c58e0adf3d127",
+  "breakthrough_achieved": false,
+  "environment": {
+    "neural_optimizer_steps": 0,
+    "python": "3.13.5"
+  },
+  "limitations": [
+    "surgically clamped teacher",
+    "binary worlds",
+    "known DAG order",
+    "at most two causes assumed",
+    "bounded symbolic grammar",
+    "out-of-family refusal unreliable",
+    "old model retention is symbolic, not neural plasticity",
+    "not sealed confirmation"
+  ],
+  "local_v32_v36_integrated_tests_passed": 55,
+  "local_v36_tests_passed": 20,
+  "out_of_family_summary": {
+    "and3": {
+      "3": {
+        "falsifier_rejected": 0,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "4": {
+        "falsifier_rejected": 3,
+        "ordinary_rejected": 1,
+        "trials": 10
+      },
+      "5": {
+        "falsifier_rejected": 0,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "6": {
+        "falsifier_rejected": 3,
+        "ordinary_rejected": 0,
+        "trials": 10
+      }
+    },
+    "majority3": {
+      "3": {
+        "falsifier_rejected": 0,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "4": {
+        "falsifier_rejected": 1,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "5": {
+        "falsifier_rejected": 4,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "6": {
+        "falsifier_rejected": 4,
+        "ordinary_rejected": 0,
+        "trials": 10
+      }
+    },
+    "nand3": {
+      "3": {
+        "falsifier_rejected": 0,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "4": {
+        "falsifier_rejected": 3,
+        "ordinary_rejected": 1,
+        "trials": 10
+      },
+      "5": {
+        "falsifier_rejected": 0,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "6": {
+        "falsifier_rejected": 3,
+        "ordinary_rejected": 0,
+        "trials": 10
+      }
+    },
+    "parity3": {
+      "3": {
+        "falsifier_rejected": 10,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "4": {
+        "falsifier_rejected": 10,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "5": {
+        "falsifier_rejected": 10,
+        "ordinary_rejected": 0,
+        "trials": 10
+      },
+      "6": {
+        "falsifier_rejected": 10,
+        "ordinary_rejected": 0,
+        "trials": 10
+      }
+    }
+  },
+  "passive_summary": {
+    "all_node_values_seen": 8400,
+    "exact_nodes": 113,
+    "intervention_correct": 2960,
+    "intervention_total": 3200,
+    "teacher_observation_episodes": 1200
+  },
+  "phase": "development_only",
+  "policies": [
+    "fresh_active",
+    "reuse_active",
+    "reuse_fixed",
+    "fresh_random",
+    "wrong_prior_active",
+    "reuse_falsify",
+    "fresh_falsify"
+  ],
+  "raw_development_sha256": "f15b60b9cd56bc649795ee9cd47480bb3d9824998a86c91660ea69403f262d2e",
+  "raw_negative_controls_sha256": "6053632a73ea0bd05eae0531da602e34a1f9ca686c47f13081ce404960754044",
+  "seeds": [
+    55601,
+    55602,
+    55603,
+    55604,
+    55605,
+    55606,
+    55607,
+    55608,
+    55609,
+    55610
+  ],
+  "source_sha256": "399f72bbc6e37908e82b586c26c16d37cf6f916baed45c07d0099fd060f0963c",
+  "study": "MENTRA_V36_STRUCTURAL_CAUSAL_WORLD_MODEL_DISCOVERY",
+  "summary": {
+    "fresh_active": {
+      "cpu_seconds": 0.5512183310000032,
+      "direct_causes": 194,
+      "exact_nodes": 194,
+      "intervention_correct": 3139,
+      "intervention_total": 3200,
+      "local_correct": 1488,
+      "local_total": 1500,
+      "query_by_world": [
+        257,
+        250,
+        257,
+        257,
+        256
+      ],
+      "teacher_queries": 1277
+    },
+    "fresh_falsify": {
+      "cpu_seconds": 1.955153300000001,
+      "direct_causes": 194,
+      "exact_nodes": 194,
+      "intervention_correct": 3139,
+      "intervention_total": 3200,
+      "local_correct": 1488,
+      "local_total": 1500,
+      "query_by_world": [
+        307,
+        301,
+        301,
+        312,
+        309
+      ],
+      "teacher_queries": 1530
+    },
+    "fresh_random": {
+      "cpu_seconds": 0.037821456999994396,
+      "direct_causes": 194,
+      "exact_nodes": 194,
+      "intervention_correct": 3139,
+      "intervention_total": 3200,
+      "local_correct": 1488,
+      "local_total": 1500,
+      "query_by_world": [
+        326,
+        313,
+        327,
+        338,
+        312
+      ],
+      "teacher_queries": 1616
+    },
+    "reuse_active": {
+      "cpu_seconds": 0.5407362339999953,
+      "direct_causes": 196,
+      "exact_nodes": 196,
+      "intervention_correct": 3161,
+      "intervention_total": 3200,
+      "local_correct": 1492,
+      "local_total": 1500,
+      "query_by_world": [
+        257,
+        226,
+        231,
+        222,
+        221
+      ],
+      "teacher_queries": 1157
+    },
+    "reuse_falsify": {
+      "cpu_seconds": 1.9503434059999933,
+      "direct_causes": 196,
+      "exact_nodes": 196,
+      "intervention_correct": 3161,
+      "intervention_total": 3200,
+      "local_correct": 1492,
+      "local_total": 1500,
+      "query_by_world": [
+        307,
+        288,
+        292,
+        294,
+        289
+      ],
+      "teacher_queries": 1470
+    },
+    "reuse_fixed": {
+      "cpu_seconds": 0.04438026799999695,
+      "direct_causes": 188,
+      "exact_nodes": 185,
+      "intervention_correct": 3025,
+      "intervention_total": 3200,
+      "local_correct": 1434,
+      "local_total": 1500,
+      "query_by_world": [
+        377,
+        490,
+        421,
+        358,
+        337
+      ],
+      "teacher_queries": 1983
+    },
+    "wrong_prior_active": {
+      "cpu_seconds": 0.5411816560000009,
+      "direct_causes": 194,
+      "exact_nodes": 190,
+      "intervention_correct": 3084,
+      "intervention_total": 3200,
+      "local_correct": 1475,
+      "local_total": 1500,
+      "query_by_world": [
+        257,
+        249,
+        257,
+        255,
+        240
+      ],
+      "teacher_queries": 1258
+    }
+  },
+  "tests_sha256": "86fd59620bad2094d8eb4571b9b3ccd816c0b90c684d8a5fd75f6145c76217c9"
+}

@@ -109,6 +109,31 @@ class TestV36CausalWorld(unittest.TestCase):
         self.assertNotEqual(result['verdict'],'out_of_family')
         self.assertFalse(result['exact_equation'])
 
+    def test_disproven_hypothesis_is_cleared_when_all_candidates_eliminated(self):
+        # Regression: older inference returned a stale selected equation even
+        # while reporting 'out_of_family' after the candidate set went empty.
+        base=m.generate_worlds(55601)[0]
+        target=3
+        pair=(m.Equation((0,),0b10),m.Equation((1,),0b10))
+        train,_=m.split_contexts(55601,base.index,target)
+        common_zero=next(x for x in train if pair[0].predict(x)==pair[1].predict(x)==0)
+        common_one=next(x for x in train if x!=common_zero and pair[0].predict(x)==pair[1].predict(x)==1)
+        queries=[common_zero,common_one]
+        class ContradictionWorld:
+            seed=55601
+            index=0
+            equations=base.equations
+            def query(self,node,context):
+                assert node==target
+                return 0  # matches first, contradicts both on second
+        with patch.object(m,'enumeration',return_value=pair),patch.object(m,'pick_query',side_effect=queries):
+            result=m.infer_node(ContradictionWorld(),target,Counter(),'reuse_active')
+        self.assertEqual(result['verdict'],'out_of_family')
+        self.assertIsNone(result['selected'])
+        self.assertEqual(result['confidence'],0.0)
+        self.assertFalse(result['exact_equation'])
+        self.assertEqual(result['heldout_correct'],0)
+
     def test_wrong_prior_uses_transformed_counts(self):
         h=m.enumeration(3)
         counts=Counter({8:2})

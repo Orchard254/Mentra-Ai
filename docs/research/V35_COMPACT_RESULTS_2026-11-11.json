@@ -1,0 +1,194 @@
+{
+  "budgets": {
+    "16": {
+      "raw_sha256": "704b0e1352e5ab4c05db2461955080903b606b469d20af6cca5dffef615b3f93",
+      "raw_size_bytes": 117601,
+      "seeds": [
+        55401,
+        55402,
+        55403,
+        55404,
+        55405
+      ],
+      "source_correct_of_64": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "summary": {
+        "active8": {
+          "final": 359,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 61,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 360
+        },
+        "active8_raw": {
+          "final": 354,
+          "net_forgetting": 3,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 61,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 360
+        },
+        "fixed8": {
+          "final": 359,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 61,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 360
+        },
+        "fresh8": {
+          "final": 346,
+          "net_forgetting": -4,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 44,
+          "total_target_steps": 3000,
+          "total_target_teacher_queries": 360
+        },
+        "no_copy0": {
+          "final": 342,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 44,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 320
+        },
+        "oracle0": {
+          "final": 362,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 5,
+          "skill4_correct": 64,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 320
+        },
+        "random8": {
+          "final": 359,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 61,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 360
+        },
+        "wrong0": {
+          "final": 334,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 36,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 320
+        }
+      }
+    },
+    "24": {
+      "raw_sha256": "8a432b6c09a1e9a4b580c73c60e147aec13aac7d5d785048e69e14957f1c8735",
+      "raw_size_bytes": 117661,
+      "seeds": [
+        55401,
+        55402,
+        55403,
+        55404,
+        55405
+      ],
+      "source_correct_of_64": [
+        64,
+        64,
+        64,
+        64,
+        64
+      ],
+      "summary": {
+        "active8": {
+          "final": 365,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 5,
+          "skill4_correct": 62,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 520
+        },
+        "active8_raw": {
+          "final": 360,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 60,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 520
+        },
+        "fixed8": {
+          "final": 360,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 4,
+          "skill4_correct": 57,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 520
+        },
+        "fresh8": {
+          "final": 348,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 45,
+          "total_target_steps": 3000,
+          "total_target_teacher_queries": 520
+        },
+        "no_copy0": {
+          "final": 349,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 46,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 480
+        },
+        "oracle0": {
+          "final": 365,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 5,
+          "skill4_correct": 62,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 480
+        },
+        "random8": {
+          "final": 357,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 3,
+          "skill4_correct": 54,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 520
+        },
+        "wrong0": {
+          "final": 339,
+          "net_forgetting": 0,
+          "operator_slot_recovered": 0,
+          "skill4_correct": 36,
+          "total_target_steps": 2400,
+          "total_target_teacher_queries": 480
+        }
+      }
+    }
+  },
+  "candidate_bits": [
+    2,
+    3,
+    4,
+    5
+  ],
+  "candidate_readouts": [
+    "XOR",
+    "AND",
+    "OR"
+  ],
+  "current_skill_queries": 8,
+  "original_breakthrough": false,
+  "sealed_seeds_used": [],
+  "status": "development_only",
+  "study": "MENTRA_V35_BOUNDED_OPERATOR_FAMILY_AND_BIT_INFERENCE",
+  "teacher_input_information_supplied": [
+    "source OR rule",
+    "candidate prior readouts",
+    "bit slots2,3,4,5",
+    "task mapping for other four tasks"
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "head_scanned": "317134bd0ae0377fc40a6ec6f0202678449e64dc",
+  "limitations": [
+    "Local native model and V46 dataset generator were manually reconstructed from GitHub source; not byte-identical upstream dependencies",
+    "Historical V46 downstream seed64703 differs in abstention pattern; exact checkout reproduction is required",
+    "Scratch normalized graph learner matches pretrained normalization learner at 50 steps; no positive forward transfer",
+    "No genuine shared neural continual learning; source weights frozen and downstream laws symbolic",
+    "Teacher provides four action identities, 512 action-labeled triplets, 512 same/different labels, 8 task-specific pointer labels per skill",
+    "Potential wrong parity bridge edges not detectable without redundant cycles"
+  ],
+  "native_factor_summary": {
+    "pretrained_graph_pooled_50": {
+      "complete_factor_seeds": 0,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 12800,
+      "readout_params": 512,
+      "test_right_up_to_sign": 1002,
+      "test_total": 1536
+    },
+    "pretrained_local_graph_50": {
+      "complete_factor_seeds": 0,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 12800,
+      "readout_params": 100,
+      "test_right_up_to_sign": 1021,
+      "test_total": 1536
+    },
+    "pretrained_norm_local_graph_50": {
+      "complete_factor_seeds": 3,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 12800,
+      "readout_params": 100,
+      "test_right_up_to_sign": 1536,
+      "test_total": 1536
+    },
+    "pretrained_norm_local_mixed_50": {
+      "complete_factor_seeds": 3,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 12800,
+      "readout_params": 100,
+      "test_right_up_to_sign": 1536,
+      "test_total": 1536
+    },
+    "pretrained_norm_local_original_50": {
+      "complete_factor_seeds": 2,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 0,
+      "readout_params": 100,
+      "test_right_up_to_sign": 1477,
+      "test_total": 1536
+    },
+    "pretrained_original_300": {
+      "complete_factor_seeds": 0,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 300,
+      "pseudo_label_presentations_per_seed": 0,
+      "readout_params": 512,
+      "test_right_up_to_sign": 1015,
+      "test_total": 1536
+    },
+    "scratch_norm_local_graph_50": {
+      "complete_factor_seeds": 3,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 50,
+      "pseudo_label_presentations_per_seed": 12800,
+      "readout_params": 100,
+      "test_right_up_to_sign": 1536,
+      "test_total": 1536
+    },
+    "scratch_original_300": {
+      "complete_factor_seeds": 3,
+      "extra_true_factor_labels": 0,
+      "factor_optimizer_steps_per_seed": 300,
+      "pseudo_label_presentations_per_seed": 0,
+      "readout_params": 512,
+      "test_right_up_to_sign": 1536,
+      "test_total": 1536
+    }
+  },
+  "native_full_git_checkout_used": false,
+  "phase": "development_only",
+  "protected_evaluation_seeds_untouched": true,
+  "seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "six_task_chain_summary": {
+    "pretrained_original300": {
+      "complete_six_skill_chains": 0,
+      "new_five_correct": 264,
+      "new_five_covered": 384,
+      "new_task_teacher_labels_by_seed": [
+        0,
+        0,
+        48
+      ],
+      "possible_new": 1920,
+      "source_and_factor_optimizer_steps_per_seed": 500
+    },
+    "pretrained_repair50": {
+      "complete_six_skill_chains": 3,
+      "new_five_correct": 1920,
+      "new_five_covered": 1920,
+      "new_task_teacher_labels_by_seed": [
+        48,
+        48,
+        48
+      ],
+      "possible_new": 1920,
+      "source_and_factor_optimizer_steps_per_seed": 250
+    },
+    "scratch_original300": {
+      "complete_six_skill_chains": 3,
+      "new_five_correct": 1920,
+      "new_five_covered": 1920,
+      "new_task_teacher_labels_by_seed": [
+        48,
+        48,
+        48
+      ],
+      "possible_new": 1920,
+      "source_and_factor_optimizer_steps_per_seed": 300
+    },
+    "scratch_repair50": {
+      "complete_six_skill_chains": 3,
+      "new_five_correct": 1920,
+      "new_five_covered": 1920,
+      "new_task_teacher_labels_by_seed": [
+        48,
+        48,
+        48
+      ],
+      "possible_new": 1920,
+      "source_and_factor_optimizer_steps_per_seed": 50
+    }
+  },
+  "study": "V47_NATIVE_READER_DEVELOPMENT_SOURCE_DERIVED_MIRROR"
+}

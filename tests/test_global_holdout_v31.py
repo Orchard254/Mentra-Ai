@@ -85,6 +85,10 @@ class GlobalHoldoutV31Tests(unittest.TestCase):
         forbidden=set(v.global_partition(self.seed)[0])
         selected=set(v.source_subset(self.seed));selected.add(next(iter(forbidden)))
         self.assertNotEqual(len(forbidden&selected),0)  # intentional injected violation
+        altered=tuple(list(v.source_subset(self.seed))[:23]+[next(iter(forbidden))])
+        with patch.object(v,'source_subset',return_value=altered):
+            with self.assertRaisesRegex(AssertionError,'GLOBAL_HOLDOUT_LEAKAGE'):
+                v.run_dev(seeds=(self.seed,),arms=('pretrained',),budgets=(16,))
 
     def test_unsupported_budget_rejected(self):
         with self.assertRaises(ValueError):v.skill_split(self.seed,0,8)

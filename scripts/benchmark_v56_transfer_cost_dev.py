@@ -32,7 +32,8 @@ def validate_seeds(seeds):
 
 
 def charge_cost(*, pretrained, steps, stages, training_seconds,
-                source_seconds=0.0, source_qualified=False):
+                source_seconds=0.0, source_qualified=False,
+                graph_seconds=0.0, arm_seconds=None):
     """Fail closed against concealed source cost or inflated learning gains."""
     if (type(pretrained) is not bool or type(steps) is not int or steps < 0
             or not isinstance(stages, list) or len(stages) != 6
@@ -42,7 +43,10 @@ def charge_cost(*, pretrained, steps, stages, training_seconds,
             or type(source_qualified) is not bool
             or type(training_seconds) not in (float, int)
             or type(source_seconds) not in (float, int)
-            or training_seconds < 0 or source_seconds < 0):
+            or training_seconds < 0 or source_seconds < 0
+            or type(graph_seconds) not in (float,int) or graph_seconds < 0
+            or (arm_seconds is not None and
+                (type(arm_seconds) not in (float,int) or arm_seconds < 0))):
         raise ValueError('BAD_COST_EVIDENCE')
     if pretrained and not source_qualified:
         raise ValueError('UNQUALIFIED_SOURCE_CANNOT_CLAIM_TRANSFER')
@@ -59,6 +63,11 @@ def charge_cost(*, pretrained, steps, stages, training_seconds,
         'source_cpu_seconds_charged': float(source_seconds) if pretrained else 0.0,
         'factor_training_cpu_seconds': float(training_seconds),
         'total_training_cpu_seconds': float(training_seconds) + (float(source_seconds) if pretrained else 0.0),
+        'graph_construction_cpu_seconds': float(graph_seconds),
+        'arm_cpu_seconds_including_eval_and_calibration': None if arm_seconds is None else float(arm_seconds),
+        'measured_partial_pipeline_cpu_seconds': None if arm_seconds is None else (
+            float(arm_seconds) + float(graph_seconds)
+            + (float(source_seconds) if pretrained else 0.0)),
         'old_task_labeled_rehearsal': 0,
     }
 
@@ -75,6 +84,8 @@ def run_development_seed(seed):
     from mentra.verifier_graph_v47 import infer_verifier_anchors, graph_anchor_loss
 
     torch.set_num_threads(2)
+    if not torch.backends.mkldnn.enabled:
+        raise RuntimeError('V56_REQUIRES_MKLDNN_ENABLED_FOR_SOURCE_COMPARABILITY')
     rows = {part: v46.examples(seed, part) for part in ('train', 'val', 'test')}
     old = {part: tensors(items, 0) for part, items in rows.items()}
     initial = RoutedMentra(seed)
@@ -98,10 +109,13 @@ def run_development_seed(seed):
     v46.validate_feedback(feedback, rows['train'])
     if len(transitions) != ACTION_RECORDS or len(feedback) != VERIFIER_BITS:
         raise AssertionError('UNEXPECTED_SUPERVISION_BUDGET')
+    graph_start = time.process_time()
     anchors = infer_verifier_anchors(transitions, feedback)
+    graph_seconds = time.process_time() - graph_start
     outcomes = {}
     for arm in ('pretrained', 'scratch'):
         pretrained = arm == 'pretrained'
+        arm_start = time.process_time()
         base = copy.deepcopy(source if pretrained else initial)
         native_hash_before = digest(base.native.parameters())
         model = NativeNormalizedActionReader(base, seed, transitions, feedback)
@@ -125,7 +139,9 @@ def run_development_seed(seed):
                 cost = charge_cost(pretrained=pretrained, steps=step,
                                    stages=stages, training_seconds=elapsed_train,
                                    source_seconds=source_seconds,
-                                   source_qualified=source_qualified)
+                                   source_qualified=source_qualified,
+                                   graph_seconds=graph_seconds,
+                                   arm_seconds=time.process_time()-arm_start)
                 records.append({
                     'factor_steps': step,
                     'new_correct': sum(x['right'] for x in stages[1:]),
@@ -179,7 +195,10 @@ def run_study(seeds=DEV_SEEDS):
     return {'experiment': 'V56_NATIVE_PRETRAINED_VS_SCRATCH_ACQUISITION_CURVES',
             'status': 'development_only',
             'seeds': list(selected),
-            'environment': {'python': platform.python_version()},
+            'environment': {'python': platform.python_version(),
+                            'torch': __import__('torch').__version__,
+                            'mkldnn_enabled': __import__('torch').backends.mkldnn.enabled,
+                            'torch_threads': __import__('torch').get_num_threads()},
             'records': records,
             'limits': [
                 'All three seeds repeatedly used for development; NOT fresh confirmation',

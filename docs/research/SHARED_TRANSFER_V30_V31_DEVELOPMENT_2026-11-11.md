@@ -53,6 +53,23 @@ With globally unseen coordinates, the pretrained arm gains **+28/400** over raw-
 
 All 5/5 V31 pretrained runs have old routed readout fingerprints preserved and shared-torso movement >0.0001 L2 at every later stage (minimum V31 movement 0.1778 for target16 and 0.4204 for target24). This is real *adapter shared-weight plasticity*, not plasticity of the original pretrained Transformer. Strict no-forgetting, full new-skill mastery and progressive decline in later skill computation remain unachieved.
 
+## Additional V31 post-hoc mechanism debugging
+
+The measured EWC/retention comparison is now stronger than a presumed benefit of the consolidation mechanism. On exactly the same five V31 development seeds, model capacity, target split, and 120 optimizer steps per task:
+
+| Target labels per skill | No EWC: final/400, net lost | EWC=120: final/400, net lost | EWC=300: final/400, net lost |
+|---|---:|---:|---:|
+| 16 | 275, **62** | **327, 2** | 323, 3 |
+| 24 | 286, **81** | **354, 15** | 353, 12 |
+
+Thus EWC causally improves old-task retention and final accuracy relative to no EWC, but does not solve strict no-forgetting. Increased importance strength did not consistently beat the original 120 coefficient.
+
+A separate output-Jacobian estimation ablation tested 8,16,24 *current-task training states* when each task had 24 labels (old tasks' examples were never replayed). With 8 states: final **354/400** and 15 net forgotten; with 16 or24 states: **350/400** and 11 net forgotten. At the 16-label target budget, increasing Jacobian states 8→16 changed final **327→324** and net forgetting **2→3**. More Fisher-like observations add gradient work and slightly improve one retention aggregate while hurting accuracy, not a joint breakthrough. These experiments followed inspection of original V31 results and are strictly **post-hoc development diagnostics**.
+
+Local raw ablation SHA-256:
+- V31 EWC-strength controls: `bc7de9b1a2bda79fd7636cc46c7de1e5baf25b45fc5e4fb55b1fca316d6c9f64`.
+- V31 current-task Fisher sample-size controls: `9d871b60898d0d6e698fe2f0a33d9e1b329766f5c61dfd590ae3077d306c3292`.
+
 ## Reproducibility, tests and evidence
 
 Local Python 3.13.5 / PyTorch 2.10.0+cpu; Torch threads=2, current session's CPU runtime. Executed the exact V30/V31 source files and **22/22 focused local tests PASS** with:

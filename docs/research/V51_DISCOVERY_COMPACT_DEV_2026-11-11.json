@@ -1,0 +1,60 @@
+{
+  "historical_v46_exact_runtime_unverified": true,
+  "main_budgets_per_codebook_per_seed": {
+    "actions": 256,
+    "verifier_bits": 64
+  },
+  "main_total_across_six_runs": {
+    "action_triplets": 1536,
+    "new_answered": 3840,
+    "new_correct": 3840,
+    "new_possible": 3840,
+    "optimizer_steps": 0,
+    "verifier_answer_bits": 384
+  },
+  "new_task_predictions_per_codebook": {
+    "A": {
+      "complete_chains": 3,
+      "identified": 3,
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "optimizer_steps": 0,
+      "paid_actions": 768,
+      "paid_verifier_bits": 192,
+      "trained_neural_parameters": 0
+    },
+    "B": {
+      "complete_chains": 3,
+      "identified": 3,
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "optimizer_steps": 0,
+      "paid_actions": 768,
+      "paid_verifier_bits": 192,
+      "trained_neural_parameters": 0
+    }
+  },
+  "noise_audit": {
+    "refused_after_corruption": 56,
+    "undetected_but_recovery_unchanged": 136
+  },
+  "nonmonotonic_budget_example": "256 actions+16 verifier per seed passed all 3 dev seeds, 256+32 passed only 2/3; component selection changes with added evidence",
+  "pretraining_advantage_demonstrated": false,
+  "protocol_limitations": [
+    "Symbolic known-class parsing: exactly four disjoint pairs, 12 unique tokens",
+    "Assumes four context keys ordered by semantic factor role (position inferred from actions)",
+    "Named action IDs supplied, randomly sampled verifier queries return one teacher equality bit each",
+    "Per-codebook calibration uses new labels; no zero-shot reuse claim",
+    "No neural model trained and no source-weight updates; no continual learning claim",
+    "Teacher provides engineered GF2 downstream class with 8 labels per task",
+    "Tested repeatedly used development seeds; no sealed runs",
+    "Probe budgets explored posthoc; no independent confirmation"
+  ],
+  "sealed_seeds_touched": false,
+  "shared_weight_continual_learning_demonstrated": false,
+  "status": "development only, symbolic grammar discovery; no neural transfer or general intelligence claims",
+  "title": "V51 unknown-pair codebook structural discovery",
+  "two_relabelled_codebooks_per_same_seed": true
+}

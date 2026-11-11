@@ -1,0 +1,67 @@
+{
+  "aggregate": {
+    "refused_after_corruption": 56,
+    "undetected_but_recovery_unchanged": 136
+  },
+  "experiment": "V51_DEV_ONE_VERIFIER_BIT_FLIP_AUDIT",
+  "limitation": "Single corrupted feedback answers may be accepted without detection even when current heldout recovery is unchanged; not evidence of robust inference under adversarial noise.",
+  "records": [
+    {
+      "counts": {
+        "refused_after_corruption": 22,
+        "undetected_but_recovery_unchanged": 42
+      },
+      "first_example": {
+        "refused_after_corruption": {
+          "flipped_query_index": 7,
+          "semantic_factor": 3
+        },
+        "undetected_but_recovery_unchanged": {
+          "flipped_query_index": 0,
+          "semantic_factor": 0
+        }
+      },
+      "one_bit_flips_tested": 64,
+      "paid_verifier_bits": 64,
+      "seed": 64701
+    },
+    {
+      "counts": {
+        "refused_after_corruption": 19,
+        "undetected_but_recovery_unchanged": 45
+      },
+      "first_example": {
+        "refused_after_corruption": {
+          "flipped_query_index": 0,
+          "semantic_factor": 0
+        },
+        "undetected_but_recovery_unchanged": {
+          "flipped_query_index": 1,
+          "semantic_factor": 1
+        }
+      },
+      "one_bit_flips_tested": 64,
+      "paid_verifier_bits": 64,
+      "seed": 64702
+    },
+    {
+      "counts": {
+        "refused_after_corruption": 15,
+        "undetected_but_recovery_unchanged": 49
+      },
+      "first_example": {
+        "refused_after_corruption": {
+          "flipped_query_index": 2,
+          "semantic_factor": 2
+        },
+        "undetected_but_recovery_unchanged": {
+          "flipped_query_index": 0,
+          "semantic_factor": 0
+        }
+      },
+      "one_bit_flips_tested": 64,
+      "paid_verifier_bits": 64,
+      "seed": 64703
+    }
+  ]
+}

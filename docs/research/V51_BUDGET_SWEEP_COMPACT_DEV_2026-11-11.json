@@ -1,0 +1,573 @@
+{
+  "caveat": "Budgets were tried repeatedly on used development seeds. This is exploratory and not a preregistered efficiency claim; 256+16 succeeds on all dev seeds while 256+32 fails on one due graph orientation nonmonotonicity.",
+  "records": [
+    {
+      "actions_per_seed": 64,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 0,
+          "identified": 0,
+          "new_correct": 0,
+          "new_covered": 0,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 192,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 0,
+          "identified": 0,
+          "new_correct": 0,
+          "new_covered": 0,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 192,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 64
+    },
+    {
+      "actions_per_seed": 128,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "PAIR_POLARITY_UNIDENTIFIABLE",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "PAIR_POLARITY_UNIDENTIFIABLE",
+            "status": "refused"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 1,
+          "identified": 1,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 384,
+          "paid_verifier_bits": 96,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 1,
+          "identified": 1,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 384,
+          "paid_verifier_bits": 96,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 32
+    },
+    {
+      "actions_per_seed": 128,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "AMBIGUOUS_KEY_LOCATION",
+            "status": "refused"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 2,
+          "identified": 2,
+          "new_correct": 1280,
+          "new_covered": 1280,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 384,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 2,
+          "identified": 2,
+          "new_correct": 1280,
+          "new_covered": 1280,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 384,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 64
+    },
+    {
+      "actions_per_seed": 256,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 48,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 48,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 16
+    },
+    {
+      "actions_per_seed": 256,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "PAIR_POLARITY_UNIDENTIFIABLE",
+            "status": "refused"
+          },
+          "B": {
+            "complete_chain": false,
+            "new_correct": 0,
+            "new_covered": 0,
+            "reason": "PAIR_POLARITY_UNIDENTIFIABLE",
+            "status": "refused"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 2,
+          "identified": 2,
+          "new_correct": 1280,
+          "new_covered": 1280,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 96,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 2,
+          "identified": 2,
+          "new_correct": 1280,
+          "new_covered": 1280,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 96,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 32
+    },
+    {
+      "actions_per_seed": 256,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 768,
+          "paid_verifier_bits": 192,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 64
+    },
+    {
+      "actions_per_seed": 512,
+      "per_seed": [
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64701
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64702
+        },
+        {
+          "A": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "B": {
+            "complete_chain": true,
+            "new_correct": 640,
+            "new_covered": 640,
+            "reason": null,
+            "status": "identified"
+          },
+          "seed": 64703
+        }
+      ],
+      "summary": {
+        "A": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 1536,
+          "paid_verifier_bits": 1536,
+          "trained_neural_parameters": 0
+        },
+        "B": {
+          "complete_chains": 3,
+          "identified": 3,
+          "new_correct": 1920,
+          "new_covered": 1920,
+          "new_possible": 1920,
+          "optimizer_steps": 0,
+          "paid_actions": 1536,
+          "paid_verifier_bits": 1536,
+          "trained_neural_parameters": 0
+        }
+      },
+      "verifier_queries_per_seed": 512
+    }
+  ],
+  "study": "V51_DEVELOPMENT_POSTHOC_BUDGET_SWEEP"
+}

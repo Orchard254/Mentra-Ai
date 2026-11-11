@@ -21,6 +21,7 @@ SEALED_SEEDS=(54801,54802,54803,54804,54805)
 ARMS=('pretrained','raw_only','random_native','pretrained_hidden_only','concept_only','oracle_source','mislabelled_source')
 STEPS=120;BATCH=16;LR=0.025;IMPORTANCE=120.0;SHARED_LR_FACTOR=1.0
 TRAIN_COUNTS=(8,16,24)
+FISHER_SAMPLES=8
 
 def task_split(seed,task,n_train):
     if seed not in ALL_DEV_SEEDS or type(task) is not int or not 0<=task<5 or n_train not in TRAIN_COUNTS:
@@ -112,7 +113,7 @@ def run_arm(seed,arm,bank,n_train,*,splitter=None):
                 anchor=weighted/importance.clamp_min(1e-8)
                 loss=loss+IMPORTANCE*(importance*(flat-anchor).square()).sum()
             optim.zero_grad(set_to_none=True);loss.backward();optim.step()
-        own=bank[torch.tensor(part['train'][:min(8,n_train)],dtype=torch.long)]
+        own=bank[torch.tensor(part['train'][:min(FISHER_SAMPLES,n_train)],dtype=torch.long)]
         j=base.routed_jacobians(model,own,t)
         f=j.square().mean(1)
         flat=torch.cat([v.detach().flatten() for v in params]);importance+=f;weighted+=f*flat
@@ -135,7 +136,7 @@ def run_arm(seed,arm,bank,n_train,*,splitter=None):
             'shared_lr_factor':SHARED_LR_FACTOR,'steps':STEPS*5,'task_label_presentations':STEPS*BATCH*5,
             'unique_task_teacher_labels':n_train*5,'validation_teacher_checks':8*5,
             'old_labeled_rehearsal':0,'shared_params':p,'readout_params':model.per_task_parameter_count(),
-            'persisted_consolidation_floats':p*2,'stage_scores':steps,
+            'fisher_sample_count':min(FISHER_SAMPLES,n_train),'persisted_consolidation_floats':p*2,'stage_scores':steps,
             'old_readouts_unchanged':all(s['prior_readouts_unchanged'] for s in steps),
             'train_process_cpu_seconds':time.process_time()-start_all}
 

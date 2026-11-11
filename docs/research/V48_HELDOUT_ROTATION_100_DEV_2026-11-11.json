@@ -1,0 +1,398 @@
+{
+  "limits": [
+    "An OOD template but NOT an OOD vocabulary or grammar",
+    "Readout trained on alternating layout and evaluated on unseen rotation",
+    "V46 action IDs and verifier labels supplied; true heldout bits scoring-only",
+    "Already observed dev seeds, no sealed evaluation"
+  ],
+  "records": [
+    {
+      "old_source_correct": 128,
+      "results": {
+        "bag": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              346,
+              354,
+              333,
+              336
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": false,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 0.4920893420000003,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 132,
+            "unlabeled_calibration_states": 0
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "native_pretrained": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              346,
+              354,
+              333,
+              336
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.1013377989999995,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 409
+          },
+          "full_chain": false,
+          "new_correct": 326,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 200,
+          "stage_right": [
+            67,
+            67,
+            62,
+            63,
+            66,
+            68
+          ],
+          "up_to_sign_factor_correct": [
+            67,
+            106,
+            85,
+            128
+          ]
+        },
+        "native_scratch": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              346,
+              354,
+              333,
+              336
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.092211035,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 409
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "seed": 64701,
+      "training_layout": "alternating",
+      "unseen_test_order": [
+        3,
+        4,
+        5,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "old_source_correct": 128,
+      "results": {
+        "bag": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              309,
+              336,
+              335,
+              327
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": false,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 0.5475575040000011,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 132,
+            "unlabeled_calibration_states": 0
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "native_pretrained": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              309,
+              336,
+              335,
+              327
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.242105511,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 382
+          },
+          "full_chain": false,
+          "new_correct": 225,
+          "new_covered": 384,
+          "new_possible": 640,
+          "source_steps_charged": 200,
+          "stage_right": [
+            92,
+            92,
+            68,
+            0,
+            65,
+            0
+          ],
+          "up_to_sign_factor_correct": [
+            92,
+            66,
+            89,
+            85
+          ]
+        },
+        "native_scratch": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              309,
+              336,
+              335,
+              327
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.2584773559999984,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 382
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "seed": 64702,
+      "training_layout": "alternating",
+      "unseen_test_order": [
+        3,
+        4,
+        5,
+        6,
+        1,
+        2
+      ]
+    },
+    {
+      "old_source_correct": 128,
+      "results": {
+        "bag": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              344,
+              350,
+              351,
+              350
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": false,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 0.484938541,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 132,
+            "unlabeled_calibration_states": 0
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        },
+        "native_pretrained": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              344,
+              350,
+              351,
+              350
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.1547126730000006,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 412
+          },
+          "full_chain": false,
+          "new_correct": 137,
+          "new_covered": 256,
+          "new_possible": 640,
+          "source_steps_charged": 200,
+          "stage_right": [
+            70,
+            70,
+            0,
+            0,
+            67,
+            0
+          ],
+          "up_to_sign_factor_correct": [
+            70,
+            75,
+            73,
+            128
+          ]
+        },
+        "native_scratch": {
+          "cost": {
+            "factor_truth_labels_used": 0,
+            "graph_actions": 512,
+            "graph_rows_used": [
+              344,
+              350,
+              351,
+              350
+            ],
+            "graph_verifier_bits": 512,
+            "native_present": true,
+            "optimizer_steps": 100,
+            "process_cpu_seconds": 1.1623042160000008,
+            "pseudo_anchor_presentations": 25600,
+            "trainable_params": 228,
+            "unlabeled_calibration_states": 412
+          },
+          "full_chain": true,
+          "new_correct": 640,
+          "new_covered": 640,
+          "new_possible": 640,
+          "source_steps_charged": 0,
+          "stage_right": [
+            128,
+            128,
+            128,
+            128,
+            128,
+            128
+          ],
+          "up_to_sign_factor_correct": [
+            128,
+            128,
+            128,
+            128
+          ]
+        }
+      },
+      "seed": 64703,
+      "training_layout": "alternating",
+      "unseen_test_order": [
+        3,
+        4,
+        5,
+        6,
+        1,
+        2
+      ]
+    }
+  ],
+  "study": "V48_UNSEEN_TEMPLATE_DEVELOPMENT"
+}

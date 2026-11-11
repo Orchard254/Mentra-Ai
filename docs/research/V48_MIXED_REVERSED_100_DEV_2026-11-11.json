@@ -1,0 +1,952 @@
+{
+  "experiment": "V48_CONTENT_DEPENDENT_FACTOR_READER_DEVELOPMENT",
+  "factor_steps": 100,
+  "layouts": [
+    "alternating",
+    "reversed"
+  ],
+  "limits": [
+    "Synthetic fixed vocabulary/action names and engineered affine law family",
+    "All reader learning uses ONLY action and verifier graph labels",
+    "Factor truth and task labels appear ONLY in read-only scoring",
+    "Pretrained source is frozen; no shared continual-learning claim",
+    "Same seen development seeds, not heldout confirmation"
+  ],
+  "python": "3.13.5",
+  "records": [
+    {
+      "fixed_action_records": 512,
+      "fixed_verifier_bits": 512,
+      "layouts": {
+        "alternating": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.4900510450000004,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": false,
+              "complete_chain": false,
+              "new_correct": 496,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                124,
+                65,
+                112,
+                67
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                89,
+                124,
+                116
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0361833519999997,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 409
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0351712719999995,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 409
+            }
+          }
+        },
+        "reversed": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.4899698849999998,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0124505689999994,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 409
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                346,
+                354,
+                333,
+                336
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9780375930000007,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 409
+            }
+          }
+        }
+      },
+      "seed": 64701,
+      "source_old_correct": 128,
+      "source_unchanged": true
+    },
+    {
+      "fixed_action_records": 512,
+      "fixed_verifier_bits": 512,
+      "layouts": {
+        "alternating": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.47558596799999897,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": false,
+              "complete_chain": false,
+              "new_correct": 244,
+              "new_covered": 384,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                0,
+                128,
+                0
+              ],
+              "stage_right": [
+                122,
+                122,
+                59,
+                0,
+                63,
+                0
+              ],
+              "up_to_sign_factor_correct": [
+                122,
+                65,
+                74,
+                122
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0285537820000012,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 382
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0017402999999998,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 382
+            }
+          }
+        },
+        "reversed": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.48344916799999993,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 1.0199387309999999,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 382
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                309,
+                336,
+                335,
+                327
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9925362989999993,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 382
+            }
+          }
+        }
+      },
+      "seed": 64702,
+      "source_old_correct": 128,
+      "source_unchanged": true
+    },
+    {
+      "fixed_action_records": 512,
+      "fixed_verifier_bits": 512,
+      "layouts": {
+        "alternating": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.48657763499999973,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": false,
+              "complete_chain": false,
+              "new_correct": 215,
+              "new_covered": 256,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                0,
+                0,
+                128,
+                0
+              ],
+              "stage_right": [
+                128,
+                128,
+                0,
+                0,
+                87,
+                0
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                76,
+                109,
+                98
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9825551130000001,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 412
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9919392410000007,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 412
+            }
+          }
+        },
+        "reversed": {
+          "content_bag_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": false,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.48118605700000217,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 132,
+              "unlabeled_calibration_states": 0
+            }
+          },
+          "native_content_pretrained": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 200,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9922999779999984,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 412
+            }
+          },
+          "native_content_scratch": {
+            "score": {
+              "all_four_full": true,
+              "complete_chain": true,
+              "new_correct": 640,
+              "new_covered": 640,
+              "new_possible": 640,
+              "stage_coverage": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "stage_right": [
+                128,
+                128,
+                128,
+                128,
+                128,
+                128
+              ],
+              "up_to_sign_factor_correct": [
+                128,
+                128,
+                128,
+                128
+              ]
+            },
+            "source_steps_charged": 0,
+            "training": {
+              "factor_truth_labels_used": 0,
+              "graph_actions": 512,
+              "graph_rows_used": [
+                344,
+                350,
+                351,
+                350
+              ],
+              "graph_verifier_bits": 512,
+              "native_present": true,
+              "optimizer_steps": 100,
+              "process_cpu_seconds": 0.9920011439999996,
+              "pseudo_anchor_presentations": 25600,
+              "trainable_params": 228,
+              "unlabeled_calibration_states": 412
+            }
+          }
+        }
+      },
+      "seed": 64703,
+      "source_old_correct": 128,
+      "source_unchanged": true
+    }
+  ],
+  "seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "torch": "2.10.0+cpu",
+  "unopened_sealed_seeds": [
+    64801,
+    64802,
+    64803,
+    64804,
+    64805
+  ]
+}

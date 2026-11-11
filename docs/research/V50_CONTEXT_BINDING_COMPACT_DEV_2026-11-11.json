@@ -1,0 +1,608 @@
+{
+  "actual_heldout_key_permutations_by_seed": {
+    "64701": 9,
+    "64702": 10,
+    "64703": 9
+  },
+  "canonical_seeds": [
+    64701,
+    64702,
+    64703
+  ],
+  "commit_scope": "9 new source/test/report/result files; not complete original GitHub checkout",
+  "current_task_labels_per_seed": 48,
+  "experiment": "V50_CONTEXT_DEPENDENT_PAIR_BINDING_DEVELOPMENT",
+  "full_bag_constancy": "all 12 token IDs fixed across all factor states and contexts",
+  "heldout_key_permutations_declared": 12,
+  "heldout_layout_permutations_declared": 12,
+  "limitations": [
+    "Synthetic fixed vocabulary codebook, explicitly engineered physical token-pair orientations",
+    "Action IDs supplied by teacher, factor states never supplied to factor training",
+    "12-token target input outside original native source 8-token context; native baselines use modulo positional embeddings",
+    "GF(2) affine solver and 8 current-task labels per six tasks are researcher-engineered",
+    "Prior three development seeds reused many times, mechanism devised after V49 results",
+    "Protected V46 seeds 64801..64805 unopened",
+    "No shared-weight continual learning, no pretrained transfer advantage, no natural language",
+    "Historical Python3.12/Torch2.15 V46 result unresolved; local Python3.13/Torch2.10 not equivalent",
+    "Feedback graph contradiction checks cannot detect arbitrary erroneous bridges without redundant cycles"
+  ],
+  "per_seed_100": [
+    {
+      "arms": {
+        "bag_control": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            67,
+            68,
+            66,
+            74
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 132
+        },
+        "context_key_binding": {
+          "answered": 640,
+          "correct": 640,
+          "factor_correct_up_to_sign": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "full_chain": true,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "native_key_pretrained": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            75,
+            68,
+            66,
+            66
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "native_key_random": {
+          "answered": 128,
+          "correct": 64,
+          "factor_correct_up_to_sign": [
+            95,
+            76,
+            99,
+            81
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "no_key_matched": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            81,
+            84,
+            80,
+            94
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "static_pair_control": {
+          "answered": 256,
+          "correct": 182,
+          "factor_correct_up_to_sign": [
+            84,
+            84,
+            85,
+            89
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            270,
+            275,
+            266,
+            267
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 260
+        }
+      },
+      "seed": 64701
+    },
+    {
+      "arms": {
+        "bag_control": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            69,
+            68,
+            68,
+            70
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 132
+        },
+        "context_key_binding": {
+          "answered": 640,
+          "correct": 640,
+          "factor_correct_up_to_sign": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "full_chain": true,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "native_key_pretrained": {
+          "answered": 256,
+          "correct": 131,
+          "factor_correct_up_to_sign": [
+            71,
+            70,
+            66,
+            65
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "native_key_random": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            71,
+            95,
+            68,
+            81
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "no_key_matched": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            89,
+            84,
+            86,
+            83
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "static_pair_control": {
+          "answered": 128,
+          "correct": 71,
+          "factor_correct_up_to_sign": [
+            83,
+            85,
+            94,
+            84
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            235,
+            252,
+            253,
+            252
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 260
+        }
+      },
+      "seed": 64702
+    },
+    {
+      "arms": {
+        "bag_control": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            70,
+            70,
+            72,
+            68
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 132
+        },
+        "context_key_binding": {
+          "answered": 640,
+          "correct": 640,
+          "factor_correct_up_to_sign": [
+            128,
+            128,
+            128,
+            128
+          ],
+          "full_chain": true,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "native_key_pretrained": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            70,
+            77,
+            72,
+            72
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "native_key_random": {
+          "answered": 0,
+          "correct": 0,
+          "factor_correct_up_to_sign": [
+            105,
+            88,
+            78,
+            79
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 208
+        },
+        "no_key_matched": {
+          "answered": 128,
+          "correct": 60,
+          "factor_correct_up_to_sign": [
+            91,
+            88,
+            75,
+            85
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 24
+        },
+        "static_pair_control": {
+          "answered": 384,
+          "correct": 193,
+          "factor_correct_up_to_sign": [
+            91,
+            82,
+            71,
+            83
+          ],
+          "full_chain": false,
+          "graph_component_sizes": [
+            275,
+            279,
+            280,
+            280
+          ],
+          "optimizer_steps": 100,
+          "pseudo_anchor_presentations": 19200,
+          "trainable_params": 260
+        }
+      },
+      "seed": 64703
+    }
+  ],
+  "sampled_teacher_action_triplets_per_seed": 512,
+  "sampled_teacher_verifier_bits_per_seed": 512,
+  "source_pretrain_steps": 200,
+  "source_scores": [
+    128,
+    128,
+    128
+  ],
+  "status": "CONTROLLED_DEV_ONLY",
+  "summary_100_steps": {
+    "bag_control": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        206,
+        206,
+        206,
+        212
+      ],
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "trainable_params": 132
+    },
+    "context_key_binding": {
+      "chains": 3,
+      "factor_up_to_sign": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "trainable_params": 24
+    },
+    "native_key_pretrained": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        216,
+        215,
+        204,
+        203
+      ],
+      "new_correct": 131,
+      "new_covered": 256,
+      "new_possible": 1920,
+      "trainable_params": 208
+    },
+    "native_key_random": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        271,
+        259,
+        245,
+        241
+      ],
+      "new_correct": 64,
+      "new_covered": 128,
+      "new_possible": 1920,
+      "trainable_params": 208
+    },
+    "no_key_matched": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        261,
+        256,
+        241,
+        262
+      ],
+      "new_correct": 60,
+      "new_covered": 128,
+      "new_possible": 1920,
+      "trainable_params": 24
+    },
+    "static_pair_control": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        258,
+        251,
+        250,
+        256
+      ],
+      "new_correct": 446,
+      "new_covered": 768,
+      "new_possible": 1920,
+      "trainable_params": 260
+    }
+  },
+  "summary_200_native": {
+    "native_key_pretrained": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        207,
+        217,
+        208,
+        212
+      ],
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "trainable_params": 208
+    },
+    "native_key_random": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        270,
+        249,
+        245,
+        278
+      ],
+      "new_correct": 276,
+      "new_covered": 384,
+      "new_possible": 1920,
+      "trainable_params": 208
+    }
+  },
+  "summary_20_steps": {
+    "bag_control": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        206,
+        206,
+        206,
+        212
+      ],
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "trainable_params": 132
+    },
+    "context_key_binding": {
+      "chains": 2,
+      "factor_up_to_sign": [
+        380,
+        383,
+        382,
+        383
+      ],
+      "new_correct": 1890,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "trainable_params": 24
+    },
+    "no_key_matched": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        249,
+        248,
+        233,
+        276
+      ],
+      "new_correct": 0,
+      "new_covered": 0,
+      "new_possible": 1920,
+      "trainable_params": 24
+    },
+    "static_pair_control": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        239,
+        242,
+        236,
+        230
+      ],
+      "new_correct": 107,
+      "new_covered": 256,
+      "new_possible": 1920,
+      "trainable_params": 260
+    }
+  },
+  "summary_50_steps": {
+    "context_key_binding": {
+      "chains": 3,
+      "factor_up_to_sign": [
+        384,
+        384,
+        384,
+        384
+      ],
+      "new_correct": 1920,
+      "new_covered": 1920,
+      "new_possible": 1920,
+      "trainable_params": 24
+    },
+    "no_key_matched": {
+      "chains": 0,
+      "factor_up_to_sign": [
+        264,
+        244,
+        244,
+        265
+      ],
+      "new_correct": 145,
+      "new_covered": 256,
+      "new_possible": 1920,
+      "trainable_params": 24
+    }
+  },
+  "train_layout_permutations_declared": 12,
+  "training_key_permutations_declared": 12,
+  "union_heldout_key_permutations_over_three_dev_seeds": 12
+}

@@ -1,0 +1,59 @@
+# Mentra — project status and product direction
+**As of 2026-11-12 · Evidence audit; not a model-release announcement**
+
+## Product mission
+
+Build **an original, independently runnable learning model** which acquires new skills and rules, retains previous capabilities **without rehearsal of old labeled training data**, generalizes to unfamiliar combinations and rule mechanisms, and learns each next skill at progressively **lower marginal total cost** (labels, optimizer work, CPU time and memory). The first objective gate is at least **five consecutive new skills across two distinct rule families**, replicated on fresh, independent seeds. A scripted teaching UI, retrieval database, or manually engineered symbolic rule solver does not satisfy this mission.
+
+## Current honest verdict
+
+**Research system with a working small-model training pipeline; NOT a finished general-learning product and NO demonstrated lifelong-learning breakthrough.**
+
+The default branch `main` still calls the narrow V0.3 checkpoint the official stable student. Research results and new scripts exist across draft branches; the official checkpoint binaries are not included in GitHub. V0.45 and V0.46-a2 reports are in `main`; newer V47–V57 research remains unmerged. GitHub Actions cannot currently execute because the account has exhausted its credits. Offline execution is acceptable if authentic source hashes, tests, and artifacts are verified.
+
+### What the experiments established
+
+| Group | What was attempted | Best supported result | What was NOT established |
+|---|---|---|---|
+| V0.1–V0.3 | Train/generate/checkpoint small original Transformer; narrow QA teacher | Trainable model and basic controlled grammar QA. Official V0.3 reports 12/12 Who and 11/12 Action on tiny heldout samples | General language comprehension, reliable open-world answering, lifelong learning |
+| V0.4–V0.36 | Copying, paraphrases, unseen syntax, agent/patient/role binding, replay and retention probes | Narrow copying and some familiar-component recombination; numerous useful falsifications | Robust novel syntax/compositional transfer, no-forgetting |
+| V0.39–V0.46-a2 (main) | Repeated/constant/periodic rule pretraining and strict transfer evaluation | V0.45 CONFIRMED slower acquisition for both pretrained arms on 10/10 paired seeds. V0.46-a2 reported very fast new-task acquisition on 6 **completed** mixed-pretrain runs but overall **INCONCLUSIVE_PRETRAIN**, with enormous prior pretraining budget and 4/10 incomplete. | Reproducible decrease in total sample/compute cost; rule comprehension across families |
+| V46–V47 (draft PR #26) | Hidden-factor access, action-localized readers, signed verifier graph | Dev diagnostics showed factor information readable at token states and a reconstructed repaired reader could recover all factor bits; equally strong scratch repaired reader also succeeded | Pretrained advantage, authentic 3-seed full native confirmation for V47, shared-weight continual learning |
+| V48–V52 (draft PR #26) | Fixed-grammar symbolic parser, multi-stage rule solver, corrupted verifier repair | Synthetic/symbolic graph reasoning and one-error repair in narrow specified models | Unknown-mechanism rule discovery or a neural lifelong learner |
+| V53–V55 (draft PRs #27–#29) | Reduced verifier queries, distinct graph cross-links, fallback | Reconstructed development cost improved (V52 1,128 versus V53/V54 626 verifier answers across six seed/codebook calibrations). Two-error graph consistency failures were found; V55's repair works under limited fresh-corroboration assumptions | Real-world correlated-noise robustness, lower **total skill-learning** cost |
+| V56 (draft PR #30) | Matched native pretrained/scratch learning curves, complete cost and equivalent old+new skill portfolios | Measurement, provenance and offline unit tests; no native run completed because full exact private checkout unavailable in local runtime | Any actual V56 learning-curve outcome or pretrained total-cost advantage |
+| V57 (draft PR #31) | **Real PyTorch**, separate small synthetic model, shared-parameter sequential learning without rehearsal versus EWC/frozen/projection/independent networks | Across 3 development seeds every tested shared or frozen method failed full 6-task retention; six separately stored models retained mastery. Replayed test and benchmark results matched | Native Mentra Transformer success, novel semantics, declining per-skill resources |
+
+**Interpretation:** The independent-model baseline has made retention feasible *by isolating weights*, but that is not yet proof of transfer/reuse or memory efficiency. Frozen feature reuse alone did not solve the tested XOR tasks. The strongest repaired symbolic reader allows scratch to match pretraining, meaning it cannot demonstrate useful transfer.
+
+### Scorecard for the original five claims
+
+| Goal | Verified status |
+|---|---|
+| Working original model training/inference tools | **YES, narrow and experimental** |
+| Learn new rules rather than memorize familiar surface forms | **PARTIAL, only engineered/synthetic families** |
+| Preserve five new skills while genuinely updating shared learned knowledge, with no old-data rehearsal | **NO** |
+| Previous learning reduces cost of later skills versus a fair equal-capability scratch portfolio | **NO** |
+| Generalize to unfamiliar mechanisms and independently confirm success | **NO** |
+
+## Engineering state
+
+- `main`: stable historical evidence, not an integrated final release; no product service or independently verified downloadable latest student checkpoint.
+- **Six stacked research PRs** currently open/draft: #26 V52, #27 V53, #28 V54, #29 V55, #30 V56, #31 V57. PRs are research records, not a recommended sequential production merge queue. Do **not** merge them en masse.
+- V47 source-derived mirror and V57 small PyTorch experiment are not equivalent to an exact native Mentra Transformer confirmation. Protected V46 seeds `64801–64805` remain unused in later research.
+
+## Product-first decisions (no more version inflation)
+
+**Gate 1 — One authentic executable native core.** Assemble/verify full repository source and checkpoint provenance, run one affordable offline native baseline and strong scratch comparison. Obtain runnable weights and a deterministic inference entrypoint. CI credits are not a scientific prerequisite. Do not fabricate missing weights or silently substitute reconstructed mirrors.
+
+**Gate 2 — Retention and real representation reuse.** Develop a modular *neural* learner with shared reusable representations, selective plasticity and bounded additional adapters/parameters. New-task labels must update a learned component; old labeled examples are not replayed. Compare independently stored networks, frozen shared core, naïve joint plasticity, and regularization with matched old+new skill portfolios and measured memory. Avoid exposing hidden true factor states, supplied task-law coefficients, or special-case symbolic solvers to the learner.
+
+**Gate 3 — Demonstrate decreasing marginal acquisition costs.** Five successive skills in at least two families; stop training at prespecified validation mastery thresholds; charge **actual labels, compute, wall/CPU time, stored weights and all auxiliary supervision** per skill. Require each new skill to benefit from prior learning and earlier skills to remain qualified. Scratch/independent baselines must be competitive.
+
+**Gate 4 — Independent confirmation.** Freeze the full code/protocol before using an independent confirmation suite with unfamiliar syntax/content/mechanisms and untouched seeds, prove no data/teacher/test leakage, publish raw traces and failed runs.
+
+**Gate 5 — Deliver a runnable student.** Produce versioned model weights, documented local install/inference, benchmark card and integration tests. Package only a capability supported by actual results; do not replace the scientific learner with a retrieval/FAQ interface or pretend it is a finished autonomous AI.
+
+**Immediate stop/go rule:** Do not spend further effort on V53–V55 graph-only variants unless they block actual neural learning. Do not promote PR #26–#31 or use protected seeds until an authentic native benchmark and clear learning benefit are established. No invented time-to-breakthrough.
+
+This document summarizes existing reports; it does not alter archived protocols or adjudications. Evidence originates in the repository's `docs/`, `benchmarks/`, `README.md`, and draft PRs #26–#31.

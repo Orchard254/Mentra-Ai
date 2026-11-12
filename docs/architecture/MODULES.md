@@ -21,7 +21,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch + same-data resume + raw K0.P0 candidate) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
+| Training | `training` | Implemented (scratch + same-data resume + raw P0 candidate + same-weight research-only P1 equality) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
 | Curriculum | `curriculum` | Active (novice prerequisite planner only) | protected mastery evidence, accepted-parent checkpoint promotion and full lesson scheduler |
 | Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |

@@ -158,6 +158,75 @@ unsatisfiable per-category bar to the F0 constant-label bar.
    confirmation passes and the owner accepts, every candidate records
    `officially_accepted: false` and no checkpoint is promoted.
 
+7. **Amendment, 2026-11-12 (owner-approved acceptance of the first student -
+   issue #80).** PR #79 was merged as `9760cbb`; the owner selected student
+   seed 20261112 (original candidate file digest `1b009e21…`, weight
+   fingerprint `ee76ca7a…`, parent `none`) and approved official acceptance
+   in issue #80. The accepted artifact was written by
+   `research/f1-acceptance/accept.py` through the strict checkpoint
+   serializer: **identical weights** (fingerprint unchanged, verified), with
+   acceptance metadata only - `officially_accepted: true`, accepted lesson id
+   `F1/CODE`, explicit owner approval reference, lineage `parent=null`, empty
+   prior accepted-skill inventory, and development/confirmation evidence
+   digests. Accepted file digest (after the pre-merge rebuild described
+   below):
+   `26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623`. The
+   original candidate was preserved read-only at
+   `output/f1-qualification/candidate-seed-20261112.pt`. The durable,
+   hash-only manifest is `research/f1-acceptance/acceptance-manifest.json`
+   (schema `mentra-accepted-checkpoints/1`); weights are never committed.
+
+   **Pre-merge rebuild (independent review).** The first accepted artifact
+   (digest `22b8b27e…`, same weights) embedded evidence digests computed on
+   CRLF working-tree bytes, which do not match the committed LF blobs - the
+   manifest failed its own audit from a fresh clone, and `accept.py --verify`
+   could not detect it. Text-evidence digests are now defined as SHA-256 of
+   the CRLF→LF normalized file (identical to the committed blobs, verified);
+   `--verify` fails closed on embedded-evidence mismatch. The superseded
+   artifact was deleted before merge. Weights were never retrained,
+   reselected or changed; the acceptance metadata is rebuilt identically
+   except for the corrected evidence digests.
+
+   Continuation from any parent now requires listing in that registry, a
+   fresh `officially_accepted: true` artifact, a declared/recomputed
+   `final_weights_sha256` matching the registry entry, identical recorded
+   config and lineage parent - anything else fails closed before any
+   optimizer step. The frozen confirmation scorer also fails closed when a
+   scored candidate is not byte-identical to the development candidate
+   (issue #80, item 5); the recorded F1 confirmation remains valid because
+   every arm matched. Because the scorer's source hash is part of the frozen
+   protocol, future confirmation workflows must freeze a new protocol.
+
+   Acceptance is scoped: one bounded synthetic F1/CODE rule; not F2, K0,
+   Academy graduation, or a proof of general or continual learning. The
+   acceptance manifest hash, the verification transcripts and the accepted
+   file digest are recorded on issue #80.
+
+8. **Amendment, 2026-11-12 (PR #81 owner-supervisor review of `0f85ee9` -
+   three blockers repaired before merge).** **B1:** `accept.py --verify`
+   used to print `ok:true`, exit 0, with a missing acceptance manifest;
+   `verify_manifest()` now fails closed (exit 2) on a missing, unreadable,
+   wrong-schema or mismatched manifest, comparing the full expected entry
+   and every embedded evidence digest; 15 negative tests pin the rule.
+   **B2:** the F2 preregistration demanded 160 fresh length-1 (pool 16)
+   and length-2 (pool 256) examinations plus a 64-sequence `shape:uniform`
+   category - impossible; the still-unrun contract is corrected to
+   lengths 3-6 with 4 per-length + 4 structural categories of 200 fresh
+   items each (1600 per examination), `shape:adjacent_double` replaces
+   `shape:uniform`, no unseen-length claim, and the F2 generator
+   (`src/mentra/data/copying.py`) plus its feasibility/uniqueness/
+   disjointness audit (`tests/unit/test_copying.py`) are committed before
+   any training budget; acceptance of the F2 child is a separate owner
+   decision. **B3:** `score_operations` defaulted to `max_bytes=5`,
+   making 5/6-symbol copying answers unterminable; the decoding budget
+   is now bounded, lesson-aware and includes the newline, validating
+   selection/exams/controls/confirmation; a too-short explicit budget
+   fails closed with `ValueError` (7 bytes needed for 6 symbols +
+   newline). F1/CODE outcomes are unchanged (1-byte answers). The
+   accepted artifact, its weights and the committed manifest digest
+   (`cce622e1...`) are untouched; re-verification is recorded in
+   `research/f1-acceptance/REPORT.md` and `tests.txt`.
+
 Effect on the gate: the development items, labels, thresholds, selection
 split and pass rule are untouched; only the control scope changed (run 2),
 and the qualification/provenance machinery was repaired (run 3). The

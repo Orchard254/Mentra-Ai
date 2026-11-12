@@ -1,0 +1,157 @@
+# Verification transcript for the Issue #80 F1 checkpoint acceptance and F2 preregistration.
+# Environment: Windows 11, CPython 3.14.7, torch 2.15.0+cpu (CPU only).
+# GitHub-hosted CI is unavailable (exhausted Actions credit); these are the
+# trusted local agent-runner results, with the exit code of every command.
+# Source tree: branch feat/f1-accepted-lineage; the authoritative fingerprint of the tested
+# product source is the committed source hashes in this commit.
+# git HEAD of the parent commit when this transcript was produced: 627b48eda8fbb6ef81038749e49245e92ed1d899
+# (the transcript is committed by the next commit, which contains the
+#  source change it tested; the tested product source is that commit.)
+
+$ python -m pytest -q
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  129 passed, 5743 warnings in 32.05s
+
+$ python -m pytest -q tests/architecture
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  14 passed, 504 warnings in 0.25s
+
+$ python -m pytest -q tests/unit
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  89 passed, 3639 warnings in 22.47s
+
+$ python -m pytest -q tests/integration
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  26 passed, 246 warnings in 15.26s
+
+$ mentra doctor
+exit code: 0
+    "test_parameters": 7664,
+    "real_gradient_update": true,
+    "scope": "runtime-only; no historical checkpoints, accuracy or transfer claim"
+  }
+
+$ python research/failure-diagnosis/classify_archive.py
+exit code: 0
+      "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84"
+    ]
+  }
+
+$ python research/failure-diagnosis/instrument_checkpoints.py
+exit code: 0
+  {"checkpoint": "routing_v4_seed80", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed81", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed82", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 0.9759036144578314, "held_out_qualifies": true, "archived_pass": false, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed87", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+
+$ python research/failure-diagnosis/hard_category_scale.py
+exit code: 0
+  {"checkpoint": "remediation_position1", "categories_measured": 20, "worst_category": "position3/off_target_both", "worst": {"correct": 13, "total": 128, "accuracy": 0.1015625, "ci95": [0.0603, 0.166], "termination_rate": 1.0, "qualifies_at_0.95": false}, "categories_below_0.95": ["same/equal", "same/first", "same/middle", "same/last", "position2/off_target", "position2/target_only", "position2/off_target_both", "position2/target_and_other", "position3/off_target", "position3/target_only", "position3/off_target_both"]}
+  {"checkpoint": "remediation_position2", "categories_measured": 20, "worst_category": "position3/off_target_both", "worst": {"correct": 5, "total": 128, "accuracy": 0.0390625, "ci95": [0.0168, 0.0882], "termination_rate": 1.0, "qualifies_at_0.95": false}, "categories_below_0.95": ["same/equal", "same/first", "same/middle", "same/last", "position1/target_and_other", "position3/off_target", "position3/target_only", "position3/off_target_both", "position3/target_and_other"]}
+  {"checkpoint": "routing_v4_seed80", "categories_measured": 20, "worst_category": "same/last", "worst": {"correct": 120, "total": 128, "accuracy": 0.9375, "ci95": [0.8815, 0.968], "termination_rate": 1.0, "qualifies_at_0.95": false}, "categories_below_0.95": ["same/last"]}
+  {"checkpoint": "routing_v4_seed82", "categories_measured": 20, "worst_category": "position3/target_and_other", "worst": {"correct": 121, "total": 128, "accuracy": 0.9453125, "ci95": [0.8914, 0.9733], "termination_rate": 1.0, "qualifies_at_0.95": false}, "categories_below_0.95": ["position3/target_and_other"]}
+
+$ python -m ruff check src/mentra/data/readiness.py src/mentra/training/readiness.py src/mentra/evaluation/readiness.py src/mentra/evaluation/diagnosis.py src/mentra/evaluation/operations.py research/learning-readiness/run.py research/failure-diagnosis
+exit code: 0
+  All checks passed!
+
+$ python -m build --no-isolation
+exit code: 0
+          or your builds will no longer be supported.
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  !!
+
+
+# ==============================================================================
+# PR #81 blocker repairs (owner-supervisor review @ 0f85ee9, 2026-11-12T17:12Z).
+# B1 fail-closed manifest; B2 feasible F2 examination + audited generator;
+# B3 lesson-aware generation budget. Environment identical to above.
+# git HEAD of the parent commit when this transcript was produced:
+#   0f85ee9f9e01ff05acb983ee689af6d585c49bb0
+# (this transcript is committed by the next commit, which contains the
+#  source change it tested)
+
+$ python -m pytest -q
+exit code: 0
+  160 passed, 7529 warnings in 24.06s
+
+$ python -m pytest -q tests/architecture
+exit code: 0
+  14 passed, 504 warnings in 0.21s
+
+$ python -m pytest -q tests/unit
+exit code: 0
+  120 passed, 4960 warnings in 16.92s
+
+$ python -m pytest -q tests/integration
+exit code: 0
+  26 passed, 246 warnings in 11.79s
+
+$ mentra doctor
+exit code: 0
+  "status": "pass"
+  "real_gradient_update": true
+
+$ python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json
+exit code: 0
+  {"failures": [], "checks": 108, "passed": true}
+
+$ python research/f1-acceptance/accept.py --verify
+exit code: 0
+  "ok": true
+  "accepted_file_sha256": "26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623"
+  "accepted_weight_sha256": "ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea"
+  "manifest_sha256": "cce622e1fe5f5e421c84e6dc0524e986776099e9f9fc6d908b06861653db1054"
+  "manifest_ok": true
+
+# B1 negative-test injection (in-process, read-only; real files untouched)
+$ python - << in-process snippet
+exit code: 2
+  missing manifest -> SystemExit(code=2); ok:true never printed
+  unreadable -> SystemExit(code=2)
+  wrong-schema -> SystemExit(code=2)
+  bad-entry -> SystemExit(code=2)
+
+$ python -m pytest -q tests/unit/test_acceptance.py
+exit code: 0
+  15 passed, 526 warnings in 2.36s
+
+$ python -m pytest -q tests/unit/test_copying.py
+exit code: 0
+  12 passed, 421 warnings in 0.58s
+
+$ python -m pytest -q tests/unit/test_evaluation.py tests/unit/test_academy_stage.py
+exit code: 0
+  21 passed, 736 warnings in 2.22s
+  16 passed, 561 warnings in 10.56s
+
+# Committed-blob digest cross-check (independent of accept.py)
+$ python - << LF-blob comparison
+exit code: 0
+  manifest committed blob sha256        : cce622e1fe5f5e421c84e6dc0524e986776099e9f9fc6d908b06861653db1054 (matches manifest record)
+  dev evidence results.json             match=True
+  confirmation results.json             match=True
+  confirmation protocol.json            match=True
+
+# Off-Git weight artifacts (independent, raw SHA-256)
+$ Get-FileHash -Algorithm SHA256 output\accepted\f1-code-seed-20261112.pt
+exit code: 0
+  26DFE6A9C590B5E730069AEE0966D4CA0458DA92DCC11BDEB7A6B610A1CC6623
+
+$ Get-FileHash -Algorithm SHA256 output\f1-qualification\candidate-seed-20261112.pt
+exit code: 0
+  1B009E21B42A00FB7621ECEF0EAD8D73CFA0CA942381B9D220E48C1D84B95EC9

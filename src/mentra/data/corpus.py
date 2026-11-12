@@ -137,3 +137,58 @@ def reject_exercise_overlap(train: tuple[Exercise, ...], other: tuple[Exercise, 
     train_prompts = {x.prompt.strip() for x in train}
     if any(x.id in train_ids or x.prompt.strip() in train_prompts for x in other):
         raise ValueError("exercise leakage across splits")
+@dataclass(frozen=True)
+class FoundationExample:
+    """Raw one-symbol continuation; there are no English instructions or answer labels."""
+    id: str
+    stage: str
+    split: str
+    pattern_family: str
+    prefix: str
+    expected_next: str
+    source: str
+
+
+def load_foundation(path: str | Path, *, split: str) -> tuple[FoundationExample, ...]:
+    """Validate independently keyed public P0 raw-symbol episodes."""
+    import json
+
+    if split not in {"train", "validation", "diagnostic"}:
+        raise ValueError("only public foundation development splits are allowed")
+    rows = Path(path).read_text(encoding="utf-8").splitlines()
+    if not rows:
+        raise ValueError("empty foundation exercise file")
+    seen_ids: set[str] = set()
+    seen_prefixes: set[str] = set()
+    found = []
+    required = set(FoundationExample.__dataclass_fields__)
+    for number, line in enumerate(rows, 1):
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid foundation JSON at line {number}") from exc
+        if not isinstance(obj, dict) or set(obj) != required:
+            raise ValueError(f"invalid foundation schema at line {number}")
+        if any(not isinstance(v, str) or not v for v in obj.values()):
+            raise ValueError(f"invalid foundation field at line {number}")
+        if obj["stage"] != "K0.P0" or obj["split"] != split or obj["pattern_family"] != "repeat_symbol":
+            raise ValueError(f"wrong foundation stage or split at line {number}")
+        prefix, answer = obj["prefix"], obj["expected_next"]
+        if not (2 <= len(prefix) <= 12 and len(answer) == 1 and
+                prefix.isascii() and prefix.islower() and prefix.isalpha() and
+                len(set(prefix)) == 1 and answer == prefix[-1]):
+            raise ValueError(f"independent repetition oracle rejected line {number}")
+        if obj["id"] in seen_ids or prefix in seen_prefixes:
+            raise ValueError(f"duplicate foundation example at line {number}")
+        seen_ids.add(obj["id"])
+        seen_prefixes.add(prefix)
+        found.append(FoundationExample(**obj))
+    return tuple(found)
+
+
+def reject_foundation_overlap(train: tuple[FoundationExample, ...],
+                              validation: tuple[FoundationExample, ...]) -> None:
+    ids = {x.id for x in train}
+    prompts = {x.prefix for x in train}
+    if any(x.id in ids or x.prefix in prompts for x in validation):
+        raise ValueError("foundation train/validation leakage")

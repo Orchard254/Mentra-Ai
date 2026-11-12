@@ -2,7 +2,7 @@
 
 **Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
 
-The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine have working initial code, seven are reserved for the approved research/product roadmap.
+The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Ten have working initial code, six are reserved for the approved research/product roadmap.
 
 ## Design principles
 
@@ -21,9 +21,9 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch + exact **same-data** resume) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
+| Training | `training` | Implemented (scratch + same-data resume + raw K0.P0 candidate) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
-| Curriculum | `curriculum` | Reserved | per-subject lessons, prerequisite graph, K0 exam, diagnosis/remediation, competency-based promotion |
+| Curriculum | `curriculum` | Active (novice prerequisite planner only) | protected mastery evidence, accepted-parent checkpoint promotion and full lesson scheduler |
 | Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
 | Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |

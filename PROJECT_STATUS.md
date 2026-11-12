@@ -38,12 +38,21 @@ The default branch `main` still calls the narrow V0.3 checkpoint the official st
 
 ## Engineering state
 
-- **Production-core integration:** Merged PR #32 (modular neural skill runtime), #33 (backward-compatible vocabulary readout and safety gates), and #34 (optional causal-attention skill adapters and exact-parameter controls). All run on the original native `MentraLM`, and none is an official model release or a verified transfer win.
+- **Production-core integration:** Merged PRs #32 (modular neural skill runtime), #33 (trainable vocabulary readout), #34 (optional causal-attention skill adapters), and **#35 (opt-in cross-skill raw-source provenance checks)** on the original native `MentraLM`. None is an official model release or independently confirmed lifelong-learning success. The strict mode uses declared `source_text` and stored hashes to reject repeated raw sentences across training sessions, even when the questions differ; absence of a previous source-hash inventory cannot be certified retrospectively.
 - **Native actor-skill learnability improved, but transfer remains unsolved:** merged PR #34 adds optional, strictly causal per-skill attention with schema-v3 checkpoint support; v1/v2 behavior preserved. On **two previously inspected development seeds**, a 14,336-parameter causal adapter qualified the actor skill at 300 training steps (67/72 and 71/72 validation), whereas the exactly parameter-matched plain adapter did not qualify by 700 steps (51/72 and 57/72). In actor→recipient learning, reuse succeeded on seed 723 but failed seed 722; no-reuse qualified both. Prior actor weights/logits were identical after recipient learning. This is **not** independent fresh-seed proof, strict no-old-input rehearsal, lower total cost over five skills, or shared-weight plasticity. Official V0.3 weights still unavailable in GitHub.
 
 - `main`: stable historical evidence, not an integrated final release; no product service or independently verified downloadable latest student checkpoint.
 - **Research PRs #26–#31 archived CLOSED, unmerged (2026-11-12).** Their source branches, commits, comments, and negative-result evidence remain available. PR #26 has 538 changed files and is not suitable for bulk integration. #27–#29 are unpromoted verifier experiments; #30 lacks exact native execution; #31 is a negative synthetic neural control. **No open PRs remain from that stack.**
 - V47 source-derived mirror and V57 small PyTorch experiment are not equivalent to an exact native Mentra Transformer confirmation. Protected V46 seeds `64801–64805` remain unused in later research.
+
+## New development evidence: strict-input transfer protocol (2026-11-12)
+
+On only two **previously exposed** development seeds, native actor/recipient training used **disjoint underlying raw sentences**, not just different question/answer labels. With the same old+new model portfolios and source pretraining restricted to old training sentences:
+
+- Seed **722**: actor qualified at **400** optimizer updates; recipient **without reuse failed** after 700 (53/72 validation), while **existing positive gated reuse qualified** at 450 (72/72).
+- Seed **723**: actor qualified at **350**; recipient no-reuse qualified at **400** (67/72), while reuse qualified at **300** (69/72).
+
+This is a promising development signal, **not** a proof of steadily decreasing skill acquisition cost, independently replicated transfer, unseen-mechanism language understanding or successful lifelong learning. Actor 400→recipient 450 does not reduce marginal updates in seed 722. No heldout final test was opened. The experimental signed-gate option did not outperform the existing positive reuse consistently and was **not merged**. See [strict-disjoint source and raw development curves](docs/research/STRICT_DISJOINT_REUSE_DEVELOPMENT_2026-11-12.md). Local original-native suite: **38/38 tests PASS**; GitHub-hosted Actions not claimed as run.
 
 ## Product-first decisions (no more version inflation)
 

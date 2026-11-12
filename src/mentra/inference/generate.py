@@ -3,8 +3,8 @@ from __future__ import annotations
 
 import torch
 
-from .checkpoints import load_checkpoint, model_from_checkpoint
-from .tokenizer import ByteTokenizer
+from ..artifacts.checkpoints import load_checkpoint, model_from_checkpoint
+from ..tokenization.byte import ByteTokenizer
 
 
 @torch.no_grad()

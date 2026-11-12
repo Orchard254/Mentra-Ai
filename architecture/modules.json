@@ -1,0 +1,136 @@
+{
+  "schema": "mentra.module-contracts.v1",
+  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules.",
+  "domains": {
+    "data": {
+      "responsibility": "Verify, partition, deduplicate, and trace licensed training data",
+      "status": "active",
+      "entry_module": "src/mentra/data/corpus.py",
+      "test_module": "tests/unit/test_data.py",
+      "allowed_initial_py": [
+        "corpus.py"
+      ]
+    },
+    "tokenization": {
+      "responsibility": "Convert raw text to and from deterministic token IDs",
+      "status": "active",
+      "entry_module": "src/mentra/tokenization/byte.py",
+      "test_module": "tests/unit/test_tokenization.py",
+      "allowed_initial_py": [
+        "byte.py"
+      ]
+    },
+    "modeling": {
+      "responsibility": "Define architecture and neural forward behavior",
+      "status": "active",
+      "entry_module": "src/mentra/modeling/transformer.py",
+      "test_module": "tests/unit/test_modeling.py",
+      "allowed_initial_py": [
+        "transformer.py"
+      ]
+    },
+    "training": {
+      "responsibility": "Train the native student and resume exact optimizer state",
+      "status": "active",
+      "entry_module": "src/mentra/training/trainer.py",
+      "test_module": "tests/unit/test_training.py",
+      "allowed_initial_py": [
+        "trainer.py"
+      ]
+    },
+    "evaluation": {
+      "responsibility": "Read-only capability metrics and leakage-safe validation",
+      "status": "active",
+      "entry_module": "src/mentra/evaluation/metrics.py",
+      "test_module": "tests/unit/test_evaluation.py",
+      "allowed_initial_py": [
+        "metrics.py"
+      ]
+    },
+    "curriculum": {
+      "responsibility": "Plan prerequisite and diagnostic learning sequences",
+      "status": "reserved",
+      "entry_module": "src/mentra/curriculum/planner.py",
+      "test_module": "tests/unit/test_curriculum.py",
+      "allowed_initial_py": []
+    },
+    "teachers": {
+      "responsibility": "Generate optional independently verified lesson candidates",
+      "status": "reserved",
+      "entry_module": "src/mentra/teachers/adapter.py",
+      "test_module": "tests/unit/test_teachers.py",
+      "allowed_initial_py": []
+    },
+    "concepts": {
+      "responsibility": "Investigate reusable conceptual and relational representations",
+      "status": "reserved",
+      "entry_module": "src/mentra/concepts/representations.py",
+      "test_module": "tests/unit/test_concepts.py",
+      "allowed_initial_py": []
+    },
+    "memory": {
+      "responsibility": "Selective skill retention, reuse, and continual updates",
+      "status": "reserved",
+      "entry_module": "src/mentra/memory/continual.py",
+      "test_module": "tests/unit/test_memory.py",
+      "allowed_initial_py": []
+    },
+    "artifacts": {
+      "responsibility": "Persist, validate, and restore checkpoint provenance",
+      "status": "active",
+      "entry_module": "src/mentra/artifacts/checkpoints.py",
+      "test_module": "tests/unit/test_artifacts.py",
+      "allowed_initial_py": [
+        "checkpoints.py"
+      ]
+    },
+    "inference": {
+      "responsibility": "Run standalone student decoding without teacher calls",
+      "status": "active",
+      "entry_module": "src/mentra/inference/generate.py",
+      "test_module": "tests/unit/test_inference.py",
+      "allowed_initial_py": [
+        "generate.py"
+      ]
+    },
+    "interfaces": {
+      "responsibility": "Expose stable CLI and future versioned service adapters",
+      "status": "active",
+      "entry_module": "src/mentra/interfaces/cli.py",
+      "test_module": "tests/unit/test_interfaces.py",
+      "allowed_initial_py": [
+        "cli.py"
+      ]
+    },
+    "orchestration": {
+      "responsibility": "Run auditable multi-step train/evaluate/teacher jobs",
+      "status": "reserved",
+      "entry_module": "src/mentra/orchestration/runner.py",
+      "test_module": "tests/unit/test_orchestration.py",
+      "allowed_initial_py": []
+    },
+    "observability": {
+      "responsibility": "Capture comparable metrics, costs, traces, and failures",
+      "status": "reserved",
+      "entry_module": "src/mentra/observability/events.py",
+      "test_module": "tests/unit/test_observability.py",
+      "allowed_initial_py": []
+    },
+    "governance": {
+      "responsibility": "Enforce model/data licensing, secrets and approval boundaries",
+      "status": "reserved",
+      "entry_module": "src/mentra/governance/policy.py",
+      "test_module": "tests/unit/test_governance.py",
+      "allowed_initial_py": []
+    },
+    "infrastructure": {
+      "responsibility": "Validate developer runtime and compute availability",
+      "status": "active",
+      "entry_module": "src/mentra/infrastructure/doctor.py",
+      "test_module": "tests/unit/test_infrastructure.py",
+      "allowed_initial_py": [
+        "doctor.py"
+      ]
+    }
+  }
+}

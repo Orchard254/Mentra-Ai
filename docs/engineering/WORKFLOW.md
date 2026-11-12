@@ -25,3 +25,7 @@
 **Owner handles only:** credential creation/connection, Colab or compute account authorization, optional paid resource approval, relevant non-automatable user decisions. Do not ask the owner to edit Python, run Git commands or debug notebooks manually.
 
 Agents are not automatically running in the background just because this repo contains `AGENTS.md`. A connected execution environment or specifically authorized automation is required to execute tasks; GitHub Actions handles tests, not unattended AI coding.
+
+## Stable mechanism architecture
+
+For any code task, agents must identify the registered subsystem from `architecture/modules.json`, extend canonical files with stable names, create/adjust `tests/unit/test_<subsystem>.py`, and run architecture gates. Activation of a reserved mechanism requires a real implementation and tested behavior; no placeholder classes or task-numbered modules. See [module map](../architecture/MODULES.md).

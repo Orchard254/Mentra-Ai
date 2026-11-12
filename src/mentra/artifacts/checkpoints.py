@@ -9,7 +9,7 @@ import tempfile
 
 import torch
 
-from .model import MentraLM, ModelConfig
+from ..modeling.transformer import MentraLM, ModelConfig
 
 SCHEMA = "mentra-native-v1"
 TOKENIZER = "utf8-bytes-v1"

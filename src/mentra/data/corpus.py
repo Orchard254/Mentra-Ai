@@ -11,7 +11,7 @@ from pathlib import Path
 
 import torch
 
-from .tokenizer import ByteTokenizer
+from ..tokenization.byte import ByteTokenizer
 
 
 @dataclass(frozen=True)

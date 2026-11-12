@@ -38,6 +38,8 @@ These rules are mandatory for agents working in this repository. Read the README
 
 - Python 3.10+ typed boundaries, focused modules, no global network/file side effects at import, errors fail closed, deterministic CPU tests, and reproducible CLI flags.
 - Add dependencies only when needed; document license and why. Keep tests fast and non-GPU in CI; run expensive jobs only from explicitly approved training environments.
+- **Focused file size:** keep maintained Python source files under 400 physical lines. Split cohesive functions by durable responsibility; do not suppress the layout tests or rename a module with a version number to evade the guard.
+- **Stable subsystem contracts:** before any source change read `architecture/modules.json` and `docs/architecture/MODULES.md`. Extend an owned domain; never add new flat `src/mentra/*.py` modules, numbered, dated, experiment or agent-named source files. Activate reserved domains only with behavior and independent tests. Architecture test failure is a blocker, not an invitation to weaken tests.
 - Keep the top-level clean. Model code in `src/`, tasks in `agents/`, evidence in `research/`, docs under `docs/`, tests under `tests/`.
 - Never change commit history with force-push or delete archived research solely to make the repository appear smaller.
 

@@ -11,6 +11,13 @@
 - Training data provenance and leakage checks:
 - Parameter/token/GPU/time/teacher cost:
 
+## Architecture / domain ownership
+
+- Registered domain (see `architecture/modules.json`):
+- Canonical source file(s) changed and why:
+- Individual subsystem test and integration impact:
+- Any new module/manifest change or ADR rationale:
+
 ## Safety / review
 
 - [ ] No secrets, raw private data, artifacts, large model binaries or sealed-test leaks committed

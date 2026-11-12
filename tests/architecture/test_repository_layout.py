@@ -1,13 +1,13 @@
 """Permanent guardrails against reverting to a scattered experiment-first root."""
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def test_one_maintained_package_and_agent_contract():
     for required in (
-        "AGENTS.md", "pyproject.toml", "README.md", "src/mentra/model.py",
-        "src/mentra/train.py", "src/mentra/checkpoints.py", "src/mentra/cli.py",
+        "AGENTS.md", "pyproject.toml", "README.md", "src/mentra/modeling/transformer.py",
+        "src/mentra/training/trainer.py", "src/mentra/artifacts/checkpoints.py", "src/mentra/cli.py",
         "docs/architecture/adr/0001-clean-rebuild.md", "research/INDEX.md",
         "agents/tasks/NEXT.md", ".github/pull_request_template.md",
     ):

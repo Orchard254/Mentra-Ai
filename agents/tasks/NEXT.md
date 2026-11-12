@@ -1,26 +1,21 @@
-# Active agent queue — current highest priority
+# Mentra delivery queue (GitHub issues are the operational source of truth)
 
-## Status
+## Completed — foundation, 2026-11-12
 
-**Rebuild foundation: implementation ready for review and integration.** Do not label the student as qualified for general-purpose language use.
+- **MENTRA-001:** clean professional native model package, checkpointed training and exact same-protocol CPU resume, independent inference, CLI, tests, agent rules and fixed historical research snapshot. Source is merged into `main` as [PR #38](https://github.com/Orchard254/Mentra-Ai/pull/38). This is engineering readiness, not useful general-purpose intelligence.
 
-## Task MENTRA-001 — Verified checkpoint/restore + held-out training pipeline
+## Priority 1 — real AI-agent execution
 
-- **Done when:** a fresh checkout installs, executes in-memory native gradients, trains on explicit disjoint text files, saves `best.pt`/`latest.pt`, resumes to identical CPU weights from the same seed and protocol, refuses stale data or unsupported schema, runs independent inference, and passes offline tests.
-- **Owners:** AI coding agents. **Owner action:** none.
-- **Files:** `src/mentra/{model,tokenizer,datasets,train,checkpoints,inference,cli,doctor}.py`, `tests/test_foundation.py`.
-- **Validation:** `mentra doctor`, `pytest -q`, `mentra train ...`, `mentra generate ...`. Keep outputs in ignored `output/`.
-- **Acceptance threshold:** no invented model capability or fake historical checkpoint restoration.
+[**MENTRA-004 / Issue #41**](https://github.com/Orchard254/Mentra-Ai/issues/41): connect an authorized issue → code → tests → review → PR pipeline. Demonstrate an actual autonomous coding change with audit/rollback. **Do not assume that adding AGENTS.md runs agents automatically.** User actions: only external authorization or spending approvals.
 
-## Next task MENTRA-002 — Real language data and independent capability baseline
+## Priority 2 — model data and capability baseline
 
-- **Deliverable:** small legally usable and heterogeneous train/diagnostic/validation/holdout datasets, documented provenance + license, deduplication/contamination tests, and a measurable native text-model baseline beyond copied templates.
-- **Success:** independent response quality/perplexity and meaningful instruction/reading test report compared against equal-compute scratch controls; full GPU/CPU/data costs and failures included.
-- **Constraint:** no paid compute, no open-weight pretrained initialization, no sealed research seeds and no model release without demonstrated utility.
-- **Only if independently necessary:** ask owner to authorize a Colab/cloud session or provide a licensed external teacher API.
+[**MENTRA-002 / Issue #39**](https://github.com/Orchard254/Mentra-Ai/issues/39): curate small licensed and diverse train/diagnostic/val/test sets with provenance and leakage controls, then train/evaluate real text-language capabilities on the native student from scratch. Report sample/compute/time costs and failures. Do not spend cloud money without authorization.
 
-## Next task MENTRA-003 — Adaptive concept learning versus matched fixed lessons
+## Priority 3 — adaptive teaching against matched controls
 
-- **Deliverable:** validated arithmetic/concept generator, preregistered split/diagnostic protocol, adaptive teaching loop, identical-resource fixed/random controls, error-category report and independent heldout evaluation.
-- **Success:** repeated improvements after all teacher/student cost is charged, or explicit negative result followed by focused diagnosis.
-- **Do not:** treat an expert teacher's natural-language explanation as verified mathematical ground truth, or leak final evaluation examples into lesson selection.
+[**MENTRA-003 / Issue #40**](https://github.com/Orchard254/Mentra-Ai/issues/40): controlled prerequisite learning, independently verified answers, diagnostic targeted lessons, untouched final tests, matched fixed/random baselines and honest total-cost accounting. Results are research evidence, not automatic model promotion.
+
+## Review cadence
+
+One small PR per issue or bounded issue subsection. Update linked issue after a verified merge. Keep progress tied to **working student capability**, not numbers of commits or papers. If GitHub-hosted CI is unavailable, report that separately and run all required local checks. Preserve archived evidence at fixed SHA `606169f40461ac0fc3e27b7f38beade5edcd1df1`.

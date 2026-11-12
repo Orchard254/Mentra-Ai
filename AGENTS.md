@@ -72,3 +72,11 @@ After two distinct complete failed approaches to the same hypothesis, pause and 
 ## If blocked
 
 Implement what can be independently verified; record exact blockers and next agent actions. **Never fabricate** model weights, evaluation outcomes, CI runs, credentials or repository state. The owner should receive a decision-oriented progress summary, not instructions to manually code.
+
+## Owner-approved prerequisite amendment (2026-11-12)
+
+The current owner request authorizes foundation diagnostics and procedural
+copy/comparison lessons before K0. Follow ADR 0005 and the bounded task contract
+in agents/tasks/FOUNDATIONS.md. Preserve K0 and all subsequent retention and
+independent-review requirements. Foundation development passes are not official
+Academy graduation. Failed comparison exams must not be reused to tune a retry.

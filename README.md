@@ -101,3 +101,13 @@ The historical studies contain positive **scoped skill-transfer/target-acquisiti
 The **pre-rebuild repository** is preserved at commit [`606169f`](https://github.com/Orchard254/Mentra-Ai/tree/606169f40461ac0fc3e27b7f38beade5edcd1df1), with the convenience branch [`archive/pre-rebuild-2026-11-12`](https://github.com/Orchard254/Mentra-Ai/tree/archive/pre-rebuild-2026-11-12). It includes the historical Python modules, protocols and benchmark evidence. These are **not** deleted from Git history. Historical checkpoint binaries are **not** included in that Git revision and require separately hash-verified restoration; see [checkpoint policy](docs/operations/CHECKPOINTS.md).
 
 No one needs to manually write project code: agents should implement and validate changes in branches, then merge after checking safety and evidence. The owner supplies external access (for example, Colab sessions or API credentials) and approves paid computing, but should not be asked to modify source files.
+
+## Foundation prerequisites (owner-authorized local development)
+
+`mentra foundation-train --output-dir output/foundations --max-steps 1200`
+implements bounded CPU checks followed by copying and equality lessons. It loads
+previous development-passing weights, explicitly resets the optimizer, uses 25%
+prior labeled practice after the first lesson, and stops on failed task/retention
+gates. See `agents/tasks/FOUNDATIONS.md` and ADR 0005 for the frozen protocol.
+This development path precedes K0 and does not implement a general K0→K1 API or
+independently reviewed Academy promotion. Checkpoints remain candidates.

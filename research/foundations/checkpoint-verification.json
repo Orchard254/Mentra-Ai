@@ -1,0 +1,34 @@
+[
+  {
+    "lesson": "engine",
+    "file_hash_matches": true,
+    "parent_hash_matches": true,
+    "weights_match_report": true,
+    "inherited_weights_match": true,
+    "officially_accepted": false
+  },
+  {
+    "lesson": "copy_symbol",
+    "file_hash_matches": true,
+    "parent_hash_matches": true,
+    "weights_match_report": true,
+    "inherited_weights_match": true,
+    "officially_accepted": false
+  },
+  {
+    "lesson": "copy_sequence",
+    "file_hash_matches": true,
+    "parent_hash_matches": true,
+    "weights_match_report": true,
+    "inherited_weights_match": true,
+    "officially_accepted": false
+  },
+  {
+    "lesson": "same",
+    "file_hash_matches": true,
+    "parent_hash_matches": true,
+    "weights_match_report": true,
+    "inherited_weights_match": true,
+    "officially_accepted": false
+  }
+]

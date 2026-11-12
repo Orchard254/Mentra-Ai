@@ -3,6 +3,10 @@
 **Owner decision, 2026-11-12. Status: binding product/training requirements, NOT evidence of an implemented learner.**
 Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority; an ADR and explicit owner decision are required to change the mission.
 
+## Owner amendment: foundation prerequisites (2026-11-12)
+
+The owner now authorizes bounded engineering diagnostics, copying and comparison before K0. See ADR 0005 and agents/tasks/FOUNDATIONS.md. This changes the initial sequence; continuing weights, retention, independent review and later K0 remain required. Experimental development gates do not establish official mastery.
+
 ## Our mission in one sentence
 
 **Develop one project-owned neural student which is progressively educated through small, prerequisite-based lessons, examined for genuine mastery, and then continues learning the next lesson from its existing weights while retaining and reusing earlier knowledge.**

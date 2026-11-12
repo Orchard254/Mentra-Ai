@@ -177,7 +177,8 @@ class AcademyTrainOptions:
     n_layers: int = 2
 
 
-def academy_batch(exercises: tuple, context_size: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+def academy_batch(exercises: tuple, context_size: int,
+                  device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
     """Train the answer only: no loss on instruction, question or teaching hint."""
     from ..data.corpus import exercise_prompt
     from ..tokenization.byte import ByteTokenizer

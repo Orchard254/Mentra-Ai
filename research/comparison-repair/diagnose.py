@@ -11,7 +11,7 @@ from mentra.evaluation.operations import score_operations
 from mentra.training.lessons import weight_digest
 
 
-def diagnose(root):
+def public_groups():
     rng = random.Random(5819)
     alphabet = 'ABCDEFGHIJKLMNOP'
     groups = {}
@@ -35,6 +35,11 @@ def diagnose(root):
                 b = ''.join(rng.choice([c for c in alphabet if c != char]) for char in a)
                 pairs.append(Row(f'SAME {a} {b}=', '0'))
             groups[f'{length}/different_all'] = tuple(pairs)
+    return groups
+
+
+def diagnose(root):
+    groups = public_groups()
     models = {
         'copy_parent': ('foundations-reproduction/copy_sequence-candidate.pt', None),
         'two_symbol_candidate': ('foundations-reproduction/same-candidate.pt', 'foundations-reproduction/same-train.jsonl'),

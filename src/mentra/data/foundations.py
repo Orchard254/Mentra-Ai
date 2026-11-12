@@ -137,3 +137,100 @@ def make_comparison_repair(seed=2917):
                     'length-3 equality with disjoint operands and stratified negative positions')
     validate_lessons((lesson,))
     return lesson
+
+
+def prepare_scaffolds(history_paths, seed=7207):
+    """Prepare a fixed-length scaffold; reserve operands unused in supplied history.
+
+    Confirmation remains a local reservation, not an independently sealed exam.
+    Callers must supply ALL prior teaching, diagnostic, validation and exam files.
+    """
+    from collections import Counter
+    from pathlib import Path
+    if not history_paths:
+        raise ValueError('explicit complete historical inputs required')
+    used = set()
+    history_hashes = {}
+    for path in history_paths:
+        path = Path(path)
+        raw = path.read_bytes()
+        history_hashes[str(path)] = hashlib.sha256(raw).hexdigest()
+        for line in raw.decode().splitlines():
+            entry = json.loads(line)
+            prompt = entry['prompt']
+            for token in prompt.removesuffix('=').split()[1:]:
+                if len(token) == 3 and set(token) <= set(ALPHABET):
+                    used.add(token)
+    eligible = [''.join(x) for x in itertools.product(ALPHABET, repeat=3)
+                if ''.join(x) not in used]
+    rng = random.Random(seed)
+    rng.shuffle(eligible)
+    if len(eligible) < 1536:
+        raise ValueError('not enough untouched operands for the frozen split sizes')
+    pools = {'train': eligible[:1024], 'validation': eligible[1024:1280],
+             'confirmation': eligible[1280:1536]}
+    datasets, audit = {}, {}
+    for split, pool in pools.items():
+        allowed = set(pool)
+        positive_count = 256 if split == 'train' else 64
+        equal = [Row(f'SAME {a} {a}=', '1') for a in rng.sample(pool, positive_count)]
+        negatives = {}
+        for name, position in [('first',0),('middle',1),('last',2),('all',None)]:
+            pairs = []
+            for a in pool:
+                if position is None:
+                    partners = [b for b in pool if all(x != y for x,y in zip(a,b))]
+                else:
+                    partners = [a[:position]+c+a[position+1:] for c in ALPHABET
+                                if c != a[position] and a[:position]+c+a[position+1:] in allowed]
+                if partners:
+                    pairs.append((a, rng.choice(partners)))
+            rng.shuffle(pairs)
+            if len(pairs) < positive_count:
+                raise ValueError('insufficient position-balanced partner candidates')
+            negatives[name] = pairs[:positive_count]
+        # Whole equality balanced across labels and all four negative strata.
+        combined = equal + [Row(f'SAME {a} {b}=', '0') for pairs in negatives.values()
+                            for a,b in pairs[:positive_count//4]]
+        rng.shuffle(combined)
+        datasets[f'same/{split}'] = tuple(combined)
+        for position, name in enumerate(('first','middle','last'), 1):
+            positives = [Row(r.prompt.replace('SAME ',f'POS{position} ',1),'1') for r in equal]
+            different = [Row(f'POS{position} {a} {b}=', '0') for a,b in negatives[name]]
+            combined_position = positives + different
+            rng.shuffle(combined_position)
+            datasets[f'position{position}/{split}'] = tuple(combined_position)
+        audit[split] = {'pool_size':len(pool), 'position_symbol_counts':{
+            str(pos):dict(Counter(word[pos] for word in pool)) for pos in range(3)}}
+    # Exhaustive finite prerequisites are deliberately reproduction checks.
+    datasets['symbol/reproduction'] = tuple(Row(f'SAME {a} {b}=',str(int(a==b)))
+                                            for a in ALPHABET for b in ALPHABET)
+    datasets['combine/reproduction'] = tuple(Row('ALL '+' '.join(bits)+'=',
+                                                str(int(all(x=='1' for x in bits))))
+                                             for bits in itertools.product('01',repeat=3))
+    for name, records in datasets.items():
+        if len({r.prompt for r in records}) != len(records):
+            raise ValueError(f'duplicate scaffold input: {name}')
+        for row in records:
+            if scaffold_answer(row.prompt) != row.answer:
+                raise ValueError('incorrect scaffold label')
+    return datasets, {'seed':seed, 'historical_sha256':history_hashes,
+                      'excluded_operand_count':len(used), 'eligible_operand_count':len(eligible),
+                      'pools':pools, 'symbol_frequencies':audit,
+                      'split_sha256':{k:digest(v) for k,v in datasets.items()},
+                      'status':'prepared_untrained_pending_independent_review'}
+
+
+def scaffold_answer(prompt):
+    """Verify teaching labels without a student model."""
+    if not prompt.endswith('='):
+        raise ValueError('missing answer delimiter')
+    op, *parts = prompt[:-1].split()
+    if op == 'ALL' and len(parts)==3 and all(x in ('0','1') for x in parts):
+        return str(int(parts == ['1','1','1']))
+    if op == 'SAME' and len(parts)==2:
+        return str(int(parts[0] == parts[1]))
+    if op in ('POS1','POS2','POS3') and len(parts)==2 and all(len(x)==3 for x in parts):
+        index = int(op[-1])-1
+        return str(int(parts[0][index] == parts[1][index]))
+    raise ValueError('invalid scaffold operation')

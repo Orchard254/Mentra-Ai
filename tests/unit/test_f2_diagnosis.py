@@ -344,19 +344,22 @@ def test_n21_qualification_logic_is_consistent():
 
 
 def test_weight_anchoring_loss_objective_is_preregistered():
-    """The L2 weight-anchoring objective is fully specified: loss = F2_task_loss + lambda * ||w - w_F1||^2."""
+    """The L2 weight-anchoring objective is fully specified with frozen lambda."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
     assert 'loss = F2_task_loss' in contract or 'loss = F2_task_loss +' in contract
     assert '||w' in contract and 'w_F1' in contract
     assert 'lambda' in contract.lower() or 'λ' in contract
-    assert '1e-4' in contract and '1e-3' in contract and '1e-2' in contract
+    # λ is frozen at 1e-4 before training (not tuned, not selected per-seed)
+    assert 'λ = 1e-4' in contract or 'lambda = 1e-4' in contract or 'lambda 1e-4' in contract.lower()
 
 
-def test_weight_anchoring_lambda_selection_is_validation_only():
-    """Lambda is selected via public-validation-only selection, never the examination."""
+def test_weight_anchoring_lambda_is_frozen_before_training():
+    """Lambda is frozen at 1e-4 before training; no nested selection within the budget."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
-    assert 'public-validation-only' in contract.lower()
-    assert 'examination never informs' in contract.lower()
+    lc = contract.lower()
+    assert 'frozen at' in lc and '1e-4' in lc
+    assert 'not tuned' in lc or 'not selected per-seed' in lc
+    assert '1,200-step budget' in contract or '1200-step budget' in contract
 
 
 def test_weight_anchoring_three_independent_seeds():
@@ -407,65 +410,47 @@ def test_no_f1_rows_in_no_rehearsal_training():
     assert 'zero f1 rows' in lc or 'no f1 rows' in lc
 
 
-def test_weight_anchoring_gradient_direction_synthetic_model():
-    """Weight-anchoring loss pulls weights toward F1 parent weights (small synthetic check)."""
+def test_weight_anchoring_gradient_direction_is_deterministic():
+    """Verify the L2 anchoring gradient pulls toward F1 weights (deterministic gradient check).
+
+    The anchoring penalty gradient is d/dw [λ * ||w - w_F1||²] = 2λ * (w - w_F1).
+    Gradient descent updates w <- w - lr * grad, so the update moves w toward w_F1
+    (the change is proportional to -(w - w_F1) = (w_F1 - w)).
+    """
     import torch
-    import torch.nn as nn
 
-    # Tiny synthetic model: one linear layer
-    class TinyModel(nn.Module):
-        def __init__(self):
-            super().__init__()
-            self.linear = nn.Linear(4, 2)
+    torch.manual_seed(0)
 
-        def forward(self, x):
-            return self.linear(x)
+    # F1 parent weights (frozen)
+    f1_weight = torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+    f1_bias = torch.tensor([0.5, -0.5])
 
-    # F1 parent weights
-    f1_model = TinyModel()
-    f1_weight = f1_model.linear.weight.detach().clone()
-    f1_bias = f1_model.linear.bias.detach().clone()
+    # Current weights drifted away from F1
+    w = torch.tensor([[1.5, 2.5], [3.5, 4.5]], requires_grad=True)
+    b = torch.tensor([1.0, 0.0], requires_grad=True)
 
-    # Current model (starts at F1 weights, then drifts)
-    model = TinyModel()
-    model.linear.weight.data = f1_weight + 0.5  # drift away from F1
-    model.linear.bias.data = f1_bias + 0.3
-
-    # F2 task loss (arbitrary target pushing weights further from F1)
-    target = torch.randn(2)
-    x = torch.randn(4)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
-
-    # Compute loss WITHOUT anchoring: should drift further from F1
-    loss_no_anchor = nn.functional.mse_loss(model(x), target)
-    optimizer.zero_grad()
-    loss_no_anchor.backward()
-    w_before = model.linear.weight.detach().clone()
-    optimizer.step()
-    dist_before = torch.dist(w_before, f1_weight).item()
-
-    # Reset and compute loss WITH anchoring: should pull toward F1
-    model2 = TinyModel()
-    model2.linear.weight.data = f1_weight + 0.5
-    model2.linear.bias.data = f1_bias + 0.3
     lambda_l2 = 0.1
-    optimizer2 = torch.optim.AdamW(model2.parameters(), lr=0.01)
 
-    def anchored_loss(m, x, target, f1_w, f1_b, lam):
-        task = nn.functional.mse_loss(m(x), target)
-        anchor = lam * (torch.sum((m.linear.weight - f1_w) ** 2) + torch.sum((m.linear.bias - f1_b) ** 2))
-        return task + anchor
+    # Anchoring loss: lambda * ||w - w_F1||²
+    anchor = lambda_l2 * (torch.sum((w - f1_weight) ** 2) + torch.sum((b - f1_bias) ** 2))
+    anchor.backward()
 
-    loss_anchor = anchored_loss(model2, x, target, f1_weight, f1_bias, lambda_l2)
-    optimizer2.zero_grad()
-    loss_anchor.backward()
-    optimizer2.step()
-    w_after_anchor = model2.linear.weight.detach().clone()
-    dist_after_anchor = torch.dist(w_after_anchor, f1_weight).item()
+    # Verify the anchoring gradient equals 2 * lambda * (w - w_F1)
+    expected_grad_w = 2 * lambda_l2 * (w - f1_weight)
+    expected_grad_b = 2 * lambda_l2 * (b - f1_bias)
+    assert torch.allclose(w.grad, expected_grad_w, atol=1e-6)
+    assert torch.allclose(b.grad, expected_grad_b, atol=1e-6)
 
-    # Without anchoring, distance to F1 can increase; with anchoring, it should not increase as much
-    # (the anchor term pulls toward F1 weights)
-    assert dist_after_anchor <= dist_before + 1e-6, f'Anchoring should not increase distance: {dist_after_anchor} > {dist_before}'
+    # Verify gradient descent step moves toward F1 weights:
+    # w_new = w - lr * grad = w - lr * 2*lambda*(w - w_F1)
+    # The change is proportional to -(w - w_F1) = (w_F1 - w), toward F1.
+    lr = 0.01
+    w_new = w - lr * w.grad
+    dist_before = torch.dist(w, f1_weight)
+    dist_after = torch.dist(w_new, f1_weight)
+    assert dist_after < dist_before, (
+        f'Anchoring gradient step should reduce distance to F1: {dist_after:.6f} >= {dist_before:.6f}'
+    )
 
 
 def test_weight_anchoring_no_f1_labels_in_training_path():

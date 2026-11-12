@@ -7,7 +7,6 @@ from mentra.training.trainer import TrainOptions, train
 def test_reject_invalid_optimizer_budget_before_loading_data(tmp_path: Path):
     with pytest.raises(ValueError, match="steps"):
         train(TrainOptions(train_file=tmp_path / "none.txt", val_file=tmp_path / "bad.txt", output_dir=tmp_path / "run", max_steps=0))
-import json
 
 import torch
 
@@ -27,8 +26,6 @@ def test_academy_batch_masks_question_and_hint():
 
 
 def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
-    import pytest
-
     torch.set_num_threads(1)
     root = Path(__file__).resolve().parents[2] / "datasets" / "academy" / "k0"
     train = root / "teaching_examples.jsonl"

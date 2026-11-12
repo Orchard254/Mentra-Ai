@@ -63,3 +63,77 @@ def sample_batch(data: torch.Tensor, *, batch_size: int, context: int, device: t
         data[starts[:, None] + offsets].to(device),
         data[starts[:, None] + offsets + 1].to(device),
     )
+@dataclass(frozen=True)
+class Exercise:
+    """One independently answer-keyed Academy exercise, not raw corpus text."""
+    id: str
+    lesson_id: str
+    skill_family: str
+    split: str
+    phase: str
+    prompt: str
+    expected_answer: str
+    teaching_hint: str | None
+
+
+def exercise_prompt(exercise: Exercise, *, with_hint: bool = False) -> str:
+    """Identical question framing for training and independent inference."""
+    prompt = f"Exercise: {exercise.prompt}\n"
+    if with_hint and exercise.teaching_hint:
+        prompt += f"Hint: {exercise.teaching_hint}\n"
+    return prompt + "Answer: "
+
+
+def load_exercises(path: str | Path, *, lesson_id: str, split: str) -> tuple[Exercise, ...]:
+    """Read published JSONL exercises with explicit split and no silent repairs."""
+    if split not in {"train", "diagnostic", "validation"}:
+        raise ValueError("only public development splits are accepted here")
+    raw = Path(path).read_text(encoding="utf-8")
+    if not raw.strip():
+        raise ValueError("exercise file is empty")
+    import json
+
+    required = {"id", "lesson_id", "skill_family", "split", "phase",
+                "prompt", "expected_answer", "teaching_hint", "source"}
+    records: list[Exercise] = []
+    ids: set[str] = set()
+    prompts: set[str] = set()
+    for number, line in enumerate(raw.splitlines(), start=1):
+        if not line.strip():
+            raise ValueError(f"blank exercise line {number}")
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid exercise JSON on line {number}") from exc
+        if not isinstance(entry, dict) or set(entry) != required:
+            raise ValueError(f"invalid exercise schema on line {number}")
+        if not all(isinstance(entry[key], str) and entry[key].strip()
+                   for key in required - {"teaching_hint"}):
+            raise ValueError(f"missing or invalid exercise field on line {number}")
+        if entry["lesson_id"] != lesson_id or entry["split"] != split:
+            raise ValueError(f"wrong lesson or split on line {number}")
+        if entry["phase"] not in {"worked", "guided", "independent_practice", "diagnostic", "validation"}:
+            raise ValueError(f"unknown teaching phase on line {number}")
+        if (entry["teaching_hint"] is not None
+                and (not isinstance(entry["teaching_hint"], str) or not entry["teaching_hint"].strip())):
+            raise ValueError(f"invalid hint on line {number}")
+        if split != "train" and entry["teaching_hint"] is not None:
+            raise ValueError("evaluation exercises may not provide hints")
+        if "\n" in entry["prompt"] or "\r" in entry["prompt"] or any(
+            mark in entry["expected_answer"] for mark in "\n\r"
+        ):
+            raise ValueError(f"multiline prompt or answer on line {number}")
+        if entry["id"] in ids or entry["prompt"].strip() in prompts:
+            raise ValueError(f"duplicate exercise on line {number}")
+        ids.add(entry["id"])
+        prompts.add(entry["prompt"].strip())
+        records.append(Exercise(**{k: entry[k] for k in Exercise.__dataclass_fields__}))
+    return tuple(records)
+
+
+def reject_exercise_overlap(train: tuple[Exercise, ...], other: tuple[Exercise, ...]) -> None:
+    """Reject exact development example reuse, while allowing shared alphabet symbols."""
+    train_ids = {x.id for x in train}
+    train_prompts = {x.prompt.strip() for x in train}
+    if any(x.id in train_ids or x.prompt.strip() in train_prompts for x in other):
+        raise ValueError("exercise leakage across splits")

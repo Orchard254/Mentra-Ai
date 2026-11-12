@@ -110,3 +110,23 @@ def test_comparison_repair_rejects_wrong_parent_before_training(tmp_path):
     with pytest.raises(ValueError,match='copy_sequence'):
         repair_comparison(path,tmp_path/'output',1)
     assert not (tmp_path/'output').exists()
+
+
+def test_balanced_binary_sampler_and_public_loader_do_not_require_confirmation(tmp_path):
+    import random,json
+    from mentra.training.lessons import sample_records
+    from mentra.training.scaffolds import load_public_lesson
+    from mentra.data.foundations import Row,digest
+    rows=(Row('SAME A A=','1'),Row('SAME A B=','0'),Row('SAME A C=','0'))
+    sampled=sample_records(rows,random.Random(4),24,True)
+    assert sum(r.answer=='1' for r in sampled)==12
+    assert len(sampled)==24
+    with pytest.raises(ValueError,match='even'):
+        sample_records(rows,random.Random(4),3,True)
+    file=tmp_path/'symbol-reproduction.jsonl'
+    file.write_text(''.join(json.dumps(dict(prompt=r.prompt,answer=r.answer))+'\n' for r in rows))
+    lesson=load_public_lesson(tmp_path,'symbol',{'symbol/reproduction':digest(rows)})
+    assert lesson.train==lesson.validation==rows
+    assert not lesson.exam
+    with pytest.raises(ValueError,match='hash'):
+        load_public_lesson(tmp_path,'symbol',{'symbol/reproduction':'wrong'})

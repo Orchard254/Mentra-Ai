@@ -90,3 +90,10 @@ def test_foundation_decoding_requires_exact_answer_and_stop():
     score = {'accuracy': .96, 'per_answer': {'0': {'correct': 100, 'total': 100},
                                           '1': {'correct': 92, 'total': 100}}}
     assert not qualifies('same', score)
+
+
+def test_scaffold_binary_gate_rejects_hidden_minority_class_failure():
+    from mentra.evaluation.operations import qualifies
+    score={'accuracy':.96,'per_answer':{'1':{'correct':9,'total':10},'0':{'correct':87,'total':90}}}
+    for stage in ('symbol','position1','position2','position3','combine','same'):
+        assert not qualifies(stage,score)

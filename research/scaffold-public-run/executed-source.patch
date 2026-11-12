@@ -1,0 +1,11 @@
+--- a/src/mentra/training/scaffolds.py
++++ b/src/mentra/training/scaffolds.py
+@@ -110,7 +110,7 @@
+     control=model_from_checkpoint(load_checkpoint(origin_path),torch.device('cpu'))
+     scratch=type(control)(control.cfg)
+     scratch_baseline=score_operations(scratch,lessons[-1].validation)
+-    _opt,control_training,_=fit_lesson(control,lessons[-1],list(make_lessons()[:3]),
++    opt,control_training,_=fit_lesson(control,lessons[-1],list(make_lessons()[:3]),
+         max_steps=used,seed=64,progress_path=root/'control-progress.json',balanced_answers=True)
+     control_score=score_operations(control,lessons[-1].validation)
+     if file_sha256(origin_path)!=origin_hash:

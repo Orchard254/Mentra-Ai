@@ -1,0 +1,568 @@
+{
+  "protocol": {
+    "mode": "public_diagnostic_no_confirmation_or_promotion",
+    "seed": 64,
+    "stage_cap": 1000,
+    "stage_order": [
+      "symbol",
+      "position1",
+      "position2",
+      "position3",
+      "combine",
+      "same"
+    ],
+    "balanced_binary_new_and_replay": true,
+    "batch_size": 32,
+    "replay_slots": 8,
+    "learning_rate": 0.001,
+    "optimizer_reset_per_stage": true,
+    "parent_sha256": "944afd15fb97179c9617efbc4b6af5c3d1641969adfff43f902211a169d3732c",
+    "source_sha256": {
+      "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "cli.py": "a8e5fb814d3d35f6557a583a44dfc62e8abd0bdb10ac084e8d6847a29ab5e261",
+      "evaluation/metrics.py": "45eb1f00b39bdfc69b9261bda90805919b57c5264a32f2b6540eaa5c4c2702d2",
+      "evaluation/__init__.py": "4eb16782a592f96c94bf27259dc358d5f1b3565de5937395e8cca19ce0f5bf63",
+      "evaluation/operations.py": "5082d7df4e1692eb9137bef761d8bb68ab02b21c2373a21c18f6a07401c721d7",
+      "modeling/__init__.py": "d6d3e434475945ebdacb8905db9ba8654ec2ecca23d150f38a1bdf98e9af151e",
+      "modeling/transformer.py": "64bac9eab0edd8e9dcb6005a4b57667a7e685d96bd4fdd8398e87b0e24553410",
+      "data/__init__.py": "6ab32aa7d4d3cf1a01b9de826665bfbce94c0d8e1f2833d93111b66ed8ab4e3c",
+      "data/corpus.py": "cd143e05d09860ee58c1524f7a4fcad4d4e4bb67598f75f185c412014f9adb65",
+      "data/foundations.py": "544127e2fe6248619cddf99eae9554dc322a5c4f21886182239ce340430ddb8c",
+      "infrastructure/__init__.py": "dce213f98184ec5b280f8ccd00ce051c549faaa01da1c404bdc296d043395cfc",
+      "infrastructure/doctor.py": "3ad4356da5f554f97096ccf713483a876d36271a152f07cdf6669d61b3551415",
+      "interfaces/__init__.py": "1320f9d7ed3f8803ede97177ae3dcf924b2bc05ab8c2b63406d6ede738235698",
+      "interfaces/cli.py": "cd790a6bd529e904142aa24359c9a38dbd7217c58de07cb3e06d6823e5bb932c",
+      "artifacts/__init__.py": "05bf4b938699f27c617b3d1701e28e8790f21ad8cac400a4700a413d362d19d5",
+      "artifacts/checkpoints.py": "71083a987e9e1b4078d564f8d432a648619d1fc188adda53733c8517aeb46cae",
+      "tokenization/__init__.py": "8ae76e986e40468aaab9340efb86f71afe4b57577081d5d52bc0742fcbeedddf",
+      "tokenization/byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
+      "training/__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
+      "training/lessons.py": "e2273796ce14729e67b1046105f703e1a31497037767b54dded277a44db75a2c",
+      "training/scaffolds.py": "7dfd9c0fdeae9d3a30399bbb16d3526bbfa3a5b9c852a02a72cd6b0342d39339",
+      "training/trainer.py": "94e8e33504898c9bb4a1830b2c7fce935b40c2fcb7a6b057d4f96f236157f3c3",
+      "inference/__init__.py": "ceddf3c0702f766c5754c728bf83880b723e3315394c63debe38c2ad9a0f3b05",
+      "inference/generate.py": "12b82e86761ee89690c2d4b5aa38cb3ae117db27415d70c62390bf44f00bcd8e"
+    }
+  },
+  "results": [
+    {
+      "lesson": "symbol",
+      "public_validation_pass": true,
+      "validation": {
+        "correct": 246,
+        "total": 256,
+        "accuracy": 0.9609375,
+        "per_answer": {
+          "1": {
+            "correct": 16,
+            "total": 16
+          },
+          "0": {
+            "correct": 230,
+            "total": 240
+          }
+        },
+        "failures": [
+          {
+            "prompt": "SAME A M=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME G D=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME G H=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME H D=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME H I=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME L C=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME L E=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME M A=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME P G=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "SAME P J=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          }
+        ]
+      },
+      "retention": {
+        "engine": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_symbol": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_sequence": {
+          "correct": 122,
+          "total": 128,
+          "accuracy": 0.953125,
+          "failures": [
+            {
+              "prompt": "COPY GEK=",
+              "expected": "GEK",
+              "actual": "0",
+              "terminated": true
+            },
+            {
+              "prompt": "COPY JLK=",
+              "expected": "JLK",
+              "actual": "NLK",
+              "terminated": true
+            },
+            {
+              "prompt": "COPY JBK=",
+              "expected": "JBK",
+              "actual": "NBK",
+              "terminated": true
+            },
+            {
+              "prompt": "COPY JBI=",
+              "expected": "JBI",
+              "actual": "0",
+              "terminated": true
+            },
+            {
+              "prompt": "COPY JH=",
+              "expected": "JH",
+              "actual": "JHHA",
+              "terminated": true
+            },
+            {
+              "prompt": "COPY BC=",
+              "expected": "BC",
+              "actual": "BCCA",
+              "terminated": true
+            }
+          ]
+        }
+      },
+      "training": {
+        "initial_weights_sha256": "4465193e5fc50e2204fbf92ea624a7a4dfa6b3e3af16726cd960c5b8c209a487",
+        "final_weights_sha256": "9d9e55509b590cc317771f485595f656d68e9f3e439d3aee62f1e7ae6160e72f",
+        "changed_parameter_tensors": 28,
+        "optimizer_steps_executed": 300,
+        "selected_step": 300,
+        "selected_training_loss": 0.04910994693636894,
+        "selected_validation_loss": 0.07415445148944855,
+        "new_example_presentations": 7200,
+        "replay_example_presentations": 2400,
+        "answer_tokens_trained": 20859,
+        "seconds": 2.691
+      },
+      "candidate_sha256": "c07bacc3a2b215f6b236d297d561f80a4d29b76dfcc4a39316f73e897f66209c",
+      "parent_sha256": "944afd15fb97179c9617efbc4b6af5c3d1641969adfff43f902211a169d3732c"
+    },
+    {
+      "lesson": "position1",
+      "public_validation_pass": true,
+      "validation": {
+        "correct": 126,
+        "total": 128,
+        "accuracy": 0.984375,
+        "per_answer": {
+          "0": {
+            "correct": 62,
+            "total": 64
+          },
+          "1": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "POS1 IJB EJB=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 KHB JHB=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          }
+        ]
+      },
+      "retention": {
+        "engine": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_symbol": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_sequence": {
+          "correct": 127,
+          "total": 128,
+          "accuracy": 0.9921875,
+          "failures": [
+            {
+              "prompt": "COPY JH=",
+              "expected": "JH",
+              "actual": "JHH",
+              "terminated": true
+            }
+          ]
+        },
+        "symbol": {
+          "correct": 248,
+          "total": 256,
+          "accuracy": 0.96875,
+          "per_answer": {
+            "1": {
+              "correct": 16,
+              "total": 16
+            },
+            "0": {
+              "correct": 232,
+              "total": 240
+            }
+          },
+          "failures": [
+            {
+              "prompt": "SAME E N=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME F N=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME H I=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME I H=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME J K=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME K J=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME O H=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME O I=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            }
+          ]
+        }
+      },
+      "training": {
+        "initial_weights_sha256": "9d9e55509b590cc317771f485595f656d68e9f3e439d3aee62f1e7ae6160e72f",
+        "final_weights_sha256": "783795bfbdab8fb581d2ac7ebb7614d02806aaca0eefeaf2c4c7f85b894419a9",
+        "changed_parameter_tensors": 28,
+        "optimizer_steps_executed": 800,
+        "selected_step": 800,
+        "selected_training_loss": 0.0013442609924823046,
+        "selected_validation_loss": 0.04544869065284729,
+        "new_example_presentations": 19200,
+        "replay_example_presentations": 6400,
+        "answer_tokens_trained": 54354,
+        "seconds": 8.336
+      },
+      "candidate_sha256": "8ebc165859f560287864edac2f9d348e80b9956caeec02c5b49b44c4704ef273",
+      "parent_sha256": "c07bacc3a2b215f6b236d297d561f80a4d29b76dfcc4a39316f73e897f66209c"
+    },
+    {
+      "lesson": "position2",
+      "public_validation_pass": false,
+      "validation": {
+        "correct": 127,
+        "total": 128,
+        "accuracy": 0.9921875,
+        "per_answer": {
+          "1": {
+            "correct": 64,
+            "total": 64
+          },
+          "0": {
+            "correct": 63,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "POS2 EAO EFO=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          }
+        ]
+      },
+      "retention": {
+        "engine": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_symbol": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1.0,
+          "failures": []
+        },
+        "copy_sequence": {
+          "correct": 127,
+          "total": 128,
+          "accuracy": 0.9921875,
+          "failures": [
+            {
+              "prompt": "COPY IO=",
+              "expected": "IO",
+              "actual": "IA",
+              "terminated": true
+            }
+          ]
+        },
+        "symbol": {
+          "correct": 237,
+          "total": 256,
+          "accuracy": 0.92578125,
+          "per_answer": {
+            "1": {
+              "correct": 16,
+              "total": 16
+            },
+            "0": {
+              "correct": 221,
+              "total": 240
+            }
+          },
+          "failures": [
+            {
+              "prompt": "SAME A E=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME A M=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME B C=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME B K=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME B L=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME C M=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME E M=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME F A=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME H D=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME I A=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME I F=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "SAME K L=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            }
+          ]
+        },
+        "position1": {
+          "correct": 120,
+          "total": 128,
+          "accuracy": 0.9375,
+          "per_answer": {
+            "0": {
+              "correct": 57,
+              "total": 64
+            },
+            "1": {
+              "correct": 63,
+              "total": 64
+            }
+          },
+          "failures": [
+            {
+              "prompt": "POS1 PMN PMN=",
+              "expected": "1",
+              "actual": "0",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 DNF HNF=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 IMD NMD=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 IAH FAH=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 MAJ KAJ=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 OCE FCE=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 GPC JPC=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            },
+            {
+              "prompt": "POS1 GCB JCB=",
+              "expected": "0",
+              "actual": "1",
+              "terminated": true
+            }
+          ]
+        }
+      },
+      "training": {
+        "initial_weights_sha256": "783795bfbdab8fb581d2ac7ebb7614d02806aaca0eefeaf2c4c7f85b894419a9",
+        "final_weights_sha256": "0db6c66af2eabdb5bd7c2b50ceb0ad4f9231b7938010e84c12dbd27f49f95fe1",
+        "changed_parameter_tensors": 28,
+        "optimizer_steps_executed": 1000,
+        "selected_step": 1000,
+        "selected_training_loss": 0.0005541321006603539,
+        "selected_validation_loss": 0.03004671446979046,
+        "new_example_presentations": 24000,
+        "replay_example_presentations": 8000,
+        "answer_tokens_trained": 67064,
+        "seconds": 9.378
+      },
+      "candidate_sha256": "0487188acbd2419b64f3a71c5166dba01bc942f9b6e53ae740bfb236d776b94b",
+      "parent_sha256": "8ebc165859f560287864edac2f9d348e80b9956caeec02c5b49b44c4704ef273"
+    }
+  ],
+  "confirmation_opened": false,
+  "status": "public_gate_failed"
+}

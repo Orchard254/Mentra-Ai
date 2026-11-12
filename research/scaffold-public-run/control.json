@@ -1,0 +1,224 @@
+{
+  "kind": "same_copy_parent_direct_teaching_control",
+  "cap_matches_scaffold_executed_steps": 2100,
+  "training": {
+    "initial_weights_sha256": "4465193e5fc50e2204fbf92ea624a7a4dfa6b3e3af16726cd960c5b8c209a487",
+    "final_weights_sha256": "3f3b935688f91616751c6d41201508ef5ed6731dc07465ac478facb71439b09c",
+    "changed_parameter_tensors": 28,
+    "optimizer_steps_executed": 2100,
+    "selected_step": 1700,
+    "selected_training_loss": 0.003937958739697933,
+    "selected_validation_loss": 0.4666929244995117,
+    "new_example_presentations": 50400,
+    "replay_example_presentations": 16800,
+    "answer_tokens_trained": 145396,
+    "seconds": 19.026
+  },
+  "validation": {
+    "correct": 107,
+    "total": 128,
+    "accuracy": 0.8359375,
+    "per_answer": {
+      "0": {
+        "correct": 53,
+        "total": 64
+      },
+      "1": {
+        "correct": 54,
+        "total": 64
+      }
+    },
+    "failures": [
+      {
+        "prompt": "SAME HGG MGG=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME PEC PMC=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME LFC LFC=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME PMN PMN=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME JIL MIL=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME FAO FAO=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME INH ING=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME PMK PMK=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME AON AON=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME KAF KAF=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME EFO EFO=",
+        "expected": "1",
+        "actual": "0",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME PLF DLF=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      }
+    ]
+  },
+  "untrained_validation_baseline": {
+    "correct": 0,
+    "total": 128,
+    "accuracy": 0.0,
+    "per_answer": {
+      "0": {
+        "correct": 0,
+        "total": 64
+      },
+      "1": {
+        "correct": 0,
+        "total": 64
+      }
+    },
+    "failures": [
+      {
+        "prompt": "SAME HGG MGG=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME KAF EAF=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME JHB JHB=",
+        "expected": "1",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME PEC PMC=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME PGB PFB=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME NEA KEA=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME MIL JIL=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME FKG FKG=",
+        "expected": "1",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME NEH NEH=",
+        "expected": "1",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME DOA DOA=",
+        "expected": "1",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME PMK PMC=",
+        "expected": "0",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      },
+      {
+        "prompt": "SAME IAH IAH=",
+        "expected": "1",
+        "actual": "=\ufffd\ufffd\ufffd\ufffd",
+        "terminated": false
+      }
+    ]
+  },
+  "retention": {
+    "engine": {
+      "correct": 3,
+      "total": 3,
+      "accuracy": 1.0,
+      "failures": []
+    },
+    "copy_symbol": {
+      "correct": 16,
+      "total": 16,
+      "accuracy": 1.0,
+      "failures": []
+    },
+    "copy_sequence": {
+      "correct": 127,
+      "total": 128,
+      "accuracy": 0.9921875,
+      "failures": [
+        {
+          "prompt": "COPY NDL=",
+          "expected": "NDL",
+          "actual": "NFL",
+          "terminated": true
+        }
+      ]
+    }
+  },
+  "confirmation_opened": false,
+  "limit": "one seed, public diagnostics; no efficiency conclusion"
+}

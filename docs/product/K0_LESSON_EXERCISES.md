@@ -42,9 +42,12 @@ The records are **illustrative starter data**, not sufficient by themselves to c
 - **Independence:** the agent writing the teaching curriculum must not inspect, tune to, or reveal sealed exam answers. Independent reviewer checks count, data split, source/checkpoint hashes, output transcripts and per-family scores. New protected attempts need a preregistered protocol; do not adapt repeatedly to the same sealed test.
 - **Negative controls:** untrained model should not unexpectedly pass; answer-echo, a constant-response model, memorized examples and deliberately corrupted model outputs must not pass; cross-split duplicate insertion and grader normalization errors must cause failures.
 
-## Readiness gap before a score can be claimed
+## Implementation status and remaining graduation gates
 
-The maintained `src/mentra/evaluation/metrics.py` currently reports **next-byte loss and accuracy**, not exercise-answer correctness. The maintained `src/mentra/training/trainer.py` resumes only the *same corpus*, not a new lesson. Before K0 training as an Academy experiment, agent PR(s) must implement (a) correct lesson-episode data loading/rendering with train/diagnostic/validation boundaries, (b) deterministic answer-only inference and independently computed exact exercises, (c) a protected sealed test mechanism under an authorized runner, (d) trained checkpoint plus reproducible test evidence. The existing G00 agent/branch protection controls remain a separate safety gate; unavailable GitHub Actions credit is not a passing run.
+**Candidate implementation (feature PR; pending independently executed tests and review):** the Academy loader parses typed public exercises and checks explicit split/schema/duplicate boundaries; \`mentra academy-train\` trains the native K0 student from scratch on **answer-only** labels and saves an **unaccepted** candidate; \`mentra academy-evaluate\` uses deterministic greedy newline-terminated inference and exact correct/total counts by skill family on public diagnostic/validation questions. Ordinary \`mentra train\` and exact-data \`--resume-from\` remain unchanged. This is **not** evidence of successfully trained knowledge.
+
+**Still missing:** independently witnessed local run with actual model performance and full commands/source SHA; verified teaching coverage and fair baseline controls; *separately held sealed K0 examination* and immutable accepted checkpoint promotion gate; verified K1 new-lesson continuation on that accepted K0 state, K0 retention and rollback policy. Neither public development accuracy nor lower teacher-forced response loss is a graduation result. G00 agent execution and main protection requirements remain open; exhausted GitHub Actions credits are not test success.
+ 
 
 ## Later K1 transfer and retention
 

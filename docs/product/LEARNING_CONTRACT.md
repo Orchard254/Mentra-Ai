@@ -37,6 +37,26 @@ It is normal to use PyTorch, backpropagation, continued pretraining, fine-tuning
 
 These examples **define tests to build**, not evidence that Mentra knows letters, can write, or sees/understands real objects. A UTF-8 byte tokenizer already encodes letters; actual learned responses require measured neural weight changes and held-out behavior. True spoken phonics, handwriting and visual grounding require their own real audio/vision capabilities and data; written symbols/ASCII diagrams alone are not perception.
 
+## Instruction method: worked examples → guided practice → independent transfer
+
+**Owner-confirmed pedagogy (2026-11-12):** early writing was taught with a visible worked example followed by practice assignments; mastered symbol knowledge was then used to learn words. Explicit grammatical structure, missing-word exercises and later independent sentence/paragraph writing provide a progression with **fading assistance**. Difficult concepts benefited from logically ordered solutions or a different explanation when the initial example failed. Combining previously learned ideas to solve genuinely unfamiliar problems is the central goal.
+
+All lesson authors and teaching agents MUST implement:
+1. **Show/model:** provide a small, independently verified set of clear worked examples and the rule they illustrate. Translation into another language is not required.
+2. **Guided practice:** partial solutions (missing letters/words, sentence frames, worked steps), with help gradually removed as competence increases.
+3. **Independent practice:** unfamiliar tasks without displayed solutions or merely copied prompts. Verify answers independently and train the same native student on correct targets.
+4. **Diagnostic feedback:** distinguish symbol errors, compositional errors, missing prerequisite relationships, grammatical errors and format errors. When stuck, provide **an alternative well-structured explanation or example** rather than endless near-duplicates or leaked exam answers.
+5. **Promotion:** give unseen competence exams without hints and measure previous-skill retention. **Do not continue drilling a consistently mastered prerequisite in isolation**; reuse it naturally in later tasks, perform light periodic independent diagnostics, and reteach only on credible regression. No claim of perfectly permanent retention.
+6. **Transfer:** require the student to recombine known relationships to solve *new* situations, distinguishing ability from memorized answers.
+
+**Example:** letter/case worked examples → fill missing letters → independent letter manipulation → syllable blending → fill missing sentence words → noun/verb/adjective patterns and relational structure → supported sentence frames → original sentence → coherent paragraph using supplied fictional facts. Explicit grammar terminology may be useful but is not the only way to acquire language.
+
+**Feedback and learning algorithms:** supervised learning uses independently verified correct targets and differentiable prediction loss. Reinforcement learning optimizes behavior against a reward signal; oral correction, writing practice or mathematical error penalties do **not** automatically imply reinforcement learning. No coercion, corporal punishment or anthropomorphic suffering analogies belong in the AI design. Reward-based training is optional, with explicit verifiable objectives and measured risk.
+
+**Data ownership:** agents own lesson dataset design/generation, examples, independent answer verifiers and strict train/diagnostic/validation/sealed-exam separation. Other LLMs may help propose educational material only when independently checked. An external teacher never substitutes for the student at inference, supplies unverified truths, or incurs paid API usage without owner approval.
+
+**Human-like forgetting insight:** regression is expected to be possible, but the learner must detect *material* forgetting and protect accepted checkpoint lineages. Track both old-skill performance and **time/examples to relearn** a weakened skill compared with its initial acquisition. Prefer natural reuse and targeted correction to unnecessary exhaustive rehearsal.
+
 ## Dataset design: two independent separations
 
 - **Teaching progression:** divide licensed or agent-authored educational examples into competency-specific lessons with prerequisites, controlled difficulty, corrective exercises and versioned provenance. A lesson may mix a small amount of earlier material only if openly declared.

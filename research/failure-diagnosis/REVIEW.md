@@ -50,6 +50,27 @@ the loss history of these archived runs no longer exists, so the readiness
 verdict's loss check is recorded as **unverifiable**
 (`fully_verified: false`) rather than as a failure.
 
+**The retrospective checks use measured facts only.** The readiness verdict is
+computed from the *real* termination count of every scored split, and the
+taught answers are re-keyed by a verifier that recomputes the answer from the
+prompt alone, never from the stored key. Across all nine checkpoints the
+recomputed key matched the stored key on every row (0 mismatches, 0
+unverifiable rows), and every scored split terminated all of its answers. A
+key that could not be recomputed would be reported as unverified and would
+withhold the learned-mapping claim.
+
+**The prior-skill inventory is declared, not assumed.** Every archived
+checkpoint records `officially_accepted: false`: the archive contains no
+promoted student. The inventory the classifier checks is therefore the set of
+skills the **measured parent checkpoint** had mastered, and it is labelled as a
+mastery inventory, not an acceptance inventory. Skills the parent never
+mastered are reported separately as historical - they get no retention record
+and can never be reported as forgotten. The instrument also reports when a
+historical skill was mastered earlier in the lineage and lost *before* the
+attempt under examination: `combine` and `same` were mastered at the lineage
+root and were already lost when the position2 remediation began, which is why
+they are historical there and a forgetting cause in the position1 remediation.
+
 ## Answer 1: training never failed
 
 **0 of 47 recorded attempts** failed because the optimizer did not move the
@@ -173,7 +194,38 @@ examination** (preregistered in [`agents/tasks/FAILURE_DIAGNOSIS.md`](../../agen
 items per category; retention measured on *every* previously accepted skill
 with never-learned skills reported separately; every previously accepted skill
 included in the next lesson's replay quota; the reported score from a withheld
-examination only; and no gate may demand a skill that no lesson ever taught.
+examination only; no gate may demand a skill that no lesson ever taught; and
+every retention check must declare the prior-skill inventory it is covering,
+so that a missing, duplicated or unmarked record can never be read as a pass.
+
+## Follow-up repair (Issue #77)
+
+An independent follow-up review of PR #76 found two latent fail-open risks in
+these reusable classifiers. Both are now closed, and the instruments were
+re-executed; the historical findings above did not change.
+
+1. **An omitted retention inventory could be read as a pass.** The classifier
+   now *requires* the caller to declare the prior-skill inventory - as skill
+   names or as an explicit count, where `0` is an explicit first-skill case.
+   The retention records must cover that inventory exactly: a missing row, a
+   duplicated row, a row for a skill outside the inventory, or a row that does
+   not state whether the parent had mastered the skill all make the attempt
+   `retention_not_measured` instead of `passed`. Never-mastered skills are
+   reported in a separate historical list and are never given an invented
+   retention record.
+2. **Retrospective readiness checks used synthetic observations.** The
+   instrument now forwards the *measured* termination count of every scored
+   split instead of assuming every answer terminated, and it recomputes the
+   taught answer key from the prompt with an independent verifier instead of
+   re-sending the stored score as the oracle. A key that cannot be recomputed
+   is reported as unverified, and an unverified key withholds the
+   learned-mapping claim (`fully_verified: false`).
+
+Negative regression tests cover both: a missing inventory, a duplicated row, a
+missing row, a row for a skill outside the inventory, a row without a mastery
+statement, deliberately unterminated but otherwise correct answers, a
+mismatched teaching answer and oracle, and an unverifiable answer key. In
+every case a false pass is impossible.
 
 ## Honest limits
 

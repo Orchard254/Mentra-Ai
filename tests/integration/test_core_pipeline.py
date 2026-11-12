@@ -240,14 +240,84 @@ class FailureDiagnosisInstrumentTests(unittest.TestCase):
         from mentra.evaluation.diagnosis import classify_failure
         good = {'accuracy': 1.0, 'qualifies': True, 'failing_metrics': {}}
         hard = {'accuracy': .94, 'qualifies': False, 'failing_metrics': {'cohort:3:last': .9375}}
-        memorised = classify_failure(training_worked=True, taught=good, held_out=hard)
+        memorised = classify_failure(training_worked=True, taught=good, held_out=hard,
+                                     accepted_skills=[])
         self.assertEqual(memorised['state'], 'memorized_without_generalization')
         forgotten = classify_failure(training_worked=True, taught=good, held_out=good,
+                                     accepted_skills=['same'],
                                      retention_drops=({'skill': 'same', 'before': .99,
                                                        'after': .83, 'established': True},))
         self.assertEqual(forgotten['state'], 'forgetting')
-        failed = classify_failure(training_worked=False, taught=good, held_out=good)
+        failed = classify_failure(training_worked=False, taught=good, held_out=good,
+                                  accepted_skills=[])
         self.assertEqual(failed['state'], 'failed_training')
+        # Issue #77: without a declared inventory the attempt is never a pass.
+        undeclared = classify_failure(training_worked=True, taught=good, held_out=good)
+        self.assertNotEqual(undeclared['state'], 'passed')
+        self.assertEqual(undeclared['state'], 'retention_not_measured')
+
+    def test_instrument_recomputes_the_answer_key_and_forwards_termination(self):
+        """Issue #77: the retrospective readiness check uses measured facts."""
+        import importlib.util
+        from pathlib import Path
+        from mentra.data.foundations import Row
+        script = (Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis'
+                  / 'instrument_checkpoints.py')
+        spec = importlib.util.spec_from_file_location('instrument_checkpoints', script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        # The oracle is recomputed from the prompt, never read from the key.
+        self.assertEqual(module.independent_answer('SAME EKH EKH='), '1')
+        self.assertEqual(module.independent_answer('SAME EKH OKH='), '0')
+        self.assertEqual(module.independent_answer('POS1 FDB FDE='), '1')
+        self.assertEqual(module.independent_answer('ALL 0 1 0='), '0')
+        self.assertEqual(module.independent_answer('COPY AB='), 'AB')
+        self.assertIsNone(module.independent_answer('MYSTERY 1='))
+        # A stored key that disagrees with the recomputed one is reported.
+        rows = (Row('SAME EKH EKH=', '1'), Row('SAME EKH OKH=', '1'))
+        verified, mismatches, unverified = module.oracle_rows(rows)
+        self.assertEqual(len(verified), 2)
+        self.assertEqual(len(mismatches), 1)
+        self.assertEqual(mismatches[0]['recomputed'], '0')
+        self.assertEqual(unverified, 0)
+        # A prompt the verifiers cannot handle is unverified, never guessed.
+        unknown, no_mismatch, unverified = module.oracle_rows((Row('MYSTERY 1=', '7'),))
+        self.assertEqual(unknown, ())
+        self.assertEqual(no_mismatch, [])
+        self.assertEqual(unverified, 1)
+
+    def test_instrument_evidence_records_real_termination_and_verified_oracles(self):
+        """The committed instrument evidence must contain measured, not assumed, facts."""
+        import json
+        from pathlib import Path
+        evidence = Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis' \
+            / 'instrument.json'
+        report = json.loads(evidence.read_text(encoding='utf-8'))
+        self.assertTrue(report['results'])
+        for record in report['results']:
+            self.assertIn('terminated', record['taught'])
+            self.assertIn('terminated', record['held_out'])
+            self.assertEqual(record['taught']['terminated'], record['taught']['total'])
+            self.assertEqual(record['held_out']['terminated'], record['held_out']['total'])
+            self.assertTrue(record['taught_oracle']['independently_verified'])
+            self.assertEqual(record['taught_oracle']['key_mismatches'], [])
+            self.assertEqual(record['taught_oracle']['unverified_rows'], 0)
+            # No archived checkpoint was ever promoted.
+            self.assertFalse(record['officially_accepted'])
+            verdict = record['diagnosis']
+            self.assertIn(verdict['state'], {'passed', 'forgetting',
+                                             'memorized_without_generalization',
+                                             'retention_not_measured', 'failed_training',
+                                             'teaching_not_reproduced'})
+            if verdict['accepted_skill_inventory']['skills'] is not None:
+                names = verdict['accepted_skill_inventory']['skills']
+                recorded = sorted(row['skill'] for row in verdict['retention_rows'])
+                self.assertEqual(names, recorded)
+            readiness = record.get('readiness_verdict')
+            if readiness is not None:
+                # The archived runs have no loss history, so no verdict may be
+                # reported as fully verified.
+                self.assertFalse(readiness['fully_verified'])
 
 
 if __name__ == '__main__':

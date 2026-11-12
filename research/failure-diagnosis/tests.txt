@@ -1,10 +1,10 @@
-# Verification transcript for the failure-diagnosis change.
+# Verification transcript for the failure-diagnosis change (Issue #77 repair).
 # Environment: Windows 11, CPython 3.14.7, torch 2.15.0+cpu (CPU only).
 # GitHub-hosted CI is unavailable (exhausted Actions credit); these are the
 # trusted local agent-runner results, with the exit code of every command.
 # Source tree: branch research/failure-diagnosis; the authoritative fingerprint of the tested
 # product source is the committed source hashes in this commit.
-# git HEAD of the parent commit when this transcript was produced: dadd7428bf03491e4a8d72d74d21c959490d9a24
+# git HEAD of the parent commit when this transcript was produced: bc3462054620251dc248c258234444cb0c960db4
 # (the transcript is committed by the next commit, which contains the
 #  source change it tested; the tested product source is that commit.)
 
@@ -13,7 +13,7 @@ exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  86 passed, 3408 warnings in 16.16s
+  92 passed, 3612 warnings in 16.04s
 
 $ python -m pytest -q tests/architecture
 exit code: 0
@@ -27,14 +27,14 @@ exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  55 passed, 2135 warnings in 9.14s
+  59 passed, 2283 warnings in 9.19s
 
 $ python -m pytest -q tests/integration
 exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  17 passed, 1 warning in 11.96s
+  19 passed, 1 warning in 10.44s
 
 $ mentra doctor
 exit code: 0
@@ -52,10 +52,10 @@ exit code: 0
 
 $ python research/failure-diagnosis/instrument_checkpoints.py
 exit code: 0
-  {"checkpoint": "routing_v4_seed80", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "regressed": []}
-  {"checkpoint": "routing_v4_seed81", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "regressed": []}
-  {"checkpoint": "routing_v4_seed82", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 0.9759036144578314, "held_out_qualifies": true, "archived_pass": false, "regressed": []}
-  {"checkpoint": "routing_v4_seed87", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "regressed": []}
+  {"checkpoint": "routing_v4_seed80", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed81", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed82", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 0.9759036144578314, "held_out_qualifies": true, "archived_pass": false, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
+  {"checkpoint": "routing_v4_seed87", "lesson": "routing", "state": "passed", "readiness": "learned_mapping", "taught": 1.0, "held_out": 1.0, "held_out_qualifies": true, "archived_pass": true, "inventory": ["combine", "copy_sequence", "copy_symbol", "engine", "same", "symbol"], "regressed": []}
 
 $ python research/failure-diagnosis/hard_category_scale.py
 exit code: 0

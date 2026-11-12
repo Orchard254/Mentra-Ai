@@ -64,6 +64,23 @@ The decision rules live in `src/mentra/evaluation/diagnosis.py`
 `memorized_without_generalization`, `forgetting`, `retention_not_measured`
 and `passed`, with a missing measurement never a pass.
 
+**Fail-closed retention inventory (Issue #77 repair).** The caller must
+declare the prior-skill inventory it is responsible for, either as skill names
+or as an explicit count (`0` is an explicit first-skill case). An omitted
+inventory is never read as "there were none". The retention records must
+cover that inventory exactly: a missing row, a duplicated row, a row for a
+skill outside the inventory, or a row that does not state whether the parent
+had mastered the skill all yield `retention_not_measured`, never `passed`.
+Skills that were measured but never accepted are reported in a separate
+historical list, receive no invented retention record, and can never be
+reported as forgotten.
+
+**Measured retrospective checks (Issue #77 repair).** The readiness verdict
+receives the *measured* termination count of every scored split and an answer
+key recomputed from the prompt by an independent verifier, never the stored
+key. A key that cannot be recomputed is reported as unverified and withholds
+the learned-mapping claim.
+
 **Declared gate difference:** the instrument applies the project's 0.95
 per-metric qualification; the archived routing gate additionally required
 1.0000 on its 16-row context and cohort metrics. The instrument's verdict is
@@ -143,8 +160,15 @@ preregistration and evidence):
 
 - `classify_failure` names each cause, refuses a missing measurement, and
   never reports forgetting for a skill the parent never mastered.
+- Negative regression tests (Issue #77): a missing accepted-skill inventory, a
+  duplicated retention row, a missing retention row, a row for a skill outside
+  the inventory, a row without a mastery statement, deliberately unterminated
+  but otherwise correct answers, a mismatched teaching answer and oracle, and
+  an unverifiable answer key. No false pass is possible in any of them.
 - The fresh hard-category set contains no committed prompt and every label
   matches the oracle (integration test).
+- The committed instrument evidence records the measured termination count of
+  every split and an independently recomputed answer key (integration test).
 - The full suite, `mentra doctor` and the build.
 
 ## Evidence required

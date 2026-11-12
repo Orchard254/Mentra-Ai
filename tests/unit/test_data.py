@@ -92,3 +92,24 @@ def test_foundation_splits_have_disjoint_comparison_operands_and_verified_labels
     assert not operands[0] & operands[1]
     assert not operands[0] & operands[2]
     assert not operands[1] & operands[2]
+
+
+def test_comparison_repair_is_stratified_and_disjoint():
+    from mentra.data.foundations import make_comparison_repair
+    lesson = make_comparison_repair()
+    operand_sets=[]
+    for split in (lesson.train,lesson.validation,lesson.exam):
+        counts={};operands=set()
+        for r in split:
+            a,b=r.prompt[:-1].split()[1:];operands.update((a,b))
+            assert len(a)==len(b)==3
+            changed=tuple(i for i in range(3) if a[i]!=b[i])
+            counts[changed]=counts.get(changed,0)+1
+            assert r.answer==str(int(not changed))
+        assert counts[()]==len(split)//2
+        for changed in ((0,),(1,),(2,),(0,1,2)):
+            assert counts[changed]==len(split)//8
+        operand_sets.append(operands)
+    assert not operand_sets[0]&operand_sets[1]
+    assert not operand_sets[0]&operand_sets[2]
+    assert not operand_sets[1]&operand_sets[2]

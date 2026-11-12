@@ -24,6 +24,10 @@ def parser() -> argparse.ArgumentParser:
     f = sub.add_parser("foundation-train", help="bounded procedural foundation lessons on CPU")
     f.add_argument("--output-dir", type=Path, required=True)
     f.add_argument("--max-steps", type=int, default=1200)
+    repair = sub.add_parser("foundation-repair", help="bounded comparison repair from copying weights")
+    repair.add_argument("--parent", type=Path, required=True)
+    repair.add_argument("--output-dir", type=Path, required=True)
+    repair.add_argument("--max-steps", type=int, default=1200)
     t = sub.add_parser("train", help="train original student weights from scratch or resume")
     t.add_argument("--train-file", type=Path, required=True)
     t.add_argument("--val-file", type=Path, required=True)
@@ -81,6 +85,9 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "foundation-train":
         from ..training.lessons import run_foundations
         run_foundations(args.output_dir, args.max_steps)
+    elif args.cmd == "foundation-repair":
+        from ..training.lessons import repair_comparison
+        repair_comparison(args.parent, args.output_dir, args.max_steps)
     elif args.cmd == "doctor":
         print(json.dumps(run_doctor(), indent=2, default=str))
     elif args.cmd == "train":

@@ -8,3 +8,7 @@
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
 
 **Owner's contract:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Future `continual.py` must use same-student checkpoint lineage and recorded before/after old-skill exams; stop promotion on unacceptable forgetting, preserve previous accepted weights and use any replay/adapters only with explicit accounting and evaluation. The no-old-labeled-rehearsal standard is a stronger G05 claim, not a ban on all engineering repair strategies.
+
+**Required responsibility:** retain previously mastered skills during successive lessons, measure interference, reuse earlier knowledge and prevent promotion after unacceptable regression. A separate frozen skill model is a baseline, not automatically integrated continual learning. Reserved; not yet implemented.
+
+**Binding policy:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Do not claim this behavior is implemented until neural integration tests demonstrate it.

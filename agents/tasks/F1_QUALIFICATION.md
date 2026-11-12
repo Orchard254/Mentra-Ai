@@ -113,6 +113,57 @@ Effect on the gate: the examination items, labels, thresholds, selection
 split and pass rule are untouched; only the control's scope changed, from an
 unsatisfiable per-category bar to the F0 constant-label bar.
 
+5. **Amendment, 2026-11-12 (owner review of PR #79 - before merge, after the
+   second run was reproduced).** The review found three fail-open defects in
+   the qualification machinery, not in the measured performance:
+   - the final `qualified` predicate ignored the control arms;
+   - `category_gate` allowed a category without its comparator to pass;
+   - the saved checkpoint recorded `best_val_loss=0.0` instead of the measured
+     selected validation loss, and the parent path for F2 accepted a live
+     in-memory model without fingerprint/config verification.
+
+   All three are repaired. The qualification rule is now explicit
+   (`qualification_decision`: at least 2 of 3 trained seeds pass AND no
+   control arm passes), the gate fails closed on a missing comparator
+   (`require_control=True`), the checkpoint records the measured selected
+   validation loss and is re-loaded and verified after saving, and
+   `train_stage(parent=...)` requires a checkpoint **path**, loads a fresh
+   independent child, verifies schema, config and the declared
+   `final_weights_sha256`, and never mutates the parent's bytes.
+
+   The runner (`runner_sha256`), the evidence format (each record now carries
+   `best_val_loss` and the gate carries `require_control`/`control_missing`)
+   and the candidate file digests therefore differ from the second run.
+   **Model weights are bit-identical to the second run** (verified and pinned
+   by `tests/integration/test_academy_f1.py`), which is why this re-run is a
+   re-qualification of the amended development protocol, not a new
+   experiment. Both earlier runs are preserved verbatim
+   (`evidence/attempt1/`, `evidence/amended-run2-*`) and are never replaced.
+
+6. **Amendment, 2026-11-12 (frozen independent confirmation - the acceptance
+   gate).** The second (amended) development run opened the 1120-item
+   examination, so no result on that examination can serve as its own
+   confirmation. Passing the amended development protocol is **not** an F1
+   acceptance. Acceptance additionally requires a separate, frozen,
+   independent confirmation on a fresh examination:
+   `research/f1-confirmation/confirm.py` generates 1120 fresh items
+   (`make_code_confirmation`, confirmation data seed 20261115), verified
+   disjoint from every teaching, validation and examination prompt, labels
+   recomputed by the oracle, every category ≥128 fresh items, and freezes the
+   digests in `research/f1-confirmation/evidence/protocol.json` **before** any
+   candidate is scored on it. The development candidates are scored on that
+   frozen examination exactly once, with no selection, retraining,
+   re-parameterisation or threshold setting involved; the same pass rule
+   (≥2 of 3 trained seeds, no control passes) applies. Until that
+   confirmation passes and the owner accepts, every candidate records
+   `officially_accepted: false` and no checkpoint is promoted.
+
+Effect on the gate: the development items, labels, thresholds, selection
+split and pass rule are untouched; only the control scope changed (run 2),
+and the qualification/provenance machinery was repaired (run 3). The
+confirmation is an additional, separate examination; it does not retune any
+development decision.
+
 ## What is explicitly NOT claimed
 
 - No K1/K2/K0 competence, no alphabetical sequencing competence, no spelling,
@@ -139,6 +190,6 @@ unsatisfiable per-category bar to the F0 constant-label bar.
 - The F1 lesson validates: labels recompute, splits are disjoint, every
   examination category ≥128 items, per-class balance floor held.
 - `category_gate` and `wilson_interval` are unit-tested (incl. a category at
-  0.9375 failing and one at 0.95+edo passing with control beaten).
+  0.9375 failing and one at 0.95+ passing with the control beaten).
 - The classifier with `accepted_skill_count = 0` passes only on full coverage.
 - The full suite, `mentra doctor`, module registry and file-size checks.

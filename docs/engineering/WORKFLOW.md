@@ -4,7 +4,7 @@
 
 ## Before every learning PR — start at the student's demonstrated level
 
-The binding novice sequence is K0.P0 raw symbol copying → K0.P1 contrasting repetition/alternation → K0.P2A ordered alphabet → K0.P2B 26-member inventory → K0.P3 case distinction → K1 combining known units. See [ADR 0005](../architecture/adr/0005-novice-pattern-prerequisites.md). Every author must identify what representation the model is already able to use; an English instruction and its answer words cannot be the first required skill. A copied token is not proof of abstract pattern recognition. The curriculum planner blocks unsupported advanced stages, and public diagnostics never grant accepted-checkpoint lineage.
+The binding novice sequence is K0.P0 raw-symbol copying → K0.P1 SAME/DIFFERENT → K0.P2 ordered JOIN → K0.P3 REVERSE/REPEAT → K0.P4 symbolic relations → K0.A0 ordered alphabet → K0.A1 26-member inventory → K0.A2 case distinction → K1 combining known units. See [ADR 0005](../architecture/adr/0005-novice-pattern-prerequisites.md) and its updated sequencing in [ADR 0006](../architecture/adr/0006-relational-foundations-before-language.md). Every author must identify what representation the model is already able to use; an English instruction and its answer words cannot be the first required skill. A copied token is not proof of abstract pattern recognition. The curriculum planner blocks unsupported advanced stages, and public diagnostics never grant accepted-checkpoint lineage.
 
 ## Change lifecycle
 

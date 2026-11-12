@@ -68,12 +68,13 @@ def test_novice_readiness_is_protected_across_repo_policy_entrypoints():
     plan = json.loads((ROOT / "datasets/academy/foundation/lessons.json").read_text(encoding="utf-8"))
     assert plan["schema"] == "mentra.academy-prerequisite-plan.v1"
     assert [x["id"] for x in plan["stages"]] == [
-        "K0.P0", "K0.P1", "K0.P2A", "K0.P2B", "K0.P3", "K1"
+        "K0.P0", "K0.P1", "K0.P2", "K0.P3", "K0.P4",
+        "K0.A0", "K0.A1", "K0.A2", "K1"
     ]
     for name in ("AGENTS.md", "docs/product/LEARNING_CONTRACT.md",
                  ".github/pull_request_template.md", "docs/engineering/WORKFLOW.md"):
         content = (ROOT / name).read_text(encoding="utf-8")
-        assert "K0.P0" in content and "K0.P3" in content, name
+        assert "K0.P0" in content and "K0.P1" in content and "K0.A2" in content, name
     assert "novice_instruction_readiness" in json.loads(
         (ROOT / "agents/program.json").read_text(encoding="utf-8")
     )["gate_rules"]

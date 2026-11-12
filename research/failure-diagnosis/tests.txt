@@ -1,10 +1,10 @@
-# Verification transcript for the Issue #77 repair on merged main.
+# Verification transcript for the N1 F1 qualification experiment.
 # Environment: Windows 11, CPython 3.14.7, torch 2.15.0+cpu (CPU only).
 # GitHub-hosted CI is unavailable (exhausted Actions credit); these are the
 # trusted local agent-runner results, with the exit code of every command.
-# Source tree: branch fix/evaluation-fail-closed-retention; the authoritative fingerprint of the tested
+# Source tree: branch research/f1-qualification; the authoritative fingerprint of the tested
 # product source is the committed source hashes in this commit.
-# git HEAD of the parent commit when this transcript was produced: 515a7872ddb1c7ca19c29352811e79c5eb0d3893
+# git HEAD of the parent commit when this transcript was produced: 5277adee8c52de93ebcdae17826865345a10a81b
 # (the transcript is committed by the next commit, which contains the
 #  source change it tested; the tested product source is that commit.)
 
@@ -13,28 +13,28 @@ exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  92 passed, 3651 warnings in 15.88s
+  105 passed, 4371 warnings in 16.81s
 
 $ python -m pytest -q tests/architecture
 exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  14 passed, 504 warnings in 0.19s
+  14 passed, 504 warnings in 0.20s
 
 $ python -m pytest -q tests/unit
 exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  59 passed, 2322 warnings in 9.30s
+  67 passed, 2673 warnings in 9.69s
 
 $ python -m pytest -q tests/integration
 exit code: 0
     C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
       return asyncio.get_event_loop_policy()
   -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-  19 passed, 1 warning in 10.61s
+  24 passed, 176 warnings in 10.29s
 
 $ mentra doctor
 exit code: 0

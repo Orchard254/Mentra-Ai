@@ -1,0 +1,4867 @@
+{
+  "protocol": {
+    "task": "f1-qualification",
+    "contract": "agents/tasks/F1_QUALIFICATION.md",
+    "gate": "F1 qualification evidence for the Academy learning contract; it does not graduate a delivery-program gate and it promotes nothing on its own.",
+    "data_seed": 20261112,
+    "student_seeds": [
+      20261112,
+      20261113,
+      20261114
+    ],
+    "control_seed": 20261112,
+    "max_steps": 1200,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "check_interval": 50,
+    "model": {
+      "context_size": 32,
+      "d_model": 64,
+      "n_heads": 4,
+      "n_layers": 2
+    },
+    "arms": [
+      "trained",
+      "untrained",
+      "no_update",
+      "shuffled_labels"
+    ],
+    "data_audit": {
+      "train": 112,
+      "validation": 256,
+      "exam": 1120,
+      "train_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "validation_sha256": "75be78b72fc5f6f4211b11c78804231902ef88aba9714e0ffbd0796dec0698b5",
+      "exam_sha256": "92a8bea10c43392bbb1746af535282bab0ede6065abddaf766e6c2f5a2266b1b",
+      "category_items": {
+        "code:Q": 280,
+        "code:R": 280,
+        "code:S": 280,
+        "code:T": 280,
+        "structure:uniform_group": 160,
+        "structure:mixed_groups": 960,
+        "structure:first_is_minority": 615,
+        "structure:first_not_smallest": 790
+      },
+      "answer_counts": {
+        "train": {
+          "Q": 28,
+          "R": 28,
+          "S": 28,
+          "T": 28
+        },
+        "validation": {
+          "Q": 64,
+          "R": 64,
+          "S": 64,
+          "T": 64
+        },
+        "exam": {
+          "Q": 280,
+          "R": 280,
+          "S": 280,
+          "T": 280
+        }
+      }
+    },
+    "torch": "2.15.0+cpu",
+    "python": "3.14.7",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "threads": 2,
+    "source_sha256": {
+      "__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+      "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+      "artifacts\\__init__.py": "05bf4b938699f27c617b3d1701e28e8790f21ad8cac400a4700a413d362d19d5",
+      "artifacts\\checkpoints.py": "014cdf219ff193ca200efb66b6000d4504d6d4b3151fc6c916b314cf71517454",
+      "cli.py": "a8e5fb814d3d35f6557a583a44dfc62e8abd0bdb10ac084e8d6847a29ab5e261",
+      "data\\__init__.py": "6ab32aa7d4d3cf1a01b9de826665bfbce94c0d8e1f2833d93111b66ed8ab4e3c",
+      "data\\codes.py": "a176c2b9f961ead3adde949ce218df433a9e8ac1ab94bf1d06228fe2c7479b42",
+      "data\\corpus.py": "cd143e05d09860ee58c1524f7a4fcad4d4e4bb67598f75f185c412014f9adb65",
+      "data\\foundations.py": "40060e03ead22fdb5f6d2c9930c81c47b08ce22f0dde130aaacb4c33780f793a",
+      "data\\readiness.py": "f1f060a695bb46e7d50be502ac31f6fab3285cce69cb2e3646b620f519b9bc40",
+      "evaluation\\__init__.py": "4eb16782a592f96c94bf27259dc358d5f1b3565de5937395e8cca19ce0f5bf63",
+      "evaluation\\diagnosis.py": "1bf15d18218cbb8e79c0b4ec7a8b5a35d83b740b4d0779c7cf4c0e2cadab818d",
+      "evaluation\\metrics.py": "e4ffd606a7df6e4d9f1d0745df232ed14a75b9a62c470de820e60d6a84f8a174",
+      "evaluation\\operations.py": "5004b77a3c0f520b42e8c04710e0abd261397cdf85acabe37e6232df8ef66d01",
+      "evaluation\\readiness.py": "8e6cf84f8a2fae9bac0ff671c48214d560c83786beef68eab59db718392a1ee8",
+      "inference\\__init__.py": "ceddf3c0702f766c5754c728bf83880b723e3315394c63debe38c2ad9a0f3b05",
+      "inference\\generate.py": "12b82e86761ee89690c2d4b5aa38cb3ae117db27415d70c62390bf44f00bcd8e",
+      "infrastructure\\__init__.py": "dce213f98184ec5b280f8ccd00ce051c549faaa01da1c404bdc296d043395cfc",
+      "infrastructure\\doctor.py": "3ad4356da5f554f97096ccf713483a876d36271a152f07cdf6669d61b3551415",
+      "interfaces\\__init__.py": "1320f9d7ed3f8803ede97177ae3dcf924b2bc05ab8c2b63406d6ede738235698",
+      "interfaces\\cli.py": "222b57e167c7adceda615f9f878504c84e257eb040d99d0c1b4f30d39fb9f7b9",
+      "modeling\\__init__.py": "d6d3e434475945ebdacb8905db9ba8654ec2ecca23d150f38a1bdf98e9af151e",
+      "modeling\\transformer.py": "64bac9eab0edd8e9dcb6005a4b57667a7e685d96bd4fdd8398e87b0e24553410",
+      "tokenization\\__init__.py": "8ae76e986e40468aaab9340efb86f71afe4b57577081d5d52bc0742fcbeedddf",
+      "tokenization\\byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
+      "training\\__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
+      "training\\academy.py": "29a6aa21e8e31bae6ea2c8712525495bffeee870cd9a9dd04330ab3b73683d63",
+      "training\\lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
+      "training\\readiness.py": "c02e6d269a4a59df500a786cfda502d3a6738c299d255b29a86d5642d38bd3b5",
+      "training\\scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
+      "training\\trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
+    },
+    "runner_sha256": "ef5d0a3bddaea89c9ad5db9728966ad0c95384aa5b322572f1144abbf84f7708",
+    "contract_sha256": "ad2e801aab969fb55225ab55a90c7d576053de5cb4705f87c06ca3e7b4833b09",
+    "exam_policy": "the student answers the withheld examination once per arm, after training; the examination never informs selection or thresholds; the constant-response control is computed analytically from the answer key without any model",
+    "retention_policy": "F1 is the first accepted student: the prior-skill inventory is explicitly zero and the retention check is recorded with that declaration",
+    "promotion": "no curriculum credit beyond the measured F1 verdict"
+  },
+  "results": [
+    {
+      "arm": "trained",
+      "student_seed": 20261112,
+      "is_candidate": true,
+      "options": {
+        "seed": 20261112,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "trained",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "training": {
+        "mode": "trained",
+        "options": {
+          "seed": 20261112,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "trained",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 1200,
+        "optimizer_steps_applied": 1200,
+        "selected_step": 1200,
+        "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "final_weights_sha256": "ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 28,
+        "first_answer_loss": 5.637293815612793,
+        "final_answer_loss": 0.00043957738671451807,
+        "selected_answer_loss": 0.00043957738671451807,
+        "selected_validation_loss": 0.0004419214965309948,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 76800,
+        "example_presentations": 38400,
+        "teaching_examples_used": 112,
+        "history": [
+          {
+            "step": 1,
+            "answer_loss": 5.637293815612793,
+            "public_validation_loss": 5.104405403137207,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 50,
+            "answer_loss": 1.0130538940429688,
+            "public_validation_loss": 0.9764895439147949,
+            "validation_accuracy": 0.50390625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 100,
+            "answer_loss": 0.0640694871544838,
+            "public_validation_loss": 0.06139416992664337,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 150,
+            "answer_loss": 0.017767025157809258,
+            "public_validation_loss": 0.017473500221967697,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 200,
+            "answer_loss": 0.010081980377435684,
+            "public_validation_loss": 0.009897444397211075,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 250,
+            "answer_loss": 0.00663351733237505,
+            "public_validation_loss": 0.006597496569156647,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 300,
+            "answer_loss": 0.004829303361475468,
+            "public_validation_loss": 0.004783059004694223,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 350,
+            "answer_loss": 0.0036583051551133394,
+            "public_validation_loss": 0.0036629270762205124,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 400,
+            "answer_loss": 0.0029314758721739054,
+            "public_validation_loss": 0.002912763971835375,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 450,
+            "answer_loss": 0.0023611870128661394,
+            "public_validation_loss": 0.002381177619099617,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 500,
+            "answer_loss": 0.0019923278596252203,
+            "public_validation_loss": 0.0019899941980838776,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 550,
+            "answer_loss": 0.0016982656670734286,
+            "public_validation_loss": 0.001692295423708856,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 600,
+            "answer_loss": 0.0014646007912233472,
+            "public_validation_loss": 0.0014591887593269348,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 650,
+            "answer_loss": 0.0012843108270317316,
+            "public_validation_loss": 0.0012730113230645657,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 700,
+            "answer_loss": 0.0011248751543462276,
+            "public_validation_loss": 0.0011216390412300825,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 750,
+            "answer_loss": 0.0010058681946247816,
+            "public_validation_loss": 0.0009968641679733992,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 800,
+            "answer_loss": 0.0008995638927444816,
+            "public_validation_loss": 0.000892462907359004,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 850,
+            "answer_loss": 0.0007992779719643295,
+            "public_validation_loss": 0.0008043830748647451,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 900,
+            "answer_loss": 0.00072451465530321,
+            "public_validation_loss": 0.0007291141082532704,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 950,
+            "answer_loss": 0.0006655904580838978,
+            "public_validation_loss": 0.0006640098290517926,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1000,
+            "answer_loss": 0.000605317996814847,
+            "public_validation_loss": 0.0006077322759665549,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1050,
+            "answer_loss": 0.0005572479567490518,
+            "public_validation_loss": 0.0005582566373050213,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1100,
+            "answer_loss": 0.0005146499606780708,
+            "public_validation_loss": 0.000514686107635498,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1150,
+            "answer_loss": 0.00047679877025075257,
+            "public_validation_loss": 0.0004761269665323198,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1200,
+            "answer_loss": 0.00043957738671451807,
+            "public_validation_loss": 0.0004419214965309948,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          }
+        ],
+        "seconds": 15.014
+      },
+      "teaching_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_score": {
+        "correct": 1120,
+        "total": 1120,
+        "accuracy": 1.0,
+        "terminated": 1120,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 280,
+            "total": 280
+          },
+          "R": {
+            "correct": 280,
+            "total": 280
+          },
+          "S": {
+            "correct": 280,
+            "total": 280
+          },
+          "T": {
+            "correct": 280,
+            "total": 280
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:R": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:S": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:T": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "structure:uniform_group": {
+          "correct": 160,
+          "total": 160,
+          "accuracy": 1.0,
+          "terminated": 160,
+          "termination_rate": 1.0
+        },
+        "structure:mixed_groups": {
+          "correct": 960,
+          "total": 960,
+          "accuracy": 1.0,
+          "terminated": 960,
+          "termination_rate": 1.0
+        },
+        "structure:first_is_minority": {
+          "correct": 615,
+          "total": 615,
+          "accuracy": 1.0,
+          "terminated": 615,
+          "termination_rate": 1.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 790,
+          "total": 790,
+          "accuracy": 1.0,
+          "terminated": 790,
+          "termination_rate": 1.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:R": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:S": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:T": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_is_minority": {
+            "correct": 615,
+            "total": 615,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9937924992484914,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_not_smallest": {
+            "correct": 790,
+            "total": 790,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9951609244163176,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:mixed_groups": {
+            "correct": 960,
+            "total": 960,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9960144287366574,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:uniform_group": {
+            "correct": 160,
+            "total": 160,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9765538048284949,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          }
+        },
+        "failed_categories": [],
+        "passed": true,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "learned_mapping",
+        "reasons": [],
+        "checks": {
+          "optimizer_steps_applied": true,
+          "weights_changed": true,
+          "answer_loss_decreased": true,
+          "teaching_reproduced": true,
+          "teaching_matches_oracle": true,
+          "held_out_exam_passed": true,
+          "answers_terminated": true,
+          "input_dependent": true
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 1.0,
+          "teaching_oracle_accuracy": 1.0,
+          "exam_accuracy": 1.0,
+          "exam_termination_rate": 1.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": 5.6368542382260785,
+          "optimizer_steps_applied": 1200,
+          "loop_iterations": 1200,
+          "changed_parameter_tensors": 28
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "passed",
+        "reasons": [],
+        "also_present": [],
+        "checks": {
+          "training_worked": true,
+          "training_measured": true,
+          "taught_reproduced": true,
+          "held_out_generalized": true,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": true,
+      "passed": true,
+      "candidate_sha256": "1b009e21b42a00fb7621ecef0ead8d73cfa0ca942381b9d220e48c1d84b95ec9",
+      "candidate_path": "candidate-seed-20261112.pt",
+      "best_val_loss": 0.0004419214965309948
+    },
+    {
+      "arm": "trained",
+      "student_seed": 20261113,
+      "is_candidate": true,
+      "options": {
+        "seed": 20261113,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "trained",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "training": {
+        "mode": "trained",
+        "options": {
+          "seed": 20261113,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "trained",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 1200,
+        "optimizer_steps_applied": 1200,
+        "selected_step": 1200,
+        "initial_weights_sha256": "9e6563f8e38f0d156c189faa1ecd41afd5b8020decce8457bdf0a47c2b969948",
+        "final_weights_sha256": "a91a61ea33944c7cf449bde1399a06ff68f19b10a4dbc6819d38111a364e57e6",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 28,
+        "first_answer_loss": 5.608705043792725,
+        "final_answer_loss": 0.0004720567085314542,
+        "selected_answer_loss": 0.0004720567085314542,
+        "selected_validation_loss": 0.00046894309343770146,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 76800,
+        "example_presentations": 38400,
+        "teaching_examples_used": 112,
+        "history": [
+          {
+            "step": 1,
+            "answer_loss": 5.608705043792725,
+            "public_validation_loss": 5.130113124847412,
+            "validation_accuracy": 0.09375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 50,
+            "answer_loss": 0.9831381440162659,
+            "public_validation_loss": 0.951988697052002,
+            "validation_accuracy": 0.6640625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 100,
+            "answer_loss": 0.06736619770526886,
+            "public_validation_loss": 0.06369784474372864,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 150,
+            "answer_loss": 0.019015582278370857,
+            "public_validation_loss": 0.018896497786045074,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 200,
+            "answer_loss": 0.010657018981873989,
+            "public_validation_loss": 0.010681486688554287,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 250,
+            "answer_loss": 0.007188740186393261,
+            "public_validation_loss": 0.007113942876458168,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 300,
+            "answer_loss": 0.0051741995848715305,
+            "public_validation_loss": 0.005153418984264135,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 350,
+            "answer_loss": 0.003939782734960318,
+            "public_validation_loss": 0.003940722905099392,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 400,
+            "answer_loss": 0.003120892681181431,
+            "public_validation_loss": 0.003129759803414345,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 450,
+            "answer_loss": 0.002534942701458931,
+            "public_validation_loss": 0.0025561375077813864,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 500,
+            "answer_loss": 0.0021744745317846537,
+            "public_validation_loss": 0.0021340236999094486,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 550,
+            "answer_loss": 0.001802092301659286,
+            "public_validation_loss": 0.0018125362694263458,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 600,
+            "answer_loss": 0.0015597884776070714,
+            "public_validation_loss": 0.0015616689343005419,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 650,
+            "answer_loss": 0.00134856638032943,
+            "public_validation_loss": 0.0013614008203148842,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 700,
+            "answer_loss": 0.0012037365231662989,
+            "public_validation_loss": 0.0011986830504611135,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 750,
+            "answer_loss": 0.001066337339580059,
+            "public_validation_loss": 0.0010644663125276566,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 800,
+            "answer_loss": 0.0009568353998474777,
+            "public_validation_loss": 0.0009523158660158515,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 850,
+            "answer_loss": 0.0008602673187851906,
+            "public_validation_loss": 0.0008575454703532159,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 900,
+            "answer_loss": 0.0007777927094139159,
+            "public_validation_loss": 0.0007765667396597564,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 950,
+            "answer_loss": 0.0007027412066236138,
+            "public_validation_loss": 0.0007070283172652125,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1000,
+            "answer_loss": 0.0006578273605555296,
+            "public_validation_loss": 0.0006463676691055298,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1050,
+            "answer_loss": 0.0005939397378824651,
+            "public_validation_loss": 0.0005936520756222308,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1100,
+            "answer_loss": 0.0005524117150343955,
+            "public_validation_loss": 0.0005467085866257548,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1150,
+            "answer_loss": 0.0005039139068685472,
+            "public_validation_loss": 0.0005054924986325204,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1200,
+            "answer_loss": 0.0004720567085314542,
+            "public_validation_loss": 0.00046894309343770146,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          }
+        ],
+        "seconds": 18.481
+      },
+      "teaching_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_score": {
+        "correct": 1120,
+        "total": 1120,
+        "accuracy": 1.0,
+        "terminated": 1120,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 280,
+            "total": 280
+          },
+          "R": {
+            "correct": 280,
+            "total": 280
+          },
+          "S": {
+            "correct": 280,
+            "total": 280
+          },
+          "T": {
+            "correct": 280,
+            "total": 280
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:R": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:S": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:T": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "structure:uniform_group": {
+          "correct": 160,
+          "total": 160,
+          "accuracy": 1.0,
+          "terminated": 160,
+          "termination_rate": 1.0
+        },
+        "structure:mixed_groups": {
+          "correct": 960,
+          "total": 960,
+          "accuracy": 1.0,
+          "terminated": 960,
+          "termination_rate": 1.0
+        },
+        "structure:first_is_minority": {
+          "correct": 615,
+          "total": 615,
+          "accuracy": 1.0,
+          "terminated": 615,
+          "termination_rate": 1.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 790,
+          "total": 790,
+          "accuracy": 1.0,
+          "terminated": 790,
+          "termination_rate": 1.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:R": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:S": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:T": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_is_minority": {
+            "correct": 615,
+            "total": 615,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9937924992484914,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_not_smallest": {
+            "correct": 790,
+            "total": 790,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9951609244163176,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:mixed_groups": {
+            "correct": 960,
+            "total": 960,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9960144287366574,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:uniform_group": {
+            "correct": 160,
+            "total": 160,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9765538048284949,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          }
+        },
+        "failed_categories": [],
+        "passed": true,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "learned_mapping",
+        "reasons": [],
+        "checks": {
+          "optimizer_steps_applied": true,
+          "weights_changed": true,
+          "answer_loss_decreased": true,
+          "teaching_reproduced": true,
+          "teaching_matches_oracle": true,
+          "held_out_exam_passed": true,
+          "answers_terminated": true,
+          "input_dependent": true
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 1.0,
+          "teaching_oracle_accuracy": 1.0,
+          "exam_accuracy": 1.0,
+          "exam_termination_rate": 1.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": 5.608232987084193,
+          "optimizer_steps_applied": 1200,
+          "loop_iterations": 1200,
+          "changed_parameter_tensors": 28
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "passed",
+        "reasons": [],
+        "also_present": [],
+        "checks": {
+          "training_worked": true,
+          "training_measured": true,
+          "taught_reproduced": true,
+          "held_out_generalized": true,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": true,
+      "passed": true,
+      "candidate_sha256": "aa5590439b7f8052fb9e8ca9ec66e79f0da2927a24b73aef524dd073efebed85",
+      "candidate_path": "candidate-seed-20261113.pt",
+      "best_val_loss": 0.00046894309343770146
+    },
+    {
+      "arm": "trained",
+      "student_seed": 20261114,
+      "is_candidate": true,
+      "options": {
+        "seed": 20261114,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "trained",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "training": {
+        "mode": "trained",
+        "options": {
+          "seed": 20261114,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "trained",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 1200,
+        "optimizer_steps_applied": 1200,
+        "selected_step": 1200,
+        "initial_weights_sha256": "5c188fb16944ee9f83bdc660244ec642058a8531972c5f2e0830913daf91e4fb",
+        "final_weights_sha256": "c30cd1806e2b12442f5bfd240cd75ac836d26f7307f9697b499253e51a9f7f50",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 28,
+        "first_answer_loss": 5.463538646697998,
+        "final_answer_loss": 0.0004587214207276702,
+        "selected_answer_loss": 0.0004587214207276702,
+        "selected_validation_loss": 0.00045399353257380426,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 76800,
+        "example_presentations": 38400,
+        "teaching_examples_used": 112,
+        "history": [
+          {
+            "step": 1,
+            "answer_loss": 5.463538646697998,
+            "public_validation_loss": 4.899812698364258,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 50,
+            "answer_loss": 0.8533480167388916,
+            "public_validation_loss": 0.8150891065597534,
+            "validation_accuracy": 0.9296875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 100,
+            "answer_loss": 0.05394943803548813,
+            "public_validation_loss": 0.05059320852160454,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 150,
+            "answer_loss": 0.017498256638646126,
+            "public_validation_loss": 0.017345955595374107,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 200,
+            "answer_loss": 0.010127943940460682,
+            "public_validation_loss": 0.010066278278827667,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 250,
+            "answer_loss": 0.006843469571322203,
+            "public_validation_loss": 0.006771305575966835,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 300,
+            "answer_loss": 0.00496523454785347,
+            "public_validation_loss": 0.0049343593418598175,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 350,
+            "answer_loss": 0.0038223578594624996,
+            "public_validation_loss": 0.0037864726036787033,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 400,
+            "answer_loss": 0.003048548474907875,
+            "public_validation_loss": 0.003013067878782749,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 450,
+            "answer_loss": 0.002462733769789338,
+            "public_validation_loss": 0.0024648583494126797,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 500,
+            "answer_loss": 0.0020617207046598196,
+            "public_validation_loss": 0.0020598648115992546,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 550,
+            "answer_loss": 0.0017409053398296237,
+            "public_validation_loss": 0.001751382602378726,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 600,
+            "answer_loss": 0.0015057905111461878,
+            "public_validation_loss": 0.0015097486320883036,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 650,
+            "answer_loss": 0.0013294455129653215,
+            "public_validation_loss": 0.0013165950076654553,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 700,
+            "answer_loss": 0.0011597834527492523,
+            "public_validation_loss": 0.0011598272249102592,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 750,
+            "answer_loss": 0.0010379016166552901,
+            "public_validation_loss": 0.0010302956216037273,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 800,
+            "answer_loss": 0.0009241566294804215,
+            "public_validation_loss": 0.000922004459425807,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 850,
+            "answer_loss": 0.0008367272675968707,
+            "public_validation_loss": 0.0008302852511405945,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 900,
+            "answer_loss": 0.0007587886648252606,
+            "public_validation_loss": 0.0007519710343331099,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 950,
+            "answer_loss": 0.0006818363326601684,
+            "public_validation_loss": 0.0006845194147899747,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1000,
+            "answer_loss": 0.0006232691230252385,
+            "public_validation_loss": 0.0006258788635022938,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1050,
+            "answer_loss": 0.0005696903681382537,
+            "public_validation_loss": 0.0005746785900555551,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1100,
+            "answer_loss": 0.000533614307641983,
+            "public_validation_loss": 0.0005295946029946208,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1150,
+            "answer_loss": 0.0004917877377010882,
+            "public_validation_loss": 0.0004895682213827968,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1200,
+            "answer_loss": 0.0004587214207276702,
+            "public_validation_loss": 0.00045399353257380426,
+            "validation_accuracy": 1.0,
+            "validation_termination_rate": 1.0
+          }
+        ],
+        "seconds": 17.448
+      },
+      "teaching_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 112,
+        "total": 112,
+        "accuracy": 1.0,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 28,
+            "total": 28
+          },
+          "R": {
+            "correct": 28,
+            "total": 28
+          },
+          "S": {
+            "correct": 28,
+            "total": 28
+          },
+          "T": {
+            "correct": 28,
+            "total": 28
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 64,
+            "total": 64
+          },
+          "R": {
+            "correct": 64,
+            "total": 64
+          },
+          "S": {
+            "correct": 64,
+            "total": 64
+          },
+          "T": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_score": {
+        "correct": 1120,
+        "total": 1120,
+        "accuracy": 1.0,
+        "terminated": 1120,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 280,
+            "total": 280
+          },
+          "R": {
+            "correct": 280,
+            "total": 280
+          },
+          "S": {
+            "correct": 280,
+            "total": 280
+          },
+          "T": {
+            "correct": 280,
+            "total": 280
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:R": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:S": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:T": {
+          "correct": 280,
+          "total": 280,
+          "accuracy": 1.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "structure:uniform_group": {
+          "correct": 160,
+          "total": 160,
+          "accuracy": 1.0,
+          "terminated": 160,
+          "termination_rate": 1.0
+        },
+        "structure:mixed_groups": {
+          "correct": 960,
+          "total": 960,
+          "accuracy": 1.0,
+          "terminated": 960,
+          "termination_rate": 1.0
+        },
+        "structure:first_is_minority": {
+          "correct": 615,
+          "total": 615,
+          "accuracy": 1.0,
+          "terminated": 615,
+          "termination_rate": 1.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 790,
+          "total": 790,
+          "accuracy": 1.0,
+          "terminated": 790,
+          "termination_rate": 1.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:R": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:S": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "code:T": {
+            "correct": 280,
+            "total": 280,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9864661813793707,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_is_minority": {
+            "correct": 615,
+            "total": 615,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9937924992484914,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:first_not_smallest": {
+            "correct": 790,
+            "total": 790,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9951609244163176,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:mixed_groups": {
+            "correct": 960,
+            "total": 960,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9960144287366574,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          },
+          "structure:uniform_group": {
+            "correct": 160,
+            "total": 160,
+            "accuracy": 1.0,
+            "ci95": [
+              0.9765538048284949,
+              1.0
+            ],
+            "meets_min_items": true,
+            "meets_threshold": true,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": true
+          }
+        },
+        "failed_categories": [],
+        "passed": true,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "learned_mapping",
+        "reasons": [],
+        "checks": {
+          "optimizer_steps_applied": true,
+          "weights_changed": true,
+          "answer_loss_decreased": true,
+          "teaching_reproduced": true,
+          "teaching_matches_oracle": true,
+          "held_out_exam_passed": true,
+          "answers_terminated": true,
+          "input_dependent": true
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 1.0,
+          "teaching_oracle_accuracy": 1.0,
+          "exam_accuracy": 1.0,
+          "exam_termination_rate": 1.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": 5.46307992527727,
+          "optimizer_steps_applied": 1200,
+          "loop_iterations": 1200,
+          "changed_parameter_tensors": 28
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "passed",
+        "reasons": [],
+        "also_present": [],
+        "checks": {
+          "training_worked": true,
+          "training_measured": true,
+          "taught_reproduced": true,
+          "held_out_generalized": true,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": true,
+      "passed": true,
+      "candidate_sha256": "04b9fce3ea0447fc43e1c656c874e65706e1e345263bfba4f1a8e9399b369141",
+      "candidate_path": "candidate-seed-20261114.pt",
+      "best_val_loss": 0.00045399353257380426
+    },
+    {
+      "arm": "untrained",
+      "student_seed": 20261112,
+      "is_candidate": false,
+      "options": {
+        "seed": 20261112,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "untrained",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "training": {
+        "mode": "untrained",
+        "options": {
+          "seed": 20261112,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "untrained",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 0,
+        "optimizer_steps_applied": 0,
+        "selected_step": 0,
+        "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "final_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 0,
+        "first_answer_loss": null,
+        "final_answer_loss": null,
+        "selected_answer_loss": null,
+        "selected_validation_loss": null,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 0,
+        "example_presentations": 0,
+        "teaching_examples_used": 112,
+        "history": [],
+        "seconds": 0.015
+      },
+      "teaching_score": {
+        "correct": 0,
+        "total": 112,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 28
+          },
+          "R": {
+            "correct": 0,
+            "total": 28
+          },
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 0,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE A=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE B=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE C=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE E=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE J=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE K=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 0,
+        "total": 112,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 28
+          },
+          "R": {
+            "correct": 0,
+            "total": 28
+          },
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 0,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE A=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE B=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE C=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE E=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE J=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE K=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 0,
+        "total": 256,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 64
+          },
+          "R": {
+            "correct": 0,
+            "total": 64
+          },
+          "S": {
+            "correct": 0,
+            "total": 64
+          },
+          "T": {
+            "correct": 0,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE JF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NH=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE ND=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AM=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EP=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AI=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {},
+      "exam_score": {
+        "correct": 0,
+        "total": 1120,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 280
+          },
+          "R": {
+            "correct": 0,
+            "total": 280
+          },
+          "S": {
+            "correct": 0,
+            "total": 280
+          },
+          "T": {
+            "correct": 0,
+            "total": 280
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE NL=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JD=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JM=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AH=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:R": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:S": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:T": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:uniform_group": {
+          "correct": 0,
+          "total": 160,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:mixed_groups": {
+          "correct": 0,
+          "total": 960,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:first_is_minority": {
+          "correct": 0,
+          "total": 615,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 0,
+          "total": 790,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:R": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:S": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:T": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:first_is_minority": {
+            "correct": 0,
+            "total": 615,
+            "accuracy": 0.0,
+            "ci95": [
+              4.336808689942018e-19,
+              0.0062075007515085805
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:first_not_smallest": {
+            "correct": 0,
+            "total": 790,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.00483907558368251
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:mixed_groups": {
+            "correct": 0,
+            "total": 960,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.003985571263342763
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:uniform_group": {
+            "correct": 0,
+            "total": 160,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          }
+        },
+        "failed_categories": [
+          "code:Q",
+          "code:R",
+          "code:S",
+          "code:T",
+          "structure:first_is_minority",
+          "structure:first_not_smallest",
+          "structure:mixed_groups",
+          "structure:uniform_group"
+        ],
+        "passed": false,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "failed_training",
+        "reasons": [
+          "no_optimizer_step_applied",
+          "no_parameter_change",
+          "answer_loss_not_decreased",
+          "teaching_examples_not_reproduced",
+          "held_out_exam_failed",
+          "constant_label_control_not_beaten",
+          "answers_not_terminated"
+        ],
+        "checks": {
+          "optimizer_steps_applied": false,
+          "weights_changed": false,
+          "answer_loss_decreased": false,
+          "teaching_reproduced": false,
+          "teaching_matches_oracle": false,
+          "held_out_exam_passed": false,
+          "answers_terminated": false,
+          "input_dependent": false
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 0.0,
+          "teaching_oracle_accuracy": 0.0,
+          "exam_accuracy": 0.0,
+          "exam_termination_rate": 0.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": null,
+          "optimizer_steps_applied": 0,
+          "loop_iterations": 0,
+          "changed_parameter_tensors": 0
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "failed_training",
+        "reasons": [
+          "no_optimizer_update_applied",
+          "taught_examples_not_reproduced",
+          "unseen_items_not_generalized",
+          "held_out_metric_accuracy=0.0000"
+        ],
+        "also_present": [
+          "taught_examples_not_reproduced"
+        ],
+        "checks": {
+          "training_worked": false,
+          "training_measured": true,
+          "taught_reproduced": false,
+          "held_out_generalized": false,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": false,
+      "passed": false,
+      "candidate_sha256": "b3450654b892574715120891447973a5f99b232d4be8823f8e1f0e59ae63f063",
+      "candidate_path": "control-untrained.pt",
+      "best_val_loss": null
+    },
+    {
+      "arm": "no_update",
+      "student_seed": 20261112,
+      "is_candidate": false,
+      "options": {
+        "seed": 20261112,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "no_update",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+      "training": {
+        "mode": "no_update",
+        "options": {
+          "seed": 20261112,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "no_update",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 1200,
+        "optimizer_steps_applied": 0,
+        "selected_step": 1,
+        "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "final_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 0,
+        "first_answer_loss": 5.637293815612793,
+        "final_answer_loss": 5.6475629806518555,
+        "selected_answer_loss": 5.637293815612793,
+        "selected_validation_loss": 5.656566143035889,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 76800,
+        "example_presentations": 38400,
+        "teaching_examples_used": 112,
+        "history": [
+          {
+            "step": 1,
+            "answer_loss": 5.637293815612793,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 50,
+            "answer_loss": 5.617556095123291,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 100,
+            "answer_loss": 5.62216329574585,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 150,
+            "answer_loss": 5.64578914642334,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 200,
+            "answer_loss": 5.58819580078125,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 250,
+            "answer_loss": 5.656691074371338,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 300,
+            "answer_loss": 5.6275835037231445,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 350,
+            "answer_loss": 5.636353969573975,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 400,
+            "answer_loss": 5.631134033203125,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 450,
+            "answer_loss": 5.662933349609375,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 500,
+            "answer_loss": 5.624905109405518,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 550,
+            "answer_loss": 5.630593776702881,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 600,
+            "answer_loss": 5.647216796875,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 650,
+            "answer_loss": 5.62603235244751,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 700,
+            "answer_loss": 5.620434761047363,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 750,
+            "answer_loss": 5.627954006195068,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 800,
+            "answer_loss": 5.640664577484131,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 850,
+            "answer_loss": 5.645877838134766,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 900,
+            "answer_loss": 5.648531436920166,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 950,
+            "answer_loss": 5.64394474029541,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 1000,
+            "answer_loss": 5.616247177124023,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 1050,
+            "answer_loss": 5.644536018371582,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 1100,
+            "answer_loss": 5.638760566711426,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 1150,
+            "answer_loss": 5.641978740692139,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          },
+          {
+            "step": 1200,
+            "answer_loss": 5.6475629806518555,
+            "public_validation_loss": 5.656566143035889,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 0.0
+          }
+        ],
+        "seconds": 14.471
+      },
+      "teaching_score": {
+        "correct": 0,
+        "total": 112,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 28
+          },
+          "R": {
+            "correct": 0,
+            "total": 28
+          },
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 0,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE A=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE B=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE C=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE E=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE J=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE K=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 0,
+        "total": 112,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 28
+          },
+          "R": {
+            "correct": 0,
+            "total": 28
+          },
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 0,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE A=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE B=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE C=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE E=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "T",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE J=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE K=",
+            "expected": "R",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "S",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 0,
+        "total": 256,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 64
+          },
+          "R": {
+            "correct": 0,
+            "total": 64
+          },
+          "S": {
+            "correct": 0,
+            "total": 64
+          },
+          "T": {
+            "correct": 0,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE JF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NH=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE ND=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AM=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EP=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AI=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {
+        "correct": 0,
+        "total": 256,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 64
+          },
+          "R": {
+            "correct": 0,
+            "total": 64
+          },
+          "S": {
+            "correct": 0,
+            "total": 64
+          },
+          "T": {
+            "correct": 0,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE JF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NH=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE ND=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AM=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EP=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AI=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EK=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_score": {
+        "correct": 0,
+        "total": 1120,
+        "accuracy": 0.0,
+        "terminated": 0,
+        "termination_rate": 0.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 280
+          },
+          "R": {
+            "correct": 0,
+            "total": 280
+          },
+          "S": {
+            "correct": 0,
+            "total": 280
+          },
+          "T": {
+            "correct": 0,
+            "total": 280
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE NL=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JD=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE NG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE EC=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JM=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AF=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE JO=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AG=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          },
+          {
+            "prompt": "CODE AH=",
+            "expected": "Q",
+            "actual": "=====",
+            "terminated": false
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:R": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:S": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "code:T": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:uniform_group": {
+          "correct": 0,
+          "total": 160,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:mixed_groups": {
+          "correct": 0,
+          "total": 960,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:first_is_minority": {
+          "correct": 0,
+          "total": 615,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 0,
+          "total": 790,
+          "accuracy": 0.0,
+          "terminated": 0,
+          "termination_rate": 0.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:R": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:S": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:T": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:first_is_minority": {
+            "correct": 0,
+            "total": 615,
+            "accuracy": 0.0,
+            "ci95": [
+              4.336808689942018e-19,
+              0.0062075007515085805
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:first_not_smallest": {
+            "correct": 0,
+            "total": 790,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.00483907558368251
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:mixed_groups": {
+            "correct": 0,
+            "total": 960,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.003985571263342763
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "structure:uniform_group": {
+            "correct": 0,
+            "total": 160,
+            "accuracy": 0.0,
+            "ci95": [
+              0.0,
+              0.02344619517150519
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          }
+        },
+        "failed_categories": [
+          "code:Q",
+          "code:R",
+          "code:S",
+          "code:T",
+          "structure:first_is_minority",
+          "structure:first_not_smallest",
+          "structure:mixed_groups",
+          "structure:uniform_group"
+        ],
+        "passed": false,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "failed_training",
+        "reasons": [
+          "no_optimizer_step_applied",
+          "no_parameter_change",
+          "answer_loss_not_decreased",
+          "teaching_examples_not_reproduced",
+          "held_out_exam_failed",
+          "constant_label_control_not_beaten",
+          "answers_not_terminated"
+        ],
+        "checks": {
+          "optimizer_steps_applied": false,
+          "weights_changed": false,
+          "answer_loss_decreased": false,
+          "teaching_reproduced": false,
+          "teaching_matches_oracle": false,
+          "held_out_exam_passed": false,
+          "answers_terminated": false,
+          "input_dependent": false
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 0.0,
+          "teaching_oracle_accuracy": 0.0,
+          "exam_accuracy": 0.0,
+          "exam_termination_rate": 0.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": -0.0102691650390625,
+          "optimizer_steps_applied": 0,
+          "loop_iterations": 1200,
+          "changed_parameter_tensors": 0
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "failed_training",
+        "reasons": [
+          "no_optimizer_update_applied",
+          "taught_examples_not_reproduced",
+          "unseen_items_not_generalized",
+          "held_out_metric_accuracy=0.0000"
+        ],
+        "also_present": [
+          "taught_examples_not_reproduced"
+        ],
+        "checks": {
+          "training_worked": false,
+          "training_measured": true,
+          "taught_reproduced": false,
+          "held_out_generalized": false,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": false,
+      "passed": false,
+      "candidate_sha256": "346130e41890ac30d70dc3b061e5a4728b0c6e8a95d5b0ad49064e05fa533310",
+      "candidate_path": "control-no_update.pt",
+      "best_val_loss": 5.656566143035889
+    },
+    {
+      "arm": "shuffled_labels",
+      "student_seed": 20261112,
+      "is_candidate": false,
+      "options": {
+        "seed": 20261112,
+        "max_steps": 1200,
+        "batch_size": 32,
+        "learning_rate": 0.001,
+        "check_interval": 50,
+        "mode": "shuffled_labels",
+        "context_size": 32,
+        "d_model": 64,
+        "n_heads": 4,
+        "n_layers": 2
+      },
+      "taught_sha256": "24850f75870cd129de71f708d7150163f97fe5ae6c9bc0387a9f1d70d7eeed04",
+      "training": {
+        "mode": "shuffled_labels",
+        "options": {
+          "seed": 20261112,
+          "max_steps": 1200,
+          "batch_size": 32,
+          "learning_rate": 0.001,
+          "check_interval": 50,
+          "mode": "shuffled_labels",
+          "context_size": 32,
+          "d_model": 64,
+          "n_heads": 4,
+          "n_layers": 2
+        },
+        "loop_iterations": 1200,
+        "optimizer_steps_applied": 1200,
+        "selected_step": 100,
+        "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+        "final_weights_sha256": "14eeb7718a0ea4da566244fb4be76ef265b426b88ef73cc61b1b78cf5aa29d3c",
+        "parent_weights_sha256": null,
+        "changed_parameter_tensors": 28,
+        "first_answer_loss": 5.641408920288086,
+        "final_answer_loss": 0.0005520874983631074,
+        "selected_answer_loss": 0.7119023203849792,
+        "selected_validation_loss": 0.721098780632019,
+        "parent_checkpoint_sha256": null,
+        "parent_officially_accepted": null,
+        "answer_tokens_trained": 76800,
+        "example_presentations": 38400,
+        "teaching_examples_used": 112,
+        "history": [
+          {
+            "step": 1,
+            "answer_loss": 5.641408920288086,
+            "public_validation_loss": 5.110457420349121,
+            "validation_accuracy": 0.0,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 50,
+            "answer_loss": 1.0582103729248047,
+            "public_validation_loss": 1.028027057647705,
+            "validation_accuracy": 0.25,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 100,
+            "answer_loss": 0.7119023203849792,
+            "public_validation_loss": 0.721098780632019,
+            "validation_accuracy": 0.30859375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 150,
+            "answer_loss": 0.6612302660942078,
+            "public_validation_loss": 0.8355119228363037,
+            "validation_accuracy": 0.22265625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 200,
+            "answer_loss": 0.3122919499874115,
+            "public_validation_loss": 1.0754265785217285,
+            "validation_accuracy": 0.27734375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 250,
+            "answer_loss": 0.11248243600130081,
+            "public_validation_loss": 1.3517118692398071,
+            "validation_accuracy": 0.2421875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 300,
+            "answer_loss": 0.05405769869685173,
+            "public_validation_loss": 1.6771032810211182,
+            "validation_accuracy": 0.23828125,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 350,
+            "answer_loss": 0.018545258790254593,
+            "public_validation_loss": 1.8911230564117432,
+            "validation_accuracy": 0.24609375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 400,
+            "answer_loss": 0.030636068433523178,
+            "public_validation_loss": 1.8654446601867676,
+            "validation_accuracy": 0.25390625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 450,
+            "answer_loss": 0.08932184427976608,
+            "public_validation_loss": 1.871442198753357,
+            "validation_accuracy": 0.265625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 500,
+            "answer_loss": 0.005680680740624666,
+            "public_validation_loss": 2.2869887351989746,
+            "validation_accuracy": 0.21484375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 550,
+            "answer_loss": 0.005266156513243914,
+            "public_validation_loss": 2.385345458984375,
+            "validation_accuracy": 0.25390625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 600,
+            "answer_loss": 0.0029189730994403362,
+            "public_validation_loss": 2.4446969032287598,
+            "validation_accuracy": 0.25,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 650,
+            "answer_loss": 0.002205182332545519,
+            "public_validation_loss": 2.5336785316467285,
+            "validation_accuracy": 0.2421875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 700,
+            "answer_loss": 0.001748821116052568,
+            "public_validation_loss": 2.5995240211486816,
+            "validation_accuracy": 0.24609375,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 750,
+            "answer_loss": 0.001502683386206627,
+            "public_validation_loss": 2.6579856872558594,
+            "validation_accuracy": 0.25,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 800,
+            "answer_loss": 0.0012865387834608555,
+            "public_validation_loss": 2.7110750675201416,
+            "validation_accuracy": 0.2578125,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 850,
+            "answer_loss": 0.0011426480486989021,
+            "public_validation_loss": 2.7588016986846924,
+            "validation_accuracy": 0.25390625,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 900,
+            "answer_loss": 0.0009985723299905658,
+            "public_validation_loss": 2.804548978805542,
+            "validation_accuracy": 0.2578125,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 950,
+            "answer_loss": 0.0008891493198461831,
+            "public_validation_loss": 2.844818115234375,
+            "validation_accuracy": 0.2578125,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1000,
+            "answer_loss": 0.0007876999443396926,
+            "public_validation_loss": 2.882044792175293,
+            "validation_accuracy": 0.2578125,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1050,
+            "answer_loss": 0.0007098353235051036,
+            "public_validation_loss": 2.915736198425293,
+            "validation_accuracy": 0.26171875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1100,
+            "answer_loss": 0.0006444271421059966,
+            "public_validation_loss": 2.9497931003570557,
+            "validation_accuracy": 0.26171875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1150,
+            "answer_loss": 0.0005974407540634274,
+            "public_validation_loss": 2.9817757606506348,
+            "validation_accuracy": 0.26171875,
+            "validation_termination_rate": 1.0
+          },
+          {
+            "step": 1200,
+            "answer_loss": 0.0005520874983631074,
+            "public_validation_loss": 3.009538173675537,
+            "validation_accuracy": 0.2578125,
+            "validation_termination_rate": 1.0
+          }
+        ],
+        "seconds": 16.847
+      },
+      "teaching_score": {
+        "correct": 43,
+        "total": 112,
+        "accuracy": 0.38392857142857145,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 22,
+            "total": 28
+          },
+          "Q": {
+            "correct": 5,
+            "total": 28
+          },
+          "R": {
+            "correct": 16,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE A=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE B=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "R",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "R",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE M=",
+            "expected": "R",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE O=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE P=",
+            "expected": "Q",
+            "actual": "S",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE LIHD=",
+            "expected": "R",
+            "actual": "T",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "teaching_oracle_score": {
+        "correct": 37,
+        "total": 112,
+        "accuracy": 0.33035714285714285,
+        "terminated": 112,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 4,
+            "total": 28
+          },
+          "R": {
+            "correct": 16,
+            "total": 28
+          },
+          "S": {
+            "correct": 0,
+            "total": 28
+          },
+          "T": {
+            "correct": 17,
+            "total": 28
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE B=",
+            "expected": "R",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE C=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE D=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE F=",
+            "expected": "R",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE G=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE H=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE I=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE K=",
+            "expected": "R",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE L=",
+            "expected": "S",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE M=",
+            "expected": "T",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE O=",
+            "expected": "S",
+            "actual": "Q",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE P=",
+            "expected": "R",
+            "actual": "S",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "validation_score": {
+        "correct": 79,
+        "total": 256,
+        "accuracy": 0.30859375,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 64
+          },
+          "R": {
+            "correct": 28,
+            "total": 64
+          },
+          "S": {
+            "correct": 0,
+            "total": 64
+          },
+          "T": {
+            "correct": 51,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE JF=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JC=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NH=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE ND=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AM=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JG=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NK=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AC=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EP=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AI=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EK=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EO=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "selected_validation_score": {
+        "correct": 79,
+        "total": 256,
+        "accuracy": 0.30859375,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 64
+          },
+          "R": {
+            "correct": 28,
+            "total": 64
+          },
+          "S": {
+            "correct": 0,
+            "total": 64
+          },
+          "T": {
+            "correct": 51,
+            "total": 64
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE JF=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JC=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NH=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE ND=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AM=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JG=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NK=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AC=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EP=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AI=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EK=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EO=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_score": {
+        "correct": 343,
+        "total": 1120,
+        "accuracy": 0.30625,
+        "terminated": 1120,
+        "termination_rate": 1.0,
+        "per_answer": {
+          "Q": {
+            "correct": 0,
+            "total": 280
+          },
+          "R": {
+            "correct": 124,
+            "total": 280
+          },
+          "S": {
+            "correct": 0,
+            "total": 280
+          },
+          "T": {
+            "correct": 219,
+            "total": 280
+          }
+        },
+        "failures": [
+          {
+            "prompt": "CODE NL=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JD=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EG=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NF=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE NG=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE EC=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AO=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JM=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AF=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE JO=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AG=",
+            "expected": "Q",
+            "actual": "T",
+            "terminated": true
+          },
+          {
+            "prompt": "CODE AH=",
+            "expected": "Q",
+            "actual": "R",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "exam_categories": {
+        "code:Q": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:R": {
+          "correct": 124,
+          "total": 280,
+          "accuracy": 0.44285714285714284,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:S": {
+          "correct": 0,
+          "total": 280,
+          "accuracy": 0.0,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "code:T": {
+          "correct": 219,
+          "total": 280,
+          "accuracy": 0.7821428571428571,
+          "terminated": 280,
+          "termination_rate": 1.0
+        },
+        "structure:uniform_group": {
+          "correct": 60,
+          "total": 160,
+          "accuracy": 0.375,
+          "terminated": 160,
+          "termination_rate": 1.0
+        },
+        "structure:mixed_groups": {
+          "correct": 283,
+          "total": 960,
+          "accuracy": 0.2947916666666667,
+          "terminated": 960,
+          "termination_rate": 1.0
+        },
+        "structure:first_is_minority": {
+          "correct": 181,
+          "total": 615,
+          "accuracy": 0.2943089430894309,
+          "terminated": 615,
+          "termination_rate": 1.0
+        },
+        "structure:first_not_smallest": {
+          "correct": 216,
+          "total": 790,
+          "accuracy": 0.27341772151898736,
+          "terminated": 790,
+          "termination_rate": 1.0
+        }
+      },
+      "category_gate": {
+        "categories": {
+          "code:Q": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:R": {
+            "correct": 124,
+            "total": 280,
+            "accuracy": 0.44285714285714284,
+            "ci95": [
+              0.38583897615377455,
+              0.5014220316885831
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          },
+          "code:S": {
+            "correct": 0,
+            "total": 280,
+            "accuracy": 0.0,
+            "ci95": [
+              8.673617379884035e-19,
+              0.013533818620629409
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": false,
+            "passed": false
+          },
+          "code:T": {
+            "correct": 219,
+            "total": 280,
+            "accuracy": 0.7821428571428571,
+            "ci95": [
+              0.7301509371170493,
+              0.8264978366613099
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          },
+          "structure:first_is_minority": {
+            "correct": 181,
+            "total": 615,
+            "accuracy": 0.2943089430894309,
+            "ci95": [
+              0.2596570424108918,
+              0.3315144985486719
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          },
+          "structure:first_not_smallest": {
+            "correct": 216,
+            "total": 790,
+            "accuracy": 0.27341772151898736,
+            "ci95": [
+              0.2434894183181172,
+              0.30553892226284285
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          },
+          "structure:mixed_groups": {
+            "correct": 283,
+            "total": 960,
+            "accuracy": 0.2947916666666667,
+            "ci95": [
+              0.2668132287209568,
+              0.32440584948504014
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          },
+          "structure:uniform_group": {
+            "correct": 60,
+            "total": 160,
+            "accuracy": 0.375,
+            "ci95": [
+              0.30374323210068377,
+              0.4521183166921926
+            ],
+            "meets_min_items": true,
+            "meets_threshold": false,
+            "control_accuracy": 0.25,
+            "control_missing": false,
+            "beats_control": true,
+            "passed": false
+          }
+        },
+        "failed_categories": [
+          "code:Q",
+          "code:R",
+          "code:S",
+          "code:T",
+          "structure:first_is_minority",
+          "structure:first_not_smallest",
+          "structure:mixed_groups",
+          "structure:uniform_group"
+        ],
+        "passed": false,
+        "threshold": 0.95,
+        "min_items": 128,
+        "require_control": true
+      },
+      "constant_label_baseline_accuracy": 0.25,
+      "constant_label_control": "global: the best single constant answer over the whole examination (the F0 control), applied to every category; see the dated amendment in agents/tasks/F1_QUALIFICATION.md",
+      "readiness_verdict": {
+        "state": "failed_training",
+        "reasons": [
+          "teaching_examples_not_reproduced",
+          "held_out_exam_failed"
+        ],
+        "checks": {
+          "optimizer_steps_applied": true,
+          "weights_changed": true,
+          "answer_loss_decreased": true,
+          "teaching_reproduced": false,
+          "teaching_matches_oracle": false,
+          "held_out_exam_passed": false,
+          "answers_terminated": true,
+          "input_dependent": true
+        },
+        "fully_verified": true,
+        "thresholds": {
+          "teaching_reproduction": 0.95,
+          "held_out_exam": 0.95,
+          "loss_drop": 0.5,
+          "baseline_margin": 0.0
+        },
+        "metrics": {
+          "teaching_accuracy": 0.38392857142857145,
+          "teaching_oracle_accuracy": 0.33035714285714285,
+          "exam_accuracy": 0.30625,
+          "exam_termination_rate": 1.0,
+          "constant_label_baseline_accuracy": 0.25,
+          "answer_loss_drop": 5.640856832789723,
+          "optimizer_steps_applied": 1200,
+          "loop_iterations": 1200,
+          "changed_parameter_tensors": 28
+        },
+        "claims_not_made": [
+          "no curriculum mastery, K0/K1/K2 credit or Academy graduation",
+          "no claim about symbols outside the readiness alphabet or longer operands",
+          "no efficiency, transfer or continual-learning claim"
+        ]
+      },
+      "diagnosis": {
+        "state": "teaching_not_reproduced",
+        "reasons": [
+          "taught_examples_not_reproduced",
+          "unseen_items_not_generalized",
+          "held_out_metric_accuracy=0.3063"
+        ],
+        "also_present": [],
+        "checks": {
+          "training_worked": true,
+          "training_measured": true,
+          "taught_reproduced": false,
+          "held_out_generalized": false,
+          "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
+          "retention_measured": true,
+          "measurements_complete": true
+        },
+        "thresholds": {
+          "accuracy": 0.95,
+          "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "F1 is the first accepted student: explicit zero",
+          "count": 0,
+          "skills": null,
+          "declared_by_count_only": true
+        },
+        "regressed_skills": [],
+        "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
+        "claims_not_made": [
+          "no curriculum mastery, promotion or Academy graduation",
+          "no claim that a passing state predicts a later lesson"
+        ]
+      },
+      "exam_answers_terminated": true,
+      "passed": false,
+      "candidate_sha256": "980ea65e570314dad021cdcecef95d1ef26730e4a456526f0c27ba9df1de2101",
+      "candidate_path": "control-shuffled_labels.pt",
+      "best_val_loss": 0.721098780632019
+    }
+  ],
+  "status": "complete",
+  "qualified": true,
+  "qualification_decision": {
+    "qualified": true,
+    "required_trained": 2,
+    "trained_passed": 3,
+    "trained_arms": 3,
+    "control_arms": 3,
+    "controls_passed": 0
+  },
+  "qualification_rule": "at least 2 of 3 trained seeds pass every preregistered condition, and no control arm passes",
+  "passing_seeds": [
+    20261112,
+    20261113,
+    20261114
+  ],
+  "controls_passed": [],
+  "cost": {
+    "optimizer_steps": 4800,
+    "loop_iterations": 6000,
+    "answer_tokens": 384000,
+    "cpu_seconds": 82.276,
+    "gpu_seconds": 0,
+    "paid_services": 0
+  },
+  "states": {
+    "trained-20261112": "learned_mapping",
+    "trained-20261113": "learned_mapping",
+    "trained-20261114": "learned_mapping",
+    "untrained-20261112": "failed_training",
+    "no_update-20261112": "failed_training",
+    "shuffled_labels-20261112": "failed_training"
+  }
+}

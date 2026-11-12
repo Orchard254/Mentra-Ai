@@ -1,10 +1,38 @@
 """Independent, read-only evaluation of native Mentra model windows."""
 from __future__ import annotations
 
+import math
+
 import torch
 from torch.nn import functional as F
 
 from ..modeling.transformer import MentraLM
+
+# Two-sided normal quantiles for the confidence levels the project uses.
+_NORMAL_QUANTILES = {0.90: 1.6448536269514722, 0.95: 1.959963984540054,
+                     0.99: 2.5758293035489004}
+
+
+def wilson_interval(successes: int, total: int, confidence: float = 0.95) -> tuple:
+    """Wilson score interval for a binomial proportion.
+
+    A normal approximation is wrong exactly where an examination is decided:
+    near 1.0 with a few hundred items. The Wilson interval stays inside the
+    unit interval and keeps a sensible width at 0 and 1.
+    """
+    if total < 0 or successes < 0 or successes > total:
+        raise ValueError('invalid binomial counts')
+    if confidence not in _NORMAL_QUANTILES:
+        raise ValueError(f'unsupported confidence level: {confidence}')
+    if total == 0:
+        return (0.0, 1.0)
+    z = _NORMAL_QUANTILES[confidence]
+    proportion = successes / total
+    denominator = 1 + z * z / total
+    centre = (proportion + z * z / (2 * total)) / denominator
+    spread = (z / denominator) * math.sqrt(proportion * (1 - proportion) / total
+                                          + z * z / (4 * total * total))
+    return (max(0.0, centre - spread), min(1.0, centre + spread))
 
 
 @torch.no_grad()

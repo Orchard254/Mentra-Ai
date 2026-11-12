@@ -10,7 +10,8 @@
       "allowed_initial_py": [
         "corpus.py",
         "foundations.py",
-        "readiness.py"
+        "readiness.py",
+        "codes.py"
       ]
     },
     "tokenization": {
@@ -40,7 +41,8 @@
         "trainer.py",
         "lessons.py",
         "scaffolds.py",
-        "readiness.py"
+        "readiness.py",
+        "academy.py"
       ]
     },
     "evaluation": {

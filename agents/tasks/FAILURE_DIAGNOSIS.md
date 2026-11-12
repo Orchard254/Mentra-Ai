@@ -144,6 +144,11 @@ certificate today; PR #74 is F0 evidence only.
   better, at least 2 of 3 seeds, and the constant-response control beaten.
 - **Cost:** CPU only, at most 1200 steps per seed, no paid service.
 
+**Update (2026-11-12):** the preregistered N1 contract now exists as
+[`agents/tasks/F1_QUALIFICATION.md`](F1_QUALIFICATION.md), with the concrete F1
+competency (the F1 code lesson, `src/mentra/data/codes.py`); its outcome is
+reported in `research/f1-qualification/REVIEW.md`.
+
 **Rules this diagnosis imposes on F2 and F3** (each needs its own
 preregistration and evidence):
 

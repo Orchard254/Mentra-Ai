@@ -1,0 +1,108 @@
+{
+  "task": "f1-qualification",
+  "contract": "agents/tasks/F1_QUALIFICATION.md",
+  "gate": "F1 qualification evidence for the Academy learning contract; it does not graduate a delivery-program gate and it promotes nothing on its own.",
+  "data_seed": 20261112,
+  "student_seeds": [
+    20261112,
+    20261113,
+    20261114
+  ],
+  "control_seed": 20261112,
+  "max_steps": 1200,
+  "batch_size": 32,
+  "learning_rate": 0.001,
+  "check_interval": 50,
+  "model": {
+    "context_size": 32,
+    "d_model": 64,
+    "n_heads": 4,
+    "n_layers": 2
+  },
+  "arms": [
+    "trained",
+    "untrained",
+    "no_update",
+    "shuffled_labels"
+  ],
+  "data_audit": {
+    "train": 112,
+    "validation": 256,
+    "exam": 1120,
+    "train_sha256": "6a8fe25eb15ee3749b996e7d54ce543f27d440cb5804ba18dc364c8b59953c0f",
+    "validation_sha256": "75be78b72fc5f6f4211b11c78804231902ef88aba9714e0ffbd0796dec0698b5",
+    "exam_sha256": "92a8bea10c43392bbb1746af535282bab0ede6065abddaf766e6c2f5a2266b1b",
+    "category_items": {
+      "code:Q": 280,
+      "code:R": 280,
+      "code:S": 280,
+      "code:T": 280,
+      "structure:uniform_group": 160,
+      "structure:mixed_groups": 960,
+      "structure:first_is_minority": 615,
+      "structure:first_not_smallest": 790
+    },
+    "answer_counts": {
+      "train": {
+        "Q": 28,
+        "R": 28,
+        "S": 28,
+        "T": 28
+      },
+      "validation": {
+        "Q": 64,
+        "R": 64,
+        "S": 64,
+        "T": 64
+      },
+      "exam": {
+        "Q": 280,
+        "R": 280,
+        "S": 280,
+        "T": 280
+      }
+    }
+  },
+  "torch": "2.15.0+cpu",
+  "python": "3.14.7",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "threads": 2,
+  "source_sha256": {
+    "__init__.py": "91447944015cec709e8aa7655f7e9d64e1e4508e7023a57fe3746911c0fc6fed",
+    "__main__.py": "307299fda7b77d22c64cb51430ec75e5f59d78e9c948786afb3b2544fe45e4b7",
+    "artifacts\\__init__.py": "05bf4b938699f27c617b3d1701e28e8790f21ad8cac400a4700a413d362d19d5",
+    "artifacts\\checkpoints.py": "ee5591572887f983089108e804ba410c6b482cd4308a8088a514396652698182",
+    "cli.py": "a8e5fb814d3d35f6557a583a44dfc62e8abd0bdb10ac084e8d6847a29ab5e261",
+    "data\\__init__.py": "6ab32aa7d4d3cf1a01b9de826665bfbce94c0d8e1f2833d93111b66ed8ab4e3c",
+    "data\\codes.py": "a176c2b9f961ead3adde949ce218df433a9e8ac1ab94bf1d06228fe2c7479b42",
+    "data\\corpus.py": "cd143e05d09860ee58c1524f7a4fcad4d4e4bb67598f75f185c412014f9adb65",
+    "data\\foundations.py": "40060e03ead22fdb5f6d2c9930c81c47b08ce22f0dde130aaacb4c33780f793a",
+    "data\\readiness.py": "f1f060a695bb46e7d50be502ac31f6fab3285cce69cb2e3646b620f519b9bc40",
+    "evaluation\\__init__.py": "4eb16782a592f96c94bf27259dc358d5f1b3565de5937395e8cca19ce0f5bf63",
+    "evaluation\\diagnosis.py": "1bf15d18218cbb8e79c0b4ec7a8b5a35d83b740b4d0779c7cf4c0e2cadab818d",
+    "evaluation\\metrics.py": "e4ffd606a7df6e4d9f1d0745df232ed14a75b9a62c470de820e60d6a84f8a174",
+    "evaluation\\operations.py": "bcb17a12f36a66d5c39f45c22fa042f8b0e5c95d7ef563543f57a3318687a270",
+    "evaluation\\readiness.py": "8e6cf84f8a2fae9bac0ff671c48214d560c83786beef68eab59db718392a1ee8",
+    "inference\\__init__.py": "ceddf3c0702f766c5754c728bf83880b723e3315394c63debe38c2ad9a0f3b05",
+    "inference\\generate.py": "12b82e86761ee89690c2d4b5aa38cb3ae117db27415d70c62390bf44f00bcd8e",
+    "infrastructure\\__init__.py": "dce213f98184ec5b280f8ccd00ce051c549faaa01da1c404bdc296d043395cfc",
+    "infrastructure\\doctor.py": "3ad4356da5f554f97096ccf713483a876d36271a152f07cdf6669d61b3551415",
+    "interfaces\\__init__.py": "1320f9d7ed3f8803ede97177ae3dcf924b2bc05ab8c2b63406d6ede738235698",
+    "interfaces\\cli.py": "222b57e167c7adceda615f9f878504c84e257eb040d99d0c1b4f30d39fb9f7b9",
+    "modeling\\__init__.py": "d6d3e434475945ebdacb8905db9ba8654ec2ecca23d150f38a1bdf98e9af151e",
+    "modeling\\transformer.py": "64bac9eab0edd8e9dcb6005a4b57667a7e685d96bd4fdd8398e87b0e24553410",
+    "tokenization\\__init__.py": "8ae76e986e40468aaab9340efb86f71afe4b57577081d5d52bc0742fcbeedddf",
+    "tokenization\\byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
+    "training\\__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
+    "training\\academy.py": "4cbb85499d6121ff8297d46992f6ebef3c297c6f775f30c3fb360b3b4ef8a6b1",
+    "training\\lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
+    "training\\readiness.py": "c02e6d269a4a59df500a786cfda502d3a6738c299d255b29a86d5642d38bd3b5",
+    "training\\scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
+    "training\\trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
+  },
+  "runner_sha256": "ddc0b17798d925e4b27aa2ffd0ff2b22c5589a80e2a75f7180a4e6512654531a",
+  "contract_sha256": "ad2e801aab969fb55225ab55a90c7d576053de5cb4705f87c06ca3e7b4833b09",
+  "exam_policy": "the student answers the withheld examination once per arm, after training; the examination never informs selection or thresholds; the constant-response control is computed analytically from the answer key without any model",
+  "retention_policy": "F1 is the first accepted student: the prior-skill inventory is explicitly zero and the retention check is recorded with that declaration",
+  "promotion": "no curriculum credit beyond the measured F1 verdict"
+}

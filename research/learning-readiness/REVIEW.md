@@ -1,6 +1,7 @@
 # Learning-readiness - learning report
 
 Date: 2026-11-12. Base: `main` @ `d6e3e06`. Branch: `research/learning-readiness`.
+Merged: [PR #74](https://github.com/Orchard254/Mentra-Ai/pull/74), `main` @ `30e9afa`.
 Contract: [`agents/tasks/READINESS.md`](../../agents/tasks/READINESS.md).
 Runner: [`run.py`](run.py). Evidence: [`results.json`](results.json),
 [`reproduction.json`](reproduction.json), [`protocol.json`](protocol.json),

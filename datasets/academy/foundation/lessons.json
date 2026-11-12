@@ -7,65 +7,107 @@
       "name": "Observe and reproduce raw symbols",
       "prerequisites": [],
       "input_mode": "raw_byte_continuation",
-      "goal": "Establish an observable copy/continuation interface without assuming English, counting, letter names, or classification.",
-      "proof": "Measured familiar and varied-length continuation; compare against a last-symbol-copy baseline.",
-      "implemented": true
+      "goal": "Establish a simple input/output continuation channel without asking the student to parse English, category words or numbers.",
+      "proof": "Unseen prefix lengths and actual native weights; measure against a copy-last-symbol baseline.",
+      "implemented": true,
+      "research_only": false
     },
     {
       "id": "K0.P1",
-      "name": "Recognize simple repetition and alternation",
+      "name": "Discover SAME versus DIFFERENT from paired symbols",
       "prerequisites": [
         "K0.P0"
       ],
-      "input_mode": "raw_byte_continuation",
-      "goal": "Distinguish repeated, alternating and other small motifs across changed operands.",
-      "proof": "Unseen combinations and rule contrasts beating trivial last-symbol copying.",
-      "implemented": false
+      "input_mode": "compact_pair_relation",
+      "goal": "Learn from balanced A|A=1 and A|B=0 demonstrations that 1 encodes identical symbols and 0 encodes distinct symbols; these are taught response labels, not understood English words.",
+      "proof": "Evaluate unseen pair combinations and a separate group of letters absent from the P1 lesson, with per-class and constant-label controls and K0.P0 retention.",
+      "implemented": true,
+      "research_only": true
     },
     {
-      "id": "K0.P2A",
-      "name": "Learn lowercase English alphabet inventory and order",
+      "id": "K0.P2",
+      "name": "Combine symbols while preserving order",
       "prerequisites": [
         "K0.P1"
       ],
-      "input_mode": "raw_byte_continuation",
-      "goal": "Learn ordered relationships across a to z, with adjacent and longer-range probes.",
-      "proof": "Novel positions and spans, not just repetition of a complete alphabet string.",
-      "implemented": false
-    },
-    {
-      "id": "K0.P2B",
-      "name": "Learn the inventory has 26 members",
-      "prerequisites": [
-        "K0.P2A"
-      ],
       "input_mode": "taught_symbolic_notation",
-      "goal": "Connect the known ordered inventory to the factual cardinality 26; teach numeral notation before testing it.",
-      "proof": "Demonstrate the cardinality fact with already-taught notation; do not claim general counting ability.",
-      "implemented": false
+      "goal": "Learn an explicitly demonstrated ordered JOIN operation: a+b=ab differs from b+a=ba.",
+      "proof": "Unseen operand combinations, swapped-order contrast and previously learned equality retention.",
+      "implemented": false,
+      "research_only": false
     },
     {
       "id": "K0.P3",
-      "name": "Discover uppercase/lowercase mapping",
+      "name": "Learn transforms through contrasts",
       "prerequisites": [
-        "K0.P2B"
+        "K0.P2"
       ],
       "input_mode": "taught_symbolic_notation",
-      "goal": "Relate lowercase symbols to uppercase variants and learn the case distinction.",
-      "proof": "New pairings and varying prompts after the prompt notation itself has been taught.",
-      "implemented": false
+      "goal": "Learn rule-like REVERSE and REPEAT transformations from structured examples, first teaching each command notation.",
+      "proof": "Novel lengths and input combinations; counterexamples distinguish memorizing last symbols from applying a transform.",
+      "implemented": false,
+      "research_only": false
     },
     {
-      "id": "K1",
-      "name": "Reuse symbols for ordered combination",
+      "id": "K0.P4",
+      "name": "Learn a tiny symbolic relational world",
       "prerequisites": [
         "K0.P3"
       ],
       "input_mode": "taught_symbolic_notation",
-      "goal": "Combine familiar symbols in order, eventually forming syllables and words.",
-      "proof": "Novel operand combinations and retention of earlier accepted competencies.",
-      "implemented": false
+      "goal": "Connect fictional entities to independently taught property and relation notations; ordinary English grammar and meaning are not assumed.",
+      "proof": "Novel names and arrangements; verify property and relation queries against a closed-world oracle.",
+      "implemented": false,
+      "research_only": false
+    },
+    {
+      "id": "K0.A0",
+      "name": "Learn English alphabet inventory and order",
+      "prerequisites": [
+        "K0.P4"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Introduce 26 written lowercase English letters and their ordering only after general relationship lessons.",
+      "proof": "Held-out neighbors, ordered spans and novel positions, not just complete-alphabet recitation.",
+      "implemented": false,
+      "research_only": false
+    },
+    {
+      "id": "K0.A1",
+      "name": "Learn the alphabet contains 26 letters",
+      "prerequisites": [
+        "K0.A0"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Teach the numeral conventions needed to express cardinality before asking the length of the English alphabet.",
+      "proof": "Demonstrate the 26-member fact; distinguish memorized fact from general counting.",
+      "implemented": false,
+      "research_only": false
+    },
+    {
+      "id": "K0.A2",
+      "name": "Learn uppercase/lowercase symbol mapping",
+      "prerequisites": [
+        "K0.A1"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Teach paired upper/lower forms and case labels after symbol inventory, order and size are understood.",
+      "proof": "Changed prompts and heldout pairings after their notation is taught.",
+      "implemented": false,
+      "research_only": false
+    },
+    {
+      "id": "K1",
+      "name": "Combine learned symbols into syllables and words",
+      "prerequisites": [
+        "K0.A2"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Apply verified combination principles to previously learned letters, then introduce phonics and language as separate capabilities.",
+      "proof": "Unseen syllables and word compositions while rechecking prior skill retention.",
+      "implemented": false,
+      "research_only": false
     }
   ],
-  "advancement": "Only a separately implemented protected examination and accepted parent checkpoint lineage can unlock stages after K0.P0. Public development results and training loss NEVER certify passage."
+  "advancement": "P0 and P1 have research candidate tooling only. Without independently accepted parent, P1 runs strictly as an explicit research-only same-weight trial, never a curriculum promotion. All later stages are blocked; protected exams, promotion and retention are still missing."
 }

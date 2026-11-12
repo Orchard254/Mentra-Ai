@@ -217,7 +217,8 @@ def categorize(rows) -> dict:
 
 
 def make_code_confirmation(lesson: Lesson, *, seed: int = CONFIRMATION_DATA_SEED,
-                            per_class: int = EXAM_PER_CATEGORY) -> tuple[Row, ...]:
+                            per_class: int = EXAM_PER_CATEGORY,
+                            exclude: tuple[Row, ...] | None = None) -> tuple[Row, ...]:
     """A fresh, untouched confirmation examination, disjoint from `lesson`.
 
     The confirmation examination is generated once, with its own data seed, and
@@ -226,12 +227,20 @@ def make_code_confirmation(lesson: Lesson, *, seed: int = CONFIRMATION_DATA_SEED
     prompt of `lesson`, every answer is recomputed by the oracle, and every
     preregistered category holds at least MIN_CATEGORY_ITEMS fresh items. It is
     the independent confirmation required before any F1 acceptance decision.
+
+    ``exclude`` optionally carries the rows of another frozen examination
+    whose prompts must also stay out of the items generated here; the
+    operands are excluded by the same mechanism. The F1 retention
+    examination (F2 contract) uses this to stay disjoint from the 20261115
+    frozen confirmation. Generation is unchanged when ``exclude`` is omitted.
     """
     rng = random.Random(seed)
     # `_sample_operand` tracks bare operands, so seed `used` with operands, not
     # full prompts; prompt-level disjointness is re-verified afterwards.
     used = {row.prompt[len(PROMPT_PREFIX):-1] for split in (lesson.train, lesson.validation, lesson.exam)
             for row in split}
+    if exclude is not None:
+        used |= {row.prompt[len(PROMPT_PREFIX):-1] for row in exclude}
     rows = []
 
     def class_accept(code):
@@ -293,11 +302,22 @@ def make_code_confirmation(lesson: Lesson, *, seed: int = CONFIRMATION_DATA_SEED
     return confirmation
 
 
-def validate_code_confirmation(rows: tuple[Row, ...], lesson: Lesson) -> dict:
-    """Fail closed on confirmation leakage, wrong labels or thin categories."""
+def validate_code_confirmation(rows: tuple[Row, ...], lesson: Lesson, *,
+                               exclude: tuple[Row, ...] | None = None) -> dict:
+    """Fail closed on confirmation leakage, wrong labels or thin categories.
+
+    Also fails closed when rows overlap the excluded examination (prompt
+    level), which is how the F1 retention examination is kept disjoint from
+    the 20261115 frozen confirmation.
+    """
     prompts = [row.prompt for row in rows]
     if len(set(prompts)) != len(prompts):
         raise ValueError('duplicate confirmation prompt')
+    if exclude is not None:
+        excluded = {row.prompt for row in exclude}
+        overlap = set(prompts) & excluded
+        if overlap:
+            raise ValueError(f'confirmation overlaps the excluded examination: {sorted(overlap)[:3]}')
     lesson_prompts = {row.prompt for split in (lesson.train, lesson.validation, lesson.exam)
                       for row in split}
     overlap = set(prompts) & lesson_prompts

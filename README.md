@@ -19,6 +19,10 @@ Mentra is an original AI-model development project. The immediate work uses a sm
 
 **Important:** The primary demonstrated teacher is a deterministic controller, not a larger LLM. The optional chat-completions adapter can request a lesson plan from a permissioned external LLM but has not been used for a real teaching run. We have not shown advantage over a fixed-curriculum baseline.
 
+## First free Google Colab training pilot
+
+The [Mentra Colab notebook](notebooks/Mentra_Colab_Native_Training.ipynb) and [setup guide](docs/COLAB_START.md) train the native `MentraLM` **from a fresh random initialization** and compare fixed lessons to error-diagnosed adaptive lessons. Because this is a **private** repo, download `main` as a ZIP through GitHub and upload that archive to the notebook; **do not paste a GitHub token**. No paid GPU or external LLM API is needed. The 80-step local smoke test executed end to end but scored **0/7 on final tests in both arms**, so it establishes a training workflow—not adaptive-teaching superiority or general-purpose model capability.
+
 ## Quick start
 
 Python 3.10+, PyTorch and pytest.

@@ -3,7 +3,9 @@
 
 ## Product mission
 
-Build **an original, independently runnable learning model** which acquires new skills and rules, retains previous capabilities **without rehearsal of old labeled training data**, generalizes to unfamiliar combinations and rule mechanisms, and learns each next skill at progressively **lower marginal total cost** (labels, optimizer work, CPU time and memory). The first objective gate is at least **five consecutive new skills across two distinct rule families**, replicated on fresh, independent seeds. A scripted teaching UI, retrieval database, or manually engineered symbolic rule solver does not satisfy this mission.
+**Long-term product goal:** Build and own **Mentra, an independent, increasingly capable AI model**—with its own maintained architecture, trained weights/checkpoints, tokenizer, data/training pipeline, evaluations, and standalone inference/deployment path. It should grow beyond restricted experimental grammars toward useful language understanding, reasoning and generalization. Mentra must not be merely an API wrapper, a scripted teacher, or a retrieval/FAQ product. Standard ML techniques and tools can be used; the actual student model and its capabilities must be independently demonstrable.
+
+**Distinctive research goal:** Make that owned model improve through accumulated learning: acquire new skills without rehearsing old labeled training examples, retain previously qualified abilities, reuse learned representations when beneficial, generalize to unfamiliar relationships, and reduce *total* marginal learning costs (labels, compute, time and memory) relative to strong controls. The five-new-skill/two-family evaluation is a **scientific intermediate gate**, not the terminal definition of the product. Teaching is only one possible training strategy, not the mission.
 
 ## Current honest verdict
 

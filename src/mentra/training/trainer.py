@@ -159,3 +159,138 @@ def train(opts: TrainOptions) -> dict:
               "limitations": "Byte-level small model; next-byte loss does not show useful language reasoning. No test set opened."}
     _save_json(report, opts.output_dir / "report.json")
     return report
+@dataclass(frozen=True)
+class AcademyTrainOptions:
+    """Separate, bounded K0 response-supervised training; never silently resumes a corpus run."""
+    train_exercises: Path
+    val_exercises: Path
+    output_dir: Path
+    max_steps: int = 100
+    eval_every: int = 20
+    batch_size: int = 4
+    learning_rate: float = 0.001
+    seed: int = 42
+    device: str = "cpu"
+    context_size: int = 256
+    d_model: int = 96
+    n_heads: int = 4
+    n_layers: int = 2
+
+
+def academy_batch(exercises: tuple, context_size: int, device: torch.device) -> tuple[torch.Tensor, torch.Tensor]:
+    """Train the answer only: no loss on instruction, question or teaching hint."""
+    from ..data.corpus import exercise_prompt
+    from ..tokenization.byte import ByteTokenizer
+
+    if not exercises:
+        raise ValueError("cannot build an empty Academy batch")
+    tok = ByteTokenizer()
+    inputs: list[list[int]] = []
+    targets: list[list[int]] = []
+    for ex in exercises:
+        prompt = exercise_prompt(ex, with_hint=ex.split == "train" and ex.phase != "independent_practice")
+        prefix = tok.encode(prompt)
+        episode = tok.encode(prompt + ex.expected_answer + "\n")
+        if len(episode) - 1 > context_size:
+            raise ValueError(f"exercise {ex.id} exceeds configured context_size")
+        x, y = episode[:-1], episode[1:]
+        y[:len(prefix) - 1] = [-100] * (len(prefix) - 1)
+        inputs.append(x)
+        targets.append(y)
+    length = max(map(len, inputs))
+    x_tensor = torch.zeros((len(inputs), length), dtype=torch.long, device=device)
+    y_tensor = torch.full((len(inputs), length), -100, dtype=torch.long, device=device)
+    for row, (x, y) in enumerate(zip(inputs, targets)):
+        x_tensor[row, :len(x)] = torch.tensor(x, dtype=torch.long, device=device)
+        y_tensor[row, :len(y)] = torch.tensor(y, dtype=torch.long, device=device)
+    return x_tensor, y_tensor
+
+
+@torch.no_grad()
+def academy_validation_loss(model: MentraLM, exercises: tuple, device: torch.device) -> float:
+    """Teacher-forced PUBLIC development loss; never call this an exam score."""
+    if not exercises:
+        raise ValueError("empty validation exercises")
+    model.eval()
+    losses = []
+    for ex in exercises:
+        x, y = academy_batch((ex,), model.cfg.context_size, device)
+        _, loss = model(x, y)
+        losses.append(float(loss.item()))
+    return sum(losses) / len(losses)
+
+
+def train_academy_k0(opts: AcademyTrainOptions) -> dict:
+    """Produce an unaccepted K0 candidate, not a graduation decision."""
+    from ..artifacts.checkpoints import file_sha256
+    from ..data.corpus import load_exercises, reject_exercise_overlap
+
+    if min(opts.max_steps, opts.eval_every, opts.batch_size) < 1 or opts.learning_rate <= 0:
+        raise ValueError("steps, evaluation interval, batch size and learning rate must be positive")
+    if opts.output_dir.exists() and any(opts.output_dir.iterdir()):
+        raise ValueError("Academy output folder must be empty; preserve previous candidate evidence")
+    device = resolve_device(opts.device)
+    train_records = load_exercises(opts.train_exercises, lesson_id="K0", split="train")
+    val_records = load_exercises(opts.val_exercises, lesson_id="K0", split="validation")
+    reject_exercise_overlap(train_records, val_records)
+    cfg = ModelConfig(context_size=opts.context_size, d_model=opts.d_model,
+                      n_heads=opts.n_heads, n_layers=opts.n_layers)
+    # Fail before writing any checkpoint if a teaching or validation question cannot fit.
+    for ex in train_records + val_records:
+        academy_batch((ex,), cfg.context_size, torch.device("cpu"))
+    torch.manual_seed(opts.seed)
+    model = MentraLM(cfg).to(device)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=opts.learning_rate)
+    meta = {"lesson_id": "K0", "train_sha256": file_sha256(opts.train_exercises),
+            "val_sha256": file_sha256(opts.val_exercises),
+            "train_examples": len(train_records), "validation_examples": len(val_records)}
+    protocol = {"objective": "response_only_next_byte_v1", "seed": opts.seed,
+                "batch_size": opts.batch_size, "learning_rate": opts.learning_rate,
+                "context_size": cfg.context_size, "n_heads": cfg.n_heads,
+                "n_layers": cfg.n_layers, "d_model": cfg.d_model}
+    opts.output_dir.mkdir(parents=True, exist_ok=True)
+    best_loss = math.inf
+    best_step = 0
+    history: list[dict] = []
+    started = time.monotonic()
+    for step in range(1, opts.max_steps + 1):
+        model.train()
+        indices = torch.randint(len(train_records), (opts.batch_size,)).tolist()
+        batch = tuple(train_records[i] for i in indices)
+        x, y = academy_batch(batch, cfg.context_size, device)
+        _, loss = model(x, y)
+        if not torch.isfinite(loss):
+            raise RuntimeError("nonfinite Academy training loss")
+        optimizer.zero_grad(set_to_none=True)
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+        optimizer.step()
+        if step == 1 or step % opts.eval_every == 0 or step == opts.max_steps:
+            # Public development loss, not an independent exercise exam.
+            val_loss = academy_validation_loss(model, val_records[:24], device)
+            if not math.isfinite(val_loss):
+                raise RuntimeError("nonfinite Academy validation loss")
+            history.append({"step": step, "train_answer_loss": float(loss.item()),
+                            "development_answer_loss": val_loss})
+            if val_loss < best_loss:
+                best_loss, best_step = val_loss, step
+                ckpt = training_state(model=model, optimizer=optimizer, step=step,
+                                      data=meta, training=protocol, best_val_loss=best_loss)
+                ckpt["academy"] = {"lesson_id": "K0", "accepted": False,
+                                   "objective": "response_only_next_byte_v1",
+                                   "parent_sha256": None}
+                atomic_torch_save(ckpt, opts.output_dir / "candidate.pt")
+    report = {"status": "candidate_not_graduated", "lesson_id": "K0",
+              "objective": "response_only_next_byte_v1",
+              "candidate_checkpoint": str(opts.output_dir / "candidate.pt"),
+              "candidate_sha256": file_sha256(opts.output_dir / "candidate.pt"),
+              "model_parameters": model.parameter_count(),
+              "data": meta, "training": protocol, "new_optimizer_steps": opts.max_steps,
+              "example_presentations": opts.max_steps * opts.batch_size,
+              "best_development_loss": best_loss, "best_step": best_step,
+              "validation_examples_used_per_check": min(24, len(val_records)),
+              "duration_seconds": round(time.monotonic() - started, 3),
+              "development_history": history,
+              "limitations": "No independent exercise exam or protected promotion gate has run."}
+    _save_json(report, opts.output_dir / "academy-report.json")
+    return report

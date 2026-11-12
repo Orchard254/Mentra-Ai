@@ -18,10 +18,13 @@ N2.1 tests one retention mechanism — **interleaved F1/F2 batches** (dedicated 
 
 ## Hypothesis
 
-Interleaved F1/F2 training (e.g., 3 F2 steps : 1 F1 step, or another fixed ratio) will:
-1. Keep F1 retention ≥0.95 on all 8 categories (dedicated F1 steps prevent catastrophic forgetting)
-2. Allow F2 to reach ≥0.95 on length-5/6 (full 32-slot F2 batches give longer sequences sufficient exposure)
-3. Qualify ≥2 of 3 trained seeds with no control arm passing
+The primary hypothesis is that **importance-independent L2 weight anchoring** toward the accepted F1 checkpoint allows F2 copying to be learned without replaying old F1 labeled examples:
+
+1. Weight-anchored F2-only training preserves F1 retention ≥0.95 on all 8 categories (weights stay close to F1 solution without F1 label exposure)
+2. Weight-anchored F2-only training allows F2 to reach ≥0.95 on length-5/6 (full 32-slot F2 batches)
+3. ≥2 of 3 weight-anchored seeds pass both gates
+
+The interleaved F1/F2 rehearsal arm is a **comparison baseline**, not the primary treatment. It explicitly replays F1 labels (step-separated rehearsal) and serves to show whether rehearsal-based retention works at all.
 
 This is a hypothesis, not an expected result. A negative result is a reportable result.
 
@@ -38,30 +41,39 @@ This is a hypothesis, not an expected result. A negative result is a reportable 
 - All examinations are generated and frozen **before** any candidate is scored on them
 
 **Arms (all CPU, same total step budget of 1200; F2 exposure differs by design):**
-| arm | parent | retention method | purpose |
-|-----|--------|------------------|---------|
-| `interleaved-f2` ×3 | accepted F1 (`F1/CODE-20261112`) | interleaved F1/F2 steps (starting ratio 4:1, disclosed below) | primary; tests whether dedicated F1 steps preserve F1 while full-slot F2 steps pass length-5/6 |
-| `interleaved-no-rehearsal` ×1 | accepted F1 (`F1/CODE-20261112`) | **genuine no-rehearsal**: F2 training only, NO F1 rows in any batch | negative control: demonstrates catastrophic F1 forgetting without any rehearsal (expected: F1 → 0.0, as in N2 noreplay arms) |
-| `weight-anchored` ×1 | accepted F1 (`F1/CODE-20261112`) | **non-rehearsal preservation**: L2 weight-anchoring toward F1 parent weights, F2 training only, NO F1 rows | tests whether weight regularization (no old-label replay) preserves F1 while F2 learns; addresses reviewer finding that interleaving is itself a rehearsal method |
-| `interleaved-control` ×1 | accepted F1 | no_update (gradients computed, step never applied) | control: must show 0 updates, fail exam |
-| `scratch-interleaved` ×1 | fresh init | same interleaved schedule, no F1 parent | matched-budget control: does prior F1 help F2? |
+| arm | seeds | parent | retention method | purpose |
+|-----|-------|--------|------------------|---------|
+| `weight-anchored` ×3 | 20261141, 20261142, 20261143 | accepted F1 (`F1/CODE-20261112`) | **Primary no-rehearsal treatment**: L2 weight anchoring toward F1 parent weights, F2 examples only, NO F1 rows in any batch | tests whether importance-independent L2 weight anchoring preserves F1 while F2 learns, without any old-label replay |
+| `interleaved-f2` ×3 | 20261131, 20261132, 20261133 | accepted F1 (`F1/CODE-20261112`) | **Rehearsal-based comparison**: interleaved F1/F2 steps (4:1 ratio), F1 rows appear in dedicated F1 steps | comparison baseline showing whether step-separated F1 rehearsal preserves F1 while full-slot F2 steps pass length-5/6 |
+| `f2-only-no-preservation` ×1 | 20261151 | accepted F1 (`F1/CODE-20261112`) | **Negative control**: ordinary F2-only fine-tuning, no preservation mechanism, NO F1 rows | shows what happens to F1 when F2 is trained with no retention method at all (expected: F1 → 0.0, catastrophic forgetting) |
+| `no-update` ×1 | 20261151 | accepted F1 (`F1/CODE-20261112`) | **Negative control**: gradients computed, optimizer step never applied | must show 0 weight updates and fail the F2 exam |
+| `scratch-f2` ×1 | 20261121 | fresh init | **Scratch baseline**: freshly initialized student trained on F2 only | matched-budget control: does prior F1 knowledge help F2 acquisition? |
 
 **Training-budget fairness (disclosed trade-off):**
 - Every trained arm receives **1200 total optimizer steps** at batch size 32, lr 1e-3.
-- `interleaved-f2` arms split their 1200 steps: **960 F2 steps + 240 F1 steps** (4:1 ratio). They receive **20% fewer F2 steps** than scratch (960 vs 1200) because 20% of the budget is devoted to F1 rehearsal.
-- `scratch-interleaved` receives **1200 F2 steps** (no F1 rehearsal).
-- This is **not matched on F2 exposure** — it is matched on **total compute**. The comparison answers: "given a fixed total compute budget, does adding F1 rehearsal preserve F1 while keeping F2 length-5/6 performance acceptable?" If F2 length-5/6 fails under interleaving, the likely cause is reduced F2 exposure (960 vs 1200 steps), and the 4:1 ratio would need adjustment (e.g., more F2 steps, more total steps) as a disclosed amendment.
-- F1 steps train on `make_code_lesson(seed=20261112).train` (112 rows, reused across 240 steps ≈ 68 presentations per row). F2 steps train on `make_copy_lesson(seed=20261122).train` (384 rows).
+- `weight-anchored` arms receive **1200 F2 steps** (full F2 exposure, no F1 rehearsal steps).
+- `interleaved-f2` arms split their 1200 steps: **960 F2 steps + 240 F1 steps** (4:1 ratio). They receive **20% fewer F2 steps** than weight-anchored (960 vs 1200) because 20% of the budget is devoted to F1 rehearsal.
+- `f2-only-no-preservation` receives **1200 F2 steps** (no preservation mechanism).
+- `scratch-f2` receives **1200 F2 steps** (fresh initialization).
+- This is **matched on total compute, not matched on F2 exposure**. The comparison answers: "given a fixed total compute budget, does adding a preservation method (weight anchoring or rehearsal) keep F1 while F2 learns?" Matched optimizer steps do **not** necessarily mean matched F2 exposure or matched compute cost — weight anchoring adds an L2 penalty computation per step, and interleaving changes the F2 data mix.
+- F2 steps train on `make_copy_lesson(seed=20261122).train` (384 rows). F1 rehearsal steps (interleaved only) train on `make_code_lesson(seed=20261112).train` (112 rows).
 
-**Interleaved schedule (starting hypothesis, not proven):** 4 F2 steps : 1 F1 step, repeating. Over 1200 total steps: **960 F2 steps + 240 F1 steps**. F1 steps train on `make_code_lesson(seed=20261112).train` (112 rows). F2 steps train on `make_copy_lesson(seed=20261122).train` (384 rows). On F1 steps, the batch is 100% F1 rows; on F2 steps, the batch is 100% F2 rows. **No F1 rows appear in F2 batches and no F2 rows appear in F1 batches** — this is step-separated rehearsal, not batch-mixed replay.
+**Weight-anchoring protocol (preregistered):**
+- **L2 objective:** `loss = F2_task_loss + λ × Σᵢ ||wᵢ − w_F1ᵢ||²` where the sum is over all model parameter tensors, `w` are current weights, and `w_F1` are the accepted F1 parent weights frozen at the start of training. No parameter normalization beyond the standard squared L2 distance.
+- **λ selection:** Public-validation-only selection. Three candidate λ values `{1e-4, 1e-3, 1e-2}` are evaluated on the F2 public validation split; the λ with the highest validation accuracy (tie-broken by lower validation loss) is selected and then fixed for all 1,200 steps. The examination never informs λ selection.
+- **λ starting value:** 1e-4 disclosed as the initial candidate.
+- **Three independent training seeds:** 20261141, 20261142, 20261143.
+- **Optimizer initialization:** Fresh `AdamW(model.parameters(), lr=1e-3)` initialized from the F1 parent weights. Optimizer state (momentum) starts at zero — not carried from F1 training, not reset mid-training.
+- **Optimizer reset policy:** No optimizer reset during the 1,200 steps. The optimizer is created once at the start and used for all steps.
+- **Fixed 1,200-step training budget:** All weight-anchored arms train for exactly 1,200 optimizer steps.
+- **Memory overhead:** The L2 penalty requires storing the frozen F1 parent weights (all parameter tensors) in memory alongside the current weights — approximately 2× the model parameter memory for the weight snapshot.
+- **Measured compute:** Per-arm optimizer steps, loop iterations, answer tokens (F2 only), wall time, checkpoint bytes, and L2 penalty compute overhead reported separately.
 
-**Interleaving is a rehearsal method.** The term "no disclosed replay" in the experiment title means no **batch-mixed** F1 replay (the N2 failure mode). Step-separated F1 rehearsal IS rehearsal — it re-exposes the model to F1 labels. The `interleaved-no-rehearsal` arm (F2 only, zero F1) is the genuine no-rehearsal control that demonstrates what happens without any F1 rehearsal at all.
+**Interleaved schedule (rehearsal comparison, starting hypothesis, not proven):** 4 F2 steps : 1 F1 step, repeating. Over 1200 total steps: **960 F2 steps + 240 F1 steps**. F1 steps train on `make_code_lesson(seed=20261112).train` (112 rows). F2 steps train on `make_copy_lesson(seed=20261122).train` (384 rows). On F1 steps, the batch is 100% F1 rows; on F2 steps, the batch is 100% F2 rows. **No F1 rows appear in F2 batches and no F2 rows appear in F1 batches** — this is step-separated rehearsal, not batch-mixed replay.
 
-**Weight-anchored arm (non-rehearsal preservation).** To test a preservation method that does **not** replay old labels at all, the `weight-anchored` arm trains on F2 only (zero F1 rows) but adds an L2 penalty toward the F1 parent weights: loss = F2_task_loss + λ × ||w − w_F1||². This constrains weight drift away from the F1 solution without ever presenting F1 examples. λ is a disclosed hyperparameter (starting value 1e-4). If weight anchoring preserves F1 (≥0.95 on all retention categories) while F2 passes length-5/6 (≥0.95), it demonstrates that non-rehearsal preservation is feasible. If it fails, the negative result is recorded — no old-label-free preservation method has yet been validated for this task.
+**Interleaving is a rehearsal method.** The term "no disclosed replay" in the experiment title means no **batch-mixed** F1 replay (the N2 failure mode). Step-separated F1 rehearsal IS rehearsal — it re-exposes the model to F1 labels.
 
-**Infrastructure gap (disclosed):** `train_stage` in `src/mentra/training/academy.py` supports per-batch replay mixing (replay rows mixed into every batch) but does **not** natively support step-level interleaving (dedicated F1 steps alternating with dedicated F2 steps). Implementing N2.1 requires either (a) extending `train_stage` with a step-interleaved mode, or (b) a custom training loop that alternates between F1 and F2 phases. This is a required code change before N2.1 training can run; it is not part of this preregistration.
-
-**Budgets (matched on total compute, not on F2 exposure):**
+**Budgets:**
 - Total steps: 1200 per trained arm
 - Batch size: 32
 - Learning rate: 1e-3 (AdamW), grad clip 1.0
@@ -77,14 +89,18 @@ This is a hypothesis, not an expected result. A negative result is a reportable 
 4. Failure-diagnosis classifier: `passed` with explicit prior-skill inventory `['F1/CODE']`
 5. Every answer terminated on both examinations
 
-**Qualification rule:** ≥2 of 3 `interleaved-f2` seeds pass all conditions AND no control arm passes (including `interleaved-no-rehearsal`, `weight-anchored`, and `interleaved-control`, all expected to fail either F1 retention or F2 exam). Otherwise N2.1 is not qualified; the result is recorded as a failure without weakening gates or tuning exams.
+**Qualification rule:**
+- **Weight-anchored treatment (primary):** ≥2 of 3 `weight-anchored` seeds pass all conditions (F2 gate AND F1 retention gate). A passing weight-anchored seed counts as **positive evidence** for no-rehearsal retention, not as a control failure.
+- **Interleaved rehearsal comparison:** Descriptive results only, reported separately. Does not count toward qualification.
+- **Negative controls:** `f2-only-no-preservation` and `no-update` must NOT pass (F1 → 0.0 expected for f2-only; 0 updates for no-update). `scratch-f2` is descriptive.
+- If the weight-anchored treatment does not meet its qualification rule, N2.1 is not qualified; the result is recorded as a failure without weakening gates or tuning exams.
 
-**Cost accounting (reported per arm):** optimizer steps, loop iterations, answer tokens (F2 and F1 counted separately), wall time, checkpoint bytes. Marginal F2 cost and all-in (F1 + F2) reported separately; no efficiency claim without matched-cost comparison to scratch.
+**Cost accounting (reported per arm):** optimizer steps, loop iterations, answer tokens (F2 only for weight-anchored, F2+F1 for interleaved), wall time, checkpoint bytes, L2 penalty compute overhead. Marginal F2 cost and all-in (F1 + F2) reported separately; no efficiency claim without matched-cost comparison to scratch.
 
 ## Data separation (binding)
 
 - Train / validation / examination are pairwise disjoint within each lesson (enforced by `validate_copy_lesson` and `validate_code_confirmation`)
-- The fresh F2 examination (seed 20261126) is generated by `make_copy_lesson(seed=20261126, exclude=n2_development_exam)` using the new `exclude` parameter. **Verified disjoint** from the N2 development examination — overlap is zero. `make_copy_lesson` now supports `exclude` (mirroring `make_code_confirmation`) and `validate_copy_lesson` enforces disjointness. Every label is recomputed by `copy_answer()`.
+- The fresh F2 examination (seed 20261126) is generated by `make_copy_lesson(seed=20261126, exclude=n2_all_prior_prompts)` using the new `exclude` parameter, where `n2_all_prior_prompts` includes **every prompt from the N2 development lesson's train, validation, and exam splits**. **Verified disjoint** from all previously exposed F2 prompts — overlap is zero. `make_copy_lesson` now supports `exclude` (mirroring `make_code_confirmation`) and `validate_copy_lesson` enforces split-level disjointness. Every label is recomputed by `copy_answer()`.
 - The fresh F1 retention exam (seed 20261125) is constructed via `make_code_confirmation(f1_lesson, seed=20261125, exclude=f1_confirmation + f1_retention_20261124)` — excluding **both** the 20261115 frozen confirmation AND the 20261124 retention exam items. Verified to produce **zero overlap** with all prior F1 data when both exclusions are applied; validated by `validate_code_confirmation`
 - Sealed examinations are opened exactly once per arm (F2) or twice (F1 retention, before/after)
 - The examination never informs checkpoint selection or threshold setting
@@ -93,7 +109,7 @@ This is a hypothesis, not an expected result. A negative result is a reportable 
 
 - Any retention failure or exam failure: arm rejected; accepted F1 parent remains lineage root; no silent reset; no post-hoc threshold changes; no sealed-exam tuning; rollback to parent is the default
 - Failure evidence is preserved as-is (checkpoints under `output/`, outside Git)
-- Replay percentage or schedule ratio may be tuned upward only as a **disclosed amendment** with both arms re-examined; deletion of any control arm (including `interleaved-no-rehearsal`) is not allowed
+- Replay percentage, schedule ratio, or λ values may be tuned upward only as a **disclosed amendment** with both arms re-examined; deletion of any control arm or the weight-anchored treatment arm is not allowed
 - If all trained arms fail, the design goes to a design review (two distinct failed approaches trigger one), not unbounded retries
 
 ## Explicitly NOT claimed
@@ -110,9 +126,10 @@ This is a hypothesis, not an expected result. A negative result is a reportable 
 
 ## Tests required with the change
 
-- Fresh examination generation is disjoint from all prior F1/F2 data (unit test): `make_copy_lesson(seed=20261126, exclude=n2_exam)` produces zero overlap with the N2 development exam
-- F1 retention exam category minimums are feasible: ≥200 for code/structure categories except `structure:uniform_group` ≥160
-- `make_copy_lesson` with `exclude` raises `ValueError` if any excluded prompt leaks into the fresh exam
-- Interleaved schedule produces the declared F1:F2 step ratio (unit test)
-- `classify_failure` with `accepted_skills=['F1/CODE']` fails closed on missing/duplicate/unexpected retention rows (existing tests cover this; no new training code)
-- Full suite: `pytest -q`, `mentra doctor`, architecture tests, file-size checks
+1. **Examination overlap rejection:** `make_copy_lesson(seed=20261126, exclude=n2_all_prior_prompts)` produces zero overlap with every N2 development prompt (train + validation + exam).
+2. **Correct interpretation of positive treatments vs negative controls:** A passing `weight-anchored` seed counts as positive evidence for no-rehearsal retention, not as a control failure. `f2-only-no-preservation` and `no-update` must fail.
+3. **Correct loss and gradients for weight anchoring:** Small synthetic model test verifying `loss = F2_task_loss + λ × ||w − w_F1||²` produces correct gradients that pull weights toward F1 parent weights.
+4. **No F1 labeled rows entering no-rehearsal training path:** The `weight-anchored` and `f2-only-no-preservation` arms present zero F1 rows per batch.
+5. **Correct per-category accuracy and termination enforcement:** Every F2 category ≥0.95, ≥200 items, termination 1.0; every F1 retention category ≥0.95, termination 1.0.
+6. **Preservation of accepted F1 lineage:** Parent checkpoint digest `26dfe6a9...` unchanged; `parent_officially_accepted=True`; `accepted_parent_id='F1/CODE-20261112'`.
+7. Full suite: `pytest -q`, `mentra doctor`, architecture tests, file-size checks.

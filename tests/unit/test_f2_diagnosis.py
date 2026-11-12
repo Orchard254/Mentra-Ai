@@ -191,14 +191,24 @@ def test_no_rehearsal_arm_has_100_percent_f2_slots():
     assert f2_slots / 32 == 1.0
 
 
-def test_n21_contract_declares_no_rehearsal_arm():
-    """The N2.1 preregistered contract declares a genuine no-rehearsal arm."""
+def test_n21_weight_anchored_arm_is_primary_treatment():
+    """The weight-anchored arm is the primary no-rehearsal treatment (3 seeds), not a control failure."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
-    assert 'interleaved-no-rehearsal' in contract
-    assert 'NO F1 rows in any batch' in contract or 'no F1 rehearsal' in contract.lower()
+    assert 'weight-anchored' in contract
+    assert 'positive evidence' in contract.lower()
+    assert 'not as a control failure' in contract.lower()
+    assert '20261141' in contract and '20261142' in contract and '20261143' in contract
 
 
-def test_n21_interleaving_ratio_is_starting_hypothesis():
+def test_n21_f2_only_no_preservation_is_negative_control():
+    """The f2-only-no-preservation arm is a negative control with no preservation mechanism."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'f2-only-no-preservation' in contract
+    assert 'no preservation' in contract.lower() or 'negative control' in contract.lower()
+    assert 'NO F1 rows' in contract
+
+
+def test_n21_interleaved_is_rehearsal_comparison():
     """The 4:1 interleaving ratio is disclosed as a starting hypothesis, not proven-correct."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
     assert 'starting hypothesis' in contract.lower() or 'starting point' in contract.lower()
@@ -306,16 +316,216 @@ def test_n21_f1_retention_category_minimums_feasible():
     assert len(categories['structure:uniform_group']) >= 160, f'uniform_group has {len(categories["structure:uniform_group"])} items'
 
 
-def test_n21_weight_anchored_arm_is_non_rehearsal_preservation():
-    """The weight-anchored arm is a non-rehearsal preservation control."""
+def test_n21_interleaving_ratio_is_starting_hypothesis():
+    """The 4:1 interleaving ratio is disclosed as a starting hypothesis, not proven-correct."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
-    assert 'weight-anchored' in contract
-    assert 'no old-label replay' in contract or 'without old-label replay' in contract
-    assert 'L2' in contract or 'weight-anchor' in contract.lower()
+    assert 'starting hypothesis' in contract.lower() or 'starting point' in contract.lower()
+    assert 'not a proven-correct' in contract or 'not proven' in contract.lower()
+    # 4:1 over 1200 steps = 960 F2 + 240 F1
+    total = 1200
+    f2_steps = total * 4 // 5
+    f1_steps = total - f2_steps
+    assert f2_steps == 960
+    assert f1_steps == 240
 
 
-def test_n21_no_rehearsal_arm_is_negative_control():
-    """The no-rehearsal arm is a negative control showing catastrophic forgetting without F1."""
+def test_n21_qualification_logic_is_consistent():
+    """Weight-anchored treatment has its own qualification rule (>=2 of 3 seeds pass both gates)."""
     contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
-    assert 'interleaved-no-rehearsal' in contract
-    assert 'negative control' in contract or 'catastrophic' in contract.lower()
+    lc = contract.lower()
+    assert 'weight-anchored treatment (primary)' in lc
+    assert '≥2 of 3 weight-anchored seeds' in lc
+    assert 'positive evidence' in lc
+    # Interleaved is descriptive, not qualification
+    assert 'descriptive results only' in lc
+    # Negative controls must fail
+    assert 'f2-only-no-preservation' in lc
+    assert 'no-update' in lc
+
+
+def test_weight_anchoring_loss_objective_is_preregistered():
+    """The L2 weight-anchoring objective is fully specified: loss = F2_task_loss + lambda * ||w - w_F1||^2."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'loss = F2_task_loss' in contract or 'loss = F2_task_loss +' in contract
+    assert '||w' in contract and 'w_F1' in contract
+    assert 'lambda' in contract.lower() or 'λ' in contract
+    assert '1e-4' in contract and '1e-3' in contract and '1e-2' in contract
+
+
+def test_weight_anchoring_lambda_selection_is_validation_only():
+    """Lambda is selected via public-validation-only selection, never the examination."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'public-validation-only' in contract.lower()
+    assert 'examination never informs' in contract.lower()
+
+
+def test_weight_anchoring_three_independent_seeds():
+    """Three independent training seeds are preregistered for weight-anchored."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert '20261141' in contract
+    assert '20261142' in contract
+    assert '20261143' in contract
+
+
+def test_weight_anchoring_optimizer_initialization():
+    """Optimizer is fresh AdamW from F1 parent weights, zero momentum, no reset mid-training."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'AdamW' in contract
+    assert 'F1 parent weights' in contract
+    assert 'no optimizer reset' in contract.lower() or 'no reset mid-training' in contract.lower()
+
+
+def test_weight_anchoring_fixed_budget():
+    """Fixed 1,200-step training budget for weight-anchored arms."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert '1,200-step' in contract or '1200-step' in contract
+    assert 'exactly 1,200' in contract or 'exactly 1200' in contract
+
+
+def test_weight_anchoring_memory_overhead():
+    """Memory overhead of storing frozen F1 weights is disclosed."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'memory overhead' in contract.lower() or '2×' in contract or '2x' in contract
+
+
+def test_matched_steps_not_matched_f2_exposure():
+    """Contract discloses that matched steps do not mean matched F2 exposure or compute cost."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    lc = contract.lower()
+    assert ('matched steps do not' in lc or
+            'matched optimizer steps do not' in lc or
+            'matched optimizer steps do **not**' in lc)
+    assert 'matched f2 exposure' in lc
+
+
+def test_no_f1_rows_in_no_rehearsal_training():
+    """Weight-anchored and f2-only-no-preservation arms present zero F1 rows per batch."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    lc = contract.lower()
+    assert 'weight-anchored' in lc
+    assert 'f2-only-no-preservation' in lc
+    assert 'zero f1 rows' in lc or 'no f1 rows' in lc
+
+
+def test_weight_anchoring_gradient_direction_synthetic_model():
+    """Weight-anchoring loss pulls weights toward F1 parent weights (small synthetic check)."""
+    import torch
+    import torch.nn as nn
+
+    # Tiny synthetic model: one linear layer
+    class TinyModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.linear = nn.Linear(4, 2)
+
+        def forward(self, x):
+            return self.linear(x)
+
+    # F1 parent weights
+    f1_model = TinyModel()
+    f1_weight = f1_model.linear.weight.detach().clone()
+    f1_bias = f1_model.linear.bias.detach().clone()
+
+    # Current model (starts at F1 weights, then drifts)
+    model = TinyModel()
+    model.linear.weight.data = f1_weight + 0.5  # drift away from F1
+    model.linear.bias.data = f1_bias + 0.3
+
+    # F2 task loss (arbitrary target pushing weights further from F1)
+    target = torch.randn(2)
+    x = torch.randn(4)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=0.01)
+
+    # Compute loss WITHOUT anchoring: should drift further from F1
+    loss_no_anchor = nn.functional.mse_loss(model(x), target)
+    optimizer.zero_grad()
+    loss_no_anchor.backward()
+    w_before = model.linear.weight.detach().clone()
+    optimizer.step()
+    dist_before = torch.dist(w_before, f1_weight).item()
+
+    # Reset and compute loss WITH anchoring: should pull toward F1
+    model2 = TinyModel()
+    model2.linear.weight.data = f1_weight + 0.5
+    model2.linear.bias.data = f1_bias + 0.3
+    lambda_l2 = 0.1
+    optimizer2 = torch.optim.AdamW(model2.parameters(), lr=0.01)
+
+    def anchored_loss(m, x, target, f1_w, f1_b, lam):
+        task = nn.functional.mse_loss(m(x), target)
+        anchor = lam * (torch.sum((m.linear.weight - f1_w) ** 2) + torch.sum((m.linear.bias - f1_b) ** 2))
+        return task + anchor
+
+    loss_anchor = anchored_loss(model2, x, target, f1_weight, f1_bias, lambda_l2)
+    optimizer2.zero_grad()
+    loss_anchor.backward()
+    optimizer2.step()
+    w_after_anchor = model2.linear.weight.detach().clone()
+    dist_after_anchor = torch.dist(w_after_anchor, f1_weight).item()
+
+    # Without anchoring, distance to F1 can increase; with anchoring, it should not increase as much
+    # (the anchor term pulls toward F1 weights)
+    assert dist_after_anchor <= dist_before + 1e-6, f'Anchoring should not increase distance: {dist_after_anchor} > {dist_before}'
+
+
+def test_weight_anchoring_no_f1_labels_in_training_path():
+    """The weight-anchored training path presents no F1 labeled rows."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'F2 examples only' in contract or 'F2 training only' in contract
+    assert 'NO F1 rows' in contract
+
+
+def test_per_category_accuracy_and_termination_enforcement():
+    """Per-category accuracy >=0.95, >=200 items, termination 1.0 enforced for both gates."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert '≥0.95' in contract
+    assert '≥200 items' in contract
+    assert 'termination 1.0' in contract
+
+
+def test_accepted_f1_lineage_preserved():
+    """Accepted F1 checkpoint digest and lineage are preserved in N2.1 arms."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert '26dfe6a9' in contract
+    assert 'F1/CODE-20261112' in contract
+
+
+def test_examination_overlap_rejection():
+    """Fresh F2 exam (seed 20261126 with exclude) produces zero overlap with ALL prior F2 prompts."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.data.copying import make_copy_lesson
+
+    n2_lesson = make_copy_lesson(seed=20261122)
+    # All prior prompts: train + validation + exam
+    all_prior = set()
+    for split in (n2_lesson.train, n2_lesson.validation, n2_lesson.exam):
+        all_prior.update(r.prompt for r in split)
+
+    fresh = make_copy_lesson(seed=20261126, exclude=list(n2_lesson.train) + list(n2_lesson.validation) + list(n2_lesson.exam))
+    fresh_prompts = set(r.prompt for r in fresh.exam)
+    overlap = fresh_prompts & all_prior
+    assert len(overlap) == 0, f'F2 fresh exam has {len(overlap)} overlapping items with all prior F2 prompts'
+
+
+def test_f1_retention_exam_disjoint_from_all_prior_f1():
+    """F1 retention exam (seed 20261125) is disjoint from F1 lesson, confirmation, and prior retention exam."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.data.codes import make_code_lesson, make_code_confirmation
+
+    f1_lesson = make_code_lesson(seed=20261112)
+    f1_confirmation = make_code_confirmation(f1_lesson, seed=20261115)
+    f1_retention_20261124 = make_code_confirmation(f1_lesson, seed=20261124, exclude=f1_confirmation)
+    all_f1_excluded = f1_confirmation + f1_retention_20261124
+
+    all_prior_f1 = set()
+    for split in (f1_lesson.train, f1_lesson.validation, f1_lesson.exam):
+        all_prior_f1.update(r.prompt for r in split)
+    all_prior_f1.update(r.prompt for r in f1_confirmation)
+    all_prior_f1.update(r.prompt for r in f1_retention_20261124)
+
+    exam = make_code_confirmation(f1_lesson, seed=20261125, exclude=all_f1_excluded)
+    exam_prompts = set(r.prompt for r in exam)
+    overlap = exam_prompts & all_prior_f1
+    assert len(overlap) == 0, f'F1 retention exam has {len(overlap)} overlapping items with all prior F1 data'

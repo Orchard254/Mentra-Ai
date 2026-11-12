@@ -1,5 +1,7 @@
 # Software engineering workflow — humans approve resources, agents write code
 
+**Learning mission:** [Mentra Academy](../product/LEARNING_CONTRACT.md) is mandatory. Agents work on **one evolving student** with prerequisite lessons, held-out exams and retention gates. A lesson training PR is NOT done unless it advances the accepted checkpoint lineage on actual new material or explicitly establishes K0 mastery. Scientific efficiency claims require matched cost comparisons but are not prerequisites for adopting the owner's curriculum.
+
 ## Change lifecycle
 
 1. **Specification:** agent opens a single issue/task with a user-visible outcome, success/failure tests, affected modules and risk. Architecture changes require an ADR.
@@ -7,6 +9,14 @@
 3. **Review:** tests, secure input/data checks, reproducibility, diff review, benchmark provenance, and rollback. PR template is mandatory.
 4. **Integration:** merge after required checks; when hosted CI cannot run because GitHub Actions credits are exhausted, require reproducibly executed tests in a trusted coding-agent environment, attach exact command/log/exit-code/source-SHA evidence, require independent review and explicitly record hosted CI blocked. Do not merge unattended until branch protection and permissions are verified. There is no automatic scientific qualification by merging.
 5. **Release:** tag only an independently tested model binary, attach checksum/model card, data license/provenance and benchmark card. An unqualified student is not a production release.
+
+## Additional definition of done for learning PRs
+
+- A lesson ID, subject, prerequisites, task/data provenance and split hashes; licensed or agent-authored examples.
+- Source weights inherited from last accepted student checkpoint, not silently reinitialized (except K0 fresh-lineage origin), with actual native parameter-update evidence.
+- A preregistered unseen new-skill examination, **old-skill retention check** at every transition, and fail-closed promotion or clear rollback outcome.
+- Separate record of *target acquisition steps*, total educational/teacher data, time and costs; no broad learning-speed claim inferred from a single short path.
+- No claims of working continual learning from the existing exact-same-corpus `--resume-from`; the changed-dataset continuation feature is currently missing.
 
 ## Definition of done
 

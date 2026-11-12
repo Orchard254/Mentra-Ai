@@ -11,7 +11,8 @@ cannot report a failed run cannot be trusted to report a successful one:
     No optimizer step at all; the freshly initialized student is scored.
 ``no_update``
     Gradients are computed but the optimizer step is never applied, so the
-    weights cannot change.
+    weights cannot change and the count of applied optimizer steps stays at
+    zero.
 ``shuffled_labels``
     The taught answers are permuted, so the student can memorise wrong answers
     and still fail the held-out examination.
@@ -114,6 +115,7 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
     tokens = 0
     iterations = 0
     optimizer_steps = 0
+    selected_loss: float | None = None
     best: tuple[tuple[float, float], dict, dict, int] | None = None
     started = time.monotonic()
     for step in range(1, options.max_steps + 1):
@@ -147,6 +149,7 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
                 best = (key, {name: tensor.detach().clone()
                               for name, tensor in model.state_dict().items()},
                         deepcopy(optimizer.state_dict()), step)
+                selected_loss = value
     if best is not None:
         model.load_state_dict(best[1], strict=True)
         optimizer.load_state_dict(best[2])
@@ -163,6 +166,7 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
         'changed_parameter_tensors': changed,
         'first_answer_loss': first_loss,
         'final_answer_loss': final_loss,
+        'selected_answer_loss': selected_loss,
         'answer_tokens_trained': tokens,
         'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),

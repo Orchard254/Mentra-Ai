@@ -1,18 +1,18 @@
 status complete
-cost {'optimizer_steps': 1200, 'loop_iterations': 1600, 'answer_tokens': 139756, 'cpu_seconds': 17.426, 'gpu_seconds': 0, 'paid_services': 0}
-trained            state=learned_mapping  steps= 400 iters= 400 changed= 28 loss 5.550455093383789 -> 0.006003555376082659 tokens=35966 secs=4.747
+cost {'optimizer_steps': 1200, 'loop_iterations': 1600, 'answer_tokens': 139756, 'cpu_seconds': 16.624, 'gpu_seconds': 0, 'paid_services': 0}
+trained            state=learned_mapping  steps= 400 iters= 400 changed= 28 loss 5.550455093383789 -> 0.006003555376082659 tokens=35966 secs=4.509
    teach 1.0 oracle_teach 1.0 val 1.0 exam 1.0 term 1.0 baseline 0.015625
-   weights 11aa896b4edd87f8 candidate b1f42cd4581f4629
+   weights 11aa896b4edd87f8 candidate b6ff33e0d09e3ae7
 untrained          state=failed_training  steps=   0 iters=   0 changed=  0 loss None -> None tokens=0 secs=0.013
    teach 0.0 oracle_teach 0.0 val 0.0 exam 0.0 term 0.0 baseline 0.015625
-   weights 8387ad246f25a232 candidate c6ed108f50e51a5d
-no_update          state=failed_training  steps=   0 iters= 400 changed=  0 loss 5.550455093383789 -> 5.552664756774902 tokens=35966 secs=3.437
+   weights 8387ad246f25a232 candidate a958f157c6212809
+no_update          state=failed_training  steps=   0 iters= 400 changed=  0 loss 5.550455093383789 -> 5.552664756774902 tokens=35966 secs=3.382
    teach 0.0 oracle_teach 0.0 val 0.0 exam 0.0 term 0.0 baseline 0.015625
-   weights 8387ad246f25a232 candidate c6ed108f50e51a5d
-shuffled_labels    state=memorized_only   steps= 400 iters= 400 changed= 28 loss 5.554778099060059 -> 0.012435758486390114 tokens=35877 secs=4.435
+   weights 8387ad246f25a232 candidate a958f157c6212809
+shuffled_labels    state=memorized_only   steps= 400 iters= 400 changed= 28 loss 5.554778099060059 -> 0.012435758486390114 tokens=35877 secs=4.336
    teach 1.0 oracle_teach 0.0125 val 0.0 exam 0.0 term 1.0 baseline 0.015625
-   weights af060b2e28723d9d candidate 8a2ae9d05233ffd2
-limited_teaching   state=memorized_only   steps= 400 iters= 400 changed= 28 loss 5.477532863616943 -> 0.0027618256863206625 tokens=31947 secs=4.794
+   weights af060b2e28723d9d candidate ccc5b1cf3a3c5c4d
+limited_teaching   state=memorized_only   steps= 400 iters= 400 changed= 28 loss 5.477532863616943 -> 0.0027618256863206625 tokens=31947 secs=4.384
    teach 1.0 oracle_teach 1.0 val 0.0 exam 0.0 term 1.0 baseline 0.015625
-   weights 897d0035fb3494fe candidate ee6a3135681921bb
+   weights 897d0035fb3494fe candidate 24563d874c8e96e0
 data_audit {'train': 80, 'validation': 32, 'exam': 64, 'train_sha256': '3b764f80568f8283a438d4dbec6db0cd9a5f15735294ea888764b957956abaca', 'validation_sha256': '44a946a7cfdf136fbcf5ab36ef57313390a1900e065e962c8fa25ca7556630fa', 'exam_sha256': '810430d963654b2827d3bbfbd55c33d325dddd3d2db81d5c1c024668e4219d87', 'symbols_per_position': {'0': 16, '1': 16}}

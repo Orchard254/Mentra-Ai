@@ -66,7 +66,7 @@
       "tokenization\\byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
       "training\\__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
       "training\\lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
-      "training\\readiness.py": "cb4f9fe6687b12f83207140f4110d963101fc6ec271df7615bbf1d8e8afa167e",
+      "training\\readiness.py": "c02e6d269a4a59df500a786cfda502d3a6738c299d255b29a86d5642d38bd3b5",
       "training\\scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
       "training\\trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
     },
@@ -114,6 +114,7 @@
         "changed_parameter_tensors": 28,
         "first_answer_loss": 5.550455093383789,
         "final_answer_loss": 0.006003555376082659,
+        "selected_answer_loss": 0.006003555376082659,
         "answer_tokens_trained": 35966,
         "example_presentations": 12800,
         "teaching_examples_used": 80,
@@ -173,7 +174,7 @@
             "validation_termination_rate": 1.0
           }
         ],
-        "seconds": 4.747
+        "seconds": 4.509
       },
       "teaching_score": {
         "correct": 80,
@@ -1289,7 +1290,7 @@
           "no efficiency, transfer or continual-learning claim"
         ]
       },
-      "candidate_sha256": "b1f42cd4581f4629fb8452d82cd3b5c2f762356ad12be0eee2c4741db354af69"
+      "candidate_sha256": "b6ff33e0d09e3ae7863b7f4b5d22229f2504a9b16953d9b0cb83b49e78ca17a4"
     },
     {
       "arm": "untrained",
@@ -1329,6 +1330,7 @@
         "changed_parameter_tensors": 0,
         "first_answer_loss": null,
         "final_answer_loss": null,
+        "selected_answer_loss": null,
         "answer_tokens_trained": 0,
         "example_presentations": 0,
         "teaching_examples_used": 80,
@@ -2749,7 +2751,7 @@
           "no efficiency, transfer or continual-learning claim"
         ]
       },
-      "candidate_sha256": "c6ed108f50e51a5da2df5f14f9f5d2287119f9f92f5761b5d3693d825ad299f8"
+      "candidate_sha256": "a958f157c6212809419fdde075bcaa33c4dc69ad956552374e3a9976f04c3ef9"
     },
     {
       "arm": "no_update",
@@ -2789,6 +2791,7 @@
         "changed_parameter_tensors": 0,
         "first_answer_loss": 5.550455093383789,
         "final_answer_loss": 5.552664756774902,
+        "selected_answer_loss": 5.504601001739502,
         "answer_tokens_trained": 35966,
         "example_presentations": 12800,
         "teaching_examples_used": 80,
@@ -2848,7 +2851,7 @@
             "validation_termination_rate": 0.0
           }
         ],
-        "seconds": 3.437
+        "seconds": 3.382
       },
       "teaching_score": {
         "correct": 0,
@@ -4264,7 +4267,7 @@
           "no efficiency, transfer or continual-learning claim"
         ]
       },
-      "candidate_sha256": "c6ed108f50e51a5da2df5f14f9f5d2287119f9f92f5761b5d3693d825ad299f8"
+      "candidate_sha256": "a958f157c6212809419fdde075bcaa33c4dc69ad956552374e3a9976f04c3ef9"
     },
     {
       "arm": "shuffled_labels",
@@ -4304,6 +4307,7 @@
         "changed_parameter_tensors": 28,
         "first_answer_loss": 5.554778099060059,
         "final_answer_loss": 0.012435758486390114,
+        "selected_answer_loss": 0.012435758486390114,
         "answer_tokens_trained": 35877,
         "example_presentations": 12800,
         "teaching_examples_used": 80,
@@ -4363,7 +4367,7 @@
             "validation_termination_rate": 1.0
           }
         ],
-        "seconds": 4.435
+        "seconds": 4.336
       },
       "teaching_score": {
         "correct": 80,
@@ -5702,7 +5706,7 @@
           "no efficiency, transfer or continual-learning claim"
         ]
       },
-      "candidate_sha256": "8a2ae9d05233ffd25edcfa7e8cbd6473af766606fde4a6cd5005da4582c1dc22"
+      "candidate_sha256": "ccc5b1cf3a3c5c4d39a7fade6e65c4647193a589b5c5889ca26ca313f057cc07"
     },
     {
       "arm": "limited_teaching",
@@ -5742,6 +5746,7 @@
         "changed_parameter_tensors": 28,
         "first_answer_loss": 5.477532863616943,
         "final_answer_loss": 0.0027618256863206625,
+        "selected_answer_loss": 0.0027618256863206625,
         "answer_tokens_trained": 31947,
         "example_presentations": 12800,
         "teaching_examples_used": 4,
@@ -5801,7 +5806,7 @@
             "validation_termination_rate": 1.0
           }
         ],
-        "seconds": 4.794
+        "seconds": 4.384
       },
       "teaching_score": {
         "correct": 4,
@@ -6458,7 +6463,7 @@
           "no efficiency, transfer or continual-learning claim"
         ]
       },
-      "candidate_sha256": "ee6a3135681921bbbbdc7c8ebb9d3d3bbd0e856749e40976737e99b77a93c083"
+      "candidate_sha256": "24563d874c8e96e0e05c4ed6696e9e4b473d4607db01ab581c80515e3321eadb"
     }
   ],
   "status": "complete",
@@ -6466,7 +6471,7 @@
     "optimizer_steps": 1200,
     "loop_iterations": 1600,
     "answer_tokens": 139756,
-    "cpu_seconds": 17.426,
+    "cpu_seconds": 16.624,
     "gpu_seconds": 0,
     "paid_services": 0
   },

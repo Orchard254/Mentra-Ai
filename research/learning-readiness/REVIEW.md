@@ -57,10 +57,17 @@ curriculum:
 
 Measured detail of the `trained` arm: answer loss 5.550 -> 0.006, 28 of 28
 parameter tensors changed, 35,966 answer tokens, 400 optimizer steps applied,
-4.7 CPU seconds. The best constant-label answer scores 0.0156 on the same
+4.5 CPU seconds. The best constant-label answer scores 0.0156 on the same
 examination - all 64 examination answers are distinct, so a constant student
 scores exactly 1/64 - while the trained student scores 64/64. The student is
 answering from its input, not from a constant.
+
+The training record separates the loss of the **selected** checkpoint
+(`selected_answer_loss`) from the loss of the **last** loop iteration
+(`final_answer_loss`), because for a failing run they differ: the `no_update`
+arm selected step 100 (loss 5.5046) and ended on step 400 (loss 5.5527), and
+both are recorded. Neither value shows a decrease, so the verdict is
+`failed_training` either way.
 
 The three states are what make the experiment useful:
 
@@ -118,6 +125,15 @@ Two independent agents reviewed this change; neither wrote any of the code.
   above), a recorded comparison of the reproduction hashes (now in
   `reproduction.json`), a runner orchestration test (added), and an alignment
   of the integration test budget with the evidenced 400 steps (aligned).
+- A second verification pass on the corrected code confirmed both required
+  fixes behave as intended: with a perfect teaching and examination score but
+  zero applied optimizer steps the verdict is `failed_training`, and with
+  taught answers that disagree with the oracle it is `memorized_only`; the
+  same probe against the pre-fix code returned `learned_mapping` in both
+  cases, so the gate is demonstrably discriminative. That pass also noted
+  that the reported loss was the last loop iteration rather than the selected
+  checkpoint's; both are now recorded separately (`selected_answer_loss` and
+  `final_answer_loss`) and the verdicts are unchanged.
 
 ## Honest limits
 

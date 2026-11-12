@@ -65,7 +65,7 @@
     "tokenization\\byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
     "training\\__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
     "training\\lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
-    "training\\readiness.py": "cb4f9fe6687b12f83207140f4110d963101fc6ec271df7615bbf1d8e8afa167e",
+    "training\\readiness.py": "c02e6d269a4a59df500a786cfda502d3a6738c299d255b29a86d5642d38bd3b5",
     "training\\scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
     "training\\trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
   },

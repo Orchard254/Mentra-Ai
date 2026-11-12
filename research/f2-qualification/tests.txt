@@ -1,0 +1,112 @@
+# Verification transcript for the Issue #82 F2 (N2) development run and its evidence.
+# Environment: Windows 11, CPython 3.14.7, torch 2.15.0+cpu (CPU only), 2 threads.
+# GitHub-hosted CI is unavailable (exhausted Actions credit); these are the
+# trusted local agent-runner results, with the exit code of every command.
+# git HEAD of the parent commit for the source changes: b5a7ac3af9df775e0fc6bd06d0449a87e6192a0c
+# (this transcript and the evidence are committed by the following commits;
+#  the run's runner is pinned as f1b2fed0d6104931c644cdfc70219541e7ea6e589230ae0066f701d8404e41e5)
+
+# --- Pre-flight (before any F2 budget was spent) ---
+$ Get-FileHash -Algorithm SHA256 output\accepted\f1-code-seed-20261112.pt
+exit code: 0
+  26DFE6A9C590B5E730069AEE0966D4CA0458DA92DCC11BDEB7A6B610A1CC6623   (== issue #80 pin; unchanged after the run)
+
+$ python research/f1-acceptance/accept.py --verify
+exit code: 0
+  "ok": true
+  "accepted_file_sha256": "26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623"
+  "manifest_ok": true
+
+$ python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json
+exit code: 0
+  {"failures": [], "checks": 108, "passed": true}
+
+$ mentra doctor
+exit code: 0
+  "status": "pass"   (real_gradient_update: true)
+
+$ python -m pytest -q
+exit code: 0
+  167 passed, 7888 warnings in 27.20s
+
+# --- A 1-step smoke run validated the pipeline mechanics end-to-end and was
+# --- DELETED before the recorded run (pre-retention == 1.0000 on the fresh
+# --- seed-20261124 F1 items for every accepted-parent arm; pre-fingerprint
+# --- checks true; retention openings == 2 per arm; qualified=false as
+# --- expected). Disclosed in REPORT.md § Caveats and in the commit message.
+
+# --- The recorded run ---
+$ python research/f2-qualification/run.py output/f2-qualification
+exit code: 0   (all nine arms completed; status: complete)
+  Per-arm one-line summaries (as printed by the runner):
+  accepted-f2-replay  seed=20261131 passed=false verdict=learned_mapping diagnosis=passed exam=0.95625 term=1.0 f1_retention_post=1.0 failed=[length:5, length:6] steps=1200
+  accepted-f2-replay  seed=20261132 passed=false verdict=learned_mapping diagnosis=passed exam=0.97250 term=1.0 f1_retention_post=1.0 failed=[length:5] steps=1200
+  accepted-f2-replay  seed=20261133 passed=false verdict=learned_mapping diagnosis=passed exam=0.96750 term=1.0 f1_retention_post=1.0 failed=[length:5] steps=1200
+  accepted-f2-noreplay seed=20261131 passed=false verdict=learned_mapping diagnosis=forgetting exam=0.991875 term=1.0 f1_retention_post=0.0 failed=[] steps=1200
+  accepted-f2-noreplay seed=20261132 passed=false verdict=memorized_only diagnosis=memorized_without_generalization exam=0.9475 term=1.0 f1_retention_post=0.0 failed=[length:4, length:5, shape:adjacent_double, shape:all_unique] steps=1200
+  accepted-f2-noreplay seed=20261133 passed=false verdict=learned_mapping diagnosis=forgetting exam=0.98125 term=1.0 f1_retention_post=0.0 failed=[] steps=1200
+  scratch-f2          seed=20261121 passed=false verdict=memorized_only diagnosis=memorized_without_generalization exam=0.876875 term=1.0 f1_retention_post=0.0 failed=[length:4, length:5, length:6, shape:adjacent_double, shape:all_unique, shape:contains_repeat, shape:first_eq_last] steps=1200
+  accepted-no-update  seed=20261131 passed=false verdict=failed_training diagnosis=failed_training exam=0.0 term=1.0 f1_retention_post=1.0 failed=[length:3..6, shape:adjacent_double, shape:all_unique, shape:contains_repeat, shape:first_eq_last] steps=0
+  accepted-baseline   seed=20261131 passed=false verdict=failed_training diagnosis=failed_training exam=0.0 term=1.0 f1_retention_post=1.0 failed=[all 8] steps=0
+  Final: qualified=false; passing_replay_seeds=[]; gating_controls_passed=[];
+         noreplay reported (0.991875 / 0.9475 / 0.98125, not gated);
+         scratch reported (0.876875, not gated);
+  cost: optimizer_steps=8400 answer_tokens=1650634 replay_answer_tokens=28800
+        cpu_seconds=229.935 gpu_seconds=0 paid_services=0 checkpoint_bytes_written=11267363
+        prior_f1_cost: 4800 steps / 384000 tokens / 82.276 CPU-seconds (read from research/f1-qualification/evidence/results.json)
+
+$ Get-FileHash -Algorithm SHA256 output\accepted\f1-code-seed-20261112.pt   (after the run)
+exit code: 0
+  26DFE6A9C590B5E730069AEE0966D4CA0458DA92DCC11BDEB7A6B610A1CC6623   (parent artifact unchanged)
+
+# --- Evidence integrity ---
+$ git cat-file blob HEAD:research/f2-qualification/evidence/protocol.json | sha256
+exit code: 0
+  bd3f911712e1507676c3c89ac68af5582dc1620b13e9ea71f624aa7f2149e748   (== committed LF blob; equals sha256 of CRLF->LF normalised file)
+$ git cat-file blob HEAD:research/f2-qualification/evidence/results.json | sha256
+exit code: 0
+  d55c7b943c87f3865b005e26d6907c2338b408e8ec54bdabc1ba70a44d74d8a2   (== committed LF blob)
+$ git cat-file blob HEAD:research/f2-qualification/run.py | sha256
+exit code: 0
+  f1b2fed0d6104931c644cdfc70219541e7ea6e589230ae0066f701d8404e41e5   (== protocol.runner_sha256)
+$ git cat-file blob HEAD:agents/tasks/F2_COPYING.md | sha256
+exit code: 0
+  931a8a022db56a2f6d45cae2194086f9ea580cfd72388b843f854d6d551b09c1   (== protocol.contract_sha256)
+$ embedded protocol in results.json == protocol.json   (python json.loads on both, sort_keys compare)
+exit code: 0
+  True   (source_sha256: 32/32 files recompute equal; retention exam digest a8ba986b... regenerates exactly and is disjoint from the F1 lesson splits and from the 20261115 frozen confirmation)
+
+# --- Re-verification after the evidence commit ---
+$ python -m pytest -q
+exit code: 0
+  167 passed, 7888 warnings in 27.20s
+$ python -m pytest -q tests/architecture
+exit code: 0
+  14 passed, 504 warnings in 0.23s
+$ python -m pytest -q tests/unit
+exit code: 0
+  127 passed, 5214 warnings in 23.19s
+$ python -m pytest -q tests/integration
+exit code: 0
+  26 passed, 246 warnings in 11.10s
+$ python -m pytest -q tests/unit/test_copying.py
+exit code: 0
+  12 passed, 421 warnings in 0.55s
+$ python -m ruff check <changed files>
+exit code: 0
+  All checks passed!
+  (pre-existing 5 findings in tests/unit/test_evaluation.py unchanged at HEAD; none new)
+$ mentra doctor
+exit code: 0
+  "status": "pass"
+$ python research/f1-acceptance/accept.py --verify
+exit code: 0
+  "ok": true   "manifest_ok": true
+$ git status
+  On branch research/f2-qualification; nothing to commit, working tree clean
+$ git diff --stat main
+  research/f2-qualification/evidence/{protocol.json, results.json}   (committed verbatim, LF)
+  research/f2-qualification/run.py 462 lines (+)
+  src/mentra/training/academy.py  (+50 optional disclosed replay; omitted-replay line byte-identical to main)
+  src/mentra/data/codes.py        (+26 default-off `exclude`; generation unchanged when omitted - pinned by test against the frozen digest 142982232f...)
+  tests/unit/test_academy_stage.py +68; tests/unit/test_codes.py +40

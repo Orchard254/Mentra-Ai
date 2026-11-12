@@ -1,3 +1,10 @@
+## Program gate and dependency status
+
+- Milestone: G00 / G01 / G02 / G03 / G04 / G05 / G06 / G07 / G08 (select one)
+- Gate dependency status and linked issue: 
+- Pre-registered independent acceptance criteria / locked baseline and sealed-test boundary:
+- Evidence for advance vs exploratory work (do not declare gate passed solely because tests pass):
+
 ## Goal and owner-visible outcome
 
 - Linked task / acceptance criteria:

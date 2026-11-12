@@ -1,11 +1,11 @@
 """Activate and verify Mentra's first officially accepted F1 checkpoint.
 
-Owner decision recorded in GitHub issue #80 (Orchard254, 2026-11-12):
-the F1/CODE candidate trained in the preregistered N1 experiment (student
-seed 20261112) is approved for official acceptance as the first accepted
-student checkpoint. Issue #80 pins the original candidate's file and weight
-digests; this script refuses to do anything unless every pinned digest and
-the committed development/confirmation evidence agree exactly.
+Owner decision recorded in GitHub issue #80 (Orchard254, 2026-11-12): the
+F1/CODE candidate (N1 experiment, student seed 20261112) is approved for
+official acceptance as the first accepted student checkpoint. Issue #80 pins
+the original candidate's file and weight digests; this script refuses to do
+anything unless every pinned digest and the committed development/confirmation
+evidence agree exactly.
 
 Steps performed by the default run:
 
@@ -20,20 +20,22 @@ Steps performed by the default run:
    reference, exact lineage `parent=null`, evidence digests). The original
    candidate is never modified.
 3. Independently reload the accepted artifact (`load_checkpoint` +
-   `model_from_checkpoint`) and verify schema, config, weight fingerprint,
-   acceptance flag and evidence linkage. The accepted file digest will differ
-   from the original (metadata changed); the weight fingerprint must not.
+   `model_from_checkpoint`); verify schema, config, weight fingerprint,
+   acceptance flag and evidence linkage. The weight fingerprint must not change.
 4. Write the durable acceptance manifest (`acceptance-manifest.json`, no
    weight bytes) with the digests and the backup/restore method.
 
 The accepted artifact is written outside Git (`output/accepted/`, ignored);
 Git carries only the manifest and this tool. Refuses to overwrite an existing
-accepted artifact or manifest; use ``--verify`` for read-only re-verification.
+accepted artifact or manifest; `--verify` is read-only and fails closed on a
+missing, unreadable, wrong-schema or mismatched manifest (any expected entry
+field or embedded evidence digest): exit 2, never success.
 
     python research/f1-acceptance/accept.py            # steps 1-4
     python research/f1-acceptance/accept.py --verify   # read-only checks
 
-Exits 0 on success; exits 2 on any verification failure.
+Exits 0 on success; exits 2 on any verification failure, including a
+missing/unreadable/mismatched acceptance manifest.
 """
 import argparse
 import hashlib
@@ -301,27 +303,68 @@ def write_manifest(results):
     results['manifest_path'] = MANIFEST.relative_to(REPO).as_posix()
 
 
+def verify_manifest(results, manifest_path=None):
+    """Verify the committed acceptance manifest; fail closed on any defect.
+
+    Missing, unreadable, wrong-schema or mismatched manifests are hard
+    errors (``fail`` -> exit 2). Every expected entry field and embedded
+    evidence digest is recomputed and compared: the artifact file digest,
+    the weight fingerprints, the confirmation protocol and evidence digests,
+    the lineage and the configuration. ``manifest_path`` defaults to the
+    committed default registry.
+    """
+    if manifest_path is None:
+        manifest_path = MANIFEST
+    manifest_path = Path(manifest_path)
+    if not manifest_path.is_file():
+        fail(f'acceptance manifest is missing: {manifest_path}')
+    try:
+        raw = manifest_path.read_bytes()
+        manifest = json.loads(raw.replace(b'\r\n', b'\n').decode('utf-8'))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        fail(f'acceptance manifest is unreadable: {error}')
+    if not isinstance(manifest, dict) or manifest.get('schema') != 'mentra-accepted-checkpoints/1':
+        fail('acceptance manifest has an unknown schema')
+    entries = manifest.get('accepted_checkpoints')
+    if not isinstance(entries, list) or len(entries) != 1:
+        fail('acceptance manifest must list exactly the one expected accepted checkpoint')
+    entry = entries[0]
+
+    def expect(actual, expected, what):
+        if actual != expected:
+            fail(f'acceptance manifest {what} mismatch: {actual!r} != {expected!r}')
+
+    expect(entry.get('id'), 'F1/CODE-20261112', 'entry id')
+    expect(entry.get('lesson'), EXPECTED['accepted_lesson_id'], 'entry lesson')
+    expect(entry.get('decision'), 'first_accepted_student', 'entry decision')
+    expect(entry.get('accepted_at'), '2026-11-12', 'entry accepted_at')
+    if OWNER_APPROVAL not in str(entry.get('owner_approval')):
+        fail('acceptance manifest owner approval reference is missing or altered')
+    expect(entry.get('main_merge_sha'), MAIN_MERGE, 'entry main_merge_sha')
+    expect(entry.get('configuration'), EXPECTED['configuration'], 'entry configuration')
+    expect(entry.get('model_weights_sha256'), EXPECTED['final_weights_sha256'], 'entry model weight fingerprint')
+    expect(entry.get('initial_weights_sha256'), EXPECTED['initial_weights_sha256'], 'entry initial weight fingerprint')
+    expect(entry.get('file_sha256'), results['accepted_file_sha256'], 'entry file digest does not match the accepted artifact')
+    expect(entry.get('parent'), None, 'entry lineage parent is not null')
+    expect(entry.get('prior_accepted_skills'), [], 'entry prior accepted skills')
+    expect(entry.get('artifact_path'), ACCEPTED.relative_to(REPO).as_posix(), 'entry artifact path')
+    expect(entry.get('original_candidate_path'), CANDIDATE.relative_to(REPO).as_posix(), 'entry candidate path')
+    expect(entry.get('original_candidate_file_sha256'), EXPECTED['candidate_file_sha256'], 'entry candidate digest')
+    expect(entry.get('original_candidate_preserved_readonly'), True, 'entry candidate preservation flag')
+    for section, results_key in (('development_evidence', 'development_evidence'),
+                                 ('frozen_confirmation_evidence', 'confirmation_evidence')):
+        embedded, recomputed = entry.get(section), results[results_key]
+        if not isinstance(embedded, dict):
+            fail(f'acceptance manifest lacks {section}')
+        for key, value in recomputed.items():
+            expect(embedded.get(key), value, f'{section}.{key}')
+    results['manifest_sha256'] = file_sha256_lf(manifest_path)
+    results['manifest_ok'] = True
+
+
 def verify_only(results):
     check_accepted(results)
-    if MANIFEST.is_file():
-        results['manifest_sha256'] = file_sha256_lf(MANIFEST)
-        manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
-        entry = manifest['accepted_checkpoints'][0]
-        if entry['file_sha256'] != results['accepted_file_sha256']:
-            fail('manifest file digest does not match the accepted artifact on disk')
-        if entry['model_weights_sha256'] != EXPECTED['final_weights_sha256']:
-            fail('manifest weight fingerprint mismatch')
-        for manifest_section, results_key, key in (
-                ('development_evidence', 'development_evidence', 'sha256'),
-                ('frozen_confirmation_evidence', 'confirmation_evidence', 'sha256'),
-                ('frozen_confirmation_evidence', 'confirmation_evidence', 'protocol_sha256')):
-            expected = results[results_key][key]
-            actual = entry.get(manifest_section, {}).get(key)
-            if actual != expected:
-                fail(f'manifest embeds a stale {manifest_section}.{key}: {actual} != {expected}')
-        results['manifest_ok'] = True
-    else:
-        results['manifest_ok'] = False
+    verify_manifest(results)
 
 
 def main():
@@ -335,15 +378,13 @@ def main():
     check_confirmation(results)
     if args.verify:
         verify_only(results)
-        results['manifest_ok'] = results.get('manifest_ok', False)
     else:
         checkpoint = load_checkpoint(CANDIDATE)
         foundation = checkpoint.get('foundation') or {}
         build_accepted(checkpoint, foundation, results)
         check_accepted(results)
         write_manifest(results)
-        # Defense in depth: re-verify everything, including the manifest, before
-        # declaring activation complete.
+        # Defense in depth: re-verify everything, including the manifest, before succeeding.
         verify_only(results)
         # Preserve the original candidate read-only after everything verified.
         try:

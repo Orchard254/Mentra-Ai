@@ -340,3 +340,84 @@ def test_readiness_verdict_reports_a_missing_loss_history_as_unverified():
                                 teaching=good,teaching_oracle=good,exam=good,baseline_accuracy=.1)
     assert verified['state']=='learned_mapping'
     assert verified['fully_verified'] is True
+
+def test_length6_copy_answer_terminates_with_lesson_aware_budget():
+    from types import SimpleNamespace
+    from mentra.data.foundations import Row
+    from mentra.evaluation.operations import score_operations
+
+    class Copy6Model(torch.nn.Module):
+        """Emits each record's COPY operand back, then a newline."""
+        cfg = SimpleNamespace(context_size=32)
+
+        def forward(self, tokens):
+            logits = torch.full((*tokens.shape, 256), -100.)
+            for i in range(tokens.shape[0]):
+                row = tokens[i].tolist()
+                end = row.index(ord('=')) + 1
+                seq = bytes(row[:end]).decode()[len('COPY '):-1]
+                emitted = tokens.shape[1] - end
+                nxt = seq[emitted] if emitted < len(seq) else '\n'
+                logits[i, -1, ord(nxt)] = 100.
+            return logits, None
+
+    records = (Row('COPY ABCDEF=', 'ABCDEF'), Row('COPY ZYXWVU=', 'ZYXWVU'))
+    score = score_operations(Copy6Model(), records)  # auto: 6 + 1 = 7 bytes
+    assert score['termination_rate'] == 1.0
+    assert score['accuracy'] == 1.0
+    # An explicit, sufficient budget behaves the same.
+    score = score_operations(Copy6Model(), records, max_bytes=7)
+    assert score['termination_rate'] == 1.0 and score['accuracy'] == 1.0
+
+
+def test_explicit_too_short_budget_fails_closed_rather_than_making_the_copier_look_unable():
+    from types import SimpleNamespace
+    from mentra.data.foundations import Row
+    from mentra.evaluation.operations import score_operations
+
+    class Copy6Model(torch.nn.Module):
+        cfg = SimpleNamespace(context_size=32)
+
+        def forward(self, tokens):
+            logits = torch.full((*tokens.shape, 256), -100.)
+            for i in range(tokens.shape[0]):
+                row = tokens[i].tolist()
+                end = row.index(ord('=')) + 1
+                seq = bytes(row[:end]).decode()[len('COPY '):-1]
+                emitted = tokens.shape[1] - end
+                nxt = seq[emitted] if emitted < len(seq) else '\n'
+                logits[i, -1, ord(nxt)] = 100.
+            return logits, None
+
+    record = (Row('COPY ABCDEF=', 'ABCDEF'),)
+    # 6-byte answer + newline needs 7; 6 is too short, 5 was the old silent default.
+    for too_short in (5, 6):
+        with pytest.raises(ValueError, match='max_bytes'):
+            score_operations(Copy6Model(), record, max_bytes=too_short)
+
+
+def test_auto_budget_scales_with_the_records_longest_answer():
+    from types import SimpleNamespace
+    from mentra.data.foundations import Row
+    from mentra.evaluation.operations import score_operations
+
+    class SameAnswerModel(torch.nn.Module):
+        cfg = SimpleNamespace(context_size=32)
+
+        def forward(self, tokens):
+            logits = torch.full((*tokens.shape, 256), -100.)
+            for i in range(tokens.shape[0]):
+                row = tokens[i].tolist()
+                end = row.index(ord('=')) + 1
+                seq = bytes(row[:end]).decode()[len('COPY '):-1]
+                emitted = tokens.shape[1] - end
+                nxt = seq[emitted] if emitted < len(seq) else '\n'
+                logits[i, -1, ord(nxt)] = 100.
+            return logits, None
+
+    # A mixed batch forces the longest answer + newline as the shared budget;
+    # both rows must terminate (a 1-byte row would terminate with budget 2, but
+    # the batch asks for one bounded lesson budget).
+    records = (Row('COPY A=', 'A'), Row('COPY ABCDEF=', 'ABCDEF'))
+    score = score_operations(SameAnswerModel(), records)
+    assert score['termination_rate'] == 1.0 and score['accuracy'] == 1.0

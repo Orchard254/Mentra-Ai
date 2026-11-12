@@ -78,6 +78,11 @@ class StageOptions:
     d_model: int = 64
     n_heads: int = 4
     n_layers: int = 2
+    # Decoding budget for validation scoring, including the terminating
+    # newline. ``None`` budgets the longest expected validation answer plus
+    # its newline (lesson-aware); an explicit budget smaller than that fails
+    # closed inside score_operations. Copying 6 symbols + newline needs 7.
+    max_answer_bytes: int | None = None
 
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
@@ -281,7 +286,8 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         first_loss = value if first_loss is None else first_loss
         final_loss = value
         if step == 1 or step % options.check_interval == 0 or step == options.max_steps:
-            validation = score_operations(model, lesson.validation)
+            validation = score_operations(model, lesson.validation,
+                                          max_bytes=options.max_answer_bytes)
             public_loss = stage_validation_loss(model, lesson.validation)
             key = (validation['accuracy'], -public_loss)
             history.append({'step': step, 'answer_loss': value,
@@ -298,7 +304,8 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     if best is not None:
         model.load_state_dict(best[1], strict=True)
         optimizer.load_state_dict(best[2])
-        selected_validation = score_operations(model, lesson.validation)
+        selected_validation = score_operations(model, lesson.validation,
+                                               max_bytes=options.max_answer_bytes)
     changed = sum(not torch.equal(parameter.detach(), original[name])
                   for name, parameter in model.named_parameters())
     training = {

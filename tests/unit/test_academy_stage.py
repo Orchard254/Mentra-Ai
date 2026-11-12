@@ -273,3 +273,34 @@ def test_registry_entries_must_have_full_digests(tmp_path):
                         encoding='utf-8')
     with pytest.raises(ValueError, match='file_sha256'):
         load_accepted_registry(registry)
+
+
+def test_stage_scoring_uses_the_bounded_lesson_aware_answer_budget(tmp_path, monkeypatch):
+    """B3: validation selection must decode with a bounded answer budget.
+
+    The budget includes the terminating newline (6 symbols + newline = 7);
+    an explicit budget reaches score_operations unchanged, and the default
+    stays None so the budget is computed from the lesson's answers.
+    """
+    import mentra.training.academy as academy
+
+    captured = []
+    real = academy.score_operations
+
+    def spy(model, records, max_bytes=None):
+        captured.append(max_bytes)
+        return real(model, records, max_bytes=max_bytes)
+
+    monkeypatch.setattr(academy, 'score_operations', spy)
+    lesson = _tiny_lesson()
+    explicit = StageOptions(seed=121, max_steps=1, batch_size=8,
+                            learning_rate=0.001, check_interval=1, mode='trained',
+                            max_answer_bytes=7)
+    train_stage(lesson, explicit)
+    assert captured and all(value == 7 for value in captured)
+
+    captured.clear()
+    default = StageOptions(seed=121, max_steps=1, batch_size=8,
+                           learning_rate=0.001, check_interval=1, mode='trained')
+    train_stage(lesson, default)
+    assert captured and all(value is None for value in captured)

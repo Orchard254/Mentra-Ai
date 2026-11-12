@@ -15,6 +15,8 @@ from ..tokenization.byte import ByteTokenizer
 from ..data.corpus import load_exercises, load_foundation
 from ..curriculum.planner import stage_status
 from ..training.foundation import FoundationOptions, train_foundation, score_foundation
+from ..training.relations import RelationOptions, train_relations, score_relations
+from ..data.corpus import load_relations
 import torch
 
 
@@ -75,6 +77,23 @@ def parser() -> argparse.ArgumentParser:
     fe.add_argument("--checkpoint", type=Path, required=True)
     fe.add_argument("--data-file", type=Path, required=True)
     fe.add_argument("--split", choices=["validation", "diagnostic"], required=True)
+    rt = sub.add_parser("academy-relation-train", help="research-only same-weight P0 to SAME/DIFFERENT P1 trial")
+    rt.add_argument("--train-file", type=Path, required=True)
+    rt.add_argument("--val-file", type=Path, required=True)
+    rt.add_argument("--output-dir", type=Path, required=True)
+    rt.add_argument("--parent-checkpoint", type=Path, required=True)
+    rt.add_argument("--p0-diagnostic", type=Path, required=True)
+    rt.add_argument("--research-only", action="store_true", help="explicit unaccepted-parent research, not advancement")
+    rt.add_argument("--steps", type=int, default=200)
+    rt.add_argument("--eval-every", type=int, default=20)
+    rt.add_argument("--batch-size", type=int, default=8)
+    rt.add_argument("--learning-rate", type=float, default=0.001)
+    rt.add_argument("--seed", type=int, default=42)
+    rt.add_argument("--device", choices=["cpu", "cuda", "auto"], default="cpu")
+    re = sub.add_parser("academy-relation-evaluate", help="development-only SAME/DIFFERENT exact outputs")
+    re.add_argument("--checkpoint", type=Path, required=True)
+    re.add_argument("--data-file", type=Path, required=True)
+    re.add_argument("--split", choices=["validation", "diagnostic"], required=True)
     ae = sub.add_parser("academy-evaluate", help="score public K0 exercises; NOT a protected exam")
     ae.add_argument("--checkpoint", required=True)
     ae.add_argument("--exercises", type=Path, required=True)
@@ -135,6 +154,28 @@ def main(argv: list[str] | None = None) -> int:
         result = score_foundation(student, examples)
         print(json.dumps({"checkpoint_sha256": file_sha256(args.checkpoint),
                           "data_sha256": raw_hash, "evaluation": result}, indent=2))
+    elif args.cmd == "academy-relation-train":
+        options = {k: v for k, v in vars(args).items() if k in RelationOptions.__dataclass_fields__}
+        result = train_relations(RelationOptions(**options))
+        print(json.dumps({"status": result["status"], "checkpoint": result["candidate_checkpoint"],
+                          "best_p1_development_balanced_accuracy": result["best_p1_development_balanced_accuracy"],
+                          "p0_retention_after": result["p0_retention_after"]}, indent=2))
+    elif args.cmd == "academy-relation-evaluate":
+        state = load_checkpoint(args.checkpoint)
+        if state.get("academy", {}).get("lesson_id") != "K0.P1":
+            raise ValueError("relation evaluation requires a K0.P1 research checkpoint")
+        file_hash = file_sha256(args.data_file)
+        if args.split == "validation" and file_hash != state["data"]["val_sha256"]:
+            raise ValueError("relation validation input has unexpected hash")
+        if args.split == "diagnostic" and file_hash in {
+            state["data"]["train_sha256"], state["data"]["val_sha256"]
+        }:
+            raise ValueError("relation diagnostic may not reuse train or validation")
+        examples = load_relations(args.data_file, split=args.split)
+        model = model_from_checkpoint(state, torch.device("cpu"))
+        print(json.dumps({"checkpoint_sha256": file_sha256(args.checkpoint),
+                          "data_sha256": file_hash, "evaluation": score_relations(model, examples)},
+                         indent=2))
     elif args.cmd == "academy-evaluate":
         state = load_checkpoint(args.checkpoint)
         if state.get("academy", {}).get("lesson_id") != "K0":

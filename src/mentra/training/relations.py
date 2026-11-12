@@ -129,6 +129,14 @@ def train_relations(opts: RelationOptions) -> dict:
     train = load_relations(opts.train_file, split="train")
     val = load_relations(opts.val_file, split="validation")
     reject_relation_overlap(train, val)
+    for label, rows in (("training", train), ("validation", val)):
+        positive = sum(ex.expected_next == "1" for ex in rows)
+        if positive * 2 != len(rows):
+            raise ValueError(f"{label} equality examples must be class balanced")
+    train_symbols = {symbol for ex in train for symbol in (ex.left, ex.right)}
+    val_symbols = {symbol for ex in val for symbol in (ex.left, ex.right)}
+    if train_symbols & val_symbols:
+        raise ValueError("validation symbols must be held out from P1 training")
     p0 = load_foundation(opts.p0_diagnostic, split="diagnostic")
     if file_sha256(opts.p0_diagnostic) in {
         parent["data"]["train_sha256"], parent["data"]["val_sha256"]

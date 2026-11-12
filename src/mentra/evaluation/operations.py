@@ -159,7 +159,8 @@ def require_coverage(name, score):
         raise ValueError(f'{name}: missing required validation coverage')
 
 
-def category_gate(categories, *, threshold=0.95, min_items=128, control=None):
+def category_gate(categories, *, threshold=0.95, min_items=128, control=None,
+                  require_control=False):
     """Gate every examination category separately, with intervals and a control.
 
     `categories` maps a category name to ``{'correct': int, 'total': int}``.
@@ -167,6 +168,10 @@ def category_gate(categories, *, threshold=0.95, min_items=128, control=None):
     accuracy reaches `threshold`, and - when a `control` accuracy is supplied
     for that category - it beats the constant-response control. The Wilson
     interval of every category is returned so a thin margin stays visible.
+
+    When `require_control` is true every category must carry a control
+    comparator: a category without one fails closed instead of passing on the
+    strength of an unchecked bar.
     """
     if not categories:
         raise ValueError('a gate needs at least one category')
@@ -179,7 +184,15 @@ def category_gate(categories, *, threshold=0.95, min_items=128, control=None):
         accuracy = correct / total if total else 0.0
         interval = wilson_interval(correct, total)
         control_accuracy = (None if control is None else control.get(name))
-        beats_control = (None if control_accuracy is None else accuracy > control_accuracy)
+        if control_accuracy is None:
+            # No comparator supplied. Missing comparators only fail closed when
+            # a control is required; otherwise the category is reported without
+            # one, matching the pre-requirement behaviour.
+            beats_control = False if require_control else None
+            control_missing = require_control
+        else:
+            beats_control = accuracy > control_accuracy
+            control_missing = False
         meets_items = total >= min_items
         meets_threshold = accuracy >= threshold
         passed = meets_items and meets_threshold and beats_control is not False
@@ -187,8 +200,30 @@ def category_gate(categories, *, threshold=0.95, min_items=128, control=None):
                         'ci95': list(interval), 'meets_min_items': meets_items,
                         'meets_threshold': meets_threshold,
                         'control_accuracy': control_accuracy,
+                        'control_missing': control_missing,
                         'beats_control': beats_control, 'passed': passed}
         if not passed:
             failed.append(name)
     return {'categories': report, 'failed_categories': failed, 'passed': not failed,
-            'threshold': threshold, 'min_items': min_items}
+            'threshold': threshold, 'min_items': min_items,
+            'require_control': require_control}
+
+
+def qualification_decision(trained_passes, control_passes, *, required: int = 2) -> dict:
+    """The F1 qualification rule: at least `required` trained seeds pass and NO
+    control arm passes.
+
+    Both inputs are iterables of booleans. A missing or passing control fails
+    the qualification: a qualification that tolerates a passing control is not
+    a qualification.
+    """
+    trained = [bool(value) for value in trained_passes]
+    controls = [bool(value) for value in control_passes]
+    trained_passed = sum(trained)
+    controls_passed = sum(controls)
+    return {'qualified': trained_passed >= required and controls_passed == 0,
+            'required_trained': required,
+            'trained_passed': trained_passed,
+            'trained_arms': len(trained),
+            'control_arms': len(controls),
+            'controls_passed': controls_passed}

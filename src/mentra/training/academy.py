@@ -27,6 +27,13 @@ failed run cannot be trusted to report a successful one:
 
 The examination split is never read here. Only the caller opens it, once,
 after training has finished.
+
+Parent continuation is always verified and independent: the parent is a
+**checkpoint path**, loaded fresh from verified trusted weights - never an
+in-memory model object - its declared ``final_weights_sha256`` must match the
+recomputed weight fingerprint, its recorded config must equal the stage
+config, and a rejected or malformed parent fails before any optimizer step,
+leaving the parent checkpoint byte-for-byte untouched.
 """
 from __future__ import annotations
 
@@ -34,10 +41,12 @@ import random
 import time
 from copy import deepcopy
 from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import torch
 
-from ..artifacts.checkpoints import model_weight_sha256
+from ..artifacts.checkpoints import (file_sha256, load_checkpoint,
+                                     model_from_checkpoint, model_weight_sha256)
 from ..data.foundations import Row
 from ..evaluation.operations import score_operations
 from ..modeling.transformer import MentraLM, ModelConfig
@@ -99,12 +108,53 @@ def stage_validation_loss(model: MentraLM, records) -> float:
     return float(loss.item())
 
 
+def verified_child_from_parent(parent, options: StageOptions):
+    """Load a fresh, independent child student from a verified parent checkpoint.
+
+    `parent` must be a path to a checkpoint written by this project. The load
+    is schema- and weights-limited (`load_checkpoint`), the recorded config
+    must equal the stage config, and the checkpoint must declare a
+    `final_weights_sha256` that matches the recomputed weight fingerprint.
+    Any mismatch fails closed before a single optimizer step runs, so a
+    rejected or malformed parent can never be mutated by the stage.
+    Returns ``(model, weights_sha256, file_sha256, foundation_metadata)``.
+    """
+    if not isinstance(parent, (str, Path)):
+        raise TypeError('parent must be a path to a verified checkpoint, not a live model')
+    path = Path(parent)
+    if not path.is_file():
+        raise ValueError(f'parent checkpoint not found: {path}')
+    file_sha = file_sha256(path)
+    checkpoint = load_checkpoint(path)
+    try:
+        parent_config = ModelConfig(**checkpoint['config'])
+    except (TypeError, ValueError) as error:
+        raise ValueError(f'parent checkpoint config is not a Mentra model config: {error}') from error
+    if asdict(parent_config) != asdict(options.model_config()):
+        raise ValueError('parent model config mismatch with the stage config: '
+                         f'parent {asdict(parent_config)} vs stage {asdict(options.model_config())}')
+    model = model_from_checkpoint(checkpoint, torch.device('cpu'))
+    fingerprint = model_weight_sha256(model)
+    foundation = checkpoint.get('foundation') or {}
+    declared = foundation.get('final_weights_sha256')
+    if not isinstance(declared, str) or not declared:
+        raise ValueError('parent checkpoint does not declare final_weights_sha256; '
+                         'refusing to continue an unverified lineage')
+    if declared != fingerprint:
+        raise ValueError('parent fingerprint mismatch: the declared '
+                         f'final_weights_sha256 {declared} does not equal the recomputed '
+                         f'weight fingerprint {fingerprint}')
+    return model, fingerprint, file_sha, foundation
+
+
 def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
     """Teach one lesson to the native student and select on public validation.
 
-    `parent` is an optional `(model, checkpoint)` pair: when it is given the
-    stage continues from that student instead of a fresh initialization, and
-    the run records the parent fingerprint so the lineage stays auditable.
+    `parent` is an optional path to a checkpoint written by this project: the
+    stage loads a fresh, independent child from the verified parent weights
+    (fingerprint and config checked) instead of a fresh initialization, and
+    the run records the parent fingerprint, file digest and acceptance flag so
+    the lineage stays auditable. A live model object is rejected.
     """
     if options.mode not in MODES:
         raise ValueError(f'unknown stage mode: {options.mode}')
@@ -117,12 +167,14 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
     torch.manual_seed(options.seed)
     rng = random.Random(options.seed)
     config = options.model_config()
+    parent_file_sha256 = None
+    parent_foundation: dict = {}
     if parent is None:
         model = MentraLM(config)
         parent_fingerprint = None
     else:
-        model, parent_checkpoint = parent
-        parent_fingerprint = (parent_checkpoint or {}).get('final_weights_sha256')
+        model, parent_fingerprint, parent_file_sha256, parent_foundation = (
+            verified_child_from_parent(parent, options))
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate)
     taught = (shuffled_labels(lesson.train, options.seed + 1)
               if options.mode == 'shuffled_labels' else tuple(lesson.train))
@@ -133,6 +185,7 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
     first_loss: float | None = None
     final_loss: float | None = None
     selected_loss: float | None = None
+    selected_validation_loss: float | None = None
     tokens = 0
     iterations = 0
     optimizer_steps = 0
@@ -171,6 +224,7 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
                               for name, tensor in model.state_dict().items()},
                         deepcopy(optimizer.state_dict()), step)
                 selected_loss = value
+                selected_validation_loss = public_loss
     selected_validation = {}
     if best is not None:
         model.load_state_dict(best[1], strict=True)
@@ -191,6 +245,9 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
         'first_answer_loss': first_loss,
         'final_answer_loss': final_loss,
         'selected_answer_loss': selected_loss,
+        'selected_validation_loss': selected_validation_loss,
+        'parent_checkpoint_sha256': parent_file_sha256,
+        'parent_officially_accepted': parent_foundation.get('officially_accepted'),
         'answer_tokens_trained': tokens,
         'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),

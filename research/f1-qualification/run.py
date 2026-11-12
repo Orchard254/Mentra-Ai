@@ -24,13 +24,15 @@ from pathlib import Path
 
 import torch
 
-from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256, training_state
+from mentra.artifacts.checkpoints import (atomic_torch_save, file_sha256, load_checkpoint,
+                                          model_from_checkpoint, model_weight_sha256,
+                                          training_state)
 from mentra.data.codes import (LESSON_NAME, categorize, code_answer,
                                make_code_lesson, validate_code_lesson)
 from mentra.data.foundations import Row, digest
 from mentra.evaluation.diagnosis import classify_failure
 from mentra.evaluation.operations import category_gate, score_operations
-from mentra.evaluation.operations import qualifies, required_metric_values
+from mentra.evaluation.operations import qualification_decision, qualifies, required_metric_values
 from mentra.evaluation.readiness import constant_label_accuracy, readiness_verdict
 from mentra.training.academy import StageOptions, train_stage
 from mentra.training.trainer import _save_json
@@ -140,7 +142,6 @@ def run(root: Path, max_steps: int = 1200) -> dict:
             validation = score_operations(model, lesson.validation)
             exam = score_operations(model, lesson.exam)
             teaching_verdict = shaped_split(LESSON_NAME, teaching)
-            teaching_oracle_verdict = shaped_split(LESSON_NAME, teaching_oracle)
             exam_verdict = shaped_split(LESSON_NAME, exam)
             verdict = readiness_verdict(
                 training=trained.training, teaching=teaching,
@@ -163,7 +164,8 @@ def run(root: Path, max_steps: int = 1200) -> dict:
             gate = category_gate({name: {'correct': value['correct'], 'total': value['total']}
                                   for name, value in scores.items()},
                                  threshold=THRESHOLD, min_items=MIN_ITEMS,
-                                 control={name: baseline for name in scores})
+                                 control={name: baseline for name in scores},
+                                 require_control=True)
             terminated = exam['terminated'] == exam['total']
             passed = (gate['passed'] and verdict['state'] == 'learned_mapping'
                       and verdict['fully_verified'] and terminated
@@ -198,7 +200,8 @@ def run(root: Path, max_steps: int = 1200) -> dict:
                 data={'taught_sha256': digest(trained.taught),
                       'validation_sha256': audit['validation_sha256'],
                       'exam_sha256': audit['exam_sha256']},
-                training=protocol, best_val_loss=0.0)
+                training=protocol,
+                best_val_loss=trained.training.get('selected_validation_loss'))
             checkpoint['foundation'] = {
                 'lesson': LESSON_NAME,
                 'arm': arm,
@@ -214,6 +217,19 @@ def run(root: Path, max_steps: int = 1200) -> dict:
                                else f'control-{arm}.pt'))
             record['candidate_sha256'] = atomic_torch_save(checkpoint, candidate_path)
             record['candidate_path'] = candidate_path.name
+            # Verify the saved field and the evidence agree: reload the file and
+            # fail closed on any mismatch between the checkpoint's provenance
+            # and this record.
+            saved = load_checkpoint(candidate_path)
+            expected_best = trained.training.get('selected_validation_loss')
+            if saved['best_val_loss'] != expected_best:
+                raise RuntimeError('saved best_val_loss does not match the selected '
+                                   f'validation loss: {saved["best_val_loss"]} != {expected_best}')
+            saved_model = model_from_checkpoint(saved, torch.device('cpu'))
+            if model_weight_sha256(saved_model) != trained.training['final_weights_sha256']:
+                raise RuntimeError('saved checkpoint weights fingerprint does not match '
+                                   'the final training fingerprint')
+            record['best_val_loss'] = saved['best_val_loss']
             results.append(record)
             _save_json({'protocol': protocol, 'results': results, 'status': 'in_progress'},
                        root / 'results.json')
@@ -228,7 +244,11 @@ def run(root: Path, max_steps: int = 1200) -> dict:
     candidates = [record for record in results if record['is_candidate']]
     passing = [record for record in candidates if record['passed']]
     controls = [record for record in results if not record['is_candidate']]
-    accepted = len(passing) >= 2
+    controls_passed = [record['arm'] for record in controls if record['passed']]
+    decision = qualification_decision([record['passed'] for record in candidates],
+                                      [record['passed'] for record in controls],
+                                      required=2)
+    qualified = decision['qualified']
     total_steps = sum(record['training']['optimizer_steps_applied'] for record in results)
     total_iterations = sum(record['training']['loop_iterations'] for record in results)
     total_tokens = sum(record['training']['answer_tokens_trained'] for record in results)
@@ -237,11 +257,12 @@ def run(root: Path, max_steps: int = 1200) -> dict:
         'protocol': protocol,
         'results': results,
         'status': 'complete',
-        'qualified': accepted,
+        'qualified': qualified,
+        'qualification_decision': decision,
         'qualification_rule': ('at least 2 of 3 trained seeds pass every preregistered '
                                 'condition, and no control arm passes'),
         'passing_seeds': [record['student_seed'] for record in passing],
-        'controls_passed': [record['arm'] for record in controls if record['passed']],
+        'controls_passed': controls_passed,
         'cost': {'optimizer_steps': total_steps, 'loop_iterations': total_iterations,
                  'answer_tokens': total_tokens,
                  'cpu_seconds': round(total_seconds, 3), 'gpu_seconds': 0,

@@ -52,6 +52,7 @@ TEACHING_SINGLE = 16
 TEACHING_PER_CODE = 24
 VALIDATION_PER_CODE = 64
 EXAM_PER_CATEGORY = 160
+CONFIRMATION_DATA_SEED = 20261115
 
 
 def group_of(symbol: str) -> str:
@@ -213,6 +214,109 @@ def categorize(rows) -> dict:
         if operand[0] != min(operand):
             buckets['structure:first_not_smallest'].append(row)
     return {name: tuple(rows) for name, rows in buckets.items()}
+
+
+def make_code_confirmation(lesson: Lesson, *, seed: int = CONFIRMATION_DATA_SEED,
+                            per_class: int = EXAM_PER_CATEGORY) -> tuple[Row, ...]:
+    """A fresh, untouched confirmation examination, disjoint from `lesson`.
+
+    The confirmation examination is generated once, with its own data seed, and
+    is never used for selection, checkpointing or threshold setting. Every
+    prompt is verified disjoint from every teaching, validation and examination
+    prompt of `lesson`, every answer is recomputed by the oracle, and every
+    preregistered category holds at least MIN_CATEGORY_ITEMS fresh items. It is
+    the independent confirmation required before any F1 acceptance decision.
+    """
+    rng = random.Random(seed)
+    # `_sample_operand` tracks bare operands, so seed `used` with operands, not
+    # full prompts; prompt-level disjointness is re-verified afterwards.
+    used = {row.prompt[len(PROMPT_PREFIX):-1] for split in (lesson.train, lesson.validation, lesson.exam)
+            for row in split}
+    rows = []
+
+    def class_accept(code):
+        def accept(operand, code=code):
+            return (group_of(operand[0]) == code
+                    and any(group_of(symbol) != code for symbol in operand))
+        return accept
+
+    # Class axis: one category per answer class. The exact length schedule of
+    # the development examination is deliberately not reused - the fresh pool
+    # of length-2 operands is largely consumed by the lesson - only the code
+    # class membership and the >=128-item floor per class are kept.
+    for code in GROUP_CODES:
+        for index in range(per_class):
+            operand = _sample_operand(rng, used, (2, 3, 4), class_accept(code))
+            rows.append(_row(operand))
+    # Structure axis: uniform group (the easy shape), first-is-minority and
+    # first-not-smallest (the shortcut killers), all fresh operands.
+    for index in range(per_class):
+        code = GROUP_CODES[index % len(GROUP_CODES)]
+        members = GROUP_MEMBERS[code]
+
+        def uniform_accept(operand, members=members):
+            return all(symbol in members for symbol in operand)
+
+        operand = _sample_operand(rng, used, (3, 4), uniform_accept)
+        rows.append(_row(operand))
+    for index in range(per_class):
+        code = GROUP_CODES[index % len(GROUP_CODES)]
+
+        def minority_accept(operand, code=code):
+            groups = operand_groups(operand)
+            return (groups[0] == code and groups.count(code) == 1
+                    and any(group != code for group in groups))
+
+        operand = _sample_operand(rng, used, (3, 4), minority_accept)
+        rows.append(_row(operand))
+    for index in range(per_class):
+        code = GROUP_CODES[index % len(GROUP_CODES)]
+
+        def not_smallest_accept(operand, code=code):
+            return (group_of(operand[0]) == code
+                    and operand[0] != min(operand)
+                    and any(group_of(symbol) != code for symbol in operand))
+
+        operand = _sample_operand(rng, used, (3, 4), not_smallest_accept)
+        rows.append(_row(operand))
+    confirmation = tuple(rows)
+    prompts = [row.prompt for row in confirmation]
+    if len(set(prompts)) != len(prompts):
+        raise ValueError('duplicate confirmation prompt')
+    for row in confirmation:
+        if code_answer(row.prompt) != row.answer:
+            raise ValueError(f'incorrect confirmation answer key: {row.prompt}')
+    categories = categorize(confirmation)
+    for name, bucket in categories.items():
+        if len(bucket) < MIN_CATEGORY_ITEMS:
+            raise ValueError(f'thin confirmation category {name}: {len(bucket)}')
+    return confirmation
+
+
+def validate_code_confirmation(rows: tuple[Row, ...], lesson: Lesson) -> dict:
+    """Fail closed on confirmation leakage, wrong labels or thin categories."""
+    prompts = [row.prompt for row in rows]
+    if len(set(prompts)) != len(prompts):
+        raise ValueError('duplicate confirmation prompt')
+    lesson_prompts = {row.prompt for split in (lesson.train, lesson.validation, lesson.exam)
+                      for row in split}
+    overlap = set(prompts) & lesson_prompts
+    if overlap:
+        raise ValueError(f'confirmation overlaps the lesson: {sorted(overlap)[:3]}')
+    counts = {code: sum(1 for row in rows if row.answer == code) for code in GROUP_CODES}
+    if min(counts.values()) < 0.2 * len(rows):
+        raise ValueError(f'unbalanced confirmation answers: {counts}')
+    for row in rows:
+        if code_answer(row.prompt) != row.answer:
+            raise ValueError(f'incorrect confirmation answer key: {row.prompt}')
+    categories = categorize(rows)
+    for name, bucket in categories.items():
+        if len(bucket) < MIN_CATEGORY_ITEMS:
+            raise ValueError(f'thin confirmation category {name}: {len(bucket)}')
+    return {'items': len(rows),
+            'sha256': digest(rows),
+            'category_items': {name: len(bucket) for name, bucket in categories.items()},
+            'answer_counts': counts}
 
 
 def make_code_lesson(seed: int = 20261112) -> Lesson:

@@ -63,7 +63,7 @@ def model_from_checkpoint(checkpoint: dict, device: torch.device) -> MentraLM:
 
 
 def training_state(*, model: MentraLM, optimizer: torch.optim.Optimizer, step: int,
-                   data: dict, training: dict, best_val_loss: float) -> dict:
+                   data: dict, training: dict, best_val_loss: float | None) -> dict:
     return {"schema": SCHEMA, "tokenizer": TOKENIZER, "config": asdict(model.cfg),
             "model": model.state_dict(), "optimizer": optimizer.state_dict(),
             "step": step, "data": data, "training": training,

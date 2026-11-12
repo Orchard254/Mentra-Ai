@@ -113,3 +113,33 @@ def test_comparison_repair_is_stratified_and_disjoint():
     assert not operand_sets[0]&operand_sets[1]
     assert not operand_sets[0]&operand_sets[2]
     assert not operand_sets[1]&operand_sets[2]
+
+
+def test_scaffolds_exclude_history_and_preserve_position_labels(tmp_path):
+    import json
+    from mentra.data.foundations import prepare_scaffolds
+    path=tmp_path/'history.jsonl'
+    path.write_text(json.dumps({'prompt':'SAME ABC DEF=','answer':'0'})+'\n')
+    datasets, audit=prepare_scaffolds([path])
+    pools=[set(audit['pools'][x]) for x in ('train','validation','confirmation')]
+    assert all(not pool & {'ABC','DEF'} for pool in pools)
+    assert not pools[0]&pools[1] and not pools[0]&pools[2] and not pools[1]&pools[2]
+    for name,records in datasets.items():
+        for r in records:
+            op,*parts=r.prompt[:-1].split()
+            if op.startswith('POS'):
+                i=int(op[-1])-1
+                expected='1' if list(parts[0])[i]==list(parts[1])[i] else '0'
+            elif op=='ALL':
+                expected='0' if '0' in parts else '1'
+            else:
+                expected='0' if parts[0]!=parts[1] else '1'
+            assert r.answer==expected
+        if '/reproduction' not in name:
+            assert sum(r.answer=='1' for r in records)==len(records)//2
+    assert len(datasets['symbol/reproduction'])==256
+    assert len(datasets['combine/reproduction'])==8
+    with pytest.raises(ValueError,match='historical'):
+        prepare_scaffolds([])
+    with pytest.raises(FileNotFoundError):
+        prepare_scaffolds([tmp_path/'missing'])

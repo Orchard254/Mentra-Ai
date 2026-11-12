@@ -9,6 +9,19 @@
 
 - Authoritative contract reviewed: [Mentra Academy](../docs/product/LEARNING_CONTRACT.md)
 - Academy stage / lesson ID and prerequisite mastery (or **not a learning PR**):
+
+### Mandatory novice-readiness preflight (ADR 0005)
+
+- First distinguish **encoding/copying** from **learning a transferable pattern**:
+- What raw tokens / symbols / notation has THIS student independently demonstrated?
+- What does the next example secretly require (English question, digit count, order, case words)?
+- Why is the prerequisite checkpoint accepted; show trusted exam and parent SHA, or mark blocked:
+- Which **negative shortcut control** (last-symbol copy, constant answer, memorized template) must be beaten?
+- Source of truth: datasets/academy/foundation/lessons.json; K0.P0 → K0.P1 → K0.P2A → K0.P2B → K0.P3 → K1.
+- [ ] Not teaching uppercase/lowercase or English questions as the untrained student's first lesson
+- [ ] No claim that a high P0 copy score establishes pattern discovery
+
+
 - Same-student parent → child checkpoint hashes and proof no weight reinitialization (or N/A):
 - Independent new-skill examination, threshold preregistration and held-out scores (or N/A):
 - Previously mastered skills before/after; evidence for retention or blocked promotion (or N/A):

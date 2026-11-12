@@ -17,12 +17,15 @@ It is normal to use PyTorch, backpropagation, continued pretraining, fine-tuning
 
 The required internal lesson order is recorded as an executable source of truth in datasets/academy/foundation/lessons.json:
 
-1. **K0.P0:** observe and reproduce a raw symbol continuation; no English instruction. This calibrates the input/output channel and can be solved by trivial last-symbol copying. **Never call it pattern discovery.**
-2. **K0.P1:** detect repeated, alternating and contrasting raw patterns with changed symbols and lengths; independent tests must beat a copy-last-symbol shortcut.
-3. **K0.P2A:** learn lowercase English letter inventory and ordering as a demonstrated relationship, not a recited sentence.
-4. **K0.P2B:** learn the inventory's size (26) after teaching the needed number/notation representation. Remembering 26 alone does not imply general counting ability.
-5. **K0.P3:** only then introduce uppercase/lowercase forms, pair mappings, and the words used to describe the distinction.
-6. **K1+:** add ordered combination, then meaning and language, with explicit prerequisite transfer and retention checks.
+1. **K0.P0:** calibrate copying/continuation of raw symbols with no English instruction. Copying is not evidence of learning a general relationship.
+2. **K0.P1:** learn SAME versus DIFFERENT from paired symbols and two deliberately taught response labels (1 and 0). Balance training/validation, test new pairs and symbols withheld from P1, record P0 retention. A command such as SAME is itself a notation to teach, not a presupposed English word.
+3. **K0.P2:** learn ordered JOIN using examples where swapping operands changes the output.
+4. **K0.P3:** learn REVERSE and REPEAT through verified examples and counterexamples to copying.
+5. **K0.P4:** introduce a tiny synthetic world of object properties and relations only with previously demonstrated, explained symbolic syntax; human-language grammar is not assumed.
+6. **K0.A0 → K0.A1 → K0.A2:** teach alphabet inventory/order, then its size 26 with taught number notation, then uppercase/lowercase pair mapping and descriptions.
+7. **K1+:** reuse established symbols and operations for syllables, words, increasingly natural language and later reasoning, preserving a single student checkpoint lineage.
+
+**Research-only exception:** because there is not yet a protected accepted-checkpoint promoter, P1 may be explored from the **same unaccepted P0 neural weights** only with an explicit research-only flag; that does not unlock P2 or satisfy graduation. P1 symbol holdouts are unfamiliar to that *lesson*, not to the P0-trained student's byte vocabulary. See [ADR 0006](../architecture/adr/0006-relational-foundations-before-language.md).
 
 **Every lesson author must state** (a) what the student has *already demonstrated*, (b) the raw or taught notation available at this level, (c) what observable operation is being demonstrated, (d) a counterexample to trivial copying/frequency/answer-format shortcuts, and (e) the independent accepted checkpoint prerequisite. Failure to supply such evidence blocks a subsequent lesson. Tests and train loss alone cannot substitute for it. The first K0 public English-question dataset is kept for later research, **not** as the initial learning curriculum. Currently there is **no protected accepted-checkpoint promoter**, so stages after P0 remain blocked.
 
@@ -58,7 +61,7 @@ Use the owner's letter-combination example precisely:
 
 | Stage | Teaching aim | Minimum evidence before promotion |
 |---|---|---|
-| **K0 Kindergarten: alphabet (P0 → P1 → P2A → P2B → P3)** | First raw symbol continuation, then general repetition/alternation, then inventory and order, then 26-letter cardinality, and **only then** uppercase/lowercase equivalence, successor/predecessor and missing letters | Pre-register a **proposed** ≥95% exact-response target **for every tested skill family**, unseen prompts/letter combinations, meaningful untrained control and no leaked test strings. This target is **not an achieved result**. |
+| **K0 Kindergarten: relational foundations before alphabet** | P0 copy → P1 equality/difference → P2 ordered JOIN → P3 transforms → P4 synthetic relations → A0 alphabet inventory/order → A1 26-letter cardinality → A2 case | Pre-register a **proposed** ≥95% exact-response target **for every tested skill family**, unseen prompts/letter combinations, meaningful untrained control and no leaked test strings. This target is **not an achieved result**. |
 | **K1: blending** | Combine letters into syllables and syllables into simple words, such as `m+a → ma`, `ma+ma → mama`; distinguish copying from composition | Novel combinations, paraphrased prompts **and unchanged K0 competence** |
 | **K2: meanings and relations** | Connect symbols/words to explicitly defined text-world objects, categories, properties, actions and their relationships | Unseen entity names and relational chains **plus K0/K1 retention** |
 | **P1: sentences** | Construct and interpret short sentences about known or newly presented situations | Correct unfamiliar combinations, sentence form and all earlier retention |
@@ -80,7 +83,7 @@ All lesson authors and teaching agents MUST implement:
 5. **Promotion:** give unseen competence exams without hints and measure previous-skill retention. **Do not continue drilling a consistently mastered prerequisite in isolation**; reuse it naturally in later tasks, perform light periodic independent diagnostics, and reteach only on credible regression. No claim of perfectly permanent retention.
 6. **Transfer:** require the student to recombine known relationships to solve *new* situations, distinguishing ability from memorized answers.
 
-**Example:** raw symbol-copy calibration → pattern contrasts → ordered alphabet and 26 members → letter/case worked examples → fill missing letters → independent letter manipulation → syllable blending → fill missing sentence words → noun/verb/adjective patterns and relational structure → supported sentence frames → original sentence → coherent paragraph using supplied fictional facts. Explicit grammar terminology may be useful but is not the only way to acquire language.
+**Example:** raw symbol-copy calibration → SAME/DIFFERENT → ordered JOIN → transformations → taught symbolic relations → ordered alphabet and 26 members → letter/case worked examples → fill missing letters → independent letter manipulation → syllable blending → fill missing sentence words → noun/verb/adjective patterns and relational structure → supported sentence frames → original sentence → coherent paragraph using supplied fictional facts. Explicit grammar terminology may be useful but is not the only way to acquire language.
 
 **Feedback and learning algorithms:** supervised learning uses independently verified correct targets and differentiable prediction loss. Reinforcement learning optimizes behavior against a reward signal; oral correction, writing practice or mathematical error penalties do **not** automatically imply reinforcement learning. No coercion, corporal punishment or anthropomorphic suffering analogies belong in the AI design. Reward-based training is optional, with explicit verifiable objectives and measured risk.
 

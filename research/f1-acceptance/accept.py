@@ -79,6 +79,12 @@ def evidence_sha256(path) -> str:
     normalized file, which equals the committed blob digest. Binary
     artifacts (``.pt``) are never normalized; they use ``file_sha256``.
     """
+    return file_sha256_lf(path)
+
+
+def file_sha256_lf(path) -> str:
+    """Digest of a committed *text* file: CRLF→LF normalized (equals the
+    committed LF blob digest regardless of the local worktree's line endings)."""
     return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
@@ -290,14 +296,15 @@ def write_manifest(results):
     }
     if MANIFEST.exists():
         fail(f'manifest already exists; refusing to overwrite: {MANIFEST}')
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    with MANIFEST.open('w', encoding='utf-8', newline='\n') as handle:
+        handle.write(json.dumps(manifest, indent=2) + '\n')
     results['manifest_path'] = MANIFEST.relative_to(REPO).as_posix()
 
 
 def verify_only(results):
     check_accepted(results)
     if MANIFEST.is_file():
-        results['manifest_sha256'] = file_sha256(MANIFEST)
+        results['manifest_sha256'] = file_sha256_lf(MANIFEST)
         manifest = json.loads(MANIFEST.read_text(encoding='utf-8'))
         entry = manifest['accepted_checkpoints'][0]
         if entry['file_sha256'] != results['accepted_file_sha256']:

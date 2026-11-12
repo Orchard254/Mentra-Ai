@@ -52,11 +52,13 @@ or a proof of general or continual learning.
    normalized committed bytes) — through `accept.py --verify`, exit 0.
 4. **Manifest** (hash-only, no weights):
    `research/f1-acceptance/acceptance-manifest.json`, schema
-   `mentra-accepted-checkpoints/1`, stored LF-normalized. **Committed
-   file digest
-   `8c5c938f087c4948f761405a3d0272ddd9ccb4e8ab91f5e92e74e6b26513a2a8`**
-   (supersedes the CRLF build recorded earlier). Backup/restore method is
-   recorded in the manifest. Students' weights are never committed to Git.
+   `mentra-accepted-checkpoints/1`, stored LF-normalized. **Committed file
+   digest (LF) `cce622e1fe5f5e421c84e6dc0524e986776099e9f9fc6d908b06861653db1054`**
+   — the activation tool writes LF and reports this value, so worktree and
+   committed blob agree exactly. (An intermediate record cited `8c5c938f…`,
+   the CRLF worktree hash of the same JSON; corrected.) Backup/restore
+   method is recorded in the manifest. Students' weights are never
+   committed to Git.
 5. **Continuation hardened** (issue #80, item 4): `train_stage(parent=…)`
    now requires the parent to be listed in the committed registry with the
    exact file digest, to record `officially_accepted: true`, to match the
@@ -80,7 +82,7 @@ or a proof of general or continual learning.
 |---|---|---|
 | `python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json` | 0 | `passed: true`, 108/108 |
 | `python research/f1-acceptance/accept.py` | 0 | activation summary (weights unchanged, accepted digest `26dfe6a9…`) |
-| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. embedded-evidence + manifest consistency (`manifest_sha256` `8c5c938f…`, LF) |
+| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. embedded-evidence + manifest consistency (`manifest_sha256` `cce622e1…`, equals committed LF blob) |
 | in-process: `verified_accepted_parent(<accepted>, …)` with default registry | 0 | accepted; entry `F1/CODE-20261112`, `parent None` |
 | in-process: `verified_accepted_parent(<original dev candidate>, …)` | 0 | `ValueError: not listed in the accepted checkpoint registry` |
 | `python -m pytest -q` | 0 | **129 passed** (incl. 18 new acceptance/confirmation tests) |

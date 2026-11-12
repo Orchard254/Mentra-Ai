@@ -16,7 +16,7 @@ def test_academy_owner_contract_is_readable_and_authoritative():
     text = CONTRACT.read_text(encoding="utf-8")
     for requirement in (
         "one project-owned neural student",
-        "K0 Kindergarten: alphabet",
+        "K0 Kindergarten: relational foundations before alphabet",
         "K1: blending",
         "K2: meanings and relations",
         "same student",

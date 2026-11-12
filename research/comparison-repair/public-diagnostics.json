@@ -1,0 +1,254 @@
+{
+  "scope": "public adaptive diagnostics; no training, no promotion",
+  "models": {
+    "copy_parent": {
+      "checkpoint_sha256": "944afd15fb97179c9617efbc4b6af5c3d1641969adfff43f902211a169d3732c",
+      "weights_unchanged": true,
+      "groups": {
+        "1/equal": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "1/different_0": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "2/equal": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "2/different_0": {
+          "correct": 1,
+          "total": 128,
+          "accuracy": 0.0078125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0078125
+        },
+        "2/different_1": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "2/different_all": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "3/equal": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "3/different_0": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "3/different_1": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "3/different_2": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "3/different_all": {
+          "correct": 0,
+          "total": 128,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        }
+      }
+    },
+    "two_symbol_candidate": {
+      "checkpoint_sha256": "1a458b5d690fe4d4c5e013a65062a6f7198470da48a943ede13455af924f27fc",
+      "weights_unchanged": true,
+      "groups": {
+        "1/equal": {
+          "correct": 2,
+          "total": 16,
+          "accuracy": 0.125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.125
+        },
+        "1/different_0": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "2/equal": {
+          "correct": 127,
+          "total": 128,
+          "accuracy": 0.9921875,
+          "seen_in_same_training": 66,
+          "novel_accuracy": 0.9838709677419355
+        },
+        "2/different_0": {
+          "correct": 71,
+          "total": 128,
+          "accuracy": 0.5546875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.5546875
+        },
+        "2/different_1": {
+          "correct": 84,
+          "total": 128,
+          "accuracy": 0.65625,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.65625
+        },
+        "2/different_all": {
+          "correct": 120,
+          "total": 128,
+          "accuracy": 0.9375,
+          "seen_in_same_training": 1,
+          "novel_accuracy": 0.937007874015748
+        },
+        "3/equal": {
+          "correct": 1,
+          "total": 128,
+          "accuracy": 0.0078125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0078125
+        },
+        "3/different_0": {
+          "correct": 15,
+          "total": 128,
+          "accuracy": 0.1171875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.1171875
+        },
+        "3/different_1": {
+          "correct": 7,
+          "total": 128,
+          "accuracy": 0.0546875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0546875
+        },
+        "3/different_2": {
+          "correct": 6,
+          "total": 128,
+          "accuracy": 0.046875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.046875
+        },
+        "3/different_all": {
+          "correct": 16,
+          "total": 128,
+          "accuracy": 0.125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.125
+        }
+      }
+    },
+    "three_symbol_candidate": {
+      "checkpoint_sha256": "f0a9f51c7d99b5a45288abe1f238270c064239561ce5cf19224e5aaef0d2ca58",
+      "weights_unchanged": true,
+      "groups": {
+        "1/equal": {
+          "correct": 10,
+          "total": 16,
+          "accuracy": 0.625,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.625
+        },
+        "1/different_0": {
+          "correct": 0,
+          "total": 16,
+          "accuracy": 0.0,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.0
+        },
+        "2/equal": {
+          "correct": 30,
+          "total": 128,
+          "accuracy": 0.234375,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.234375
+        },
+        "2/different_0": {
+          "correct": 102,
+          "total": 128,
+          "accuracy": 0.796875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.796875
+        },
+        "2/different_1": {
+          "correct": 97,
+          "total": 128,
+          "accuracy": 0.7578125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.7578125
+        },
+        "2/different_all": {
+          "correct": 106,
+          "total": 128,
+          "accuracy": 0.828125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.828125
+        },
+        "3/equal": {
+          "correct": 88,
+          "total": 128,
+          "accuracy": 0.6875,
+          "seen_in_same_training": 6,
+          "novel_accuracy": 0.6721311475409836
+        },
+        "3/different_0": {
+          "correct": 69,
+          "total": 128,
+          "accuracy": 0.5390625,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.5390625
+        },
+        "3/different_1": {
+          "correct": 60,
+          "total": 128,
+          "accuracy": 0.46875,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.46875
+        },
+        "3/different_2": {
+          "correct": 76,
+          "total": 128,
+          "accuracy": 0.59375,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.59375
+        },
+        "3/different_all": {
+          "correct": 104,
+          "total": 128,
+          "accuracy": 0.8125,
+          "seen_in_same_training": 0,
+          "novel_accuracy": 0.8125
+        }
+      }
+    }
+  }
+}

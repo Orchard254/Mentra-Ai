@@ -26,8 +26,9 @@ py -m mentra academy-foundation-train `
   2>&1 | Tee-Object -FilePath (Join-Path $OutputRoot "foundation-train-$stamp.txt")
 if ($LASTEXITCODE -ne 0) { throw "Native foundation training failed" }
 
+ $checkpoint = Join-Path $run "candidate.pt"
 py -m mentra academy-foundation-evaluate `
-  --checkpoint (Join-Path $run "candidate.pt") `
+  --checkpoint $checkpoint `
   --data-file datasets/academy/foundation/k0_p0_diagnostic.jsonl `
   --split diagnostic `
   2>&1 | Tee-Object -FilePath (Join-Path $run "foundation-diagnostic.json")

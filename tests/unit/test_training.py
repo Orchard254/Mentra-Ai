@@ -47,3 +47,53 @@ def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
                                              output_dir=output, max_steps=1,
                                              d_model=16, n_layers=1, n_heads=2,
                                              context_size=256))
+
+
+def test_foundation_answer_mask_includes_stop_and_excludes_padding():
+    from mentra.data.foundations import Row
+    from mentra.training.lessons import response_batch
+    records = [Row('COPY ABC=', 'ABC'), Row('START=', 'A')]
+    x, y = response_batch(records, 32)
+    assert y[0][y[0] != -100].tolist() == list(b'ABC\n')
+    assert y[1][y[1] != -100].tolist() == list(b'A\n')
+    assert (y[1, -2:] == -100).all()
+    with pytest.raises(ValueError, match='context'):
+        response_batch(records, 2)
+
+
+def test_native_foundation_continuation_preserves_parent_then_updates(tmp_path):
+    from types import SimpleNamespace
+    from mentra.data.foundations import make_lessons
+    from mentra.training.lessons import fit_lesson, weight_digest
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import atomic_torch_save, training_state, model_from_checkpoint, file_sha256
+    torch.set_num_threads(1)
+    torch.manual_seed(42)
+    model = MentraLM(ModelConfig(context_size=32, d_model=16, n_heads=2, n_layers=1))
+    first, second = make_lessons()[:2]
+    # No exam attribute: fitting must depend exclusively on public splits.
+    public = SimpleNamespace(name=first.name, train=first.train, validation=first.validation)
+    opt, result, _ = fit_lesson(model, public, [], max_steps=2, seed=1, progress_path=tmp_path/'a.json')
+    assert result['changed_parameter_tensors'] > 0
+    path = tmp_path/'parent.pt'
+    state = training_state(model=model, optimizer=opt, step=2, data={}, training={}, best_val_loss=1.)
+    parent_hash = atomic_torch_save(state, path)
+    child = model_from_checkpoint(load_checkpoint(path), torch.device('cpu'))
+    assert weight_digest(child) == result['final_weights_sha256']
+    _, after, _ = fit_lesson(child, second, [first], max_steps=2, seed=2, progress_path=tmp_path/'b.json')
+    assert after['initial_weights_sha256'] == result['final_weights_sha256']
+    assert after['final_weights_sha256'] != result['final_weights_sha256']
+    assert after['replay_example_presentations'] == 16
+    assert file_sha256(path) == parent_hash
+
+
+def test_foundation_failure_stops_and_preserves_output(tmp_path):
+    from mentra.training.lessons import run_foundations
+    output = tmp_path/'run'
+    result = run_foundations(output, max_steps=1)
+    assert len(result) == 1
+    assert result[0]['development_pass'] is False
+    assert not (output/'copy_symbol-candidate.pt').exists()
+    assert load_checkpoint(output/'engine-candidate.pt')['foundation']['officially_accepted'] is False
+    with pytest.raises(ValueError, match='empty'):
+        run_foundations(output, max_steps=1)

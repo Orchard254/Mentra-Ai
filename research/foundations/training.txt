@@ -1,0 +1,18 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{"lesson": "engine", "step": 1, "loss": 5.6335, "validation": 0.0, "prior": {}}
+{"lesson": "engine", "step": 100, "loss": 0.0318, "validation": 1.0, "prior": {}}
+{"lesson": "engine", "exam_accuracy": 1.0, "development_pass": true, "retention": {}}
+{"lesson": "copy_symbol", "step": 1, "loss": 7.4236, "validation": 0.0, "prior": {"engine": 1.0}}
+{"lesson": "copy_symbol", "step": 100, "loss": 0.6995, "validation": 0.6875, "prior": {"engine": 1.0}}
+{"lesson": "copy_symbol", "step": 200, "loss": 0.0532, "validation": 1.0, "prior": {"engine": 1.0}}
+{"lesson": "copy_symbol", "exam_accuracy": 1.0, "development_pass": true, "retention": {"engine": 1.0}}
+{"lesson": "copy_sequence", "step": 1, "loss": 4.1693, "validation": 0.0, "prior": {"engine": 1.0, "copy_symbol": 1.0}}
+{"lesson": "copy_sequence", "step": 100, "loss": 0.2112, "validation": 0.7109375, "prior": {"engine": 1.0, "copy_symbol": 1.0}}
+{"lesson": "copy_sequence", "step": 200, "loss": 0.0159, "validation": 0.9921875, "prior": {"engine": 1.0, "copy_symbol": 1.0}}
+{"lesson": "copy_sequence", "exam_accuracy": 0.9921875, "development_pass": true, "retention": {"engine": 1.0, "copy_symbol": 1.0}}
+{"lesson": "same", "step": 1, "loss": 3.2783, "validation": 0.4921875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625}}
+{"lesson": "same", "step": 100, "loss": 0.2282, "validation": 0.6796875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.8828125}}
+{"lesson": "same", "step": 200, "loss": 0.0075, "validation": 0.953125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9140625}}
+{"lesson": "same", "step": 300, "loss": 0.002, "validation": 0.9765625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96875}}
+{"lesson": "same", "exam_accuracy": 0.953125, "development_pass": false, "retention": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96875}}

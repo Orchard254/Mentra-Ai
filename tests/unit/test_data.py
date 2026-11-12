@@ -74,3 +74,21 @@ def test_uppercase_and_lowercase_exercises_must_remain_distinct(tmp_path: Path):
     records = load_exercises(path, lesson_id="K0", split="train")
     assert len(records) == 2
     assert {x.expected_answer for x in records} == {"uppercase", "lowercase"}
+
+
+def test_foundation_splits_have_disjoint_comparison_operands_and_verified_labels():
+    from mentra.data.foundations import make_lessons, validate_lessons
+    lessons = make_lessons()
+    validate_lessons(lessons)
+    assert lessons == make_lessons()
+    same = lessons[-1]
+    operands = []
+    for split in (same.train, same.validation, same.exam):
+        operands.append({x for row in split for x in row.prompt[:-1].split()[1:]})
+        assert sum(row.answer == '1' for row in split) == len(split) // 2
+        for row in split:
+            a, b = row.prompt[:-1].split()[1:]
+            assert row.answer == ('1' if list(a) == list(b) else '0')
+    assert not operands[0] & operands[1]
+    assert not operands[0] & operands[2]
+    assert not operands[1] & operands[2]

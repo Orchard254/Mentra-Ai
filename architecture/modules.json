@@ -8,7 +8,8 @@
       "entry_module": "src/mentra/data/corpus.py",
       "test_module": "tests/unit/test_data.py",
       "allowed_initial_py": [
-        "corpus.py"
+        "corpus.py",
+        "foundations.py"
       ]
     },
     "tokenization": {
@@ -30,12 +31,13 @@
       ]
     },
     "training": {
-      "responsibility": "Train native student from scratch, exact same-data optimizer resume, and develop separately verified new-lesson continuation with same weights (new-lesson mode NOT yet implemented)",
+      "responsibility": "Native corpus training and exact recovery; bounded foundation lesson continuation with parent hashes, declared replay and development retention gates; general K0-to-K1 continuation remains pending",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
       "allowed_initial_py": [
-        "trainer.py"
+        "trainer.py",
+        "lessons.py"
       ]
     },
     "evaluation": {
@@ -44,7 +46,8 @@
       "entry_module": "src/mentra/evaluation/metrics.py",
       "test_module": "tests/unit/test_evaluation.py",
       "allowed_initial_py": [
-        "metrics.py"
+        "metrics.py",
+        "operations.py"
       ]
     },
     "curriculum": {

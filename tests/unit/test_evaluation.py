@@ -68,3 +68,25 @@ def test_academy_truncated_answer_is_not_silently_accepted():
     question = "Which letter comes after p?"
     model = LetterAnswerModel(question, "q")
     assert metrics.answer_exercise(model, question, max_answer_bytes=1) == ""
+
+
+def test_foundation_decoding_requires_exact_answer_and_stop():
+    from mentra.data.foundations import Row
+    from mentra.evaluation.operations import score_operations, qualifies
+    class ResponseModel(torch.nn.Module):
+        cfg = SimpleNamespace(context_size=32)
+        def __init__(self, answer):
+            super().__init__()
+            self.answer = answer
+        def forward(self, tokens):
+            index = min(tokens.shape[1] - len('START='), len(self.answer) - 1)
+            logits = torch.full((*tokens.shape, 256), -100.)
+            logits[:, -1, self.answer[index]] = 100.
+            return logits, None
+    records = (Row('START=', 'A'),)
+    assert score_operations(ResponseModel(b'A\n'), records)['accuracy'] == 1
+    assert score_operations(ResponseModel(b'A'), records)['accuracy'] == 0
+    assert score_operations(ResponseModel(b'a\n'), records)['accuracy'] == 0
+    score = {'accuracy': .96, 'per_answer': {'0': {'correct': 100, 'total': 100},
+                                          '1': {'correct': 92, 'total': 100}}}
+    assert not qualifies('same', score)

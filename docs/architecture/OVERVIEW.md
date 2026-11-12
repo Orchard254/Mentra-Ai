@@ -24,3 +24,10 @@ academy loop: accepted checkpoint -> next lesson -> same native student update -
 ```
 
 `mentra` remains the **single public CLI**. Architectural reservations alone are not active teaching engines or valid proof of general intelligence. Exact same-data optimizer resume is operational; **new-dataset sequential learning and automatic promotion remain unimplemented**. Every new subsystem must bring independent tests and be exercised through the complete student model where relevant.
+
+### Foundation development path
+
+ADR 0005 adds bounded foundation lesson continuation inside the existing data,
+training and evaluation domains. Parent weights, optimizer resets, replay and
+retention are explicit. General K0→K1 continuation and official independent
+promotion remain incomplete; the earlier gap descriptions refer to those APIs.

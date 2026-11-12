@@ -21,6 +21,9 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor", help="check actual in-memory neural training, no external network")
+    f = sub.add_parser("foundation-train", help="bounded procedural foundation lessons on CPU")
+    f.add_argument("--output-dir", type=Path, required=True)
+    f.add_argument("--max-steps", type=int, default=1200)
     t = sub.add_parser("train", help="train original student weights from scratch or resume")
     t.add_argument("--train-file", type=Path, required=True)
     t.add_argument("--val-file", type=Path, required=True)
@@ -75,7 +78,10 @@ def parser() -> argparse.ArgumentParser:
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
-    if args.cmd == "doctor":
+    if args.cmd == "foundation-train":
+        from ..training.lessons import run_foundations
+        run_foundations(args.output_dir, args.max_steps)
+    elif args.cmd == "doctor":
         print(json.dumps(run_doctor(), indent=2, default=str))
     elif args.cmd == "train":
         keys = set(TrainOptions.__dataclass_fields__)

@@ -30,13 +30,14 @@
       ]
     },
     "training": {
-      "responsibility": "Maintain native student training and isolated novice raw-symbol candidate training; later lessons require accepted-parent gates; new-lesson continuation not yet implemented",
+      "responsibility": "Native student training with first raw-symbol candidate and same-weight research-only relation trial; later stages need independently accepted parent and protected mastery/retention gates",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
       "allowed_initial_py": [
         "trainer.py",
-        "foundation.py"
+        "foundation.py",
+        "relations.py"
       ]
     },
     "evaluation": {

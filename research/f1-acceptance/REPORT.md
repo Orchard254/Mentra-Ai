@@ -39,10 +39,15 @@ or a proof of general or continual learning.
    `accept.py --verify`, exit 0, no digest contradictions.
 4. **Manifest** (hash-only, no weights):
    `research/f1-acceptance/acceptance-manifest.json`, schema
-   `mentra-accepted-checkpoints/1`. Manifest digest
-   `4aab095eb35f2db5d7dbab736b3f02d7678332079e46334583871d24df6d1846`.
-   Backup/restore method is recorded in the manifest. Students' weights are
-   never committed to Git.
+   `mentra-accepted-checkpoints/1`. In Git the manifest is LF-normalized;
+   the **committed file digest is
+   `7544369dcb896bf5af72d6cd49d8fa40be51acf6a5dfe23458f82ddb55d11f1a`**
+   (the CRLF working-tree bytes hash to
+   `4aab095eb35f2db5d7dbab736b3f02d7678332079e46334583871d24df6d1846` —
+   same JSON, line endings only). The integrity-relevant digests
+   (artifact, evidence, weights) are identical in both. Backup/restore
+   method is recorded in the manifest. Students' weights are never
+   committed to Git.
 5. **Continuation hardened** (issue #80, item 4): `train_stage(parent=…)`
    now requires the parent to be listed in the committed registry with the
    exact file digest, to record `officially_accepted: true`, to match the
@@ -66,7 +71,7 @@ or a proof of general or continual learning.
 |---|---|---|
 | `python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json` | 0 | `passed: true`, 108/108 |
 | `python research/f1-acceptance/accept.py` | 0 | activation summary (weights unchanged, accepted digest `22b8b27e…`) |
-| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. manifest consistency (`manifest_sha256 4aab095e…`) |
+| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. manifest consistency (`manifest_sha256` `7544369d…`, LF) |
 | in-process: `verified_accepted_parent(<accepted>, …)` with default registry | 0 | accepted; entry `F1/CODE-20261112`, `parent None` |
 | in-process: `verified_accepted_parent(<original dev candidate>, …)` | 0 | `ValueError: not listed in the accepted checkpoint registry` |
 | `python -m pytest -q` | 0 | **129 passed** (incl. 18 new acceptance/confirmation tests) |

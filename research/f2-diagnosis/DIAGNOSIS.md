@@ -104,10 +104,10 @@ The controlled N2.1 experiment is preregistered in `agents/tasks/N2_1_COPYING_RE
 
 - One bounded competency: F2 identity copying with F1 retention, using **interleaved F1/F2 batches** (method 6 above) as the retention mechanism, starting at a disclosed 4:1 F2:F1 step ratio
 - A **genuine no-rehearsal arm** (`interleaved-no-rehearsal`): accepted F1 parent, F2 training only, NO F1 rows in any batch — the control that demonstrates catastrophic forgetting without rehearsal
-- Fresh examinations with new data seeds; the F1 retention exam (seed 20261125) excludes both `f1_confirmation` AND `f1_retention_20261124` and is verified to produce zero overlap with all prior F1 data; the F2 exam (seed 20261126) has measured overlap of 70/1600 items (4.4%) with the N2 exam because `make_copy_lesson` has no `exclude` parameter — this overlap is disclosed, not concealed
-- Matched resource budgets on **total compute** (1200 steps per arm), not on F2 exposure: interleaved arms get 960 F2 + 240 F1 steps; scratch gets 1200 F2 steps
-- Strict gates: F2 every category ≥0.95 (≥200 items, termination 1.0); F1 retention every category ≥0.95 (termination 1.0)
-- Qualification rule: ≥2 of 3 trained seeds pass both gates; no control arm passes
+- Fresh examinations with new data seeds; the F1 retention exam (seed 20261125) excludes both `f1_confirmation` AND `f1_retention_20261124` and is verified to produce zero overlap with all prior F1 data; the F2 exam (seed 20261126) uses the new `exclude` parameter of `make_copy_lesson` and is **verified disjoint** from the N2 development exam (overlap zero)
+- Matched resource budgets on **total compute** (1200 steps per arm), not on F2 exposure: interleaved arms get 960 F2 + 240 F1 steps; scratch and weight-anchored get 1200 F2 steps (weight-anchored adds an L2 penalty toward F1 weights)
+- Strict gates: F2 every category ≥0.95 (≥200 items, termination 1.0); F1 retention every category ≥0.95, termination 1.0; category minimums ≥200 except `structure:uniform_group` ≥160 (justified: pool produces exactly 160)
+- Qualification rule: ≥2 of 3 trained seeds pass both gates; no control arm passes (including `weight-anchored` and `interleaved-no-rehearsal`)
 - Failure/rollback policy: no threshold weakening, no exam re-opening, rollback to accepted F1 parent
 - Batch-slot dilution is a **suspected mechanism**, not a proven cause; N2.1 is designed to test it
 - Infrastructure gap disclosed: `train_stage` does not natively support step-level interleaving; a code change or custom training loop is required before N2.1 training can run

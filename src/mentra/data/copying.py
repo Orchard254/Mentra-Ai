@@ -250,17 +250,32 @@ def validate_copy_confirmation(rows, lesson: Lesson) -> dict:
             'category_items': {name: len(bucket) for name, bucket in categories.items()}}
 
 
-def make_copy_lesson(seed: int = LESSON_DATA_SEED) -> Lesson:
-    """Teaching, public validation and the withheld examination of the F2 task."""
+def make_copy_lesson(seed: int = LESSON_DATA_SEED,
+                     exclude: tuple[Row, ...] | None = None) -> Lesson:
+    """Teaching, public validation and the withheld examination of the F2 task.
+
+    `exclude` optionally carries rows of another examination whose prompts
+    must stay out of the freshly generated examination. This enables
+    generating a fresh, disjoint confirmation examination (mirroring the
+    `exclude` pattern of `make_code_confirmation`).
+    """
     rng = random.Random(seed)
     used: set[str] = set()
     train = _teaching(rng, used)
     validation = _validation(rng, used)
+    if exclude is not None:
+        used |= {row.prompt[len(PROMPT_PREFIX):-1] for row in exclude}
     exam = _examination(rng, used)
     lesson = Lesson(LESSON_NAME, train, validation, exam,
                     'F2 identity copying over unfamiliar combinations of familiar '
                     'lengths 3-6; the answer is the sequence itself')
     validate_copy_lesson(lesson)
+    if exclude is not None:
+        excluded_prompts = {row.prompt for row in exclude}
+        overlap = excluded_prompts & {row.prompt for row in lesson.exam}
+        if overlap:
+            raise ValueError(f'fresh examination overlaps excluded items: '
+                             f'{sorted(overlap)[:3]}')
     return lesson
 
 

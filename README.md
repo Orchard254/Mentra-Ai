@@ -4,7 +4,7 @@
 
 Mentra is **not** a wrapper around an existing pretrained model. We train the project's own neural weights from a documented initialization; outside LLMs may later provide independently checked lessons, but must never be silently substituted for the student.
 
-**Owner-defined training mission:** [MENTRA ACADEMY — binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material is divided into prerequisite-based lessons (starting K0 alphabet, then K1 blending, K2 relationships and eventually original short compositions), with unseen exams, accepted checkpoint lineage and previous-skill retention after every lesson. **This learning pathway is a product requirement, not an optional research test.**
+**Owner-defined training mission:** [MENTRA ACADEMY — binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material follows the binding sequence (**F0 readiness diagnostic → F1 input-dependent learning → F2 copying → F3 formal relationships → F4 transformations → K0 alphabet → K1 blending → K2 semantic relations → original compositions**), with independently withheld exams, accepted checkpoint lineage and previous-skill retention. F0 is engineering evidence, not Academy promotion. **This learning pathway is a product requirement, not an optional research test.**
 
 **Reality check:** This is a *clean, working engineering foundation*, not an intelligent general-purpose model or a proven data-efficient learning breakthrough. The initial learner is the original small causal Transformer with a UTF-8 byte tokenizer. Every scientific claim needs held-out evaluation and matched baselines.
 
@@ -14,7 +14,7 @@ Many language models are initially trained by predicting tokens from large, mixe
 
 **Two distinct roles for examples:** `m + a → ma`, then `ma + ma → mama` *illustrate reuse* of previously known symbols, a composed unit and the combination operation. **Varied demonstrations** such as `d + a → da`, `b + o → bo` and `k + i → ki` are intended to *teach the general combination rule*. Only successful unfamiliar, independently held-out combinations demonstrate the model learned to apply that rule; reproducing the taught examples alone does not.
 
-At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace K0/K1.
+At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace the F1–F4 and K0/K1 prerequisites.
 
 See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact teaching, transfer and examination requirements.
 
@@ -102,15 +102,18 @@ The **pre-rebuild repository** is preserved at commit [`606169f`](https://github
 
 No one needs to manually write project code: agents should implement and validate changes in branches, then merge after checking safety and evidence. The owner supplies external access (for example, Colab sessions or API credentials) and approves paid computing, but should not be asked to modify source files.
 
-## Foundation prerequisites (owner-authorized local development)
+## Foundation-first curriculum (owner-approved; development evidence only)
 
 `mentra foundation-train --output-dir output/foundations --max-steps 1200`
 implements bounded CPU checks followed by copying and equality lessons. It loads
 previous development-passing weights, explicitly resets the optimizer, uses 25%
 prior labeled practice after the first lesson, and stops on failed task/retention
 gates. See `agents/tasks/FOUNDATIONS.md` and ADR 0005 for the frozen protocol.
-This development path precedes K0 and does not implement a general K0→K1 API or
-independently reviewed Academy promotion. Checkpoints remain candidates.
+This development path and PR #74's readiness diagnostic precede K0. The agreed
+order is F0 → F1 → F2 → F3 → F4 → K0 → K1 → K2. F0 certifies no Academy
+skill; development COPY/SAME scores do not independently qualify F2/F3.
+The K0→K1 API and Academy promotions still require verified implementation.
+All existing foundation checkpoints remain candidates.
 
 ## Reliability guardrails
 

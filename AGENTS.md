@@ -4,14 +4,14 @@ These rules are mandatory for agents working in this repository. **Read `docs/pr
 
 ## Mission and boundaries
 
-- Build **one original project-owned neural student that learns continuously through progressive lessons**: kindergarten symbols → composition → words/meaning → relations → sentences/paragraphs → increasingly advanced subjects. This is a mandatory training design, **not an optional research hypothesis**. New lessons update the **same evolving weights**; promotion requires unseen new-skill mastery **and prior-skill retention**. Whether it learns more efficiently than strong baselines remains an unproven performance claim.
+- Build **one original project-owned neural student that learns continuously through progressive lessons**: F0 readiness → F1 input-conditioned learning → F2 copying → F3 formal relationships → F4 transformations → K0 alphabet → K1 blending → K2 semantic relations → sentences/paragraphs → increasingly advanced subjects. This is a mandatory training design, **not an optional research hypothesis**. New lessons update the **same evolving weights**; promotion requires unseen new-skill mastery **and prior-skill retention**. Whether it learns more efficiently than strong baselines remains an unproven performance claim.
 - The production student does not depend on a remote LLM API. External teachers may generate *candidate* lesson data, subject to independent verification and licensing.
 - Source of truth for running code: `src/mentra/`. Source of truth for past evidence: `research/INDEX.md` plus its fixed archive commit. Do not reintroduce 70+ experimental modules into the active package.
 - The original model and tokenizer were moved **byte-for-byte** from the archive. Architectural changes require an ADR and clean baseline comparison, not unreviewed replacement.
 
 ## Non-negotiable lesson-by-lesson execution contract
 
-**Read and follow [`docs/product/LEARNING_CONTRACT.md`](docs/product/LEARNING_CONTRACT.md) before designing ANY training dataset, model continuation, evaluation, curriculum, memory or teacher mechanism.** Default to one bounded lesson and an independently prepared examination, not a giant shuffled corpus. Start with K0 alphabet; require an actually trained native checkpoint and preregistered per-skill held-out examination before moving to K1 blending, then K2 meaningful relations, and eventually original paragraphs. A proposed ≥95% accuracy per K0 skill family is **not a passed exam**.
+**Read and follow [`docs/product/LEARNING_CONTRACT.md`](docs/product/LEARNING_CONTRACT.md) before designing ANY training dataset, model continuation, evaluation, curriculum, memory or teacher mechanism.** Default to one bounded lesson and an independently prepared examination, not a giant shuffled corpus. Follow the binding **F0 → F1 → F2 → F3 → F4 → K0 → K1 → K2** order in the learning contract. F0 is an engineering diagnostic with **no curriculum credit**. F1 input-conditioned rules, F2 copying, F3 formal comparisons/operation routing and F4 transformations require independently confirmed mastery and retention of all previously accepted skills **before K0**. K1 blending follows independently accepted K0; K2 semantic relations are distinct from F3 symbol comparisons. A proposed ≥95% accuracy per K0 skill family is **not a passed exam**. Public development passes do not promote a student.
 
 **Critical gap:** `--resume-from` currently resumes **the same corpus** only; no maintained, validated operation yet continues training on a *different lesson dataset*. Agents must implement a separately auditable new-lesson path preserving prior weights and parent/child hashes, while keeping exact same-run resume checks strict. Always verify real optimizer updates, post-lesson new-skill transfer and pre/post retention. On regression, do not promote the candidate checkpoint. An optimizer reset at a lesson boundary is permitted when declared; a hidden student-weight reset is forbidden. Optional replay is allowed if disclosed and measured; G05's no-old-label claim is a stronger independent criterion.
 
@@ -73,10 +73,14 @@ After two distinct complete failed approaches to the same hypothesis, pause and 
 
 Implement what can be independently verified; record exact blockers and next agent actions. **Never fabricate** model weights, evaluation outcomes, CI runs, credentials or repository state. The owner should receive a decision-oriented progress summary, not instructions to manually code.
 
-## Owner-approved prerequisite amendment (2026-11-12)
+## Owner-approved prerequisite execution (2026-11-12)
 
-The current owner request authorizes foundation diagnostics and procedural
-copy/comparison lessons before K0. Follow ADR 0005 and the bounded task contract
-in agents/tasks/FOUNDATIONS.md. Preserve K0 and all subsequent retention and
-independent-review requirements. Foundation development passes are not official
-Academy graduation. Failed comparison exams must not be reused to tune a retry.
+Before accepting an alphabet task, read the F0–F4 requirements in the learning
+contract and check agents/tasks/NEXT.md. The readiness experiment (PR #74)
+validates an engineering instrument, not F1 mastery. COPY/SAME/POS/routing
+development results do not independently certify F2/F3. Never use failed
+confirmation exams for training or claim a stage completed from public scores.
+After the first accepted foundation checkpoint, continue one student weight
+lineage and test retained foundation skills at K0/K1/K2 boundaries.
+Research on later stages is permitted but must remain explicitly unpromoted.
+Follow ADR 0005, agents/tasks/FOUNDATIONS.md and existing G00–G08 safeguards.

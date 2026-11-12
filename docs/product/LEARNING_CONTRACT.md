@@ -3,9 +3,17 @@
 **Owner decision, 2026-11-12. Status: binding product/training requirements, NOT evidence of an implemented learner.**
 Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority; an ADR and explicit owner decision are required to change the mission.
 
-## Owner amendment: foundation prerequisites (2026-11-12)
+## Owner-approved foundation-first curriculum (2026-11-12)
 
-The owner now authorizes bounded engineering diagnostics, copying and comparison before K0. See ADR 0005 and agents/tasks/FOUNDATIONS.md. This changes the initial sequence; continuing weights, retention, independent review and later K0 remain required. Experimental development gates do not establish official mastery.
+**Binding order for official Academy progression:** **F0 learning readiness (engineering diagnostic) → F1 input-dependent learning → F2 identity and copying → F3 formal comparisons and relationships → F4 rules and transformations → K0 alphabet → K1 blending → K2 meanings and semantic relations → sentences and paragraphs.** These are **curriculum stages**, not replacements for delivery gates G00–G08. Earlier directions to start immediately at K0 are superseded.
+
+- **F0 is a diagnostic, not a promotable Academy skill.** Verify output generation and termination, real optimizer updates, a bounded input-conditioned mapping and detection of failed training versus memorization. PR #74 provides this scoped engineering evidence but **does not certify F1 or any other curriculum stage**.
+- **F1–F4 are learning stages.** Each requires preregistered, independently withheld exams for new combinations and appropriate counterexamples; measure per-skill/per-class accuracy, task input-dependence, and retention of previously accepted skills.
+- **One continuing student:** after a foundational checkpoint is independently accepted, each next lesson updates those same accepted weights. Record immutable parent/child hashes and data fingerprints. Failed mastery or retention means no promotion, no silent reset, and a bounded remediation or design review.
+- **Research can explore later stages**, but experimental passes and publicly tuned candidate checkpoints cannot skip prerequisites or graduate an Academy stage. Existing COPY/SAME/POS/routing experiments are developmental findings, not accepted F2/F3 certificates.
+- **K0/K1/K2 remain required** after the foundations. F3 formal symbol comparisons are distinct from K2 semantic relationships between concepts.
+
+See [ADR 0005](../architecture/adr/0005-foundation-lessons.md), [the foundation task](../../agents/tasks/FOUNDATIONS.md), [the readiness report](../../research/learning-readiness/REVIEW.md) and [the active queue](../../agents/tasks/NEXT.md).
 
 ## Our mission in one sentence
 
@@ -47,9 +55,14 @@ Use the owner's letter-combination example precisely:
 
 | Stage | Teaching aim | Minimum evidence before promotion |
 |---|---|---|
+| **F0: learning readiness** | Verify output/termination, optimizer updates and task-limited input conditioning; calibrate failure/memorization verdicts | Engineering evidence only: **no curriculum graduation or promoted checkpoint** |
+| **F1: input-dependent learning** | Learn distinct input-to-output responses and an elementary rule on unfamiliar combinations | Independently withheld input combinations, verified labels, a constant-response control and correct termination |
+| **F2: identity and copying** | Copy symbols and short sequences while preserving identity, boundaries and order | Novel combinations, withheld lengths/shapes, per-length results and F1 retention |
+| **F3: formal comparisons and relationships** | Learn SAME/DIFFERENT, positional comparisons, order and selecting the requested operation | Balanced positive/negative and conflicting-operation examples, unseen pairs, per-category thresholds and prior-skill retention |
+| **F4: rules and transformations** | Learn JOIN, REVERSE, REPEAT and other bounded operations and combine them | Unseen compositions/lengths/contexts, per-operation thresholds and F1–F3 retention |
 | **K0 Kindergarten: alphabet** | Recognize 26 English letters, lowercase/uppercase equivalence and difference, order, successor/predecessor and missing letters in sequences | Pre-register a **proposed** ≥95% exact-response target **for every tested skill family**, unseen prompts/letter combinations, meaningful untrained control and no leaked test strings. This target is **not an achieved result**. |
-| **K1: blending** | Combine letters into syllables and syllables into simple words, such as `m+a → ma`, `ma+ma → mama`; distinguish copying from composition | Novel combinations, paraphrased prompts **and unchanged K0 competence** |
-| **K2: meanings and relations** | Connect symbols/words to explicitly defined text-world objects, categories, properties, actions and their relationships | Unseen entity names and relational chains **plus K0/K1 retention** |
+| **K1: blending** | Combine letters into syllables and syllables into simple words, such as `m+a → ma`, `ma+ma → mama`; distinguish copying from composition | Novel combinations, paraphrased prompts **and unchanged accepted F1–F4/K0 competence** |
+| **K2: meanings and relations** | Connect symbols/words to explicitly defined text-world objects, categories, properties, actions and their relationships | Unseen entity names and relational chains **plus retention of accepted foundation, K0 and K1 skills** |
 | **P1: sentences** | Construct and interpret short sentences about known or newly presented situations | Correct unfamiliar combinations, sentence form and all earlier retention |
 | **P2: connected thought** | Combine related sentences and simple explanation or cause-and-effect | Meaning, coherence, transfer and all earlier retention |
 | **P3: original composition** | Write a short, coherent paragraph about supplied *fictional* biographical facts (analogous to a pupil composing 'About Myself') | Grounded facts, no invented personal details, clear sequence and all earlier retention |
@@ -102,13 +115,13 @@ See [research/INDEX.md](../../research/INDEX.md) and its fixed archive `606169f4
 
 ## Science is an evaluation standard, not permission to delay the product
 
-- **Mandatory engineering:** actually train the same student on new lesson datasets and measure new acquisition, transfer and old-skill retention from K0 onward. Fix weaknesses as lessons progress; do not postpone the entire learner until the G05 research track.
+- **Mandatory engineering:** actually train the same student on new lesson datasets and measure new acquisition, transfer and old-skill retention from the first accepted foundational lesson onward, including K0. Fix weaknesses as lessons progress; do not postpone the entire learner until the G05 research track.
 - **Separate scientific claims:** learning *more efficiently than strong baselines*, retention without old labeled replay across ≥5 skills/2 families, and broad transfer must still be demonstrated using preregistration, matched total costs, independent seeds and hidden exams. Passing one lesson does not establish them.
 - **G00:** safe authorized agent execution + supervised PR testing. **G01:** native weights AND first actual K0→K1 new-dataset transition/retention (same-corpus resume alone is insufficient). **G02/G03:** expand language/relations through sequential lessons. **G04:** improve targeted teaching. **G05/G08:** qualify stronger cross-skill retention and efficiency. **G06/G07:** develop useful general capabilities and a standalone product.
 - No false 'breakthrough' declarations, no pretending the model already passes K0, and no rewriting old official scientific verdicts.
 
 ## Concrete next work for agents
 
-Before expanding the corpus: implement a K0 alphabet lesson generator and verifier, split-safe examination harness and an actually executed small native-student training run; add a clear **new-lesson continuation** operation preserving checkpoint lineage, with a K1 transfer/retention test. Pre-register criteria and record results. Retain architecture ownership under existing `data`, `curriculum`, `training`, `evaluation`, `artifacts` and `memory` domains. Avoid model-version and task-number source filenames. Keep hosted GitHub Actions credit limitation explicit; trusted agent-runner logs and independent review may substitute, not fabricated green CI.
+Before K0 alphabet training: diagnose the previous foundation/relationship failures with the readiness instrument, independently qualify F1–F4 in order and implement auditable **new-lesson continuation** preserving accepted weights and prior-skill retention. Once those prerequisites are met, implement and independently examine K0 followed by K0→K1 new-dataset continuation and retention. Do not treat F0 or public foundation-development passes as graduation. Preserve existing G01 requirements and hosted-CI limitations. Pre-register criteria and record results. Retain architecture ownership under the existing `data`, `curriculum`, `training`, `evaluation`, `artifacts` and `memory` domains; avoid version-number or task-number source filenames. Trusted local agent-runner logs plus independent review may substitute for credit-blocked hosted CI, but never misrepresent hosted checks as passing.
 
 **Authority:** owner-approved product intent, not an externally published education standard or proof that human pedagogy produces a particular AI capability.

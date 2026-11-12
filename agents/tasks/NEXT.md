@@ -1,6 +1,6 @@
 # Mentra delivery queue (GitHub issues are the operational source of truth)
 
-**Mission lock:** [Mentra Academy learning contract](../../docs/product/LEARNING_CONTRACT.md) defines the product. All agents must implement **K0 alphabet → examination → accepted student weights → K1 new-dataset continuation → examination including K0 retention → K2 relations → progressive sentence/paragraph learning**. This is mandatory learning functionality, not a speculative comparison among three independently restarted models. Previous scoped skill-transfer gains and shorter target-acquisition paths are valid historical evidence; forgetting is an engineering defect to identify as lessons progress.
+**Mission lock:** [Mentra Academy learning contract](../../docs/product/LEARNING_CONTRACT.md) is binding. **Official progression: F0 readiness diagnostic → F1 input-dependent rules → F2 identity/copying → F3 formal comparison/operation selection → F4 transformations → K0 alphabet → K1 blending → K2 semantic meaning/relations → sentences/paragraphs.** F0 is engineering evidence only, never Academy credit. F1–F4 and K0 onward require preregistered independent mastery and retention on **one continuing accepted student lineage**, with immutable parent/child hashes. Research-only results, public development scores and PR closure never constitute promotion. K0→K1 continuation, retention and all delivery-program gates remain required.
 
 ## Program scope and current gate
 
@@ -20,9 +20,13 @@
 
 [**MENTRA-004 / Issue #41**](https://github.com/Orchard254/Mentra-Ai/issues/41): connect an authorized issue → code → tests → review → PR pipeline. Demonstrate an actual autonomous coding change with audit/rollback. **Do not assume that adding AGENTS.md runs agents automatically.** User actions: only external authorization or spending approvals.
 
-## Priority 2 — real K0 mastery and sequential lesson updates
+## Priority 2 — qualify foundations before K0, then sequential lesson updates
 
-[**Mentra Academy / Issue #51**](https://github.com/Orchard254/Mentra-Ai/issues/51) + **G01.2**: implement a K0 generator, verified exam and real student training; save exam evidence and checkpoint. Implement **new-lesson continuation distinct from exact same-corpus resume** and show K0→K1 updating the same weights while K0 retention is measured. Do not declare capability success from documentation. These are the next **learning implementation** steps, to be coded by AI agents in small PRs under existing security gates.
+**Immediate learning work:** Re-diagnose earlier COPY, SAME, POS1–POS3 and routing failures with the F0 readiness instrument where its assumptions apply. Distinguish failed optimization, memorization without unseen transfer, skill interference and missing evidence. Choose **one bounded, preregistered corrective experiment** with independently withheld confirmation and all previously accepted-skill retention. PR #74 is an engineering diagnostic, not a promoted student.
+
+**Official learning sequence:** F1 input-dependent learning → F2 copying → F3 formal comparisons/routing → F4 transformations, with per-skill and per-category exams before advancement to K0. Earlier development candidates and publicly tuned results remain **unpromoted**. A failed stage blocks official progression; research-only probes may continue without graduation.
+
+[**Mentra Academy / Issue #51**](https://github.com/Orchard254/Mentra-Ai/issues/51) + **G01.2** remain required **after foundation qualification**: independently examine K0 alphabet learning, implement new-lesson continuation distinct from exact same-corpus resume, then show K0→K1 on the same accepted student with K0 **and foundation** retention. Neither these documentation edits nor F0 graduate any G00–G08 gate. Use bounded supervised PRs.
 
 ## Priority 3 — licensed lesson data and language foundation
 

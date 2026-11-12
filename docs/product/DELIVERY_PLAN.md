@@ -12,7 +12,7 @@ The owner requires the **same evolving native Mentra student** to progress throu
 
 **Do not confuse checkpoint recovery with lifelong learning.** The current maintained trainer resumes only with the same training-data hashes and protocol; it does **not** yet accept verified *new-lesson training* on the same student. The first true learner implementation must distinguish those two modes, prevent silent reinitialization, and reject advancement if previous-skill regression exceeds preregistered limits.
 
-Curriculum progression (letters and case → combining syllables/words → meaning/reference → subject relationships → increasingly abstract reasoning) is the **default teaching method**, inspired by the owner's experience of Kenyan schooling. G01 now includes a real sequential lesson-transition demonstration. G02/G03 extend capabilities, G04 improves targeted teaching, and G05 measures a *higher standard* of multi-skill/no-old-labeled-rehearsal retention. G08 is about a scientifically superior efficiency claim—not permission to skip implementing continual learning.
+Curriculum progression (**F0 readiness diagnostic → F1 input-conditioned rules → F2 copying → F3 formal comparisons → F4 transformations → K0 letters/case → K1 blending → K2 semantic meanings/relations → higher reasoning**) is the **binding official Academy sequence**, inspired by the owner's experience of Kenyan schooling. F0 grants no curriculum credit; F1–F4 require independent qualification and retention before K0. G01 now includes a real sequential lesson-transition demonstration. G02/G03 extend capabilities, G04 improves targeted teaching, and G05 measures a *higher standard* of multi-skill/no-old-labeled-rehearsal retention. G08 is about a scientifically superior efficiency claim—not permission to skip implementing continual learning.
 
 **Implementation ownership:** existing `training`, `artifacts`, `curriculum`, `memory` and `evaluation` domain contracts under `architecture/modules.json`. No new unregistered source folders, separate models for each grade or numbered variants.
 
@@ -30,7 +30,7 @@ Curriculum progression (letters and case → combining syllables/words → meani
 | **G07 — Standalone beta** | An honestly scoped Mentra assistant usable without other models | Trusted checkpoint and model card, tested independent inference, limited-release safety/privacy and performance, owner consent for publication | To be scoped |
 | **G08 — Advanced-learning qualification** | Reliable evidence for Mentra's distinctive data-efficiency and continual-learning claim | Independent adjudication, disjoint new seeds/task families, genuine all-in gains, retention and negative-case audit against strong controls | To be scoped |
 
-**First real learner milestone:** G01 includes actual neural K0 alphabet mastery and **new-lesson K0→K1 continuation on the same weights**, including K0 retention. Current exact same-corpus `--resume-from` is checkpoint recovery only and cannot advance between lesson datasets. G02/G03 continue the same student through language and meanings; G05/G08 have stronger qualification duties.
+**First real learner milestone:** F1–F4 qualifications precede K0; these curriculum prerequisites do not graduate G00–G08. G01 still requires actual K0 alphabet mastery and **new-lesson K0→K1 continuation on the same accepted weights**, including retained foundation and K0 skills. PR #74 validates F0-style diagnostic instrumentation but graduates no curriculum or delivery gate. Current exact same-corpus `--resume-from` is checkpoint recovery only and cannot advance between lesson datasets. G02/G03 continue the same student through language and meanings; G05/G08 have stronger qualification duties.
 
 **Historical achievements:** V0.46-a2 mixed-pretraining had faster target acquisition in 6/6 completed paired seeds but 4/10 mixed runs incomplete and **total prior exposure much greater than scratch**; V0.45 had negative transfer on 10/10 paired seeds. V53/V54 reduced verifier queries in a synthetic protocol, not end-to-end neural training cost. Preserve the scoped learning-speed and reuse improvements as design evidence without claiming that overall lifelong-learning efficiency is solved. See [research evidence index](../../research/INDEX.md).
 
@@ -43,7 +43,7 @@ Each gate is split into **three separately reviewable work items** in [`agents/p
 | Gate | Work item 1 | Work item 2 | Work item 3 |
 |---|---|---|---|
 | G00 | Run independently verified tests in a trusted agent environment | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
-| G01 | Train and examine K0 alphabet student | Prove K0→K1 new-lesson continuation + K0 retention | Backup and restore accepted weights |
+| G01 | First qualify F1–F4; then train/examine K0 on continuing weights | Prove K0→K1 new-lesson continuation + foundation/K0 retention | Backup and restore accepted weights |
 | G02 | License and partition graded language lessons | Independent exams for language progression | Continue and audit same student checkpoint |
 | G03 | Teach verified text-world concepts | New relational/compositional exams | Continue same student and check old skills |
 | G04 | Optional checked teacher adapter | Diagnostic lesson selection | Matched-cost adaptive comparison |

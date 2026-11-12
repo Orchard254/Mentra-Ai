@@ -1,0 +1,108 @@
+{
+  "arms": [
+    {
+      "arm": "uniform16",
+      "seed": 80,
+      "new_skill_accuracy": 1.0,
+      "new_skill_qualifies": true,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "copy_sequence",
+        "same"
+      ],
+      "candidate_sha256": "fc65e5ccdb84747e18135216409104f4557f486790bf29c9adebddfa1b7480b4",
+      "final_weights_sha256": "579eb9dff3128728487641b024fcfc94426736b97cc7037e470303a94ce6d10f",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    },
+    {
+      "arm": "uniform16",
+      "seed": 81,
+      "new_skill_accuracy": 1.0,
+      "new_skill_qualifies": true,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "position2",
+        "position3",
+        "same"
+      ],
+      "candidate_sha256": "f88aedc4804923e5a91af41e67a86535f1fd85a65c156afbfde36e4295c4f9bc",
+      "final_weights_sha256": "d3d4e5c1cb9bbe8980dd7c04145bcf41e77526744fd04c15fec52a95644bb3a4",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    },
+    {
+      "arm": "uniform16",
+      "seed": 82,
+      "new_skill_accuracy": 0.984375,
+      "new_skill_qualifies": false,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "copy_sequence",
+        "position3"
+      ],
+      "candidate_sha256": "dcef3fd18a034df539e733c3c884dd57450979b533b36cb7ef32896083965f55",
+      "final_weights_sha256": "14d6e03864e8e722e7365d6f78fd995616cd1eb9fc5954222d8a4bd8426cc138",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    },
+    {
+      "arm": "targeted16",
+      "seed": 80,
+      "new_skill_accuracy": 1.0,
+      "new_skill_qualifies": true,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "copy_sequence",
+        "position2",
+        "position3",
+        "same"
+      ],
+      "candidate_sha256": "90e72df389f4ef8fc7145cec77fd950f03c4815052ef8f6636b4805ac009f8e0",
+      "final_weights_sha256": "873b012db50c2099b99cdd1f6d8e59e4c1e81c087c3f54b1b9d89268ffec3509",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    },
+    {
+      "arm": "targeted16",
+      "seed": 81,
+      "new_skill_accuracy": 0.984375,
+      "new_skill_qualifies": false,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "position3",
+        "same"
+      ],
+      "candidate_sha256": "96d5f0dbca340f61ff709b8deb16a460e2b8959098eff49ff998968b00022223",
+      "final_weights_sha256": "df228fe51d04180be20f6907915914422186cf78ca7eff733312874363bcb879",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    },
+    {
+      "arm": "targeted16",
+      "seed": 82,
+      "new_skill_accuracy": 0.984375,
+      "new_skill_qualifies": false,
+      "combined_gate_passed": false,
+      "failed_boundary_lessons": [
+        "position2",
+        "position3",
+        "same"
+      ],
+      "candidate_sha256": "0596351757453c85f82cbf379020076c7632782265af4f97d927d9df61821223",
+      "final_weights_sha256": "8a5ad636e705dd05fd41b1cb0e32455b34587c4d885811938f2a30d9ac4abf92",
+      "weight_fingerprint_match": true,
+      "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "confirmation_opened": false
+    }
+  ],
+  "passed": 0,
+  "total": 6,
+  "new_skill_at_or_above_0_95": 6,
+  "confirmation_opened": false
+}

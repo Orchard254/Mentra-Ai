@@ -1,0 +1,16 @@
+python: 3.14.7 (CPython, Windows-11-10.0.26200-SP0, win32)
+torch: 2.15.0+cpu (CPU only; torch.cuda.is_available() = False)
+base_main: 1c139f8192f450094a7d8962c40bc2076bae13ac
+branch: research/comparison-rebuild
+threads: OMP_NUM_THREADS=2, MKL_NUM_THREADS=2 (CPU only, no GPU)
+date: 2026-11-12
+pytest: 65 passed (python -m pytest -q, 9.6 s)
+ruff: clean (python -m ruff check research/comparison-rebuild/)
+parent_checkpoint: output/imported/same-candidate.pt
+  file_sha256: 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6
+  weights_sha256: 16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae
+  officially_accepted: false
+confirmation_opened: false — the reserved confirmation set is not present in this
+  working copy; the runner additionally fails closed on any filename containing
+  "confirmation"
+no network, no paid resources, no credentials, no model weights in Git

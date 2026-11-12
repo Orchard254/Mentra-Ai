@@ -1,0 +1,355 @@
+{
+  "rows": [
+    {
+      "stage": "position1",
+      "step": 1,
+      "new_skill_accuracy": 0.828125,
+      "selection_key": [
+        0.25,
+        -0.47370994091033936
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "position3"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 100,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.625,
+        -0.04603002965450287
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "symbol",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 200,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.875,
+        -0.056564100086688995
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 300,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.875,
+        -0.0007021758938208222
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_sequence",
+        "position2",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 400,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.9375,
+        -7.806436042301357e-05
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 500,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.9375,
+        -4.323956454754807e-05
+      ],
+      "combined_gate_passed": true,
+      "failing": []
+    },
+    {
+      "stage": "position1",
+      "step": 600,
+      "new_skill_accuracy": 0.9375,
+      "selection_key": [
+        0.8125,
+        -0.1927850842475891
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "position2",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 700,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.8125,
+        -0.027987204492092133
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "symbol",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 800,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.8125,
+        -0.010996367782354355
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "position2",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 900,
+      "new_skill_accuracy": 0.96875,
+      "selection_key": [
+        0.75,
+        -0.02575724571943283
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position1",
+      "step": 1000,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.75,
+        -0.02233263850212097
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position1:new_skill",
+        "copy_sequence",
+        "position2",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 1,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.9375,
+        -3.6040186387253925e-05
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position3"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 100,
+      "new_skill_accuracy": 0.96875,
+      "selection_key": [
+        0.8125,
+        -0.07205941528081894
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position2:new_skill",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 200,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.75,
+        -0.005644200835376978
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_sequence",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 300,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.75,
+        -0.06182464212179184
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position2:new_skill",
+        "position1",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 400,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.875,
+        -0.05352793261408806
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position2:new_skill",
+        "copy_sequence",
+        "position1",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 500,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.875,
+        -0.03302231431007385
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position2:new_skill",
+        "symbol",
+        "position1",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 600,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.8125,
+        -0.0004271038342267275
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_sequence",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 700,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.75,
+        -0.00059286825126037
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_symbol",
+        "copy_sequence",
+        "symbol",
+        "position1",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 800,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.875,
+        -0.00016508276166860014
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_sequence",
+        "symbol",
+        "position3",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 900,
+      "new_skill_accuracy": 1.0,
+      "selection_key": [
+        0.8125,
+        -0.0008341501816175878
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "copy_sequence",
+        "position1",
+        "same"
+      ]
+    },
+    {
+      "stage": "position2",
+      "step": 1000,
+      "new_skill_accuracy": 0.984375,
+      "selection_key": [
+        0.9375,
+        -0.027255477383732796
+      ],
+      "combined_gate_passed": false,
+      "failing": [
+        "position2:new_skill",
+        "copy_sequence",
+        "same"
+      ]
+    }
+  ],
+  "summary": {
+    "position1_boundary_step": 500,
+    "position1": {
+      "evaluation_points": 11,
+      "points_passing_combined_gate": 1,
+      "new_skill_at_or_above_0_95": 9
+    },
+    "position2": {
+      "evaluation_points": 11,
+      "points_passing_combined_gate": 0,
+      "new_skill_at_or_above_0_95": 11
+    }
+  },
+  "confirmation_opened": false
+}

@@ -78,7 +78,8 @@ def score_foundation(model: MentraLM, examples: tuple[FoundationExample, ...]) -
             right += int(matched)
             baseline_right += int(ex.prefix[-1] == ex.expected_next)
             detail.append({"id": ex.id, "prefix": ex.prefix, "expected_next": ex.expected_next,
-                           "actual_next": tok.decode([prediction]), "correct": matched})
+                           "actual_next": bytes([prediction]).decode("utf-8", errors="replace"),
+                           "actual_byte": prediction, "correct": matched})
     finally:
         model.train(was_training)
     return {

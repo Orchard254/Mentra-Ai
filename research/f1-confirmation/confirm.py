@@ -14,8 +14,14 @@ Step 2 (score):      python research/f1-confirmation/confirm.py --score [run_dir
     exits 2 on protocol drift.
 
 No candidate is retrained, reselected or re-parameterised for this step; the
-weights scored here are byte-identical to the development candidates. Only
-JSON evidence is committed; checkpoints stay outside Git.
+weights scored here are byte-identical to the development candidates. A
+candidate whose digest does not match the development evidence **fails
+closed** (it cannot pass, whatever its scores). Only JSON evidence is
+committed; checkpoints stay outside Git.
+
+Note: because the source hash of this runner is frozen into the protocol,
+changing this file invalidates a previously frozen protocol for re-scoring;
+the next confirmation workflow must freeze a new protocol.
 """
 import argparse
 import json
@@ -59,6 +65,20 @@ def shaped_split(name, score):
             'termination_rate': score['termination_rate'],
             'qualifies': qualifies(name, score),
             'failing_metrics': failing}
+
+
+def confirmation_candidate_pass(*, gate_passed, learned_mapping, fully_verified,
+                                terminated, diagnosis_passed,
+                                matches_development_candidate):
+    """Fail-closed acceptance predicate for the frozen confirmation.
+
+    Every argument must be true. A candidate that is not byte-identical to
+    the development evidence (different weights, different bytes) is, by
+    construction, an unauthorised re-parameterisation for this examination
+    and must not pass, no matter how well it scored.
+    """
+    return bool(gate_passed and learned_mapping and fully_verified and terminated
+                and diagnosis_passed and matches_development_candidate)
 
 
 def build():
@@ -200,9 +220,13 @@ def score(run_dir: Path):
                              control={name: baseline for name in gate_input},
                              require_control=True)
         terminated = confirmation_score['terminated'] == confirmation_score['total']
-        candidate_pass = (gate['passed'] and verdict['state'] == 'learned_mapping'
-                          and verdict['fully_verified'] and terminated
-                          and diagnosis['state'] == 'passed')
+        candidate_pass = confirmation_candidate_pass(
+            gate_passed=gate['passed'],
+            learned_mapping=verdict['state'] == 'learned_mapping',
+            fully_verified=verdict['fully_verified'],
+            terminated=terminated,
+            diagnosis_passed=diagnosis['state'] == 'passed',
+            matches_development_candidate=record['matches_development_candidate'])
         record.update({
             'teaching_score': teaching,
             'teaching_oracle_score': oracle,

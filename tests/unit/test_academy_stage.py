@@ -1,9 +1,13 @@
-"""Stage learner: verified parent continuation leaves the parent untouched.
+"""Stage learner: accepted-parent continuation is fail-closed.
 
-The F2 readiness contract is that a new lesson continues from a *verified,
-accepted* parent checkpoint - never from an in-memory model - and that a
-rejected or failed child can never mutate the parent's bytes.
+The F2 readiness contract is that a new lesson continues from an **explicitly
+accepted** parent checkpoint - never from an in-memory model, never from a
+bare development candidate - and that a rejected or failed child can never
+mutate the parent's bytes. The accepted registry lists the immutable accepted
+artifact; files not listed there are not parents.
 """
+import json
+
 import pytest
 import torch
 
@@ -12,17 +16,18 @@ from mentra.artifacts.checkpoints import (atomic_torch_save, file_sha256,
                                           model_weight_sha256,
                                           training_state)
 from mentra.data.codes import LESSON_NAME, digest, make_code_lesson
-from mentra.training.academy import StageOptions, train_stage
+from mentra.training.academy import (DEFAULT_ACCEPTED_REGISTRY, StageOptions,
+                                     load_accepted_registry, train_stage)
 
 
 def _tiny_lesson():
     return make_code_lesson()
 
 
-def _tiny_run(seed, mode='trained', max_steps=4, output=None):
+def _tiny_run(seed, mode='trained', max_steps=4, **overrides):
     lesson = _tiny_lesson()
     options = StageOptions(seed=seed, max_steps=max_steps, batch_size=8,
-                           learning_rate=0.001, check_interval=2, mode=mode)
+                           learning_rate=0.001, check_interval=2, mode=mode, **overrides)
     return train_stage(lesson, options)
 
 
@@ -34,7 +39,8 @@ def _write_parent(run, path, **foundation_overrides):
         training={'kind': 'unit-test-parent'},
         best_val_loss=run.training.get('selected_validation_loss'))
     foundation = {'lesson': LESSON_NAME, 'arm': 'trained', 'student_seed': 1,
-                  'development_pass': True, 'officially_accepted': False,
+                  'accepted_lesson_id': 'F1/CODE', 'development_pass': True,
+                  'officially_accepted': True,
                   'initial_weights_sha256': run.training['initial_weights_sha256'],
                   'final_weights_sha256': run.training['final_weights_sha256'],
                   'parent_sha256': None}
@@ -42,6 +48,38 @@ def _write_parent(run, path, **foundation_overrides):
     checkpoint['foundation'] = foundation
     atomic_torch_save(checkpoint, path)
     return path
+
+
+def _fingerprint(path):
+    checkpoint = load_checkpoint(path)
+    return model_weight_sha256(model_from_checkpoint(checkpoint, torch.device('cpu')))
+
+
+def _write_registry(tmp_path, entries, name='registry.json'):
+    registry = tmp_path / name
+    registry.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                                    'accepted_checkpoints': entries}), encoding='utf-8')
+    return registry
+
+
+def _entry(path, **overrides):
+    checkpoint = load_checkpoint(path)
+    entry = {'id': 'unit-test/accepted-f1',
+             'lesson': 'F1/CODE',
+             'file_sha256': file_sha256(path),
+             'model_weights_sha256': _fingerprint(path),
+             'initial_weights_sha256': checkpoint['foundation']['initial_weights_sha256'],
+             'configuration': dict(checkpoint['config']),
+             'parent': None}
+    entry.update(overrides)
+    return entry
+
+
+def _accepted_parent(tmp_path, seed=303, **foundation_overrides):
+    source = _tiny_run(seed, max_steps=2)
+    parent_path = _write_parent(source, tmp_path / 'parent.pt', **foundation_overrides)
+    registry = _write_registry(tmp_path, [_entry(parent_path)])
+    return parent_path, registry, source
 
 
 def test_untrained_and_no_update_controls_cannot_pass_as_trained_stages():
@@ -62,66 +100,130 @@ def test_selected_validation_loss_is_measured_and_recorded():
     assert history[step]['public_validation_loss'] == pytest.approx(loss)
 
 
-def test_parent_continuation_loads_an_independent_child_and_spares_the_parent(tmp_path):
-    child_of = _tiny_run(303, max_steps=2)
-    parent_path = _write_parent(child_of, tmp_path / 'parent.pt')
-    parent_digest = file_sha256(parent_path)
+def test_accepted_parent_continuation_loads_an_independent_child_and_spares_the_parent(tmp_path):
+    parent_path, registry, source = _accepted_parent(tmp_path)
     before = file_sha256(parent_path)
 
     lesson = _tiny_lesson()
     options = StageOptions(seed=404, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained')
-    child = train_stage(lesson, options, parent=parent_path)
+    child = train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
 
-    assert child.training['parent_weights_sha256'] == child_of.training['final_weights_sha256']
-    assert child.training['initial_weights_sha256'] == child_of.training['final_weights_sha256']
+    assert child.training['parent_weights_sha256'] == source.training['final_weights_sha256']
+    assert child.training['initial_weights_sha256'] == source.training['final_weights_sha256']
     assert child.training['parent_checkpoint_sha256'] == before
-    assert child.training['parent_officially_accepted'] is False
+    assert child.training['parent_officially_accepted'] is True
+    assert child.training['accepted_parent_id'] == 'unit-test/accepted-f1'
+    assert child.training['accepted_parent_lesson'] == 'F1/CODE'
     # The child is a new object; training it must not rewrite the parent file.
-    assert file_sha256(parent_path) == parent_digest
-    # The child's starting weights equal the parent's final weights.
-    parent_checkpoint = load_checkpoint(parent_path)
+    assert file_sha256(parent_path) == before
     assert child.training['initial_weights_sha256'] == model_weight_sha256(
-        model_from_checkpoint(parent_checkpoint, torch.device('cpu')))
+        model_from_checkpoint(load_checkpoint(parent_path), torch.device('cpu')))
 
 
-def test_tampered_parent_fingerprint_is_rejected_before_training(tmp_path):
-    child_of = _tiny_run(505, max_steps=2)
-    parent_path = _write_parent(child_of, tmp_path / 'parent.pt',
-                                final_weights_sha256='0' * 64)
+def test_unlisted_parent_is_rejected_even_when_well_formed(tmp_path):
+    source = _tiny_run(505, max_steps=2)
+    parent_path = _write_parent(source, tmp_path / 'parent.pt')
+    registry = _write_registry(tmp_path, [_entry(parent_path, id='other/entry',
+                                                 file_sha256='0' * 64)])
     before = file_sha256(parent_path)
     lesson = _tiny_lesson()
     options = StageOptions(seed=606, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained')
-    with pytest.raises(ValueError, match='fingerprint mismatch'):
-        train_stage(lesson, options, parent=parent_path)
+    with pytest.raises(ValueError, match='not listed in the accepted checkpoint registry'):
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
     assert file_sha256(parent_path) == before
 
 
-def test_missing_parent_fingerprint_is_rejected(tmp_path):
-    child_of = _tiny_run(707, max_steps=2)
-    parent_path = _write_parent(child_of, tmp_path / 'parent.pt')
-    checkpoint = load_checkpoint(parent_path)
-    del checkpoint['foundation']['final_weights_sha256']
-    atomic_torch_save(checkpoint, parent_path)
+def test_unaccepted_parent_is_rejected_even_if_digest_is_listed(tmp_path):
+    source = _tiny_run(506, max_steps=2)
+    parent_path = _write_parent(source, tmp_path / 'parent.pt',
+                                officially_accepted=False)
+    registry = _write_registry(tmp_path, [_entry(parent_path)])
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=607, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='officially_accepted'):
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
+
+
+def test_registry_fingerprint_mismatch_is_rejected(tmp_path):
+    parent_path, registry_path, source = _accepted_parent(tmp_path, seed=707)
+    registry = _write_registry(tmp_path, [_entry(parent_path,
+                                                 model_weights_sha256='0' * 64)],
+                               name='bad.json')
     before = file_sha256(parent_path)
     lesson = _tiny_lesson()
     options = StageOptions(seed=808, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='does not match the accepted registry entry'):
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
+    assert file_sha256(parent_path) == before
+
+
+def test_registry_configuration_mismatch_is_rejected(tmp_path):
+    parent_path, registry_path, source = _accepted_parent(tmp_path, seed=709)
+    bad_config = dict(load_checkpoint(parent_path)['config'])
+    bad_config['d_model'] = 32
+    registry = _write_registry(tmp_path, [_entry(parent_path, configuration=bad_config)],
+                               name='badcfg.json')
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=710, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='configuration does not match'):
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
+
+
+def test_missing_registry_fails_closed(tmp_path):
+    parent_path, registry, source = _accepted_parent(tmp_path, seed=711)
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=712, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='registry not found'):
+        train_stage(lesson, options, parent=parent_path,
+                    accepted_registry=tmp_path / 'does-not-exist.json')
+
+
+def test_tampered_parent_fingerprint_is_rejected_before_training(tmp_path):
+    parent_path, registry = None, None
+    source = _tiny_run(713, max_steps=2)
+    parent_path = _write_parent(source, tmp_path / 'parent.pt',
+                                final_weights_sha256='0' * 64)
+    registry = _write_registry(tmp_path, [_entry(parent_path)])
+    before = file_sha256(parent_path)
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=714, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='final_weights_sha256|accepted registry entry'):
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
+    assert file_sha256(parent_path) == before
+
+
+def test_missing_parent_fingerprint_is_rejected(tmp_path):
+    source = _tiny_run(715, max_steps=2)
+    parent_path = _write_parent(source, tmp_path / 'parent.pt')
+    checkpoint = load_checkpoint(parent_path)
+    del checkpoint['foundation']['final_weights_sha256']
+    atomic_torch_save(checkpoint, parent_path)
+    registry = _write_registry(tmp_path, [_entry(parent_path)])
+    before = file_sha256(parent_path)
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=716, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
     with pytest.raises(ValueError, match='final_weights_sha256'):
-        train_stage(lesson, options, parent=parent_path)
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
     assert file_sha256(parent_path) == before
 
 
 def test_config_mismatch_is_rejected_before_training(tmp_path):
-    child_of = _tiny_run(909, max_steps=2)
-    parent_path = _write_parent(child_of, tmp_path / 'parent.pt')
+    parent_path, registry, source = _accepted_parent(tmp_path, seed=717)
     before = file_sha256(parent_path)
     lesson = _tiny_lesson()
-    options = StageOptions(seed=101, max_steps=2, batch_size=8, learning_rate=0.001,
+    # The stage config differs from the parent config, so the parent is refused.
+    options = StageOptions(seed=718, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained', d_model=32)
     with pytest.raises(ValueError, match='config mismatch'):
-        train_stage(lesson, options, parent=parent_path)
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
     assert file_sha256(parent_path) == before
 
 
@@ -130,16 +232,15 @@ def test_a_live_model_object_is_rejected_as_a_parent():
     lesson = _tiny_lesson()
     options = StageOptions(seed=112, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained')
-    with pytest.raises(TypeError, match='path to a verified checkpoint'):
+    with pytest.raises(TypeError, match='path to an accepted checkpoint'):
         train_stage(lesson, options, parent=(run.model, {'final_weights_sha256': 'x'}))
 
 
 def test_a_failed_child_leaves_the_parent_checkpoint_untouched(tmp_path, monkeypatch):
-    child_of = _tiny_run(131, max_steps=2)
-    parent_path = _write_parent(child_of, tmp_path / 'parent.pt')
+    parent_path, registry, source = _accepted_parent(tmp_path, seed=719)
     before = file_sha256(parent_path)
     lesson = _tiny_lesson()
-    options = StageOptions(seed=132, max_steps=2, batch_size=8, learning_rate=0.001,
+    options = StageOptions(seed=720, max_steps=2, batch_size=8, learning_rate=0.001,
                            check_interval=2, mode='trained')
 
     def boom(self, *args, **kwargs):
@@ -147,5 +248,28 @@ def test_a_failed_child_leaves_the_parent_checkpoint_untouched(tmp_path, monkeyp
 
     monkeypatch.setattr(torch.optim.AdamW, 'step', boom)
     with pytest.raises(RuntimeError, match='injected optimizer failure'):
-        train_stage(lesson, options, parent=parent_path)
+        train_stage(lesson, options, parent=parent_path, accepted_registry=registry)
     assert file_sha256(parent_path) == before
+
+
+def test_default_registry_lists_only_the_accepted_f1_artifact():
+    registry = load_accepted_registry(DEFAULT_ACCEPTED_REGISTRY)
+    assert set(registry['entries']) == {'22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022'}
+    entry = registry['entries']['22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022']
+    assert entry['id'] == 'F1/CODE-20261112'
+    assert entry['lesson'] == 'F1/CODE'
+    assert entry['model_weights_sha256'] == 'ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea'
+    assert entry['parent'] is None
+    assert entry['prior_accepted_skills'] == []
+    # A bare development candidate file is not an accepted parent.
+    assert '1b009e21b42a00fb7621ecef0ead8d73cfa0ca942381b9d220e48c1d84b95ec9' \
+        not in registry['entries']
+
+
+def test_registry_entries_must_have_full_digests(tmp_path):
+    registry = tmp_path / 'bad-schema.json'
+    registry.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                                    'accepted_checkpoints': [{'id': 'x'}]}),
+                        encoding='utf-8')
+    with pytest.raises(ValueError, match='file_sha256'):
+        load_accepted_registry(registry)

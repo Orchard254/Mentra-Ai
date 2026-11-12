@@ -28,15 +28,20 @@ failed run cannot be trusted to report a successful one:
 The examination split is never read here. Only the caller opens it, once,
 after training has finished.
 
-Parent continuation is always verified and independent: the parent is a
-**checkpoint path**, loaded fresh from verified trusted weights - never an
-in-memory model object - its declared ``final_weights_sha256`` must match the
-recomputed weight fingerprint, its recorded config must equal the stage
-config, and a rejected or malformed parent fails before any optimizer step,
-leaving the parent checkpoint byte-for-byte untouched.
+Parent continuation is restricted to **explicitly accepted** checkpoints: the
+parent is a **checkpoint path**, loaded fresh from verified trusted weights -
+never an in-memory model object - and it must be listed in the accepted
+checkpoint registry (``research/f1-acceptance/acceptance-manifest.json``) with
+the file digest recorded there, record ``officially_accepted: true``, carry a
+declared ``final_weights_sha256`` matching both the recomputed weight
+fingerprint and the registry entry, and present an equal recorded config.
+A bare development candidate, an off-digest file or a mismatched fingerprint
+fails before any optimizer step, leaving the parent checkpoint byte-for-byte
+untouched.
 """
 from __future__ import annotations
 
+import json
 import random
 import time
 from copy import deepcopy
@@ -51,6 +56,10 @@ from ..data.foundations import Row
 from ..evaluation.operations import score_operations
 from ..modeling.transformer import MentraLM, ModelConfig
 from .lessons import response_batch
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+DEFAULT_ACCEPTED_REGISTRY = (REPO_ROOT / 'research' / 'f1-acceptance'
+                             / 'acceptance-manifest.json')
 
 MODES = ('trained', 'untrained', 'no_update', 'shuffled_labels')
 
@@ -108,23 +117,66 @@ def stage_validation_loss(model: MentraLM, records) -> float:
     return float(loss.item())
 
 
-def verified_child_from_parent(parent, options: StageOptions):
-    """Load a fresh, independent child student from a verified parent checkpoint.
+def load_accepted_registry(accepted_registry=None):
+    """Parse the accepted checkpoint registry; fails closed.
 
-    `parent` must be a path to a checkpoint written by this project. The load
-    is schema- and weights-limited (`load_checkpoint`), the recorded config
-    must equal the stage config, and the checkpoint must declare a
-    `final_weights_sha256` that matches the recomputed weight fingerprint.
-    Any mismatch fails closed before a single optimizer step runs, so a
-    rejected or malformed parent can never be mutated by the stage.
-    Returns ``(model, weights_sha256, file_sha256, foundation_metadata)``.
+    `accepted_registry` is an explicit path to the manifest, or ``None`` for
+    the committed default (``research/f1-acceptance/acceptance-manifest.json``).
+    A missing, unreadable or malformed registry is an error: without it, no
+    parent can be verified as accepted and continuation must refuse.
+    """
+    target = Path(accepted_registry) if accepted_registry is not None else DEFAULT_ACCEPTED_REGISTRY
+    if not target.is_file():
+        raise ValueError(f'accepted checkpoint registry not found: {target}; '
+                         'refusing to continue from an unverified parent')
+    try:
+        document = json.loads(target.read_text(encoding='utf-8'))
+    except (OSError, json.JSONDecodeError) as error:
+        raise ValueError(f'accepted checkpoint registry is unreadable: {error}') from error
+    if document.get('schema') != 'mentra-accepted-checkpoints/1':
+        raise ValueError('accepted checkpoint registry has an unknown schema')
+    entries = document.get('accepted_checkpoints')
+    if not isinstance(entries, list) or not entries:
+        raise ValueError('accepted checkpoint registry holds no accepted checkpoints')
+    registry = {}
+    for entry in entries:
+        digest = entry.get('file_sha256')
+        if not isinstance(digest, str) or len(digest) != 64:
+            raise ValueError('accepted checkpoint registry entry lacks a valid file_sha256')
+        if not isinstance(entry.get('model_weights_sha256'), str):
+            raise ValueError('accepted checkpoint registry entry lacks model_weights_sha256')
+        if entry.get('parent') is not None and not isinstance(entry.get('parent'), str):
+            raise ValueError('accepted checkpoint registry entry has a malformed parent')
+        registry[digest] = entry
+    return {'path': target, 'entries': registry}
+
+
+def verified_accepted_parent(parent, options: StageOptions, accepted_registry=None):
+    """Load a fresh, independent child from an explicitly accepted parent.
+
+    `parent` must be a path to a checkpoint that is **listed in the accepted
+    checkpoint registry** with the exact file digest recorded there, records
+    ``officially_accepted: true``, carries a declared ``final_weights_sha256``
+    matching both the recomputed weight fingerprint and the registry entry,
+    presents an equal recorded config, and whose declared lineage parent
+    matches the registry entry. A live model object, a bare development
+    candidate, an off-digest file or a mismatched fingerprint fails before a
+    single optimizer step runs, so a rejected or malformed parent can never
+    be mutated by the stage.
+    Returns ``(model, weights_sha256, file_sha256, foundation, entry)``.
     """
     if not isinstance(parent, (str, Path)):
-        raise TypeError('parent must be a path to a verified checkpoint, not a live model')
+        raise TypeError('parent must be a path to an accepted checkpoint, not a live model')
     path = Path(parent)
     if not path.is_file():
         raise ValueError(f'parent checkpoint not found: {path}')
+    registry = load_accepted_registry(accepted_registry)
     file_sha = file_sha256(path)
+    entry = registry['entries'].get(file_sha)
+    if entry is None:
+        raise ValueError('parent is not listed in the accepted checkpoint registry; '
+                         'a bare development candidate or off-digest file is not an '
+                         'accepted parent')
     checkpoint = load_checkpoint(path)
     try:
         parent_config = ModelConfig(**checkpoint['config'])
@@ -133,9 +185,22 @@ def verified_child_from_parent(parent, options: StageOptions):
     if asdict(parent_config) != asdict(options.model_config()):
         raise ValueError('parent model config mismatch with the stage config: '
                          f'parent {asdict(parent_config)} vs stage {asdict(options.model_config())}')
+    if asdict(parent_config) != dict(entry.get('configuration') or {}):
+        raise ValueError('parent configuration does not match the accepted registry entry')
     model = model_from_checkpoint(checkpoint, torch.device('cpu'))
     fingerprint = model_weight_sha256(model)
+    if fingerprint != entry['model_weights_sha256']:
+        raise ValueError('parent fingerprint does not match the accepted registry entry: '
+                         f'recomputed {fingerprint} vs registry {entry["model_weights_sha256"]}')
     foundation = checkpoint.get('foundation') or {}
+    if foundation.get('officially_accepted') is not True:
+        raise ValueError('parent does not record officially_accepted=true; '
+                         'refusing to continue from an unaccepted checkpoint')
+    if foundation.get('accepted_lesson_id') != entry.get('lesson'):
+        raise ValueError('parent accepted lesson id does not match the accepted registry entry')
+    parent_lineage = foundation.get('parent_sha256')
+    if parent_lineage != entry.get('parent'):
+        raise ValueError('parent lineage does not match the accepted registry entry')
     declared = foundation.get('final_weights_sha256')
     if not isinstance(declared, str) or not declared:
         raise ValueError('parent checkpoint does not declare final_weights_sha256; '
@@ -144,17 +209,20 @@ def verified_child_from_parent(parent, options: StageOptions):
         raise ValueError('parent fingerprint mismatch: the declared '
                          f'final_weights_sha256 {declared} does not equal the recomputed '
                          f'weight fingerprint {fingerprint}')
-    return model, fingerprint, file_sha, foundation
+    return model, fingerprint, file_sha, foundation, entry
 
 
-def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
+def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None) -> StageRun:
     """Teach one lesson to the native student and select on public validation.
 
-    `parent` is an optional path to a checkpoint written by this project: the
-    stage loads a fresh, independent child from the verified parent weights
-    (fingerprint and config checked) instead of a fresh initialization, and
-    the run records the parent fingerprint, file digest and acceptance flag so
-    the lineage stays auditable. A live model object is rejected.
+    `parent` is an optional path to a **checkpoint accepted by the owner** that
+    is listed in the accepted checkpoint registry: the stage loads a fresh,
+    independent child from the verified accepted parent weights instead of a
+    fresh initialization, and the run records the parent fingerprint, file
+    digest, acceptance flag and accepted-registry id so the lineage stays
+    auditable. A live model object, a bare development candidate or an
+    off-registry/off-digest file is rejected. `accepted_registry` overrides
+    the committed default registry path (mainly for tests).
     """
     if options.mode not in MODES:
         raise ValueError(f'unknown stage mode: {options.mode}')
@@ -169,12 +237,13 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
     config = options.model_config()
     parent_file_sha256 = None
     parent_foundation: dict = {}
+    accepted_entry = None
     if parent is None:
         model = MentraLM(config)
         parent_fingerprint = None
     else:
-        model, parent_fingerprint, parent_file_sha256, parent_foundation = (
-            verified_child_from_parent(parent, options))
+        model, parent_fingerprint, parent_file_sha256, parent_foundation, accepted_entry = (
+            verified_accepted_parent(parent, options, accepted_registry))
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate)
     taught = (shuffled_labels(lesson.train, options.seed + 1)
               if options.mode == 'shuffled_labels' else tuple(lesson.train))
@@ -248,6 +317,8 @@ def train_stage(lesson, options: StageOptions, parent=None) -> StageRun:
         'selected_validation_loss': selected_validation_loss,
         'parent_checkpoint_sha256': parent_file_sha256,
         'parent_officially_accepted': parent_foundation.get('officially_accepted'),
+        'accepted_parent_id': (accepted_entry or {}).get('id'),
+        'accepted_parent_lesson': (accepted_entry or {}).get('lesson'),
         'answer_tokens_trained': tokens,
         'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),

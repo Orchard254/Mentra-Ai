@@ -1,0 +1,30 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{"lesson": "position2", "step": 1, "loss": 1.2033, "validation": 0.484375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.97265625, "position1": 0.9921875}}
+{"lesson": "position2", "step": 100, "loss": 0.2914, "validation": 0.5703125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.953125, "symbol": 0.8046875, "position1": 0.796875}}
+{"lesson": "position2", "step": 200, "loss": 0.1106, "validation": 0.7265625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9453125, "symbol": 0.91015625, "position1": 0.6796875}}
+{"lesson": "position2", "step": 300, "loss": 0.0192, "validation": 0.96875, "prior": {"engine": 0.6666666666666666, "copy_symbol": 1.0, "copy_sequence": 0.9453125, "symbol": 0.9453125, "position1": 0.515625}}
+{"lesson": "position2", "step": 400, "loss": 0.0851, "validation": 0.9453125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9375, "symbol": 0.76171875, "position1": 0.4921875}}
+{"lesson": "position2", "step": 500, "loss": 0.004, "validation": 0.9765625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.953125, "symbol": 0.93359375, "position1": 0.5625}}
+{"lesson": "position2", "step": 600, "loss": 0.0075, "validation": 0.9765625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625, "symbol": 0.921875, "position1": 0.625}}
+{"lesson": "position2", "step": 700, "loss": 0.0027, "validation": 1.0, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625, "symbol": 0.94140625, "position1": 0.6953125}}
+{"lesson": "position2", "step": 800, "loss": 0.0028, "validation": 0.984375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.90625, "position1": 0.921875}}
+{"lesson": "position2", "step": 900, "loss": 0.0022, "validation": 0.9765625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.984375, "symbol": 0.8984375, "position1": 0.9140625}}
+{"lesson": "position2", "step": 1000, "loss": 0.0006, "validation": 0.9921875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.92578125, "position1": 0.9375}}
+{"arm": "uniform8", "pass": false, "validation": 0.9921875, "retention": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.92578125, "position1": 0.9375}, "steps": 1000}
+{"lesson": "position2", "step": 1, "loss": 0.8741, "validation": 0.5, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.96875, "position1": 0.9921875}}
+{"lesson": "position2", "step": 100, "loss": 0.2245, "validation": 0.4921875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.984375, "symbol": 0.90625, "position1": 0.9765625}}
+{"lesson": "position2", "step": 200, "loss": 0.1468, "validation": 0.5546875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625, "symbol": 0.96875, "position1": 1.0}}
+{"lesson": "position2", "step": 300, "loss": 0.2161, "validation": 0.625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625, "symbol": 0.91796875, "position1": 0.921875}}
+{"lesson": "position2", "step": 400, "loss": 0.0579, "validation": 0.859375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9296875, "symbol": 0.92578125, "position1": 0.96875}}
+{"lesson": "position2", "step": 500, "loss": 0.014, "validation": 0.9453125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.984375, "symbol": 0.95703125, "position1": 0.9375}}
+{"lesson": "position2", "step": 600, "loss": 0.0239, "validation": 0.9609375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.96484375, "position1": 0.9765625}}
+{"lesson": "position2", "step": 700, "loss": 0.0434, "validation": 0.984375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 1.0, "position1": 0.9921875}}
+{"arm": "uniform16", "pass": true, "validation": 0.984375, "retention": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 1.0, "position1": 0.9921875}, "steps": 700}
+{"lesson": "position2", "step": 1, "loss": 0.8762, "validation": 0.5078125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875, "symbol": 0.96875, "position1": 0.9921875}}
+{"lesson": "position2", "step": 100, "loss": 0.1467, "validation": 0.6328125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9609375, "symbol": 0.9765625, "position1": 0.984375}}
+{"lesson": "position2", "step": 200, "loss": 0.1515, "validation": 0.5390625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625, "symbol": 0.99609375, "position1": 0.984375}}
+{"lesson": "position2", "step": 300, "loss": 0.0835, "validation": 0.8984375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9375, "symbol": 0.95703125, "position1": 0.953125}}
+{"lesson": "position2", "step": 400, "loss": 0.0077, "validation": 0.953125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9453125, "symbol": 0.9765625, "position1": 0.984375}}
+{"lesson": "position2", "step": 500, "loss": 0.0015, "validation": 0.9921875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96875, "symbol": 1.0, "position1": 1.0}}
+{"arm": "targeted16", "pass": true, "validation": 0.9921875, "retention": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96875, "symbol": 1.0, "position1": 1.0}, "steps": 500}

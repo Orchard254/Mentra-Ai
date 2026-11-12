@@ -59,7 +59,33 @@ def sample_records(records, rng, count, balanced=False):
     return [rng.choice(records) for _ in range(count)]
 
 
-def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balanced_answers=False):
+def lesson_batch(lesson, previous, rng, balanced=False, replay_slots=8, replay_quota=None):
+    count = replay_slots if previous else 0
+    if not 0 <= count < 32 or (balanced and count % 2):
+        raise ValueError('replay slots must leave new examples and an even balanced batch')
+    if replay_quota is not None:
+        if not previous or set(replay_quota) != {p.name for p in previous}:
+            raise ValueError('quota must name every prior lesson exactly')
+        if any(not isinstance(n, int) or n < 0 for n in replay_quota.values()) or sum(replay_quota.values()) != count:
+            raise ValueError('quota must sum to replay slots')
+    records = sample_records(lesson.train, rng, 32-count, balanced)
+    if replay_quota is not None:
+        for p in previous:
+            records += sample_records(p.train, rng, replay_quota[p.name], balanced)
+    else:
+        for _ in range(count):
+            prior_rows = rng.choice(previous).train
+            labels = {r.answer for r in prior_rows}
+            if balanced and labels == {"0", "1"}:
+                label = rng.choice(("0", "1"))
+                prior_rows = tuple(r for r in prior_rows if r.answer == label)
+            records.append(rng.choice(prior_rows))
+    rng.shuffle(records)
+    return records, count
+
+
+def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balanced_answers=False,
+               replay_slots=8, replay_quota=None):
     """Train on current and declared prior practice; never access any exam split."""
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
     rng = random.Random(seed)
@@ -73,16 +99,8 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
     tokens = new_examples = replay_examples = 0
     started = time.monotonic()
     for step in range(1, max_steps + 1):
-        replay_count = 8 if previous else 0
-        records = sample_records(lesson.train, rng, 32 - replay_count, balanced_answers)
-        for _ in range(replay_count):
-            prior_rows = rng.choice(previous).train
-            labels = {r.answer for r in prior_rows}
-            if balanced_answers and labels == {"0", "1"}:
-                label = rng.choice(("0", "1"))
-                prior_rows = tuple(r for r in prior_rows if r.answer == label)
-            records.append(rng.choice(prior_rows))
-        rng.shuffle(records)
+        records, replay_count = lesson_batch(lesson, previous, rng, balanced_answers,
+                                             replay_slots, replay_quota)
         x, y = response_batch(records, model.cfg.context_size)
         model.train()
         _, loss = model(x, y)
@@ -134,7 +152,8 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
         'selected_step': selected_step, 'selected_training_loss': selected_loss,
         'selected_validation_loss': float(validation_loss),
         'new_example_presentations': new_examples, 'replay_example_presentations': replay_examples,
-        'answer_tokens_trained': tokens, 'initial_validation': initial,
+        'answer_tokens_trained': tokens, 'replay_slots': replay_slots,
+        'replay_quota': replay_quota, 'initial_validation': initial,
         'initial_retention_validation': initial_retention, 'history': history,
         'seconds': round(time.monotonic() - started, 3),
     }, rng_state

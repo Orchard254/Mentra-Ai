@@ -130,3 +130,25 @@ def test_balanced_binary_sampler_and_public_loader_do_not_require_confirmation(t
     assert not lesson.exam
     with pytest.raises(ValueError,match='hash'):
         load_public_lesson(tmp_path,'symbol',{'symbol/reproduction':'wrong'})
+
+
+def test_targeted_replay_has_exact_skill_and_binary_label_quotas():
+    import random
+    from collections import Counter
+    from types import SimpleNamespace
+    from mentra.data.foundations import Row
+    from mentra.training.lessons import lesson_batch
+    def lesson(name):
+        return SimpleNamespace(name=name,train=(Row(name+' yes=','1'),Row(name+' no=','0')))
+    current=lesson('new');old=[lesson('symbol'),lesson('position1')]
+    rows,count=lesson_batch(current,old,random.Random(3),True,16,{'symbol':8,'position1':8})
+    assert len(rows)==32 and count==16
+    assert Counter(r.prompt.split()[0] for r in rows)=={'new':16,'symbol':8,'position1':8}
+    for name,size in [('new',8),('symbol',4),('position1',4)]:
+        assert sum(r.answer=='1' and r.prompt.startswith(name+' ') for r in rows)==size
+    with pytest.raises(ValueError,match='sum'):
+        lesson_batch(current,old,random.Random(3),True,16,{'symbol':6,'position1':8})
+    with pytest.raises(ValueError,match='name'):
+        lesson_batch(current,old,random.Random(3),True,16,{'symbol':16})
+    with pytest.raises(ValueError,match='even'):
+        lesson_batch(current,old,random.Random(3),True,15)

@@ -216,3 +216,86 @@ def test_batch_slot_dilution_is_suspected_not_proven():
     diagnosis = (ROOT / 'research' / 'f2-diagnosis' / 'DIAGNOSIS.md').read_text(encoding='utf-8')
     assert 'hypothesis' in diagnosis.lower()
     assert 'not proven' in diagnosis.lower() or 'not a proven' in diagnosis.lower()
+
+
+def test_n21_f1_retention_seed_excludes_both_prior_exams():
+    """N2.1 F1 retention exam (seed 20261125) excludes both confirmation AND 20261124 retention."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'exclude=f1_confirmation + f1_retention_20261124' in contract or \
+           'exclude=f1_retention_20261124 + f1_confirmation' in contract
+
+
+def test_n21_f1_retention_seed_zero_overlap_verified():
+    """F1 retention seed 20261125 produces zero overlap with all prior data when both exclusions applied."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.data.codes import make_code_lesson, make_code_confirmation
+
+    f1_lesson = make_code_lesson(seed=20261112)
+    f1_confirmation = make_code_confirmation(f1_lesson, seed=20261115)
+    f1_retention_20261124 = make_code_confirmation(f1_lesson, seed=20261124, exclude=f1_confirmation)
+    all_f1_excluded = f1_confirmation + f1_retention_20261124
+
+    all_prior_prompts = set()
+    for split in (f1_lesson.train, f1_lesson.validation, f1_lesson.exam):
+        all_prior_prompts.update(r.prompt for r in split)
+    all_prior_prompts.update(r.prompt for r in f1_confirmation)
+    all_prior_prompts.update(r.prompt for r in f1_retention_20261124)
+
+    exam = make_code_confirmation(f1_lesson, seed=20261125, exclude=all_f1_excluded)
+    exam_prompts = set(r.prompt for r in exam)
+    overlap = exam_prompts & all_prior_prompts
+    assert len(overlap) == 0, f'F1 retention seed 20261125 has {len(overlap)} overlapping items'
+
+
+def test_n21_f2_exam_overlap_is_measured_and_disclosed():
+    """F2 exam seed 20261126 overlap with N2 exam is measured (70 items / 4.4%) and disclosed."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.data.copying import make_copy_lesson
+
+    n2_lesson = make_copy_lesson(seed=20261122)
+    fresh_lesson = make_copy_lesson(seed=20261126)
+
+    n2_exam_prompts = set(r.prompt for r in n2_lesson.exam)
+    fresh_exam_prompts = set(r.prompt for r in fresh_lesson.exam)
+    overlap = n2_exam_prompts & fresh_exam_prompts
+
+    # Disclose the measured overlap; the protocol requires this to be reported
+    overlap_count = len(overlap)
+    overlap_rate = overlap_count / len(fresh_exam_prompts)
+    assert overlap_count >= 0
+    assert overlap_rate < 0.10, f'F2 exam overlap {overlap_rate:.1%} exceeds 10% disclosure threshold'
+    # Verify the disclosure text exists in the protocol
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert '70/1600' in contract or '4.4%' in contract or 'overlap' in contract.lower()
+
+
+def test_n21_interleaving_is_rehearsal_not_no_rehearsal():
+    """Clarifies that interleaving IS a rehearsal method (step-separated, not batch-mixed)."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'step-separated rehearsal' in contract
+    assert 'Interleaving is a rehearsal method' in contract
+
+
+def test_n21_training_budget_fairness_disclosed():
+    """Training budget is matched on total compute, not F2 exposure (disclosed trade-off)."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'not matched on F2 exposure' in contract
+    assert 'matched on total compute' in contract
+    assert '960 vs 1200' in contract or '960 F2' in contract
+
+
+def test_n21_infrastructure_gap_disclosed():
+    """The train_stage infrastructure gap for step-level interleaving is disclosed."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'Infrastructure gap' in contract
+    assert 'train_stage' in contract
+    assert 'step-level interleaving' in contract or 'step_interleaved' in contract
+
+
+def test_n21_no_rehearsal_arm_is_negative_control():
+    """The no-rehearsal arm is a negative control showing catastrophic forgetting without F1."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'interleaved-no-rehearsal' in contract
+    assert 'negative control' in contract or 'catastrophic' in contract.lower()

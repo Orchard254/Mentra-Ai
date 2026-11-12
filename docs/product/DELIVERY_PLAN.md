@@ -1,0 +1,90 @@
+# Mentra delivery program — measurable gates, not an infinite TODO list
+
+**Owner-confirmed mission:** build an independently trained general-purpose model that develops reusable conceptual understanding, handles practical reasoning and code, and may eventually learn more efficiently from targeted, validated lessons. **Status:** research and product ambitions, not demonstrated abilities. 
+
+**Program issue:** [#46](https://github.com/Orchard254/Mentra-Ai/issues/46). **Machine-readable contract:** [`agents/program.json`](../../agents/program.json). **Subsystem boundaries:** [`architecture/modules.json`](../../architecture/modules.json). The 9 delivery gates below are *not* 9 new folders, 9 neural algorithms, or a reason to change the frozen 16-domain architecture.
+
+## Delivery gates and the proof to advance
+
+| Gate | Result that matters | Acceptance evidence | Related issues |
+|---|---|---|---|
+| **G00 — Safe AI delivery** | An actual coding agent can change code safely | Runner-executed tests, protected `main`, agent-created tested PR, independent review, audit and rollback; do not confuse zero-step Actions failure with executed CI | [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45) |
+| **G01 — Native checkpoint** | A recoverable, separately executable model trained from random weights | Two reproducible runs, verified actual optimizer updates and resume, checkpoint checksum + restore from authorized storage, source/data/config cost record | To be scoped |
+| **G02 — Foundational language** | Better verified language behavior than a weak micro-grammar | Licensed provenance, disjoint data, independently held-out reading/instruction tests, strong scratch control and honest multi-seed report | [#39](https://github.com/Orchard254/Mentra-Ai/issues/39) |
+| **G03 — Concept relations** | Generalize from understood concepts rather than seen templates | At least two different concept families, unfamiliar combinations, alternate word order/surface forms, controls and fresh-seed testing | To be scoped |
+| **G04 — Adaptive teaching** | Diagnose errors and teach missing knowledge efficiently | Independently checked teacher examples, equal-initialization/budget strong fixed/random controls, all-in teacher + student cost, replicated positive criterion | [#40](https://github.com/Orchard254/Mentra-Ai/issues/40) |
+| **G05 — Continual knowledge** | Retain and reuse earlier learning when acquiring new skills | Five consecutive skills across two families, no old labeled rehearsal for that claim, retention and transfer vs scratch/isolated baselines, full storage/compute cost | To be scoped |
+| **G06 — Reasoning and coding** | Solve useful unfamiliar tasks | Independent multi-step, reading, instruction and executable-code evaluation; baseline comparisons; trained weights with memory/latency/cost measurements | To be scoped |
+| **G07 — Standalone beta** | An honestly scoped Mentra assistant usable without other models | Trusted checkpoint and model card, tested independent inference, limited-release safety/privacy and performance, owner consent for publication | To be scoped |
+| **G08 — Advanced-learning qualification** | Reliable evidence for Mentra's distinctive data-efficiency and continual-learning claim | Independent adjudication, disjoint new seeds/task families, genuine all-in gains, retention and negative-case audit against strong controls | To be scoped |
+
+**G07 can be achieved without G08.** A useful, honestly described beta must not be held hostage by an unproven scientific breakthrough. G08 is a **stronger claim**; it depends on G04, G05 and a useful product baseline. A failure in G04/G05 does not justify marking G08 complete or pretending the science has succeeded.
+
+## Agent work items — 27 deliverables across the nine goals
+
+Each gate is split into **three separately reviewable work items** in [`agents/program.json`](../../agents/program.json), identified as `G00.1` through `G08.3`. They are not 27 empty folders or prematurely created GitHub issues. Agents open a scoped issue only when a work item is ready, add source and tests to the existing responsible modules, and deliver a PR with evidence.
+
+| Gate | Work item 1 | Work item 2 | Work item 3 |
+|---|---|---|---|
+| G00 | Restore actual CI runs | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
+| G01 | Prove scratch-training provenance | Validate exact resume and independent inference | Backup and restore actual weights |
+| G02 | License and partition language data | Build independent language benchmarks | Train and audit native checkpoint |
+| G03 | Verifier-grounded concept tasks | Novel relational/compositional splits | Confirm transfer against controls |
+| G04 | Optional checked teacher adapter | Diagnostic lesson selection | Matched-cost adaptive comparison |
+| G05 | Five-skill retention portfolio | Selective knowledge-reuse learner | Independent continual-learning confirmation |
+| G06 | Reasoning and coding evaluations | Bounded native model improvements | Independent capability report |
+| G07 | Package offline standalone model | Safety, model card and reliability gates | Owner-approved honest beta |
+| G08 | Lock separate scientific confirmation | Independent replication | Publish qualification or negative result |
+
+**Progress accounting:** the gate is not passed merely because all three related issues are closed. Its independent scientific/product acceptance evidence must be evaluated and signed off. More work items can be added **inside the existing subsystem** if a gate exposes a real new blocker; task identifiers and source filenames are not interchangeable.
+
+## Dependency graph
+
+```text
+G00 — safe issue → code → tested PR
+ |
+G01 — original model, real weights, durable checkpoint
+ |\
+ | \____ G03 — concept relationships → G04 — adaptive lessons → G05 — continual reuse
+ |
+ G02 — language competence → G06 — reasoning & coding → G07 — independent beta
+                                                        \        /
+                                                         G08 — qualified advanced learning
+```
+
+(The actual dependency IDs are authoritative in `agents/program.json`; the diagram is illustrative.)
+
+**Work that may proceed in parallel:** specifications, dataset license review and local experiments without protected tests or spending. Agents may draft work for a later gate before G00 if review is possible; they **must not bypass** the unverified release/merge/security controls to call that gate passed.
+
+## How an agent works inside a gate
+
+1. **Select:** Read `AGENTS.md`, `architecture/modules.json` and `agents/program.json`. Pick the earliest *unblocked* gate and a narrowly scoped issue. Do not self-assign an entire gate as one 3,000-line PR.
+2. **Pre-register:** Write the behavior and failure criteria *before implementing/training*: exact datasets, tests, measured capability, baseline, permitted cost and protected evaluation boundary. For exploratory science, allocate development seeds and preserve separate sealed confirmation.
+3. **Implement:** Touch only the responsible canonical modules; add focused unit, integration, safety and architecture tests where appropriate. Preserve tokenizer/model/checkpoint compatibility or write an ADR plus compatibility migration.
+4. **Verify:** Run actual code and record command output, commit SHA, weight SHA, dataset provenance, meaningful independent held-out accuracy, time, tokens, teacher calls, parameter budget, and negative cases. Passing pytest alone does **not** certify AI intelligence.
+5. **Review:** Independent agent/reviewer checks evidence and failed cases, contamination, cost, security, model provenance and rollback. Merge only under enforced repository controls; no unsafe direct pushes.
+6. **Graduate:** Only after all gate-specific evidence passes, link the final PR, tests, reports, checkpoint and independent reviewer decision to its issue. A milestone isn't passed because a task was closed, a report was written, or a demo looked plausible.
+7. **Continue:** Move to the next available dependency-unblocked gate. Do not force the product track to wait on speculative research.
+
+### What if a stage fails?
+
+A failed experiment is valid research evidence. Do not conceal it, repeatedly tune to a sealed test, or simply add training data until a score rises.
+
+- **First failure:** classify error (data, capacity, optimization, leakage, incorrect evaluation, representation) and test one falsifiable repair on development data.
+- **Second distinct complete failure:** pause that hypothesis, produce a root-cause report, compare alternatives and request independent technical design review before additional costly retries. Gate remains **not passed**.
+- **Scaling decision:** use available CPU/free-authorized Colab before any paid GPU. Owner approves all paid services and secret access. Experiments with impossible success criteria may be reprioritized rather than retried forever.
+- **Parallel product path:** progress G06/G07 using G02 even if G04/G05 are negative; restrict advanced-learning claims until G08.
+
+## Test strategy at two levels
+
+**Per subsystem:** fast unit/contract tests covering all 16 registered boundaries as they become implemented; cross-module integration tests for model → train → save → load → generate; architecture tests to prevent arbitrary modules/names/imports; separate privacy, contamination, malicious data and checkpoint safety cases.
+
+**Per learned capability:** independent data splits, out-of-distribution variations, preregistered strong baselines, repeated fresh seeds and a protected final evaluation. Do not equate unit-test coverage with generalized intelligence.
+
+**Agent authority:** agent owns all source, Git operations, test writing, documentation and research code. Owner handles API keys, account connections, physical resources and explicit spending or publication approval. Automatic unattended coding still requires a verified connected agent runner, not only repository instructions.
+
+## Operating status — November 12, 2026
+
+The 16-domain architecture is merged; **9 are initial implementations, 7 are reserved**, none is an advanced learning claim. G00 is **not completed**: the `main` branch is not protected, and recent GitHub-hosted CI jobs executed zero steps without a runner. The native model can train in local smoke tests, but an independently backed-up and scientifically qualified production checkpoint is not established. G01–G08 remain unqualified. Current issues [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45), [#39](https://github.com/Orchard254/Mentra-Ai/issues/39), and [#40](https://github.com/Orchard254/Mentra-Ai/issues/40) remain the bounded active backlog.
+
+**Important:** This program should prevent endless refactoring and unbounded research PRs. It sets clear gates and preserves negative results; it does **not** guarantee that any particular scientific hypothesis will eventually succeed.

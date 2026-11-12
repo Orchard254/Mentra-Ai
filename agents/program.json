@@ -1,0 +1,410 @@
+{
+  "schema": "mentra.delivery-program.v1",
+  "purpose": "Original Mentra general-purpose model plus independently qualified advanced learning; contracts for AI-led delivery, not claims of completion.",
+  "program_issue": "https://github.com/Orchard254/Mentra-Ai/issues/46",
+  "owner_role": "Approve only account access, secrets and spending; agents implement all source and tests.",
+  "domain_registry": "architecture/modules.json",
+  "status_source": "Linked GitHub issues, accepted PRs and independently verified evidence; do not self-promote from this JSON.",
+  "release_policy": "G07 allows an honestly scoped limited beta without implying G04/G05/G08 succeeded. Claim advanced-learning advantages only after independent G08 qualification.",
+  "gate_rules": {
+    "per_task": "One bounded, reviewable GitHub issue/PR at a time; no numbered or task-named product files.",
+    "before_training": "Preregister success criteria, data separation, controls, leakage audit, allowed compute and max attempts before using fresh protected tests.",
+    "graduation": "Independent reviewer confirms every gate evidence item; source/checkpoint SHA and test report linked; tests alone never certify model intelligence.",
+    "negative_result": "Preserve failing experiments. After two substantially different fully tested failed approaches, pause and perform design review; escalate additional cost to owner rather than retry forever.",
+    "parallelism": "G06 product work may proceed once G02 passes without waiting for research G04/G05. G07 beta may ship with scientific limitations; G08 remains a separate claim.",
+    "source_constraint": "Student neural weights start from a project-controlled random initialization; optional teacher model weights never silently become student weights.",
+    "protected_data": "Sealed tests remain unseen during training, lesson selection and PR tuning; benchmark updates require independent preregistration.",
+    "task_size": "One work_item per focused task/PR, split further if needed; do not close parent gate on a docs-only or test-only milestone."
+  },
+  "gates": [
+    {
+      "id": "G00",
+      "title": "Controlled AI-agent delivery",
+      "track": "engineering",
+      "depends_on": [],
+      "issues": [
+        41,
+        45
+      ],
+      "domains": [
+        "infrastructure",
+        "interfaces",
+        "governance"
+      ],
+      "outcome": "Verified issue-to-PR agent execution with real tests, branch protection, review, rollback and least-privilege credentials.",
+      "evidence": [
+        "Working CI run with nonzero executed steps and successful core tests",
+        "Protected main verified by blocked unsafe direct write",
+        "A real coding-agent PR with regression test and independent code review",
+        "Security and rollback audit; no hidden paid service"
+      ],
+      "work_items": [
+        {
+          "id": "G00.1",
+          "title": "Restore CI execution",
+          "acceptance_artifact": "One witnessed runner with actual core test steps, failure triage and exact logs",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G00.2",
+          "title": "Protect main and permission boundaries",
+          "acceptance_artifact": "Verified PR-only main, denied unsafe write, tested secrets and spend policy",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G00.3",
+          "title": "Prove agent issue-to-PR delivery",
+          "acceptance_artifact": "One real code+test change, independent review, merge and rollback evidence",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G01",
+      "title": "Reproducible native model checkpoint",
+      "track": "foundation",
+      "depends_on": [
+        "G00"
+      ],
+      "issues": [],
+      "domains": [
+        "modeling",
+        "training",
+        "artifacts",
+        "tokenization",
+        "inference"
+      ],
+      "outcome": "Independently trained from-scratch weights with reproducible checkpoint provenance, actual inference and verified backup/restore.",
+      "evidence": [
+        "Two independent reproducible training runs with source/config/data hashes",
+        "Full optimizer/RNG resume and independent checkpoint load verified",
+        "Checkpoint stored in durable authorized storage and SHA checked after restoration",
+        "Known-size compute time, token count and negative controls reported"
+      ],
+      "work_items": [
+        {
+          "id": "G01.1",
+          "title": "Verify native training provenance",
+          "acceptance_artifact": "From-scratch initialization, independent seeds and optimizer/validation evidence",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G01.2",
+          "title": "Prove exact checkpoint continuation",
+          "acceptance_artifact": "Deterministic resume, schema mismatch tests and offline load/inference",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G01.3",
+          "title": "Prove durable artifact recovery",
+          "acceptance_artifact": "Authorized backup, checksum match and restore into clean environment",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "Useful language foundation",
+      "track": "product",
+      "depends_on": [
+        "G01"
+      ],
+      "issues": [
+        39
+      ],
+      "domains": [
+        "data",
+        "tokenization",
+        "training",
+        "evaluation",
+        "inference"
+      ],
+      "outcome": "A student with demonstrable foundational language abilities, trained on legally usable data, not merely a byte-copying grammar.",
+      "evidence": [
+        "Licensed corpus manifest with validated disjoint train/diagnostic/validation/sealed-test sources",
+        "Pre-registered independent reading/instruction/next-token metrics and strong from-scratch control",
+        "Multi-seed held-out results with errors, costs and trained checkpoint SHA",
+        "Actual standalone text inference; capabilities and weaknesses openly documented"
+      ],
+      "work_items": [
+        {
+          "id": "G02.1",
+          "title": "Curate licensed language foundations",
+          "acceptance_artifact": "Manifest, source permissions and contamination-safe train/diagnostic/val/test",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G02.2",
+          "title": "Build language capability evaluations",
+          "acceptance_artifact": "Preregistered instruction/reading/next-token baselines and failure cases",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G02.3",
+          "title": "Train and audit first language checkpoint",
+          "acceptance_artifact": "Run scratch controls, multi-seed results, model card and total cost",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "Verified concept and relation acquisition",
+      "track": "research",
+      "depends_on": [
+        "G01"
+      ],
+      "issues": [],
+      "domains": [
+        "concepts",
+        "evaluation",
+        "data",
+        "training"
+      ],
+      "outcome": "Learn connections among quantities, categories, actions and relations and apply them to genuinely novel combinations.",
+      "evidence": [
+        "At least two preregistered independent rule/concept families with verifier-grounded targets",
+        "Input and structural novelty; paraphrase and positional changes withheld from training",
+        "Comparison to memorization/template and matched scratch baselines",
+        "Independent multi-seed generalization and ablations with failures preserved"
+      ],
+      "work_items": [
+        {
+          "id": "G03.1",
+          "title": "Implement verifier-grounded concept tasks",
+          "acceptance_artifact": "Quantities and another distinct relational family with transparent target oracle",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G03.2",
+          "title": "Create novel-combination splits",
+          "acceptance_artifact": "Sealed compositional, paraphrase, structure and position shift suites",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G03.3",
+          "title": "Measure concept transfer vs controls",
+          "acceptance_artifact": "Multi-seed native student checkpoints, ablations and falsifiable error audit",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "Adaptive teaching efficacy",
+      "track": "research",
+      "depends_on": [
+        "G03"
+      ],
+      "issues": [
+        40
+      ],
+      "domains": [
+        "curriculum",
+        "teachers",
+        "evaluation",
+        "training"
+      ],
+      "outcome": "Test whether diagnosis-driven, verified teaching improves learning under a fair all-in resource budget.",
+      "evidence": [
+        "Optional teacher plans lessons, independent validators check answers; no teacher used for inference",
+        "Adaptive, strong fixed and randomized baselines share model initialization and controlled budgets",
+        "Total data tokens, teacher generations, diagnostics, train compute and storage fully counted",
+        "Pre-registered positive transfer/efficiency criterion repeated across unseen seeds and multiple tasks"
+      ],
+      "work_items": [
+        {
+          "id": "G04.1",
+          "title": "Build optional teacher candidate interface",
+          "acceptance_artifact": "Licensed teacher adapter, costs, independent verifier, no inference dependency",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G04.2",
+          "title": "Implement diagnosis-led lesson selection",
+          "acceptance_artifact": "Train-only diagnostics, prerequisite scheduling and traceable failure categories",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G04.3",
+          "title": "Run matched teaching comparison",
+          "acceptance_artifact": "Adaptive vs strong fixed/random at equalized all-in budget and fresh seeds",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "Continual retention and reuse",
+      "track": "research",
+      "depends_on": [
+        "G03",
+        "G04"
+      ],
+      "issues": [],
+      "domains": [
+        "memory",
+        "concepts",
+        "training",
+        "evaluation"
+      ],
+      "outcome": "Demonstrate efficient accumulation of skills without unacceptable forgetting or relying on old labelled-task rehearsal.",
+      "evidence": [
+        "Five successive new skills across at least two rule families evaluated on sealed task suites",
+        "Old-skill retention and new-skill accuracy monitored at every transition",
+        "Scratch and isolated-module controls at matched all-in cost, including additional parameters",
+        "No old labelled-example rehearsal in the claimed protocol; fresh seeds and negative-transfer checks"
+      ],
+      "work_items": [
+        {
+          "id": "G05.1",
+          "title": "Build cross-skill retention portfolio",
+          "acceptance_artifact": "Five successive skills, two distinct families, per-skill old/new tests",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G05.2",
+          "title": "Implement selective neural reuse safely",
+          "acceptance_artifact": "No claimed old labeled rehearsal, regression tests for retention and isolation",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G05.3",
+          "title": "Run fair lifelong-learning confirmation",
+          "acceptance_artifact": "Scratch and isolated baselines, negative transfer and all-in cost accounting",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "Broader reasoning and coding",
+      "track": "product",
+      "depends_on": [
+        "G02"
+      ],
+      "issues": [],
+      "domains": [
+        "modeling",
+        "training",
+        "evaluation",
+        "inference"
+      ],
+      "outcome": "Extend measured real-world language competence into multi-step reasoning, coding and instruction following.",
+      "evidence": [
+        "Pre-registered independent language, math, multi-step and executable-code evaluations",
+        "Unseen tasks and leak audits against current training/teacher materials",
+        "Comparisons against strong same-budget scratch controls and failure-case analysis",
+        "Standalone checkpoint with measured latency, memory, training and evaluation costs"
+      ],
+      "work_items": [
+        {
+          "id": "G06.1",
+          "title": "Build reasoning/coding task suite",
+          "acceptance_artifact": "Held-out real reading, multi-step, math and executable coding tasks with leakage audit",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G06.2",
+          "title": "Improve native model capability",
+          "acceptance_artifact": "Bounded architecture/training improvements justified by equal-budget controls",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G06.3",
+          "title": "Publish independent capability report",
+          "acceptance_artifact": "Cross-domain multi-seed outputs, checkpoint hashes, latency, memory and limits",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "Honest standalone assistant beta",
+      "track": "product",
+      "depends_on": [
+        "G06"
+      ],
+      "issues": [],
+      "domains": [
+        "inference",
+        "interfaces",
+        "governance",
+        "observability",
+        "artifacts"
+      ],
+      "outcome": "A deployable, independently runnable assistant with model card, privacy safeguards and measured limitations.",
+      "evidence": [
+        "Reproducible weights, checksums, model/data card and supported inference interface",
+        "Reliability, unsafe-output, latency and cost evaluations on declared hardware",
+        "Independent review of user-facing claims; bounded scope rather than AGI claim",
+        "Any publication or paid deployment requires explicit owner authorization"
+      ],
+      "work_items": [
+        {
+          "id": "G07.1",
+          "title": "Create standalone model packaging",
+          "acceptance_artifact": "Verifiable weights, config, inference interface and no external teacher calls",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G07.2",
+          "title": "Validate beta safety and operations",
+          "acceptance_artifact": "Privacy/security tests, operational rollback, performance budget and model card",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G07.3",
+          "title": "Release honest bounded beta",
+          "acceptance_artifact": "Independent claim review and explicit owner deployment/publication approval",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "Advanced learning research qualification",
+      "track": "research",
+      "depends_on": [
+        "G04",
+        "G05",
+        "G07"
+      ],
+      "issues": [],
+      "domains": [
+        "concepts",
+        "curriculum",
+        "memory",
+        "evaluation",
+        "observability"
+      ],
+      "outcome": "Decide independently whether Mentra's adaptive, conceptual and continual learning is a replicable competitive advance.",
+      "evidence": [
+        "Independent held-out replication across more than one task family and seed group",
+        "Superior learning efficiency and equal-capability retention versus strong controls under total cost",
+        "Documented failure boundaries and alternatives if the advantage does not replicate",
+        "Independent adjudication before stronger advanced-learning claims or model release"
+      ],
+      "work_items": [
+        {
+          "id": "G08.1",
+          "title": "Preregister independent science protocol",
+          "acceptance_artifact": "Locked separate seeds/families, equivalence targets, controls and cost measurement",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G08.2",
+          "title": "Run independent advanced-learning adjudication",
+          "acceptance_artifact": "Repeat transfer and retention with sealed tests and true all-in cost",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        },
+        {
+          "id": "G08.3",
+          "title": "Publish qualified or negative scientific decision",
+          "acceptance_artifact": "Peer-independent audit, transparent limitations, no inflated claim",
+          "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
+        }
+      ]
+    }
+  ]
+}

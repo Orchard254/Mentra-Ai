@@ -3,9 +3,11 @@
 
 ## Product mission
 
-**Long-term product goal:** Build and own **Mentra, an independent, increasingly capable AI model**—with its own maintained architecture, trained weights/checkpoints, tokenizer, data/training pipeline, evaluations, and standalone inference/deployment path. It should grow beyond restricted experimental grammars toward useful language understanding, reasoning and generalization. Mentra must not be merely an API wrapper, a scripted teacher, or a retrieval/FAQ product. Standard ML techniques and tools can be used; the actual student model and its capabilities must be independently demonstrable.
+**Owner-confirmed long-term product goal:** Build and own **Mentra, an independent general-purpose AI model with advanced learning and reasoning capabilities**—with its own maintained architecture, trained weights/checkpoints, tokenizer, data/training pipeline, evaluations, and standalone inference/deployment path. It should grow beyond restricted experimental grammars toward useful language understanding, reasoning and generalization. Mentra must not be merely an API wrapper, a scripted teacher, or a retrieval/FAQ product. Standard ML techniques and tools can be used; the actual student model and its capabilities must be independently demonstrable.
 
 **Distinctive research goal:** Make that owned model improve through accumulated learning: acquire new skills without rehearsing old labeled training examples, retain previously qualified abilities, reuse learned representations when beneficial, generalize to unfamiliar relationships, and reduce *total* marginal learning costs (labels, compute, time and memory) relative to strong controls. The five-new-skill/two-family evaluation is a **scientific intermediate gate**, not the terminal definition of the product. Teaching is only one possible training strategy, not the mission.
+
+**Product-and-research plan:** [Confirmed Mentra product vision](docs/PRODUCT_VISION.md). Build and independently evaluate useful conversation, writing, coding, analysis, reasoning and instruction-following capabilities **alongside** lifelong-learning research. A five-skill transfer benchmark alone does not make a general-purpose AI model. The historical narrow V0.3 checkpoint is not a general-purpose model release.
 
 ## Current honest verdict
 

@@ -1,0 +1,1262 @@
+{
+  "summary": {
+    "attempts_recorded": 47,
+    "attempts_failed": 33,
+    "causes": {
+      "both_new_and_prior_skill_failed": 6,
+      "prior_skill_failed": 19,
+      "training_evidence_missing": 6,
+      "new_skill_not_generalized": 2
+    },
+    "failures_in_new_skill": 8,
+    "failures_only_in_prior_skills": 25,
+    "failures_with_measured_parent": 31,
+    "failures_in_never_mastered_skills": 29,
+    "failures_in_established_skills": 18,
+    "failures_with_unknown_parent": 2,
+    "failures_by_single_example_shortfall": 23,
+    "attempts_without_optimizer_updates": 0,
+    "attempts_without_recorded_optimizer_evidence": 6,
+    "measured_parent_checkpoints": [
+      "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+      "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84"
+    ]
+  },
+  "attempts": [
+    {
+      "attempt": "routing v1 seed 20261112",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.groups:0.9375<0.9500"
+      ],
+      "prior_skill_failures": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:identical_positive:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:identical_positive:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v1 seed 80",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.class:0:0.8438<1.0000",
+        "position2.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.8125<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v1 seed 81",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v1 seed 82",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 20261112",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.class:0:0.9429<0.9500"
+      ],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 80",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 425,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 81",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position3.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 82",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.groups:0.8958<0.9500",
+        "routing.class:1:0.9375<0.9500"
+      ],
+      "prior_skill_failures": [
+        "copy_sequence.accuracy:0.9141<1.0000",
+        "symbol.class:1:0.9375<1.0000",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "copy_sequence",
+        "symbol"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "symbol.class:1:0.9375<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 83",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.groups:0.8958<0.9500",
+        "routing.class:0:0.9429<0.9500"
+      ],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8438<0.9688",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 84",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 225,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 85",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:identical_positive:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:identical_positive:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 86",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 87",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "copy_sequence.accuracy:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "copy_sequence"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "copy_sequence.accuracy:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v2 seed 88",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 500,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 20261112",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 80",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 410,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 81",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 820,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 82",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 83",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.groups:0.9375<0.9500"
+      ],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 84",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 220,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 85",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same",
+        "symbol"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 86",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 87",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 310,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v3 seed 88",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 20261112",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 80",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 410,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 81",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 820,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 82",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 83",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "both_new_and_prior_skill_failed",
+      "new_skill_failures": [
+        "routing.groups:0.9375<0.9500"
+      ],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 84",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 205,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 85",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1"
+      ],
+      "prior_skills_established_at_parent": [
+        "same",
+        "symbol"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 86",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position1",
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 87",
+      "new_skill": "routing",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 310,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "routing v4 seed 88",
+      "new_skill": "routing",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": true,
+      "shortfall_reasons": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000"
+      ],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "rebuild uniform16 seed 80",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "copy_sequence:does_not_qualify",
+        "same:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [
+        "copy_sequence",
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "rebuild uniform16 seed 81",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2:does_not_qualify",
+        "position3:does_not_qualify",
+        "same:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "rebuild uniform16 seed 82",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "copy_sequence:does_not_qualify",
+        "position3:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "copy_sequence"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "rebuild targeted16 seed 80",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "copy_sequence:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify",
+        "same:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "copy_sequence",
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "rebuild targeted16 seed 81",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position3:does_not_qualify",
+        "same:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "rebuild targeted16 seed 82",
+      "new_skill": "position1",
+      "passed": false,
+      "cause": "training_evidence_missing",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position2:does_not_qualify",
+        "position3:does_not_qualify",
+        "same:does_not_qualify"
+      ],
+      "prior_skills_never_mastered": [
+        "position2",
+        "position3"
+      ],
+      "prior_skills_established_at_parent": [
+        "same"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": null,
+      "changed_parameter_tensors": null,
+      "training_worked": null
+    },
+    {
+      "attempt": "remediation position1",
+      "new_skill": "position1",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 300,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "remediation position2",
+      "new_skill": "position2",
+      "passed": false,
+      "cause": "prior_skill_failed",
+      "new_skill_failures": [],
+      "prior_skill_failures": [
+        "position1.context:target_with_other_negative:0.9375<0.9500"
+      ],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [
+        "position1"
+      ],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": true,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 1000,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "comparison repair (SAME, length-3)",
+      "new_skill": "same",
+      "passed": false,
+      "cause": "new_skill_not_generalized",
+      "new_skill_failures": [
+        "same.cohort:first:0.5312<0.9500",
+        "same.cohort:middle:0.7188<0.9500",
+        "same.cohort:last:0.5312<0.9500",
+        "same.cohort:all:0.9375<0.9500"
+      ],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": false,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 1200,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "foundation engine",
+      "new_skill": "engine",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": false,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 100,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "foundation copy_symbol",
+      "new_skill": "copy_symbol",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": false,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 200,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "foundation copy_sequence",
+      "new_skill": "copy_sequence",
+      "passed": true,
+      "cause": "unclassified",
+      "new_skill_failures": [],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": false,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 200,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    },
+    {
+      "attempt": "foundation same",
+      "new_skill": "same",
+      "passed": false,
+      "cause": "new_skill_not_generalized",
+      "new_skill_failures": [
+        "same.class:0:0.9062<0.9500"
+      ],
+      "prior_skill_failures": [],
+      "prior_skills_never_mastered": [],
+      "prior_skills_established_at_parent": [],
+      "prior_skills_parent_unknown": [],
+      "parent_measured": false,
+      "single_example_shortfall": false,
+      "shortfall_reasons": [],
+      "optimizer_steps": 300,
+      "changed_parameter_tensors": 28,
+      "training_worked": true
+    }
+  ],
+  "measured_parent_scores": {
+    "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6": {
+      "engine": 1.0,
+      "copy_symbol": 1.0,
+      "copy_sequence": 1.0,
+      "symbol": 1.0,
+      "combine": 1.0,
+      "same": 0.9921875,
+      "position1": 0.8125,
+      "position2": 0.921875,
+      "position3": 0.8125
+    },
+    "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84": {
+      "engine": 1.0,
+      "copy_symbol": 1.0,
+      "copy_sequence": 1.0,
+      "symbol": 1.0,
+      "combine": 0.875,
+      "same": 0.828125,
+      "position1": 1.0,
+      "position2": 0.765625,
+      "position3": 0.71875
+    }
+  },
+  "note": "read-only classification of archived evidence; no new training, no promotion, no acceptance"
+}

@@ -242,3 +242,63 @@ def test_readiness_verdict_cannot_claim_learning_without_steps_or_correct_answer
                                      baseline_accuracy=.1)
     assert wrong_answers['state']=='memorized_only'
     assert 'taught_answers_disagree_with_oracle' in wrong_answers['reasons']
+
+
+def test_failure_diagnosis_names_the_cause_and_refuses_a_missing_measurement():
+    from mentra.evaluation.diagnosis import classify_failure
+    good={'accuracy':1.0,'qualifies':True,'failing_metrics':{}}
+    def verdict(**kwargs):
+        base={'training_worked':True,'taught':good,'held_out':good,'retention_drops':()}
+        base.update(kwargs)
+        return classify_failure(**base)
+    assert verdict()['state']=='passed'
+    assert verdict(training_worked=False)['state']=='failed_training'
+    # A run with no training evidence is a gap in the record, not a cause.
+    unknown=verdict(training_worked=None)
+    assert unknown['state']=='training_not_measured'
+    assert 'training_not_measured' in unknown['reasons']
+    # Aggregate accuracy can look perfect while a required hard category fails.
+    hard={'accuracy':.99,'qualifies':False,'failing_metrics':{'cohort:3:first':.9375}}
+    memorised=verdict(held_out=hard)
+    assert memorised['state']=='memorized_without_generalization'
+    assert 'unseen_items_not_generalized' in memorised['reasons']
+    # A skill the parent never mastered cannot be reported as forgotten.
+    unestablished=verdict(retention_drops=({'skill':'position2','before':.81,'after':.65,
+                                             'established':False},))
+    assert unestablished['state']=='passed'
+    assert unestablished['never_established_skills'][0]['skill']=='position2'
+    # A mastered skill that regressed is forgetting.
+    forgotten=verdict(retention_drops=({'skill':'same','before':.99,'after':.83,
+                                         'established':True},))
+    assert forgotten['state']=='forgetting'
+    assert forgotten['regressed_skills'][0]['skill']=='same'
+    # A retention record that does not state mastery cannot create forgetting.
+    unmarked=verdict(retention_drops=({'skill':'same','before':.99,'after':.83},))
+    assert unmarked['state']!='forgetting'
+    # Fail closed: a missing split is never a pass.
+    assert verdict(held_out={})['state']!='passed'
+    assert 'missing_measurement' in verdict(held_out={})['reasons']
+    assert verdict(taught={})['state']=='teaching_not_reproduced'
+    # Without retention evidence the attempt cannot be called reusable.
+    unmeasured=verdict(retention_measured=False, prior_skill_count=3)
+    assert unmeasured['state']=='retention_not_measured'
+    assert 'retention_not_measured' in unmeasured['reasons']
+
+
+def test_readiness_verdict_reports_a_missing_loss_history_as_unverified():
+    from mentra.evaluation.readiness import readiness_verdict
+    good={'accuracy':1.0,'total':10,'terminated':10,'termination_rate':1.0}
+    training={'optimizer_steps_applied':100,'loop_iterations':100,'changed_parameter_tensors':28,
+              'first_answer_loss':None,'final_answer_loss':None}
+    unverifiable=readiness_verdict(training=training,teaching=good,teaching_oracle=good,
+                                   exam=good,baseline_accuracy=.1,loss_evidence_available=False)
+    assert unverifiable['state']=='learned_mapping'
+    assert unverifiable['checks']['answer_loss_decreased'] is None
+    assert 'answer_loss_not_verifiable' in unverifiable['reasons']
+    assert unverifiable['fully_verified'] is False
+    verified=readiness_verdict(training={'optimizer_steps_applied':100,'loop_iterations':100,
+                                          'changed_parameter_tensors':28,
+                                          'first_answer_loss':5.5,'final_answer_loss':0.01},
+                                teaching=good,teaching_oracle=good,exam=good,baseline_accuracy=.1)
+    assert verified['state']=='learned_mapping'
+    assert verified['fully_verified'] is True

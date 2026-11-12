@@ -206,5 +206,49 @@ class ReadinessLearningTests(unittest.TestCase):
             self.assertEqual(report['results'][1]['training']['optimizer_steps_applied'], 0)
 
 
+class FailureDiagnosisInstrumentTests(unittest.TestCase):
+    """The diagnosis instrument must not leak or mislabel its own examination."""
+
+    def test_fresh_hard_category_set_is_disjoint_and_correctly_labelled(self):
+        import importlib.util
+        import json
+        from pathlib import Path
+        from mentra.data.foundations import scaffold_answer
+        script = (Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis'
+                  / 'hard_category_scale.py')
+        spec = importlib.util.spec_from_file_location('hard_category_scale', script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        categories = module.build_set()
+        committed = module.committed_prompts()
+        for name, rows in categories.items():
+            prompts = {row.prompt for row in rows}
+            self.assertEqual(len(prompts), len(rows), name)
+            self.assertFalse(prompts & committed, f'{name} leaks committed prompts')
+            for row in rows:
+                self.assertEqual(scaffold_answer(row.prompt), row.answer, row.prompt)
+        # The committed evidence file must be the set this generator produces.
+        committed_set = Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis' \
+            / 'hard-category-set.jsonl'
+        expected = [{'category': name, 'prompt': row.prompt, 'answer': row.answer}
+                    for name, rows in categories.items() for row in rows]
+        actual = [json.loads(line) for line
+                  in committed_set.read_text(encoding='utf-8').splitlines() if line.strip()]
+        self.assertEqual(actual, expected)
+
+    def test_failure_classifier_reports_the_measured_cause(self):
+        from mentra.evaluation.diagnosis import classify_failure
+        good = {'accuracy': 1.0, 'qualifies': True, 'failing_metrics': {}}
+        hard = {'accuracy': .94, 'qualifies': False, 'failing_metrics': {'cohort:3:last': .9375}}
+        memorised = classify_failure(training_worked=True, taught=good, held_out=hard)
+        self.assertEqual(memorised['state'], 'memorized_without_generalization')
+        forgotten = classify_failure(training_worked=True, taught=good, held_out=good,
+                                     retention_drops=({'skill': 'same', 'before': .99,
+                                                       'after': .83, 'established': True},))
+        self.assertEqual(forgotten['state'], 'forgetting')
+        failed = classify_failure(training_worked=False, taught=good, held_out=good)
+        self.assertEqual(failed['state'], 'failed_training')
+
+
 if __name__ == '__main__':
     unittest.main()

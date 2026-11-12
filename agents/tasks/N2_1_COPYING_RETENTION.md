@@ -60,8 +60,7 @@ This is a hypothesis, not an expected result. A negative result is a reportable 
 
 **Weight-anchoring protocol (preregistered):**
 - **L2 objective:** `loss = F2_task_loss + λ × Σᵢ ||wᵢ − w_F1ᵢ||²` where the sum is over all model parameter tensors, `w` are current weights, and `w_F1` are the accepted F1 parent weights frozen at the start of training. No parameter normalization beyond the standard squared L2 distance.
-- **λ selection:** Public-validation-only selection. Three candidate λ values `{1e-4, 1e-3, 1e-2}` are evaluated on the F2 public validation split; the λ with the highest validation accuracy (tie-broken by lower validation loss) is selected and then fixed for all 1,200 steps. The examination never informs λ selection.
-- **λ starting value:** 1e-4 disclosed as the initial candidate.
+- **λ value:** Frozen at **λ = 1e-4** before training begins. Not tuned, not selected per-seed, not selected per-run. The same λ is used for all three weight-anchored seeds. This keeps the weight-anchoring procedure fully preregistered and avoids nested selection within the 1,200-step budget.
 - **Three independent training seeds:** 20261141, 20261142, 20261143.
 - **Optimizer initialization:** Fresh `AdamW(model.parameters(), lr=1e-3)` initialized from the F1 parent weights. Optimizer state (momentum) starts at zero — not carried from F1 training, not reset mid-training.
 - **Optimizer reset policy:** No optimizer reset during the 1,200 steps. The optimizer is created once at the start and used for all steps.

@@ -1,0 +1,11 @@
+# Repository text files use LF line endings in the index and on checkout.
+# This keeps byte-oriented provenance checks (e.g. archived neural-source
+# blob comparison in tests/architecture/test_module_contracts.py) stable
+# across platforms, including Windows checkouts with core.autocrlf=true.
+* text=auto eol=lf
+
+# Checkpoint binaries and other weights are never treated as text.
+*.pt binary
+*.pth binary
+*.bin binary
+*.safetensors binary

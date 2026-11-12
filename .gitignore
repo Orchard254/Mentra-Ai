@@ -1,40 +1,47 @@
-__pycache__/
-.pytest_cache/
-*.py[cod]
+# Virtual environments, caches and developer tools
 .venv/
-checkpoints/
-*.pt
-*.pth
-*.safetensors
-reports/
-data/language_v0.2/
-runs/
-artifacts/
-
-# Active development and Google Colab output (never commit generated weights or reports).
-output/
-outputs/
-.ipynb_checkpoints/
-*.ckpt
-*.onnx
-*.gguf
-
-# Local Python tooling / IDE / environment secrets.
 venv/
-.mypy_cache/
+__pycache__/
+*.py[cod]
+.pytest_cache/
 .ruff_cache/
-.coverage
-htmlcov/
-.cache/
-.env
-.env.*
-!.env.example
+.mypy_cache/
+.coverage*
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
 .idea/
 .vscode/
 .DS_Store
 
-# Local experiment tracking caches (not the historical tracked evidence).
+# Credentials and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# Training/model data and generated output
+output/
+outputs/
+checkpoints/
+artifacts/
+runs/
+reports/
 wandb/
-lightning_logs/
-tensorboard/
-events.out.tfevents.*
+mlruns/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.bin
+*.zip
+*.tar
+*.tar.gz
+# Limited, committed smoke fixtures live only under datasets/examples/
+datasets/private/
+datasets/raw/
+datasets/cache/

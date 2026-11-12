@@ -1,5 +1,29 @@
-# Source and research tests live in-tree; no wheel/build step is required.
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mentra-ai"
+version = "0.1.0"
+description = "An independently trained AI model, built under an evidence-first engineering workflow"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Proprietary - internal research"}
+dependencies = ["torch>=2.2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1", "build>=1,<2"]
+
+[project.scripts]
+mentra = "mentra.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-python_files = ["test_*.py"]
 addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+src = ["src", "tests"]

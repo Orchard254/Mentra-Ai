@@ -1,6 +1,0 @@
-OWNER-AUTHORIZED V0.42 a5/a5b INFRASTRUCTURE-ONLY RESTART
-Date: 2026-11-05
-Prerequisite a5 committed: 35a4231e923bcd17a54d745d9464324e6a8fd153
-Prerequisite append-only a5b committed: 25948853bc2f2d20d515f3fc37240300fa32c8c1
-Verified nontraining publisher dry-run: run 41999003138 PASS; GitHub remote byte/SHA256 equality for both original seed 4201 artifacts on throwaway branch.
-Launch exactly one seed 4201 control in isolated staging, compare all scientific fields excluding only wall_clock_seconds; if and only if identical, stage seeds 4202-4210 with original a4 scientific code, no git push from training jobs, artifacts before publisher, then one sequential publisher and final aggregate. Save no weights; no transfer/replay/T3, no changes to science.

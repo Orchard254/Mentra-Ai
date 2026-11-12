@@ -17,6 +17,23 @@ Many language models are initially trained by predicting tokens from large, mixe
 At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace K0/K1.
 
 See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact teaching, transfer and examination requirements.
+## Experimental K0 classroom training (not graduation)
+
+This implementation stage teaches the **native** student using K0 question/answer exercise pairs, rather than feeding JSONL as a raw next-byte corpus. The answer-only objective masks question and hint tokens from the training loss. It writes a **candidate checkpoint**, not an accepted student or a passed kindergarten exam.
+
+```bash
+mentra academy-train \
+  --train-exercises datasets/academy/k0/teaching_examples.jsonl \
+  --val-exercises datasets/academy/k0/validation_examples.jsonl \
+  --output-dir output/academy-k0 --max-steps 100
+mentra academy-evaluate \
+  --checkpoint output/academy-k0/candidate.pt \
+  --exercises datasets/academy/k0/diagnostic_examples.jsonl \
+  --split diagnostic
+```
+
+For Windows PowerShell, enter each command on one line or replace backslash continuations with backticks. Both commands are **development-only**: K0 has not passed a protected blind examination. Do not use the public validation split for final graduation. K1 cannot yet continue the same accepted checkpoint under a verified retention gate. Legacy \`mentra train --resume-from\` still enforces exact same-data recovery and is unchanged.
+
 ## Permanent module ownership for AI agents
 
 **16 subsystem boundaries are now reserved; 9 are implemented, 7 are future work.** The [machine-readable domain registry](architecture/modules.json), [module map](docs/architecture/MODULES.md), and [architecture decision](docs/architecture/adr/0003-subsystem-contracts.md) specify every stable folder, canonical first file and individual test path. The tests reject unregistered flat code, numbered/temporary modules and missing tests when a mechanism is activated. We intentionally do **not** create empty Python placeholders for hypothetical features. The external commands `mentra doctor|train|generate|inspect|evaluate` stay unchanged.

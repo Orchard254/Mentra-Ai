@@ -10,3 +10,31 @@ reports/
 data/language_v0.2/
 runs/
 artifacts/
+
+# Active development and Google Colab output (never commit generated weights or reports).
+output/
+outputs/
+.ipynb_checkpoints/
+*.ckpt
+*.onnx
+*.gguf
+
+# Local Python tooling / IDE / environment secrets.
+venv/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.cache/
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+.DS_Store
+
+# Local experiment tracking caches (not the historical tracked evidence).
+wandb/
+lightning_logs/
+tensorboard/
+events.out.tfevents.*

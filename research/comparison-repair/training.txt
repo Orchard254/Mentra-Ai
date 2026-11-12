@@ -1,0 +1,16 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{"lesson": "same", "step": 1, "loss": 3.2514, "validation": 0.25, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9921875}}
+{"lesson": "same", "step": 100, "loss": 0.2114, "validation": 0.5078125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625}}
+{"lesson": "same", "step": 200, "loss": 0.1882, "validation": 0.546875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96875}}
+{"lesson": "same", "step": 300, "loss": 0.1703, "validation": 0.5, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.953125}}
+{"lesson": "same", "step": 400, "loss": 0.0894, "validation": 0.6875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9453125}}
+{"lesson": "same", "step": 500, "loss": 0.0531, "validation": 0.65625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.890625}}
+{"lesson": "same", "step": 600, "loss": 0.0414, "validation": 0.671875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9296875}}
+{"lesson": "same", "step": 700, "loss": 0.0285, "validation": 0.6875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.984375}}
+{"lesson": "same", "step": 800, "loss": 0.0316, "validation": 0.7265625, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9765625}}
+{"lesson": "same", "step": 900, "loss": 0.1092, "validation": 0.6796875, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9609375}}
+{"lesson": "same", "step": 1000, "loss": 0.0357, "validation": 0.6953125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.9375}}
+{"lesson": "same", "step": 1100, "loss": 0.0334, "validation": 0.578125, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.859375}}
+{"lesson": "same", "step": 1200, "loss": 0.0036, "validation": 0.7109375, "prior": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.984375}}
+{"status": "stopped_second_approach_failed", "exam": 0.6875, "negative_positions": {"first": 0.53125, "middle": 0.71875, "last": 0.53125, "all": 0.9375}, "retention": {"engine": 1.0, "copy_symbol": 1.0, "copy_sequence": 0.96484375}}

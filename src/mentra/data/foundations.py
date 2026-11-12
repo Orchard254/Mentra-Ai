@@ -92,3 +92,48 @@ def validate_lessons(lessons):
             sets = [{r.prompt for r in s} for s in (lesson.train, lesson.validation, lesson.exam)]
             if any(sets[i] & sets[j] for i in range(3) for j in range(i + 1, 3)):
                 raise ValueError('split overlap')
+
+
+def make_comparison_repair(seed=2917):
+    """Balanced equality with controlled first/middle/last/all-position negatives.
+
+    All operands have length three, so no prompt duplicates an exposed earlier
+    two-character comparison exam. Operand sets are disjoint across all splits.
+    """
+    rng = random.Random(seed)
+    operands = [''.join(x) for x in itertools.product(ALPHABET, repeat=3)]
+    rng.shuffle(operands)
+    pools = [operands[:2048], operands[2048:3072], operands[3072:]]
+    categories = ('first', 'middle', 'last', 'all')
+    def split(pool, count):
+        allowed = set(pool)
+        positives = [Row(f'SAME {a} {a}=', '1') for a in rng.sample(pool, count)]
+        negatives = []
+        used = set()
+        for category in categories:
+            candidates = []
+            for a in pool:
+                for b in pool:
+                    changed = tuple(i for i in range(3) if a[i] != b[i])
+                    wanted = {'first': (0,), 'middle': (1,), 'last': (2,), 'all': (0, 1, 2)}[category]
+                    if changed == wanted:
+                        candidates.append((a, b))
+                        # One varied partner per anchor bounds generation cost.
+                        break
+            rng.shuffle(candidates)
+            chosen = candidates[:count // 4]
+            if len(chosen) != count // 4:
+                raise ValueError('insufficient stratified comparison examples')
+            for a, b in chosen:
+                assert a in allowed and b in allowed
+                if (a, b) in used:
+                    raise ValueError('duplicate negative')
+                used.add((a, b))
+                negatives.append(Row(f'SAME {a} {b}=', '0'))
+        result = positives + negatives
+        rng.shuffle(result)
+        return tuple(result)
+    lesson = Lesson('same', split(pools[0], 256), split(pools[1], 64), split(pools[2], 128),
+                    'length-3 equality with disjoint operands and stratified negative positions')
+    validate_lessons((lesson,))
+    return lesson

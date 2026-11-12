@@ -209,3 +209,77 @@ def run_foundations(output_dir, max_steps=1200):
         previous.append(lesson)
         parent_path = candidate_path
     return results
+
+
+def repair_comparison(parent_path, output_dir, max_steps=1200):
+    """Rollback failed SAME and continue the same copying student with varied examples."""
+    from ..data.foundations import make_comparison_repair
+    if not 1 <= max_steps <= 1200:
+        raise ValueError('repair budget must be 1..1200')
+    root = Path(output_dir)
+    if root.exists() and any(root.iterdir()):
+        raise ValueError('output directory must be empty')
+    parent_path = Path(parent_path)
+    parent_hash = file_sha256(parent_path)
+    parent = load_checkpoint(parent_path)
+    meta = parent.get('foundation', {})
+    if meta.get('lesson') != 'copy_sequence' or meta.get('development_pass') is not True:
+        raise ValueError('repair requires the development-passing copy_sequence checkpoint')
+    torch.set_num_threads(2)
+    torch.use_deterministic_algorithms(True)
+    torch.manual_seed(46)
+    model = model_from_checkpoint(parent, torch.device('cpu'))
+    if weight_digest(model) != meta.get('final_weights_sha256'):
+        raise ValueError('parent weight digest mismatch')
+    lesson = make_comparison_repair()
+    previous = list(make_lessons()[:3])
+    before = {p.name: score_operations(model, p.exam) for p in previous}
+    root.mkdir(parents=True, exist_ok=True)
+    protocol = {'seed': 46, 'data_seed': 2917, 'max_steps': max_steps,
+                'parent_sha256': parent_hash, 'optimizer_reset': True, 'replay_slots': 8,
+                'batch_size': 32, 'learning_rate': .001, 'per_class_threshold': .95,
+                'per_negative_position_threshold': .95, 'officially_accepted': False,
+                'source_sha256': {str(p.relative_to(Path(__file__).resolve().parents[1])): file_sha256(p)
+                                  for p in Path(__file__).resolve().parents[1].rglob('*.py')}}
+    _save_json(protocol, root/'protocol.json')
+    for label in ('train', 'validation', 'exam'):
+        (root/f'{label}.jsonl').write_text(''.join(json.dumps(asdict(r))+'\n'
+                                                   for r in getattr(lesson, label)), encoding='utf-8')
+    optimizer, trained, rng_state = fit_lesson(model, lesson, previous, max_steps=max_steps,
+                                              seed=46, progress_path=root/'progress.json')
+    exam = score_operations(model, lesson.exam)
+    categories = {}
+    for name, indices in [('first', (0,)), ('middle', (1,)), ('last', (2,)), ('all', (0, 1, 2))]:
+        subset = []
+        for r in lesson.exam:
+            a, b = r.prompt[:-1].split()[1:]
+            if tuple(i for i in range(3) if a[i] != b[i]) == indices:
+                subset.append(r)
+        categories[name] = score_operations(model, subset)
+    retention = {p.name: score_operations(model, p.exam) for p in previous}
+    passed = qualifies('same', exam) and all(s['accuracy'] >= .95 for s in categories.values()) and all(
+        qualifies(p.name, retention[p.name]) and retention[p.name]['accuracy'] >=
+        before[p.name]['accuracy'] - .05 - 1e-9 for p in previous)
+    child = training_state(model=model, optimizer=optimizer,
+                           step=parent['step'] + trained['selected_step'],
+                           data={k+'_sha256': digest(getattr(lesson, k)) for k in ('train','validation','exam')},
+                           training=protocol, best_val_loss=trained['selected_validation_loss'])
+    child['cpu_rng_state'] = rng_state
+    child['foundation'] = {'lesson': 'same_repair', 'parent_sha256': parent_hash,
+                           'development_pass': passed, 'officially_accepted': False,
+                           'initial_weights_sha256': trained['initial_weights_sha256'],
+                           'final_weights_sha256': trained['final_weights_sha256']}
+    child_hash = atomic_torch_save(child, root/'candidate.pt')
+    if file_sha256(parent_path) != parent_hash:
+        raise RuntimeError('parent was modified')
+    result = {'status': 'development_pass' if passed else 'stopped_second_approach_failed',
+              'protocol': protocol, 'candidate_sha256': child_hash, 'training': trained,
+              'exam': exam, 'negative_positions': categories,
+              'retention_before': before, 'retention_after': retention,
+              'constant_baseline_accuracy': .5,
+              'limits': 'single seed, local deterministic exam; prior exams reused for retention'}
+    _save_json(result, root/'report.json')
+    print(json.dumps({'status': result['status'], 'exam': exam['accuracy'],
+                      'negative_positions': {k: v['accuracy'] for k,v in categories.items()},
+                      'retention': {k: v['accuracy'] for k,v in retention.items()}}), flush=True)
+    return result

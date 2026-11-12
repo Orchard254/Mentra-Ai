@@ -97,3 +97,16 @@ def test_foundation_failure_stops_and_preserves_output(tmp_path):
     assert load_checkpoint(output/'engine-candidate.pt')['foundation']['officially_accepted'] is False
     with pytest.raises(ValueError, match='empty'):
         run_foundations(output, max_steps=1)
+
+
+def test_comparison_repair_rejects_wrong_parent_before_training(tmp_path):
+    from mentra.training.lessons import repair_comparison
+    from mentra.artifacts.checkpoints import atomic_torch_save,training_state
+    from mentra.modeling.transformer import MentraLM,ModelConfig
+    model=MentraLM(ModelConfig(d_model=16,n_layers=1,n_heads=2))
+    opt=torch.optim.AdamW(model.parameters())
+    path=tmp_path/'bad.pt'
+    atomic_torch_save(training_state(model=model,optimizer=opt,step=0,data={},training={},best_val_loss=0.),path)
+    with pytest.raises(ValueError,match='copy_sequence'):
+        repair_comparison(path,tmp_path/'output',1)
+    assert not (tmp_path/'output').exists()

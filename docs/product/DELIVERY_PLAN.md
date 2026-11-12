@@ -20,6 +20,24 @@
 
 **G07 can be achieved without G08.** A useful, honestly described beta must not be held hostage by an unproven scientific breakthrough. G08 is a **stronger claim**; it depends on G04, G05 and a useful product baseline. A failure in G04/G05 does not justify marking G08 complete or pretending the science has succeeded.
 
+## Agent work items — 27 deliverables across the nine goals
+
+Each gate is split into **three separately reviewable work items** in [`agents/program.json`](../../agents/program.json), identified as `G00.1` through `G08.3`. They are not 27 empty folders or prematurely created GitHub issues. Agents open a scoped issue only when a work item is ready, add source and tests to the existing responsible modules, and deliver a PR with evidence.
+
+| Gate | Work item 1 | Work item 2 | Work item 3 |
+|---|---|---|---|
+| G00 | Restore actual CI runs | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
+| G01 | Prove scratch-training provenance | Validate exact resume and independent inference | Backup and restore actual weights |
+| G02 | License and partition language data | Build independent language benchmarks | Train and audit native checkpoint |
+| G03 | Verifier-grounded concept tasks | Novel relational/compositional splits | Confirm transfer against controls |
+| G04 | Optional checked teacher adapter | Diagnostic lesson selection | Matched-cost adaptive comparison |
+| G05 | Five-skill retention portfolio | Selective knowledge-reuse learner | Independent continual-learning confirmation |
+| G06 | Reasoning and coding evaluations | Bounded native model improvements | Independent capability report |
+| G07 | Package offline standalone model | Safety, model card and reliability gates | Owner-approved honest beta |
+| G08 | Lock separate scientific confirmation | Independent replication | Publish qualification or negative result |
+
+**Progress accounting:** the gate is not passed merely because all three related issues are closed. Its independent scientific/product acceptance evidence must be evaluated and signed off. More work items can be added **inside the existing subsystem** if a gate exposes a real new blocker; task identifiers and source filenames are not interchangeable.
+
 ## Dependency graph
 
 ```text

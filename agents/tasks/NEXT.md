@@ -1,5 +1,13 @@
 # Mentra delivery queue (GitHub issues are the operational source of truth)
 
+## Program scope and current gate
+
+**Strategic program:** [Issue #46](https://github.com/Orchard254/Mentra-Ai/issues/46) · [Nine milestone gates](../../docs/product/DELIVERY_PLAN.md) · [Machine-readable evidence/dependency contract](../program.json). These goals are not additional source folders. An agent must declare the gate in each PR and attach the independently checked graduation evidence before moving to the next unblocked gate.
+
+**G00 is currently NOT passed.** [Issue #45](https://github.com/Orchard254/Mentra-Ai/issues/45) requires executed CI and protected `main`; [Issue #41](https://github.com/Orchard254/Mentra-Ai/issues/41) requires a real connected AI coding runner. Until those controls pass, work remains subject to supervised review. Specifications and safe local development for [G02 / #39](https://github.com/Orchard254/Mentra-Ai/issues/39) may proceed but do not skip the merge/release protection gate.
+
+**Program rule:** One small issue/PR at a time, explicit success measurements and negative results, two distinct failed research approaches then independent design review, no paid resource use without authorization. Product and research have separate qualification tracks; a useful product beta may not claim G08 achievements.
+
 ## Completed — foundation, 2026-11-12
 
 - **MENTRA-001:** clean professional native model package, checkpointed training and exact same-protocol CPU resume, independent inference, CLI, tests, agent rules and fixed historical research snapshot. Source is merged into `main` as [PR #38](https://github.com/Orchard254/Mentra-Ai/pull/38). This is engineering readiness, not useful general-purpose intelligence.

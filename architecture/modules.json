@@ -51,7 +51,8 @@
       "allowed_initial_py": [
         "metrics.py",
         "operations.py",
-        "readiness.py"
+        "readiness.py",
+        "diagnosis.py"
       ]
     },
     "curriculum": {

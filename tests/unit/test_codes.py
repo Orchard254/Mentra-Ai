@@ -1,6 +1,8 @@
 """F1 code lesson: oracle-verified labels, disjoint splits, exam categories."""
 from collections import Counter
 
+import pytest
+
 from mentra.data.codes import (ALPHABET, EXAM_CATEGORIES, GROUP_CODES,
                                 categorize, code_answer, code_prompt, make_code_lesson,
                                 validate_code_lesson)
@@ -124,14 +126,9 @@ def test_code_confirmation_exclude_keeps_two_examinations_disjoint():
 
 def test_validate_code_confirmation_exclude_fails_closed():
     from mentra.data.codes import make_code_confirmation, validate_code_confirmation
-    from mentra.data.foundations import Row
     lesson = make_code_lesson(seed=20261112)
     frozen = make_code_confirmation(lesson, seed=20261115)
     fresh = list(make_code_confirmation(lesson, seed=20261124, exclude=frozen))
-    fresh[10] = Row(frozen[0].prompt, frozen[0].answer) if False else frozen[0]
-    try:
+    fresh[10] = frozen[0]
+    with pytest.raises(ValueError, match='overlaps the excluded'):
         validate_code_confirmation(tuple(fresh), lesson, exclude=frozen)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError('an excluded-examination item must fail validation')

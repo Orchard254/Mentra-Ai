@@ -50,7 +50,16 @@ def response_batch(records, context):
     return x, y
 
 
-def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path):
+def sample_records(records, rng, count, balanced=False):
+    pools = {answer: tuple(r for r in records if r.answer == answer) for answer in {r.answer for r in records}}
+    if balanced and set(pools) == {"0", "1"}:
+        if count % 2:
+            raise ValueError("balanced binary batch needs even count")
+        return [rng.choice(pools[str(i % 2)]) for i in range(count)]
+    return [rng.choice(records) for _ in range(count)]
+
+
+def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balanced_answers=False):
     """Train on current and declared prior practice; never access any exam split."""
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
     rng = random.Random(seed)
@@ -65,8 +74,14 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path):
     started = time.monotonic()
     for step in range(1, max_steps + 1):
         replay_count = 8 if previous else 0
-        records = [rng.choice(lesson.train) for _ in range(32 - replay_count)]
-        records += [rng.choice(rng.choice(previous).train) for _ in range(replay_count)]
+        records = sample_records(lesson.train, rng, 32 - replay_count, balanced_answers)
+        for _ in range(replay_count):
+            prior_rows = rng.choice(previous).train
+            labels = {r.answer for r in prior_rows}
+            if balanced_answers and labels == {"0", "1"}:
+                label = rng.choice(("0", "1"))
+                prior_rows = tuple(r for r in prior_rows if r.answer == label)
+            records.append(rng.choice(prior_rows))
         rng.shuffle(records)
         x, y = response_batch(records, model.cfg.context_size)
         model.train()

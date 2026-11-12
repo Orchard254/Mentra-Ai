@@ -28,6 +28,12 @@ def parser() -> argparse.ArgumentParser:
     repair.add_argument("--parent", type=Path, required=True)
     repair.add_argument("--output-dir", type=Path, required=True)
     repair.add_argument("--max-steps", type=int, default=1200)
+    scaffold = sub.add_parser("foundation-scaffold", help="public diagnostic scaffold teaching")
+    scaffold.add_argument("--parent", type=Path, required=True)
+    scaffold.add_argument("--data-dir", type=Path, required=True)
+    scaffold.add_argument("--audit", type=Path, required=True)
+    scaffold.add_argument("--output-dir", type=Path, required=True)
+    scaffold.add_argument("--max-steps", type=int, default=1000)
     t = sub.add_parser("train", help="train original student weights from scratch or resume")
     t.add_argument("--train-file", type=Path, required=True)
     t.add_argument("--val-file", type=Path, required=True)
@@ -88,6 +94,9 @@ def main(argv: list[str] | None = None) -> int:
     elif args.cmd == "foundation-repair":
         from ..training.lessons import repair_comparison
         repair_comparison(args.parent, args.output_dir, args.max_steps)
+    elif args.cmd == "foundation-scaffold":
+        from ..training.scaffolds import train_scaffolds
+        train_scaffolds(args.parent,args.data_dir,args.output_dir,args.audit,args.max_steps)
     elif args.cmd == "doctor":
         print(json.dumps(run_doctor(), indent=2, default=str))
     elif args.cmd == "train":

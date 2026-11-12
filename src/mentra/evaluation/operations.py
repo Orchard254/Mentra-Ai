@@ -54,7 +54,7 @@ def qualifies(name, score):
     threshold = 1.0 if name in ('engine', 'copy_symbol') else 0.95
     if score['accuracy'] < threshold:
         return False
-    if name == 'same':
+    if name in {'same', 'symbol', 'position1', 'position2', 'position3', 'combine'}:
         return all(score['per_answer'].get(label, {}).get('total', 0) > 0 and
                    score['per_answer'][label]['correct'] / score['per_answer'][label]['total'] >= 0.95
                    for label in ('0', '1'))

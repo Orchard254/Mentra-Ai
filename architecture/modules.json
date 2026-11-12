@@ -37,7 +37,8 @@
       "test_module": "tests/unit/test_training.py",
       "allowed_initial_py": [
         "trainer.py",
-        "lessons.py"
+        "lessons.py",
+        "scaffolds.py"
       ]
     },
     "evaluation": {

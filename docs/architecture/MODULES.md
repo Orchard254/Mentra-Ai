@@ -18,7 +18,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 
 | Mechanism | Canonical folder | Now | Evidence required to graduate |
 |---|---|---|---|
-| Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits |
+| Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits; F2 identity-copying lesson generator `copying.py` (preregistered, capacity-audited; not yet trained) |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
 | Training | `training` | Implemented (scratch + exact **same-data** resume) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |

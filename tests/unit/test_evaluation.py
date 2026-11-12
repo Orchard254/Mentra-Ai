@@ -278,6 +278,51 @@ def test_readiness_verdict_refuses_an_unterminated_or_unverified_run():
     assert verified['fully_verified'] is True
 
 
+def test_category_gate_holds_every_category_to_items_threshold_and_control():
+    from mentra.evaluation.metrics import wilson_interval
+    from mentra.evaluation.operations import category_gate
+    low, high = wilson_interval(120, 128)
+    assert 0.0 < low < 120 / 128 < high < 1.0
+    high_low, high_high = wilson_interval(128, 128)
+    assert high_low > 0.95 and high_high == 1.0
+    empty = wilson_interval(0, 0)
+    assert empty == (0.0, 1.0)
+    # One thin category (or one below 0.95) fails the whole gate.
+    result = category_gate({'code:Q': {'correct': 128, 'total': 128},
+                             'code:R': {'correct': 120, 'total': 128}},
+                            threshold=0.95, min_items=128, control={'code:Q': .25, 'code:R': .25})
+    assert result['passed'] is False
+    assert result['failed_categories'] == ['code:R']
+    assert result['categories']['code:R']['ci95'][0] < 0.95
+    # A control that is not beaten fails the category.
+    failed_control = category_gate({'code:Q': {'correct': 120, 'total': 160}},
+                                   threshold=0.70, min_items=128, control={'code:Q': .76})
+    assert failed_control['passed'] is False
+    assert failed_control['categories']['code:Q']['beats_control'] is False
+    # A too-thin category fails even at 100% accuracy.
+    thin = category_gate({'code:Q': {'correct': 127, 'total': 127}},
+                         threshold=0.95, min_items=128)
+    assert thin['passed'] is False
+    assert thin['categories']['code:Q']['meets_min_items'] is False
+    # A pass requires every category to hold all conditions.
+    good = category_gate({'code:Q': {'correct': 156, 'total': 160},
+                          'code:R': {'correct': 158, 'total': 160}},
+                         threshold=0.95, min_items=128,
+                         control={'code:Q': .25, 'code:R': .25})
+    assert good['passed'] is True
+    assert good['failed_categories'] == []
+
+
+def test_wilson_interval_accepts_only_valid_counts_and_confidence():
+    from mentra.evaluation.metrics import wilson_interval
+    with pytest.raises(ValueError):
+        wilson_interval(129, 128)
+    with pytest.raises(ValueError):
+        wilson_interval(-1, 128)
+    with pytest.raises(ValueError):
+        wilson_interval(128, 128, confidence=0.123)
+
+
 def test_readiness_verdict_reports_a_missing_loss_history_as_unverified():
     from mentra.evaluation.readiness import readiness_verdict
     good={'accuracy':1.0,'total':10,'terminated':10,'termination_rate':1.0}

@@ -64,6 +64,20 @@ py -m mentra academy-train --train-exercises datasets/academy/k0/teaching_exampl
 py -m mentra academy-evaluate --checkpoint output/k0-case-first/candidate.pt --exercises datasets/academy/k0/diagnostic_examples.jsonl --split diagnostic
 ```
 
+### Read-only probe after the first single-skill run
+
+The owner-supplied first isolated `case_identification` run (2026-11-12, 132,864 parameters, 600 steps, seed 42) achieved **0/20 public diagnostic answers**, despite a best teacher-forced development loss of **0.5603** at step 400 and a final-step training answer loss of **0.0623**. Both numbers are valid observations but neither measures independent exact-answer competence. The answer strings `uppercase` and `lowercase` share a long suffix, so teacher-forced byte loss may look favorable even when the decisive first token is not chosen correctly. Confirm rather than assume this explanation.
+
+The experimental **read-only** `mentra academy-probe` command takes the existing `candidate.pt` and emits the actual answers, completion status, counts per repeated response, and comparisons to the published public answer keys. Probe training, validation and diagnostic splits **separately**, with no hints, optimizer steps or protected exam access. It checks source-hash provenance for the published training/validation files.
+
+```powershell
+py -m mentra academy-probe --checkpoint "output\k0-case-20261112-103350\candidate.pt" --exercises datasets/academy/k0/teaching_examples.jsonl --split train
+py -m mentra academy-probe --checkpoint "output\k0-case-20261112-103350\candidate.pt" --exercises datasets/academy/k0/validation_examples.jsonl --split validation
+py -m mentra academy-probe --checkpoint "output\k0-case-20261112-103350\candidate.pt" --exercises datasets/academy/k0/diagnostic_examples.jsonl --split diagnostic
+```
+
+**Diagnostic branching:** high familiar accuracy but low validation/diagnostic suggests weak transfer across wording/templates. Low accuracy on familiar examples suggests a more basic conditioning/objective/training issue. High teacher-forced loss improvement with poor free-running exact accuracy suggests a response-generation or metric-selection mismatch. This probe is for diagnosis only; do not use its public answers for protected promotion.
+ 
 ## Later K1 transfer and retention
 
 After K0 passes, train **the same accepted student weights** on varied ordered-concatenation examples, not a newly initialized class model. Test unseen letter/syllable pairs, operand orders, lengths and changed prompts; re-examine all six K0 families pre/post. Report K1 target-acquisition examples/steps, **K0 + K1 all-in** training/teaching/evaluation/time cost, K0 retention and any rollback. If a matched scratch or irrelevant-pretraining control differs, do not call that proof of superior learning without equalizing budgets, verifying transfer and reproducing under independent seeds.

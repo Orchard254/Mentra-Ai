@@ -29,19 +29,19 @@ def evaluate(model: MentraLM, data: torch.Tensor, *, windows: int = 8) -> dict:
     return {"loss": sum(losses) / len(losses), "next_byte_accuracy": correct / total,
             "evaluated_tokens": total, "windows": len(starts)}
 @torch.no_grad()
-def answer_exercise(model: MentraLM, question: str, *, max_answer_bytes: int = 24) -> str:
-    """Greedy, newline-terminated native student answer; no teacher or key in prompt."""
+def _decode_answer(model: MentraLM, question: str, *, max_answer_bytes: int = 24) -> tuple[str, bool]:
+    """Return raw greedy answer and termination status; never consult the answer key."""
     from ..tokenization.byte import ByteTokenizer
 
     if max_answer_bytes < 1:
         raise ValueError("maximum answer length must be positive")
     prefix = f"Exercise: {question}\nAnswer: "
-    tokenizer = ByteTokenizer()
-    prefix_ids = tokenizer.encode(prefix)
-    if not prefix_ids or len(prefix_ids) >= model.cfg.context_size:
+    tok = ByteTokenizer()
+    ids = tok.encode(prefix)
+    if not 1 <= len(ids) < model.cfg.context_size:
         raise ValueError("exercise question does not fit model context")
     device = next(model.parameters()).device
-    tokens = torch.tensor([prefix_ids], dtype=torch.long, device=device)
+    tokens = torch.tensor([ids], dtype=torch.long, device=device)
     generated: list[int] = []
     was_training = model.training
     model.eval()
@@ -50,14 +50,52 @@ def answer_exercise(model: MentraLM, question: str, *, max_answer_bytes: int = 2
             logits, _ = model(tokens[:, -model.cfg.context_size:])
             value = int(logits[0, -1].argmax().item())
             if value == 10:
-                return tokenizer.decode(generated).strip(" \t\r")
+                return tok.decode(generated).strip(" \t\r"), True
             generated.append(value)
             tokens = torch.cat((tokens, torch.tensor([[value]], device=device)), dim=1)
     finally:
         model.train(was_training)
-    # No terminator: the answer might be an accidental truncation, so mark wrong.
-    return ""
+    return tok.decode(generated), False
 
+
+@torch.no_grad()
+def answer_exercise(model: MentraLM, question: str, *, max_answer_bytes: int = 24) -> str:
+    """Same native greedy scoring as before: incomplete generations are incorrect."""
+    answer, terminated = _decode_answer(model, question, max_answer_bytes=max_answer_bytes)
+    return answer if terminated else ""
+
+
+@torch.no_grad()
+def probe_public_exercises(model: MentraLM, exercises: tuple, *, max_answer_bytes: int = 24,
+                           limit: int = 0) -> dict:
+    """Read-only development trace, NEVER a sealed exam or promotion decision."""
+    from collections import Counter
+
+    if not exercises or any(ex.split not in {"train", "validation", "diagnostic"} for ex in exercises):
+        raise ValueError("probe accepts only nonempty public Academy exercise splits")
+    if limit < 0:
+        raise ValueError("probe limit must be nonnegative")
+    subset = exercises[:limit] if limit else exercises
+    records: list[dict] = []
+    answers: Counter[str] = Counter()
+    correct = 0
+    for ex in subset:
+        response, terminated = _decode_answer(model, ex.prompt, max_answer_bytes=max_answer_bytes)
+        matched = terminated and response == ex.expected_answer
+        correct += int(matched)
+        answers[response if terminated else "<unterminated>"] += 1
+        records.append({
+            "id": ex.id, "split": ex.split, "family": ex.skill_family,
+            "phase": ex.phase, "question": ex.prompt, "expected": ex.expected_answer,
+            "actual": response, "terminated": terminated, "correct": matched,
+        })
+    return {
+        "status": "read_only_public_development_probe_not_sealed",
+        "sampled": len(records), "correct": correct,
+        "accuracy": correct / len(records),
+        "unique_responses": len(answers), "response_counts": dict(answers.most_common()),
+        "records": records,
+    }
 
 @torch.no_grad()
 def evaluate_exercises(model: MentraLM, exercises: tuple, *, max_answer_bytes: int = 24) -> dict:

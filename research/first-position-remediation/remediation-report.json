@@ -1,0 +1,4350 @@
+{
+  "protocol": {
+    "mode": "bounded_remediation_public_only",
+    "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+    "weights_sha256": "16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae",
+    "target": "position1",
+    "seed": 20261112,
+    "batch_size": 32,
+    "replay_slots": 16,
+    "replay_quota": {
+      "engine": 2,
+      "copy_symbol": 2,
+      "copy_sequence": 6,
+      "symbol": 6
+    },
+    "learning_rate": 0.001,
+    "max_steps": 1000,
+    "optimizer_reset": true,
+    "confirmation_opened": false
+  },
+  "result": {
+    "target": "position1",
+    "passed": true,
+    "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+    "candidate_sha256": "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84",
+    "validation": {
+      "correct": 64,
+      "total": 64,
+      "accuracy": 1.0,
+      "per_answer": {
+        "0": {
+          "correct": 32,
+          "total": 32
+        },
+        "1": {
+          "correct": 32,
+          "total": 32
+        }
+      },
+      "failures": [],
+      "comparison_lengths": [],
+      "negative_positions": {},
+      "position_contexts": {
+        "target_only_negative": {
+          "correct": 16,
+          "total": 16
+        },
+        "identical_positive": {
+          "correct": 16,
+          "total": 16
+        },
+        "target_with_other_negative": {
+          "correct": 16,
+          "total": 16
+        },
+        "off_target_positive": {
+          "correct": 16,
+          "total": 16
+        }
+      }
+    },
+    "retention": {
+      "engine": {
+        "correct": 3,
+        "total": 3,
+        "accuracy": 1.0,
+        "per_answer": {
+          "A": {
+            "correct": 1,
+            "total": 1
+          },
+          "1": {
+            "correct": 1,
+            "total": 1
+          },
+          "0": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "copy_symbol": {
+        "correct": 16,
+        "total": 16,
+        "accuracy": 1.0,
+        "per_answer": {
+          "A": {
+            "correct": 1,
+            "total": 1
+          },
+          "B": {
+            "correct": 1,
+            "total": 1
+          },
+          "C": {
+            "correct": 1,
+            "total": 1
+          },
+          "D": {
+            "correct": 1,
+            "total": 1
+          },
+          "E": {
+            "correct": 1,
+            "total": 1
+          },
+          "F": {
+            "correct": 1,
+            "total": 1
+          },
+          "G": {
+            "correct": 1,
+            "total": 1
+          },
+          "H": {
+            "correct": 1,
+            "total": 1
+          },
+          "I": {
+            "correct": 1,
+            "total": 1
+          },
+          "J": {
+            "correct": 1,
+            "total": 1
+          },
+          "K": {
+            "correct": 1,
+            "total": 1
+          },
+          "L": {
+            "correct": 1,
+            "total": 1
+          },
+          "M": {
+            "correct": 1,
+            "total": 1
+          },
+          "N": {
+            "correct": 1,
+            "total": 1
+          },
+          "O": {
+            "correct": 1,
+            "total": 1
+          },
+          "P": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "copy_sequence": {
+        "correct": 128,
+        "total": 128,
+        "accuracy": 1.0,
+        "per_answer": {
+          "OPE": {
+            "correct": 1,
+            "total": 1
+          },
+          "BID": {
+            "correct": 1,
+            "total": 1
+          },
+          "IOM": {
+            "correct": 1,
+            "total": 1
+          },
+          "HFM": {
+            "correct": 1,
+            "total": 1
+          },
+          "OBG": {
+            "correct": 1,
+            "total": 1
+          },
+          "NHE": {
+            "correct": 1,
+            "total": 1
+          },
+          "LAA": {
+            "correct": 1,
+            "total": 1
+          },
+          "LEH": {
+            "correct": 1,
+            "total": 1
+          },
+          "GCF": {
+            "correct": 1,
+            "total": 1
+          },
+          "FIN": {
+            "correct": 1,
+            "total": 1
+          },
+          "LCB": {
+            "correct": 1,
+            "total": 1
+          },
+          "GNO": {
+            "correct": 1,
+            "total": 1
+          },
+          "MAM": {
+            "correct": 1,
+            "total": 1
+          },
+          "HDK": {
+            "correct": 1,
+            "total": 1
+          },
+          "BEP": {
+            "correct": 1,
+            "total": 1
+          },
+          "CFP": {
+            "correct": 1,
+            "total": 1
+          },
+          "AHO": {
+            "correct": 1,
+            "total": 1
+          },
+          "AID": {
+            "correct": 1,
+            "total": 1
+          },
+          "FBH": {
+            "correct": 1,
+            "total": 1
+          },
+          "GMM": {
+            "correct": 1,
+            "total": 1
+          },
+          "AKL": {
+            "correct": 1,
+            "total": 1
+          },
+          "CDI": {
+            "correct": 1,
+            "total": 1
+          },
+          "CPL": {
+            "correct": 1,
+            "total": 1
+          },
+          "DIJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "MIM": {
+            "correct": 1,
+            "total": 1
+          },
+          "FFO": {
+            "correct": 1,
+            "total": 1
+          },
+          "DFC": {
+            "correct": 1,
+            "total": 1
+          },
+          "DGB": {
+            "correct": 1,
+            "total": 1
+          },
+          "IDG": {
+            "correct": 1,
+            "total": 1
+          },
+          "LCI": {
+            "correct": 1,
+            "total": 1
+          },
+          "LGM": {
+            "correct": 1,
+            "total": 1
+          },
+          "KAN": {
+            "correct": 1,
+            "total": 1
+          },
+          "CGO": {
+            "correct": 1,
+            "total": 1
+          },
+          "DMM": {
+            "correct": 1,
+            "total": 1
+          },
+          "BFL": {
+            "correct": 1,
+            "total": 1
+          },
+          "GEK": {
+            "correct": 1,
+            "total": 1
+          },
+          "BLK": {
+            "correct": 1,
+            "total": 1
+          },
+          "LOF": {
+            "correct": 1,
+            "total": 1
+          },
+          "KEH": {
+            "correct": 1,
+            "total": 1
+          },
+          "OJG": {
+            "correct": 1,
+            "total": 1
+          },
+          "HJI": {
+            "correct": 1,
+            "total": 1
+          },
+          "MKJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "GEA": {
+            "correct": 1,
+            "total": 1
+          },
+          "LFA": {
+            "correct": 1,
+            "total": 1
+          },
+          "CDH": {
+            "correct": 1,
+            "total": 1
+          },
+          "ADI": {
+            "correct": 1,
+            "total": 1
+          },
+          "FAM": {
+            "correct": 1,
+            "total": 1
+          },
+          "DMB": {
+            "correct": 1,
+            "total": 1
+          },
+          "OPH": {
+            "correct": 1,
+            "total": 1
+          },
+          "IJI": {
+            "correct": 1,
+            "total": 1
+          },
+          "PNO": {
+            "correct": 1,
+            "total": 1
+          },
+          "JKD": {
+            "correct": 1,
+            "total": 1
+          },
+          "HEL": {
+            "correct": 1,
+            "total": 1
+          },
+          "ACL": {
+            "correct": 1,
+            "total": 1
+          },
+          "EKL": {
+            "correct": 1,
+            "total": 1
+          },
+          "EJO": {
+            "correct": 1,
+            "total": 1
+          },
+          "OMN": {
+            "correct": 1,
+            "total": 1
+          },
+          "GLA": {
+            "correct": 1,
+            "total": 1
+          },
+          "PKN": {
+            "correct": 1,
+            "total": 1
+          },
+          "OPP": {
+            "correct": 1,
+            "total": 1
+          },
+          "MLL": {
+            "correct": 1,
+            "total": 1
+          },
+          "KGE": {
+            "correct": 1,
+            "total": 1
+          },
+          "JIH": {
+            "correct": 1,
+            "total": 1
+          },
+          "KGG": {
+            "correct": 1,
+            "total": 1
+          },
+          "IIC": {
+            "correct": 1,
+            "total": 1
+          },
+          "PPH": {
+            "correct": 1,
+            "total": 1
+          },
+          "FCM": {
+            "correct": 1,
+            "total": 1
+          },
+          "JLK": {
+            "correct": 1,
+            "total": 1
+          },
+          "OCH": {
+            "correct": 1,
+            "total": 1
+          },
+          "GDJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "OJA": {
+            "correct": 1,
+            "total": 1
+          },
+          "IGE": {
+            "correct": 1,
+            "total": 1
+          },
+          "LIL": {
+            "correct": 1,
+            "total": 1
+          },
+          "BLM": {
+            "correct": 1,
+            "total": 1
+          },
+          "IOE": {
+            "correct": 1,
+            "total": 1
+          },
+          "EHG": {
+            "correct": 1,
+            "total": 1
+          },
+          "JBK": {
+            "correct": 1,
+            "total": 1
+          },
+          "BIF": {
+            "correct": 1,
+            "total": 1
+          },
+          "ACC": {
+            "correct": 1,
+            "total": 1
+          },
+          "IFF": {
+            "correct": 1,
+            "total": 1
+          },
+          "DIL": {
+            "correct": 1,
+            "total": 1
+          },
+          "HKI": {
+            "correct": 1,
+            "total": 1
+          },
+          "BDA": {
+            "correct": 1,
+            "total": 1
+          },
+          "EEL": {
+            "correct": 1,
+            "total": 1
+          },
+          "HAB": {
+            "correct": 1,
+            "total": 1
+          },
+          "FME": {
+            "correct": 1,
+            "total": 1
+          },
+          "GLP": {
+            "correct": 1,
+            "total": 1
+          },
+          "NOP": {
+            "correct": 1,
+            "total": 1
+          },
+          "NJE": {
+            "correct": 1,
+            "total": 1
+          },
+          "AMF": {
+            "correct": 1,
+            "total": 1
+          },
+          "ACA": {
+            "correct": 1,
+            "total": 1
+          },
+          "NDL": {
+            "correct": 1,
+            "total": 1
+          },
+          "FIA": {
+            "correct": 1,
+            "total": 1
+          },
+          "GHO": {
+            "correct": 1,
+            "total": 1
+          },
+          "PEF": {
+            "correct": 1,
+            "total": 1
+          },
+          "ANP": {
+            "correct": 1,
+            "total": 1
+          },
+          "GHJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "MLB": {
+            "correct": 1,
+            "total": 1
+          },
+          "ODI": {
+            "correct": 1,
+            "total": 1
+          },
+          "KAD": {
+            "correct": 1,
+            "total": 1
+          },
+          "BLP": {
+            "correct": 1,
+            "total": 1
+          },
+          "LOH": {
+            "correct": 1,
+            "total": 1
+          },
+          "NGA": {
+            "correct": 1,
+            "total": 1
+          },
+          "PGJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "JMH": {
+            "correct": 1,
+            "total": 1
+          },
+          "FDD": {
+            "correct": 1,
+            "total": 1
+          },
+          "MLE": {
+            "correct": 1,
+            "total": 1
+          },
+          "HFF": {
+            "correct": 1,
+            "total": 1
+          },
+          "ABA": {
+            "correct": 1,
+            "total": 1
+          },
+          "PCA": {
+            "correct": 1,
+            "total": 1
+          },
+          "JBI": {
+            "correct": 1,
+            "total": 1
+          },
+          "LPN": {
+            "correct": 1,
+            "total": 1
+          },
+          "DPC": {
+            "correct": 1,
+            "total": 1
+          },
+          "NDC": {
+            "correct": 1,
+            "total": 1
+          },
+          "BMM": {
+            "correct": 1,
+            "total": 1
+          },
+          "MIB": {
+            "correct": 1,
+            "total": 1
+          },
+          "ABN": {
+            "correct": 1,
+            "total": 1
+          },
+          "ODG": {
+            "correct": 1,
+            "total": 1
+          },
+          "FMG": {
+            "correct": 1,
+            "total": 1
+          },
+          "LDI": {
+            "correct": 1,
+            "total": 1
+          },
+          "EB": {
+            "correct": 1,
+            "total": 1
+          },
+          "AM": {
+            "correct": 1,
+            "total": 1
+          },
+          "HJ": {
+            "correct": 1,
+            "total": 1
+          },
+          "IO": {
+            "correct": 1,
+            "total": 1
+          },
+          "DE": {
+            "correct": 1,
+            "total": 1
+          },
+          "JH": {
+            "correct": 1,
+            "total": 1
+          },
+          "BC": {
+            "correct": 1,
+            "total": 1
+          },
+          "HD": {
+            "correct": 1,
+            "total": 1
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      },
+      "symbol": {
+        "correct": 256,
+        "total": 256,
+        "accuracy": 1.0,
+        "per_answer": {
+          "1": {
+            "correct": 16,
+            "total": 16
+          },
+          "0": {
+            "correct": 240,
+            "total": 240
+          }
+        },
+        "failures": [],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {}
+      }
+    },
+    "training": {
+      "initial_weights_sha256": "16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae",
+      "final_weights_sha256": "24572cfd24e4e7c4e6d3522189e16d8889e83d04573f9d0abac6fd31a8467031",
+      "changed_parameter_tensors": 28,
+      "optimizer_steps_executed": 300,
+      "selected_step": 300,
+      "selected_training_loss": 0.0026016030460596085,
+      "selected_validation_loss": 0.0004973032046109438,
+      "new_example_presentations": 4800,
+      "replay_example_presentations": 4800,
+      "answer_tokens_trained": 22712,
+      "replay_slots": 16,
+      "replay_quota": {
+        "engine": 2,
+        "copy_symbol": 2,
+        "copy_sequence": 6,
+        "symbol": 6
+      },
+      "initial_validation": {
+        "correct": 52,
+        "total": 64,
+        "accuracy": 0.8125,
+        "per_answer": {
+          "0": {
+            "correct": 31,
+            "total": 32
+          },
+          "1": {
+            "correct": 21,
+            "total": 32
+          }
+        },
+        "failures": [
+          {
+            "prompt": "POS1 JDH JDA=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 JHL JKL=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 LAF LAD=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 EDN EAN=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 FMB FMO=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 JDH JEH=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 FMO FBO=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 DAM INL=",
+            "expected": "0",
+            "actual": "1",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 AHJ AKJ=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 LLF LLI=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 DOL DBL=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          },
+          {
+            "prompt": "POS1 BOB BCB=",
+            "expected": "1",
+            "actual": "0",
+            "terminated": true
+          }
+        ],
+        "comparison_lengths": [],
+        "negative_positions": {},
+        "position_contexts": {
+          "target_only_negative": {
+            "correct": 16,
+            "total": 16
+          },
+          "identical_positive": {
+            "correct": 16,
+            "total": 16
+          },
+          "target_with_other_negative": {
+            "correct": 15,
+            "total": 16
+          },
+          "off_target_positive": {
+            "correct": 5,
+            "total": 16
+          }
+        }
+      },
+      "initial_retention_validation": {
+        "engine": {
+          "correct": 3,
+          "total": 3,
+          "accuracy": 1.0,
+          "per_answer": {
+            "A": {
+              "correct": 1,
+              "total": 1
+            },
+            "1": {
+              "correct": 1,
+              "total": 1
+            },
+            "0": {
+              "correct": 1,
+              "total": 1
+            }
+          },
+          "failures": [],
+          "comparison_lengths": [],
+          "negative_positions": {},
+          "position_contexts": {}
+        },
+        "copy_symbol": {
+          "correct": 16,
+          "total": 16,
+          "accuracy": 1.0,
+          "per_answer": {
+            "A": {
+              "correct": 1,
+              "total": 1
+            },
+            "B": {
+              "correct": 1,
+              "total": 1
+            },
+            "C": {
+              "correct": 1,
+              "total": 1
+            },
+            "D": {
+              "correct": 1,
+              "total": 1
+            },
+            "E": {
+              "correct": 1,
+              "total": 1
+            },
+            "F": {
+              "correct": 1,
+              "total": 1
+            },
+            "G": {
+              "correct": 1,
+              "total": 1
+            },
+            "H": {
+              "correct": 1,
+              "total": 1
+            },
+            "I": {
+              "correct": 1,
+              "total": 1
+            },
+            "J": {
+              "correct": 1,
+              "total": 1
+            },
+            "K": {
+              "correct": 1,
+              "total": 1
+            },
+            "L": {
+              "correct": 1,
+              "total": 1
+            },
+            "M": {
+              "correct": 1,
+              "total": 1
+            },
+            "N": {
+              "correct": 1,
+              "total": 1
+            },
+            "O": {
+              "correct": 1,
+              "total": 1
+            },
+            "P": {
+              "correct": 1,
+              "total": 1
+            }
+          },
+          "failures": [],
+          "comparison_lengths": [],
+          "negative_positions": {},
+          "position_contexts": {}
+        },
+        "copy_sequence": {
+          "correct": 128,
+          "total": 128,
+          "accuracy": 1.0,
+          "per_answer": {
+            "OPE": {
+              "correct": 1,
+              "total": 1
+            },
+            "BID": {
+              "correct": 1,
+              "total": 1
+            },
+            "IOM": {
+              "correct": 1,
+              "total": 1
+            },
+            "HFM": {
+              "correct": 1,
+              "total": 1
+            },
+            "OBG": {
+              "correct": 1,
+              "total": 1
+            },
+            "NHE": {
+              "correct": 1,
+              "total": 1
+            },
+            "LAA": {
+              "correct": 1,
+              "total": 1
+            },
+            "LEH": {
+              "correct": 1,
+              "total": 1
+            },
+            "GCF": {
+              "correct": 1,
+              "total": 1
+            },
+            "FIN": {
+              "correct": 1,
+              "total": 1
+            },
+            "LCB": {
+              "correct": 1,
+              "total": 1
+            },
+            "GNO": {
+              "correct": 1,
+              "total": 1
+            },
+            "MAM": {
+              "correct": 1,
+              "total": 1
+            },
+            "HDK": {
+              "correct": 1,
+              "total": 1
+            },
+            "BEP": {
+              "correct": 1,
+              "total": 1
+            },
+            "CFP": {
+              "correct": 1,
+              "total": 1
+            },
+            "AHO": {
+              "correct": 1,
+              "total": 1
+            },
+            "AID": {
+              "correct": 1,
+              "total": 1
+            },
+            "FBH": {
+              "correct": 1,
+              "total": 1
+            },
+            "GMM": {
+              "correct": 1,
+              "total": 1
+            },
+            "AKL": {
+              "correct": 1,
+              "total": 1
+            },
+            "CDI": {
+              "correct": 1,
+              "total": 1
+            },
+            "CPL": {
+              "correct": 1,
+              "total": 1
+            },
+            "DIJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "MIM": {
+              "correct": 1,
+              "total": 1
+            },
+            "FFO": {
+              "correct": 1,
+              "total": 1
+            },
+            "DFC": {
+              "correct": 1,
+              "total": 1
+            },
+            "DGB": {
+              "correct": 1,
+              "total": 1
+            },
+            "IDG": {
+              "correct": 1,
+              "total": 1
+            },
+            "LCI": {
+              "correct": 1,
+              "total": 1
+            },
+            "LGM": {
+              "correct": 1,
+              "total": 1
+            },
+            "KAN": {
+              "correct": 1,
+              "total": 1
+            },
+            "CGO": {
+              "correct": 1,
+              "total": 1
+            },
+            "DMM": {
+              "correct": 1,
+              "total": 1
+            },
+            "BFL": {
+              "correct": 1,
+              "total": 1
+            },
+            "GEK": {
+              "correct": 1,
+              "total": 1
+            },
+            "BLK": {
+              "correct": 1,
+              "total": 1
+            },
+            "LOF": {
+              "correct": 1,
+              "total": 1
+            },
+            "KEH": {
+              "correct": 1,
+              "total": 1
+            },
+            "OJG": {
+              "correct": 1,
+              "total": 1
+            },
+            "HJI": {
+              "correct": 1,
+              "total": 1
+            },
+            "MKJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "GEA": {
+              "correct": 1,
+              "total": 1
+            },
+            "LFA": {
+              "correct": 1,
+              "total": 1
+            },
+            "CDH": {
+              "correct": 1,
+              "total": 1
+            },
+            "ADI": {
+              "correct": 1,
+              "total": 1
+            },
+            "FAM": {
+              "correct": 1,
+              "total": 1
+            },
+            "DMB": {
+              "correct": 1,
+              "total": 1
+            },
+            "OPH": {
+              "correct": 1,
+              "total": 1
+            },
+            "IJI": {
+              "correct": 1,
+              "total": 1
+            },
+            "PNO": {
+              "correct": 1,
+              "total": 1
+            },
+            "JKD": {
+              "correct": 1,
+              "total": 1
+            },
+            "HEL": {
+              "correct": 1,
+              "total": 1
+            },
+            "ACL": {
+              "correct": 1,
+              "total": 1
+            },
+            "EKL": {
+              "correct": 1,
+              "total": 1
+            },
+            "EJO": {
+              "correct": 1,
+              "total": 1
+            },
+            "OMN": {
+              "correct": 1,
+              "total": 1
+            },
+            "GLA": {
+              "correct": 1,
+              "total": 1
+            },
+            "PKN": {
+              "correct": 1,
+              "total": 1
+            },
+            "OPP": {
+              "correct": 1,
+              "total": 1
+            },
+            "MLL": {
+              "correct": 1,
+              "total": 1
+            },
+            "KGE": {
+              "correct": 1,
+              "total": 1
+            },
+            "JIH": {
+              "correct": 1,
+              "total": 1
+            },
+            "KGG": {
+              "correct": 1,
+              "total": 1
+            },
+            "IIC": {
+              "correct": 1,
+              "total": 1
+            },
+            "PPH": {
+              "correct": 1,
+              "total": 1
+            },
+            "FCM": {
+              "correct": 1,
+              "total": 1
+            },
+            "JLK": {
+              "correct": 1,
+              "total": 1
+            },
+            "OCH": {
+              "correct": 1,
+              "total": 1
+            },
+            "GDJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "OJA": {
+              "correct": 1,
+              "total": 1
+            },
+            "IGE": {
+              "correct": 1,
+              "total": 1
+            },
+            "LIL": {
+              "correct": 1,
+              "total": 1
+            },
+            "BLM": {
+              "correct": 1,
+              "total": 1
+            },
+            "IOE": {
+              "correct": 1,
+              "total": 1
+            },
+            "EHG": {
+              "correct": 1,
+              "total": 1
+            },
+            "JBK": {
+              "correct": 1,
+              "total": 1
+            },
+            "BIF": {
+              "correct": 1,
+              "total": 1
+            },
+            "ACC": {
+              "correct": 1,
+              "total": 1
+            },
+            "IFF": {
+              "correct": 1,
+              "total": 1
+            },
+            "DIL": {
+              "correct": 1,
+              "total": 1
+            },
+            "HKI": {
+              "correct": 1,
+              "total": 1
+            },
+            "BDA": {
+              "correct": 1,
+              "total": 1
+            },
+            "EEL": {
+              "correct": 1,
+              "total": 1
+            },
+            "HAB": {
+              "correct": 1,
+              "total": 1
+            },
+            "FME": {
+              "correct": 1,
+              "total": 1
+            },
+            "GLP": {
+              "correct": 1,
+              "total": 1
+            },
+            "NOP": {
+              "correct": 1,
+              "total": 1
+            },
+            "NJE": {
+              "correct": 1,
+              "total": 1
+            },
+            "AMF": {
+              "correct": 1,
+              "total": 1
+            },
+            "ACA": {
+              "correct": 1,
+              "total": 1
+            },
+            "NDL": {
+              "correct": 1,
+              "total": 1
+            },
+            "FIA": {
+              "correct": 1,
+              "total": 1
+            },
+            "GHO": {
+              "correct": 1,
+              "total": 1
+            },
+            "PEF": {
+              "correct": 1,
+              "total": 1
+            },
+            "ANP": {
+              "correct": 1,
+              "total": 1
+            },
+            "GHJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "MLB": {
+              "correct": 1,
+              "total": 1
+            },
+            "ODI": {
+              "correct": 1,
+              "total": 1
+            },
+            "KAD": {
+              "correct": 1,
+              "total": 1
+            },
+            "BLP": {
+              "correct": 1,
+              "total": 1
+            },
+            "LOH": {
+              "correct": 1,
+              "total": 1
+            },
+            "NGA": {
+              "correct": 1,
+              "total": 1
+            },
+            "PGJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "JMH": {
+              "correct": 1,
+              "total": 1
+            },
+            "FDD": {
+              "correct": 1,
+              "total": 1
+            },
+            "MLE": {
+              "correct": 1,
+              "total": 1
+            },
+            "HFF": {
+              "correct": 1,
+              "total": 1
+            },
+            "ABA": {
+              "correct": 1,
+              "total": 1
+            },
+            "PCA": {
+              "correct": 1,
+              "total": 1
+            },
+            "JBI": {
+              "correct": 1,
+              "total": 1
+            },
+            "LPN": {
+              "correct": 1,
+              "total": 1
+            },
+            "DPC": {
+              "correct": 1,
+              "total": 1
+            },
+            "NDC": {
+              "correct": 1,
+              "total": 1
+            },
+            "BMM": {
+              "correct": 1,
+              "total": 1
+            },
+            "MIB": {
+              "correct": 1,
+              "total": 1
+            },
+            "ABN": {
+              "correct": 1,
+              "total": 1
+            },
+            "ODG": {
+              "correct": 1,
+              "total": 1
+            },
+            "FMG": {
+              "correct": 1,
+              "total": 1
+            },
+            "LDI": {
+              "correct": 1,
+              "total": 1
+            },
+            "EB": {
+              "correct": 1,
+              "total": 1
+            },
+            "AM": {
+              "correct": 1,
+              "total": 1
+            },
+            "HJ": {
+              "correct": 1,
+              "total": 1
+            },
+            "IO": {
+              "correct": 1,
+              "total": 1
+            },
+            "DE": {
+              "correct": 1,
+              "total": 1
+            },
+            "JH": {
+              "correct": 1,
+              "total": 1
+            },
+            "BC": {
+              "correct": 1,
+              "total": 1
+            },
+            "HD": {
+              "correct": 1,
+              "total": 1
+            }
+          },
+          "failures": [],
+          "comparison_lengths": [],
+          "negative_positions": {},
+          "position_contexts": {}
+        },
+        "symbol": {
+          "correct": 256,
+          "total": 256,
+          "accuracy": 1.0,
+          "per_answer": {
+            "1": {
+              "correct": 16,
+              "total": 16
+            },
+            "0": {
+              "correct": 240,
+              "total": 240
+            }
+          },
+          "failures": [],
+          "comparison_lengths": [],
+          "negative_positions": {},
+          "position_contexts": {}
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "answer_loss": 0.3143576681613922,
+          "public_validation_loss": 0.31848570704460144,
+          "selection_key": [
+            0.375,
+            -0.31848570704460144
+          ],
+          "validation": {
+            "correct": 52,
+            "total": 64,
+            "accuracy": 0.8125,
+            "per_answer": {
+              "0": {
+                "correct": 30,
+                "total": 32
+              },
+              "1": {
+                "correct": 22,
+                "total": 32
+              }
+            },
+            "failures": [
+              {
+                "prompt": "POS1 JDH JDA=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 MHH CHH=",
+                "expected": "0",
+                "actual": "1",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 JHL JKL=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 LAF LAD=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 EDN EAN=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 FMB FMO=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 JDH JEH=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 FMO FBO=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 DAM INL=",
+                "expected": "0",
+                "actual": "1",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 AHJ AKJ=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 LLF LLI=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              },
+              {
+                "prompt": "POS1 DOL DBL=",
+                "expected": "1",
+                "actual": "0",
+                "terminated": true
+              }
+            ],
+            "comparison_lengths": [],
+            "negative_positions": {},
+            "position_contexts": {
+              "target_only_negative": {
+                "correct": 15,
+                "total": 16
+              },
+              "identical_positive": {
+                "correct": 16,
+                "total": 16
+              },
+              "target_with_other_negative": {
+                "correct": 15,
+                "total": 16
+              },
+              "off_target_positive": {
+                "correct": 6,
+                "total": 16
+              }
+            }
+          },
+          "retention_validation": {
+            "engine": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "1": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "0": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_symbol": {
+              "correct": 16,
+              "total": 16,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "B": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "C": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "D": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "E": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "F": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "G": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "H": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "I": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "J": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "K": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "L": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "M": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "N": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "O": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "P": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_sequence": {
+              "correct": 128,
+              "total": 128,
+              "accuracy": 1.0,
+              "per_answer": {
+                "OPE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OBG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NHE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LAA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GCF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HDK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BEP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CFP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FBH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CPL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FFO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DFC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DGB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IDG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LGM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CGO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BFL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MKJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LFA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ADI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JKD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EJO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OMN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PKN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JIH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IIC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FCM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OCH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GDJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EHG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BIF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HKI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BDA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HAB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FME": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NOP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NJE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AMF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PEF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ANP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NGA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PGJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JMH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FDD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PCA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LPN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DPC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FMG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HD": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "symbol": {
+              "correct": 252,
+              "total": 256,
+              "accuracy": 0.984375,
+              "per_answer": {
+                "1": {
+                  "correct": 16,
+                  "total": 16
+                },
+                "0": {
+                  "correct": 236,
+                  "total": 240
+                }
+              },
+              "failures": [
+                {
+                  "prompt": "SAME D H=",
+                  "expected": "0",
+                  "actual": "1",
+                  "terminated": true
+                },
+                {
+                  "prompt": "SAME G J=",
+                  "expected": "0",
+                  "actual": "1",
+                  "terminated": true
+                },
+                {
+                  "prompt": "SAME H E=",
+                  "expected": "0",
+                  "actual": "1",
+                  "terminated": true
+                },
+                {
+                  "prompt": "SAME J P=",
+                  "expected": "0",
+                  "actual": "1",
+                  "terminated": true
+                }
+              ],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            }
+          }
+        },
+        {
+          "step": 100,
+          "answer_loss": 0.0006958346348255873,
+          "public_validation_loss": 0.0586976557970047,
+          "selection_key": [
+            0.9375,
+            -0.0586976557970047
+          ],
+          "validation": {
+            "correct": 63,
+            "total": 64,
+            "accuracy": 0.984375,
+            "per_answer": {
+              "0": {
+                "correct": 31,
+                "total": 32
+              },
+              "1": {
+                "correct": 32,
+                "total": 32
+              }
+            },
+            "failures": [
+              {
+                "prompt": "POS1 MHH CHH=",
+                "expected": "0",
+                "actual": "1",
+                "terminated": true
+              }
+            ],
+            "comparison_lengths": [],
+            "negative_positions": {},
+            "position_contexts": {
+              "target_only_negative": {
+                "correct": 15,
+                "total": 16
+              },
+              "identical_positive": {
+                "correct": 16,
+                "total": 16
+              },
+              "target_with_other_negative": {
+                "correct": 16,
+                "total": 16
+              },
+              "off_target_positive": {
+                "correct": 16,
+                "total": 16
+              }
+            }
+          },
+          "retention_validation": {
+            "engine": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "1": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "0": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_symbol": {
+              "correct": 16,
+              "total": 16,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "B": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "C": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "D": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "E": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "F": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "G": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "H": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "I": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "J": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "K": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "L": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "M": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "N": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "O": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "P": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_sequence": {
+              "correct": 128,
+              "total": 128,
+              "accuracy": 1.0,
+              "per_answer": {
+                "OPE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OBG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NHE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LAA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GCF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HDK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BEP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CFP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FBH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CPL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FFO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DFC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DGB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IDG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LGM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CGO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BFL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MKJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LFA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ADI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JKD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EJO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OMN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PKN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JIH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IIC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FCM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OCH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GDJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EHG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BIF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HKI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BDA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HAB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FME": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NOP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NJE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AMF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PEF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ANP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NGA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PGJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JMH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FDD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PCA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LPN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DPC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FMG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HD": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "symbol": {
+              "correct": 256,
+              "total": 256,
+              "accuracy": 1.0,
+              "per_answer": {
+                "1": {
+                  "correct": 16,
+                  "total": 16
+                },
+                "0": {
+                  "correct": 240,
+                  "total": 240
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            }
+          }
+        },
+        {
+          "step": 200,
+          "answer_loss": 0.0002507156750652939,
+          "public_validation_loss": 0.039950475096702576,
+          "selection_key": [
+            0.9375,
+            -0.039950475096702576
+          ],
+          "validation": {
+            "correct": 63,
+            "total": 64,
+            "accuracy": 0.984375,
+            "per_answer": {
+              "0": {
+                "correct": 31,
+                "total": 32
+              },
+              "1": {
+                "correct": 32,
+                "total": 32
+              }
+            },
+            "failures": [
+              {
+                "prompt": "POS1 MHH CHH=",
+                "expected": "0",
+                "actual": "1",
+                "terminated": true
+              }
+            ],
+            "comparison_lengths": [],
+            "negative_positions": {},
+            "position_contexts": {
+              "target_only_negative": {
+                "correct": 15,
+                "total": 16
+              },
+              "identical_positive": {
+                "correct": 16,
+                "total": 16
+              },
+              "target_with_other_negative": {
+                "correct": 16,
+                "total": 16
+              },
+              "off_target_positive": {
+                "correct": 16,
+                "total": 16
+              }
+            }
+          },
+          "retention_validation": {
+            "engine": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "1": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "0": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_symbol": {
+              "correct": 16,
+              "total": 16,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "B": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "C": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "D": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "E": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "F": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "G": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "H": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "I": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "J": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "K": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "L": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "M": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "N": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "O": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "P": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_sequence": {
+              "correct": 128,
+              "total": 128,
+              "accuracy": 1.0,
+              "per_answer": {
+                "OPE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OBG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NHE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LAA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GCF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HDK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BEP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CFP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FBH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CPL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FFO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DFC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DGB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IDG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LGM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CGO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BFL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MKJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LFA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ADI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JKD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EJO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OMN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PKN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JIH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IIC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FCM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OCH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GDJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EHG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BIF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HKI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BDA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HAB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FME": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NOP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NJE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AMF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PEF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ANP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NGA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PGJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JMH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FDD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PCA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LPN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DPC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FMG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HD": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "symbol": {
+              "correct": 256,
+              "total": 256,
+              "accuracy": 1.0,
+              "per_answer": {
+                "1": {
+                  "correct": 16,
+                  "total": 16
+                },
+                "0": {
+                  "correct": 240,
+                  "total": 240
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            }
+          }
+        },
+        {
+          "step": 300,
+          "answer_loss": 0.0026016030460596085,
+          "public_validation_loss": 0.0004973032046109438,
+          "selection_key": [
+            1.0,
+            -0.0004973032046109438
+          ],
+          "validation": {
+            "correct": 64,
+            "total": 64,
+            "accuracy": 1.0,
+            "per_answer": {
+              "0": {
+                "correct": 32,
+                "total": 32
+              },
+              "1": {
+                "correct": 32,
+                "total": 32
+              }
+            },
+            "failures": [],
+            "comparison_lengths": [],
+            "negative_positions": {},
+            "position_contexts": {
+              "target_only_negative": {
+                "correct": 16,
+                "total": 16
+              },
+              "identical_positive": {
+                "correct": 16,
+                "total": 16
+              },
+              "target_with_other_negative": {
+                "correct": 16,
+                "total": 16
+              },
+              "off_target_positive": {
+                "correct": 16,
+                "total": 16
+              }
+            }
+          },
+          "retention_validation": {
+            "engine": {
+              "correct": 3,
+              "total": 3,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "1": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "0": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_symbol": {
+              "correct": 16,
+              "total": 16,
+              "accuracy": 1.0,
+              "per_answer": {
+                "A": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "B": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "C": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "D": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "E": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "F": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "G": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "H": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "I": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "J": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "K": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "L": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "M": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "N": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "O": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "P": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "copy_sequence": {
+              "correct": 128,
+              "total": 128,
+              "accuracy": 1.0,
+              "per_answer": {
+                "OPE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OBG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NHE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LAA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GCF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HDK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BEP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CFP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AID": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FBH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CPL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FFO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DFC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DGB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IDG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LCI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LGM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CGO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BFL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KEH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MKJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GEA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LFA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "CDH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ADI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FAM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DMB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IJI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PNO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JKD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EKL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EJO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OMN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PKN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OPP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JIH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KGG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IIC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PPH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FCM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JLK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OCH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GDJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "OJA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IGE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IOE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EHG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBK": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BIF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DIL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HKI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BDA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EEL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HAB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FME": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NOP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NJE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AMF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ACA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDL": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FIA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PEF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ANP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "GHJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "KAD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BLP": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LOH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NGA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PGJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JMH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FDD": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MLE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HFF": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "PCA": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JBI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LPN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DPC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "NDC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BMM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "MIB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ABN": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "ODG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "FMG": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "LDI": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "EB": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "AM": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HJ": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "IO": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "DE": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "JH": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "BC": {
+                  "correct": 1,
+                  "total": 1
+                },
+                "HD": {
+                  "correct": 1,
+                  "total": 1
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            },
+            "symbol": {
+              "correct": 256,
+              "total": 256,
+              "accuracy": 1.0,
+              "per_answer": {
+                "1": {
+                  "correct": 16,
+                  "total": 16
+                },
+                "0": {
+                  "correct": 240,
+                  "total": 240
+                }
+              },
+              "failures": [],
+              "comparison_lengths": [],
+              "negative_positions": {},
+              "position_contexts": {}
+            }
+          }
+        }
+      ],
+      "seconds": 6.835
+    },
+    "boundary_baseline": {
+      "engine": 1.0,
+      "copy_symbol": 1.0,
+      "copy_sequence": 1.0,
+      "symbol": 1.0,
+      "position1": 0.8125,
+      "position2": 0.921875,
+      "position3": 0.8125,
+      "combine": 1.0,
+      "same": 0.9921875
+    }
+  },
+  "confirmation_opened": false
+}

@@ -55,7 +55,32 @@ def sample_records(records, rng, count, balanced=False):
     return [rng.choice(records) for _ in range(count)]
 
 
-def lesson_batch(lesson, previous, rng, balanced=False, replay_slots=8, replay_quota=None):
+def grouped_sample(groups, rng, count, balanced=False):
+    """Draw `count` rows as complete declared groups.
+
+    A group is a tuple of rows that must appear together in one batch. The
+    routing lesson uses groups that hold two conflicting labels for the same
+    operand pair, so the student cannot satisfy one member by memorising the
+    operand content and has to route on the operation prefix.
+    """
+    if not groups:
+        raise ValueError('grouped sampling needs declared groups')
+    size = len(groups[0])
+    if any(len(group) != size for group in groups):
+        raise ValueError('declared groups must have equal size')
+    if count % size:
+        raise ValueError('grouped draw needs a whole number of groups')
+    picked = []
+    for _ in range(count // size):
+        group = rng.choice(groups)
+        if balanced and {row.answer for row in group} != {'0', '1'}:
+            raise ValueError('balanced grouped draw needs one 0 and one 1 per group')
+        picked.extend(group)
+    return picked
+
+
+def lesson_batch(lesson, previous, rng, balanced=False, replay_slots=8, replay_quota=None,
+                 new_groups=None):
     count = replay_slots if previous else 0
     if not 0 <= count < 32 or (balanced and count % 2):
         raise ValueError('replay slots must leave new examples and an even balanced batch')
@@ -64,7 +89,10 @@ def lesson_batch(lesson, previous, rng, balanced=False, replay_slots=8, replay_q
             raise ValueError('quota must name every prior lesson exactly')
         if any(not isinstance(n, int) or n < 0 for n in replay_quota.values()) or sum(replay_quota.values()) != count:
             raise ValueError('quota must sum to replay slots')
-    records = sample_records(lesson.train, rng, 32-count, balanced)
+    if new_groups:
+        records = grouped_sample(new_groups, rng, 32 - count, balanced)
+    else:
+        records = sample_records(lesson.train, rng, 32-count, balanced)
     if replay_quota is not None:
         for p in previous:
             records += sample_records(p.train, rng, replay_quota[p.name], balanced)
@@ -81,7 +109,7 @@ def lesson_batch(lesson, previous, rng, balanced=False, replay_slots=8, replay_q
 
 
 def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balanced_answers=False,
-               replay_slots=8, replay_quota=None):
+               replay_slots=8, replay_quota=None, new_groups=None, check_interval=100):
     """Train on current and declared prior practice; never access any exam split."""
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
     rng = random.Random(seed)
@@ -99,7 +127,7 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
     started = time.monotonic()
     for step in range(1, max_steps + 1):
         records, replay_count = lesson_batch(lesson, previous, rng, balanced_answers,
-                                             replay_slots, replay_quota)
+                                             replay_slots, replay_quota, new_groups)
         x, y = response_batch(records, model.cfg.context_size)
         model.train()
         _, loss = model(x, y)
@@ -112,7 +140,7 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
         tokens += int((y != -100).sum())
         new_examples += 32 - replay_count
         replay_examples += replay_count
-        if step == 1 or step % 100 == 0 or step == max_steps:
+        if step == 1 or step % check_interval == 0 or step == max_steps:
             current = score_operations(model, lesson.validation)
             prior = {p.name: score_operations(model, p.validation) for p in previous}
             was_training = model.training

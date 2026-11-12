@@ -303,3 +303,49 @@ def positional_contrasts(records, position, seed=137):
     if any(scaffold_answer(r.prompt) != r.answer for r in result):
         raise ValueError('position contrast label mismatch')
     return tuple(result)
+
+
+def operation_pair(prompt):
+    """Operand pair of a comparison prompt (SAME or POS1/POS2/POS3)."""
+    op, left, right = prompt[:-1].split()
+    if op not in ('SAME', 'POS1', 'POS2', 'POS3'):
+        raise ValueError('not a comparison prompt')
+    return (left, right)
+
+
+def routing_rows(same_rows, position_rows):
+    """Twin groups of operand pairs that two operations label differently.
+
+    For one operand pair, SAME asks "are the two strings identical?" and POSk
+    asks "does position k match?". When the strings differ outside position k
+    the two operations disagree: SAME says 0 and POSk says 1. The verified
+    parent fails exactly this case, so each group carries BOTH labels for one
+    operand pair and a batch can present the conflict side by side. The
+    student then has to route on the operation prefix instead of on the
+    operand content.
+
+    Returns (rows, groups): every row of every group, and the groups as
+    tuples of rows in a deterministic order.
+    """
+    same_by_pair = {}
+    for row in same_rows:
+        pair = operation_pair(row.prompt)
+        if pair in same_by_pair:
+            raise ValueError('duplicate operand pair in the SAME rows')
+        same_by_pair[pair] = row
+    groups = []
+    members = {}
+    for row in position_rows:
+        partner = same_by_pair.get(operation_pair(row.prompt))
+        if partner is None or partner.answer == row.answer:
+            continue
+        groups.append((partner, row))
+        members[partner.prompt] = partner
+        members[row.prompt] = row
+    if not groups:
+        raise ValueError('no conflicting operand pair found')
+    for group in groups:
+        if len({row.answer for row in group}) != 2:
+            raise ValueError('a routing group must carry both labels')
+    rows = tuple(members[prompt] for prompt in sorted(members))
+    return rows, tuple(groups)

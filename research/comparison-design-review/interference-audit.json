@@ -1,0 +1,133 @@
+{
+ "baseline_contexts": {
+  "position1": {
+   "identical_positive": "16/16",
+   "off_target_positive": "5/16",
+   "target_only_negative": "16/16",
+   "target_with_other_negative": "15/16"
+  },
+  "position2": {
+   "identical_positive": "16/16",
+   "off_target_positive": "11/16",
+   "target_only_negative": "16/16",
+   "target_with_other_negative": "16/16"
+  },
+  "position3": {
+   "identical_positive": "16/16",
+   "off_target_positive": "4/16",
+   "target_only_negative": "16/16",
+   "target_with_other_negative": "16/16"
+  },
+  "same": {
+   "3:all": "16/16",
+   "3:first": "15/16",
+   "3:last": "16/16",
+   "3:middle": "16/16"
+  }
+ },
+ "conflict_examples": [
+  {
+   "pair": [
+    "FDB",
+    "FDE"
+   ],
+   "pos": "1",
+   "same": "0",
+   "split": "train",
+   "structure": "last"
+  },
+  {
+   "pair": [
+    "FPA",
+    "FMA"
+   ],
+   "pos": "1",
+   "same": "0",
+   "split": "train",
+   "structure": "middle"
+  },
+  {
+   "pair": [
+    "HAE",
+    "HAD"
+   ],
+   "pos": "1",
+   "same": "0",
+   "split": "train",
+   "structure": "last"
+  },
+  {
+   "pair": [
+    "OKM",
+    "OPM"
+   ],
+   "pos": "1",
+   "same": "0",
+   "split": "train",
+   "structure": "middle"
+  },
+  {
+   "pair": [
+    "PPG",
+    "PPO"
+   ],
+   "pos": "1",
+   "same": "0",
+   "split": "train",
+   "structure": "last"
+  }
+ ],
+ "conflict_pairs_by_lesson": {
+  "position1": 32,
+  "position2": 32,
+  "position3": 32
+ },
+ "conflict_split_breakdown": {
+  "position1": {
+   "train": 32,
+   "validation": 0
+  },
+  "position2": {
+   "train": 32,
+   "validation": 0
+  },
+  "position3": {
+   "train": 32,
+   "validation": 0
+  }
+ },
+ "operand_leaks_train_into_validation": {},
+ "pair_leaks_train_into_validation": {},
+ "validation_rows_that_are_conflict_pairs": {
+  "position1": {
+   "conflict": [
+    16,
+    16
+   ],
+   "no_conflict": [
+    0,
+    48
+   ]
+  },
+  "position2": {
+   "conflict": [
+    16,
+    16
+   ],
+   "no_conflict": [
+    0,
+    48
+   ]
+  },
+  "position3": {
+   "conflict": [
+    16,
+    16
+   ],
+   "no_conflict": [
+    0,
+    48
+   ]
+  }
+ }
+}

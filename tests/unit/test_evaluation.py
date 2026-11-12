@@ -167,3 +167,50 @@ def test_position_selection_requires_off_target_and_distractor_contexts():
     from mentra.evaluation.operations import require_coverage
     with pytest.raises(ValueError,match='coverage'):
         require_coverage('position1',score)
+
+
+def test_readiness_verdict_separates_failed_memorised_and_learned_runs():
+    from mentra.evaluation.readiness import readiness_verdict
+    good={'accuracy':1.0,'total':10,'terminated':10,'termination_rate':1.0}
+    wrong={'accuracy':0.0,'total':10,'terminated':10,'termination_rate':1.0}
+    training={'steps_executed':100,'changed_parameter_tensors':28,
+              'first_answer_loss':5.5,'final_answer_loss':0.01}
+    learned=readiness_verdict(training=training,teaching=good,teaching_oracle=good,
+                               exam=good,baseline_accuracy=.1)
+    assert learned['state']=='learned_mapping'
+    assert learned['reasons']==[]
+    memorised=readiness_verdict(training=training,teaching=good,teaching_oracle=good,
+                                 exam=wrong,baseline_accuracy=.1)
+    assert memorised['state']=='memorized_only'
+    assert 'held_out_exam_failed' in memorised['reasons']
+    failed=readiness_verdict(training={'steps_executed':0,'changed_parameter_tensors':0,
+                                        'first_answer_loss':None,'final_answer_loss':None},
+                              teaching=wrong,teaching_oracle=wrong,exam=wrong,baseline_accuracy=.1)
+    assert failed['state']=='failed_training'
+    assert 'no_parameter_change' in failed['reasons']
+
+
+def test_readiness_verdict_fails_closed_when_termination_or_control_is_missing():
+    from mentra.evaluation.readiness import readiness_verdict
+    training={'steps_executed':100,'changed_parameter_tensors':28,
+              'first_answer_loss':5.5,'final_answer_loss':0.01}
+    unterminated={'accuracy':1.0,'total':10}
+    partial=readiness_verdict(training=training,teaching=unterminated,
+                               teaching_oracle=unterminated,exam=unterminated,
+                               baseline_accuracy=.1)
+    assert partial['state']=='failed_training'
+    assert 'answers_not_terminated' in partial['reasons']
+    scored={'accuracy':1.0,'total':10,'terminated':10,'termination_rate':1.0}
+    constant=readiness_verdict(training=training,teaching=scored,teaching_oracle=scored,
+                                exam=scored,baseline_accuracy=1.0)
+    assert constant['state']=='memorized_only'
+    assert 'constant_label_control_not_beaten' in constant['reasons']
+
+
+def test_constant_label_control_is_the_best_single_answer():
+    from mentra.data.foundations import Row
+    from mentra.evaluation.readiness import constant_label_accuracy
+    rows=(Row('NEXT A=','B'),Row('NEXT C=','B'),Row('NEXT D=','E'))
+    assert constant_label_accuracy(rows)==pytest.approx(2/3)
+    with pytest.raises(ValueError,match='no readiness records'):
+        constant_label_accuracy(())

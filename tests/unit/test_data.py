@@ -57,8 +57,7 @@ def test_reject_identical_question_across_splits(tmp_path: Path):
                  encoding="utf-8")
     train = load_exercises(a, lesson_id="K0", split="train")
     val = load_exercises(b, lesson_id="K0", split="validation")
-    with pytest.raises(ValueError, match="leakage"):
-        reject_exercise_overlap(train, val)
+    with pytest.raises(ValueError, match="leakage"):        reject_exercise_overlap(train, val)
 def test_uppercase_and_lowercase_exercises_must_remain_distinct(tmp_path: Path):
     import json
 
@@ -205,3 +204,51 @@ def test_routing_rows_pair_the_two_operations_that_disagree():
         routing_rows((Row('SAME ABC ABC=','1'),),(Row('POS1 ABC ABC=','1'),))
     with pytest.raises(ValueError,match='duplicate operand'):
         routing_rows((Row('SAME ABC ABD=','0'),Row('SAME ABC ABD=','1')),())
+
+
+def test_readiness_oracle_is_deterministic_and_rejects_unknown_operands():
+    from mentra.data.readiness import readiness_oracle,readiness_prompt
+    assert readiness_oracle('NEXT A=')=='B'
+    assert readiness_oracle('NEXT AB=')=='BC'
+    assert readiness_oracle('NEXT P=')=='A'
+    assert readiness_oracle('NEXT PA=')=='AB'
+    assert readiness_prompt('AB')=='NEXT AB='
+    with pytest.raises(ValueError,match='operand length'):
+        readiness_oracle('NEXT ABC=')
+    with pytest.raises(ValueError,match='unknown readiness symbol'):
+        readiness_oracle('NEXT Z=')
+    with pytest.raises(ValueError,match='invalid readiness prompt'):
+        readiness_oracle('NEXT AB')
+
+
+def test_readiness_lesson_splits_are_disjoint_verified_and_cover_every_symbol():
+    from mentra.data.readiness import ALPHABET,make_readiness_lesson,readiness_oracle,validate_readiness_lesson
+    lesson=make_readiness_lesson()
+    audit=validate_readiness_lesson(lesson)
+    prompts=[{row.prompt for row in split} for split in (lesson.train,lesson.validation,lesson.exam)]
+    assert not prompts[0]&prompts[1] and not prompts[0]&prompts[2] and not prompts[1]&prompts[2]
+    for split in (lesson.train,lesson.validation,lesson.exam):
+        assert all(readiness_oracle(row.prompt)==row.answer for row in split)
+    words=[row.prompt[len('NEXT '):-1] for row in lesson.train]
+    for position in (0,1):
+        assert set(ALPHABET)<={word[position] for word in words if len(word)>position}
+    assert audit['symbols_per_position']=={'0':16,'1':16}
+    assert (audit['train'],audit['validation'],audit['exam'])==(80,32,64)
+
+
+def test_readiness_lesson_is_deterministic_and_rejects_split_leakage():
+    from mentra.data.foundations import Lesson,digest
+    from mentra.data.readiness import make_readiness_lesson,validate_readiness_lesson
+    first=make_readiness_lesson()
+    second=make_readiness_lesson(seed=1701)
+    assert digest(first.train)==digest(second.train)
+    assert [row.prompt for row in first.exam]==[row.prompt for row in second.exam]
+    assert digest(first.exam)!=digest(make_readiness_lesson(seed=99).exam)
+    leaked=Lesson(first.name,first.train,first.train,first.exam,'leaked')
+    with pytest.raises(ValueError,match='overlap'):
+        validate_readiness_lesson(leaked)
+    from mentra.data.foundations import Row
+    broken=(Row(first.exam[0].prompt,'Z'),)+first.exam[1:]
+    mislabelled=Lesson(first.name,first.train,first.validation,broken,'wrong')
+    with pytest.raises(ValueError,match='answer key'):
+        validate_readiness_lesson(mislabelled)

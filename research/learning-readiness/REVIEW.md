@@ -1,0 +1,129 @@
+# Learning-readiness - learning report
+
+Date: 2026-11-12. Base: `main` @ `d6e3e06`. Branch: `research/learning-readiness`.
+Contract: [`agents/tasks/READINESS.md`](../../agents/tasks/READINESS.md).
+Runner: [`run.py`](run.py). Evidence: [`results.json`](results.json),
+[`reproduction.json`](reproduction.json), [`protocol.json`](protocol.json),
+[`environment.txt`](environment.txt).
+
+## The question, in plain terms
+
+Before more relationship teaching (`SAME`, `POS1..3`, the routing lesson), we
+need to know whether the *harness itself* works. Four relationship protocols have
+now produced optimistic pass rates whose failures are hard to read from the
+logs. So the readiness question is deliberately small:
+
+> Can the native student learn one small input-dependent mapping, answer it with
+> correctly terminated answers, and can we tell a successful lesson apart from a
+> run where nothing was learned?
+
+## What was built
+
+One bounded diagnostic, not a curriculum lesson and not part of the relation
+curriculum:
+
+- **Task.** `NEXT <operand>=` answers the per-symbol successor of the operand
+  over the 16-symbol alphabet `A..P` (`P` wraps to `A`). The answer comes from
+  one deterministic oracle, so a reviewer can recompute every label by hand.
+- **Data.** Teaching 80 operands (16 single symbols, 32 structured pairs that
+  demonstrate every symbol in every position including the wrap, 32 further
+  pairs), public validation 32 unseen pairs, held-out examination 64 unseen
+  pairs. The splits are disjoint by construction and re-checked at build time;
+  every symbol appears in every position of the teaching set, so the
+  examination never asks for a rule that was not demonstrated.
+- **Student.** The original architecture, unchanged: 2 layers, d_model 64, 4
+  heads, context 32, fresh initialization per arm, seed 42, CPU only, 2 threads,
+  deterministic algorithms, AdamW lr 0.001, batch 32, 400 steps, public
+  validation checked every 50 steps.
+- **Selection.** Checkpoint selection uses the public validation split only.
+  The examination is opened once per arm, after training, and never influences
+  selection or any threshold.
+
+## Results
+
+| arm | what it injects | teaching reproduction | held-out examination | terminated answers | verdict |
+|---|---|---|---|---|---|
+| `trained` | nothing | 80/80 | **64/64** | 64/64 | `learned_mapping` |
+| `untrained` | no optimizer step | 0/80 | 0/64 | 0/64 | `failed_training` |
+| `no_update` | gradients computed, step never applied | 0/80 | 0/64 | 0/64 | `failed_training` |
+| `shuffled_labels` | taught answers permuted | 80/80 (as taught) | 0/64 | 64/64 | `memorized_only` |
+| `limited_teaching` | only 4 operands taught | 4/4 | 0/64 | 64/64 | `memorized_only` |
+
+Measured detail of the `trained` arm: answer loss 5.550 -> 0.006, 28 of 28
+parameter tensors changed, 35,966 answer tokens, 400 optimizer steps, 4.5 CPU
+seconds. The best constant-label answer scores 0.0156 on the same examination,
+so the student is answering from its input, not from a constant.
+
+The three states are what make the experiment useful:
+
+- `learned_mapping` - the taught examples are reproduced **and** the unseen
+  examination passes with terminated answers.
+- `memorized_only` - the taught examples are reproduced (the student really
+  did memorise them) but the unseen examination fails. The `shuffled_labels`
+  arm reproduces the *wrong* answers with 100% accuracy, which is why the
+  verdict also reports `taught_answers_disagree_with_oracle`.
+- `failed_training` - the weights did not change, the loss did not fall, or
+  the taught examples were not reproduced at all. The `no_update` arm is the
+  decisive one: it ran the full 400 steps with a live optimizer and still
+  ends with the *same* weight fingerprint as the untrained student
+  (`8387ad246f25a232`), and the harness says `failed_training`.
+
+A harness that cannot report the last row cannot be trusted to report the
+first.
+
+## Reproducibility
+
+The whole protocol was run twice into different output folders
+(`output/learning-readiness`, `output/learning-readiness-repeat`). The two
+runs produced identical source, data and option hashes, identical verdicts,
+identical final weight fingerprints and identical candidate file digests for
+all five arms ([`reproduction.json`](reproduction.json)). A repeated
+examination is a reproducibility check, not new independent evidence.
+
+## Honest limits
+
+- This is an **engineering diagnostic on one tiny mapping**. It is not
+  curriculum mastery, not K0/K1/K2 credit and not an Academy graduation. The
+  student learned a per-symbol successor over 16 known symbols; nothing here
+  shows understanding of meaning, relations, language or reasoning.
+- The mapping is easy for this architecture. That is deliberate - the point is
+  to validate the harness, not to set a difficulty record. A failing readiness
+  run would have meant a harness problem, not an impossible task.
+- The examination is generated by the same deterministic oracle as the
+  teaching data and was **not externally sealed or independently authored**. It
+  is a held-out split, not a protected final test.
+- One student, one seed, one configuration per arm. There is no multi-seed
+  variance estimate and no matched scratch-control comparison here; the
+  `untrained` and `no_update` arms are the controls for *failure detection*,
+  not for efficiency.
+- The control arms use a deliberately small model budget where useful, but the
+  headline numbers come from one configuration only.
+
+## Cost
+
+- 5 arms, 1,600 optimizer steps, 139,756 answer tokens, ~17 CPU seconds in
+  total, 0 GPU seconds, no network, no paid service, no credentials.
+- Checkpoints are written outside Git under `output/learning-readiness/`; no
+  weights, no `.pt` files and no private data are committed.
+
+## What this enables for the relationship curriculum
+
+The relationship lessons can now be judged with the same instrument: a run is
+`learned_mapping`, `memorized_only` or `failed_training`, with the reason
+codes attached, instead of a single accuracy number. The routing failures in
+the earlier protocols can be re-read with this lens: "memorised the taught
+pairs" and "the loss never fell" are now distinguishable states.
+
+What it does **not** do is certify the relation lesson. If the relation
+protocols keep failing, the honest reading may be that memorisation is the
+ceiling of this student at this scale, and that the next step is a documented
+design review rather than another parameter search.
+
+## Preserved and reproducible
+
+- `run.py` - the runner (build, five arms, verdict, evidence).
+- `results.json` - per-arm scores, verdicts, digests, losses and costs.
+- `reproduction.json` - the identical-protocol reproduction check.
+- `protocol.json` - seeds, options, data audit and source hashes.
+- `train.jsonl`, `validation.jsonl`, `exam.jsonl` - the exact data splits used.
+- `environment.txt` - interpreter, library versions, seeds, digests, commands.

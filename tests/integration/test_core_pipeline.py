@@ -131,5 +131,50 @@ class TrainAndResumeTests(unittest.TestCase):
         self.assertEqual(main(['doctor']), 0)
 
 
+class ReadinessLearningTests(unittest.TestCase):
+    """The native student must learn one mapping, and failure must stay visible."""
+
+    def setUp(self):
+        torch.set_num_threads(2)
+        torch.use_deterministic_algorithms(True)
+        self.addCleanup(torch.use_deterministic_algorithms, False)
+
+    def _verdict(self, run, lesson):
+        from mentra.evaluation.operations import score_operations
+        from mentra.evaluation.readiness import constant_label_accuracy, readiness_verdict
+        return score_operations, readiness_verdict(
+            training=run.training,
+            teaching=score_operations(run.model, run.taught),
+            teaching_oracle=score_operations(run.model, run.taught),
+            exam=score_operations(run.model, lesson.exam),
+            baseline_accuracy=constant_label_accuracy(lesson.exam))
+
+    def test_native_student_learns_a_small_input_dependent_mapping(self):
+        from mentra.data.readiness import make_readiness_lesson
+        from mentra.evaluation.operations import score_operations
+        from mentra.training.readiness import ReadinessOptions, train_readiness
+        lesson = make_readiness_lesson()
+        run = train_readiness(lesson, ReadinessOptions(seed=42, max_steps=300, batch_size=32,
+                                                       check_interval=50))
+        exam = score_operations(run.model, lesson.exam)
+        _, verdict = self._verdict(run, lesson)
+        self.assertEqual(verdict['state'], 'learned_mapping')
+        self.assertGreaterEqual(exam['accuracy'], .95)
+        self.assertEqual(exam['termination_rate'], 1.0)
+        self.assertGreater(run.training['changed_parameter_tensors'], 0)
+        self.assertLess(run.training['final_answer_loss'],
+                        run.training['first_answer_loss'] - 1.0)
+
+    def test_injected_training_failure_is_reported_as_failure(self):
+        from mentra.data.readiness import make_readiness_lesson
+        from mentra.training.readiness import ReadinessOptions, train_readiness
+        lesson = make_readiness_lesson()
+        run = train_readiness(lesson, ReadinessOptions(seed=42, max_steps=50, batch_size=32,
+                                                       check_interval=50, mode='no_update'))
+        _, verdict = self._verdict(run, lesson)
+        self.assertEqual(verdict['state'], 'failed_training')
+        self.assertIn('no_parameter_change', verdict['reasons'])
+
+
 if __name__ == '__main__':
     unittest.main()

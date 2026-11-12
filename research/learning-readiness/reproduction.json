@@ -1,0 +1,77 @@
+{
+  "comparison": "identical-protocol reproduction of the learning-readiness experiment",
+  "run_a": "output\\learning-readiness\\results.json",
+  "run_b": "output\\learning-readiness-repeat\\results.json",
+  "protocol_identical": true,
+  "arms": [
+    {
+      "arm": "trained",
+      "state_a": "learned_mapping",
+      "state_b": "learned_mapping",
+      "weights_sha256_a": "11aa896b4edd87f879c9a2fff1ca871cba1687eb9e61652c2f4dfb4c8dd00d7b",
+      "weights_sha256_b": "11aa896b4edd87f879c9a2fff1ca871cba1687eb9e61652c2f4dfb4c8dd00d7b",
+      "weights_identical": true,
+      "candidate_sha256_a": "e056ffc0d59a2a81bd34774954c5a207dc4dbe69b3ca898e409c6feed728a310",
+      "candidate_sha256_b": "e056ffc0d59a2a81bd34774954c5a207dc4dbe69b3ca898e409c6feed728a310",
+      "candidate_identical": true,
+      "exam_accuracy_a": 1.0,
+      "exam_accuracy_b": 1.0
+    },
+    {
+      "arm": "untrained",
+      "state_a": "failed_training",
+      "state_b": "failed_training",
+      "weights_sha256_a": "8387ad246f25a2328248767cebecc1347325dfa9ac76900fb3501436ed6ef509",
+      "weights_sha256_b": "8387ad246f25a2328248767cebecc1347325dfa9ac76900fb3501436ed6ef509",
+      "weights_identical": true,
+      "candidate_sha256_a": "2174654d481f934aa64c77dfc6905f35c4bbd3fef421471c945443a1f8b40eaa",
+      "candidate_sha256_b": "2174654d481f934aa64c77dfc6905f35c4bbd3fef421471c945443a1f8b40eaa",
+      "candidate_identical": true,
+      "exam_accuracy_a": 0.0,
+      "exam_accuracy_b": 0.0
+    },
+    {
+      "arm": "no_update",
+      "state_a": "failed_training",
+      "state_b": "failed_training",
+      "weights_sha256_a": "8387ad246f25a2328248767cebecc1347325dfa9ac76900fb3501436ed6ef509",
+      "weights_sha256_b": "8387ad246f25a2328248767cebecc1347325dfa9ac76900fb3501436ed6ef509",
+      "weights_identical": true,
+      "candidate_sha256_a": "3a46ce64a2230047bfa7648e30f4253c5c44781d4e2287c01df3f9907cf08041",
+      "candidate_sha256_b": "3a46ce64a2230047bfa7648e30f4253c5c44781d4e2287c01df3f9907cf08041",
+      "candidate_identical": true,
+      "exam_accuracy_a": 0.0,
+      "exam_accuracy_b": 0.0
+    },
+    {
+      "arm": "shuffled_labels",
+      "state_a": "memorized_only",
+      "state_b": "memorized_only",
+      "weights_sha256_a": "af060b2e28723d9dbb23d180319807c9fef5216b7d62d38cf466369cdb607095",
+      "weights_sha256_b": "af060b2e28723d9dbb23d180319807c9fef5216b7d62d38cf466369cdb607095",
+      "weights_identical": true,
+      "candidate_sha256_a": "e9f6d35de1860a27ed77a57b749151fb61f12af4bdca62ba4dc3727b125e8cdb",
+      "candidate_sha256_b": "e9f6d35de1860a27ed77a57b749151fb61f12af4bdca62ba4dc3727b125e8cdb",
+      "candidate_identical": true,
+      "exam_accuracy_a": 0.0,
+      "exam_accuracy_b": 0.0
+    },
+    {
+      "arm": "limited_teaching",
+      "state_a": "memorized_only",
+      "state_b": "memorized_only",
+      "weights_sha256_a": "897d0035fb3494feab23bcd8ff8c5d5b30498242d6e2936467d4bd7eda35d88a",
+      "weights_sha256_b": "897d0035fb3494feab23bcd8ff8c5d5b30498242d6e2936467d4bd7eda35d88a",
+      "weights_identical": true,
+      "candidate_sha256_a": "7e1273ffc5ae9a604ece903a04136d2edd47b93d33f179c7556cd8393c0957d1",
+      "candidate_sha256_b": "7e1273ffc5ae9a604ece903a04136d2edd47b93d33f179c7556cd8393c0957d1",
+      "candidate_identical": true,
+      "exam_accuracy_a": 0.0,
+      "exam_accuracy_b": 0.0
+    }
+  ],
+  "all_weights_identical": true,
+  "all_candidates_identical": true,
+  "all_states_identical": true,
+  "note": "a repeated exam is a reproducibility check, not additional independent evidence"
+}

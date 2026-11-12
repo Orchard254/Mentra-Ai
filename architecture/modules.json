@@ -9,7 +9,8 @@
       "test_module": "tests/unit/test_data.py",
       "allowed_initial_py": [
         "corpus.py",
-        "foundations.py"
+        "foundations.py",
+        "readiness.py"
       ]
     },
     "tokenization": {
@@ -38,7 +39,8 @@
       "allowed_initial_py": [
         "trainer.py",
         "lessons.py",
-        "scaffolds.py"
+        "scaffolds.py",
+        "readiness.py"
       ]
     },
     "evaluation": {
@@ -48,7 +50,8 @@
       "test_module": "tests/unit/test_evaluation.py",
       "allowed_initial_py": [
         "metrics.py",
-        "operations.py"
+        "operations.py",
+        "readiness.py"
       ]
     },
     "curriculum": {

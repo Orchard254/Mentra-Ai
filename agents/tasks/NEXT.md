@@ -14,6 +14,8 @@
 
 - **MENTRA-001:** clean professional native model package, checkpointed training and exact same-protocol CPU resume, independent inference, CLI, tests, agent rules and fixed historical research snapshot. Source is merged into `main` as [PR #38](https://github.com/Orchard254/Mentra-Ai/pull/38). This is engineering readiness, not useful general-purpose intelligence.
 
+- **Learning-readiness probe (development diagnostic, no Academy credit):** the native student learns one small oracle-verified input-dependent mapping on unseen operands (held-out examination 64/64, terminated answers 64/64, constant-label control 0.0156), and the harness separates three states - `learned_mapping`, `memorized_only` and `failed_training` - with an injected no-update run proving the failure path is reported. Contract [`agents/tasks/READINESS.md`](READINESS.md), report [`research/learning-readiness/REVIEW.md`](../research/learning-readiness/REVIEW.md). This validates the instrument used to read the relationship protocols; it certifies no curriculum skill.
+
 ## Priority 1 — real AI-agent execution
 
 [**MENTRA-004 / Issue #41**](https://github.com/Orchard254/Mentra-Ai/issues/41): connect an authorized issue → code → tests → review → PR pipeline. Demonstrate an actual autonomous coding change with audit/rollback. **Do not assume that adding AGENTS.md runs agents automatically.** User actions: only external authorization or spending approvals.

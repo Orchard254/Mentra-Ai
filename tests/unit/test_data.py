@@ -11,3 +11,51 @@ def test_detect_cross_split_exact_text_leakage(tmp_path: Path):
     val.write_text("a long shared line of learning.\nIndependent validation content.\n", encoding="utf-8")
     with pytest.raises(ValueError, match="leakage"):
         load_corpus(train, val, 8)
+from mentra.data.corpus import load_exercises, reject_exercise_overlap
+
+
+def test_k0_exercise_files_have_verified_public_splits():
+    root = Path(__file__).resolve().parents[2] / "datasets" / "academy" / "k0"
+    train = load_exercises(root / "teaching_examples.jsonl", lesson_id="K0", split="train")
+    diagnostic = load_exercises(root / "diagnostic_examples.jsonl", lesson_id="K0", split="diagnostic")
+    val = load_exercises(root / "validation_examples.jsonl", lesson_id="K0", split="validation")
+    assert (len(train), len(diagnostic), len(val)) == (255, 120, 120)
+    assert len({x.id for x in train + diagnostic + val}) == 495
+    assert len({x.prompt.lower() for x in train + diagnostic + val}) == 495
+    assert len({x.skill_family for x in train}) == 6
+    reject_exercise_overlap(train, val)
+    reject_exercise_overlap(train, diagnostic)
+
+
+def test_academy_loader_rejects_tampered_split_and_duplicate(tmp_path: Path):
+    import json
+
+    record = dict(id="K0-1", lesson_id="K0", skill_family="case_conversion",
+                  split="train", phase="worked", prompt="Make B lowercase.",
+                  expected_answer="b", teaching_hint="Same letter.", source="project_generated_original")
+    path = tmp_path / "exercises.jsonl"
+    path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="wrong lesson or split"):
+        load_exercises(path, lesson_id="K0", split="validation")
+    path.write_text((json.dumps(record) + "\n") * 2, encoding="utf-8")
+    with pytest.raises(ValueError, match="duplicate"):
+        load_exercises(path, lesson_id="K0", split="train")
+    path.write_text(json.dumps({**record, "expected_answer": "B\nb"}) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="multiline"):
+        load_exercises(path, lesson_id="K0", split="train")
+
+
+def test_reject_identical_question_across_splits(tmp_path: Path):
+    import json
+
+    record = dict(id="K0-1", lesson_id="K0", skill_family="case_conversion",
+                  split="train", phase="worked", prompt="Make B lowercase.",
+                  expected_answer="b", teaching_hint=None, source="project_generated_original")
+    a, b = tmp_path / "train.jsonl", tmp_path / "val.jsonl"
+    a.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    b.write_text(json.dumps({**record, "id": "K0-2", "split": "validation", "phase": "validation"}) + "\n",
+                 encoding="utf-8")
+    train = load_exercises(a, lesson_id="K0", split="train")
+    val = load_exercises(b, lesson_id="K0", split="validation")
+    with pytest.raises(ValueError, match="leakage"):
+        reject_exercise_overlap(train, val)

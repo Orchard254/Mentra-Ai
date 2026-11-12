@@ -184,3 +184,68 @@ def test_native_fit_selects_robust_subgroup_checkpoint(monkeypatch,tmp_path):
     assert result['changed_parameter_tensors']>0
     assert result['history'][0]['selection_key'][0]==.5
     assert result['history'][1]['selection_key'][0]==.98
+
+
+def test_grouped_batch_keeps_conflicting_labels_of_one_pair_together():
+    import random
+    from types import SimpleNamespace
+    from mentra.data.foundations import Row
+    from mentra.training.lessons import grouped_sample,lesson_batch
+    def lesson(name):
+        return SimpleNamespace(name=name,train=(Row(name+' yes=','1'),Row(name+' no=','0')))
+    groups=((Row('SAME ABC ABD=','0'),Row('POS1 ABC ABD=','1')),
+            (Row('SAME XYZ XYW=','0'),Row('POS2 XYZ XYW=','1')))
+    picked=grouped_sample(groups,random.Random(7),8)
+    assert len(picked)==8
+    for index in range(0,8,2):
+        pair=picked[index:index+2]
+        assert {row.answer for row in pair}=={'0','1'}
+        assert pair[0].prompt.split()[1]==pair[1].prompt.split()[1]
+    with pytest.raises(ValueError,match='whole number'):
+        grouped_sample(groups,random.Random(7),3)
+    with pytest.raises(ValueError,match='equal size'):
+        grouped_sample((groups[0],groups[0]+(Row('SAME QQQ QQT=','0'),)),random.Random(7),4)
+    with pytest.raises(ValueError,match='one 0 and one 1'):
+        grouped_sample(((Row('SAME ABC ABD=','0'),Row('SAME ABC ABD=','0')),),random.Random(7),2,True)
+    current=lesson('routing')
+    old=[lesson('symbol')]
+    rows,count=lesson_batch(current,old,random.Random(3),True,16,{'symbol':16},groups)
+    assert len(rows)==32 and count==16
+    drawn=[row for row in rows if row.prompt in {r.prompt for group in groups for r in group}]
+    assert len(drawn)==16
+    from collections import Counter
+    counts=Counter(row.prompt for row in drawn)
+    for group in groups:
+        left,right=group
+        assert counts[left.prompt]==counts[right.prompt]>0
+
+
+def test_native_fit_with_grouped_routing_updates_native_weights(tmp_path):
+    from types import SimpleNamespace
+    from mentra.training import lessons
+    from mentra.modeling.transformer import MentraLM,ModelConfig
+    from mentra.data.foundations import Row
+    torch.set_num_threads(1)
+    model=MentraLM(ModelConfig(context_size=32,d_model=16,n_layers=1,n_heads=2))
+    rows=(Row('SAME ABC ABD=','0'),Row('POS1 ABC ABD=','1'))
+    lesson=SimpleNamespace(name='routing',train=rows,validation=rows)
+    groups=((rows[0],rows[1]),)
+    _,result,_=lessons.fit_lesson(model,lesson,[],max_steps=2,seed=5,
+                                   progress_path=tmp_path/'progress.json',new_groups=groups)
+    assert result['changed_parameter_tensors']>0
+    assert result['new_example_presentations']==64
+
+
+def test_check_interval_controls_how_often_a_checkpoint_is_scored(tmp_path):
+    from types import SimpleNamespace
+    from mentra.training import lessons
+    from mentra.modeling.transformer import MentraLM,ModelConfig
+    from mentra.data.foundations import Row
+    torch.set_num_threads(1)
+    model=MentraLM(ModelConfig(context_size=32,d_model=16,n_layers=1,n_heads=2))
+    rows=(Row('SAME ABC ABD=','0'),Row('POS1 ABC ABD=','1'))
+    lesson=SimpleNamespace(name='routing',train=rows,validation=rows)
+    _,result,_=lessons.fit_lesson(model,lesson,[],max_steps=6,seed=5,
+                                   progress_path=tmp_path/'progress.json',
+                                   new_groups=((rows[0],rows[1]),),check_interval=2)
+    assert [item['step'] for item in result['history']]==[1,2,4,6]

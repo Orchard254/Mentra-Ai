@@ -1,0 +1,187 @@
+{
+ "baseline_position1_contexts": {
+  "identical_positive": {
+   "correct": 16,
+   "total": 16
+  },
+  "off_target_positive": {
+   "correct": 5,
+   "total": 16
+  },
+  "target_only_negative": {
+   "correct": 16,
+   "total": 16
+  },
+  "target_with_other_negative": {
+   "correct": 15,
+   "total": 16
+  }
+ },
+ "baseline_position2_contexts": {
+  "identical_positive": {
+   "correct": 16,
+   "total": 16
+  },
+  "off_target_positive": {
+   "correct": 11,
+   "total": 16
+  },
+  "target_only_negative": {
+   "correct": 16,
+   "total": 16
+  },
+  "target_with_other_negative": {
+   "correct": 16,
+   "total": 16
+  }
+ },
+ "baseline_position3_contexts": {
+  "identical_positive": {
+   "correct": 16,
+   "total": 16
+  },
+  "off_target_positive": {
+   "correct": 4,
+   "total": 16
+  },
+  "target_only_negative": {
+   "correct": 16,
+   "total": 16
+  },
+  "target_with_other_negative": {
+   "correct": 16,
+   "total": 16
+  }
+ },
+ "baseline_same_accuracy": 0.9921875,
+ "baseline_same_cohorts": {
+  "3:all": {
+   "correct": 16,
+   "total": 16
+  },
+  "3:first": {
+   "correct": 15,
+   "total": 16
+  },
+  "3:last": {
+   "correct": 16,
+   "total": 16
+  },
+  "3:middle": {
+   "correct": 16,
+   "total": 16
+  }
+ },
+ "baseline_same_per_answer": {
+  "0": {
+   "correct": 63,
+   "total": 64
+  },
+  "1": {
+   "correct": 64,
+   "total": 64
+  }
+ },
+ "conflict_examples": [
+  {
+   "lesson": "position1",
+   "pair": [
+    "FDB",
+    "FDE"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "last"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "FPA",
+    "FMA"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "middle"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "HAE",
+    "HAD"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "last"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "OKM",
+    "OPM"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "middle"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "PPG",
+    "PPO"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "last"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "DFM",
+    "DKM"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "middle"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "LLK",
+    "LMK"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "middle"
+  },
+  {
+   "lesson": "position1",
+   "pair": [
+    "BCK",
+    "BCP"
+   ],
+   "pos_answer": "1",
+   "same_answer": "0",
+   "same_structure": "last"
+  }
+ ],
+ "pairs_shared_with_same_train": 384,
+ "pairs_with_opposite_labels": 96,
+ "pos_answers_1_where_target_matches_but_strings_differ": {
+  "position1": 48,
+  "position2": 48,
+  "position3": 48
+ },
+ "same_negative_by_structure": {
+  "all": 32,
+  "first": 32,
+  "identical": 0,
+  "last": 32,
+  "middle": 32
+ },
+ "same_train_pairs": 256,
+ "shared_by_lesson": {
+  "position1": 128,
+  "position2": 128,
+  "position3": 128
+ }
+}

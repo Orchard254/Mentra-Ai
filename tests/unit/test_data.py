@@ -182,3 +182,26 @@ def test_position_contrasts_defeat_whole_string_equality_shortcut():
                 off_position_positive+=r.answer=='1' and a!=b
             assert shortcut_correct/len(contrast)==.75
             assert off_position_positive==len(contrast)//4
+
+
+def test_routing_rows_pair_the_two_operations_that_disagree():
+    from mentra.data.foundations import Row,routing_rows
+    same=(Row('SAME ABC ABD=','0'),Row('SAME ABC ABC=','1'))
+    position=(Row('POS1 ABC ABD=','1'),Row('POS2 ABC ABD=','1'),Row('POS3 ABC ABD=','0'))
+    rows,groups=routing_rows(same,position)
+    # POS3 agrees with SAME on this pair, so only two groups conflict.
+    assert len(groups)==2
+    assert all(len(group)==2 for group in groups)
+    assert all({row.answer for row in group}=={'0','1'} for group in groups)
+    for group in groups:
+        same_row=[row for row in group if row.prompt.startswith('SAME ')][0]
+        pos_row=[row for row in group if not row.prompt.startswith('SAME ')][0]
+        left,right=same_row.prompt[:-1].split()[1:]
+        assert same_row.answer=='0' and pos_row.answer=='1'
+        assert left==pos_row.prompt[:-1].split()[1]
+    assert rows==tuple(sorted(rows,key=lambda row:row.prompt))
+    assert {row.prompt for row in rows}=={row.prompt for group in groups for row in group}
+    with pytest.raises(ValueError,match='no conflicting'):
+        routing_rows((Row('SAME ABC ABC=','1'),),(Row('POS1 ABC ABC=','1'),))
+    with pytest.raises(ValueError,match='duplicate operand'):
+        routing_rows((Row('SAME ABC ABD=','0'),Row('SAME ABC ABD=','1')),())

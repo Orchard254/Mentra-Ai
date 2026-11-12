@@ -85,27 +85,36 @@ def score_operations(model, records, max_bytes=5):
             'negative_positions': dict(negative_positions), 'position_contexts': dict(position_contexts)}
 
 
-BINARY_SKILLS = {'same', 'symbol', 'position1', 'position2', 'position3', 'combine'}
+BINARY_SKILLS = {'same', 'symbol', 'position1', 'position2', 'position3', 'combine', 'routing'}
 
 
-def required_accuracies(name, score):
-    """Return observed requirements; missing required coverage scores zero."""
-    values = [score['accuracy']]
+def required_metric_values(name, score):
+    """Named required metrics for a skill: accuracy, class, context, cohort.
+
+    The names are stable so a retention boundary can be compared metric by
+    metric instead of as one accuracy scalar.
+    """
+    values = {'accuracy': score['accuracy']}
     if name in BINARY_SKILLS:
         for label in ('0', '1'):
             counts = score.get('per_answer', {}).get(label, {})
-            values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+            values[f'class:{label}'] = counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.
     if name in {'position1', 'position2', 'position3'}:
         for category in ('identical_positive', 'off_target_positive',
                          'target_only_negative', 'target_with_other_negative'):
             counts = score.get('position_contexts', {}).get(category, {})
-            values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+            values[f'context:{category}'] = counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.
     if name == 'same':
         for length in score.get('comparison_lengths', []):
             categories = ('first', 'last', 'all') if length == 2 else ('first', 'middle', 'last', 'all')
             for category in categories:
                 counts = score.get('negative_positions', {}).get(f'{length}:{category}', {})
-                values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+                values[f'cohort:{length}:{category}'] = counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.
+    return values
+
+
+def required_accuracies(name, score):
+    values = list(required_metric_values(name, score).values())
     return values
 
 

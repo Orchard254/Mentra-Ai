@@ -99,6 +99,24 @@ def test_scaffold_binary_gate_rejects_hidden_minority_class_failure():
         assert not qualifies(stage,score)
 
 
+def test_named_required_metrics_expose_every_gate_component():
+    from mentra.evaluation.operations import required_accuracies,required_metric_values
+    score={'accuracy':.96,'per_answer':{'1':{'correct':9,'total':10},'0':{'correct':87,'total':90}},
+           'comparison_lengths':[3],'negative_positions':{
+               '3:'+name:{'correct':95,'total':100}
+               for name in ('first','middle','last','all')}}
+    named=required_metric_values('same',score)
+    assert named['accuracy']==.96
+    assert named['class:1']==.9
+    assert named['cohort:3:first']==.95
+    assert set(named)=={'accuracy','class:0','class:1','cohort:3:first','cohort:3:middle',
+                         'cohort:3:last','cohort:3:all'}
+    assert list(required_accuracies('same',score))==list(named.values())
+    routing=required_metric_values('routing',{'accuracy':.96,
+                                               'per_answer':{'1':{'correct':9,'total':10},
+                                                             '0':{'correct':87,'total':90}}})
+    assert set(routing)=={'accuracy','class:0','class:1'}
+
 def test_selection_considers_minority_classes_groups_and_retained_skills():
     from mentra.evaluation.operations import selection_key,qualifies
     def score(accuracy,minority,first):

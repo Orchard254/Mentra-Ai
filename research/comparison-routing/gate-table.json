@@ -1,0 +1,920 @@
+{
+  "rows": [
+    {
+      "run": "seed-20261112",
+      "step": 1,
+      "routing_accuracy": 0.6987951807228916,
+      "selection_key": [
+        0.3125,
+        -0.7869749665260315
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.6988<0.9500",
+        "routing.class:1:0.5000<0.9500",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 100,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.75,
+        -0.1336984783411026
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:1:0.9167<0.9500",
+        "position1.context:identical_positive:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 200,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.875,
+        -0.03277633711695671
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "symbol.class:1:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position3.class:0:0.8750<1.0000",
+        "position3.context:target_only_negative:0.8750<1.0000",
+        "position3.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 300,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.6875,
+        -0.1415475457906723
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9143<0.9500",
+        "same.cohort:3:first:0.8750<0.9375",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.7812<0.9688",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position1.context:target_with_other_negative:0.6875<0.9375",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 400,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.9375,
+        -0.020549295470118523
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:identical_positive:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 500,
+      "routing_accuracy": 0.927710843373494,
+      "selection_key": [
+        0.8125,
+        -0.17771969735622406
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9277<0.9500",
+        "routing.class:1:0.9375<0.9500",
+        "routing.class:0:0.9143<0.9500",
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:first:0.8125<0.9375",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position3.context:identical_positive:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 600,
+      "routing_accuracy": 0.927710843373494,
+      "selection_key": [
+        0.8125,
+        -0.12148983776569366
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9277<0.9500",
+        "routing.class:0:0.8571<0.9500",
+        "same.class:0:0.9219<0.9844",
+        "same.cohort:3:first:0.8125<0.9375",
+        "same.cohort:3:middle:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9062<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 700,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.8125,
+        -0.13093027472496033
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 800,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.875,
+        -0.03827045112848282
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.class:0:0.9062<1.0000",
+        "position2.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 900,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.8125,
+        -0.10385053604841232
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.class:0:0.8750<1.0000",
+        "position2.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-20261112",
+      "step": 1000,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.8125,
+        -0.12573421001434326
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.class:0:0.8750<1.0000",
+        "position2.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 1,
+      "routing_accuracy": 0.6987951807228916,
+      "selection_key": [
+        0.3125,
+        -0.9327968955039978
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.6988<0.9500",
+        "routing.class:1:0.5000<0.9500",
+        "same.cohort:3:all:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 100,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.6875,
+        -0.07944897562265396
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.accuracy:0.9141<0.9922",
+        "same.class:1:0.8594<1.0000",
+        "same.cohort:3:middle:0.9375<1.0000",
+        "position2.class:0:0.7500<1.0000",
+        "position2.context:target_only_negative:0.8125<1.0000",
+        "position2.context:target_with_other_negative:0.6875<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.8750<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 200,
+      "routing_accuracy": 0.9397590361445783,
+      "selection_key": [
+        0.75,
+        -0.12492956966161728
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9398<0.9500",
+        "routing.class:1:0.9167<0.9500",
+        "copy_sequence.accuracy:0.9297<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 300,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.8125,
+        -0.06398992985486984
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 400,
+      "routing_accuracy": 0.9156626506024096,
+      "selection_key": [
+        0.625,
+        -0.1714947372674942
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9157<0.9500",
+        "routing.class:1:0.8750<0.9500",
+        "position1.class:0:0.8125<0.9688",
+        "position1.context:target_with_other_negative:0.6250<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "combine.accuracy:0.8750<1.0000",
+        "combine.class:0:0.8571<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 500,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.75,
+        -0.09454754739999771
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:1:0.9167<0.9500",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 600,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.8125,
+        -0.07036185264587402
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 700,
+      "routing_accuracy": 0.9397590361445783,
+      "selection_key": [
+        0.6875,
+        -0.05930919572710991
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9398<0.9500",
+        "routing.class:1:0.8958<0.9500",
+        "symbol.class:1:0.9375<1.0000",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8750<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9062<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 800,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.796875,
+        -0.08082149177789688
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.accuracy:0.8906<0.9922",
+        "same.class:1:0.7969<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 900,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.8125,
+        -0.07349766045808792
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position2.class:0:0.8438<1.0000",
+        "position2.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.8125<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-80",
+      "step": 1000,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.8125,
+        -0.048121094703674316
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position2.class:0:0.8438<1.0000",
+        "position2.context:target_only_negative:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.8125<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 1,
+      "routing_accuracy": 0.6867469879518072,
+      "selection_key": [
+        0.25,
+        -0.9904188513755798
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.6867<0.9500",
+        "routing.class:1:0.4583<0.9500",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 100,
+      "routing_accuracy": 0.927710843373494,
+      "selection_key": [
+        0.8125,
+        -0.11347635090351105
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.9277<0.9500",
+        "routing.class:0:0.8286<0.9500",
+        "copy_symbol.accuracy:0.9375<1.0000",
+        "copy_symbol.accuracy:0.9375!=1.0",
+        "same.accuracy:0.9375<0.9922",
+        "same.class:0:0.8750<0.9844",
+        "same.cohort:3:first:0.8125<0.9375",
+        "same.cohort:3:middle:0.8125<1.0000",
+        "same.cohort:3:last:0.8750<1.0000",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position2.class:0:0.8750<1.0000",
+        "position2.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8125<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 200,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.875,
+        -0.1343459188938141
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.8750<1.0000",
+        "position1.context:target_with_other_negative:0.8750<0.9375",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 300,
+      "routing_accuracy": 1.0,
+      "selection_key": [
+        0.875,
+        -0.001127541996538639
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.context:target_with_other_negative:0.8750<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 400,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.6875,
+        -0.062177203595638275
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9143<0.9500",
+        "same.cohort:3:first:0.8750<0.9375",
+        "same.cohort:3:middle:0.9375<1.0000",
+        "position1.class:0:0.7188<0.9688",
+        "position1.context:target_only_negative:0.6875<1.0000",
+        "position1.context:target_with_other_negative:0.7500<0.9375",
+        "position3.class:0:0.9062<1.0000",
+        "position3.context:target_only_negative:0.8750<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 500,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.9375,
+        -0.01311222743242979
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 600,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.875,
+        -0.06358492374420166
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.class:1:0.8906<1.0000",
+        "position2.context:identical_positive:0.9375<1.0000",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 700,
+      "routing_accuracy": 1.0,
+      "selection_key": [
+        0.9375,
+        -0.00038485194090753794
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 800,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.9375,
+        -0.06905286014080048
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 900,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.875,
+        -0.053836893290281296
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9062<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-81",
+      "step": 1000,
+      "routing_accuracy": 0.9518072289156626,
+      "selection_key": [
+        0.875,
+        -0.06847929954528809
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position3.class:0:0.9375<1.0000",
+        "position3.context:identical_positive:0.8750<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 1,
+      "routing_accuracy": 0.7349397590361446,
+      "selection_key": [
+        0.25,
+        -0.9117880463600159
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.accuracy:0.7349<0.9500",
+        "routing.class:1:0.5625<0.9500",
+        "same.cohort:3:all:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 100,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.8125,
+        -0.08701419085264206
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "symbol.class:1:0.9375<1.0000",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.class:0:0.9062<1.0000",
+        "position2.context:target_with_other_negative:0.8125<1.0000",
+        "position3.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 200,
+      "routing_accuracy": 1.0,
+      "selection_key": [
+        0.9375,
+        -0.005020052194595337
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 300,
+      "routing_accuracy": 0.9759036144578314,
+      "selection_key": [
+        0.625,
+        -0.06278958171606064
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9429<0.9500",
+        "symbol.accuracy:0.7695<1.0000",
+        "symbol.class:0:0.7792<1.0000",
+        "symbol.class:1:0.6250<1.0000",
+        "same.cohort:3:first:0.8750<0.9375",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 400,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.8125,
+        -0.011089688166975975
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "copy_sequence.accuracy:0.8828<1.0000",
+        "symbol.accuracy:0.9414<1.0000",
+        "symbol.class:0:0.9375<1.0000",
+        "same.class:1:0.9219<1.0000",
+        "same.cohort:3:first:0.8750<0.9375",
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 500,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.875,
+        -0.019772525876760483
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "symbol.class:1:0.9375<1.0000",
+        "position2.class:0:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.8750<1.0000",
+        "position3.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 600,
+      "routing_accuracy": 1.0,
+      "selection_key": [
+        0.8125,
+        -0.0011897204676643014
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.class:0:0.8750<0.9688",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8125<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 700,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.875,
+        -0.044095784425735474
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "same.class:1:0.9219<1.0000",
+        "same.cohort:3:first:0.8750<0.9375",
+        "position1.class:0:0.9062<0.9688",
+        "position1.context:identical_positive:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1.context:target_with_other_negative:0.8750<0.9375",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify",
+        "position3:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 800,
+      "routing_accuracy": 0.963855421686747,
+      "selection_key": [
+        0.875,
+        -0.08716565370559692
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "routing.class:0:0.9143<0.9500",
+        "same.cohort:3:first:0.8750<0.9375",
+        "same.cohort:3:last:0.9375<1.0000",
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position1:does_not_qualify",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 900,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.875,
+        -0.03996802493929863
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "symbol.class:1:0.8750<1.0000",
+        "position2.context:target_with_other_negative:0.9375<1.0000",
+        "position2:does_not_qualify"
+      ]
+    },
+    {
+      "run": "seed-82",
+      "step": 1000,
+      "routing_accuracy": 0.9879518072289156,
+      "selection_key": [
+        0.9375,
+        -0.05128584802150726
+      ],
+      "gate_passed_excluding_group_metric": false,
+      "failing": [
+        "position1.context:target_only_negative:0.9375<1.0000",
+        "position1:does_not_qualify"
+      ]
+    }
+  ],
+  "summary": {
+    "seed-20261112": {
+      "checkpoints": 11,
+      "passing_excluding_group_metric": 0,
+      "routing_at_or_above_0_95": 8
+    },
+    "seed-80": {
+      "checkpoints": 11,
+      "passing_excluding_group_metric": 0,
+      "routing_at_or_above_0_95": 7
+    },
+    "seed-81": {
+      "checkpoints": 11,
+      "passing_excluding_group_metric": 0,
+      "routing_at_or_above_0_95": 9
+    },
+    "seed-82": {
+      "checkpoints": 11,
+      "passing_excluding_group_metric": 0,
+      "routing_at_or_above_0_95": 10
+    }
+  },
+  "confirmation_opened": false
+}

@@ -22,7 +22,7 @@ See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact 
 
 **Owner correction, 2026-11-12:** We originally started with English questions about uppercase/lowercase before the student knew the alphabet, its arrangement or its size. The resulting native student answered "uppercase" to all 52 familiar case examples and failed 20/20 public diagnostic questions. Lower teacher-forced loss did **not** establish the intended learning. See [ADR 0005](docs/architecture/adr/0005-novice-pattern-prerequisites.md) and the [binding contract](docs/product/LEARNING_CONTRACT.md).
 
-Mentra now enforces **K0.P0 raw symbol copying → K0.P1 repeating/alternating pattern contrasts → K0.P2A alphabet inventory/order → K0.P2B size of inventory (26) → K0.P3 uppercase/lowercase → K1 combining known symbols**. Each stage may run only when its dependencies are independently accepted. **Only P0 is implemented today**; later stages remain blocked pending a protected exam/accepted-checkpoint mechanism. The early 495 public English-answer exercises remain available for negative controls but are not the initial classroom data.
+Mentra's updated owner-approved sequence is **K0.P0 copying → K0.P1 SAME/DIFFERENT → K0.P2 ordered JOIN → K0.P3 REVERSE/REPEAT → K0.P4 symbolic relations → K0.A0 alphabet order → K0.A1 alphabet size 26 → K0.A2 uppercase/lowercase → K1 words**. Both P0 and P1 have code, but **P1 is an explicitly research-only same-weight trial**, not accepted curriculum progression. Stages P2 onward are blocked, and real promotion still needs an independently protected exam and parent-lineage checks. The early 495 public English-answer exercises remain available for negative controls but are not the initial classroom data.
 
 ```powershell
 py -m mentra academy-plan
@@ -30,9 +30,21 @@ py -m mentra academy-foundation-train --train-file datasets/academy/foundation/k
 py -m mentra academy-foundation-evaluate --checkpoint output/foundation-p0/candidate.pt --data-file datasets/academy/foundation/k0_p0_diagnostic.jsonl --split diagnostic
 ```
 
-This **raw-symbol next-byte student** starts with native project-owned random weights. P0 tests whether it can echo the next glyph; an exact last-symbol-copy strategy already scores 100%, so even P0 accuracy near 100% **does not prove pattern abstraction or alphabet knowledge**. Test repeating versus alternating patterns with novel combinations at P1 before claiming it can identify patterns. The checkpoint is always a candidate (never automatically accepted).
+This **raw-symbol next-byte student** starts with native project-owned random weights. P0 tests whether it can echo the next glyph; an exact last-symbol-copy strategy already scores 100%, so even P0 accuracy near 100% **does not prove pattern abstraction or alphabet knowledge**. The next P1 experiment asks whether Mentra can learn an identity relation (same versus different) with balanced single-byte labels, novel symbol pairs, held-out lesson symbols and P0 retention; the command syntax is itself introduced by examples. See [ADR 0006](docs/architecture/adr/0006-relational-foundations-before-language.md). The checkpoint is always a candidate (never automatically accepted).
 
 The legacy English-question command academy-train now **fails closed** unless a researcher explicitly adds --research-only to reproduce historical results. That opt-in never marks a checkpoint as accepted or unlocks a stage. The normal train --resume-from remains protected exact-same-corpus recovery, **not** new-lesson progression.
+
+
+### Research-only P0 → SAME/DIFFERENT continuation
+
+Use an existing P0 `candidate.pt` from the prior raw-symbol run. **This loads the same weights**, starts a new optimizer for the new lesson, and does not mark the checkpoint as accepted:
+
+```powershell
+py -m mentra academy-relation-train --train-file datasets/academy/foundation/k0_p1_train.jsonl --val-file datasets/academy/foundation/k0_p1_validation.jsonl --parent-checkpoint "output/foundation-p0-20261112-112059/candidate.pt" --p0-diagnostic datasets/academy/foundation/k0_p0_diagnostic.jsonl --output-dir output/relation-p1-research --research-only --steps 200 --eval-every 20 --batch-size 8 --device cpu
+py -m mentra academy-relation-evaluate --checkpoint output/relation-p1-research/candidate.pt --data-file datasets/academy/foundation/k0_p1_diagnostic.jsonl --split diagnostic
+```
+
+The notation `a|a=1`, `a|b=0` is introduced as verified example/answer pairs, **not assumed English knowledge**. Novel diagnostic symbols are withheld from the *P1 training examples* but appeared in P0 copy training; this must not be described as vocabulary never seen by the student. Report balanced accuracy and both class recalls, not just pooled accuracy. A constant `0` baseline scores 22/28 on the deliberately unbalanced diagnostic due to its added novel negative pairs.
 
 ## Permanent module ownership for AI agents
 

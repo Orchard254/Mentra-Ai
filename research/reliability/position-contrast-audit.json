@@ -1,0 +1,38 @@
+{
+  "position1-train": {
+    "total": 128,
+    "sha256": "770d39caa2c8c8d74c70d122a5182feefcef6033f3990509dcfd82878e35efb0",
+    "off_target_positive_count": 32,
+    "whole_equality_baseline_accuracy": 0.75
+  },
+  "position2-train": {
+    "total": 128,
+    "sha256": "52a8b3d989875c94ddedcd5647765e2d0765b9c691583c955e355b700b2af809",
+    "off_target_positive_count": 32,
+    "whole_equality_baseline_accuracy": 0.75
+  },
+  "position3-train": {
+    "total": 128,
+    "sha256": "0c9024bf54c1fdd59848714e7a9d143b6597cdbeffe5f7506833198a65adabab",
+    "off_target_positive_count": 32,
+    "whole_equality_baseline_accuracy": 0.75
+  },
+  "position1-validation": {
+    "total": 64,
+    "sha256": "0cb20f872b5d09d1278d35a16ab25abf4e3bbe42e9477d43a6199d3d1a8a525a",
+    "off_target_positive_count": 16,
+    "whole_equality_baseline_accuracy": 0.75
+  },
+  "position2-validation": {
+    "total": 64,
+    "sha256": "f99650879d8e3f849b48edc294bdb13a7134ab0a58291e6a20bcbc3c62392d53",
+    "off_target_positive_count": 16,
+    "whole_equality_baseline_accuracy": 0.75
+  },
+  "position3-validation": {
+    "total": 64,
+    "sha256": "6894af0d87743b40fb272271a5cad40ccf22466d5f75674706565b193bb723db",
+    "off_target_positive_count": 16,
+    "whole_equality_baseline_accuracy": 0.75
+  }
+}

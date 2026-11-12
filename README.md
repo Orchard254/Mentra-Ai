@@ -23,7 +23,7 @@ See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact 
 This implementation stage teaches the **native** student using K0 question/answer exercise pairs, rather than feeding JSONL as a raw next-byte corpus. The answer-only objective masks question and hint tokens from the training loss. It writes a **candidate checkpoint**, not an accepted student or a passed kindergarten exam.
 
 ```bash
-mentra academy-train \
+mentra academy-train --research-only \
   --train-exercises datasets/academy/k0/teaching_examples.jsonl \
   --val-exercises datasets/academy/k0/validation_examples.jsonl \
   --output-dir output/academy-k0 --max-steps 100
@@ -111,3 +111,20 @@ prior labeled practice after the first lesson, and stops on failed task/retentio
 gates. See `agents/tasks/FOUNDATIONS.md` and ADR 0005 for the frozen protocol.
 This development path precedes K0 and does not implement a general K0→K1 API or
 independently reviewed Academy promotion. Checkpoints remain candidates.
+
+## Reliability guardrails
+
+Legacy English K0 training now requires explicit `--research-only`, including the
+Python API (`AcademyTrainOptions(research_only=True)`). Normal Academy advancement
+is blocked until independently accepted prerequisite evidence and continuation
+are implemented. Research candidates cannot graduate a lesson. Low-level corpus
+`train` remains an infrastructure/research interface, not an Academy promotion.
+
+Foundation selection ranks the weakest required class, retained skill and SAME
+negative-position group, then uses public validation answer loss as tie-breaker.
+Missing required position coverage fails closed. Selection ranking and threshold
+qualification are separate. New source changes do not alter historical verdicts.
+See research/reliability/REVIEW.md for restored-checkpoint verification, prepared
+fresh public data and remaining independent/multi-seed qualification work.
+
+Selective position checks also require off-target-positive and distractor-negative contexts. Incomplete validation coverage is rejected before training; old POS templates alone cannot qualify selective comparison.

@@ -1,0 +1,42 @@
+{
+  "seed": 9103,
+  "eligible_count": 504,
+  "sha256": {
+    "train": "7f463e4530c7fe1342694e3d05150ce9aa5ebb3fe28589298e07a39490026dc4",
+    "validation": "cb12a7b6b4bd724761c4c7b9cc2575c941b0a3cd18132837d5ea482018528d17"
+  },
+  "status": "public_data_prepared_not_trained",
+  "history_sources": {
+    "output/foundations/engine-train.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations/engine-validation.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations/engine-exam.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations/copy_symbol-train.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations/copy_symbol-validation.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations/copy_symbol-exam.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations/copy_sequence-train.jsonl": "462bb966d7863febb7e7788dd59779f09a42aa40bca3a38dfb4317f4293c53e9",
+    "output/foundations/copy_sequence-validation.jsonl": "b4e6c34a4560bb48830e41560c7f3c372e59ea2ec1e1939d7ac5d02e0e002dbc",
+    "output/foundations/copy_sequence-exam.jsonl": "ce0a75e48c98ac0028e7cdef3bbba60b8e9330faa5c80df92f8354ebd597be67",
+    "output/foundations/same-train.jsonl": "ac94bb52a1e16769e4babbd9dd6510cd6e1a3a6adfeddb856c956ec9518c895f",
+    "output/foundations/same-validation.jsonl": "995815bfeec23e7a51e1c9d37f043ee778d94ea65fbea9524f0c4b4f763450d6",
+    "output/foundations/same-exam.jsonl": "ee07daebc5d7e0929b5f93d1c11d3be8b0b73ef33d1cfc24248de3d69fe37a99",
+    "output/foundations-reproduction/engine-train.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations-reproduction/engine-validation.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations-reproduction/engine-exam.jsonl": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+    "output/foundations-reproduction/copy_symbol-train.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations-reproduction/copy_symbol-validation.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations-reproduction/copy_symbol-exam.jsonl": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+    "output/foundations-reproduction/copy_sequence-train.jsonl": "462bb966d7863febb7e7788dd59779f09a42aa40bca3a38dfb4317f4293c53e9",
+    "output/foundations-reproduction/copy_sequence-validation.jsonl": "b4e6c34a4560bb48830e41560c7f3c372e59ea2ec1e1939d7ac5d02e0e002dbc",
+    "output/foundations-reproduction/copy_sequence-exam.jsonl": "ce0a75e48c98ac0028e7cdef3bbba60b8e9330faa5c80df92f8354ebd597be67",
+    "output/foundations-reproduction/same-train.jsonl": "ac94bb52a1e16769e4babbd9dd6510cd6e1a3a6adfeddb856c956ec9518c895f",
+    "output/foundations-reproduction/same-validation.jsonl": "995815bfeec23e7a51e1c9d37f043ee778d94ea65fbea9524f0c4b4f763450d6",
+    "output/foundations-reproduction/same-exam.jsonl": "ee07daebc5d7e0929b5f93d1c11d3be8b0b73ef33d1cfc24248de3d69fe37a99",
+    "output/comparison-repair/train.jsonl": "24d5145ed9ea44ae536d4c7e0ca54925f61e29b8639d36afd8a0bbd4de1f7a1d",
+    "output/comparison-repair/validation.jsonl": "845b34026e7708d9aba9c52103aff8a98226e755cfd35274135336bd16403959",
+    "output/comparison-repair/exam.jsonl": "db858a5a78349c331e24aa91bcfb227b20a800ea2e32a244b39df446a5a7ac31",
+    "output/public-diagnostic-prompts.jsonl": "d6e931cc2cce58c51cb44699658242ba15740d25a891bf574dd834311c363e5b"
+  },
+  "all_reserved_pools_excluded": true,
+  "confirmation_examples_read": false,
+  "excluded_operand_count": 3592
+}

@@ -175,6 +175,7 @@ class AcademyTrainOptions:
     d_model: int = 96
     n_heads: int = 4
     n_layers: int = 2
+    research_only: bool = False
 
 
 def academy_batch(exercises: tuple, context_size: int,
@@ -226,6 +227,8 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
     from ..artifacts.checkpoints import file_sha256
     from ..data.corpus import load_exercises, reject_exercise_overlap
 
+    if not opts.research_only:
+        raise ValueError('K0 prerequisites lack independently accepted evidence; historical runs require research_only=True')
     if min(opts.max_steps, opts.eval_every, opts.batch_size) < 1 or opts.learning_rate <= 0:
         raise ValueError("steps, evaluation interval, batch size and learning rate must be positive")
     if opts.output_dir.exists() and any(opts.output_dir.iterdir()):
@@ -245,7 +248,7 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
     meta = {"lesson_id": "K0", "train_sha256": file_sha256(opts.train_exercises),
             "val_sha256": file_sha256(opts.val_exercises),
             "train_examples": len(train_records), "validation_examples": len(val_records)}
-    protocol = {"objective": "response_only_next_byte_v1", "seed": opts.seed,
+    protocol = {"objective": "response_only_next_byte_v1", "research_only": True, "seed": opts.seed,
                 "batch_size": opts.batch_size, "learning_rate": opts.learning_rate,
                 "context_size": cfg.context_size, "n_heads": cfg.n_heads,
                 "n_layers": cfg.n_layers, "d_model": cfg.d_model}
@@ -279,9 +282,9 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
                                       data=meta, training=protocol, best_val_loss=best_loss)
                 ckpt["academy"] = {"lesson_id": "K0", "accepted": False,
                                    "objective": "response_only_next_byte_v1",
-                                   "parent_sha256": None}
+                                   "parent_sha256": None, "research_only": True}
                 atomic_torch_save(ckpt, opts.output_dir / "candidate.pt")
-    report = {"status": "candidate_not_graduated", "lesson_id": "K0",
+    report = {"status": "candidate_not_graduated", "lesson_id": "K0", "research_only": True,
               "objective": "response_only_next_byte_v1",
               "candidate_checkpoint": str(opts.output_dir / "candidate.pt"),
               "candidate_sha256": file_sha256(opts.output_dir / "candidate.pt"),

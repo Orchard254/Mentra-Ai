@@ -234,3 +234,72 @@ def scaffold_answer(prompt):
         index = int(op[-1])-1
         return str(int(parts[0][index] == parts[1][index]))
     raise ValueError('invalid scaffold operation')
+
+
+def fresh_comparison_rows(excluded_operands, seed=9103):
+    """Fresh public hard-negative teaching/validation; no confirmation access."""
+    rng = random.Random(seed)
+    eligible = [''.join(x) for x in itertools.product(ALPHABET, repeat=3)
+                if ''.join(x) not in excluded_operands]
+    rng.shuffle(eligible)
+    if len(eligible) < 384:
+        raise ValueError('insufficient fresh operands for disjoint public pools')
+    pools = {'train': eligible[:256], 'validation': eligible[256:512]}
+    splits = {}
+    for name, pool in pools.items():
+        count = 128 if name == 'train' else 64
+        allowed = set(pool)
+        examples = [Row(f'SAME {a} {a}=', '1') for a in rng.sample(pool, count)]
+        for position in (0, 1, 2, None):
+            pairs = []
+            for a in pool:
+                if position is None:
+                    partners = [b for b in pool if all(x != y for x,y in zip(a,b))]
+                else:
+                    partners = [a[:position]+c+a[position+1:] for c in ALPHABET
+                                if c != a[position] and a[:position]+c+a[position+1:] in allowed]
+                if partners:
+                    pairs.append((a, rng.choice(partners)))
+            rng.shuffle(pairs)
+            if len(pairs) < count//4:
+                raise ValueError('insufficient fresh hard-negative pairs')
+            examples += [Row(f'SAME {a} {b}=', '0') for a,b in pairs[:count//4]]
+        rng.shuffle(examples)
+        if len({r.prompt for r in examples}) != len(examples):
+            raise ValueError('duplicate fresh example')
+        if any(oracle(r.prompt) != r.answer for r in examples):
+            raise ValueError('fresh answer key mismatch')
+        splits[name] = tuple(examples)
+    return splits, {'seed': seed, 'eligible_count': len(eligible), 'pools': pools,
+                    'sha256': {k:digest(v) for k,v in splits.items()},
+                    'status': 'public_data_prepared_not_trained'}
+
+
+def positional_contrasts(records, position, seed=137):
+    """Balanced selection contrasts: some positive pairs differ OFF the target.
+
+    Whole-string equality must fail on these off-position positive examples.
+    Historical POS data used only identical positives and target-only negatives.
+    """
+    if position not in (0, 1, 2):
+        raise ValueError('position must be 0, 1 or 2')
+    rng = random.Random(seed + position)
+    equal, off_target, negative = [], [], []
+    for row in records:
+        a, b = row.prompt.removesuffix('=').split()[1:]
+        if a == b:
+            equal.append((a, b))
+        elif a[position] == b[position]:
+            off_target.append((a, b))
+        else:
+            negative.append((a, b))
+    count = len(negative)
+    if not count or count % 2 or min(len(equal), len(off_target)) < count//2:
+        raise ValueError('insufficient off-position contrasts')
+    positive = rng.sample(equal, count//2) + rng.sample(off_target, count//2)
+    result = [Row(f'POS{position+1} {a} {b}=', '1') for a,b in positive]
+    result += [Row(f'POS{position+1} {a} {b}=', '0') for a,b in negative]
+    rng.shuffle(result)
+    if any(scaffold_answer(r.prompt) != r.answer for r in result):
+        raise ValueError('position contrast label mismatch')
+    return tuple(result)

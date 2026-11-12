@@ -2,10 +2,10 @@
 from __future__ import annotations
 
 import hashlib
-from dataclasses import asdict
 import os
-from pathlib import Path
 import tempfile
+from dataclasses import asdict
+from pathlib import Path
 
 import torch
 
@@ -70,3 +70,26 @@ def training_state(*, model: MentraLM, optimizer: torch.optim.Optimizer, step: i
             "cpu_rng_state": torch.get_rng_state(), "best_val_loss": best_val_loss,
             # GPU RNG state is a list of tensors, still valid weights_only data.
             "cuda_rng_state": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else []}
+
+
+def model_weight_sha256(model: MentraLM) -> str:
+    """Stable named native weight fingerprint without optional NumPy conversion."""
+    digest = hashlib.sha256()
+    for name, tensor in sorted(model.state_dict().items()):
+        digest.update(name.encode())
+        digest.update(bytes(tensor.detach().cpu().contiguous().view(torch.uint8).flatten().tolist()))
+    return digest.hexdigest()
+
+
+def verify_checkpoint_recovery(path: str | Path, expected_sha256: str,
+                               expected_weights_sha256: str) -> dict:
+    """Verify restored bytes BEFORE loading, then strictly verify native weights."""
+    if file_sha256(path) != expected_sha256:
+        raise ValueError('restored checkpoint file hash mismatch')
+    checkpoint = load_checkpoint(path)
+    model = model_from_checkpoint(checkpoint, torch.device('cpu'))
+    fingerprint = model_weight_sha256(model)
+    if fingerprint != expected_weights_sha256:
+        raise ValueError('restored model weight fingerprint mismatch')
+    return {'file_sha256': expected_sha256, 'weights_sha256': fingerprint,
+            'strict_load': True, 'model_parameters': model.parameter_count()}

@@ -1,0 +1,56 @@
+{
+  "scope": "existing public validation; no new training or confirmation access",
+  "public_score": {
+    "correct": 126,
+    "total": 128,
+    "accuracy": 0.984375,
+    "per_answer": {
+      "0": {
+        "correct": 62,
+        "total": 64
+      },
+      "1": {
+        "correct": 64,
+        "total": 64
+      }
+    },
+    "failures": [
+      {
+        "prompt": "SAME GCB JCB=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      },
+      {
+        "prompt": "SAME DNF HNF=",
+        "expected": "0",
+        "actual": "1",
+        "terminated": true
+      }
+    ],
+    "comparison_lengths": [
+      3
+    ],
+    "negative_positions": {
+      "3:first": {
+        "correct": 14,
+        "total": 16
+      },
+      "3:middle": {
+        "correct": 16,
+        "total": 16
+      },
+      "3:last": {
+        "correct": 16,
+        "total": 16
+      },
+      "3:all": {
+        "correct": 16,
+        "total": 16
+      }
+    }
+  },
+  "qualifies_with_required_subgroups": false,
+  "minimum_required_metric": 0.875,
+  "weights_unchanged": true
+}

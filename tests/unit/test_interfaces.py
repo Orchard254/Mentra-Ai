@@ -16,3 +16,10 @@ def test_academy_commands_are_available_without_changing_original_cli():
     assert "academy-evaluate" in commands
     assert "train" in commands
     assert "evaluate" in commands
+
+
+def test_legacy_academy_research_flag_is_explicit():
+    args=parser().parse_args(['academy-train','--train-exercises','a','--val-exercises','b','--output-dir','c'])
+    assert args.research_only is False
+    args=parser().parse_args(['academy-train','--train-exercises','a','--val-exercises','b','--output-dir','c','--research-only'])
+    assert args.research_only is True

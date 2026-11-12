@@ -1,5 +1,4 @@
 """Bounded CPU lesson continuation with explicit replay and development gates."""
-import hashlib
 import json
 import random
 import time
@@ -14,20 +13,17 @@ from ..artifacts.checkpoints import (
     file_sha256,
     load_checkpoint,
     model_from_checkpoint,
+    model_weight_sha256,
     training_state,
 )
 from ..data.foundations import digest, make_lessons, validate_lessons
-from ..evaluation.operations import qualifies, score_operations
+from ..evaluation.operations import qualifies, require_coverage, score_operations, selection_key
 from ..modeling.transformer import MentraLM, ModelConfig
 from .trainer import _save_json
 
 
 def weight_digest(model):
-    digestor = hashlib.sha256()
-    for name, tensor in sorted(model.state_dict().items()):
-        digestor.update(name.encode())
-        digestor.update(bytes(tensor.detach().cpu().contiguous().view(torch.uint8).flatten().tolist()))
-    return digestor.hexdigest()
+    return model_weight_sha256(model)
 
 
 def response_batch(records, context):
@@ -93,6 +89,9 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
     original = {n: p.detach().clone() for n, p in model.named_parameters()}
     initial = score_operations(model, lesson.validation)
     initial_retention = {p.name: score_operations(model, p.validation) for p in previous}
+    require_coverage(lesson.name, initial)
+    for skill, score in initial_retention.items():
+        require_coverage(skill, score)
     best_key = (-1.0, -float('inf'))
     best = None
     history = []
@@ -116,13 +115,19 @@ def fit_lesson(model, lesson, previous, *, max_steps, seed, progress_path, balan
         if step == 1 or step % 100 == 0 or step == max_steps:
             current = score_operations(model, lesson.validation)
             prior = {p.name: score_operations(model, p.validation) for p in previous}
-            minimum = min([current['accuracy']] + [v['accuracy'] for v in prior.values()])
-            key = (minimum, -float(loss.detach()))
+            was_training = model.training
+            model.eval()
+            with torch.no_grad():
+                vx, vy = response_batch(lesson.validation, model.cfg.context_size)
+                _, public_loss = model(vx, vy)
+            model.train(was_training)
+            key = selection_key(lesson.name, current, prior, float(public_loss))
             if key > best_key:
                 best_key = key
                 best = (deepcopy(model.state_dict()), deepcopy(optimizer.state_dict()), step,
                         torch.get_rng_state().clone(), float(loss.detach()))
             item = {'step': step, 'answer_loss': float(loss.detach()),
+                    'public_validation_loss': float(public_loss), 'selection_key': key,
                     'validation': current, 'retention_validation': prior}
             history.append(item)
             _save_json({'lesson': lesson.name, 'history': history}, progress_path)

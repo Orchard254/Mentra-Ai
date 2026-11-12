@@ -97,3 +97,55 @@ def test_scaffold_binary_gate_rejects_hidden_minority_class_failure():
     score={'accuracy':.96,'per_answer':{'1':{'correct':9,'total':10},'0':{'correct':87,'total':90}}}
     for stage in ('symbol','position1','position2','position3','combine','same'):
         assert not qualifies(stage,score)
+
+
+def test_selection_considers_minority_classes_groups_and_retained_skills():
+    from mentra.evaluation.operations import selection_key,qualifies
+    def score(accuracy,minority,first):
+        return dict(accuracy=accuracy,per_answer={'0':{'correct':int(minority*100),'total':100},
+                    '1':{'correct':100,'total':100}},comparison_lengths=[3],negative_positions={
+                    '3:'+name:{'correct':int((first if name=='first' else .98)*100),'total':100}
+                    for name in ('first','middle','last','all')})
+    misleading=score(.99,.99,.50);robust=score(.96,.96,.96)
+    assert selection_key('same',robust,{},2.)>selection_key('same',misleading,{},.01)
+    assert not qualifies('same',misleading) and qualifies('same',robust)
+    assert selection_key('same',robust,{'symbol':score(.99,.50,1.)},.01)[0]==.5
+    assert selection_key('same',robust,{},.1)>selection_key('same',robust,{},.2)
+    missing=score(.99,.99,.99);missing['negative_positions'].pop('3:first')
+    assert not qualifies('same',missing)
+    assert selection_key('same',missing,{},.01)[0]==0
+
+
+def test_native_response_scoring_reports_first_position_failure():
+    from mentra.evaluation.operations import score_operations,qualifies
+    from mentra.data.foundations import Row
+    # Constant zero fails identical class even with every negative group correct.
+    class Zero(torch.nn.Module):
+        cfg=SimpleNamespace(context_size=32)
+        def forward(self,tokens):
+            logits=torch.full((*tokens.shape,256),-100.)
+            value=10 if int(tokens[0,-1])==ord('0') else ord('0')
+            logits[:,-1,value]=100.
+            return logits,None
+    rows=tuple(Row('SAME '+body+'=',answer) for body,answer in
+               [('ABC ABC','1'),('ABC DBC','0'),('ABC ADC','0'),('ABC ABD','0'),('ABC DEF','0')])
+    result=score_operations(Zero(),rows)
+    assert result['negative_positions']['3:first']=={'correct':1,'total':1}
+    assert result['comparison_lengths']==[3]
+    assert not qualifies('same',result)
+
+
+def test_position_selection_requires_off_target_and_distractor_contexts():
+    from mentra.evaluation.operations import qualifies,selection_key
+    score={'accuracy':.99,'per_answer':{c:{'correct':99,'total':100} for c in ('0','1')},
+           'position_contexts':{name:{'correct':99,'total':100} for name in (
+               'identical_positive','off_target_positive','target_only_negative','target_with_other_negative')}}
+    assert qualifies('position1',score)
+    score['position_contexts']['off_target_positive']['correct']=50
+    assert not qualifies('position1',score)
+    assert selection_key('position1',score,{},.1)[0]==.5
+    score['position_contexts'].pop('off_target_positive')
+    assert selection_key('position1',score,{},.1)[0]==0
+    from mentra.evaluation.operations import require_coverage
+    with pytest.raises(ValueError,match='coverage'):
+        require_coverage('position1',score)

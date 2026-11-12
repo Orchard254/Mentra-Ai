@@ -1,0 +1,58 @@
+{
+  "file_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+  "weights_sha256": "16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae",
+  "strict_load": true,
+  "model_parameters": 118528,
+  "predictions": {
+    "START=": {
+      "response_bytes": [
+        65
+      ],
+      "terminated": true
+    },
+    "MAP A=": {
+      "response_bytes": [
+        49
+      ],
+      "terminated": true
+    },
+    "MAP B=": {
+      "response_bytes": [
+        48
+      ],
+      "terminated": true
+    },
+    "COPY ABC=": {
+      "response_bytes": [
+        65,
+        66,
+        67
+      ],
+      "terminated": true
+    },
+    "COPY P=": {
+      "response_bytes": [
+        80
+      ],
+      "terminated": true
+    },
+    "SAME GCB JCB=": {
+      "response_bytes": [
+        49
+      ],
+      "terminated": true
+    },
+    "SAME DNF HNF=": {
+      "response_bytes": [
+        49
+      ],
+      "terminated": true
+    },
+    "SAME ABC ABC=": {
+      "response_bytes": [
+        49
+      ],
+      "terminated": true
+    }
+  }
+}

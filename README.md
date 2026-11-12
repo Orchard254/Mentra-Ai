@@ -23,6 +23,20 @@ Mentra is an original AI-model development project. The immediate work uses a sm
 
 The [Mentra Colab notebook](notebooks/Mentra_Colab_Native_Training.ipynb) and [setup guide](docs/COLAB_START.md) train the native `MentraLM` **from a fresh random initialization** and compare fixed lessons to error-diagnosed adaptive lessons. Because this is a **private** repo, download `main` as a ZIP through GitHub and upload that archive to the notebook; **do not paste a GitHub token**. No paid GPU or external LLM API is needed. The 80-step local smoke test executed end to end but scored **0/7 on final tests in both arms**, so it establishes a training workflow—not adaptive-teaching superiority or general-purpose model capability.
 
+## Start active model development here
+
+**<a href="docs/DEVELOPMENT.md">Developer guide</a>** — source map, fresh setup, model preflight, test tiers, artifact restoration and current blockers.
+
+```bash
+python -m pip install -r requirements.txt
+python -m mentra.devcheck --report output/developer-preflight.json
+python -m pytest -q tests/test_model.py tests/test_devcheck.py
+```
+
+The preflight performs a real in-memory native `MentraLM` optimizer update and reports source hashes. It does **not** claim model intelligence, restore absent historical checkpoints or execute cloud jobs. Generated `output/` and model weights stay out of Git. The historical V0.3 weights are **not in this repository**; see [artifact handoff](ARTIFACT_HANDOFF.md) before attempting an exact historical continuation. Use [Colab instructions](docs/COLAB_START.md) for an optional free training pilot.
+
+Historical `RESULTS_V*.md` and `BENCHMARK_V*.json` files remain in place to avoid breaking documented research. New product code should use the maintained paths from [the developer guide](docs/DEVELOPMENT.md).
+
 ## Quick start
 
 Python 3.10+, PyTorch and pytest.

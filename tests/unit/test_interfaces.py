@@ -16,3 +16,15 @@ def test_academy_commands_are_available_without_changing_original_cli():
     assert "academy-evaluate" in commands
     assert "train" in commands
     assert "evaluate" in commands
+
+def test_prerequisite_first_commands_are_explicit():
+    commands = next(x.choices for x in parser()._actions
+                    if isinstance(x, argparse._SubParsersAction))
+    for cmd in ("academy-plan", "academy-foundation-train", "academy-foundation-evaluate"):
+        assert cmd in commands
+    advanced = commands["academy-train"].parse_args([
+        "--train-exercises", "old.jsonl", "--val-exercises", "old-val.jsonl",
+        "--output-dir", "old-run"
+    ])
+    assert advanced.research_only is False
+    assert main(["academy-plan"]) == 0

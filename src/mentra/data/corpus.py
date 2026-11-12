@@ -123,10 +123,10 @@ def load_exercises(path: str | Path, *, lesson_id: str, split: str) -> tuple[Exe
             mark in entry["expected_answer"] for mark in "\n\r"
         ):
             raise ValueError(f"multiline prompt or answer on line {number}")
-        if entry["id"] in ids or entry["prompt"].strip().casefold() in prompts:
+        if entry["id"] in ids or entry["prompt"].strip() in prompts:
             raise ValueError(f"duplicate exercise on line {number}")
         ids.add(entry["id"])
-        prompts.add(entry["prompt"].strip().casefold())
+        prompts.add(entry["prompt"].strip())
         records.append(Exercise(**{k: entry[k] for k in Exercise.__dataclass_fields__}))
     return tuple(records)
 
@@ -134,6 +134,6 @@ def load_exercises(path: str | Path, *, lesson_id: str, split: str) -> tuple[Exe
 def reject_exercise_overlap(train: tuple[Exercise, ...], other: tuple[Exercise, ...]) -> None:
     """Reject exact development example reuse, while allowing shared alphabet symbols."""
     train_ids = {x.id for x in train}
-    train_prompts = {x.prompt.strip().casefold() for x in train}
-    if any(x.id in train_ids or x.prompt.strip().casefold() in train_prompts for x in other):
+    train_prompts = {x.prompt.strip() for x in train}
+    if any(x.id in train_ids or x.prompt.strip() in train_prompts for x in other):
         raise ValueError("exercise leakage across splits")

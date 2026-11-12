@@ -2,6 +2,14 @@
 
 **Status (2026-11-12): candidate public developmental data and preregistration proposal.** This file does not establish model learning, an exam pass, a released dataset, or working integration with the maintained trainer. Related: [Academy contract](LEARNING_CONTRACT.md), [Issue #51](https://github.com/Orchard254/Mentra-Ai/issues/51). No neural training or hosted CI is authorized by this specification.
 
+## Historical early-K0 exercise set — NOT the first lesson anymore
+
+**Owner correction (2026-11-12):** The 255/120/120 public English-question JSONL examples were created with an unverified assumption that the randomly initialized student already understood instruction sentences, letter case and counting. They are useful as **later-stage research/development negatives**, but **must not** be run as the initial Academy lesson.
+
+The enforceable prerequisite-first path is documented in [ADR 0005](../architecture/adr/0005-novice-pattern-prerequisites.md) and [lessons.json](../../datasets/academy/foundation/lessons.json): K0.P0 raw symbol copy (interface calibration only), K0.P1 novel repetition/alternation patterns, K0.P2A alphabet order, K0.P2B 26-member cardinality, K0.P3 case mapping, then K1. Later knowledge is never assumed; notation must itself be taught. The original 600-question K0 exam proposal must be **re-scoped and preregistered per stage** after those earlier requirements have implementations. It is not a current K0 promotion gate. Do not use these 495 rows as the first lesson or claim a new score based on them.
+
+**Measured failure retained:** 600-step single-case experiment, 52 taught examples, 0/20 public diagnostic. A read-only probe answered "uppercase" for all 52 familiar questions (26 correct by constant response), failed all 20 validation and all 20 diagnostic. These failures prompted the new lesson order; they do not prove that the new approach has succeeded. The old academy-train path is research-only and fail-closed by default.
+
 ## The outcome we are teaching, not just measuring
 
 - **K0:** demonstrate usable *written* English-alphabet knowledge in six separately graded families: letter at alphabet position, case identification, case conversion, relative alphabetical order, immediate predecessor/successor, and missing letter in ordered sequences. Phonics, handwriting, seeing pictures, meanings and word construction are NOT K0 achievements.

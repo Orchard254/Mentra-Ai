@@ -5,7 +5,7 @@
 1. **Specification:** agent opens a single issue/task with a user-visible outcome, success/failure tests, affected modules and risk. Architecture changes require an ADR.
 2. **Implementation:** agent works on a short-lived branch. Keep independent changes separate. Do not rewrite main or archive history.
 3. **Review:** tests, secure input/data checks, reproducibility, diff review, benchmark provenance, and rollback. PR template is mandatory.
-4. **Integration:** merge after required checks; if hosted CI cannot run, document local executed tests and infrastructure status separately. There is no automatic scientific qualification by merging.
+4. **Integration:** merge after required checks; when hosted CI cannot run because GitHub Actions credits are exhausted, require reproducibly executed tests in a trusted coding-agent environment, attach exact command/log/exit-code/source-SHA evidence, require independent review and explicitly record hosted CI blocked. Do not merge unattended until branch protection and permissions are verified. There is no automatic scientific qualification by merging.
 5. **Release:** tag only an independently tested model binary, attach checksum/model card, data license/provenance and benchmark card. An unqualified student is not a production release.
 
 ## Definition of done

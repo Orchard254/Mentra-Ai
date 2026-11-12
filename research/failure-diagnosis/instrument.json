@@ -74,6 +74,17 @@
     }
   },
   "parent_scores": {
+    "6cd99c8fa600c5ef1af2879868e3b96e18db32347b417602279788ab7cb1224a": {
+      "engine": 1.0,
+      "copy_symbol": 1.0,
+      "copy_sequence": 1.0,
+      "symbol": 1.0,
+      "combine": 1.0,
+      "same": 0.9921875,
+      "position1": 1.0,
+      "position2": 1.0,
+      "position3": 0.984375
+    },
     "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6": {
       "engine": 1.0,
       "copy_symbol": 1.0,
@@ -104,15 +115,18 @@
       "file_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "weights_sha256": "16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae",
       "lesson": "same",
+      "officially_accepted": false,
       "parent_sha256": "f5256a9bdd75af5740d466e46a1ec626bb5dc4fad2b627be96c0c9079710f016",
       "parent_available": false,
       "parent_path": null,
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": false,
       "training_worked": true,
       "taught": {
         "accuracy": 0.9765625,
         "correct": 250,
         "total": 256,
+        "terminated": 256,
         "termination_rate": 1.0,
         "qualifies": false,
         "failing_metrics": {
@@ -130,10 +144,36 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 0.9765625,
+        "correct": 250,
+        "total": 256,
+        "terminated": 256,
+        "termination_rate": 1.0,
+        "qualifies": false,
+        "failing_metrics": {
+          "cohort:3:middle": 0.9375,
+          "cohort:3:last": 0.9375
+        },
+        "per_answer": {
+          "1": {
+            "correct": 127,
+            "total": 128
+          },
+          "0": {
+            "correct": 123,
+            "total": 128
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 0.9921875,
         "correct": 127,
         "total": 128,
+        "terminated": 128,
         "termination_rate": 1.0,
         "qualifies": false,
         "failing_metrics": {
@@ -226,6 +266,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -248,6 +289,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -322,6 +364,7 @@
           "accuracy": 0.9921875,
           "correct": 254,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -1356,6 +1399,7 @@
           "accuracy": 0.109375,
           "correct": 14,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -1383,15 +1427,23 @@
         "reasons": [
           "unseen_items_not_generalized",
           "held_out_metric_cohort:3:first=0.9375",
+          "accepted_skill_inventory_missing",
           "retention_not_measured"
         ],
-        "also_present": [],
+        "also_present": [
+          "retention_not_measured"
+        ],
         "checks": {
           "training_worked": true,
           "training_measured": true,
           "taught_reproduced": true,
           "held_out_generalized": false,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": false,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": false,
           "retention_measured": false,
           "measurements_complete": true
         },
@@ -1399,8 +1451,16 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "no surviving parent checkpoint",
+          "count": null,
+          "skills": null,
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
         "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [],
         "claims_not_made": [
           "no curriculum mastery, promotion or Academy graduation",
           "no claim that a passing state predicts a later lesson"
@@ -1415,15 +1475,18 @@
       "file_sha256": "6cd99c8fa600c5ef1af2879868e3b96e18db32347b417602279788ab7cb1224a",
       "weights_sha256": "faf903aede40840773c829e93d1866556ff13a9425aa3ea3df65b7856b35e81b",
       "lesson": "position1",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": true,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 128,
         "total": 128,
+        "terminated": 128,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -1438,10 +1501,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 128,
+        "total": 128,
+        "terminated": 128,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 64,
+            "total": 64
+          },
+          "0": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 64,
         "total": 64,
+        "terminated": 64,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -1537,6 +1623,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -1559,6 +1646,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -1633,6 +1721,7 @@
           "accuracy": 1.0,
           "correct": 256,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -2667,6 +2756,7 @@
           "accuracy": 0.328125,
           "correct": 42,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -2699,6 +2789,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -2706,17 +2801,69 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 0.984375
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 0.9921875,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -2733,15 +2880,18 @@
       "file_sha256": "eca4e01b6c27ffdc108a7517de691745ca5bdf5a85e3a8b26457904f68e7e408",
       "weights_sha256": "55268151ea4f78ee89d795e52229adc2ba22c1849edfc781b95dbf7952384f35",
       "lesson": "position2",
+      "officially_accepted": false,
       "parent_sha256": "6cd99c8fa600c5ef1af2879868e3b96e18db32347b417602279788ab7cb1224a",
       "parent_available": true,
       "parent_path": "output\\comparison-rebuild\\position1-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": false,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 128,
         "total": 128,
+        "terminated": 128,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -2756,10 +2906,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 128,
+        "total": 128,
+        "terminated": 128,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 64,
+            "total": 64
+          },
+          "0": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 64,
         "total": 64,
+        "terminated": 64,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -2856,6 +3029,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -2878,6 +3052,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -2952,6 +3127,7 @@
           "accuracy": 1.0,
           "correct": 256,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -3986,6 +4162,7 @@
           "accuracy": 0.2265625,
           "correct": 29,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -4018,6 +4195,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -4025,8 +4207,74 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 6cd99c8fa600c5ef1af2879868e3b96e18db32347b417602279788ab7cb1224a",
+          "count": 8,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "position1",
+            "position3",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
         "never_established_skills": [],
+        "historical_skills": [],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 0.984375,
+            "established": true
+          },
+          {
+            "skill": "position1",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "position3",
+            "before": 0.984375,
+            "after": 0.96875,
+            "established": true
+          }
+        ],
         "claims_not_made": [
           "no curriculum mastery, promotion or Academy graduation",
           "no claim that a passing state predicts a later lesson"
@@ -4041,15 +4289,18 @@
       "file_sha256": "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84",
       "weights_sha256": "24572cfd24e4e7c4e6d3522189e16d8889e83d04573f9d0abac6fd31a8467031",
       "lesson": "position1",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": true,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 128,
         "total": 128,
+        "terminated": 128,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -4064,10 +4315,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 128,
+        "total": 128,
+        "terminated": 128,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 64,
+            "total": 64
+          },
+          "0": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 64,
         "total": 64,
+        "terminated": 64,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -4187,6 +4461,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -4209,6 +4484,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -4283,6 +4559,7 @@
           "accuracy": 0.99609375,
           "correct": 255,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -5317,6 +5594,7 @@
           "accuracy": 0.46875,
           "correct": 60,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -5350,12 +5628,30 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": false,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
         "thresholds": {
           "accuracy": 0.95,
           "max_retention_drop": 0.05
+        },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
         },
         "regressed_skills": [
           {
@@ -5369,16 +5665,55 @@
             "after": 0.828125
           }
         ],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 0.765625
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 0.71875
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 0.875,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 0.828125,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -5433,15 +5768,18 @@
       "file_sha256": "09415051f701779529c4bd87acfa597fd357b94d222753af199382a5f6fac3a2",
       "weights_sha256": "75d92c0ba5c606fd80ad60f65f4a0b77a8586ceac6433328c5228e86f2ad8138",
       "lesson": "position2",
+      "officially_accepted": false,
       "parent_sha256": "c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84",
       "parent_available": true,
       "parent_path": "output\\first-position-remediation\\position1-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": false,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 128,
         "total": 128,
+        "terminated": 128,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -5456,10 +5794,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 128,
+        "total": 128,
+        "terminated": 128,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 64,
+            "total": 64
+          },
+          "0": {
+            "correct": 64,
+            "total": 64
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 64,
         "total": 64,
+        "terminated": 64,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -5572,6 +5933,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -5594,6 +5956,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -5668,6 +6031,7 @@
           "accuracy": 0.9921875,
           "correct": 254,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -6702,6 +7066,7 @@
           "accuracy": 0.421875,
           "correct": 54,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -6733,6 +7098,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -6740,22 +7110,67 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint c2acdbadc00da2fe6ab76e6eba36fbb0112009b30c021fbcb74bf6bd8ad93f84",
+          "count": 5,
+          "skills": [
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "position1",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "combine",
-            "before": 0.875,
-            "after": 0.125
-          },
-          {
-            "skill": "same",
-            "before": 0.828125,
-            "after": 0.734375
+            "established_at_lineage_root": true,
+            "note": "mastered earlier in the lineage and lost before this attempt"
           },
           {
             "skill": "position3",
-            "before": 0.71875,
-            "after": 0.65625
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          },
+          {
+            "skill": "same",
+            "established_at_lineage_root": true,
+            "note": "mastered earlier in the lineage and lost before this attempt"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 0.9921875,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "position1",
+            "before": 1.0,
+            "after": 0.984375,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -6810,15 +7225,18 @@
       "file_sha256": "41eb51c944d7103f82afa8eccf0616de2fe1e61ecd1583aefbd6ad80f0527161",
       "weights_sha256": "3269eb497e67955c7e06dbc8b85741f8e5b07e7f8672f2612356a7b6dfc1957b",
       "lesson": "routing",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": true,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 170,
         "total": 170,
+        "terminated": 170,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -6833,10 +7251,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 170,
+        "total": 170,
+        "terminated": 170,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 96,
+            "total": 96
+          },
+          "0": {
+            "correct": 74,
+            "total": 74
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 83,
         "total": 83,
+        "terminated": 83,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -6940,6 +7381,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -6962,6 +7404,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -7036,6 +7479,7 @@
           "accuracy": 0.96875,
           "correct": 248,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -8070,6 +8514,7 @@
           "accuracy": 0.1328125,
           "correct": 17,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -8102,6 +8547,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -8109,22 +8559,74 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position1",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 0.9921875,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 0.99609375,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 0.9921875,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -8179,15 +8681,18 @@
       "file_sha256": "e536ae5c73aad1c794ffa3c7027bab3b61a0e96739b6646b37b9f24d0f33c805",
       "weights_sha256": "487a73e680607572b057adc768b80c474fce36a64d817e955445423ed93138b4",
       "lesson": "routing",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": true,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 170,
         "total": 170,
+        "terminated": 170,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -8202,10 +8707,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 170,
+        "total": 170,
+        "terminated": 170,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 96,
+            "total": 96
+          },
+          "0": {
+            "correct": 74,
+            "total": 74
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 83,
         "total": 83,
+        "terminated": 83,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -8309,6 +8837,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -8331,6 +8860,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -8405,6 +8935,7 @@
           "accuracy": 1.0,
           "correct": 256,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -9439,6 +9970,7 @@
           "accuracy": 0.171875,
           "correct": 22,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -9471,6 +10003,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -9478,22 +10015,74 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position1",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 1.0,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -9548,15 +10137,18 @@
       "file_sha256": "6fd7d3fcc906fca155659d0b5562fbbdb83b9c4abc14e65694e0f1a941bccdfc",
       "weights_sha256": "bf921eba6561252e913a0db16f2833f3cd65ec0dcd0a0b4dd84a22f40f98eab2",
       "lesson": "routing",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": false,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 170,
         "total": 170,
+        "terminated": 170,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -9571,10 +10163,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 170,
+        "total": 170,
+        "terminated": 170,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 96,
+            "total": 96
+          },
+          "0": {
+            "correct": 74,
+            "total": 74
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 0.9759036144578314,
         "correct": 81,
         "total": 83,
+        "terminated": 83,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -9687,6 +10302,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -9709,6 +10325,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -9783,6 +10400,7 @@
           "accuracy": 0.9921875,
           "correct": 254,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -10817,6 +11435,7 @@
           "accuracy": 0.1484375,
           "correct": 19,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -10849,6 +11468,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -10856,22 +11480,74 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position1",
-            "before": 0.8125,
-            "after": 0.96875
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 0.96875
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 0.9921875,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 0.9921875,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -10926,15 +11602,18 @@
       "file_sha256": "69cc97fc2a8a6689b18d0d4b84d03801c8579ca9968f99e42cb78436f6779b4c",
       "weights_sha256": "5acde666aae20f4f012f88da6ae524687afda8b1fcc8497621fa6fb83b0c3869",
       "lesson": "routing",
+      "officially_accepted": false,
       "parent_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "parent_available": true,
       "parent_path": "output\\imported\\same-candidate.pt",
+      "lineage_root_sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
       "archived_development_pass": true,
       "training_worked": true,
       "taught": {
         "accuracy": 1.0,
         "correct": 170,
         "total": 170,
+        "terminated": 170,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -10949,10 +11628,33 @@
           }
         }
       },
+      "taught_oracle": {
+        "accuracy": 1.0,
+        "correct": 170,
+        "total": 170,
+        "terminated": 170,
+        "termination_rate": 1.0,
+        "qualifies": true,
+        "failing_metrics": {},
+        "per_answer": {
+          "1": {
+            "correct": 96,
+            "total": 96
+          },
+          "0": {
+            "correct": 74,
+            "total": 74
+          }
+        },
+        "key_mismatches": [],
+        "unverified_rows": 0,
+        "independently_verified": true
+      },
       "held_out": {
         "accuracy": 1.0,
         "correct": 83,
         "total": 83,
+        "terminated": 83,
         "termination_rate": 1.0,
         "qualifies": true,
         "failing_metrics": {},
@@ -11056,6 +11758,7 @@
           "accuracy": 1.0,
           "correct": 3,
           "total": 3,
+          "terminated": 3,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -11078,6 +11781,7 @@
           "accuracy": 1.0,
           "correct": 16,
           "total": 16,
+          "terminated": 16,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -11152,6 +11856,7 @@
           "accuracy": 0.984375,
           "correct": 252,
           "total": 256,
+          "terminated": 256,
           "termination_rate": 1.0,
           "qualifies": true,
           "failing_metrics": {},
@@ -12186,6 +12891,7 @@
           "accuracy": 0.4609375,
           "correct": 59,
           "total": 128,
+          "terminated": 128,
           "termination_rate": 1.0,
           "qualifies": false,
           "failing_metrics": {
@@ -12217,6 +12923,11 @@
           "taught_reproduced": true,
           "held_out_generalized": true,
           "prior_skills_retained": true,
+          "accepted_skill_inventory_provided": true,
+          "retention_rows_valid": true,
+          "retention_rows_unique": true,
+          "retention_rows_expected": true,
+          "retention_coverage_complete": true,
           "retention_measured": true,
           "measurements_complete": true
         },
@@ -12224,22 +12935,74 @@
           "accuracy": 0.95,
           "max_retention_drop": 0.05
         },
+        "accepted_skill_inventory": {
+          "source": "skills mastered at the measured parent checkpoint 7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+          "count": 6,
+          "skills": [
+            "combine",
+            "copy_sequence",
+            "copy_symbol",
+            "engine",
+            "same",
+            "symbol"
+          ],
+          "declared_by_count_only": false
+        },
         "regressed_skills": [],
-        "never_established_skills": [
+        "never_established_skills": [],
+        "historical_skills": [
           {
             "skill": "position1",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position2",
-            "before": 0.921875,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
           },
           {
             "skill": "position3",
-            "before": 0.8125,
-            "after": 1.0
+            "established_at_lineage_root": false,
+            "note": "never mastered at the parent checkpoint"
+          }
+        ],
+        "retention_rows": [
+          {
+            "skill": "engine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_symbol",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "copy_sequence",
+            "before": 1.0,
+            "after": 0.9921875,
+            "established": true
+          },
+          {
+            "skill": "symbol",
+            "before": 1.0,
+            "after": 0.99609375,
+            "established": true
+          },
+          {
+            "skill": "combine",
+            "before": 1.0,
+            "after": 1.0,
+            "established": true
+          },
+          {
+            "skill": "same",
+            "before": 0.9921875,
+            "after": 1.0,
+            "established": true
           }
         ],
         "claims_not_made": [
@@ -12290,5 +13053,5 @@
     }
   ],
   "instrument": "research/failure-diagnosis/instrument_checkpoints.py",
-  "note": "read-only diagnosis of artifacts that already existed; no training, no promotion, no acceptance"
+  "note": "read-only diagnosis of artifacts that already existed; no training, no promotion, no acceptance. Every checkpoint records officially_accepted=false: the archive contains no promoted student, so the prior-skill inventory used here is a mastery inventory derived from the measured parent checkpoint."
 }

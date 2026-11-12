@@ -58,12 +58,18 @@ def _terminated(score: dict) -> bool:
 def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
                        exam: dict, baseline_accuracy: float,
                        thresholds: dict | None = None,
-                       loss_evidence_available: bool = True) -> dict:
+                       loss_evidence_available: bool = True,
+                       teaching_oracle_verified: bool = True) -> dict:
     """Classify one readiness run into failed, memorised or learned.
 
     `loss_evidence_available` is for a checkpoint that is judged after the
     fact, when the run's loss history no longer exists: the loss check is then
     reported as unverified instead of failed, and the verdict says so.
+
+    `teaching_oracle_verified` states that the taught answers were checked
+    against an independently recomputed answer key. When the key could not be
+    recomputed the check is unverified, and the verdict refuses to report a
+    learned mapping: an unverified oracle is not evidence.
     """
     limits = dict(DEFAULT_THRESHOLDS)
     if thresholds:
@@ -85,7 +91,8 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
                                         and loss_drop >= limits['loss_drop'])),
         'teaching_reproduced': (teaching.get('accuracy', 0.0) >= limits['teaching_reproduction']
                                  and _terminated(teaching)),
-        'teaching_matches_oracle': (teaching_oracle.get('accuracy', 0.0)
+        'teaching_matches_oracle': (bool(teaching_oracle_verified)
+                                     and teaching_oracle.get('accuracy', 0.0)
                                      >= limits['teaching_reproduction']
                                      and _terminated(teaching_oracle)),
         'held_out_exam_passed': (exam.get('accuracy', 0.0) >= limits['held_out_exam']
@@ -104,7 +111,9 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
         reasons.append('answer_loss_not_decreased')
     if not checks['teaching_reproduced']:
         reasons.append('teaching_examples_not_reproduced')
-    if checks['teaching_reproduced'] and not checks['teaching_matches_oracle']:
+    if not teaching_oracle_verified:
+        reasons.append('teaching_answer_key_not_independently_verified')
+    elif checks['teaching_reproduced'] and not checks['teaching_matches_oracle']:
         reasons.append('taught_answers_disagree_with_oracle')
     if not checks['held_out_exam_passed']:
         reasons.append('held_out_exam_failed')
@@ -115,8 +124,8 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
     if not checks['optimizer_steps_applied'] or not checks['weights_changed'] \
             or checks['answer_loss_decreased'] is False or not checks['teaching_reproduced']:
         state = FAILED_TRAINING
-    elif not checks['teaching_matches_oracle'] or not checks['held_out_exam_passed'] \
-            or not checks['input_dependent']:
+    elif not teaching_oracle_verified or not checks['teaching_matches_oracle'] \
+            or not checks['held_out_exam_passed'] or not checks['input_dependent']:
         state = MEMORIZED_ONLY
     else:
         state = LEARNED_MAPPING
@@ -125,7 +134,8 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
         'reasons': reasons,
         'checks': checks,
         # False when a check could not be evaluated from the available evidence.
-        'fully_verified': checks['answer_loss_decreased'] is not None,
+        'fully_verified': (checks['answer_loss_decreased'] is not None
+                           and bool(teaching_oracle_verified)),
         'thresholds': limits,
         'metrics': {
             'teaching_accuracy': teaching.get('accuracy', 0.0),

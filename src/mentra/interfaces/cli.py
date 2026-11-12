@@ -10,7 +10,7 @@ from ..artifacts.checkpoints import file_sha256, load_checkpoint, model_from_che
 from ..infrastructure.doctor import run_doctor
 from ..inference.generate import generate
 from ..training.trainer import AcademyTrainOptions, TrainOptions, train, train_academy_k0
-from ..evaluation.metrics import evaluate, evaluate_exercises
+from ..evaluation.metrics import evaluate, evaluate_exercises, probe_public_exercises
 from ..tokenization.byte import ByteTokenizer
 from ..data.corpus import load_exercises
 import torch
@@ -59,6 +59,12 @@ def parser() -> argparse.ArgumentParser:
     ae.add_argument("--exercises", type=Path, required=True)
     ae.add_argument("--split", choices=["diagnostic", "validation"], required=True)
     ae.add_argument("--max-answer-bytes", type=int, default=24)
+    probe = sub.add_parser("academy-probe", help="trace public exercises; development only, no retraining")
+    probe.add_argument("--checkpoint", required=True)
+    probe.add_argument("--exercises", type=Path, required=True)
+    probe.add_argument("--split", choices=["train", "validation", "diagnostic"], required=True)
+    probe.add_argument("--max-answer-bytes", type=int, default=24)
+    probe.add_argument("--limit", type=int, default=0, help="0 means every selected exercise")
     g = sub.add_parser("generate", help="run independent model checkpoint without a teacher")
     g.add_argument("--checkpoint", required=True)
     g.add_argument("--prompt", required=True)
@@ -109,6 +115,28 @@ def main(argv: list[str] | None = None) -> int:
                           "skill_family": selected,
                           "exercises_sha256": file_sha256(args.exercises),
                           "evaluation": result}, indent=2))
+    elif args.cmd == "academy-probe":
+        state = load_checkpoint(args.checkpoint)
+        if state.get("academy", {}).get("lesson_id") != "K0":
+            raise ValueError("academy-probe requires a native K0 Academy checkpoint")
+        records = load_exercises(args.exercises, lesson_id="K0", split=args.split)
+        selected = state["academy"].get("skill_family")
+        if selected is not None:
+            records = tuple(x for x in records if x.skill_family == selected)
+        if not records:
+            raise ValueError("no public exercises for the checkpoint's skill scope")
+        if args.split in {"train", "validation"}:
+            expected_hash = state["data"][args.split + "_sha256" if args.split == "train"
+                                          else "val_sha256"]
+            if file_sha256(args.exercises) != expected_hash:
+                raise ValueError("probe dataset does not match checkpoint data hash")
+        model = model_from_checkpoint(state, torch.device("cpu"))
+        result = probe_public_exercises(
+            model, records, max_answer_bytes=args.max_answer_bytes, limit=args.limit
+        )
+        print(json.dumps({"checkpoint_sha256": file_sha256(args.checkpoint),
+                          "data_sha256": file_sha256(args.exercises),
+                          "skill_family": selected, "probe": result}, indent=2))
     elif args.cmd == "generate":
         print(generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens,
                        temperature=args.temperature, greedy=not args.sample,

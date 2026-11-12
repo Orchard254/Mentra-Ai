@@ -51,6 +51,9 @@ def parser() -> argparse.ArgumentParser:
     a.add_argument("--d-model", type=int, default=96)
     a.add_argument("--n-heads", type=int, default=4)
     a.add_argument("--n-layers", type=int, default=2)
+    a.add_argument("--skill-family", default=None,
+                   help="optional single K0 skill family for isolated teaching")
+    a.add_argument("--hint-policy", choices=["none", "phased"], default="none")
     ae = sub.add_parser("academy-evaluate", help="score public K0 exercises; NOT a protected exam")
     ae.add_argument("--checkpoint", required=True)
     ae.add_argument("--exercises", type=Path, required=True)
@@ -93,11 +96,17 @@ def main(argv: list[str] | None = None) -> int:
         if state.get("academy", {}).get("lesson_id") != "K0":
             raise ValueError("academy-evaluate requires a native K0 Academy checkpoint")
         records = load_exercises(args.exercises, lesson_id="K0", split=args.split)
+        selected = state["academy"].get("skill_family")
+        if selected is not None:
+            records = tuple(x for x in records if x.skill_family == selected)
+            if not records:
+                raise ValueError("checkpoint skill family has no exercises in selected split")
         if file_sha256(args.exercises) == state["data"]["train_sha256"]:
             raise ValueError("refusing to score training exercises as evaluation")
         model = model_from_checkpoint(state, torch.device("cpu"))
         result = evaluate_exercises(model, records, max_answer_bytes=args.max_answer_bytes)
         print(json.dumps({"checkpoint_sha256": file_sha256(args.checkpoint),
+                          "skill_family": selected,
                           "exercises_sha256": file_sha256(args.exercises),
                           "evaluation": result}, indent=2))
     elif args.cmd == "generate":

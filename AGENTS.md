@@ -19,6 +19,11 @@ These rules are mandatory for agents working in this repository. **Read `docs/pr
 
 ## Required classroom-style teaching methodology
 
+**Mandatory distinction between demonstrating reuse and teaching an operation:** `m + a → ma`, then `ma + ma → mama` illustrate *reuse of known symbols and an earlier constructed unit*. They do **not**, by themselves, establish that a student learned a general algorithm. Teach ordered combination with **many verified, varied examples**, guided partial answers and faded hints; then verify unfamiliar combinations and prompt variations on protected exams. Compare a K0-mastered student's K1 acquisition against fair controls and report marginal **and all-in** learning cost, plus K0 retention. Never report training-example copying as abstraction.
+
+**Contrast with corpus-first LLM training accurately:** Mentra must begin with prerequisite lessons, not demand indiscriminate large-corpus next-token pretraining before K0. The intended difference is the mandatory teaching/progression/evidence loop, **not** a ban on Transformers, gradient-based learning or all text next-token objectives. Other LLMs can also use curricula; do not make false novelty claims. See the contract's foundational distinction.
+## Required classroom-style teaching methodology
+
 Use **worked examples → guided missing-element exercises → progressively independent unseen tasks → corrective feedback → mastery exams**. Explain errors with a different **verified, well-structured example** when the original fails. After a lesson reaches mastery, **apply** the skill in later tasks instead of endlessly drilling the same basics; periodically test retention and provide remediation if actual forgetting occurs. Measure **relearning cost** separately from initial acquisition cost.
 
 **Do not confuse supervised correction and reinforcement learning:** supervised targets/loss train correct examples; RL requires a chosen verifiable reward/action setup. No coercion or corporal-punishment analogies. Agent-produced or optional third-party LLM-produced lesson material requires independent verification, dataset rights and protected examination separation. See [the Academy learning contract](docs/product/LEARNING_CONTRACT.md).

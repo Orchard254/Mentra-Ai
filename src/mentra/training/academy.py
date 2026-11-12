@@ -1,16 +1,13 @@
 """Bounded Academy stage training with declared control modes and lineage.
-
 One stage is one lesson. This module teaches a lesson to the native student,
 selects the checkpoint on the **public validation** split, and records enough
 evidence for a reviewer to judge the run without trusting the log:
-
 * the optimizer actually moved the weights, and by how much;
 * the loss really fell;
 * the checkpoint that would be proposed was chosen on validation only, never
   on an examination;
 * the parent and child weights are fingerprinted, so a later lesson can
   continue from the accepted child and a reviewer can prove the lineage.
-
 Three declared control modes exist because a harness that cannot report a
 failed run cannot be trusted to report a successful one:
 ``trained``
@@ -23,10 +20,8 @@ failed run cannot be trusted to report a successful one:
 ``shuffled_labels``
     The taught answers are permuted, so the student can memorise wrong answers
     and still fail the withheld examination.
-
 The examination split is never read here. Only the caller opens it, once,
 after training has finished.
-
 Parent continuation is restricted to **explicitly accepted** checkpoints: the
 parent is a **checkpoint path**, loaded fresh from verified trusted weights -
 never an in-memory model object - and it must be listed in the accepted
@@ -37,7 +32,6 @@ fingerprint and the registry entry, and present an equal recorded config.
 A bare development candidate, an off-digest file or a mismatched fingerprint
 fails before any optimizer step, leaving the parent checkpoint byte-for-byte
 untouched.
-
 Replay of prior-lesson verified rows is optional and **disclosed**: the
 ``replay`` argument carries the prior rows and ``replay_per_batch`` fixes how
 many share every optimizer batch (the F2 contract uses 4 of 32, i.e. 12.5%).
@@ -47,16 +41,13 @@ never weakens the parent checks; with no ``replay`` the sampling path is
 byte-for-byte the pre-replay path.
 """
 from __future__ import annotations
-
 import json
 import random
 import time
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 from pathlib import Path
-
 import torch
-
 from ..artifacts.checkpoints import (file_sha256, load_checkpoint,
                                      model_from_checkpoint, model_weight_sha256)
 from ..data.foundations import Row
@@ -67,13 +58,10 @@ from .lessons import response_batch
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_ACCEPTED_REGISTRY = (REPO_ROOT / 'research' / 'f1-acceptance'
                              / 'acceptance-manifest.json')
-
 MODES = ('trained', 'untrained', 'no_update', 'shuffled_labels')
-
 @dataclass(frozen=True)
 class StageOptions:
     """Every stage run declares its seed, budget and control mode."""
-
     seed: int = 42
     max_steps: int = 1200
     batch_size: int = 32
@@ -94,27 +82,27 @@ class StageOptions:
     # w_F1 are the accepted parent weights frozen at the start of training.
     # Zero (default) means no anchoring - ordinary supervised training.
     weight_anchor_lambda: float = 0.0
-
+    # No-rehearsal treatment flag. When True, training presents zero F1/CODE
+    # labeled rows, rejects any replay input, and requires an accepted parent
+    # checkpoint. This is the N2.1 primary treatment configuration; it fails
+    # closed before any optimizer update if an F1 example would enter a batch.
+    no_rehearsal: bool = False
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
                            n_heads=self.n_heads, n_layers=self.n_layers)
-
 @dataclass
 class StageRun:
     """One trained student plus the evidence a reviewer needs to judge it."""
-
     model: MentraLM
     taught: tuple[Row, ...]
     training: dict
     optimizer: torch.optim.Optimizer
     selected_validation: dict
-
 def shuffled_labels(rows: tuple[Row, ...], seed: int) -> tuple[Row, ...]:
     """Permute the taught answers deterministically; supervision, not the model."""
     answers = [row.answer for row in rows]
     random.Random(seed).shuffle(answers)
     return tuple(Row(row.prompt, answer) for row, answer in zip(rows, answers))
-
 @torch.no_grad()
 def stage_validation_loss(model: MentraLM, records) -> float:
     """Teacher-forced public validation answer loss; never an examination score."""
@@ -128,10 +116,8 @@ def stage_validation_loss(model: MentraLM, records) -> float:
     finally:
         model.train(was_training)
     return float(loss.item())
-
 def load_accepted_registry(accepted_registry=None):
     """Parse the accepted checkpoint registry; fails closed.
-
     `accepted_registry` is an explicit path to the manifest, or ``None`` for
     the committed default (``research/f1-acceptance/acceptance-manifest.json``).
     A missing, unreadable or malformed registry is an error: without it, no
@@ -161,10 +147,8 @@ def load_accepted_registry(accepted_registry=None):
             raise ValueError('accepted checkpoint registry entry has a malformed parent')
         registry[digest] = entry
     return {'path': target, 'entries': registry}
-
 def verified_accepted_parent(parent, options: StageOptions, accepted_registry=None):
     """Load a fresh, independent child from an explicitly accepted parent.
-
     `parent` must be a path to a checkpoint that is **listed in the accepted
     checkpoint registry** with the exact file digest recorded there, records
     ``officially_accepted: true``, carries a declared ``final_weights_sha256``
@@ -221,11 +205,9 @@ def verified_accepted_parent(parent, options: StageOptions, accepted_registry=No
                          f'final_weights_sha256 {declared} does not equal the recomputed '
                          f'weight fingerprint {fingerprint}')
     return model, fingerprint, file_sha, foundation, entry
-
 def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None,
                 replay=None, replay_per_batch: int = 4) -> StageRun:
     """Teach one lesson to the native student and select on public validation.
-
     `parent` is an optional path to a **checkpoint accepted by the owner** that
     is listed in the accepted checkpoint registry: the stage loads a fresh,
     independent child from the verified accepted parent weights instead of a
@@ -234,7 +216,6 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     auditable. A live model object, a bare development candidate or an
     off-registry/off-digest file is rejected. `accepted_registry` overrides
     the committed default registry path (mainly for tests).
-
     `replay` is an optional sequence of frozen, verified rows of a prior
     lesson, offered to the stage as disclosed replay. Every optimizer batch
     then holds exactly ``options.batch_size - replay_per_batch`` lesson rows
@@ -251,8 +232,18 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         raise ValueError('stage budget must be positive')
     if options.learning_rate <= 0:
         raise ValueError('stage learning rate must be positive')
+    if options.weight_anchor_lambda < 0:
+        raise ValueError('weight_anchor_lambda must be non-negative')
     if parent is not None and options.mode == 'untrained':
         raise ValueError('an untrained stage cannot continue from a parent')
+    if options.no_rehearsal and replay is not None:
+        raise ValueError(
+            'no-rehearsal training rejects replay input: F1 labeled examples '
+            'must never enter the training path')
+    if options.no_rehearsal and parent is None:
+        raise ValueError(
+            'no-rehearsal training requires an accepted parent checkpoint; '
+            'refusing to train from a fresh initialization')
     replay_rows = ()
     if replay is not None:
         replay_rows = tuple(replay)
@@ -316,6 +307,14 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
             rng.shuffle(batch)
         else:
             batch = [taught[rng.randrange(len(taught))] for _ in range(options.batch_size)]
+        # No-rehearsal enforcement: reject any batch containing F1/CODE
+        # labeled examples before computing loss or applying updates.
+        if options.no_rehearsal:
+            for row in batch:
+                if row.prompt.startswith('CODE '):
+                    raise ValueError(
+                        f'no-rehearsal training received F1/CODE example: {row.prompt!r}; '
+                        'F1 labeled examples are forbidden before optimizer update')
         x, y = response_batch(batch, config.context_size)
         model.train()
         _, loss = model(x, y)
@@ -385,6 +384,7 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'anchor_lambda': options.weight_anchor_lambda,
         'anchor_penalty_applied': w_F1 is not None,
         'anchor_penalty_sum': anchor_penalty_sum,
+        'no_rehearsal': options.no_rehearsal,
         'replay_enabled': bool(replay_rows),
         'replay_items_in_pool': len(replay_rows),
         'replay_per_batch': replay_per_batch if replay_rows else 0,

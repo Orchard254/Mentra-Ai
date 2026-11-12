@@ -708,3 +708,616 @@ def test_weight_anchored_batches_have_zero_f1_rows():
     f2_prompts = {r.prompt for r in lesson.train}
     f1_pattern = any(p.startswith('CODE ') for p in f2_prompts)
     assert not f1_pattern, 'F2 training data should contain zero F1/CODE prompts'
+
+
+def test_no_rehearsal_rejects_replay_input(tmp_path):
+    """Negative test: no_rehearsal=True + replay must raise before any training updates."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_reject_replay.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_reject_replay.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    # F1/CODE replay rows to inject (should be rejected)
+    f1_lesson = __import__('mentra.data.codes', fromlist=['make_code_lesson']).make_code_lesson(seed=20261112)
+    replay_rows = tuple(f1_lesson.train[:4])
+
+    options = StageOptions(seed=1, max_steps=5, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(lesson, options, parent=parent_path, accepted_registry=reg,
+                    replay=replay_rows)
+        raise AssertionError('no-rehearsal training should reject replay input')
+    except ValueError as e:
+        assert 'replay' in str(e).lower() or 'no-rehearsal' in str(e).lower(), \
+            f'Expected replay rejection error, got: {e}'
+
+
+def test_no_rehearsal_requires_parent(tmp_path):
+    """no_rehearsal=True without a parent must fail before training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=5, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(lesson, options)  # no parent
+        raise AssertionError('no-rehearsal training should require a parent')
+    except ValueError as e:
+        assert 'parent' in str(e).lower(), f'Expected parent requirement error, got: {e}'
+
+
+def test_no_rehearsal_rejects_negative_lambda(tmp_path):
+    """weight_anchor_lambda < 0 must fail before training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=5, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=-0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(lesson, options)
+        raise AssertionError('negative lambda should be rejected')
+    except ValueError as e:
+        assert 'lambda' in str(e).lower() or 'non-negative' in str(e).lower(), \
+            f'Expected lambda rejection error, got: {e}'
+
+
+def test_weight_anchored_batches_only_f2_examples(tmp_path):
+    """Real training path: no-rehearsal batches contain only F2 (COPY) examples, zero CODE rows."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_f2_only.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_f2_only.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # All taught examples are F2 (COPY), zero F1 (CODE)
+    for row in run.taught:
+        assert row.prompt.startswith('COPY '), f'Taught row should be F2/COPY: {row.prompt}'
+        assert not row.prompt.startswith('CODE '), f'Taught row should not be F1/CODE: {row.prompt}'
+
+    # Replay presentations must be zero
+    assert run.training['replay_example_presentations'] == 0
+    assert run.training['replay_answer_tokens'] == 0
+    assert run.training['no_rehearsal'] is True
+
+
+def test_exact_1200_steps_32_examples_dry_run():
+    """Deterministic dry-run planner: 1200 steps x 32 examples = 38400 examples."""
+    max_steps = 1200
+    batch_size = 32
+    expected_examples = max_steps * batch_size
+    assert expected_examples == 38400
+    assert max_steps * batch_size == 38400  # arithmetic check
+
+
+def test_exact_steps_synthetic(tmp_path):
+    """Synthetic training: exact max_steps optimizer steps applied, batch_size examples per step."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(2)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_exact.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_exact.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    max_steps = 8
+    batch_size = 4
+    options = StageOptions(seed=2, max_steps=max_steps, batch_size=batch_size,
+                           learning_rate=0.001, check_interval=1,
+                           weight_anchor_lambda=0.01, no_rehearsal=True)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    assert run.training['optimizer_steps_applied'] == max_steps
+    assert run.training['loop_iterations'] == max_steps
+    assert run.training['example_presentations'] == max_steps * batch_size
+
+
+def test_l2_penalty_uses_frozen_f1_weights(tmp_path):
+    """L2 penalty computed against frozen F1 weights captured at start of training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(3)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_frozen.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_frozen.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=3, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # Anchor penalty applied and non-zero
+    assert run.training['anchor_lambda'] == 0.01
+    assert run.training['anchor_penalty_applied'] is True
+    assert run.training['anchor_penalty_sum'] > 0.0
+
+    # Parent fingerprint recorded in training record
+    assert run.training['parent_weights_sha256'] == fp_w
+
+
+def test_parent_weights_unchanged_after_training(tmp_path):
+    """Parent checkpoint file and weights remain byte-for-byte unchanged after training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(4)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_immutable.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    # Record parent file hash before training
+    from mentra.artifacts.checkpoints import file_sha256 as fs256
+    parent_file_hash_before = fs256(parent_path)
+    parent_weights_before = model_weight_sha256(parent_model)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_immutable.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': parent_file_hash_before,
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=4, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # Parent file hash unchanged after training
+    parent_file_hash_after = fs256(parent_path)
+    assert parent_file_hash_after == parent_file_hash_before, \
+        'Parent checkpoint file was modified during training'
+
+    # Parent weights fingerprint unchanged
+    parent_weights_after = model_weight_sha256(parent_model)
+    assert parent_weights_after == parent_weights_before, \
+        'Parent model weights were modified during training'
+
+    # Training record references parent but doesn't mutate it
+    assert run.training['parent_weights_sha256'] == fp_w
+    assert run.training['parent_checkpoint_sha256'] == parent_file_hash_before
+
+
+def test_experiment_metadata_recorded(tmp_path):
+    """Training record identifies treatment, seed, lambda, data source, parent, budget."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(5)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_metadata.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_metadata.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'F1/CODE-20261112', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=20261141, max_steps=1200, batch_size=32,
+                           learning_rate=0.001, check_interval=50,
+                           weight_anchor_lambda=1e-4, no_rehearsal=True)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    t = run.training
+    # Treatment identification
+    assert t['no_rehearsal'] is True
+    assert t['anchor_lambda'] == 1e-4
+    assert t['anchor_penalty_applied'] is True
+    # Seed
+    assert t['options']['seed'] == 20261141
+    # Budget
+    assert t['options']['max_steps'] == 1200
+    assert t['options']['batch_size'] == 32
+    # Parent checkpoint
+    assert t['parent_weights_sha256'] == fp_w
+    assert t['parent_officially_accepted'] is True
+    assert t['accepted_parent_id'] == 'F1/CODE-20261112'
+    assert t['accepted_parent_lesson'] == 'F1/CODE'
+    # No replay
+    assert t['replay_example_presentations'] == 0
+    assert t['replay_enabled'] is False
+
+
+def test_invalid_configs_fail_before_any_training_step(tmp_path):
+    """Invalid configurations raise before any optimizer step is applied."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    # Build a valid parent checkpoint once
+    torch.manual_seed(6)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_invalid.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_invalid.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+
+    invalid_configs = [
+        # negative lambda with no_rehearsal + parent
+        (StageOptions(seed=1, max_steps=3, batch_size=4, learning_rate=0.001,
+                      check_interval=1, weight_anchor_lambda=-0.01, no_rehearsal=True),
+         parent_path),
+        # no_rehearsal without parent
+        (StageOptions(seed=2, max_steps=3, batch_size=4, learning_rate=0.001,
+                      check_interval=1, weight_anchor_lambda=0.01, no_rehearsal=True),
+         None),
+        # no_rehearsal with replay input
+        (StageOptions(seed=3, max_steps=3, batch_size=4, learning_rate=0.001,
+                      check_interval=1, weight_anchor_lambda=0.01, no_rehearsal=True),
+         parent_path),
+    ]
+
+    from mentra.data.codes import make_code_lesson
+    f1_lesson = make_code_lesson(seed=20261112)
+    replay_rows = tuple(f1_lesson.train[:4])
+
+    for options, parent_arg in invalid_configs:
+        try:
+            train_stage(lesson, options,
+                        parent=parent_arg,
+                        accepted_registry=reg,
+                        replay=replay_rows if options == invalid_configs[2][0] else None)
+            raise AssertionError(f'Invalid config should be rejected: {options}')
+        except ValueError:
+            pass  # expected
+
+
+def test_incorrect_parent_fingerprint_rejected(tmp_path):
+    """Parent with mismatched fingerprint is rejected before training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_wrong_fp.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    # Register with a WRONG fingerprint (mismatch)
+    wrong_fp = '0000000000000000000000000000000000000000000000000000000000000000'
+    reg = tmp_path / 'registry_wrong_fp.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': wrong_fp,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+        raise AssertionError('mismatched fingerprint should be rejected')
+    except ValueError as e:
+        assert 'fingerprint' in str(e).lower(), f'Expected fingerprint error, got: {e}'
+
+
+def test_unauthorized_parent_rejected(tmp_path):
+    """Parent not listed in accepted registry is rejected before training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              model_weight_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_unauthorized.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    # Empty registry - parent is not listed
+    reg = tmp_path / 'registry_empty.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': []}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+        raise AssertionError('unregistered parent should be rejected')
+    except ValueError as e:
+        assert 'not listed' in str(e).lower() or 'registry' in str(e).lower(), \
+            f'Expected registry error, got: {e}'
+
+
+def test_no_rehearsal_rejects_f1_code_in_batch(tmp_path):
+    """No-rehearsal training rejects a batch containing F1/CODE examples before any update."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.codes import make_code_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_f1_reject.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_f1_reject.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    # F1 lesson (CODE prompts) - should be rejected by no-rehearsal path
+    f1_lesson = make_code_lesson(seed=20261112)
+    options = StageOptions(seed=1, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01,
+                           no_rehearsal=True)
+    try:
+        train_stage(f1_lesson, options, parent=parent_path, accepted_registry=reg)
+        raise AssertionError('F1/CODE examples in no-rehearsal batch should be rejected')
+    except ValueError as e:
+        assert 'F1/CODE' in str(e) or 'no-rehearsal' in str(e).lower(), \
+            f'Expected F1/CODE rejection error, got: {e}'

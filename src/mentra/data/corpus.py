@@ -231,7 +231,13 @@ def load_relations(path: str | Path, *, split: str) -> tuple[RelationExample, ..
         if any(not isinstance(v, str) or not v for v in obj.values()):
             raise ValueError(f"invalid relation field at line {line_no}")
         a, b = obj["left"], obj["right"]
+        allowed_cohorts = {
+            "train": {"train_seen_symbols"},
+            "validation": {"lesson_heldout_symbols"},
+            "diagnostic": {"lesson_heldout_symbols", "new_combinations_of_train_symbols"},
+        }
         if (obj["stage"] != "K0.P1" or obj["split"] != split or
+                obj["cohort"] not in allowed_cohorts[split] or
                 obj["source"] != "project_generated_original" or
                 len(a) != 1 or len(b) != 1 or
                 not (a.isascii() and b.isascii() and a.islower() and b.islower()

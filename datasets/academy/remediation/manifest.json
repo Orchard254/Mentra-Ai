@@ -1,0 +1,151 @@
+{
+  "schema": "mentra.local-handoff.v1",
+  "source_baseline": "39f252d223710c0a3b3c22ae0838976170ba07f9",
+  "data_scope": "public teaching/validation and historical regression only; no reserved confirmation examples",
+  "checkpoint": {
+    "library_file_id": "libfile_39e6293404548191933db0ffc8caabdc",
+    "filename": "same-candidate.pt",
+    "sha256": "7cebe66f4bba554386543add6908d1e276472049c90ebafa71685ef029ccbaf6",
+    "weights_sha256": "16df354987af7f9f6bcb605467b50b3c38e2a97c17b228da07f8988da3f317ae",
+    "officially_accepted": false
+  },
+  "files": {
+    "same-train.jsonl": {
+      "rows": 256,
+      "file_sha256": "c8c29a09200c26ce8e6938cf9b3e1b5ba4a05f9a77b5606c8b902bc58882ea43",
+      "semantic_sha256": "7f463e4530c7fe1342694e3d05150ce9aa5ebb3fe28589298e07a39490026dc4",
+      "source_path": "output/reliability-fresh-public/train.jsonl",
+      "purpose": "public_development"
+    },
+    "same-validation.jsonl": {
+      "rows": 128,
+      "file_sha256": "3ce1cd7780a4fef08d8bb21d8a70ccf2b80fd517fe2dd4df14c3e3894ec06bfa",
+      "semantic_sha256": "cb12a7b6b4bd724761c4c7b9cc2575c941b0a3cd18132837d5ea482018528d17",
+      "source_path": "output/reliability-fresh-public/validation.jsonl",
+      "purpose": "public_development"
+    },
+    "symbol-reproduction.jsonl": {
+      "rows": 256,
+      "file_sha256": "a17244155392b923b5ca5d04ddb369f1f36a861ee2fa7391968de1ed64e2bfd9",
+      "semantic_sha256": "74e175f05b0525410f1d25ab5948ced693d39a33666ab6547044f5ef9921808c",
+      "source_path": "output/comparison-scaffold-prepared/symbol-reproduction.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "combine-reproduction.jsonl": {
+      "rows": 8,
+      "file_sha256": "29c7fdbc07c7af94dea9b7d6fd81becbaedfe4ac149d14d6794fff097511d032",
+      "semantic_sha256": "825dd1060f26d4b2c8888b093e6739f480206a4531d126dd77c6deece367d486",
+      "source_path": "output/comparison-scaffold-prepared/combine-reproduction.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "legacy-same-validation.jsonl": {
+      "rows": 128,
+      "file_sha256": "6b59f6267daac771369f48fe826385afd7ba783b20080e3b3b72c6c8ebe30c64",
+      "semantic_sha256": "6437b0baaf65033d6db315f011031aa3c6cbd6182625b4e7fb6121906c715b3c",
+      "source_path": "output/comparison-scaffold-prepared/same-validation.jsonl",
+      "purpose": "historical_reference_only"
+    },
+    "position1-train.jsonl": {
+      "rows": 128,
+      "file_sha256": "0a736a8347c1d579951360c85c8ff1bfe64af11d8114e257a6925fa4cc34d7f1",
+      "semantic_sha256": "770d39caa2c8c8d74c70d122a5182feefcef6033f3990509dcfd82878e35efb0",
+      "source_path": "output/reliability-position-contrasts/position1-train.jsonl",
+      "purpose": "public_development"
+    },
+    "position1-validation.jsonl": {
+      "rows": 64,
+      "file_sha256": "73a4889659d7f317fbc2a8d2506922cc98732296c0436f14cd206abc10a40d56",
+      "semantic_sha256": "0cb20f872b5d09d1278d35a16ab25abf4e3bbe42e9477d43a6199d3d1a8a525a",
+      "source_path": "output/reliability-position-contrasts/position1-validation.jsonl",
+      "purpose": "public_development"
+    },
+    "position2-train.jsonl": {
+      "rows": 128,
+      "file_sha256": "f9296189934370b26da5c1181097430ef489fa6604b843bf844cdfcc492bab1e",
+      "semantic_sha256": "52a8b3d989875c94ddedcd5647765e2d0765b9c691583c955e355b700b2af809",
+      "source_path": "output/reliability-position-contrasts/position2-train.jsonl",
+      "purpose": "public_development"
+    },
+    "position2-validation.jsonl": {
+      "rows": 64,
+      "file_sha256": "8b7c09c943f07cae8a4aa3b2e9b7cdbf38aa405b1e6aad395ee6d1d31bf97afc",
+      "semantic_sha256": "f99650879d8e3f849b48edc294bdb13a7134ab0a58291e6a20bcbc3c62392d53",
+      "source_path": "output/reliability-position-contrasts/position2-validation.jsonl",
+      "purpose": "public_development"
+    },
+    "position3-train.jsonl": {
+      "rows": 128,
+      "file_sha256": "896a510f81624ba27fadf89d2f37356fa9e474e04694244b15361638678ded81",
+      "semantic_sha256": "0c9024bf54c1fdd59848714e7a9d143b6597cdbeffe5f7506833198a65adabab",
+      "source_path": "output/reliability-position-contrasts/position3-train.jsonl",
+      "purpose": "public_development"
+    },
+    "position3-validation.jsonl": {
+      "rows": 64,
+      "file_sha256": "44f1188b9e57431bc9619bb2fca88d11d7d8db51a58a1baea2614640c2f8c029",
+      "semantic_sha256": "6894af0d87743b40fb272271a5cad40ccf22466d5f75674706565b193bb723db",
+      "source_path": "output/reliability-position-contrasts/position3-validation.jsonl",
+      "purpose": "public_development"
+    },
+    "engine-train.jsonl": {
+      "rows": 3,
+      "file_sha256": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+      "semantic_sha256": "cc1c86909762ac7999c48ddf9a335919557ce718c8f2bd725460e5f9f81f593f",
+      "source_path": "output/foundations-reproduction/engine-train.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "engine-validation.jsonl": {
+      "rows": 3,
+      "file_sha256": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+      "semantic_sha256": "cc1c86909762ac7999c48ddf9a335919557ce718c8f2bd725460e5f9f81f593f",
+      "source_path": "output/foundations-reproduction/engine-validation.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "copy_symbol-train.jsonl": {
+      "rows": 16,
+      "file_sha256": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+      "semantic_sha256": "e4718c976c349f34b4c7e4945d1f327d32d29fbb190239ad43c0705d6efc9c3b",
+      "source_path": "output/foundations-reproduction/copy_symbol-train.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "copy_symbol-validation.jsonl": {
+      "rows": 16,
+      "file_sha256": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+      "semantic_sha256": "e4718c976c349f34b4c7e4945d1f327d32d29fbb190239ad43c0705d6efc9c3b",
+      "source_path": "output/foundations-reproduction/copy_symbol-validation.jsonl",
+      "purpose": "finite_reproduction"
+    },
+    "copy_sequence-train.jsonl": {
+      "rows": 512,
+      "file_sha256": "462bb966d7863febb7e7788dd59779f09a42aa40bca3a38dfb4317f4293c53e9",
+      "semantic_sha256": "102648aa3bdeaeabafa779b200eae9acd0f6cb3ca2b5e8d4402340fa5f1dee30",
+      "source_path": "output/foundations-reproduction/copy_sequence-train.jsonl",
+      "purpose": "public_development"
+    },
+    "copy_sequence-validation.jsonl": {
+      "rows": 128,
+      "file_sha256": "b4e6c34a4560bb48830e41560c7f3c372e59ea2ec1e1939d7ac5d02e0e002dbc",
+      "semantic_sha256": "25bd89a34da8b6a701b4168836b9a14e3e8e4d40cfff2e6581a318ca4fccfede",
+      "source_path": "output/foundations-reproduction/copy_sequence-validation.jsonl",
+      "purpose": "public_development"
+    }
+  },
+  "split_sha256": {
+    "same/train": "7f463e4530c7fe1342694e3d05150ce9aa5ebb3fe28589298e07a39490026dc4",
+    "same/validation": "cb12a7b6b4bd724761c4c7b9cc2575c941b0a3cd18132837d5ea482018528d17",
+    "symbol/reproduction": "74e175f05b0525410f1d25ab5948ced693d39a33666ab6547044f5ef9921808c",
+    "combine/reproduction": "825dd1060f26d4b2c8888b093e6739f480206a4531d126dd77c6deece367d486",
+    "position1/train": "770d39caa2c8c8d74c70d122a5182feefcef6033f3990509dcfd82878e35efb0",
+    "position1/validation": "0cb20f872b5d09d1278d35a16ab25abf4e3bbe42e9477d43a6199d3d1a8a525a",
+    "position2/train": "52a8b3d989875c94ddedcd5647765e2d0765b9c691583c955e355b700b2af809",
+    "position2/validation": "f99650879d8e3f849b48edc294bdb13a7134ab0a58291e6a20bcbc3c62392d53",
+    "position3/train": "0c9024bf54c1fdd59848714e7a9d143b6597cdbeffe5f7506833198a65adabab",
+    "position3/validation": "6894af0d87743b40fb272271a5cad40ccf22466d5f75674706565b193bb723db",
+    "engine/train": "cc1c86909762ac7999c48ddf9a335919557ce718c8f2bd725460e5f9f81f593f",
+    "engine/validation": "cc1c86909762ac7999c48ddf9a335919557ce718c8f2bd725460e5f9f81f593f",
+    "copy_symbol/train": "e4718c976c349f34b4c7e4945d1f327d32d29fbb190239ad43c0705d6efc9c3b",
+    "copy_symbol/validation": "e4718c976c349f34b4c7e4945d1f327d32d29fbb190239ad43c0705d6efc9c3b",
+    "copy_sequence/train": "102648aa3bdeaeabafa779b200eae9acd0f6cb3ca2b5e8d4402340fa5f1dee30",
+    "copy_sequence/validation": "25bd89a34da8b6a701b4168836b9a14e3e8e4d40cfff2e6581a318ca4fccfede"
+  }
+}

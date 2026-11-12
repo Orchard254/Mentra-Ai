@@ -9,6 +9,10 @@
 
 Mentra should eventually serve as a useful standalone assistant for natural-language dialogue, writing, question answering, coding, analysis and problem solving. Its model, trained weights, tokenizer, training/evaluation process, and inference runtime must be maintained under the project's control. Existing open-source libraries and ordinary machine-learning techniques are allowed. Using an external model as an optional training teacher is allowed, but shipping an external LLM API wrapper or a scripted FAQ service **does not** count as building Mentra.
 
+## Owner-selected model-building and teaching strategy
+
+Mentra's **student weights start from project-controlled initialization**, not another pretrained LLM checkpoint. Existing open or licensed pretrained LLMs may serve as **optional teachers**: propose lessons, break concepts into validated training examples, diagnose failures, and help choose what to teach next. They are not the released model. The research hypothesis is that this active, relationship-oriented curriculum could help the native student generalize with less verified data than indiscriminate large-scale example collection. This is a **hypothesis**, not a demonstrated shortcut around the need for broad prerequisite language knowledge or high-quality grounded data. See [adaptive curriculum strategy](ADAPTIVE_CURRICULUM_STRATEGY.md).
+
 ## Two complementary development tracks
 
 ### Track A — Deliver a capable general-purpose model

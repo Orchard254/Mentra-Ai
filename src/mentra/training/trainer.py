@@ -175,6 +175,7 @@ class AcademyTrainOptions:
     d_model: int = 96
     n_heads: int = 4
     n_layers: int = 2
+    research_only: bool = False
 
 
 def academy_batch(exercises: tuple, context_size: int,
@@ -225,7 +226,11 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
     """Produce an unaccepted K0 candidate, not a graduation decision."""
     from ..artifacts.checkpoints import file_sha256
     from ..data.corpus import load_exercises, reject_exercise_overlap
+    from ..curriculum.planner import require_teachable
 
+    if not opts.research_only:
+        # Old six-family K0 assumes English question-reading and letter case; not a first lesson.
+        require_teachable("K0.P3")
     if min(opts.max_steps, opts.eval_every, opts.batch_size) < 1 or opts.learning_rate <= 0:
         raise ValueError("steps, evaluation interval, batch size and learning rate must be positive")
     if opts.output_dir.exists() and any(opts.output_dir.iterdir()):
@@ -279,9 +284,10 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
                                       data=meta, training=protocol, best_val_loss=best_loss)
                 ckpt["academy"] = {"lesson_id": "K0", "accepted": False,
                                    "objective": "response_only_next_byte_v1",
-                                   "parent_sha256": None}
+                                   "parent_sha256": None, "research_only": opts.research_only}
                 atomic_torch_save(ckpt, opts.output_dir / "candidate.pt")
     report = {"status": "candidate_not_graduated", "lesson_id": "K0",
+              "research_only": opts.research_only,
               "objective": "response_only_next_byte_v1",
               "candidate_checkpoint": str(opts.output_dir / "candidate.pt"),
               "candidate_sha256": file_sha256(opts.output_dir / "candidate.pt"),
@@ -292,6 +298,7 @@ def train_academy_k0(opts: AcademyTrainOptions) -> dict:
               "validation_examples_used_per_check": min(24, len(val_records)),
               "duration_seconds": round(time.monotonic() - started, 3),
               "development_history": history,
-              "limitations": "No independent exercise exam or protected promotion gate has run."}
+              "limitations": "Legacy English K0 exercises are RESEARCH ONLY until prerequisite stages pass; "
+                             "no independent protected exam, promotion or prior-skill retention."}
     _save_json(report, opts.output_dir / "academy-report.json")
     return report

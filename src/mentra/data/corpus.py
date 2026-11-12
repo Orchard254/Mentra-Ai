@@ -171,7 +171,9 @@ def load_foundation(path: str | Path, *, split: str) -> tuple[FoundationExample,
             raise ValueError(f"invalid foundation schema at line {number}")
         if any(not isinstance(v, str) or not v for v in obj.values()):
             raise ValueError(f"invalid foundation field at line {number}")
-        if obj["stage"] != "K0.P0" or obj["split"] != split or obj["pattern_family"] != "repeat_symbol":
+        if (obj["stage"] != "K0.P0" or obj["split"] != split or
+                obj["pattern_family"] != "repeat_symbol" or
+                obj["source"] != "project_generated_original"):
             raise ValueError(f"wrong foundation stage or split at line {number}")
         prefix, answer = obj["prefix"], obj["expected_next"]
         if not (2 <= len(prefix) <= 12 and len(answer) == 1 and

@@ -1,6 +1,8 @@
 """F1 code lesson: oracle-verified labels, disjoint splits, exam categories."""
 from collections import Counter
 
+import pytest
+
 from mentra.data.codes import (ALPHABET, EXAM_CATEGORIES, GROUP_CODES,
                                 categorize, code_answer, code_prompt, make_code_lesson,
                                 validate_code_lesson)
@@ -92,3 +94,41 @@ def test_code_first_position_covers_whole_alphabet():
     lesson = make_code_lesson()
     first_symbols = {row.prompt[len(PROMPT_PREFIX)] for row in lesson.train}
     assert first_symbols == set(ALPHABET)
+
+
+def test_code_confirmation_default_regenerates_the_frozen_items_exactly():
+    """Byte-identical regeneration of the 20261115 frozen confirmation.
+
+    The F1 frozen confirmation protocol pins the item digest; extending the
+    generator must not perturb it when ``exclude`` is omitted.
+    """
+    from mentra.data.codes import make_code_confirmation, validate_code_confirmation
+    from mentra.data.foundations import digest
+    lesson = make_code_lesson(seed=20261112)
+    confirmation = make_code_confirmation(lesson, seed=20261115)
+    assert digest(confirmation) == '142982232f1f9932cedc4393d87b3c212685836353f3e46ca14c178002c26f56'
+    audit = validate_code_confirmation(confirmation, lesson)
+    assert audit['items'] == 1120
+
+
+def test_code_confirmation_exclude_keeps_two_examinations_disjoint():
+    from mentra.data.codes import make_code_confirmation, validate_code_confirmation
+    lesson = make_code_lesson(seed=20261112)
+    frozen = make_code_confirmation(lesson, seed=20261115)
+    fresh = make_code_confirmation(lesson, seed=20261124, exclude=frozen)
+    prompts = {row.prompt for row in fresh}
+    assert not (prompts & {row.prompt for row in frozen})
+    audit = validate_code_confirmation(fresh, lesson, exclude=frozen)
+    assert audit['items'] == 1120
+    for name, bucket in audit['category_items'].items():
+        assert bucket >= 128, (name, bucket)
+
+
+def test_validate_code_confirmation_exclude_fails_closed():
+    from mentra.data.codes import make_code_confirmation, validate_code_confirmation
+    lesson = make_code_lesson(seed=20261112)
+    frozen = make_code_confirmation(lesson, seed=20261115)
+    fresh = list(make_code_confirmation(lesson, seed=20261124, exclude=frozen))
+    fresh[10] = frozen[0]
+    with pytest.raises(ValueError, match='overlaps the excluded'):
+        validate_code_confirmation(tuple(fresh), lesson, exclude=frozen)

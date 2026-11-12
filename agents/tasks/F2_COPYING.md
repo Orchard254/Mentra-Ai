@@ -203,3 +203,32 @@ weights), per-arm training evidence, F1-retention pre/post records, cost
 tables, preserved rejected arms, a review report, and an issue comment with
 exact commands and exit codes. The acceptance manifest registry is updated
 only at step 4 of the acceptance gate, after the owner's decision.
+
+## Amendment — 2026-11-12 (development run executed and NOT qualified)
+
+The run authorised by issue #82 executed exactly as preregistered at
+`research/f2-qualification/run.py` (committed `285978f`; runner pinned as
+`f1b2fed0…`). **No part of the protocol above changed; the examination was
+not re-opened for tuning; no threshold moved.** The measured outcome,
+recorded verbatim in `evidence/results.json` (LF digest `d55c7b94…`):
+**F2 is NOT qualified at development.** All three replay arms pass the F1
+retention gate (1.0000/1120 post) and termination, but every one fails
+`length:5` (.9325 / .9250 / .8825; requirement ≥ .95, n=400; Wilson 95%
+intervals [.9036,.9532] / [.8950,.9470] / [.8472,.9105]), and 20261131 also
+fails `length:6` (.9000). Qualified replay seeds: 0 of 3 (rule needs 2).
+Scratch scores .8769 and forgets everything as a fresh init (matched-budget
+read: replay arms are +7.9/+9.6/+9.1 exam points over scratch with F1
+retained at 1.0000); both disclosed ablations and all controls behaved
+exactly as preregistered (no-update and baseline: 0/1600, 0 optimizer steps,
+weights unchanged; no-replay arms: F1 collapses to exactly 0/1120 — replay is
+load-bearing). Per the failure policy, arms are preserved as-is, the accepted
+F1 parent remains the lineage root (byte-identical `26dfe6a9…`), and no
+acceptance is implied. **No frozen F2 confirmation may be opened on this
+evidence**; any reworked F2 attempt requires a newly preregistered amendment
+or design review, never a weakened 0.95 bar or a re-used examination. The
+retention examination seed 20261124 items were generated with an
+`exclude`-disjoint extension of the F1 confirmation generator (disjoint from
+the 20261115 frozen confirmation by construction; default-off, pinned by
+test against the frozen digest `142982232f…`). Review: `REVIEW.md`; report:
+`REPORT.md`; transcript: `tests.txt`. F2 acceptance remains a separate owner
+decision.

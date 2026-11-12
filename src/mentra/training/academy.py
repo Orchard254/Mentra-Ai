@@ -38,6 +38,14 @@ fingerprint and the registry entry, and present an equal recorded config.
 A bare development candidate, an off-digest file or a mismatched fingerprint
 fails before any optimizer step, leaving the parent checkpoint byte-for-byte
 untouched.
+
+Replay of prior-lesson verified rows is optional and **disclosed**: the
+``replay`` argument carries the prior rows and ``replay_per_batch`` fixes how
+many share every optimizer batch (the F2 contract uses 4 of 32, i.e. 12.5%).
+Replay presentations and replay answer tokens are counted exactly in the
+training record. Replay never touches validation or examination scoring and
+never weakens the parent checks; with no ``replay`` the sampling path is
+byte-for-byte the pre-replay path.
 """
 from __future__ import annotations
 
@@ -217,7 +225,8 @@ def verified_accepted_parent(parent, options: StageOptions, accepted_registry=No
     return model, fingerprint, file_sha, foundation, entry
 
 
-def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None) -> StageRun:
+def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None,
+                replay=None, replay_per_batch: int = 4) -> StageRun:
     """Teach one lesson to the native student and select on public validation.
 
     `parent` is an optional path to a **checkpoint accepted by the owner** that
@@ -228,6 +237,16 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     auditable. A live model object, a bare development candidate or an
     off-registry/off-digest file is rejected. `accepted_registry` overrides
     the committed default registry path (mainly for tests).
+
+    `replay` is an optional sequence of frozen, verified rows of a prior
+    lesson, offered to the stage as disclosed replay. Every optimizer batch
+    then holds exactly ``options.batch_size - replay_per_batch`` lesson rows
+    plus ``replay_per_batch`` replay rows (4 of 32 = 12.5% by default), with
+    replay presentations and replay answer tokens counted exactly in the
+    training record. Replay rows stay out of ``taught`` (selection and
+    replay accounting are separate from the lesson copy), and replay never
+    reaches validation or examination scoring. Omitting `replay` leaves the
+    sampling path unchanged.
     """
     if options.mode not in MODES:
         raise ValueError(f'unknown stage mode: {options.mode}')
@@ -237,6 +256,15 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         raise ValueError('stage learning rate must be positive')
     if parent is not None and options.mode == 'untrained':
         raise ValueError('an untrained stage cannot continue from a parent')
+    replay_rows = ()
+    if replay is not None:
+        replay_rows = tuple(replay)
+        if not replay_rows:
+            raise ValueError('replay must not be empty; omit it to train without replay')
+        if any(not isinstance(row, Row) for row in replay_rows):
+            raise ValueError('replay must be a sequence of Row records')
+        if not 1 <= replay_per_batch < options.batch_size:
+            raise ValueError('replay_per_batch must leave at least one lesson row per batch')
     torch.manual_seed(options.seed)
     rng = random.Random(options.seed)
     config = options.model_config()
@@ -261,6 +289,8 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     selected_loss: float | None = None
     selected_validation_loss: float | None = None
     tokens = 0
+    replay_presentations = 0
+    replay_tokens = 0
     iterations = 0
     optimizer_steps = 0
     best = None
@@ -268,7 +298,18 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     for step in range(1, options.max_steps + 1):
         if options.mode == 'untrained':
             break
-        batch = [taught[rng.randrange(len(taught))] for _ in range(options.batch_size)]
+        if replay_rows:
+            f2_count = options.batch_size - replay_per_batch
+            replay_batch = [replay_rows[rng.randrange(len(replay_rows))]
+                            for _ in range(replay_per_batch)]
+            _, replay_y = response_batch(replay_batch, config.context_size)
+            replay_tokens += int((replay_y != -100).sum())
+            replay_presentations += replay_per_batch
+            batch = ([taught[rng.randrange(len(taught))] for _ in range(f2_count)]
+                     + replay_batch)
+            rng.shuffle(batch)
+        else:
+            batch = [taught[rng.randrange(len(taught))] for _ in range(options.batch_size)]
         x, y = response_batch(batch, config.context_size)
         model.train()
         _, loss = model(x, y)
@@ -327,6 +368,11 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'accepted_parent_id': (accepted_entry or {}).get('id'),
         'accepted_parent_lesson': (accepted_entry or {}).get('lesson'),
         'answer_tokens_trained': tokens,
+        'replay_enabled': bool(replay_rows),
+        'replay_items_in_pool': len(replay_rows),
+        'replay_per_batch': replay_per_batch if replay_rows else 0,
+        'replay_example_presentations': replay_presentations,
+        'replay_answer_tokens': replay_tokens,
         'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),
         'history': history,

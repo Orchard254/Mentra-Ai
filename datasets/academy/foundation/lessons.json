@@ -1,0 +1,71 @@
+{
+  "schema": "mentra.academy-prerequisite-plan.v1",
+  "principle": "Teach only observable operations available to the student's current verified capabilities. An English prompt, a tokenizer ID or a correct copied answer is not evidence of semantic understanding.",
+  "stages": [
+    {
+      "id": "K0.P0",
+      "name": "Observe and reproduce raw symbols",
+      "prerequisites": [],
+      "input_mode": "raw_byte_continuation",
+      "goal": "Establish an observable copy/continuation interface without assuming English, counting, letter names, or classification.",
+      "proof": "Measured familiar and varied-length continuation; compare against a last-symbol-copy baseline.",
+      "implemented": true
+    },
+    {
+      "id": "K0.P1",
+      "name": "Recognize simple repetition and alternation",
+      "prerequisites": [
+        "K0.P0"
+      ],
+      "input_mode": "raw_byte_continuation",
+      "goal": "Distinguish repeated, alternating and other small motifs across changed operands.",
+      "proof": "Unseen combinations and rule contrasts beating trivial last-symbol copying.",
+      "implemented": false
+    },
+    {
+      "id": "K0.P2A",
+      "name": "Learn lowercase English alphabet inventory and order",
+      "prerequisites": [
+        "K0.P1"
+      ],
+      "input_mode": "raw_byte_continuation",
+      "goal": "Learn ordered relationships across a to z, with adjacent and longer-range probes.",
+      "proof": "Novel positions and spans, not just repetition of a complete alphabet string.",
+      "implemented": false
+    },
+    {
+      "id": "K0.P2B",
+      "name": "Learn the inventory has 26 members",
+      "prerequisites": [
+        "K0.P2A"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Connect the known ordered inventory to the factual cardinality 26; teach numeral notation before testing it.",
+      "proof": "Demonstrate the cardinality fact with already-taught notation; do not claim general counting ability.",
+      "implemented": false
+    },
+    {
+      "id": "K0.P3",
+      "name": "Discover uppercase/lowercase mapping",
+      "prerequisites": [
+        "K0.P2B"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Relate lowercase symbols to uppercase variants and learn the case distinction.",
+      "proof": "New pairings and varying prompts after the prompt notation itself has been taught.",
+      "implemented": false
+    },
+    {
+      "id": "K1",
+      "name": "Reuse symbols for ordered combination",
+      "prerequisites": [
+        "K0.P3"
+      ],
+      "input_mode": "taught_symbolic_notation",
+      "goal": "Combine familiar symbols in order, eventually forming syllables and words.",
+      "proof": "Novel operand combinations and retention of earlier accepted competencies.",
+      "implemented": false
+    }
+  ],
+  "advancement": "Only a separately implemented protected examination and accepted parent checkpoint lineage can unlock stages after K0.P0. Public development results and training loss NEVER certify passage."
+}

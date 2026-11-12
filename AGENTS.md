@@ -9,6 +9,14 @@ These rules are mandatory for agents working in this repository. Read the README
 - Source of truth for running code: `src/mentra/`. Source of truth for past evidence: `research/INDEX.md` plus its fixed archive commit. Do not reintroduce 70+ experimental modules into the active package.
 - The original model and tokenizer were moved **byte-for-byte** from the archive. Architectural changes require an ADR and clean baseline comparison, not unreviewed replacement.
 
+## Stage-gated delivery program (required)
+
+The strategic delivery plan is [`docs/product/DELIVERY_PLAN.md`](docs/product/DELIVERY_PLAN.md) and the machine-readable dependency/evidence contract is [`agents/program.json`](agents/program.json); [program issue #46](https://github.com/Orchard254/Mentra-Ai/issues/46) coordinates the work. **The 9 delivery gates are NOT 9 new software modules.** Keep the existing 16-domain architecture frozen unless an approved ADR and migration tests justify changing it.
+
+Before accepting an issue, identify its G00–G08 gate and dependency status. Pre-register measurable success, cost, baselines, failed-case behavior and test/data splits before model experiments; do not treat closed issues, tests passing or reduced training loss as proof of intelligent learning. An independent reviewer must confirm required evidence to graduate a gate. Work on the G02→G06→G07 product path can continue when the G04/G05 research path stalls, but do not claim advanced-learning superiority until G08 qualifies.
+
+After two distinct complete failed approaches to the same hypothesis, pause and record a design review with alternatives instead of unbounded retries or sealed-test tuning. Never require owner-written code, and never enable paid training without explicit approval.
+
 ## Work contract — one bounded outcome per PR
 
 1. State the hypothesis/bug, acceptance criteria and relevant files in a tracked issue or `agents/tasks/` task contract. Write an ADR for architectural changes.

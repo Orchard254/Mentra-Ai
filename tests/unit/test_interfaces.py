@@ -28,3 +28,15 @@ def test_prerequisite_first_commands_are_explicit():
     ])
     assert advanced.research_only is False
     assert main(["academy-plan"]) == 0
+
+def test_same_student_relation_research_requires_explicit_opt_in():
+    commands = next(action.choices for action in parser()._actions
+                    if isinstance(action, argparse._SubParsersAction))
+    assert "academy-relation-train" in commands
+    assert "academy-relation-evaluate" in commands
+    args = commands["academy-relation-train"].parse_args([
+        "--train-file", "a.jsonl", "--val-file", "b.jsonl",
+        "--output-dir", "out", "--parent-checkpoint", "p0.pt",
+        "--p0-diagnostic", "p0-diag.jsonl"
+    ])
+    assert args.research_only is False

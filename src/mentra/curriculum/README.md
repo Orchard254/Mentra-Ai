@@ -1,12 +1,9 @@
 # curriculum subsystem
 
-**Status:** reserved.  
-**Responsibility:** Own the required Academy prerequisite graph and mastery-led lesson sequence (K0 alphabet → K1 blending → K2 meanings/relations → sentences/paragraphs and later subjects), including diagnostic/remedial choices and promotion prerequisites. **Not yet implemented**; the contract is mandatory product behavior, not optional research.
+**Status:** Active prerequisite-stage planner only. The prerequisite graph is authoritative in [lessons.json](../../../datasets/academy/foundation/lessons.json), validated by planner.py and tested in tests/unit/test_curriculum.py. This is a real defensive implementation, **not** a claimed full curriculum/teacher/remediation engine.
 
-**Reserved extension point:** the first candidate implementation is `planner.py` and must be created only with a real implementation, independent tests (`tests/unit/test_curriculum.py`), a documented issue, and an architecture review. No empty Python placeholder modules are permitted.
+**Owner-directed learning order:** K0.P0 raw-symbol copy calibration → K0.P1 repetition/alternation contrasts → K0.P2A alphabet inventory/order → K0.P2B cardinality 26 with taught notation → K0.P3 case mapping → K1 ordered combination. Each step starts at the student’s previously **demonstrated** level. No natural-language question is an acceptable novice task before the question vocabulary itself has been taught.
 
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+**Fail-closed state:** only P0 can be trained. No sealed promotion examiner, cryptographically verified accepted parent, old-skill retention gate, or later-stage continuation exists yet. Public diagnostic results do not unlock later stages. An encoder's capacity to represent "A" is not evidence of understanding A.
 
-**Owner's contract:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). When activated, `planner.py` must plan per-competency lessons and consult read-only independent exam/retention results; it must never read sealed tests or mark exposure as mastery. The 95% K0 per-family target is a proposal to preregister, not a score.
-
-**Teaching progression:** worked examples → guided partial answers → independent transfer tests → competency exam. Once a prerequisite has repeatedly demonstrated mastery, use it in harder lessons instead of repeating basic drills; monitor retention with lightweight exams, then assign targeted remediation on evidenced regression. Permit different well-structured explanations for the same concept. Full specification: [Academy contract](../../../docs/product/LEARNING_CONTRACT.md).
+**Agent policy:** follow AGENTS.md, the [Academy contract](../../../docs/product/LEARNING_CONTRACT.md), [ADR 0005](../../../docs/architecture/adr/0005-novice-pattern-prerequisites.md), and docs/architecture/MODULES.md. Do not introduce numbered source files or silently change prerequisites.

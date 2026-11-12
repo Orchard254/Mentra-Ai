@@ -8,7 +8,7 @@
 
 | Gate | Result that matters | Acceptance evidence | Related issues |
 |---|---|---|---|
-| **G00 — Safe AI delivery** | An actual coding agent can change code safely | Runner-executed tests, protected `main`, agent-created tested PR, independent review, audit and rollback; do not confuse zero-step Actions failure with executed CI | [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45) |
+| **G00 — Safe AI delivery** | An actual coding agent can change code safely | Independently verified agent-runner tests (source SHA, logs, exit codes), protected `main`, a real tested agent PR, independent review, audit and rollback; explicitly disclose GitHub Actions credit blockage | [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45) |
 | **G01 — Native checkpoint** | A recoverable, separately executable model trained from random weights | Two reproducible runs, verified actual optimizer updates and resume, checkpoint checksum + restore from authorized storage, source/data/config cost record | To be scoped |
 | **G02 — Foundational language** | Better verified language behavior than a weak micro-grammar | Licensed provenance, disjoint data, independently held-out reading/instruction tests, strong scratch control and honest multi-seed report | [#39](https://github.com/Orchard254/Mentra-Ai/issues/39) |
 | **G03 — Concept relations** | Generalize from understood concepts rather than seen templates | At least two different concept families, unfamiliar combinations, alternate word order/surface forms, controls and fresh-seed testing | To be scoped |
@@ -26,7 +26,7 @@ Each gate is split into **three separately reviewable work items** in [`agents/p
 
 | Gate | Work item 1 | Work item 2 | Work item 3 |
 |---|---|---|---|
-| G00 | Restore actual CI runs | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
+| G00 | Run independently verified tests in a trusted agent environment | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
 | G01 | Prove scratch-training provenance | Validate exact resume and independent inference | Backup and restore actual weights |
 | G02 | License and partition language data | Build independent language benchmarks | Train and audit native checkpoint |
 | G03 | Verifier-grounded concept tasks | Novel relational/compositional splits | Confirm transfer against controls |
@@ -85,6 +85,6 @@ A failed experiment is valid research evidence. Do not conceal it, repeatedly tu
 
 ## Operating status — November 12, 2026
 
-The 16-domain architecture is merged; **9 are initial implementations, 7 are reserved**, none is an advanced learning claim. G00 is **not completed**: the `main` branch is not protected, and recent GitHub-hosted CI jobs executed zero steps without a runner. The native model can train in local smoke tests, but an independently backed-up and scientifically qualified production checkpoint is not established. G01–G08 remain unqualified. Current issues [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45), [#39](https://github.com/Orchard254/Mentra-Ai/issues/39), and [#40](https://github.com/Orchard254/Mentra-Ai/issues/40) remain the bounded active backlog.
+The 16-domain architecture is merged; **9 are initial implementations, 7 are reserved**, none is an advanced learning claim. G00 is **not completed**: `main` is not protected. The owner confirmed GitHub Actions credits are exhausted, so its hosted jobs execute zero steps. A trusted agent runtime can run the required commands with independently reviewed logs; never pretend hosted CI is green or require payment. The first agent PR must remain under supervised review until protection is enforced. The native model can train in local smoke tests, but an independently backed-up and scientifically qualified production checkpoint is not established. G01–G08 remain unqualified. Current issues [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45), [#39](https://github.com/Orchard254/Mentra-Ai/issues/39), and [#40](https://github.com/Orchard254/Mentra-Ai/issues/40) remain the bounded active backlog.
 
 **Important:** This program should prevent endless refactoring and unbounded research PRs. It sets clear gates and preserves negative results; it does **not** guarantee that any particular scientific hypothesis will eventually succeed.

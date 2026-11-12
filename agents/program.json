@@ -14,7 +14,8 @@
     "parallelism": "G06 product work may proceed once G02 passes without waiting for research G04/G05. G07 beta may ship with scientific limitations; G08 remains a separate claim.",
     "source_constraint": "Student neural weights start from a project-controlled random initialization; optional teacher model weights never silently become student weights.",
     "protected_data": "Sealed tests remain unseen during training, lesson selection and PR tuning; benchmark updates require independent preregistration.",
-    "task_size": "One work_item per focused task/PR, split further if needed; do not close parent gate on a docs-only or test-only milestone."
+    "task_size": "One work_item per focused task/PR, split further if needed; do not close parent gate on a docs-only or test-only milestone.",
+    "unavailable_hosted_ci": "No GitHub Actions credit is currently available (owner confirmed, 2026-11-12). Do not require payment or claim hosted CI passed; verified tests in a trusted AI-agent coding environment may substitute for code-quality evidence with full logs and independent review. G00 still requires branch protection and a real supervised agent PR before any unattended merge."
   },
   "gates": [
     {
@@ -33,7 +34,7 @@
       ],
       "outcome": "Verified issue-to-PR agent execution with real tests, branch protection, review, rollback and least-privilege credentials.",
       "evidence": [
-        "Working CI run with nonzero executed steps and successful core tests",
+        "An independently witnessed test run executed in the coding agent's trusted environment or another owner-authorized runner, with exact source SHA, pinned dependencies, full logs/exit codes, all core commands and reviewable evidence; explicitly record unavailable GitHub-hosted CI due exhausted credits",
         "Protected main verified by blocked unsafe direct write",
         "A real coding-agent PR with regression test and independent code review",
         "Security and rollback audit; no hidden paid service"
@@ -41,8 +42,8 @@
       "work_items": [
         {
           "id": "G00.1",
-          "title": "Restore CI execution",
-          "acceptance_artifact": "One witnessed runner with actual core test steps, failure triage and exact logs",
+          "title": "Verify tests outside unavailable paid GitHub Actions",
+          "acceptance_artifact": "Trusted agent/local runner executes core, architecture and integration tests plus native doctor/build; attach exact log, source SHA, commands, environment and exit codes, independently reviewed; hosted CI credit block disclosed",
           "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
         },
         {

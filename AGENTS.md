@@ -22,7 +22,7 @@ After two distinct complete failed approaches to the same hypothesis, pause and 
 1. State the hypothesis/bug, acceptance criteria and relevant files in a tracked issue or `agents/tasks/` task contract. Write an ADR for architectural changes.
 2. Work in `feat/`, `fix/`, `refactor/` or `research/` branches. Do not mix feature work with mass historical archive migration.
 3. Add regression tests **before** or with behavior changes. Tests must test real native neural state when the behavior involves training, loading, freezing, gradients, or replay.
-4. Run locally: `python -m pip install -e '.[dev]'`, `mentra doctor`, `pytest -q`, and relevant targeted trials. Record exact commands, source commit, environmental constraints and outputs. If checks are blocked, say so; do not claim they passed.
+4. Run locally: `python -m pip install -e '.[dev]'`, `mentra doctor`, `pytest -q`, and relevant targeted trials. Record exact commands, source commit, environmental constraints and outputs. GitHub Actions credits are currently exhausted (owner confirmed 2026-11-12), so hosted CI may run zero steps. Execute tests in a trusted local/agent environment; attach exact commands, source SHA, environment, exit codes and full evidence, and obtain independent review. Do not call that a passing hosted CI run. Do not pay for CI or grant unattended merge until protected `main` and real agent-review gates are verified.
 5. No PR without a clear diff, test record, risk assessment and rollback description. Review against the task's acceptance criteria. Do not equate more lines/commits with improved AI capabilities.
 6. On merge, update the task status and architecture/evidence documents. Never silently change official training protocols or previously adjudicated results.
 

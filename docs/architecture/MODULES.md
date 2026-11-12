@@ -1,0 +1,56 @@
+# Mentra subsystem contracts and agent-proof layout
+
+The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine have working initial code, seven are reserved for the approved research/product roadmap.
+
+## Design principles
+
+- Organize **by responsibility**, never by current milestone, date, worker, ticket, model version or experiment number.
+- A domain owns its code, public entry points, tests and contract. Add functionality to the domain's existing canonical file until a coherent new file is justified by a task and tests. **Source files must stay below 400 physical lines**; file splits must follow real responsibilities rather than task numbers.
+- A new domain requires a reviewed ADR and a manifest update. **No new top-level Python module** under `src/mentra` except the small stable CLI entry point and package bootstrapping.
+- Names must describe a stable responsibility: `corpus.py`, `trainer.py`, `metrics.py`, `checkpoints.py`. Forbidden: `trainer_v5.py`, `new_model.py`, `final_fix2.py`, `task39.py`.
+- Reserved domains contain a README describing their ownership. **They intentionally have no runnable Python** until they deliver independently tested behavior. Python source control cannot preserve an empty directory.
+- The production public CLI stays `mentra` and `python -m mentra`; implementation is `mentra.interfaces.cli`, allowing internal module moves without breaking user commands.
+- Keep immutable history at archive SHA `606169f40461ac0fc3e27b7f38beade5edcd1df1`. Move archived experimental code into the new tree only when its value is independently demonstrated.
+
+## Boundaries and verification status
+
+| Mechanism | Canonical folder | Now | Evidence required to graduate |
+|---|---|---|---|
+| Data and provenance | `data` | Implemented (basic corpus) | source licensing, structural and semantic contamination audit |
+| Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
+| Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
+| Training | `training` | Implemented (scratch + exact resume) | optimizer state, deterministic resume, negative inputs |
+| Evaluation | `evaluation` | Implemented (byte metrics only) | held-out eval, metrics, independent reasoning/coding suites |
+| Curriculum | `curriculum` | Reserved | prerequisite scheduler, diagnostic/test isolation, fixed baseline |
+| Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |
+| Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
+| Continual memory | `memory` | Reserved | retention/transfer with strong matched-cost controls |
+| Checkpoints/artifacts | `artifacts` | Implemented | atomic save, schema rejection, SHA provenance and restore |
+| Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
+| Interfaces | `interfaces` | Implemented (CLI) | stable CLI; HTTP API only after security and model readiness |
+| Orchestration | `orchestration` | Reserved | auditable jobs, approvals, resume and failure visibility |
+| Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
+| Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |
+| Infrastructure | `infrastructure` | Implemented (doctor) | CPU/GPU environment diagnostics without hidden spending |
+
+## Import direction
+
+`interfaces` and `orchestration` may coordinate dependencies, but lower-layer domains must not import the public CLI, hosted services or orchestration; `modeling` and `tokenization` must remain self-contained. Teachers are optional and **never** a dependency of model inference. The package layout and critical boundaries have executable architecture tests.
+
+## Test policy
+
+Every implemented domain has a focused file at `tests/unit/test_<domain>.py`. Integration tests live under `tests/integration/`, architecture/contract tests under `tests/architecture/`, with safety tests in `tests/safety/` as that suite grows. Activation of a reserved mechanism requires replacing its README-only state with a real Python module, domain-specific unit tests, integration behavior and a manifest status change. This is a **gate**, not a collection of no-op stubs.
+
+### Standard agent commands
+
+```bash
+python -m pip install -e '.[dev]'
+mentra doctor
+pytest -q tests/unit
+pytest -q tests/architecture
+pytest -q tests/integration
+pytest -q
+python -m build --no-isolation
+```
+
+For model behavior, additionally run relevant real train/generate/resume and isolated test data; do not treat directory structure as scientific progress.

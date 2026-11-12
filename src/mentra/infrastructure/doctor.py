@@ -6,8 +6,8 @@ import sys
 
 import torch
 
-from .model import MentraLM, ModelConfig
-from .tokenizer import ByteTokenizer
+from ..modeling.transformer import MentraLM, ModelConfig
+from ..tokenization.byte import ByteTokenizer
 
 
 def run_doctor() -> dict:

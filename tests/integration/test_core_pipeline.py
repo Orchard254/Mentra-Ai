@@ -8,14 +8,14 @@ import unittest
 
 import torch
 
-from mentra.checkpoints import load_checkpoint
+from mentra.artifacts.checkpoints import load_checkpoint
 from mentra.cli import main
-from mentra.datasets import load_corpus
-from mentra.doctor import run_doctor
-from mentra.inference import generate
-from mentra.model import MentraLM, ModelConfig
-from mentra.tokenizer import ByteTokenizer
-from mentra.train import TrainOptions, train
+from mentra.data.corpus import load_corpus
+from mentra.infrastructure.doctor import run_doctor
+from mentra.inference.generate import generate
+from mentra.modeling.transformer import MentraLM, ModelConfig
+from mentra.tokenization.byte import ByteTokenizer
+from mentra.training.trainer import TrainOptions, train
 
 
 def write_datasets(root: Path) -> tuple[Path, Path]:

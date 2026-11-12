@@ -8,12 +8,20 @@ PLAN_FILE = Path(__file__).resolve().parents[3] / "datasets/academy/foundation/l
 EXPECTED = {
     "K0.P0": (),
     "K0.P1": ("K0.P0",),
-    "K0.P2A": ("K0.P1",),
-    "K0.P2B": ("K0.P2A",),
-    "K0.P3": ("K0.P2B",),
-    "K1": ("K0.P3",),
+    "K0.P2": ("K0.P1",),
+    "K0.P3": ("K0.P2",),
+    "K0.P4": ("K0.P3",),
+    "K0.A0": ("K0.P4",),
+    "K0.A1": ("K0.A0",),
+    "K0.A2": ("K0.A1",),
+    "K1": ("K0.A2",),
 }
-RAW_STAGE = {"K0.P0", "K0.P1", "K0.P2A"}
+INPUT_MODES = {
+    "K0.P0": "raw_byte_continuation",
+    "K0.P1": "compact_pair_relation",
+    **{name: "taught_symbolic_notation" for name in
+       ("K0.P2", "K0.P3", "K0.P4", "K0.A0", "K0.A1", "K0.A2", "K1")},
+}
 
 
 def load_plan(path: str | Path = PLAN_FILE) -> dict:
@@ -30,16 +38,18 @@ def load_plan(path: str | Path = PLAN_FILE) -> dict:
         name = item["id"]
         if tuple(item.get("prerequisites", ())) != EXPECTED[name]:
             raise ValueError(f"missing or reordered prerequisites for {name}")
-        needed_mode = "raw_byte_continuation" if name in RAW_STAGE else "taught_symbolic_notation"
+        needed_mode = INPUT_MODES[name]
         if item.get("input_mode") != needed_mode:
             raise ValueError(f"premature natural language or unsupported input mode in {name}")
         if any(not isinstance(item.get(field), str) or not item[field].strip()
                for field in ("name", "goal", "proof")):
             raise ValueError(f"missing independently testable goal for {name}")
-        if not isinstance(item.get("implemented"), bool):
-            raise ValueError(f"missing implementation flag for {name}")
-    if [x["id"] for x in stages if x["implemented"]] != ["K0.P0"]:
-        raise ValueError("only the primitive K0.P0 candidate trainer is implemented")
+        if (not isinstance(item.get("implemented"), bool) or
+                not isinstance(item.get("research_only"), bool)):
+            raise ValueError(f"missing implementation or research-only flag for {name}")
+    if ([x["id"] for x in stages if x["implemented"]] != ["K0.P0", "K0.P1"]
+            or [x["id"] for x in stages if x["research_only"]] != ["K0.P1"]):
+        raise ValueError("only P0 candidate and P1 research-only trial may be implemented")
     return plan
 
 
@@ -48,7 +58,8 @@ def stage_status() -> list[dict]:
     return [{
         "stage": item["id"], "name": item["name"],
         "prerequisites": item["prerequisites"], "input_mode": item["input_mode"],
-        "implementation": "candidate_only" if item["implemented"] else "not_implemented",
+        "implementation": ("research_only_trial" if item["research_only"]
+                           else "candidate_only" if item["implemented"] else "not_implemented"),
         "can_start_without_accepted_parent": item["id"] == "K0.P0",
         "mastered": False,
     } for item in load_plan()["stages"]]

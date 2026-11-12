@@ -34,7 +34,7 @@ def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
     report = train_academy_k0(AcademyTrainOptions(train_exercises=train, val_exercises=val,
                                                   output_dir=output, max_steps=2, eval_every=1,
                                                   batch_size=2, d_model=16, n_layers=1,
-                                                  n_heads=2, context_size=256))
+                                                  n_heads=2, context_size=256, research_only=True))
     assert report["status"] == "candidate_not_graduated"
     assert report["new_optimizer_steps"] == 2
     checkpoint = load_checkpoint(output / "candidate.pt")
@@ -46,4 +46,14 @@ def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
         train_academy_k0(AcademyTrainOptions(train_exercises=train, val_exercises=val,
                                              output_dir=output, max_steps=1,
                                              d_model=16, n_layers=1, n_heads=2,
-                                             context_size=256))
+                                             context_size=256, research_only=True))
+def test_english_case_training_is_blocked_as_first_lesson(tmp_path: Path):
+    root = Path(__file__).resolve().parents[2] / "datasets/academy/k0"
+    with pytest.raises(ValueError, match="prerequisite"):
+        train_academy_k0(AcademyTrainOptions(
+            train_exercises=root / "teaching_examples.jsonl",
+            val_exercises=root / "validation_examples.jsonl",
+            output_dir=tmp_path / "incorrect-first-lesson",
+            max_steps=1,
+        ))
+    assert not (tmp_path / "incorrect-first-lesson").exists()

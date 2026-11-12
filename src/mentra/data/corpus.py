@@ -194,3 +194,62 @@ def reject_foundation_overlap(train: tuple[FoundationExample, ...],
     prompts = {x.prefix for x in train}
     if any(x.id in ids or x.prefix in prompts for x in validation):
         raise ValueError("foundation train/validation leakage")
+@dataclass(frozen=True)
+class RelationExample:
+    """A raw, independently oracle-checked symbol-pair identity exercise."""
+    id: str
+    stage: str
+    split: str
+    cohort: str
+    left: str
+    right: str
+    prefix: str
+    expected_next: str
+    source: str
+
+
+def load_relations(path: str | Path, *, split: str) -> tuple[RelationExample, ...]:
+    """No English prompts: a|a=1 (same) or a|b=0 (different)."""
+    import json
+
+    if split not in {"train", "validation", "diagnostic"}:
+        raise ValueError("relation loader only accepts public development splits")
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    if not lines:
+        raise ValueError("empty relation data")
+    allowed = set(RelationExample.__dataclass_fields__)
+    seen_ids: set[str] = set()
+    seen_prefixes: set[str] = set()
+    result = []
+    for line_no, line in enumerate(lines, 1):
+        try:
+            obj = json.loads(line)
+        except json.JSONDecodeError as err:
+            raise ValueError(f"invalid relation JSON at line {line_no}") from err
+        if not isinstance(obj, dict) or set(obj) != allowed:
+            raise ValueError(f"invalid relation schema at line {line_no}")
+        if any(not isinstance(v, str) or not v for v in obj.values()):
+            raise ValueError(f"invalid relation field at line {line_no}")
+        a, b = obj["left"], obj["right"]
+        if (obj["stage"] != "K0.P1" or obj["split"] != split or
+                obj["source"] != "project_generated_original" or
+                len(a) != 1 or len(b) != 1 or
+                not (a.isascii() and b.isascii() and a.islower() and b.islower()
+                     and a.isalpha() and b.isalpha()) or
+                obj["prefix"] != f"{a}|{b}=" or
+                obj["expected_next"] != ("1" if a == b else "0")):
+            raise ValueError(f"relation oracle or provenance rejected line {line_no}")
+        if obj["id"] in seen_ids or obj["prefix"] in seen_prefixes:
+            raise ValueError(f"duplicate relation example at line {line_no}")
+        seen_ids.add(obj["id"])
+        seen_prefixes.add(obj["prefix"])
+        result.append(RelationExample(**obj))
+    return tuple(result)
+
+
+def reject_relation_overlap(a: tuple[RelationExample, ...],
+                            b: tuple[RelationExample, ...]) -> None:
+    ids = {x.id for x in a}
+    inputs = {x.prefix for x in a}
+    if any(x.id in ids or x.prefix in inputs for x in b):
+        raise ValueError("relation example leakage across splits")

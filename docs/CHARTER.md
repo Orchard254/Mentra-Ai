@@ -3,7 +3,9 @@
 **Status:** Active research; official V0.3 unchanged. **Owner adjudication:** V0.41 final verdict is **TRANSFER CRITERION NOT MET**.
 
 ## Long-term product mission
-Build **Mentra as the owner's own, independently runnable AI model**, with model code, trained weights/checkpoints, training and inference workflows, and increasingly useful language and reasoning capabilities under the project's control. This is a model-building undertaking, **not** a chatbot/API wrapper, teacher interface, or research score alone. Existing neural network methods can be used without pretending they are novel; the trained student must function independently of any external teacher after training.
+Build **Mentra as the owner's own general-purpose, independently runnable AI model with advanced learning and reasoning capabilities**, with model code, trained weights/checkpoints, training and inference workflows, and increasingly useful language and reasoning capabilities under the project's control. This is a model-building undertaking, **not** a chatbot/API wrapper, teacher interface, or research score alone. Existing neural network methods can be used without pretending they are novel; the trained student must function independently of any external teacher after training.
+
+The desired product ultimately supports helpful conversation, writing, coding, analysis, question answering and problem solving, backed by independently validated trained weights. [Product vision](PRODUCT_VISION.md) defines milestones for this model capability track; small-grammar research benchmarks remain useful but are not themselves the product.
 
 ## Distinctive scientific hypothesis
 As Mentra grows, its own learning should make subsequent learning more efficient: preserve old abilities without replaying old labeled examples, selectively reuse previous knowledge, generalize to unfamiliar mechanisms and reduce the complete cost of mastering comparable new tasks. Teacher-guided lessons are merely one possible technique for achieving this. The five-new-skill/two-family criterion is an **intermediate scientific milestone**, not the definition of the final model.

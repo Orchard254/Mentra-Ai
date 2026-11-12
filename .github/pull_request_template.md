@@ -16,8 +16,8 @@
 - What raw tokens / symbols / notation has THIS student independently demonstrated?
 - What does the next example secretly require (English question, digit count, order, case words)?
 - Why is the prerequisite checkpoint accepted; show trusted exam and parent SHA, or mark blocked:
-- Which **negative shortcut control** (last-symbol copy, constant answer, memorized template) must be beaten?
-- Source of truth: datasets/academy/foundation/lessons.json; K0.P0 → K0.P1 → K0.P2A → K0.P2B → K0.P3 → K1.
+- Which **negative shortcut control** (last-symbol copy, constant answer, changed pair or novel label) must be beaten? Is this truly a novel symbol to the student or only novel to the current lesson? Report per-class recalls, balanced accuracy and retention.
+- Source of truth: datasets/academy/foundation/lessons.json; K0.P0 copy → K0.P1 SAME/DIFFERENT → K0.P2 JOIN → K0.P3 transforms → K0.P4 relations → K0.A0 order → K0.A1 size → K0.A2 case → K1.
 - [ ] Not teaching uppercase/lowercase or English questions as the untrained student's first lesson
 - [ ] No claim that a high P0 copy score establishes pattern discovery
 

@@ -1,0 +1,229 @@
+{
+  "schema": "mentra.delivery-program.v1",
+  "purpose": "Original Mentra general-purpose model plus independently qualified advanced learning; contracts for AI-led delivery, not claims of completion.",
+  "program_issue": "https://github.com/Orchard254/Mentra-Ai/issues/46",
+  "owner_role": "Approve only account access, secrets and spending; agents implement all source and tests.",
+  "domain_registry": "architecture/modules.json",
+  "status_source": "Linked GitHub issues, accepted PRs and independently verified evidence; do not self-promote from this JSON.",
+  "release_policy": "G07 allows an honestly scoped limited beta without implying G04/G05/G08 succeeded. Claim advanced-learning advantages only after independent G08 qualification.",
+  "gate_rules": {
+    "per_task": "One bounded, reviewable GitHub issue/PR at a time; no numbered or task-named product files.",
+    "before_training": "Preregister success criteria, data separation, controls, leakage audit, allowed compute and max attempts before using fresh protected tests.",
+    "graduation": "Independent reviewer confirms every gate evidence item; source/checkpoint SHA and test report linked; tests alone never certify model intelligence.",
+    "negative_result": "Preserve failing experiments. After two substantially different fully tested failed approaches, pause and perform design review; escalate additional cost to owner rather than retry forever.",
+    "parallelism": "G06 product work may proceed once G02 passes without waiting for research G04/G05. G07 beta may ship with scientific limitations; G08 remains a separate claim.",
+    "source_constraint": "Student neural weights start from a project-controlled random initialization; optional teacher model weights never silently become student weights.",
+    "protected_data": "Sealed tests remain unseen during training, lesson selection and PR tuning; benchmark updates require independent preregistration."
+  },
+  "gates": [
+    {
+      "id": "G00",
+      "title": "Controlled AI-agent delivery",
+      "track": "engineering",
+      "depends_on": [],
+      "issues": [
+        41,
+        45
+      ],
+      "domains": [
+        "infrastructure",
+        "interfaces",
+        "governance"
+      ],
+      "outcome": "Verified issue-to-PR agent execution with real tests, branch protection, review, rollback and least-privilege credentials.",
+      "evidence": [
+        "Working CI run with nonzero executed steps and successful core tests",
+        "Protected main verified by blocked unsafe direct write",
+        "A real coding-agent PR with regression test and independent code review",
+        "Security and rollback audit; no hidden paid service"
+      ]
+    },
+    {
+      "id": "G01",
+      "title": "Reproducible native model checkpoint",
+      "track": "foundation",
+      "depends_on": [
+        "G00"
+      ],
+      "issues": [],
+      "domains": [
+        "modeling",
+        "training",
+        "artifacts",
+        "tokenization",
+        "inference"
+      ],
+      "outcome": "Independently trained from-scratch weights with reproducible checkpoint provenance, actual inference and verified backup/restore.",
+      "evidence": [
+        "Two independent reproducible training runs with source/config/data hashes",
+        "Full optimizer/RNG resume and independent checkpoint load verified",
+        "Checkpoint stored in durable authorized storage and SHA checked after restoration",
+        "Known-size compute time, token count and negative controls reported"
+      ]
+    },
+    {
+      "id": "G02",
+      "title": "Useful language foundation",
+      "track": "product",
+      "depends_on": [
+        "G01"
+      ],
+      "issues": [
+        39
+      ],
+      "domains": [
+        "data",
+        "tokenization",
+        "training",
+        "evaluation",
+        "inference"
+      ],
+      "outcome": "A student with demonstrable foundational language abilities, trained on legally usable data, not merely a byte-copying grammar.",
+      "evidence": [
+        "Licensed corpus manifest with validated disjoint train/diagnostic/validation/sealed-test sources",
+        "Pre-registered independent reading/instruction/next-token metrics and strong from-scratch control",
+        "Multi-seed held-out results with errors, costs and trained checkpoint SHA",
+        "Actual standalone text inference; capabilities and weaknesses openly documented"
+      ]
+    },
+    {
+      "id": "G03",
+      "title": "Verified concept and relation acquisition",
+      "track": "research",
+      "depends_on": [
+        "G01"
+      ],
+      "issues": [],
+      "domains": [
+        "concepts",
+        "evaluation",
+        "data",
+        "training"
+      ],
+      "outcome": "Learn connections among quantities, categories, actions and relations and apply them to genuinely novel combinations.",
+      "evidence": [
+        "At least two preregistered independent rule/concept families with verifier-grounded targets",
+        "Input and structural novelty; paraphrase and positional changes withheld from training",
+        "Comparison to memorization/template and matched scratch baselines",
+        "Independent multi-seed generalization and ablations with failures preserved"
+      ]
+    },
+    {
+      "id": "G04",
+      "title": "Adaptive teaching efficacy",
+      "track": "research",
+      "depends_on": [
+        "G03"
+      ],
+      "issues": [
+        40
+      ],
+      "domains": [
+        "curriculum",
+        "teachers",
+        "evaluation",
+        "training"
+      ],
+      "outcome": "Test whether diagnosis-driven, verified teaching improves learning under a fair all-in resource budget.",
+      "evidence": [
+        "Optional teacher plans lessons, independent validators check answers; no teacher used for inference",
+        "Adaptive, strong fixed and randomized baselines share model initialization and controlled budgets",
+        "Total data tokens, teacher generations, diagnostics, train compute and storage fully counted",
+        "Pre-registered positive transfer/efficiency criterion repeated across unseen seeds and multiple tasks"
+      ]
+    },
+    {
+      "id": "G05",
+      "title": "Continual retention and reuse",
+      "track": "research",
+      "depends_on": [
+        "G03",
+        "G04"
+      ],
+      "issues": [],
+      "domains": [
+        "memory",
+        "concepts",
+        "training",
+        "evaluation"
+      ],
+      "outcome": "Demonstrate efficient accumulation of skills without unacceptable forgetting or relying on old labelled-task rehearsal.",
+      "evidence": [
+        "Five successive new skills across at least two rule families evaluated on sealed task suites",
+        "Old-skill retention and new-skill accuracy monitored at every transition",
+        "Scratch and isolated-module controls at matched all-in cost, including additional parameters",
+        "No old labelled-example rehearsal in the claimed protocol; fresh seeds and negative-transfer checks"
+      ]
+    },
+    {
+      "id": "G06",
+      "title": "Broader reasoning and coding",
+      "track": "product",
+      "depends_on": [
+        "G02"
+      ],
+      "issues": [],
+      "domains": [
+        "modeling",
+        "training",
+        "evaluation",
+        "inference"
+      ],
+      "outcome": "Extend measured real-world language competence into multi-step reasoning, coding and instruction following.",
+      "evidence": [
+        "Pre-registered independent language, math, multi-step and executable-code evaluations",
+        "Unseen tasks and leak audits against current training/teacher materials",
+        "Comparisons against strong same-budget scratch controls and failure-case analysis",
+        "Standalone checkpoint with measured latency, memory, training and evaluation costs"
+      ]
+    },
+    {
+      "id": "G07",
+      "title": "Honest standalone assistant beta",
+      "track": "product",
+      "depends_on": [
+        "G06"
+      ],
+      "issues": [],
+      "domains": [
+        "inference",
+        "interfaces",
+        "governance",
+        "observability",
+        "artifacts"
+      ],
+      "outcome": "A deployable, independently runnable assistant with model card, privacy safeguards and measured limitations.",
+      "evidence": [
+        "Reproducible weights, checksums, model/data card and supported inference interface",
+        "Reliability, unsafe-output, latency and cost evaluations on declared hardware",
+        "Independent review of user-facing claims; bounded scope rather than AGI claim",
+        "Any publication or paid deployment requires explicit owner authorization"
+      ]
+    },
+    {
+      "id": "G08",
+      "title": "Advanced learning research qualification",
+      "track": "research",
+      "depends_on": [
+        "G04",
+        "G05",
+        "G07"
+      ],
+      "issues": [],
+      "domains": [
+        "concepts",
+        "curriculum",
+        "memory",
+        "evaluation",
+        "observability"
+      ],
+      "outcome": "Decide independently whether Mentra's adaptive, conceptual and continual learning is a replicable competitive advance.",
+      "evidence": [
+        "Independent held-out replication across more than one task family and seed group",
+        "Superior learning efficiency and equal-capability retention versus strong controls under total cost",
+        "Documented failure boundaries and alternatives if the advantage does not replicate",
+        "Independent adjudication before stronger advanced-learning claims or model release"
+      ]
+    }
+  ]
+}

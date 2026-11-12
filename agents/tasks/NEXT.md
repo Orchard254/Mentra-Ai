@@ -1,5 +1,7 @@
 # Mentra delivery queue (GitHub issues are the operational source of truth)
 
+**Mission lock:** [Mentra Academy learning contract](../../docs/product/LEARNING_CONTRACT.md) defines the product. All agents must implement **K0 alphabet → examination → accepted student weights → K1 new-dataset continuation → examination including K0 retention → K2 relations → progressive sentence/paragraph learning**. This is mandatory learning functionality, not a speculative comparison among three independently restarted models. Previous scoped skill-transfer gains and shorter target-acquisition paths are valid historical evidence; forgetting is an engineering defect to identify as lessons progress.
+
 ## Program scope and current gate
 
 **Strategic program:** [Issue #46](https://github.com/Orchard254/Mentra-Ai/issues/46) · [Nine milestone gates](../../docs/product/DELIVERY_PLAN.md) · [Machine-readable evidence/dependency contract](../program.json). These goals are not additional source folders. An agent must declare the gate in each PR and attach the independently checked graduation evidence before moving to the next unblocked gate.
@@ -16,13 +18,17 @@
 
 [**MENTRA-004 / Issue #41**](https://github.com/Orchard254/Mentra-Ai/issues/41): connect an authorized issue → code → tests → review → PR pipeline. Demonstrate an actual autonomous coding change with audit/rollback. **Do not assume that adding AGENTS.md runs agents automatically.** User actions: only external authorization or spending approvals.
 
-## Priority 2 — model data and capability baseline
+## Priority 2 — real K0 mastery and sequential lesson updates
+
+[**Mentra Academy / Issue #51**](https://github.com/Orchard254/Mentra-Ai/issues/51) + **G01.2**: implement a K0 generator, verified exam and real student training; save exam evidence and checkpoint. Implement **new-lesson continuation distinct from exact same-corpus resume** and show K0→K1 updating the same weights while K0 retention is measured. Do not declare capability success from documentation. These are the next **learning implementation** steps, to be coded by AI agents in small PRs under existing security gates.
+
+## Priority 3 — licensed lesson data and language foundation
 
 [**MENTRA-002 / Issue #39**](https://github.com/Orchard254/Mentra-Ai/issues/39): curate small licensed and diverse train/diagnostic/val/test sets with provenance and leakage controls, then train/evaluate real text-language capabilities on the native student from scratch. Report sample/compute/time costs and failures. Do not spend cloud money without authorization.
 
-## Priority 3 — adaptive teaching against matched controls
+## Priority 4 — optional efficiency improvements to the mandatory Academy learner
 
-[**MENTRA-003 / Issue #40**](https://github.com/Orchard254/Mentra-Ai/issues/40): controlled prerequisite learning, independently verified answers, diagnostic targeted lessons, untouched final tests, matched fixed/random baselines and honest total-cost accounting. Results are research evidence, not automatic model promotion.
+[**MENTRA-003 / Issue #40**](https://github.com/Orchard254/Mentra-Ai/issues/40): improve the **already-required** prerequisite-based Academy teaching using independently verified answers, targeted diagnostics, untouched final tests and honest total-cost comparison with strong fixed/random controls. Don't reinterpret this comparative task as asking whether to adopt curriculum learning; that decision was made by the owner.
 
 ## Review cadence
 

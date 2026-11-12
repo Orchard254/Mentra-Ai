@@ -2,6 +2,10 @@
 
 **Learning mission:** [Mentra Academy](../product/LEARNING_CONTRACT.md) is mandatory. Agents work on **one evolving student** with prerequisite lessons, held-out exams and retention gates. A lesson training PR is NOT done unless it advances the accepted checkpoint lineage on actual new material or explicitly establishes K0 mastery. Scientific efficiency claims require matched cost comparisons but are not prerequisites for adopting the owner's curriculum.
 
+## Before every learning PR — start at the student's demonstrated level
+
+The binding novice sequence is K0.P0 raw symbol copying → K0.P1 contrasting repetition/alternation → K0.P2A ordered alphabet → K0.P2B 26-member inventory → K0.P3 case distinction → K1 combining known units. See [ADR 0005](../architecture/adr/0005-novice-pattern-prerequisites.md). Every author must identify what representation the model is already able to use; an English instruction and its answer words cannot be the first required skill. A copied token is not proof of abstract pattern recognition. The curriculum planner blocks unsupported advanced stages, and public diagnostics never grant accepted-checkpoint lineage.
+
 ## Change lifecycle
 
 1. **Specification:** agent opens a single issue/task with a user-visible outcome, success/failure tests, affected modules and risk. Architecture changes require an ADR.

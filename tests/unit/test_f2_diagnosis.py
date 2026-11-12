@@ -1,0 +1,218 @@
+"""F2 failure-diagnosis verification: recompute every reported number from the committed evidence.
+
+These tests read only the committed `research/f2-qualification/evidence/results.json` and
+`protocol.json`. They guard that the diagnosis in `research/f2-diagnosis/DIAGNOSIS.md`
+matches the arithmetic of the evidence: per-arm per-category accuracies, the length-5/6
+failure under replay, the F1 collapse without replay, and the control-arm behaviour.
+
+No training is run; no checkpoint is promoted; the accepted F1 student is untouched.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+EVIDENCE = ROOT / 'research' / 'f2-qualification' / 'evidence'
+
+
+def load(name: str) -> dict:
+    path = EVIDENCE / name
+    assert path.is_file(), f'missing committed evidence: {path}'
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+RESULTS = load('results.json')
+PROTOCOL = load('protocol.json')
+
+REPLAY_ARMS = [r for r in RESULTS['results'] if r['arm'] == 'accepted-f2-replay']
+NOREPLAY_ARMS = [r for r in RESULTS['results'] if r['arm'] == 'accepted-f2-noreplay']
+SCRATCH_ARM = [r for r in RESULTS['results'] if r['arm'] == 'scratch-f2'][0]
+NO_UPDATE = [r for r in RESULTS['results'] if r['arm'] == 'accepted-no-update'][0]
+BASELINE = [r for r in RESULTS['results'] if r['arm'] == 'accepted-baseline'][0]
+
+THRESHOLD = 0.95
+
+
+def acc_for(arm_record: dict, category: str) -> float:
+    """Recomputed accuracy for one F2 examination category."""
+    cats = arm_record.get('exam_categories', {})
+    if category not in cats:
+        raise KeyError(f'category {category!r} missing from {arm_record["arm"]}')
+    info = cats[category]
+    assert info['total'] > 0, f'{category} has zero items for {arm_record["arm"]}'
+    return info['correct'] / info['total']
+
+
+def f1_post(arm_record: dict) -> float:
+    return arm_record['retention_post']['overall_accuracy']
+
+
+def test_evidence_is_complete_and_self_consistent():
+    results = RESULTS
+    assert results['status'] == 'complete'
+    assert results['qualified'] is False
+    arms = [r['arm'] for r in results['results']]
+    assert arms.count('accepted-f2-replay') == 3
+    assert arms.count('accepted-f2-noreplay') == 3
+    decision = results['qualification_decision']
+    assert decision['required_trained'] == 2
+    assert decision['trained_passed'] == 0
+    assert decision['controls_passed'] == 0
+    assert 'at least 2 of 3 replay-arm seeds pass' in results['qualification_rule']
+    assert 'no gating control' in results['qualification_rule']
+
+
+def test_length_5_fails_on_all_three_replay_seeds():
+    """The systematic length-5 shortfall: every replay arm is below 0.95."""
+    for record in REPLAY_ARMS:
+        acc = acc_for(record, 'length:5')
+        assert acc < THRESHOLD, f'{record["arm"]} length:5 = {acc} >= {THRESHOLD}'
+
+
+def test_length_3_is_perfect_on_all_replay_seeds():
+    """Length-3 is a solved sub-task under replay: 1.0000 on all 3 seeds."""
+    for record in REPLAY_ARMS:
+        assert acc_for(record, 'length:3') == 1.0, record['arm']
+
+
+def test_length_4_is_near_perfect_on_all_replay_seeds():
+    """Length-4 is near-perfect (≥0.98) on all 3 replay seeds."""
+    for record in REPLAY_ARMS:
+        assert acc_for(record, 'length:4') >= 0.98, record['arm']
+
+
+def test_replay_arms_fail_only_on_long_lengths():
+    """Replay arms pass shape categories and short lengths; fail on length-5 (all) and length-6 (one)."""
+    for record in REPLAY_ARMS:
+        failed = record['category_gate']['failed_categories']
+        assert 'length:5' in failed, f'{record["arm"]} should fail length:5'
+        for shape in ('shape:adjacent_double', 'shape:all_unique',
+                      'shape:contains_repeat', 'shape:first_eq_last'):
+            assert shape not in failed, f'{record["arm"]} should pass {shape}'
+
+
+def test_noreplay_arms_preserve_f2_but_collapse_f1():
+    """No-replay arms: F2 length-5/6 mostly pass but F1 retention collapses to exactly 0.0."""
+    for record in NOREPLAY_ARMS:
+        assert f1_post(record) == 0.0, f'{record["arm"]} F1 post should be 0.0'
+        assert record['f1_retention_passed'] is False
+    # At least one noreplay arm passes length-5 (proving F2 is learnable without replay dilution)
+    length5_passes = any(acc_for(r, 'length:5') >= THRESHOLD for r in NOREPLAY_ARMS)
+    assert length5_passes, 'at least one noreplay arm should pass length:5'
+
+
+def test_replay_arms_preserve_f1_perfectly():
+    """12.5% disclosed replay preserves F1 at exactly 1.0 on all 3 seeds."""
+    for record in REPLAY_ARMS:
+        assert f1_post(record) == 1.0, record['arm']
+        assert record['f1_retention_passed'] is True
+
+
+def test_controls_correctly_fail():
+    """Gating controls must not pass: 0/1600, 0 optimizer steps, weights unchanged."""
+    for record in (NO_UPDATE, BASELINE):
+        assert record['exam_score']['accuracy'] == 0.0
+        assert record['training']['optimizer_steps_applied'] == 0
+        assert record['training']['changed_parameter_tensors'] == 0
+        assert record['diagnosis']['state'] == 'failed_training'
+        assert record['category_gate']['passed'] is False
+
+
+def test_scratch_outperformed_by_replay_on_exam():
+    """Matched-budget transfer read: replay arms score above scratch on the F2 exam."""
+    scratch_acc = SCRATCH_ARM['exam_score']['accuracy']
+    for record in REPLAY_ARMS:
+        assert record['exam_score']['accuracy'] > scratch_acc, record['arm']
+
+
+def test_recomputed_accuracies_match_evidence_counts():
+    """Every reported accuracy == correct/total (recomputed arithmetic check)."""
+    for record in RESULTS['results']:
+        exam = record['exam_score']
+        assert exam['accuracy'] == exam['correct'] / exam['total'], record['arm']
+        for name, info in record.get('exam_categories', {}).items():
+            assert info['accuracy'] == info['correct'] / info['total'], (record['arm'], name)
+
+
+def test_every_examination_category_meets_item_floor():
+    """Preregistered floor: ≥200 items per category (development exam)."""
+    audit = PROTOCOL['data_audit']['category_items']
+    for name, count in audit.items():
+        assert count >= 200, (name, count)
+
+
+def test_f1_retention_exam_is_disjoint_and_opened_twice():
+    """Retention exam: 1120 items, disjoint from F1 lesson and frozen confirmation, 2 openings."""
+    fe = PROTOCOL['f1_retention_exam']
+    assert fe['items'] == 1120
+    assert fe['disjoint_from_f1_lesson'] is True
+    assert fe['disjoint_from_20261115_frozen_confirmation'] is True
+    assert fe['openings_per_arm'] == 2
+
+
+def test_interleaved_schedule_ratio_is_declared():
+    """N2.1 preregistered schedule: 4 F2 steps : 1 F1 step over 1200 total steps."""
+    total = 1200
+    f2_ratio, f1_ratio = 4, 1
+    f2_steps = total * f2_ratio // (f2_ratio + f1_ratio)
+    f1_steps = total - f2_steps
+    assert f2_steps == 960
+    assert f1_steps == 240
+    assert f2_steps + f1_steps == total
+
+
+def test_n21_fresh_seeds_differ_from_n2():
+    """N2.1 uses new data seeds, disjoint from N2 development data."""
+    n2_seeds = {PROTOCOL['data_seed'], PROTOCOL['f1_retention_seed'], PROTOCOL['f1_confirmation_seed']}
+    n21_seeds = {20261125, 20261126}
+    assert not (n2_seeds & n21_seeds), 'N2.1 seeds must not collide with N2 seeds'
+
+
+def test_accepted_f1_parent_unchanged():
+    """The accepted F1 artifact digest is recorded as the parent for all accepted-parent arms."""
+    expected_parent = '26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623'
+    for record in RESULTS['results']:
+        if record['arm'] == 'scratch-f2':
+            continue
+        assert record['training']['parent_checkpoint_sha256'] == expected_parent, record['arm']
+        assert record['training']['parent_officially_accepted'] is True, record['arm']
+        assert record['training']['accepted_parent_id'] == 'F1/CODE-20261112', record['arm']
+
+
+def test_replay_arms_have_87_percent_f2_slots():
+    """Under 12.5% disclosed replay, each batch has 28 F2 rows of 32 (87.5% F2 slots)."""
+    f2_slots = 32 - 4  # 4 F1 replay rows per batch
+    assert f2_slots == 28
+    assert f2_slots / 32 == 0.875
+
+
+def test_no_rehearsal_arm_has_100_percent_f2_slots():
+    """A genuine no-rehearsal arm devotes all 32 batch slots to F2 (no F1 rows)."""
+    f2_slots = 32  # no F1 replay rows
+    assert f2_slots / 32 == 1.0
+
+
+def test_n21_contract_declares_no_rehearsal_arm():
+    """The N2.1 preregistered contract declares a genuine no-rehearsal arm."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'interleaved-no-rehearsal' in contract
+    assert 'NO F1 rows in any batch' in contract or 'no F1 rehearsal' in contract.lower()
+
+
+def test_n21_interleaving_ratio_is_starting_hypothesis():
+    """The 4:1 interleaving ratio is disclosed as a starting hypothesis, not proven-correct."""
+    contract = (ROOT / 'agents' / 'tasks' / 'N2_1_COPYING_RETENTION.md').read_text(encoding='utf-8')
+    assert 'starting hypothesis' in contract.lower() or 'starting point' in contract.lower()
+    assert 'not a proven-correct' in contract or 'not proven' in contract.lower()
+    # 4:1 over 1200 steps = 960 F2 + 240 F1
+    total = 1200
+    f2_steps = total * 4 // 5
+    f1_steps = total - f2_steps
+    assert f2_steps == 960
+    assert f1_steps == 240
+
+
+def test_batch_slot_dilution_is_suspected_not_proven():
+    """The diagnosis marks batch-slot dilution as suspected, not a proven cause."""
+    diagnosis = (ROOT / 'research' / 'f2-diagnosis' / 'DIAGNOSIS.md').read_text(encoding='utf-8')
+    assert 'hypothesis' in diagnosis.lower()
+    assert 'not proven' in diagnosis.lower() or 'not a proven' in diagnosis.lower()

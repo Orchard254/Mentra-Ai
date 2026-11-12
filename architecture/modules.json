@@ -1,6 +1,6 @@
 {
   "schema": "mentra.module-contracts.v1",
-  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented.",
+  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented. Origin-stage K0.P0 trains raw glyph continuations; advanced cases require protected prerequisites and must never auto-graduate.",
   "domains": {
     "data": {
       "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams",
@@ -30,12 +30,13 @@
       ]
     },
     "training": {
-      "responsibility": "Train native student from scratch, exact same-data optimizer resume, and develop separately verified new-lesson continuation with same weights (new-lesson mode NOT yet implemented)",
+      "responsibility": "Maintain native student training and isolated novice raw-symbol candidate training; later lessons require accepted-parent gates; new-lesson continuation not yet implemented",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
       "allowed_initial_py": [
-        "trainer.py"
+        "trainer.py",
+        "foundation.py"
       ]
     },
     "evaluation": {
@@ -48,11 +49,13 @@
       ]
     },
     "curriculum": {
-      "responsibility": "Prerequisite-based Academy lesson planning, mastery tracking and diagnostic remedial selection (currently reserved)",
-      "status": "reserved",
+      "responsibility": "Enforce prerequisite-first novice learning stages and fail closed on premature case/English tasks; trusted promotion remains unimplemented",
+      "status": "active",
       "entry_module": "src/mentra/curriculum/planner.py",
       "test_module": "tests/unit/test_curriculum.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "planner.py"
+      ]
     },
     "teachers": {
       "responsibility": "Generate optional independently verified lesson candidates",

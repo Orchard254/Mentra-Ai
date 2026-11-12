@@ -1,25 +1,29 @@
 """Learning-readiness experiment: one native student, one mapping, five arms.
 
-    python research/learning-readiness/run.py [output_dir]
+    python research/learning-readiness/run.py [output_dir] [--max-steps N]
 
-Protocol: `agents/tasks/READINESS.md`. The held-out examination is opened once
-per arm, after training, and never informs checkpoint selection. Weights are
-written outside Git; only the JSON evidence is committed.
+Protocol: `agents/tasks/READINESS.md`. The held-out examination is answered once
+per arm, after training, and never informs checkpoint selection or a threshold.
+Weights are written outside Git; only the JSON evidence is committed.
 """
+import argparse
 import json
 import platform
-import sys
 from dataclasses import asdict, replace
 from pathlib import Path
 
 import torch
 
 from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256, training_state
-from mentra.data.foundations import Row
+from mentra.data.foundations import Row, digest
 from mentra.data.readiness import make_readiness_lesson, readiness_oracle, validate_readiness_lesson
 from mentra.evaluation.operations import score_operations
 from mentra.evaluation.readiness import constant_label_accuracy, readiness_verdict
-from mentra.training.readiness import ReadinessOptions, train_readiness
+from mentra.training.readiness import (
+    ReadinessOptions,
+    readiness_validation_loss,
+    train_readiness,
+)
 from mentra.training.trainer import _save_json
 
 ARMS = ('trained', 'untrained', 'no_update', 'shuffled_labels', 'limited_teaching')
@@ -27,7 +31,7 @@ DATA_SEED = 1701
 STUDENT_SEED = 42
 
 
-def run(root: Path) -> dict:
+def run(root: Path, max_steps: int = 400) -> dict:
     if root.exists() and any(root.iterdir()):
         raise ValueError('refusing to overwrite readiness evidence')
     torch.set_num_threads(2)
@@ -40,12 +44,16 @@ def run(root: Path) -> dict:
         (root / f'{label}.jsonl').write_text(
             ''.join(json.dumps({'prompt': row.prompt, 'answer': row.answer}) + '\n' for row in rows),
             encoding='utf-8')
-    options = ReadinessOptions(seed=STUDENT_SEED, max_steps=400, batch_size=32,
+    options = ReadinessOptions(seed=STUDENT_SEED, max_steps=max_steps, batch_size=32,
                                learning_rate=0.001, check_interval=50)
     source = Path(__file__).resolve().parents[2] / 'src' / 'mentra'
     protocol = {
         'task': 'learning-readiness',
         'contract': 'agents/tasks/READINESS.md',
+        'gate': ('not a gate graduation; G01-style engineering evidence for a native '
+                 'student learning a bounded lesson on unseen inputs, and a '
+                 'prerequisite diagnostic for the relationship curriculum (G03). '
+                 'G01 and G03 remain ungraduated.'),
         'data_seed': DATA_SEED,
         'student_seed': STUDENT_SEED,
         'options': asdict(options),
@@ -57,7 +65,13 @@ def run(root: Path) -> dict:
         'threads': torch.get_num_threads(),
         'source_sha256': {str(path.relative_to(source)): file_sha256(path)
                           for path in sorted(source.rglob('*.py'))},
-        'exam_policy': 'opened once per arm after training; never used for selection',
+        'runner_sha256': file_sha256(Path(__file__)),
+        'contract_sha256': file_sha256(Path(__file__).resolve().parents[2]
+                                       / 'agents' / 'tasks' / 'READINESS.md'),
+        'exam_policy': ('the model answers the held-out examination once per arm, after '
+                        'training; the examination never informs selection or thresholds; '
+                        'the constant-label control is computed analytically from the '
+                        'exam answer key without any model'),
         'promotion': 'readiness diagnostic only; no curriculum credit',
     }
     _save_json(protocol, root / 'protocol.json')
@@ -76,25 +90,28 @@ def run(root: Path) -> dict:
         teaching_oracle = score_operations(model, oracle_rows)
         validation = score_operations(model, lesson.validation)
         exam = score_operations(model, lesson.exam)
+        public_loss = readiness_validation_loss(model, lesson.validation)
         verdict = readiness_verdict(training=trained.training, teaching=teaching,
                                     teaching_oracle=teaching_oracle, exam=exam,
                                     baseline_accuracy=baseline)
         state = training_state(model=model, optimizer=trained.optimizer,
-                               step=trained.training['steps_executed'],
-                               data={'train_sha256': audit['train_sha256'],
+                               step=trained.training['optimizer_steps_applied'],
+                               data={'taught_sha256': digest(trained.taught),
                                      'validation_sha256': audit['validation_sha256'],
                                      'exam_sha256': audit['exam_sha256']},
                                training=protocol,
-                               best_val_loss=trained.training['final_answer_loss'] or 0.0)
+                               best_val_loss=public_loss)
         candidate = atomic_torch_save(state, root / f'{arm}-candidate.pt')
         record = {
             'arm': arm,
             'options': asdict(arm_options),
             'teaching_examples_used': trained.training['teaching_examples_used'],
+            'taught_sha256': digest(trained.taught),
             'training': trained.training,
             'teaching_score': teaching,
             'teaching_oracle_score': teaching_oracle,
             'validation_score': validation,
+            'public_validation_answer_loss': public_loss,
             'exam_score': exam,
             'constant_label_baseline_accuracy': baseline,
             'verdict': verdict,
@@ -106,16 +123,18 @@ def run(root: Path) -> dict:
         print(json.dumps({'arm': arm, 'state': verdict['state'],
                           'teaching': teaching['accuracy'], 'exam': exam['accuracy'],
                           'exam_termination': exam['termination_rate'],
-                          'steps': trained.training['steps_executed'],
+                          'optimizer_steps': trained.training['optimizer_steps_applied'],
                           'reasons': verdict['reasons']}), flush=True)
-    total_steps = sum(record['training']['steps_executed'] for record in results)
+    total_steps = sum(record['training']['optimizer_steps_applied'] for record in results)
+    total_iterations = sum(record['training']['loop_iterations'] for record in results)
     total_tokens = sum(record['training']['answer_tokens_trained'] for record in results)
     total_seconds = sum(record['training']['seconds'] for record in results)
     report = {
         'protocol': protocol,
         'results': results,
         'status': 'complete',
-        'cost': {'optimizer_steps': total_steps, 'answer_tokens': total_tokens,
+        'cost': {'optimizer_steps': total_steps, 'loop_iterations': total_iterations,
+                 'answer_tokens': total_tokens,
                  'cpu_seconds': round(total_seconds, 3), 'gpu_seconds': 0,
                  'paid_services': 0},
         'states': {record['arm']: record['verdict']['state'] for record in results},
@@ -125,6 +144,9 @@ def run(root: Path) -> dict:
 
 
 if __name__ == '__main__':
-    target = Path(sys.argv[1]) if len(sys.argv) > 1 else Path('output/learning-readiness')
-    summary = run(target)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('output_dir', nargs='?', default='output/learning-readiness')
+    parser.add_argument('--max-steps', type=int, default=400)
+    arguments = parser.parse_args()
+    summary = run(Path(arguments.output_dir), max_steps=arguments.max_steps)
     print(json.dumps(summary['states'], indent=2))

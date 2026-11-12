@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import random
 import time
+from copy import deepcopy
 from dataclasses import asdict, dataclass
 
 import torch
@@ -73,6 +74,21 @@ def shuffled_labels(rows: tuple[Row, ...], seed: int) -> tuple[Row, ...]:
     return tuple(Row(row.prompt, answer) for row, answer in zip(rows, answers))
 
 
+@torch.no_grad()
+def readiness_validation_loss(model: MentraLM, records) -> float:
+    """Teacher-forced public validation answer loss; never an examination score."""
+    if not records:
+        raise ValueError('no readiness validation records')
+    x, y = response_batch(records, model.cfg.context_size)
+    was_training = model.training
+    model.eval()
+    try:
+        _, loss = model(x, y)
+    finally:
+        model.train(was_training)
+    return float(loss.item())
+
+
 def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
     """Teach the readiness lesson to a fresh native student and score public data."""
     if options.mode not in MODES:
@@ -81,6 +97,7 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
         raise ValueError('readiness budget must be positive')
     if options.learning_rate <= 0:
         raise ValueError('readiness learning rate must be positive')
+    # The native student is seeded here so a run is reproducible from its seed.
     torch.manual_seed(options.seed)
     rng = random.Random(options.seed)
     config = options.model_config()
@@ -95,8 +112,9 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
     first_loss: float | None = None
     final_loss: float | None = None
     tokens = 0
-    steps = 0
-    best: tuple[tuple[float, float], dict, int] | None = None
+    iterations = 0
+    optimizer_steps = 0
+    best: tuple[tuple[float, float], dict, dict, int] | None = None
     started = time.monotonic()
     for step in range(1, options.max_steps + 1):
         if options.mode == 'untrained':
@@ -112,7 +130,8 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
         if options.mode != 'no_update':
             optimizer.step()
-        steps = step
+            optimizer_steps += 1
+        iterations = step
         tokens += int((y != -100).sum())
         value = float(loss.detach())
         first_loss = value if first_loss is None else first_loss
@@ -124,24 +143,28 @@ def train_readiness(lesson, options: ReadinessOptions) -> ReadinessRun:
                             'validation_termination_rate': validation['termination_rate']})
             key = (validation['accuracy'], -value)
             if best is None or key > best[0]:
+                # Keep the optimizer state that belongs to the selected weights.
                 best = (key, {name: tensor.detach().clone()
-                              for name, tensor in model.state_dict().items()}, step)
+                              for name, tensor in model.state_dict().items()},
+                        deepcopy(optimizer.state_dict()), step)
     if best is not None:
         model.load_state_dict(best[1], strict=True)
+        optimizer.load_state_dict(best[2])
     changed = sum(not torch.equal(parameter.detach(), original[name])
                   for name, parameter in model.named_parameters())
     training = {
         'mode': options.mode,
         'options': asdict(options),
-        'steps_executed': steps,
-        'selected_step': best[2] if best is not None else 0,
+        'loop_iterations': iterations,
+        'optimizer_steps_applied': optimizer_steps,
+        'selected_step': best[3] if best is not None else 0,
         'initial_weights_sha256': initial_digest,
         'final_weights_sha256': model_weight_sha256(model),
         'changed_parameter_tensors': changed,
         'first_answer_loss': first_loss,
         'final_answer_loss': final_loss,
         'answer_tokens_trained': tokens,
-        'example_presentations': steps * options.batch_size,
+        'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),
         'history': history,
         'seconds': round(time.monotonic() - started, 3),

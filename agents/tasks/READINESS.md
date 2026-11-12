@@ -4,6 +4,14 @@ Base source commit: `d6e3e061116a75a52fa04807d04bbce4b4c73489` (main).
 Branch: `research/learning-readiness`.
 Owner authorization: current session, 2026-11-12.
 
+## Gate mapping
+
+This task **does not graduate a gate**. It produces G01-style engineering
+evidence (a native student that really trains on a bounded lesson and answers
+unseen inputs) and a prerequisite diagnostic for the relationship curriculum
+(G03). G01 and G03 remain ungraduated; nothing here is K0/K1/K2 credit,
+promotion or Academy graduation.
+
 ## Why this task exists
 
 The relationship curriculum (K2: `SAME` / `POS` comparisons and the routing
@@ -86,10 +94,15 @@ relax. No threshold, seed or protocol change may follow a run.
    answers, examination accuracy above the analytic constant-label control,
    real optimizer steps and a decreased answer loss.
 2. `untrained` and `no_update` are reported as `failed_training`, with the
-   reason recorded (no parameter change / loss not decreased).
+   reason recorded (no optimizer step applied / no parameter change / loss not
+   decreased). A run that iterated without ever applying an optimizer update
+   must never be reported as anything but a failure.
 3. `shuffled_labels` and `limited_teaching` are reported as `memorized_only`:
    the taught examples are reproduced, the held-out examination fails.
-4. The examination was opened once per arm and never used for selection.
+4. The model answered the examination once per arm, after training, and the
+   examination never informed selection or a threshold. The constant-label
+   control is computed analytically from the examination answer key, without
+   any model involved.
 5. A second identical-protocol reproduction gives the same final weight
    fingerprint for the `trained` arm (reproducibility check, not new evidence).
 6. Source, data and checkpoint digests are recorded; no weights are committed.
@@ -117,11 +130,15 @@ was not used to select thresholds, seeds or the final split.
 
 ## Evidence required
 
-- Exact commands, source SHA, environment, exit codes and outputs.
+- Exact commands, source SHA, environment, exit codes and outputs. The test
+  transcript is committed as `research/learning-readiness/tests.txt`.
 - `research/learning-readiness/results.json` with per-arm verdicts, scores,
   digests and costs; `REVIEW.md` as the learning report.
 - Independent review of the diff and of the recorded evidence before any
-  promotion language is used.
+  promotion language is used. The first independent pass found two required
+  fixes (an applied-optimizer-step count that was really a loop-iteration
+  count, and a verdict gate that did not use it); both are fixed here, and the
+  review findings are summarised in `REVIEW.md`.
 
 ## Cost budget
 

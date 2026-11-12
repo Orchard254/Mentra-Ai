@@ -123,8 +123,11 @@ def validate_readiness_lesson(lesson: Lesson) -> dict:
     for index in (0, 1):
         if not set(ALPHABET) <= positions.get(index, set()):
             raise ValueError(f'readiness teaching set misses symbols in position {index}')
-    if any(len(row.prompt) > MAX_WORD_LENGTH + len(PROMPT_PREFIX) + 1 for row in lesson.exam):
-        raise ValueError('readiness examination operand exceeds the declared shape')
+    for name, split in splits.items():
+        for row in split:
+            word = row.prompt[len(PROMPT_PREFIX):-1]
+            if len(word) > MAX_WORD_LENGTH:
+                raise ValueError(f'readiness operand exceeds the declared shape: {name}')
     return {'train': len(lesson.train), 'validation': len(lesson.validation),
             'exam': len(lesson.exam),
             'train_sha256': digest(lesson.train), 'validation_sha256': digest(lesson.validation),

@@ -154,13 +154,15 @@ class ReadinessLearningTests(unittest.TestCase):
         from mentra.evaluation.operations import score_operations
         from mentra.training.readiness import ReadinessOptions, train_readiness
         lesson = make_readiness_lesson()
-        run = train_readiness(lesson, ReadinessOptions(seed=42, max_steps=300, batch_size=32,
+        # The evidenced configuration of research/learning-readiness (400 steps).
+        run = train_readiness(lesson, ReadinessOptions(seed=42, max_steps=400, batch_size=32,
                                                        check_interval=50))
         exam = score_operations(run.model, lesson.exam)
         _, verdict = self._verdict(run, lesson)
         self.assertEqual(verdict['state'], 'learned_mapping')
         self.assertGreaterEqual(exam['accuracy'], .95)
         self.assertEqual(exam['termination_rate'], 1.0)
+        self.assertEqual(run.training['optimizer_steps_applied'], 400)
         self.assertGreater(run.training['changed_parameter_tensors'], 0)
         self.assertLess(run.training['final_answer_loss'],
                         run.training['first_answer_loss'] - 1.0)
@@ -174,6 +176,34 @@ class ReadinessLearningTests(unittest.TestCase):
         _, verdict = self._verdict(run, lesson)
         self.assertEqual(verdict['state'], 'failed_training')
         self.assertIn('no_parameter_change', verdict['reasons'])
+        self.assertEqual(run.training['optimizer_steps_applied'], 0)
+        self.assertEqual(run.training['loop_iterations'], 50)
+
+    def test_readiness_runner_orchestrates_every_arm_and_records_evidence(self):
+        import importlib.util
+        from pathlib import Path
+        runner_path = (Path(__file__).resolve().parents[2] / 'research' / 'learning-readiness'
+                       / 'run.py')
+        spec = importlib.util.spec_from_file_location('readiness_runner', runner_path)
+        runner = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(runner)
+        import tempfile
+        with tempfile.TemporaryDirectory() as name:
+            report = runner.run(Path(name) / 'run', max_steps=2)
+            self.assertEqual(report['status'], 'complete')
+            self.assertEqual(len(report['results']), 5)
+            allowed = {'learned_mapping', 'memorized_only', 'failed_training'}
+            self.assertTrue(set(report['states'].values()) <= allowed)
+            for record in report['results']:
+                self.assertIn('reasons', record['verdict'])
+                self.assertIn('checks', record['verdict'])
+                self.assertTrue((Path(name) / 'run' / f"{record['arm']}-candidate.pt").is_file())
+                self.assertTrue((Path(name) / 'run' / 'results.json').is_file())
+            # A run that never trained can never be reported as a failure-free success.
+            self.assertEqual(report['states']['untrained'], 'failed_training')
+            self.assertEqual(report['states']['no_update'], 'failed_training')
+            self.assertEqual(report['results'][0]['training']['optimizer_steps_applied'], 2)
+            self.assertEqual(report['results'][1]['training']['optimizer_steps_applied'], 0)
 
 
 if __name__ == '__main__':

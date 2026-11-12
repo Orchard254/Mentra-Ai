@@ -81,7 +81,8 @@ def score_operations(model, records, max_bytes=5):
                                          'actual': answer, 'terminated': stopped})
     finally:
         model.train(was_training)
-    return {'correct': correct, 'total': len(records), 'accuracy': correct / len(records),
+    return {'correct': correct, 'total': len(records),
+            'accuracy': correct / len(records) if records else 0.0,
             'terminated': terminated,
             'termination_rate': terminated / len(records) if records else 0.0,
             'per_answer': dict(per_answer), 'failures': failures,

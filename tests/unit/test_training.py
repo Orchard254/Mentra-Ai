@@ -258,13 +258,17 @@ def test_readiness_training_updates_native_weights_and_scores_public_data_only()
     lesson=make_readiness_lesson()
     run=train_readiness(lesson,ReadinessOptions(seed=7,max_steps=3,batch_size=4,
                                                  check_interval=1,d_model=16,n_layers=1,n_heads=2))
-    assert run.training['steps_executed']==3
+    assert run.training['loop_iterations']==3
+    assert run.training['optimizer_steps_applied']==3
     assert run.training['changed_parameter_tensors']>0
     assert run.training['initial_weights_sha256']!=run.training['final_weights_sha256']
     assert run.training['first_answer_loss']>0 and run.training['final_answer_loss']>0
     assert run.training['answer_tokens_trained']>0
     assert run.training['history'], 'public validation must be scored during training'
-    assert 'exam' not in run.training, 'the held-out examination is not a training input'
+    taught={row.prompt for row in lesson.train}
+    exam={row.prompt for row in lesson.exam}
+    assert all(row.prompt in taught for row in run.taught)
+    assert not exam&{row.prompt for row in run.taught}, 'the examination must never be taught'
 
 
 def test_readiness_control_modes_report_their_own_kind_of_failure():
@@ -276,10 +280,12 @@ def test_readiness_control_modes_report_their_own_kind_of_failure():
                  d_model=16,n_layers=1,n_heads=2)
     frozen=train_readiness(lesson,ReadinessOptions(mode='no_update',**options))
     assert frozen.training['changed_parameter_tensors']==0
+    assert frozen.training['optimizer_steps_applied']==0
+    assert frozen.training['loop_iterations']==3
     assert frozen.training['initial_weights_sha256']==frozen.training['final_weights_sha256']
-    assert frozen.training['steps_executed']==3
     untrained=train_readiness(lesson,ReadinessOptions(mode='untrained',**options))
-    assert untrained.training['steps_executed']==0
+    assert untrained.training['optimizer_steps_applied']==0
+    assert untrained.training['loop_iterations']==0
     assert untrained.training['first_answer_loss'] is None
     noisy=train_readiness(lesson,ReadinessOptions(mode='shuffled_labels',**options))
     assert any(row.answer!=readiness_oracle(row.prompt) for row in noisy.taught)

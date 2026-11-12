@@ -8,8 +8,9 @@ module turns one run into one of three states:
     updated the weights. Nothing was learned and nothing was memorised.
 ``memorized_only``
     The student reproduced the taught examples with correctly terminated
-    answers but failed the held-out examination. The lesson was memorised;
-    the mapping was not learned.
+    answers but failed the held-out examination, or reproduced answers that
+    disagree with the verified oracle. The lesson was memorised; the mapping
+    was not learned.
 ``learned_mapping``
     The student reproduced the taught examples *and* answered the held-out
     examination correctly, with terminated answers, better than the best
@@ -63,14 +64,15 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
         limits.update(thresholds)
     if not 0.0 <= baseline_accuracy <= 1.0:
         raise ValueError('invalid constant-label baseline')
-    steps = int(training.get('steps_executed', 0))
+    steps = int(training.get('optimizer_steps_applied', 0))
+    iterations = int(training.get('loop_iterations', 0))
     changed = int(training.get('changed_parameter_tensors', 0))
     first_loss = training.get('first_answer_loss')
     final_loss = training.get('final_answer_loss')
     loss_drop = (None if first_loss is None or final_loss is None
                  else float(first_loss) - float(final_loss))
     checks = {
-        'optimizer_steps_executed': steps > 0,
+        'optimizer_steps_applied': steps > 0,
         'weights_changed': changed > 0,
         'answer_loss_decreased': loss_drop is not None and loss_drop >= limits['loss_drop'],
         'teaching_reproduced': (teaching.get('accuracy', 0.0) >= limits['teaching_reproduction']
@@ -84,8 +86,8 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
         'input_dependent': exam.get('accuracy', 0.0) > baseline_accuracy + limits['baseline_margin'],
     }
     reasons: list[str] = []
-    if not checks['optimizer_steps_executed']:
-        reasons.append('no_optimizer_step_executed')
+    if not checks['optimizer_steps_applied']:
+        reasons.append('no_optimizer_step_applied')
     if not checks['weights_changed']:
         reasons.append('no_parameter_change')
     if not checks['answer_loss_decreased']:
@@ -100,10 +102,11 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
         reasons.append('constant_label_control_not_beaten')
     if not checks['answers_terminated']:
         reasons.append('answers_not_terminated')
-    if not checks['teaching_reproduced'] or not checks['weights_changed'] \
-            or not checks['answer_loss_decreased']:
+    if not checks['optimizer_steps_applied'] or not checks['weights_changed'] \
+            or not checks['answer_loss_decreased'] or not checks['teaching_reproduced']:
         state = FAILED_TRAINING
-    elif not checks['held_out_exam_passed'] or not checks['input_dependent']:
+    elif not checks['teaching_matches_oracle'] or not checks['held_out_exam_passed'] \
+            or not checks['input_dependent']:
         state = MEMORIZED_ONLY
     else:
         state = LEARNED_MAPPING
@@ -119,7 +122,8 @@ def readiness_verdict(*, training: dict, teaching: dict, teaching_oracle: dict,
             'exam_termination_rate': exam.get('termination_rate', 0.0),
             'constant_label_baseline_accuracy': baseline_accuracy,
             'answer_loss_drop': loss_drop,
-            'optimizer_steps_executed': steps,
+            'optimizer_steps_applied': steps,
+            'loop_iterations': iterations,
             'changed_parameter_tensors': changed,
         },
         'claims_not_made': [

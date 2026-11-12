@@ -1,6 +1,7 @@
 {
   "task": "learning-readiness",
   "contract": "agents/tasks/READINESS.md",
+  "gate": "not a gate graduation; G01-style engineering evidence for a native student learning a bounded lesson on unseen inputs, and a prerequisite diagnostic for the relationship curriculum (G03). G01 and G03 remain ungraduated.",
   "data_seed": 1701,
   "student_seed": 42,
   "options": {
@@ -47,11 +48,11 @@
     "data\\__init__.py": "6ab32aa7d4d3cf1a01b9de826665bfbce94c0d8e1f2833d93111b66ed8ab4e3c",
     "data\\corpus.py": "cd143e05d09860ee58c1524f7a4fcad4d4e4bb67598f75f185c412014f9adb65",
     "data\\foundations.py": "40060e03ead22fdb5f6d2c9930c81c47b08ce22f0dde130aaacb4c33780f793a",
-    "data\\readiness.py": "ae9087b50f38c325512f49afc5ceb236d3959aa6fa318b52fe39753c9d5df1f9",
+    "data\\readiness.py": "f1f060a695bb46e7d50be502ac31f6fab3285cce69cb2e3646b620f519b9bc40",
     "evaluation\\__init__.py": "4eb16782a592f96c94bf27259dc358d5f1b3565de5937395e8cca19ce0f5bf63",
     "evaluation\\metrics.py": "45eb1f00b39bdfc69b9261bda90805919b57c5264a32f2b6540eaa5c4c2702d2",
-    "evaluation\\operations.py": "25e9af5e1a30296492a4d18b839acb5bb17af6c6579206c32c3935064b59480b",
-    "evaluation\\readiness.py": "ebf4798c74d815dfef07dc8c0c1cbface1c906a653667827956d51951ff230d2",
+    "evaluation\\operations.py": "b9569d5e575bee46bc87aa2f54d3608dcf6e9e2684855e724bca5024375fd34e",
+    "evaluation\\readiness.py": "04b1d219438a96c7ce0093f98c0c1498b40ec295bdbc50863520b8aa3759e501",
     "inference\\__init__.py": "ceddf3c0702f766c5754c728bf83880b723e3315394c63debe38c2ad9a0f3b05",
     "inference\\generate.py": "12b82e86761ee89690c2d4b5aa38cb3ae117db27415d70c62390bf44f00bcd8e",
     "infrastructure\\__init__.py": "dce213f98184ec5b280f8ccd00ce051c549faaa01da1c404bdc296d043395cfc",
@@ -64,10 +65,12 @@
     "tokenization\\byte.py": "dcff889db81f2abd7d86e0ecc28e0a0a636d694df7966a6d1b402426e1e455da",
     "training\\__init__.py": "0bb558786fa7dc3b5d38e1f87242786b78c6b83d6a40add5dbcecb67047d13be",
     "training\\lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
-    "training\\readiness.py": "b792dcb457d80df4616a41a37a222f551328bf11e35eaade0af875a7da50d0cd",
+    "training\\readiness.py": "cb4f9fe6687b12f83207140f4110d963101fc6ec271df7615bbf1d8e8afa167e",
     "training\\scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
     "training\\trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
   },
-  "exam_policy": "opened once per arm after training; never used for selection",
+  "runner_sha256": "696b59c6114f77e6db8b4da74c779601e764962f388f662bb5cd3b0b966cfef5",
+  "contract_sha256": "85a1c408089e4cf289cdb9680b1dc630ec52163ee95d198008dc0853308b4928",
+  "exam_policy": "the model answers the held-out examination once per arm, after training; the examination never informs selection or thresholds; the constant-label control is computed analytically from the exam answer key without any model",
   "promotion": "readiness diagnostic only; no curriculum credit"
 }

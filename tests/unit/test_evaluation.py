@@ -68,3 +68,35 @@ def test_academy_truncated_answer_is_not_silently_accepted():
     question = "Which letter comes after p?"
     model = LetterAnswerModel(question, "q")
     assert metrics.answer_exercise(model, question, max_answer_bytes=1) == ""
+def test_public_probe_shows_predictions_and_preserves_model_state():
+    question = "Is the letter A uppercase or lowercase?"
+    ex = Exercise("K0-1", "K0", "case_identification", "train", "worked",
+                  question, "uppercase", None)
+    model = LetterAnswerModel(question, "uppercase")
+    model.train(True)
+    probe = metrics.probe_public_exercises(model, (ex,))
+    assert probe["status"] == "read_only_public_development_probe_not_sealed"
+    assert probe["correct"] == 1
+    assert probe["accuracy"] == 1.0
+    assert probe["unique_responses"] == 1
+    assert probe["response_counts"] == {"uppercase": 1}
+    assert probe["records"][0]["actual"] == "uppercase"
+    assert probe["records"][0]["terminated"] is True
+    assert model.training
+
+
+def test_public_probe_cannot_treat_unterminated_output_as_correct():
+    question = "Is the letter A uppercase or lowercase?"
+    ex = Exercise("K0-1", "K0", "case_identification", "validation", "validation",
+                  question, "uppercase", None)
+    model = LetterAnswerModel(question, "uppercase")
+    probe = metrics.probe_public_exercises(model, (ex,), max_answer_bytes=1)
+    assert probe["correct"] == 0
+    assert probe["records"][0]["actual"] == "u"
+    assert probe["records"][0]["terminated"] is False
+    assert probe["response_counts"] == {"<unterminated>": 1}
+    with pytest.raises(ValueError, match="public Academy"):
+        metrics.probe_public_exercises(model, (Exercise("sealed", "K0", "case_identification",
+                                                        "sealed", "exam", question, "uppercase", None),))
+    with pytest.raises(ValueError, match="nonnegative"):
+        metrics.probe_public_exercises(model, (ex,), limit=-1)

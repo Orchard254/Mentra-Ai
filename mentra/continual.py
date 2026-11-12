@@ -246,6 +246,43 @@ def validate_splits(train,val,test,context_size):
         raise ValueError('PROMPT_LEAKAGE_BETWEEN_SPLITS')
 
 
+
+def source_fingerprints(path: Path) -> frozenset[str]:
+    """Derive stable content hashes of shared raw text, not question suffixes.
+
+    When proof is required, every JSONL row must declare the *actual* raw
+    input text as `source_text`, and that text must appear in its prompt.
+    This prevents actor/recipient prompt variants of the same sentence from
+    masquerading as disjoint training data. It does not prove that user data
+    declarations are honest; callers must audit data generation separately.
+    """
+    seen=[]
+    with Path(path).open(encoding='utf-8') as stream:
+        for num,line in enumerate(stream,1):
+            if not line.strip():continue
+            record=json.loads(line)
+            raw=record.get('source_text') if isinstance(record,dict) else None
+            if (not isinstance(raw,str) or not raw or len(raw)>4096
+                    or raw.strip()!=raw or raw not in record.get('prompt','')):
+                raise ValueError(f'MISSING_OR_INVALID_SOURCE_TEXT_{num}')
+            seen.append(hashlib.sha256(b'mentra-source-text-v1\0'+raw.encode('utf-8')).hexdigest())
+    if not seen or len(seen)!=len(set(seen)):
+        raise ValueError('DUPLICATE_SOURCE_TEXT_WITHIN_SPLIT')
+    return frozenset(seen)
+
+
+def checked_prior_fingerprints(payload: dict) -> frozenset[str]:
+    meta=payload.get('meta',{})
+    if not isinstance(meta,dict) or meta.get('strict_source_provenance') is not True:
+        raise ValueError('PREVIOUS_CHECKPOINT_LACKS_DISJOINT_PROVENANCE')
+    values=meta.get('source_fingerprints')
+    if (not isinstance(values,(list,tuple)) or not values or
+            len(values)!=len(set(values)) or
+            any(not isinstance(v,str) or len(v)!=64 or
+                any(ch not in '0123456789abcdef' for ch in v) for v in values)):
+        raise ValueError('PREVIOUS_CHECKPOINT_PROVENANCE_MALFORMED')
+    return frozenset(values)
+
 def prepare(examples,context_size):
     tok=ByteTokenizer()
     records=[]
@@ -360,7 +397,7 @@ def load_base(path:Path):
 
 
 def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,readout_rank=None,attention_rank=None,
-                 steps=200,batch_size=8,seed=42,resume=None,
+                 strict_disjoint=False,steps=200,batch_size=8,seed=42,resume=None,
                  allow_unqualified=False,mastery_threshold=.95):
     torch.set_num_threads(2)
     manifest=json.loads(Path(manifest_path).read_text(encoding='utf-8'))
@@ -371,7 +408,11 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,r
     checkpoint=Path(checkpoint);report=Path(report)
     if checkpoint.exists() or report.exists():
         raise FileExistsError('DO_NOT_OVERWRITE_EXPERIMENT_OR_CHECKPOINT')
+    prior_fingerprints=frozenset()
     if resume is not None:
+        if strict_disjoint:
+            prior_fingerprints=checked_prior_fingerprints(
+                torch.load(Path(resume),map_location='cpu',weights_only=True))
         if checkpoint.resolve()==Path(resume).resolve():
             raise ValueError('RESUME_CHECKPOINT_MUST_BE_IMMUTABLE')
         cm=ContinualMentra.restore(resume)
@@ -395,6 +436,7 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,r
     if not isinstance(manifest['skills'], list) or len(manifest['skills']) > 64:
         raise ValueError('INVALID_SKILL_COUNT')
     loaded=[]
+    new_fingerprints=set()
     names=list(original_names)
     for item in manifest['skills']:
         if not isinstance(item,dict) or not all(k in item for k in ('name','train','val','test')):
@@ -415,6 +457,16 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,r
             paths.append(full)
         splits=[read_jsonl(p) for p in paths]
         validate_splits(*splits,cm.native.cfg.context_size)
+        if strict_disjoint:
+            fingerprints=[source_fingerprints(p) for p in paths]
+            joined=set()
+            for part in fingerprints:
+                if joined.intersection(part):
+                    raise ValueError('SOURCE_TEXT_LEAKAGE_BETWEEN_SPLITS')
+                joined.update(part)
+            if joined.intersection(prior_fingerprints) or joined.intersection(new_fingerprints):
+                raise ValueError('SOURCE_TEXT_REPLAY_ACROSS_SKILLS')
+            new_fingerprints.update(joined)
         loaded.append((name,*splits))
     measurements=[]
     for idx,(name,train,val,test) in enumerate(loaded):
@@ -446,13 +498,17 @@ def run_manifest(manifest_path,base_path,checkpoint,report,*,rank=8,reuse=True,r
             'resumed_from':str(resume) if resume is not None else None,
             'previous_skills':list(original_names),
             'rank':cm.rank,'readout_rank':cm.readout_rank,'attention_rank':cm.attention_rank,
-            'reuse':cm.reuse,'skills':measurements,
+            'reuse':cm.reuse,'strict_disjoint_verified':bool(strict_disjoint),
+            'skills':measurements,
             'stored_model_parameter_count':sum(p.numel() for p in cm.parameters()),
-            'all_old_neural_weights_frozen':True,'old_training_data_replayed':0,
+            'all_old_neural_weights_frozen':True,'old_training_data_replayed':0,'old_training_data_explicitly_loaded':0,'cross_skill_input_disjoint_verified':bool(strict_disjoint),
             'limitations':['Task identities supplied by manifest','No claim of decreasing total learning cost',
                            'No claim of unknown-rule generalization','Expandable adapters, not shared-weight plasticity',
                            'Compare independently trained models and no-reuse baselines before promotion']}
-    cm.export(checkpoint,meta={'report':str(report),'qualified':all(m['train']['qualified'] for m in measurements)})
+    cm.export(checkpoint,meta={
+        'report':str(report),'qualified':all(m['train']['qualified'] for m in measurements),
+        'strict_source_provenance':bool(strict_disjoint),
+        'source_fingerprints':sorted(prior_fingerprints.union(new_fingerprints)) if strict_disjoint else []})
     report.parent.mkdir(parents=True,exist_ok=True)
     report.write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     return result
@@ -477,6 +533,8 @@ def main():
     tr.add_argument('--batch-size',type=int,default=8)
     tr.add_argument('--reuse',choices=('yes','no'),default='yes')
     tr.add_argument('--seed',type=int,default=42)
+    tr.add_argument('--strict-disjoint',action='store_true',
+                    help='require source_text in JSONL and reject overlap with previous checkpoint evidence')
     tr.add_argument('--allow-unqualified',action='store_true',help='development only; keep failures out of official release')
     ask=sub.add_parser('ask')
     ask.add_argument('--checkpoint',required=True)
@@ -488,6 +546,7 @@ def main():
         output=run_manifest(args.manifest,args.base,args.checkpoint,args.report,
                             rank=args.rank,reuse=args.reuse=='yes',readout_rank=args.readout_rank,attention_rank=args.attention_rank,steps=args.steps,
                             batch_size=args.batch_size,seed=args.seed,resume=args.resume,
+                            strict_disjoint=args.strict_disjoint,
                             allow_unqualified=args.allow_unqualified)
         print(json.dumps({'status':output['status'], 'skills':[x['name'] for x in output['skills']],
                           'source_unchanged':True,'parameters':output['stored_model_parameter_count']}))

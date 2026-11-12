@@ -1,0 +1,8 @@
+{"id":"K0P1-V001","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"q","right":"q","prefix":"q|q=","expected_next":"1","source":"project_generated_original"}
+{"id":"K0P1-V002","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"q","right":"r","prefix":"q|r=","expected_next":"0","source":"project_generated_original"}
+{"id":"K0P1-V003","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"r","right":"r","prefix":"r|r=","expected_next":"1","source":"project_generated_original"}
+{"id":"K0P1-V004","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"r","right":"s","prefix":"r|s=","expected_next":"0","source":"project_generated_original"}
+{"id":"K0P1-V005","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"s","right":"s","prefix":"s|s=","expected_next":"1","source":"project_generated_original"}
+{"id":"K0P1-V006","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"s","right":"t","prefix":"s|t=","expected_next":"0","source":"project_generated_original"}
+{"id":"K0P1-V007","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"t","right":"t","prefix":"t|t=","expected_next":"1","source":"project_generated_original"}
+{"id":"K0P1-V008","stage":"K0.P1","split":"validation","cohort":"lesson_heldout_symbols","left":"t","right":"q","prefix":"t|q=","expected_next":"0","source":"project_generated_original"}

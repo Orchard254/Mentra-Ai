@@ -51,6 +51,7 @@ def parser() -> argparse.ArgumentParser:
     t.add_argument("--n-layers", type=int, default=2)
     t.add_argument("--val-windows", type=int, default=8)
     a = sub.add_parser("academy-train", help="teach K0 from answer-keyed lesson exercises; candidate only")
+    a.add_argument("--research-only", action="store_true", help="explicit historical K0 experiment; never advances curriculum")
     a.add_argument("--train-exercises", type=Path, required=True)
     a.add_argument("--val-exercises", type=Path, required=True)
     a.add_argument("--output-dir", type=Path, required=True)

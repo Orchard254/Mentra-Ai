@@ -143,3 +143,42 @@ def test_scaffolds_exclude_history_and_preserve_position_labels(tmp_path):
         prepare_scaffolds([])
     with pytest.raises(FileNotFoundError):
         prepare_scaffolds([tmp_path/'missing'])
+
+
+def test_fresh_hard_negative_examples_exclude_reserved_and_historical_operands():
+    import itertools
+    from collections import Counter
+    from mentra.data.foundations import fresh_comparison_rows,ALPHABET
+    excluded={''.join(x) for x in list(itertools.product(ALPHABET,repeat=3))[:3500]}
+    splits,audit=fresh_comparison_rows(excluded)
+    assert not set(audit['pools']['train'])&set(audit['pools']['validation'])
+    for split,records in splits.items():
+        counts=Counter()
+        for row in records:
+            a,b=row.prompt[:-1].split()[1:]
+            assert a not in excluded and b not in excluded
+            changes=tuple(i for i in range(3) if a[i]!=b[i])
+            assert row.answer==str(int(a==b))
+            counts[changes]+=1
+        assert counts[()]==len(records)//2
+        for category in ((0,),(1,),(2,),(0,1,2)):
+            assert counts[category]==len(records)//8
+    with pytest.raises(ValueError,match='insufficient'):
+        fresh_comparison_rows({''.join(x) for x in itertools.product(ALPHABET,repeat=3)})
+
+
+def test_position_contrasts_defeat_whole_string_equality_shortcut():
+    from mentra.data.foundations import fresh_comparison_rows,positional_contrasts
+    splits,_=fresh_comparison_rows(set())
+    for records in splits.values():
+        for position in range(3):
+            contrast=positional_contrasts(records,position)
+            assert sum(r.answer=='1' for r in contrast)==len(contrast)//2
+            shortcut_correct=0;off_position_positive=0
+            for r in contrast:
+                a,b=r.prompt[:-1].split()[1:]
+                assert r.answer==str(int(a[position]==b[position]))
+                shortcut_correct+=str(int(a==b))==r.answer
+                off_position_positive+=r.answer=='1' and a!=b
+            assert shortcut_correct/len(contrast)==.75
+            assert off_position_positive==len(contrast)//4

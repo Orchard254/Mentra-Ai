@@ -31,7 +31,7 @@ def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
     train = root / "teaching_examples.jsonl"
     val = root / "validation_examples.jsonl"
     output = tmp_path / "candidate"
-    report = train_academy_k0(AcademyTrainOptions(train_exercises=train, val_exercises=val,
+    report = train_academy_k0(AcademyTrainOptions(research_only=True, train_exercises=train, val_exercises=val,
                                                   output_dir=output, max_steps=2, eval_every=1,
                                                   batch_size=2, d_model=16, n_layers=1,
                                                   n_heads=2, context_size=256))
@@ -39,11 +39,12 @@ def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
     assert report["new_optimizer_steps"] == 2
     checkpoint = load_checkpoint(output / "candidate.pt")
     assert checkpoint["academy"]["accepted"] is False
+    assert checkpoint["academy"]["research_only"] is True
     assert checkpoint["academy"]["lesson_id"] == "K0"
     assert checkpoint["data"]["train_examples"] == 255
     assert (output / "academy-report.json").exists()
     with pytest.raises(ValueError, match="empty"):
-        train_academy_k0(AcademyTrainOptions(train_exercises=train, val_exercises=val,
+        train_academy_k0(AcademyTrainOptions(research_only=True, train_exercises=train, val_exercises=val,
                                              output_dir=output, max_steps=1,
                                              d_model=16, n_layers=1, n_heads=2,
                                              context_size=256))
@@ -152,3 +153,34 @@ def test_targeted_replay_has_exact_skill_and_binary_label_quotas():
         lesson_batch(current,old,random.Random(3),True,16,{'symbol':16})
     with pytest.raises(ValueError,match='even'):
         lesson_batch(current,old,random.Random(3),True,15)
+
+
+def test_normal_k0_cannot_bypass_prerequisites_via_python_api(tmp_path):
+    opts=AcademyTrainOptions(train_exercises=tmp_path/'missing',val_exercises=tmp_path/'missing2',output_dir=tmp_path/'run')
+    with pytest.raises(ValueError,match='prerequisites'):
+        train_academy_k0(opts)
+    assert not opts.output_dir.exists()
+
+
+def test_native_fit_selects_robust_subgroup_checkpoint(monkeypatch,tmp_path):
+    from types import SimpleNamespace
+    from mentra.training import lessons
+    from mentra.modeling.transformer import MentraLM,ModelConfig
+    from mentra.data.foundations import Row
+    torch.set_num_threads(1)
+    model=MentraLM(ModelConfig(context_size=32,d_model=16,n_layers=1,n_heads=2))
+    rows=(Row('SAME ABC ABC=','1'),Row('SAME ABC DBC=','0'))
+    lesson=SimpleNamespace(name='same',train=rows,validation=rows)
+    def score(aggregate,first):
+        return {'accuracy':aggregate,'per_answer':{c:{'correct':98,'total':100} for c in ('0','1')},
+                'comparison_lengths':[3],'negative_positions':{
+                  '3:'+n:{'correct':int(100*(first if n=='first' else .98)),'total':100}
+                  for n in ('first','middle','last','all')}}
+    # initial, step1 aggregate-favored but subgroup-poor, final robust.
+    scores=iter([score(0.,0.),score(.99,.50),score(.98,.98)])
+    monkeypatch.setattr(lessons,'score_operations',lambda *args:next(scores))
+    _,result,_=lessons.fit_lesson(model,lesson,[],max_steps=2,seed=2,progress_path=tmp_path/'progress.json')
+    assert result['selected_step']==2
+    assert result['changed_parameter_tensors']>0
+    assert result['history'][0]['selection_key'][0]==.5
+    assert result['history'][1]['selection_key'][0]==.98

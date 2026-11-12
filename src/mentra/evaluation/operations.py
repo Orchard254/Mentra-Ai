@@ -12,6 +12,9 @@ def score_operations(model, records, max_bytes=5):
     correct = 0
     per_answer = defaultdict(lambda: {'correct': 0, 'total': 0})
     failures = []
+    negative_positions = defaultdict(lambda: {"correct": 0, "total": 0})
+    comparison_lengths = set()
+    position_contexts = defaultdict(lambda: {"correct": 0, "total": 0})
     was_training = model.training
     model.eval()
     try:
@@ -38,6 +41,36 @@ def score_operations(model, records, max_bytes=5):
                 for r, output, stopped in zip(batch, outputs, done):
                     answer = bytes(output).decode('utf-8', errors='replace')
                     ok = stopped and answer == r.answer
+                    if r.prompt.startswith('SAME '):
+                        parts = r.prompt.removesuffix('=').split()[1:]
+                        if len(parts) == 2 and len(parts[0]) == len(parts[1]) and len(parts[0]) > 1:
+                            left, right = parts
+                            length = len(left)
+                            comparison_lengths.add(length)
+                            changed = tuple(i for i in range(length) if left[i] != right[i])
+                            category = ('first' if changed == (0,) else 'last' if changed == (length-1,)
+                                        else 'middle' if length == 3 and changed == (1,)
+                                        else 'all' if len(changed) == length else 'other')
+                            if changed:
+                                counts = negative_positions[f'{length}:{category}']
+                                counts['correct'] += int(ok)
+                                counts['total'] += 1
+                    elif r.prompt.split()[0] in ('POS1', 'POS2', 'POS3'):
+                        op, *parts = r.prompt.removesuffix('=').split()
+                        if len(parts) == 2 and all(len(x) == 3 for x in parts):
+                            left, right = parts
+                            index = int(op[-1])-1
+                            if left == right:
+                                category = 'identical_positive'
+                            elif left[index] == right[index]:
+                                category = 'off_target_positive'
+                            elif sum(a != b for a,b in zip(left,right)) == 1:
+                                category = 'target_only_negative'
+                            else:
+                                category = 'target_with_other_negative'
+                            counts = position_contexts[category]
+                            counts['correct'] += int(ok)
+                            counts['total'] += 1
                     correct += int(ok)
                     per_answer[r.answer]['correct'] += int(ok)
                     per_answer[r.answer]['total'] += 1
@@ -47,15 +80,64 @@ def score_operations(model, records, max_bytes=5):
     finally:
         model.train(was_training)
     return {'correct': correct, 'total': len(records), 'accuracy': correct / len(records),
-            'per_answer': dict(per_answer), 'failures': failures}
+            'per_answer': dict(per_answer), 'failures': failures,
+            'comparison_lengths': sorted(comparison_lengths),
+            'negative_positions': dict(negative_positions), 'position_contexts': dict(position_contexts)}
+
+
+BINARY_SKILLS = {'same', 'symbol', 'position1', 'position2', 'position3', 'combine'}
+
+
+def required_accuracies(name, score):
+    """Return observed requirements; missing required coverage scores zero."""
+    values = [score['accuracy']]
+    if name in BINARY_SKILLS:
+        for label in ('0', '1'):
+            counts = score.get('per_answer', {}).get(label, {})
+            values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+    if name in {'position1', 'position2', 'position3'}:
+        for category in ('identical_positive', 'off_target_positive',
+                         'target_only_negative', 'target_with_other_negative'):
+            counts = score.get('position_contexts', {}).get(category, {})
+            values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+    if name == 'same':
+        for length in score.get('comparison_lengths', []):
+            categories = ('first', 'last', 'all') if length == 2 else ('first', 'middle', 'last', 'all')
+            for category in categories:
+                counts = score.get('negative_positions', {}).get(f'{length}:{category}', {})
+                values.append(counts.get('correct', 0) / counts['total'] if counts.get('total', 0) else 0.)
+    return values
+
+
+def selection_key(name, current, retained, validation_loss):
+    """Rank weakest required metric, then public answer loss; no pass thresholds."""
+    import math
+    if not math.isfinite(validation_loss):
+        raise ValueError('nonfinite validation loss')
+    values = required_accuracies(name, current)
+    for skill, score in retained.items():
+        values.extend(required_accuracies(skill, score))
+    if any(not math.isfinite(v) or not 0 <= v <= 1 for v in values):
+        raise ValueError('invalid selection metric')
+    return min(values), -validation_loss
 
 
 def qualifies(name, score):
     threshold = 1.0 if name in ('engine', 'copy_symbol') else 0.95
-    if score['accuracy'] < threshold:
-        return False
-    if name in {'same', 'symbol', 'position1', 'position2', 'position3', 'combine'}:
-        return all(score['per_answer'].get(label, {}).get('total', 0) > 0 and
-                   score['per_answer'][label]['correct'] / score['per_answer'][label]['total'] >= 0.95
-                   for label in ('0', '1'))
-    return True
+    return all(value >= threshold for value in required_accuracies(name, score))
+
+
+def require_coverage(name, score):
+    """Reject incomplete public validation before spending a training budget."""
+    required = []
+    if name in BINARY_SKILLS:
+        required.extend(score.get('per_answer', {}).get(label, {}) for label in ('0', '1'))
+    if name in {'position1', 'position2', 'position3'}:
+        required.extend(score.get('position_contexts', {}).get(category, {}) for category in (
+            'identical_positive', 'off_target_positive', 'target_only_negative', 'target_with_other_negative'))
+    if name == 'same':
+        for length in score.get('comparison_lengths', []):
+            categories = ('first', 'last', 'all') if length == 2 else ('first', 'middle', 'last', 'all')
+            required.extend(score.get('negative_positions', {}).get(f'{length}:{category}', {}) for category in categories)
+    if any(not counts.get('total', 0) for counts in required):
+        raise ValueError(f'{name}: missing required validation coverage')

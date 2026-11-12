@@ -23,7 +23,10 @@
     "first_academy_exam": "K0 alphabet: 26 letters; uppercase/lowercase case mapping; ordering, predecessor/successor, missing letters; independent unseen prompts/structures; proposed >=95% exact answers per assessed family before K1, preregistered before running. Untrained tokenizer encoding/copying is not a trained student exam pass.",
     "lesson_progression": "Each lesson updates same original student weights, records accepted parent/child checksum and lesson data/provenance, runs independent new-skill exam and all eligible old-skill retention regressions. Roll back/repair on a failed gate; do not silently create separate grade-specific models. Same-corpus resume is NOT new-lesson continuation.",
     "separate_learning_costs": "Measure steps/examples needed for new-target acquisition separately from all-in pretraining+teaching+diagnostics+new-lesson steps, wall-clock time and memory. Preserve scoped positive historical transfer as well as negative findings without changing verdicts; do not equate optimizer learning rate with time-to-learn.",
-    "dataset_axes": "Independent lesson/prerequisite dataset partition and train/diagnostic/validation/sealed-test partition; sealed exams never influence lesson selection or remedial tuning."
+    "dataset_axes": "Independent lesson/prerequisite dataset partition and train/diagnostic/validation/sealed-test partition; sealed exams never influence lesson selection or remedial tuning.",
+    "instruction_method": "Author lesson as verified worked examples → guided partially completed exercises → gradually independent unseen application → independently checked correction → examination. Provide alternative structured explanations on stuck concepts, not repetitive identical examples or sealed-test leakage. No mandatory mother-tongue translation.",
+    "mastery_reuse_and_relearning": "Once demonstrated mastered, use prerequisite knowledge naturally in later lessons rather than re-drilling the exact earlier content. Periodically check retention; only targeted remediation for measured regression. Track before/after retention and cost to reacquire weakened ability. No absolute zero-forgetting guarantee.",
+    "feedback_algorithm": "Supervised loss on verified target answers is the default for deterministic language/composition lessons; RL/reward is optional and requires independently verifiable outcomes. Classroom physical punishment is not an ML analogue or design instruction. Teacher LLM candidate exercises must be independently validated and license/computation audited."
   },
   "gates": [
     {
@@ -90,7 +93,8 @@
         "Checkpoint stored in durable authorized storage and SHA checked after restoration",
         "Known-size compute time, token count and negative controls reported",
         "At least one real incremental lesson transition uses a different verified lesson dataset while continuing the SAME model state, records parent/child weights and tests retention on earlier learned skills; same-corpus resume alone fails this gate.",
-        "A genuine K0 alphabet acquisition exam is preregistered and assessed before K1 promotion (proposed >=95% per family, not an achieved score), and K1 is trained on accepted K0 student weights with measured old-skill retention."
+        "A genuine K0 alphabet acquisition exam is preregistered and assessed before K1 promotion (proposed >=95% per family, not an achieved score), and K1 is trained on accepted K0 student weights with measured old-skill retention.",
+        "K0 lesson contains verified worked examples, guided letter exercises, faded hints and unseen independent examination rather than tokenizer copy-only claims."
       ],
       "work_items": [
         {
@@ -223,7 +227,8 @@
         "Optional teacher plans lessons, independent validators check answers; no teacher used for inference",
         "Adaptive, strong fixed and randomized baselines share model initialization and controlled budgets",
         "Total data tokens, teacher generations, diagnostics, train compute and storage fully counted",
-        "Pre-registered positive transfer/efficiency criterion repeated across unseen seeds and multiple tasks"
+        "Pre-registered positive transfer/efficiency criterion repeated across unseen seeds and multiple tasks",
+        "Alternative verified explanations targeted at diagnosed failures and gradual removal of scaffolding are logged; distinguish supervised correction from optional task-reward RL."
       ],
       "work_items": [
         {

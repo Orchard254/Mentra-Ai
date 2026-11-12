@@ -91,3 +91,15 @@ The local test suite verifies actual gradient updates, frozen source and previou
 **Not yet achieved:** native five-skill retention at a meaningful heldout threshold, lower per-skill label/compute costs than strong scratch controls, generalization to unknown rule families, shared-weight plasticity, automatic task discovery, long-context language skill, or an independently confirmed final student. Each new skill introduces parameters, so memory is bounded per skill but grows across skills; the growth must be measured against independent-model controls.
 
 This feature belongs in the experimental core and does not replace Mentra's stable official checkpoint or scientific graduation gates. It is deliberately not a teacher/chatbot or an FAQ retrieval app.
+
+## Strict old/new example isolation (opt-in)
+
+To prevent a later skill from training on the **same underlying input sentence** with a differently worded question, use `--strict-disjoint` for the first skill **and every resume**. Every JSONL item must include a `source_text` field exactly representing the shared raw stimulus and appearing in the prompt, e.g.:
+
+```json
+{"source_text":"Asha helps Omar.","prompt":"Asha helps Omar. Who acts? ","answer":"Asha"}
+```
+
+The trainer verifies source-text hashes across train/validation/test and old/new skills, including prior skill sessions. It stores only SHA-256 fingerprints in the neural checkpoint and rejects old/duplicate/missing source evidence **before training**, even if the prompt question differs. Existing checkpoints without fingerprints cannot be upgraded to verified strict provenance retrospectively; start a new chain. This verifies exact declared raw inputs only, not semantic paraphrases, honest source labels, upstream source-LM corpora, or independent heldout generalization. Without the flag, no cross-skill raw-input-disjointness claim should be made.
+
+Development evidence: [disjoint actor/recipient reuse](docs/research/STRICT_DISJOINT_REUSE_DEVELOPMENT_2026-11-12.md). A conditional positive-reuse advantage on two already-exposed seeds is **not** a five-skill lifelong-learning breakthrough.

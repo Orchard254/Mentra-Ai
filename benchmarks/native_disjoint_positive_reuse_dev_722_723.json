@@ -1,0 +1,564 @@
+{
+  "experiment": "NATIVE_DISJOINT_POSITIVE_REUSE_DEV",
+  "limitations": [
+    "Two repeatedly inspected dev seeds only; not independent replication",
+    "No heldout final test scored",
+    "Source model and learned adapters frozen during new skill; no shared-base plasticity",
+    "Same human-supplied grammar and role labels; not unfamiliar mechanism discovery",
+    "No guarantee of decreasing acquisition cost across five skills",
+    "Validation repeatedly read for mastery; checkpoint selection uses it",
+    "The signed-gate prototype is NOT merged or used in this reduced protocol"
+  ],
+  "protocol": {
+    "batch": 16,
+    "eval_every": 50,
+    "max_old_and_new_steps": 700,
+    "new_train_rows": 504,
+    "new_val_rows": 72,
+    "old_train_rows": 504,
+    "old_val_rows": 72,
+    "replay_old_input_sentences_in_new_training": 0,
+    "reuse_active_weights": "sigmoid positive, one gate",
+    "source_pretraining": "only previously available old-task raw sentences",
+    "source_steps": 500
+  },
+  "seed_records": [
+    {
+      "arms": {
+        "legacy_positive": {
+          "gates": [
+            0.27071
+          ],
+          "new_optimizer_steps": 450,
+          "new_skill_train_used_old_task_sentences": false,
+          "old_skill_logits_identical": true,
+          "old_skill_weights_identical": true,
+          "same_model_parameters": 101825,
+          "source_plus_old_plus_new_optimizer_steps": 1350,
+          "training": {
+            "checkpoints": [
+              {
+                "step": 1,
+                "train_loss": 3.91701,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.46111
+              },
+              {
+                "step": 50,
+                "train_loss": 0.6305,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.74722
+              },
+              {
+                "step": 100,
+                "train_loss": 0.51211,
+                "val_free_generation_exact_match": 0.1388888888888889,
+                "val_teacher_forced_token_accuracy": 0.8
+              },
+              {
+                "step": 150,
+                "train_loss": 0.47944,
+                "val_free_generation_exact_match": 0.2222222222222222,
+                "val_teacher_forced_token_accuracy": 0.83611
+              },
+              {
+                "step": 200,
+                "train_loss": 0.37778,
+                "val_free_generation_exact_match": 0.5416666666666666,
+                "val_teacher_forced_token_accuracy": 0.90278
+              },
+              {
+                "step": 250,
+                "train_loss": 0.13452,
+                "val_free_generation_exact_match": 0.6388888888888888,
+                "val_teacher_forced_token_accuracy": 0.92222
+              },
+              {
+                "step": 300,
+                "train_loss": 0.06186,
+                "val_free_generation_exact_match": 0.9444444444444444,
+                "val_teacher_forced_token_accuracy": 0.98889
+              },
+              {
+                "step": 350,
+                "train_loss": 0.00698,
+                "val_free_generation_exact_match": 0.875,
+                "val_teacher_forced_token_accuracy": 0.975
+              },
+              {
+                "step": 400,
+                "train_loss": 0.02601,
+                "val_free_generation_exact_match": 0.9166666666666666,
+                "val_teacher_forced_token_accuracy": 0.98333
+              },
+              {
+                "step": 450,
+                "train_loss": 0.0093,
+                "val_free_generation_exact_match": 1.0,
+                "val_teacher_forced_token_accuracy": 1.0
+              }
+            ],
+            "first_stable_mastery_step": 450,
+            "new_skill": "recipient",
+            "new_skill_example_presentations": 7200,
+            "new_skill_parameters": 14337,
+            "new_skill_supervised_target_bytes_per_epoch": 2520,
+            "old_skill_example_rehearsal": 0,
+            "optimizer_steps": 450,
+            "qualified": true,
+            "train_unique_examples": 504,
+            "training_cpu_seconds": 9.962,
+            "val_free_generation": {
+              "exact_match": 1.0,
+              "right": 72,
+              "total": 72
+            }
+          }
+        },
+        "off": {
+          "gates": [
+            0.1192
+          ],
+          "new_optimizer_steps": 700,
+          "new_skill_train_used_old_task_sentences": false,
+          "old_skill_logits_identical": true,
+          "old_skill_weights_identical": true,
+          "same_model_parameters": 101825,
+          "source_plus_old_plus_new_optimizer_steps": 1600,
+          "training": {
+            "checkpoints": [
+              {
+                "step": 1,
+                "train_loss": 4.38119,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.46111
+              },
+              {
+                "step": 50,
+                "train_loss": 0.73131,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.74722
+              },
+              {
+                "step": 100,
+                "train_loss": 0.49459,
+                "val_free_generation_exact_match": 0.1111111111111111,
+                "val_teacher_forced_token_accuracy": 0.76389
+              },
+              {
+                "step": 150,
+                "train_loss": 0.59633,
+                "val_free_generation_exact_match": 0.2361111111111111,
+                "val_teacher_forced_token_accuracy": 0.80556
+              },
+              {
+                "step": 200,
+                "train_loss": 0.45079,
+                "val_free_generation_exact_match": 0.5138888888888888,
+                "val_teacher_forced_token_accuracy": 0.9
+              },
+              {
+                "step": 250,
+                "train_loss": 0.11675,
+                "val_free_generation_exact_match": 0.7916666666666666,
+                "val_teacher_forced_token_accuracy": 0.95833
+              },
+              {
+                "step": 300,
+                "train_loss": 0.14313,
+                "val_free_generation_exact_match": 0.9027777777777778,
+                "val_teacher_forced_token_accuracy": 0.98056
+              },
+              {
+                "step": 350,
+                "train_loss": 0.02521,
+                "val_free_generation_exact_match": 0.8194444444444444,
+                "val_teacher_forced_token_accuracy": 0.96111
+              },
+              {
+                "step": 400,
+                "train_loss": 0.04846,
+                "val_free_generation_exact_match": 0.8333333333333334,
+                "val_teacher_forced_token_accuracy": 0.96667
+              },
+              {
+                "step": 450,
+                "train_loss": 0.10623,
+                "val_free_generation_exact_match": 0.9027777777777778,
+                "val_teacher_forced_token_accuracy": 0.98056
+              },
+              {
+                "step": 500,
+                "train_loss": 0.06945,
+                "val_free_generation_exact_match": 0.75,
+                "val_teacher_forced_token_accuracy": 0.94722
+              },
+              {
+                "step": 550,
+                "train_loss": 0.06943,
+                "val_free_generation_exact_match": 0.875,
+                "val_teacher_forced_token_accuracy": 0.975
+              },
+              {
+                "step": 600,
+                "train_loss": 0.09033,
+                "val_free_generation_exact_match": 0.6666666666666666,
+                "val_teacher_forced_token_accuracy": 0.92778
+              },
+              {
+                "step": 650,
+                "train_loss": 0.04428,
+                "val_free_generation_exact_match": 0.9166666666666666,
+                "val_teacher_forced_token_accuracy": 0.98333
+              },
+              {
+                "step": 700,
+                "train_loss": 0.04689,
+                "val_free_generation_exact_match": 0.7361111111111112,
+                "val_teacher_forced_token_accuracy": 0.94444
+              }
+            ],
+            "first_stable_mastery_step": null,
+            "new_skill": "recipient",
+            "new_skill_example_presentations": 11200,
+            "new_skill_parameters": 14337,
+            "new_skill_supervised_target_bytes_per_epoch": 2520,
+            "old_skill_example_rehearsal": 0,
+            "optimizer_steps": 700,
+            "qualified": false,
+            "train_unique_examples": 504,
+            "training_cpu_seconds": 13.837,
+            "val_free_generation": {
+              "exact_match": 0.7361111111111112,
+              "right": 53,
+              "total": 72
+            }
+          }
+        }
+      },
+      "old": {
+        "checkpoints": [
+          {
+            "step": 1,
+            "train_loss": 3.71717,
+            "val_free_generation_exact_match": 0.0,
+            "val_teacher_forced_token_accuracy": 0.39444
+          },
+          {
+            "step": 50,
+            "train_loss": 0.65374,
+            "val_free_generation_exact_match": 0.18055555555555555,
+            "val_teacher_forced_token_accuracy": 0.76944
+          },
+          {
+            "step": 100,
+            "train_loss": 0.33622,
+            "val_free_generation_exact_match": 0.4166666666666667,
+            "val_teacher_forced_token_accuracy": 0.85556
+          },
+          {
+            "step": 150,
+            "train_loss": 0.09324,
+            "val_free_generation_exact_match": 0.6527777777777778,
+            "val_teacher_forced_token_accuracy": 0.92778
+          },
+          {
+            "step": 200,
+            "train_loss": 0.02567,
+            "val_free_generation_exact_match": 0.7638888888888888,
+            "val_teacher_forced_token_accuracy": 0.95278
+          },
+          {
+            "step": 250,
+            "train_loss": 0.11052,
+            "val_free_generation_exact_match": 0.8611111111111112,
+            "val_teacher_forced_token_accuracy": 0.97222
+          },
+          {
+            "step": 300,
+            "train_loss": 0.02705,
+            "val_free_generation_exact_match": 0.8611111111111112,
+            "val_teacher_forced_token_accuracy": 0.97222
+          },
+          {
+            "step": 350,
+            "train_loss": 0.0474,
+            "val_free_generation_exact_match": 0.9444444444444444,
+            "val_teacher_forced_token_accuracy": 0.98889
+          },
+          {
+            "step": 400,
+            "train_loss": 0.0215,
+            "val_free_generation_exact_match": 0.9583333333333334,
+            "val_teacher_forced_token_accuracy": 0.99167
+          }
+        ],
+        "first_stable_mastery_step": 400,
+        "new_skill": "actor",
+        "new_skill_example_presentations": 6400,
+        "new_skill_parameters": 14336,
+        "new_skill_supervised_target_bytes_per_epoch": 2520,
+        "old_skill_example_rehearsal": 0,
+        "optimizer_steps": 400,
+        "qualified": true,
+        "train_unique_examples": 504,
+        "training_cpu_seconds": 7.461,
+        "val_free_generation": {
+          "exact_match": 0.9583333333333334,
+          "right": 69,
+          "total": 72
+        }
+      },
+      "raw_sentences_disjoint_across_old_and_new": true,
+      "seed": 722,
+      "source": {
+        "source_native_sha256": "960094b91e6c14501050017ec43884afe9253abbb7347828fffc53a8dc271ad1",
+        "source_steps": 500,
+        "source_train_sentence_count": 504,
+        "source_training_batch": 24,
+        "source_training_cpu_seconds": 25.59,
+        "source_unsupervised_byte_presentations": 1056000,
+        "trained_on_test_or_val_sentences": false
+      }
+    },
+    {
+      "arms": {
+        "legacy_positive": {
+          "gates": [
+            0.18989
+          ],
+          "new_optimizer_steps": 300,
+          "new_skill_train_used_old_task_sentences": false,
+          "old_skill_logits_identical": true,
+          "old_skill_weights_identical": true,
+          "same_model_parameters": 101825,
+          "source_plus_old_plus_new_optimizer_steps": 1150,
+          "training": {
+            "checkpoints": [
+              {
+                "step": 1,
+                "train_loss": 2.46431,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.48056
+              },
+              {
+                "step": 50,
+                "train_loss": 0.48594,
+                "val_free_generation_exact_match": 0.19444444444444445,
+                "val_teacher_forced_token_accuracy": 0.83056
+              },
+              {
+                "step": 100,
+                "train_loss": 0.37592,
+                "val_free_generation_exact_match": 0.2361111111111111,
+                "val_teacher_forced_token_accuracy": 0.84722
+              },
+              {
+                "step": 150,
+                "train_loss": 0.27813,
+                "val_free_generation_exact_match": 0.6527777777777778,
+                "val_teacher_forced_token_accuracy": 0.92222
+              },
+              {
+                "step": 200,
+                "train_loss": 0.28393,
+                "val_free_generation_exact_match": 0.8055555555555556,
+                "val_teacher_forced_token_accuracy": 0.96111
+              },
+              {
+                "step": 250,
+                "train_loss": 0.07831,
+                "val_free_generation_exact_match": 0.9722222222222222,
+                "val_teacher_forced_token_accuracy": 0.99444
+              },
+              {
+                "step": 300,
+                "train_loss": 0.01748,
+                "val_free_generation_exact_match": 0.9583333333333334,
+                "val_teacher_forced_token_accuracy": 0.99167
+              }
+            ],
+            "first_stable_mastery_step": 300,
+            "new_skill": "recipient",
+            "new_skill_example_presentations": 4800,
+            "new_skill_parameters": 14337,
+            "new_skill_supervised_target_bytes_per_epoch": 2520,
+            "old_skill_example_rehearsal": 0,
+            "optimizer_steps": 300,
+            "qualified": true,
+            "train_unique_examples": 504,
+            "training_cpu_seconds": 6.752,
+            "val_free_generation": {
+              "exact_match": 0.9583333333333334,
+              "right": 69,
+              "total": 72
+            }
+          }
+        },
+        "off": {
+          "gates": [
+            0.1192
+          ],
+          "new_optimizer_steps": 400,
+          "new_skill_train_used_old_task_sentences": false,
+          "old_skill_logits_identical": true,
+          "old_skill_weights_identical": true,
+          "same_model_parameters": 101825,
+          "source_plus_old_plus_new_optimizer_steps": 1250,
+          "training": {
+            "checkpoints": [
+              {
+                "step": 1,
+                "train_loss": 3.08734,
+                "val_free_generation_exact_match": 0.0,
+                "val_teacher_forced_token_accuracy": 0.44722
+              },
+              {
+                "step": 50,
+                "train_loss": 0.56516,
+                "val_free_generation_exact_match": 0.09722222222222222,
+                "val_teacher_forced_token_accuracy": 0.81389
+              },
+              {
+                "step": 100,
+                "train_loss": 0.44263,
+                "val_free_generation_exact_match": 0.2777777777777778,
+                "val_teacher_forced_token_accuracy": 0.85556
+              },
+              {
+                "step": 150,
+                "train_loss": 0.29252,
+                "val_free_generation_exact_match": 0.5555555555555556,
+                "val_teacher_forced_token_accuracy": 0.91111
+              },
+              {
+                "step": 200,
+                "train_loss": 0.08752,
+                "val_free_generation_exact_match": 0.8888888888888888,
+                "val_teacher_forced_token_accuracy": 0.97778
+              },
+              {
+                "step": 250,
+                "train_loss": 0.06155,
+                "val_free_generation_exact_match": 0.9166666666666666,
+                "val_teacher_forced_token_accuracy": 0.98333
+              },
+              {
+                "step": 300,
+                "train_loss": 0.06928,
+                "val_free_generation_exact_match": 0.5833333333333334,
+                "val_teacher_forced_token_accuracy": 0.9
+              },
+              {
+                "step": 350,
+                "train_loss": 0.01229,
+                "val_free_generation_exact_match": 0.9166666666666666,
+                "val_teacher_forced_token_accuracy": 0.98333
+              },
+              {
+                "step": 400,
+                "train_loss": 0.04571,
+                "val_free_generation_exact_match": 0.9305555555555556,
+                "val_teacher_forced_token_accuracy": 0.98611
+              }
+            ],
+            "first_stable_mastery_step": 400,
+            "new_skill": "recipient",
+            "new_skill_example_presentations": 6400,
+            "new_skill_parameters": 14337,
+            "new_skill_supervised_target_bytes_per_epoch": 2520,
+            "old_skill_example_rehearsal": 0,
+            "optimizer_steps": 400,
+            "qualified": true,
+            "train_unique_examples": 504,
+            "training_cpu_seconds": 8.009,
+            "val_free_generation": {
+              "exact_match": 0.9305555555555556,
+              "right": 67,
+              "total": 72
+            }
+          }
+        }
+      },
+      "old": {
+        "checkpoints": [
+          {
+            "step": 1,
+            "train_loss": 3.36411,
+            "val_free_generation_exact_match": 0.0,
+            "val_teacher_forced_token_accuracy": 0.38056
+          },
+          {
+            "step": 50,
+            "train_loss": 0.53442,
+            "val_free_generation_exact_match": 0.1111111111111111,
+            "val_teacher_forced_token_accuracy": 0.81389
+          },
+          {
+            "step": 100,
+            "train_loss": 0.34073,
+            "val_free_generation_exact_match": 0.3194444444444444,
+            "val_teacher_forced_token_accuracy": 0.84722
+          },
+          {
+            "step": 150,
+            "train_loss": 0.44801,
+            "val_free_generation_exact_match": 0.4583333333333333,
+            "val_teacher_forced_token_accuracy": 0.87778
+          },
+          {
+            "step": 200,
+            "train_loss": 0.12043,
+            "val_free_generation_exact_match": 0.8194444444444444,
+            "val_teacher_forced_token_accuracy": 0.96389
+          },
+          {
+            "step": 250,
+            "train_loss": 0.28325,
+            "val_free_generation_exact_match": 0.625,
+            "val_teacher_forced_token_accuracy": 0.91667
+          },
+          {
+            "step": 300,
+            "train_loss": 0.01791,
+            "val_free_generation_exact_match": 0.9444444444444444,
+            "val_teacher_forced_token_accuracy": 0.98889
+          },
+          {
+            "step": 350,
+            "train_loss": 0.14754,
+            "val_free_generation_exact_match": 0.9305555555555556,
+            "val_teacher_forced_token_accuracy": 0.98611
+          }
+        ],
+        "first_stable_mastery_step": 350,
+        "new_skill": "actor",
+        "new_skill_example_presentations": 5600,
+        "new_skill_parameters": 14336,
+        "new_skill_supervised_target_bytes_per_epoch": 2520,
+        "old_skill_example_rehearsal": 0,
+        "optimizer_steps": 350,
+        "qualified": true,
+        "train_unique_examples": 504,
+        "training_cpu_seconds": 6.36,
+        "val_free_generation": {
+          "exact_match": 0.9305555555555556,
+          "right": 67,
+          "total": 72
+        }
+      },
+      "raw_sentences_disjoint_across_old_and_new": true,
+      "seed": 723,
+      "source": {
+        "source_native_sha256": "8579f7ac96181a3952c60549701d82279f3c023b7745add9ca03477a665efe3d",
+        "source_steps": 500,
+        "source_train_sentence_count": 504,
+        "source_training_batch": 24,
+        "source_training_cpu_seconds": 25.798,
+        "source_unsupervised_byte_presentations": 1056000,
+        "trained_on_test_or_val_sentences": false
+      }
+    }
+  ],
+  "status": "DEVELOPMENT_ONLY"
+}

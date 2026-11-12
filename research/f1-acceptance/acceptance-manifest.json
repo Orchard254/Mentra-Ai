@@ -1,0 +1,59 @@
+{
+  "schema": "mentra-accepted-checkpoints/1",
+  "purpose": "Immutable lineage record for Mentra official accepted student checkpoints. Hash-only: no weight bytes are committed. The accepted artifact lives outside Git; Git carries this manifest and the activation tool.",
+  "accepted_checkpoints": [
+    {
+      "id": "F1/CODE-20261112",
+      "lesson": "F1/CODE",
+      "decision": "first_accepted_student",
+      "accepted_at": "2026-11-12",
+      "owner_approval": "github issue #80 (Orchard254, 2026-11-12): APPROVED FOR OFFICIAL F1 CHECKPOINT ACCEPTANCE",
+      "main_merge_sha": "9760cbb48ba9a90c591d1644b56d214f5cfaef90",
+      "configuration": {
+        "vocab_size": 256,
+        "context_size": 32,
+        "n_layers": 2,
+        "n_heads": 4,
+        "d_model": 64,
+        "dropout": 0.0
+      },
+      "model_weights_sha256": "ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea",
+      "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
+      "artifact_path": "output/accepted/f1-code-seed-20261112.pt",
+      "file_sha256": "22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022",
+      "parent": null,
+      "prior_accepted_skills": [],
+      "original_candidate_path": "output/f1-qualification/candidate-seed-20261112.pt",
+      "original_candidate_file_sha256": "1b009e21b42a00fb7621ecef0ead8d73cfa0ca942381b9d220e48c1d84b95ec9",
+      "original_candidate_preserved_readonly": true,
+      "development_evidence": {
+        "path": "research/f1-qualification/evidence/results.json",
+        "sha256": "0a1755f2f27614fb8b36970b65ec43798cd1e5d0b9c483ae7f7aaa576509277b",
+        "qualified": true,
+        "controls_passed": [],
+        "selected_validation_loss": 0.0004419214965309948,
+        "selected_step": 1200,
+        "optimizer_steps_applied": 1200,
+        "exam_accuracy": 1.0,
+        "exam_termination_rate": 1.0
+      },
+      "frozen_confirmation_evidence": {
+        "path": "research/f1-confirmation/evidence/results.json",
+        "sha256": "47e164b718e589f6354945e7662255631f70c84b60765e0a746b33407c743932",
+        "qualified": true,
+        "controls_passed": [],
+        "acceptance_confirmation_sha256": "142982232f1f9932cedc4393d87b3c212685836353f3e46ca14c178002c26f56",
+        "protocol_path": "research/f1-confirmation/evidence/protocol.json",
+        "protocol_sha256": "3b380bc9f8aaa5c6975323381c2707452a75d8d5d9d7c62876cd459d16b37a9d",
+        "confirmation_accuracy": 1.0,
+        "confirmation_termination_rate": 1.0
+      }
+    }
+  ],
+  "backup_restore": {
+    "backup": "Copy output/accepted/f1-code-seed-20261112.pt to owner-approved durable storage (e.g. offline drive). Verify the copied file with lineage tools before relying on it.",
+    "restore": "Restore by copying the verified backup back to output/accepted/f1-code-seed-20261112.pt and re-running `python research/f1-acceptance/accept.py --verify`. A file whose digest does not match file_sha256 recorded here is NOT the accepted student. Never reconstruct by retraining.",
+    "fallback": "The original pre-acceptance candidate remains preserved read-only at output/f1-qualification/candidate-seed-20261112.pt (digest 1b009e21\u2026). The acceptance transform is deterministic: re-running this tool against the preserved original recreates an equivalent accepted artifact."
+  },
+  "limits": "This accepts one bounded synthetic F1/CODE rule. It is not F2, K0, academy graduation, or a proof of general or continual learning."
+}

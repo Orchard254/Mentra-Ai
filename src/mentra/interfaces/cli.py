@@ -12,7 +12,9 @@ from ..inference.generate import generate
 from ..training.trainer import AcademyTrainOptions, TrainOptions, train, train_academy_k0
 from ..evaluation.metrics import evaluate, evaluate_exercises
 from ..tokenization.byte import ByteTokenizer
-from ..data.corpus import load_exercises
+from ..data.corpus import load_exercises, load_foundation
+from ..curriculum.planner import stage_status
+from ..training.foundation import FoundationOptions, train_foundation, score_foundation
 import torch
 
 
@@ -21,6 +23,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--version", action="version", version=__version__)
     sub = p.add_subparsers(dest="cmd", required=True)
     sub.add_parser("doctor", help="check actual in-memory neural training, no external network")
+    sub.add_parser("academy-plan", help="show enforced prerequisite order and readiness")
     t = sub.add_parser("train", help="train original student weights from scratch or resume")
     t.add_argument("--train-file", type=Path, required=True)
     t.add_argument("--val-file", type=Path, required=True)
@@ -51,6 +54,27 @@ def parser() -> argparse.ArgumentParser:
     a.add_argument("--d-model", type=int, default=96)
     a.add_argument("--n-heads", type=int, default=4)
     a.add_argument("--n-layers", type=int, default=2)
+    a.add_argument("--research-only", action="store_true",
+                   help="reproduce obsolete English-first K0 experiments; never graduation")
+    f = sub.add_parser("academy-foundation-train", help="train first raw-symbol lesson K0.P0 only")
+    f.add_argument("--train-file", type=Path, required=True)
+    f.add_argument("--val-file", type=Path, required=True)
+    f.add_argument("--output-dir", type=Path, required=True)
+    f.add_argument("--steps", type=int, default=100)
+    f.add_argument("--eval-every", type=int, default=20)
+    f.add_argument("--batch-size", type=int, default=8)
+    f.add_argument("--learning-rate", type=float, default=0.001)
+    f.add_argument("--seed", type=int, default=42)
+    f.add_argument("--device", choices=["cpu", "cuda", "auto"], default="cpu")
+    f.add_argument("--context-size", type=int, default=16)
+    f.add_argument("--d-model", type=int, default=32)
+    f.add_argument("--n-heads", type=int, default=4)
+    f.add_argument("--n-layers", type=int, default=1)
+    f.add_argument("--stage", default="K0.P0")
+    fe = sub.add_parser("academy-foundation-evaluate", help="read-only primitive continuation checks")
+    fe.add_argument("--checkpoint", type=Path, required=True)
+    fe.add_argument("--data-file", type=Path, required=True)
+    fe.add_argument("--split", choices=["validation", "diagnostic"], required=True)
     ae = sub.add_parser("academy-evaluate", help="score public K0 exercises; NOT a protected exam")
     ae.add_argument("--checkpoint", required=True)
     ae.add_argument("--exercises", type=Path, required=True)
@@ -77,6 +101,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     if args.cmd == "doctor":
         print(json.dumps(run_doctor(), indent=2, default=str))
+    elif args.cmd == "academy-plan":
+        print(json.dumps({"status": "prerequisites_enforced", "stages": stage_status()}, indent=2))
     elif args.cmd == "train":
         keys = set(TrainOptions.__dataclass_fields__)
         obj = {k: v for k, v in vars(args).items() if k.replace("-", "_") in keys}
@@ -88,6 +114,27 @@ def main(argv: list[str] | None = None) -> int:
         report = train_academy_k0(AcademyTrainOptions(**opts))
         print(json.dumps({"status": report["status"], "checkpoint": report["candidate_checkpoint"],
                           "steps": report["new_optimizer_steps"]}, indent=2))
+    elif args.cmd == "academy-foundation-train":
+        options = {k: v for k, v in vars(args).items() if k in FoundationOptions.__dataclass_fields__}
+        report = train_foundation(FoundationOptions(**options))
+        print(json.dumps({"status": report["status"], "checkpoint": report["checkpoint"],
+                          "best_development_accuracy": report["best_development_accuracy"]}, indent=2))
+    elif args.cmd == "academy-foundation-evaluate":
+        state = load_checkpoint(args.checkpoint)
+        if state.get("academy", {}).get("lesson_id") != "K0.P0":
+            raise ValueError("foundation scoring requires a native K0.P0 checkpoint")
+        raw_hash = file_sha256(args.data_file)
+        if args.split == "validation" and raw_hash != state["data"]["val_sha256"]:
+            raise ValueError("validation data hash differs from trained checkpoint")
+        if args.split == "diagnostic" and raw_hash in {
+            state["data"]["train_sha256"], state["data"]["val_sha256"]
+        }:
+            raise ValueError("diagnostic data may not reuse training or validation files")
+        examples = load_foundation(args.data_file, split=args.split)
+        student = model_from_checkpoint(state, torch.device("cpu"))
+        result = score_foundation(student, examples)
+        print(json.dumps({"checkpoint_sha256": file_sha256(args.checkpoint),
+                          "data_sha256": raw_hash, "evaluation": result}, indent=2))
     elif args.cmd == "academy-evaluate":
         state = load_checkpoint(args.checkpoint)
         if state.get("academy", {}).get("lesson_id") != "K0":

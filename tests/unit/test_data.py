@@ -59,3 +59,18 @@ def test_reject_identical_question_across_splits(tmp_path: Path):
     val = load_exercises(b, lesson_id="K0", split="validation")
     with pytest.raises(ValueError, match="leakage"):
         reject_exercise_overlap(train, val)
+def test_uppercase_and_lowercase_exercises_must_remain_distinct(tmp_path: Path):
+    import json
+
+    first = dict(id="K0-A", lesson_id="K0", skill_family="case_identification",
+                 split="train", phase="independent_practice",
+                 prompt="Is letter A uppercase or lowercase?", expected_answer="uppercase",
+                 teaching_hint=None, source="project_generated_original")
+    second = {**first, "id": "K0-a",
+              "prompt": "Is letter a uppercase or lowercase?",
+              "expected_answer": "lowercase"}
+    path = tmp_path / "cases.jsonl"
+    path.write_text(json.dumps(first) + "\n" + json.dumps(second) + "\n", encoding="utf-8")
+    records = load_exercises(path, lesson_id="K0", split="train")
+    assert len(records) == 2
+    assert {x.expected_answer for x in records} == {"uppercase", "lowercase"}

@@ -202,6 +202,31 @@ unsatisfiable per-category bar to the F0 constant-label bar.
    acceptance manifest hash, the verification transcripts and the accepted
    file digest are recorded on issue #80.
 
+8. **Amendment, 2026-11-12 (PR #81 owner-supervisor review of `0f85ee9` -
+   three blockers repaired before merge).** **B1:** `accept.py --verify`
+   used to print `ok:true`, exit 0, with a missing acceptance manifest;
+   `verify_manifest()` now fails closed (exit 2) on a missing, unreadable,
+   wrong-schema or mismatched manifest, comparing the full expected entry
+   and every embedded evidence digest; 15 negative tests pin the rule.
+   **B2:** the F2 preregistration demanded 160 fresh length-1 (pool 16)
+   and length-2 (pool 256) examinations plus a 64-sequence `shape:uniform`
+   category - impossible; the still-unrun contract is corrected to
+   lengths 3-6 with 4 per-length + 4 structural categories of 200 fresh
+   items each (1600 per examination), `shape:adjacent_double` replaces
+   `shape:uniform`, no unseen-length claim, and the F2 generator
+   (`src/mentra/data/copying.py`) plus its feasibility/uniqueness/
+   disjointness audit (`tests/unit/test_copying.py`) are committed before
+   any training budget; acceptance of the F2 child is a separate owner
+   decision. **B3:** `score_operations` defaulted to `max_bytes=5`,
+   making 5/6-symbol copying answers unterminable; the decoding budget
+   is now bounded, lesson-aware and includes the newline, validating
+   selection/exams/controls/confirmation; a too-short explicit budget
+   fails closed with `ValueError` (7 bytes needed for 6 symbols +
+   newline). F1/CODE outcomes are unchanged (1-byte answers). The
+   accepted artifact, its weights and the committed manifest digest
+   (`cce622e1...`) are untouched; re-verification is recorded in
+   `research/f1-acceptance/REPORT.md` and `tests.txt`.
+
 Effect on the gate: the development items, labels, thresholds, selection
 split and pass rule are untouched; only the control scope changed (run 2),
 and the qualification/provenance machinery was repaired (run 3). The

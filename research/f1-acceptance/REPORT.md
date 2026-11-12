@@ -43,6 +43,12 @@ or a proof of general or continual learning.
    before merge; the rebuilt artifact's digest is the one pinned
    everywhere. Weights were never retrained, reselected or changed in
    either build.
+
+   **No rebuild was needed after the PR #81 owner-supervisor review
+   (B1-B3, 2026-11-12).** The three blockers repaired below concern the
+   activation tool, the F2 preregistration and the scorer; none of them
+   touches the accepted artifact, its weights or the manifest, and the
+   committed manifest digest is still `cce622e1...`.
 3. **Independent reload verification** of the accepted artifact: strict
    load, config equality, weight fingerprint equality, acceptance flag,
    step (1200) and `best_val_loss` preservation (0.0004419214965309948,
@@ -78,6 +84,9 @@ or a proof of general or continual learning.
 
 ## Verification transcripts (this machine, 2026-11-12)
 
+Pre-repair baseline (superseded by the blocker-repair transcript
+below).
+
 | command | exit | result |
 |---|---|---|
 | `python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json` | 0 | `passed: true`, 108/108 |
@@ -88,6 +97,73 @@ or a proof of general or continual learning.
 | `python -m pytest -q` | 0 | **129 passed** (incl. 18 new acceptance/confirmation tests) |
 | `mentra doctor` | 0 | `"status": "pass"` |
 | `python -m ruff check <changed files>` | 0 | all checks passed |
+
+## PR #81 blocker repairs (owner-supervisor review, 2026-11-12T17:12Z)
+
+The owner-supervisor review of PR #81 at `0f85ee9` found three blockers.
+All three are repaired on the branch; the accepted artifact and weights
+are untouched, and the committed manifest digest is still `cce622e1…`.
+
+- **B1 — the acceptance verifier silently succeeded without the
+  manifest.** `accept.py::verify_only` set `manifest_ok: false` and
+  returned instead of failing, so a missing registry still printed
+  `ok: true`, exit 0. `accept.py` now has `verify_manifest()`: it fails
+  closed (exit 2, never `ok:true`) for a missing, unreadable,
+  wrong-schema or mismatched manifest, comparing the full expected entry
+  (id, lesson, decision, approval reference, merge SHA, configuration,
+  both weight fingerprints, artifact/candidate digests, lineage) and
+  every embedded evidence digest (development, frozen confirmation,
+  confirmation protocol) against recomputed values. Negative tests:
+  `tests/unit/test_acceptance.py` (15 tests: missing, unreadable,
+  wrong schema, deleted/renamed/extra entry, altered file digest and
+  weight fingerprint, null-parent violation, stale development/confirmation/
+  protocol digests, stale merge SHA, wrong configuration — each exits 2).
+  Verified live: missing-manifest injection exits 2; the real
+  `accept.py --verify` prints `ok: true`, `manifest_ok: true`, exit 0.
+- **B2 — the F2 preregistration was mathematically impossible.** Length-1
+  (16 sequences) and length-2 (256) examinations of 160 fresh items
+  contradicted the alphabet, and `shape:uniform` held only 64 sequences
+  across lengths 3–6. The still-unrun preregistration is corrected
+  (`agents/tasks/F2_COPYING.md`): lengths 3–6 everywhere; 4 per-length +
+  4 structural categories of 200 fresh items (1600-item dev exam and
+  1600-item frozen confirmation); `shape:adjacent_double` replaces
+  `shape:uniform`; no unseen-length claim (per-length results still
+  reported). The lesson generator is committed and capacity-audited
+  (`src/mentra/data/copying.py`, exact pool counts + exhaustive
+  enumeration cross-check at length 3; pairwise split disjointness;
+  fail-closed validation), with the generator feasibility/uniqueness/
+  disjointness tests required before any training budget
+  (`tests/unit/test_copying.py`, 12 tests). Nothing ran; this is a
+  pre-run protocol correction.
+- **B3 — the scorer's decoding budget made correct copiers look unable.**
+  `score_operations` defaulted to `max_bytes=5`, so 5/6-symbol copying
+  answers could never terminate with the newline. The budget is now a
+  bounded, lesson-aware budget **including the newline**: `None` (default)
+  budgets the longest expected answer plus its newline; an explicit
+  budget below that raises `ValueError` instead of silently mis-scoring.
+  `train_stage` passes `StageOptions.max_answer_bytes` (validation
+  selection); development exams, controls and confirmation inherit the
+  same fail-closed rule through `score_operations`. Copying 6 symbols +
+  newline needs 7 bytes. F1/CODE results are unaffected (1-byte answers;
+  identical terminations). Tests: length-6 COPY answer terminates, too-short
+  explicit budget (5 and 6) fails closed, plumbing test pins the stage's
+  validation path.
+
+### Re-verification after the repairs (this machine, 2026-11-12)
+
+| command | exit | result |
+|---|---|---|
+| `python -m pytest -q` | 0 | **160 passed** (129 + 31 new) |
+| `python -m pytest -q tests/architecture` | 0 | 14 passed |
+| `python -m pytest -q tests/unit` | 0 | 120 passed |
+| `python -m pytest -q tests/integration` | 0 | 26 passed |
+| `mentra doctor` | 0 | `"status": "pass"` |
+| `python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json` | 0 | `passed: true`, 108/108 |
+| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass; `manifest_ok: true`; `manifest_sha256` `cce622e1…` equals the committed LF blob |
+| in-process: `verify_manifest` with missing manifest (injected) | 2 | `ok:true` never reached; error path prints `acceptance manifest is missing` |
+| `git cat-file blob HEAD:<path>` vs manifest-embedded evidence digests | 0 | development `35062ad7…`, confirmation `baaef9aa…`, protocol `703567cf…`, manifest `cce622e1…` — all match the committed LF blobs |
+| `Get-FileHash` of accepted artifact / original candidate | 0 | `26dfe6a9…` / `1b009e21…` (unchanged, byte-identical to issue #80 pins) |
+| `python -m ruff check <changed files>` | 0 | all checks passed (5 pre-existing findings in `test_evaluation.py` unchanged at HEAD; none new) |
 
 ## Lineage (immutable)
 

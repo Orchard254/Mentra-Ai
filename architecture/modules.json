@@ -1,9 +1,9 @@
 {
   "schema": "mentra.module-contracts.v1",
-  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules.",
+  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented.",
   "domains": {
     "data": {
-      "responsibility": "Verify, partition, deduplicate, and trace licensed training data",
+      "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams",
       "status": "active",
       "entry_module": "src/mentra/data/corpus.py",
       "test_module": "tests/unit/test_data.py",
@@ -30,7 +30,7 @@
       ]
     },
     "training": {
-      "responsibility": "Train the native student and resume exact optimizer state",
+      "responsibility": "Train native student from scratch, exact same-data optimizer resume, and develop separately verified new-lesson continuation with same weights (new-lesson mode NOT yet implemented)",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
@@ -39,7 +39,7 @@
       ]
     },
     "evaluation": {
-      "responsibility": "Read-only capability metrics and leakage-safe validation",
+      "responsibility": "Read-only new-skill mastery exams, unseen transfer, prerequisite retention and leakage-safe independent validation",
       "status": "active",
       "entry_module": "src/mentra/evaluation/metrics.py",
       "test_module": "tests/unit/test_evaluation.py",
@@ -48,7 +48,7 @@
       ]
     },
     "curriculum": {
-      "responsibility": "Plan prerequisite and diagnostic learning sequences",
+      "responsibility": "Prerequisite-based Academy lesson planning, mastery tracking and diagnostic remedial selection (currently reserved)",
       "status": "reserved",
       "entry_module": "src/mentra/curriculum/planner.py",
       "test_module": "tests/unit/test_curriculum.py",
@@ -69,14 +69,14 @@
       "allowed_initial_py": []
     },
     "memory": {
-      "responsibility": "Selective skill retention, reuse, and continual updates",
+      "responsibility": "Selective cross-lesson retention, transfer, safe integration and measured forgetting (currently reserved)",
       "status": "reserved",
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
       "allowed_initial_py": []
     },
     "artifacts": {
-      "responsibility": "Persist, validate, and restore checkpoint provenance",
+      "responsibility": "Persist and restore native student checkpoints; develop verified accepted parent/child lesson-lineage and rollback records",
       "status": "active",
       "entry_module": "src/mentra/artifacts/checkpoints.py",
       "test_module": "tests/unit/test_artifacts.py",

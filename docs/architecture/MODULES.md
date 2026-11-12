@@ -1,5 +1,7 @@
 # Mentra subsystem contracts and agent-proof layout
 
+**Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
+
 The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine have working initial code, seven are reserved for the approved research/product roadmap.
 
 ## Design principles
@@ -16,16 +18,16 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 
 | Mechanism | Canonical folder | Now | Evidence required to graduate |
 |---|---|---|---|
-| Data and provenance | `data` | Implemented (basic corpus) | source licensing, structural and semantic contamination audit |
+| Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch + exact resume) | optimizer state, deterministic resume, negative inputs |
-| Evaluation | `evaluation` | Implemented (byte metrics only) | held-out eval, metrics, independent reasoning/coding suites |
-| Curriculum | `curriculum` | Reserved | prerequisite scheduler, diagnostic/test isolation, fixed baseline |
+| Training | `training` | Implemented (scratch + exact **same-data** resume) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
+| Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
+| Curriculum | `curriculum` | Reserved | per-subject lessons, prerequisite graph, K0 exam, diagnosis/remediation, competency-based promotion |
 | Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
-| Continual memory | `memory` | Reserved | retention/transfer with strong matched-cost controls |
-| Checkpoints/artifacts | `artifacts` | Implemented | atomic save, schema rejection, SHA provenance and restore |
+| Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
+| Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
 | Interfaces | `interfaces` | Implemented (CLI) | stable CLI; HTTP API only after security and model readiness |
 | Orchestration | `orchestration` | Reserved | auditable jobs, approvals, resume and failure visibility |

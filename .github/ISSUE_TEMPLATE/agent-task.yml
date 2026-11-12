@@ -1,6 +1,13 @@
 name: AI agent task
-description: A bounded implementation request with testable acceptance criteria
+description: A bounded implementation request honoring Mentra Academy's one-student continual-learning contract
 body:
+  - type: textarea
+    id: academy_alignment
+    attributes:
+      label: Academy contract alignment (mandatory)
+      description: Read docs/product/LEARNING_CONTRACT.md. State relevant lesson/skill or why task is non-training; how it preserves same-student progression, mastery exam and prior retention. No stage resetting or unapproved pretrained student.
+    validations:
+      required: true
   - type: textarea
     id: goal
     attributes:
@@ -12,7 +19,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance tests and evidence
-      description: Include negative tests, independent evaluation, reproducibility, and cost if ML-related.
+      description: Include unseen lesson exam, previous-skill retention, parent/child checksum, negative tests, real executed commands, reproducibility and all-in cost if ML-related. K0 alphabet is first; 95% per skill family is a proposed preregistered gate, NOT achieved.
     validations:
       required: true
   - type: textarea

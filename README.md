@@ -1,8 +1,10 @@
 # Mentra AI
 
-**An independently trained general-purpose AI model, designed for more efficient learning and reasoning.**
+**An original neural student educated continuously through a Kenya-inspired curriculum: teach one lesson, examine mastery, preserve prior knowledge, then advance using the same evolving weights.**
 
 Mentra is **not** a wrapper around an existing pretrained model. We train the project's own neural weights from a documented initialization; outside LLMs may later provide independently checked lessons, but must never be silently substituted for the student.
+
+**Owner-defined training mission:** [MENTRA ACADEMY — binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material is divided into prerequisite-based lessons (starting K0 alphabet, then K1 blending, K2 relationships and eventually original short compositions), with unseen exams, accepted checkpoint lineage and previous-skill retention after every lesson. **This learning pathway is a product requirement, not an optional research test.**
 
 **Reality check:** This is a *clean, working engineering foundation*, not an intelligent general-purpose model or a proven data-efficient learning breakthrough. The initial learner is the original small causal Transformer with a UTF-8 byte tokenizer. Every scientific claim needs held-out evaluation and matched baselines.
 
@@ -26,13 +28,15 @@ mentra inspect --checkpoint output/first-run/latest.pt
 
 Windows PowerShell: run the same commands on separate lines (or use backticks for continuation). The example corpus is an **infrastructure smoke test**, not training data suitable for a useful language model.
 
-Resume **exactly the saved training process**:
+Resume **exactly the saved training process** (recovery, **not the new-lesson continual-learning operation**):
 
 ```bash
 mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
   --output-dir output/first-run --max-steps 40 --eval-every 5 --context-size 32 \
   --resume-from output/first-run/latest.pt
 ```
+
+**Important known gap:** Today's `--resume-from` rejects changed lesson data. It cannot yet advance from K0 to K1 using the same weights. Implement and verify a separate sequential-lesson continuation path under [G01.2](agents/program.json) rather than removing exact-resume integrity checks. Do not report Mentra as an operational continual learner until that is proven.
 
 The trainer rejects changed data, model dimensions, and optimization settings when resuming; creates versioned, safe-loading PyTorch state; and records deterministic train/validation provenance. It does **not** silently open a final test split. GPU bit-exactness across hardware/library versions is not guaranteed.
 
@@ -53,12 +57,17 @@ The trainer rejects changed data, model dimensions, and optimization settings wh
 
 ## Authoritative project context
 
-1. [AI agent instructions](AGENTS.md) — **mandatory for autonomous coding agents**.
-2. [Product vision](docs/product/VISION.md) — what Mentra is meant to become.
-3. [Architecture](docs/architecture/OVERVIEW.md) and [ADRs](docs/architecture/adr/).
-4. [Engineering rules](docs/engineering/WORKFLOW.md) — what counts as a finished change.
-5. [Research evidence index](research/INDEX.md) — prior successes, negative results and archive provenance.
-6. [Current task](agents/tasks/NEXT.md) — the next capability increment; not another version-number experiment.
+1. [Mentra Academy learning contract](docs/product/LEARNING_CONTRACT.md) — **authoritative mission, curriculum, exams and evidence expectations**.
+2. [AI agent instructions](AGENTS.md) — **mandatory for autonomous coding agents**.
+3. [Product vision](docs/product/VISION.md) — what Mentra is meant to become.
+4. [Architecture](docs/architecture/OVERVIEW.md) and [ADRs](docs/architecture/adr/).
+5. [Engineering rules](docs/engineering/WORKFLOW.md) — what counts as a finished change.
+6. [Research evidence index](research/INDEX.md) — prior successes, negative results and archive provenance.
+7. [Current task](agents/tasks/NEXT.md) — the next capability increment; not another version-number experiment.
+
+## Earlier Mentra discoveries
+
+The historical studies contain positive **scoped skill-transfer/target-acquisition speedups**, successful reductions in some verifier-query costs, and serious shared-weight retention failures. In V0.46-a2, the six completed mixed-pretraining comparisons acquired the target faster than scratch, but four runs were incomplete and total pretraining exposure was much higher; no general *total-cost* improvement was certified. In V0.45, pretraining was slower on ten paired seeds. Both belong in the learning plan: preserve successful mechanisms, measure all costs, and solve forgetting incrementally. [Evidence and exact archive reports](research/INDEX.md).
 
 ## Archive and model weights
 

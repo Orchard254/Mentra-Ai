@@ -5,6 +5,19 @@
 - Pre-registered independent acceptance criteria / locked baseline and sealed-test boundary:
 - Evidence for advance vs exploratory work (do not declare gate passed solely because tests pass):
 
+## Mandatory Academy learning-impact review
+
+- Authoritative contract reviewed: [Mentra Academy](../docs/product/LEARNING_CONTRACT.md)
+- Academy stage / lesson ID and prerequisite mastery (or **not a learning PR**):
+- Same-student parent → child checkpoint hashes and proof no weight reinitialization (or N/A):
+- Independent new-skill examination, threshold preregistration and held-out scores (or N/A):
+- Previously mastered skills before/after; evidence for retention or blocked promotion (or N/A):
+- Distinguish exact same-data resume from a new-dataset lesson transition (or N/A):
+- Training efficiency: **new-target steps**, all-in previous+current examples, time, teacher/checker/replay and parameter costs (or N/A):
+- Prior historical transfer/adaptation results considered and verified from fixed archive (or N/A):
+
+**Never claim Academy graduation because a README changed, a tokenizer encoded letters, old training loss improved, or a zero-step CI job ran.**
+
 ## Goal and owner-visible outcome
 
 - Linked task / acceptance criteria:

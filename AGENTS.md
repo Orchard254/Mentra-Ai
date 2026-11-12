@@ -1,13 +1,21 @@
 # Mentra — instructions for all AI coding agents
 
-These rules are mandatory for agents working in this repository. Read the README, product vision, architecture, active task and prior ADRs before changing code. **The project owner does not write code.** Do not delegate coding, CLI repairs, package installation, Git operations, test fixes or documentation tasks to the owner. Ask them only for actions that genuinely require account access, credential approval, physical hardware or expenditure consent.
+These rules are mandatory for agents working in this repository. **Read `docs/product/LEARNING_CONTRACT.md` first**, then the README, product vision, architecture, active task and prior ADRs before changing code. The Academy contract is the canonical owner-approved behavior; conflicting older task phrasing is superseded. **The project owner does not write code.** Do not delegate coding, CLI repairs, package installation, Git operations, test fixes or documentation tasks to the owner. Ask them only for actions that genuinely require account access, credential approval, physical hardware or expenditure consent.
 
 ## Mission and boundaries
 
-- Build an **independent, general-purpose neural AI model** trained from the project's own initialization. Investigate whether adaptive, verified teaching improves reasoning and data efficiency. This is an unproven hypothesis, not a release claim.
+- Build **one original project-owned neural student that learns continuously through progressive lessons**: kindergarten symbols → composition → words/meaning → relations → sentences/paragraphs → increasingly advanced subjects. This is a mandatory training design, **not an optional research hypothesis**. New lessons update the **same evolving weights**; promotion requires unseen new-skill mastery **and prior-skill retention**. Whether it learns more efficiently than strong baselines remains an unproven performance claim.
 - The production student does not depend on a remote LLM API. External teachers may generate *candidate* lesson data, subject to independent verification and licensing.
 - Source of truth for running code: `src/mentra/`. Source of truth for past evidence: `research/INDEX.md` plus its fixed archive commit. Do not reintroduce 70+ experimental modules into the active package.
 - The original model and tokenizer were moved **byte-for-byte** from the archive. Architectural changes require an ADR and clean baseline comparison, not unreviewed replacement.
+
+## Non-negotiable lesson-by-lesson execution contract
+
+**Read and follow [`docs/product/LEARNING_CONTRACT.md`](docs/product/LEARNING_CONTRACT.md) before designing ANY training dataset, model continuation, evaluation, curriculum, memory or teacher mechanism.** Default to one bounded lesson and an independently prepared examination, not a giant shuffled corpus. Start with K0 alphabet; require an actually trained native checkpoint and preregistered per-skill held-out examination before moving to K1 blending, then K2 meaningful relations, and eventually original paragraphs. A proposed ≥95% accuracy per K0 skill family is **not a passed exam**.
+
+**Critical gap:** `--resume-from` currently resumes **the same corpus** only; no maintained, validated operation yet continues training on a *different lesson dataset*. Agents must implement a separately auditable new-lesson path preserving prior weights and parent/child hashes, while keeping exact same-run resume checks strict. Always verify real optimizer updates, post-lesson new-skill transfer and pre/post retention. On regression, do not promote the candidate checkpoint. An optimizer reset at a lesson boundary is permitted when declared; a hidden student-weight reset is forbidden. Optional replay is allowed if disclosed and measured; G05's no-old-label claim is a stronger independent criterion.
+
+**Historical achievement rule:** The archive includes controlled positive knowledge transfer and reduced *target acquisition steps* in some studies, and reduced verifier-query costs in others. Preserve those gains and use them to inform engineering. Report **all-in** learning costs and the scope of the result, not either blanket denial of progress or unsupported scientific breakthrough. V0.46-a2 completed mixed-pretrain runs were faster on target acquisition (6/6 completed) but verdict remained inconclusive (4 incomplete, heavy prior cost); V0.45 showed negative transfer (10/10 seeds). See the contract and fixed archive.
 
 ## Stage-gated delivery program (required)
 
@@ -31,7 +39,7 @@ After two distinct complete failed approaches to the same hypothesis, pause and 
 - Separate **train**, **adaptive diagnostic**, **validation**, and **sealed final test** data. Adaptive teachers may see diagnostic errors but **never** final tests. Do not use protected historical seeds merely to speed iteration.
 - Always report scratch baselines, trained parameter count, training tokens/labels, optimizer steps, total teacher/synthetic-data generation cost, hardware time, evaluation coverage, new-skill retention and additional storage.
 - Verify generated arithmetic using a deterministic oracle; verify science, law and medical statements with independent trusted sources. Never treat a teacher's explanation as ground truth.
-- A narrow template test, copied text, lower loss or preserved frozen adapter is **not** proof of understanding, compositional reasoning or lifelong learning.
+- A narrow template test, copied text, lower loss or preserved frozen adapter is **not** proof of understanding, compositional reasoning or lifelong learning. Conversely, verified task-limited transfer and fewer target-acquisition steps **are real scoped results** and must not be dismissed or exaggerated. Keep post-pretraining steps, total data/compute and time separate.
 - Save failure records; choose scaling investments based on repeated, independent success.
 
 ## Security and operations

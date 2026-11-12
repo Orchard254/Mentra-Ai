@@ -1,11 +1,13 @@
 # Product vision — owner confirmed (2026-11-12)
 
+**Canonical owner-approved teaching contract:** [MENTRA ACADEMY](LEARNING_CONTRACT.md). When older general-research wording differs, follow that contract: sequential lesson-by-lesson education and continual updates of **one student** are mandatory engineering behavior. External comparisons test efficiency claims; they do not determine whether Mentra uses a curriculum.
+
 **Mentra is the owner's own general-purpose AI model with advanced reasoning and learning capabilities.**
 
 - The actual student architecture, training pipeline and neural weights are developed under project control, **from initialization**, not renamed from an existing pretrained LLM.
 - External open or licensed LLMs may be used as **teachers and data planners**; candidate explanations, examples and answers must be independently checked. Student inference must remain independent.
 - The long-term differentiation is **understanding relations between words, objects, explanations, causes and concepts**, together with more capable generalization and fewer expensive training examples—not just bigger memorization.
-- Teach concepts deliberately, evaluate held-out behavior, categorize mistakes, generate targeted further lessons, verify genuine transfer and revisit only missing skills.
+- Teach concepts deliberately using prerequisite-based **K0 alphabet → K1 blending → K2 meaning/relations → sentence/paragraph → advanced subject** lessons. Assess every stage with unfamiliar questions, verify new transfer and earlier-skill retention, and promote the SAME evolving checkpoint only when criteria pass. Diagnose mistakes and generate targeted remedial lessons. This is the product's default learning process.
 - The eventual product should support dialogue, reading/writing, reasoning, math, code, analysis and instruction following.
 
 ## Core product requirement: lifelong curriculum learning
@@ -22,6 +24,10 @@
 **Known current gap (2026-11-12):** `mentra.training.trainer` verifies same-data hashes on `--resume-from`, so training resumes a **single unchanged corpus**. It **does not yet provide verified sequential new-lesson learning**. No document or agent may describe checkpoint resume as proof of continual learning. Implement a separate auditable lesson-transition path with actual weights, regression tests and retention gates inside the existing `training`, `curriculum`, `memory` and `evaluation` responsibilities.
 
 **Engineering versus science:** curriculum-driven continued updating and measuring earlier-skill retention are **mandatory product behavior** from the first sequential learner milestone. Proving *superior efficiency versus strong controls*, five-skill no-old-label-rehearsal learning, and broader scientific generalization remain **independently evaluated claims**; failure to prove superiority does not make the curriculum optional.
+
+## Historical progress must not be erased
+
+Mentra previously observed **scoped knowledge/skill transfer and accelerated target acquisition** in some experiments, alongside failures to retain all previously mastered skills. V0.46-a2 showed faster target acquisition in 6/6 completed mixed-pretraining comparisons, though 4/10 mixed runs were incomplete and prior pretraining exposure ruled out a proved **total-cost** reduction; V0.45 showed slower pretraining conditions in 10/10 paired seeds. Later verifier-query savings were real but not the same as neural training speed. [Research index](../../research/INDEX.md) preserves exact reports. Those results shape which mechanisms we reuse and how we measure progress.
 
 ## Two parallel scorecards
 

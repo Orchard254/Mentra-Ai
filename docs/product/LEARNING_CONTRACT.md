@@ -1,0 +1,74 @@
+# Mentra Academy — authoritative learning contract
+
+**Owner decision, 2026-11-12. Status: binding product/training requirements, NOT evidence of an implemented learner.**
+Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority; an ADR and explicit owner decision are required to change the mission.
+
+## Our mission in one sentence
+
+**Develop one project-owned neural student which is progressively educated through small, prerequisite-based lessons, examined for genuine mastery, and then continues learning the next lesson from its existing weights while retaining and reusing earlier knowledge.**
+
+The educational design is inspired by the owner's experience in Kenya's 8-4-4 system: kindergarten letter recognition and uppercase/lowercase distinctions; combining letters (`m + a → ma`) and syllables (`ma + ma → mama`); connecting drawn objects and words; sentences and reasoning; and eventually composing original paragraphs by roughly Class 3. The **school structure is the product teaching method**, not a tentative comparison with conventional pretraining. School years/classes express illustrative competency stages, not elapsed model training time. Subjects may progress at different rates.
+
+It is normal to use PyTorch, backpropagation, continued pretraining, fine-tuning, adapters or curriculum-learning techniques. We are not obligated to invent weight updates from scratch. **The neural student itself must be project-owned, trained from its own initialization and independently runnable**; a teacher LLM must never silently replace the student at inference.
+
+## Non-negotiable learning loop
+
+1. **Load the last accepted student.** Initialize new weights only once at the beginning of a new, explicitly identified model lineage. At each subsequent lesson, continue the same student weights. Never silently train independent grade-sized models and report them as one continually developing learner.
+2. **Choose one bounded competency.** The curriculum records a stable ID, subject, prerequisites, lesson dataset provenance/license, tested capabilities and current mastery. Do not present unrelated raw data indiscriminately as the entire curriculum.
+3. **Teach and practice.** Train the existing student on that competency; diagnose mistakes and use targeted corrective examples. Record exactly which parameters update, any optimizer reset, training tokens, steps, hardware time and incremental storage. A small review/replay of old examples is permitted only if explicitly declared and accounted for; the stricter no-old-labeled-data claim is a later scientific test, not a ban on making the product learn.
+4. **Examine with unseen material.** Freeze and separate train, lesson diagnostics, validation and **sealed independent confirmation**. Test compositional transfer and genuinely new prompts, not copied strings, seen answer lists or the byte tokenizer's ability to encode an alphabet.
+5. **Retest previously mastered competencies.** Compare old-skill results before and after every lesson, using eligible untouched exams. A new lesson passes only if preregistered new-skill mastery *and* prior-skill retention criteria pass.
+6. **Accept, repair or roll back.** On pass, promote the candidate child checkpoint and record its immutable parent/child hashes, lesson ID, data split hashes, mastery record and cost. On fail, keep the last accepted checkpoint safe, diagnose the fault, and retry within a bounded budget; do not falsify a pass, weaken tests post hoc or erase the negative result.
+7. **Advance only by competence.** Move to the next prerequisite-respecting lesson; repeat indefinitely as an aspiration, not a claim of unlimited retention.
+
+**A recovery resume is not a new lesson.** Currently `src/mentra/training/trainer.py` supports exact same-corpus optimizer resumption and rejects changed dataset hashes. This is sound recovery behavior, but does **not** implement the sequential-new-dataset transition. G01.2 must add a *separately named, auditable* continued-learning path; never weaken exact-resume integrity checks to achieve it.
+
+## Curriculum progression (first implemented milestones)
+
+| Stage | Teaching aim | Minimum evidence before promotion |
+|---|---|---|
+| **K0 Kindergarten: alphabet** | Recognize 26 English letters, lowercase/uppercase equivalence and difference, order, successor/predecessor and missing letters in sequences | Pre-register a **proposed** ≥95% exact-response target **for every tested skill family**, unseen prompts/letter combinations, meaningful untrained control and no leaked test strings. This target is **not an achieved result**. |
+| **K1: blending** | Combine letters into syllables and syllables into simple words, such as `m+a → ma`, `ma+ma → mama`; distinguish copying from composition | Novel combinations, paraphrased prompts **and unchanged K0 competence** |
+| **K2: meanings and relations** | Connect symbols/words to explicitly defined text-world objects, categories, properties, actions and their relationships | Unseen entity names and relational chains **plus K0/K1 retention** |
+| **P1: sentences** | Construct and interpret short sentences about known or newly presented situations | Correct unfamiliar combinations, sentence form and all earlier retention |
+| **P2: connected thought** | Combine related sentences and simple explanation or cause-and-effect | Meaning, coherence, transfer and all earlier retention |
+| **P3: original composition** | Write a short, coherent paragraph about supplied *fictional* biographical facts (analogous to a pupil composing 'About Myself') | Grounded facts, no invented personal details, clear sequence and all earlier retention |
+| **Later competencies** | Mathematics, Kiswahili/English, science, computing, code, reasoning and increasingly complex instructions | Individually preregistered mastery + ongoing retention across subjects |
+
+These examples **define tests to build**, not evidence that Mentra knows letters, can write, or sees/understands real objects. A UTF-8 byte tokenizer already encodes letters; actual learned responses require measured neural weight changes and held-out behavior. True spoken phonics, handwriting and visual grounding require their own real audio/vision capabilities and data; written symbols/ASCII diagrams alone are not perception.
+
+## Dataset design: two independent separations
+
+- **Teaching progression:** divide licensed or agent-authored educational examples into competency-specific lessons with prerequisites, controlled difficulty, corrective exercises and versioned provenance. A lesson may mix a small amount of earlier material only if openly declared.
+- **Evaluation integrity:** within/across lessons maintain distinct training, diagnostic, validation and sealed-test examples. Prevent lexical/template/structural and generator-seed contamination. Lesson selection may use diagnostics; it may NOT inspect or optimize on sealed test examples.
+- Prefer inexpensive deterministic answer verifiers for spelling, case transforms, composition, quantities and formal relations. External teacher-generated explanations are candidate data, not trustworthy facts without validation.
+- The owner does not write source code or manually curate files: agents implement the dataset-generation, verification and training tooling. No unapproved paid compute, API keys, storage or source publication.
+
+## Report both progress and failures
+
+At each lesson, publish a **learning report**: student/parent/child checkpoint digests; dataset and source digests; new-skill exact performance; before/after per-prerequisite retention; novel combinations; train/diagnostic/test boundaries; total and marginal training examples, optimizer steps, elapsed time, memory/parameter changes, optional teacher/replay cost; failures and rollback decisions. **Reduced training steps to target are not identical to reduced *total* learning cost**, reduced wall-clock time or an automatically higher learning rate. Label each separately.
+
+### Prior Mentra discoveries MUST remain visible
+
+Our archive contains genuine, task-limited **positive transfer and shorter target-acquisition paths** worth reusing, alongside important negative studies. Do not erase either side in favor of outside literature or celebratory claims:
+
+- In **V0.46-a2**, mixed-pretraining target acquisition was faster than the matched scratch arm for **all six completed paired seeds**. The final verdict was still **INCONCLUSIVE_PRETRAIN** because **four of ten mixed-pretraining runs did not complete** and the additional pretraining examples made the **all-in exposure cost far larger** than scratch. This shows a narrower *post-pretraining acquisition acceleration*, not a proven total-cost breakthrough.
+- In **V0.45**, both tested pretrained conditions were **slower than scratch on all ten paired seeds** under that separate protocol. Preserve this negative result and do not generalize the V0.46-a2 finding across tasks.
+- **V53/V54** reduced reconstructed verifier-query use in a bounded symbolic graph protocol (from **1,128 to 626** across six calibrations); this is a **component-level checking cost** reduction, not automatically faster neural training.
+- The **native modular adaptation PRs #32–#35** included real skill adapters and some positive, small-development-scale transfer, but did not qualify broad generalization or a stable multi-skill continual learner.
+- Sequential shared-weight experiments still showed forgetting; keeping separate models/isolated frozen modules is a relevant baseline, not proof of integrated lifelong knowledge. Historical checkpoints may be missing and must never be fabricated.
+
+See [research/INDEX.md](../../research/INDEX.md) and its fixed archive `606169f40461ac0fc3e27b7f38beade5edcd1df1` for primary reports. **Prior successes should inform design; prior limitations should constrain claims.**
+
+## Science is an evaluation standard, not permission to delay the product
+
+- **Mandatory engineering:** actually train the same student on new lesson datasets and measure new acquisition, transfer and old-skill retention from K0 onward. Fix weaknesses as lessons progress; do not postpone the entire learner until the G05 research track.
+- **Separate scientific claims:** learning *more efficiently than strong baselines*, retention without old labeled replay across ≥5 skills/2 families, and broad transfer must still be demonstrated using preregistration, matched total costs, independent seeds and hidden exams. Passing one lesson does not establish them.
+- **G00:** safe authorized agent execution + supervised PR testing. **G01:** native weights AND first actual K0→K1 new-dataset transition/retention (same-corpus resume alone is insufficient). **G02/G03:** expand language/relations through sequential lessons. **G04:** improve targeted teaching. **G05/G08:** qualify stronger cross-skill retention and efficiency. **G06/G07:** develop useful general capabilities and a standalone product.
+- No false 'breakthrough' declarations, no pretending the model already passes K0, and no rewriting old official scientific verdicts.
+
+## Concrete next work for agents
+
+Before expanding the corpus: implement a K0 alphabet lesson generator and verifier, split-safe examination harness and an actually executed small native-student training run; add a clear **new-lesson continuation** operation preserving checkpoint lineage, with a K1 transfer/retention test. Pre-register criteria and record results. Retain architecture ownership under existing `data`, `curriculum`, `training`, `evaluation`, `artifacts` and `memory` domains. Avoid model-version and task-number source filenames. Keep hosted GitHub Actions credit limitation explicit; trusted agent-runner logs and independent review may substitute, not fabricated green CI.
+
+**Authority:** owner-approved product intent, not an externally published education standard or proof that human pedagogy produces a particular AI capability.

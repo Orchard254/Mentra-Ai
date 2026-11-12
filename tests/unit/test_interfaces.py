@@ -16,3 +16,13 @@ def test_academy_commands_are_available_without_changing_original_cli():
     assert "academy-evaluate" in commands
     assert "train" in commands
     assert "evaluate" in commands
+def test_public_academy_probe_command_is_read_only_development():
+    p = parser()
+    commands = next(action.choices for action in p._actions
+                    if isinstance(action, argparse._SubParsersAction))
+    assert "academy-probe" in commands
+    args = p.parse_args(["academy-probe", "--checkpoint", "student.pt",
+                         "--exercises", "public.jsonl", "--split", "train"])
+    assert args.cmd == "academy-probe"
+    assert args.limit == 0
+    assert args.max_answer_bytes == 24

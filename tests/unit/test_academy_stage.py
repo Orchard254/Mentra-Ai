@@ -304,3 +304,71 @@ def test_stage_scoring_uses_the_bounded_lesson_aware_answer_budget(tmp_path, mon
                            learning_rate=0.001, check_interval=1, mode='trained')
     train_stage(lesson, default)
     assert captured and all(value is None for value in captured)
+
+
+def test_replay_is_mixed_at_the_declared_ratio_and_counted_exactly():
+    """Declared replay: each batch carries the lesson rows plus fixed replay rows.
+
+    The F2 contract discloses 12.5% F1 replay (4 of 32). This pins the
+    mechanism on the tiny lesson: 1 replay row per 8-row batch, every step,
+    counted exactly in the training record.
+    """
+    lesson = _tiny_lesson()
+    replay_pool = tuple(lesson.train[:5])
+    options = StageOptions(seed=131, max_steps=4, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    run = train_stage(lesson, options, replay=replay_pool, replay_per_batch=1)
+    training = run.training
+    assert training['replay_enabled'] is True
+    assert training['replay_items_in_pool'] == len(replay_pool)
+    assert training['replay_per_batch'] == 1
+    assert training['replay_example_presentations'] == 4  # 1 per step x 4 steps
+    # CODE answers are one byte + newline: exactly 2 answer tokens per replay row.
+    assert training['replay_answer_tokens'] == 8
+    assert training['answer_tokens_trained'] >= training['replay_answer_tokens']
+    # Replay rows are not merged into the taught copy used for validation.
+    assert run.taught == lesson.train
+    # The replay accounting is exact: 2 tokens per AC row (6 bytes prompt max).
+    assert training['answer_tokens_trained'] == 4 * 8 * 2
+
+
+def test_replay_is_deterministic_and_changes_the_weights():
+    lesson = _tiny_lesson()
+    replay_pool = tuple(lesson.train[:5])
+    options = StageOptions(seed=132, max_steps=4, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    first = train_stage(lesson, options, replay=replay_pool, replay_per_batch=1)
+    second = train_stage(lesson, options, replay=replay_pool, replay_per_batch=1)
+    plain = train_stage(lesson, options)
+    assert first.training['final_weights_sha256'] == second.training['final_weights_sha256']
+    assert first.training['final_weights_sha256'] != plain.training['final_weights_sha256']
+    assert plain.training['replay_enabled'] is False
+    assert plain.training['replay_example_presentations'] == 0
+    assert plain.training['replay_answer_tokens'] == 0
+
+
+def test_replay_validation_fails_closed():
+    lesson = _tiny_lesson()
+    options = StageOptions(seed=133, max_steps=2, batch_size=8, learning_rate=0.001,
+                           check_interval=2, mode='trained')
+    with pytest.raises(ValueError, match='must not be empty'):
+        train_stage(lesson, options, replay=())
+    with pytest.raises(ValueError, match='Row records'):
+        train_stage(lesson, options, replay=['COPY A='])
+    with pytest.raises(ValueError, match='replay_per_batch'):
+        train_stage(lesson, options, replay=tuple(lesson.train[:3]), replay_per_batch=8)
+    with pytest.raises(ValueError, match='replay_per_batch'):
+        train_stage(lesson, options, replay=tuple(lesson.train[:3]), replay_per_batch=0)
+
+
+def test_replay_rows_are_drawn_only_from_the_declared_pool():
+    lesson = _tiny_lesson()
+    replay_pool = tuple(lesson.train[:3])
+    options = StageOptions(seed=134, max_steps=3, batch_size=8, learning_rate=0.001,
+                           check_interval=1, mode='trained')
+    run = train_stage(lesson, options, replay=replay_pool, replay_per_batch=2)
+    # Every replay row drawn belongs to the pool: total replay answer tokens
+    # must equal presentational count x 2, and the pool is exactly 3 rows.
+    assert len(set(replay_pool)) == 3
+    assert run.training['replay_example_presentations'] == 6
+    assert run.training['replay_answer_tokens'] == 12

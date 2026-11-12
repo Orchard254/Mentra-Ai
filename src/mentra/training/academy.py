@@ -13,7 +13,6 @@ evidence for a reviewer to judge the run without trusting the log:
 
 Three declared control modes exist because a harness that cannot report a
 failed run cannot be trusted to report a successful one:
-
 ``trained``
     Ordinary supervised training on the verified teaching answers.
 ``untrained``
@@ -71,7 +70,6 @@ DEFAULT_ACCEPTED_REGISTRY = (REPO_ROOT / 'research' / 'f1-acceptance'
 
 MODES = ('trained', 'untrained', 'no_update', 'shuffled_labels')
 
-
 @dataclass(frozen=True)
 class StageOptions:
     """Every stage run declares its seed, budget and control mode."""
@@ -91,11 +89,15 @@ class StageOptions:
     # its newline (lesson-aware); an explicit budget smaller than that fails
     # closed inside score_operations. Copying 6 symbols + newline needs 7.
     max_answer_bytes: int | None = None
+    # Weight-anchoring regularization coefficient. When > 0 and a parent is
+    # provided, the loss becomes task_loss + lambda * ||w - w_F1||^2, where
+    # w_F1 are the accepted parent weights frozen at the start of training.
+    # Zero (default) means no anchoring - ordinary supervised training.
+    weight_anchor_lambda: float = 0.0
 
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
                            n_heads=self.n_heads, n_layers=self.n_layers)
-
 
 @dataclass
 class StageRun:
@@ -107,13 +109,11 @@ class StageRun:
     optimizer: torch.optim.Optimizer
     selected_validation: dict
 
-
 def shuffled_labels(rows: tuple[Row, ...], seed: int) -> tuple[Row, ...]:
     """Permute the taught answers deterministically; supervision, not the model."""
     answers = [row.answer for row in rows]
     random.Random(seed).shuffle(answers)
     return tuple(Row(row.prompt, answer) for row, answer in zip(rows, answers))
-
 
 @torch.no_grad()
 def stage_validation_loss(model: MentraLM, records) -> float:
@@ -128,7 +128,6 @@ def stage_validation_loss(model: MentraLM, records) -> float:
     finally:
         model.train(was_training)
     return float(loss.item())
-
 
 def load_accepted_registry(accepted_registry=None):
     """Parse the accepted checkpoint registry; fails closed.
@@ -162,7 +161,6 @@ def load_accepted_registry(accepted_registry=None):
             raise ValueError('accepted checkpoint registry entry has a malformed parent')
         registry[digest] = entry
     return {'path': target, 'entries': registry}
-
 
 def verified_accepted_parent(parent, options: StageOptions, accepted_registry=None):
     """Load a fresh, independent child from an explicitly accepted parent.
@@ -224,7 +222,6 @@ def verified_accepted_parent(parent, options: StageOptions, accepted_registry=No
                          f'weight fingerprint {fingerprint}')
     return model, fingerprint, file_sha, foundation, entry
 
-
 def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None,
                 replay=None, replay_per_batch: int = 4) -> StageRun:
     """Teach one lesson to the native student and select on public validation.
@@ -277,6 +274,14 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     else:
         model, parent_fingerprint, parent_file_sha256, parent_foundation, accepted_entry = (
             verified_accepted_parent(parent, options, accepted_registry))
+    # Freeze parent weights for weight anchoring when lambda > 0.
+    w_F1 = None
+    if options.weight_anchor_lambda > 0.0:
+        if parent is None:
+            raise ValueError('weight_anchor_lambda requires an accepted parent checkpoint')
+        parent_state = load_checkpoint(parent, map_location='cpu')
+        w_F1 = {name: tensor.detach().clone()
+                for name, tensor in parent_state['model'].items()}
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate)
     taught = (shuffled_labels(lesson.train, options.seed + 1)
               if options.mode == 'shuffled_labels' else tuple(lesson.train))
@@ -293,6 +298,7 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     replay_tokens = 0
     iterations = 0
     optimizer_steps = 0
+    anchor_penalty_sum = 0.0
     best = None
     started = time.monotonic()
     for step in range(1, options.max_steps + 1):
@@ -313,6 +319,14 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         x, y = response_batch(batch, config.context_size)
         model.train()
         _, loss = model(x, y)
+        # Weight-anchoring penalty: lambda * ||w - w_F1||^2 over all parameters.
+        anchor_penalty = 0.0
+        if w_F1 is not None:
+            for name, param in model.named_parameters():
+                anchor_penalty = anchor_penalty + torch.sum(
+                    (param - w_F1[name]) ** 2)
+            loss = loss + options.weight_anchor_lambda * anchor_penalty
+            anchor_penalty_sum += anchor_penalty.item()
         if not torch.isfinite(loss):
             raise RuntimeError('nonfinite stage training loss')
         optimizer.zero_grad(set_to_none=True)
@@ -368,6 +382,9 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'accepted_parent_id': (accepted_entry or {}).get('id'),
         'accepted_parent_lesson': (accepted_entry or {}).get('lesson'),
         'answer_tokens_trained': tokens,
+        'anchor_lambda': options.weight_anchor_lambda,
+        'anchor_penalty_applied': w_F1 is not None,
+        'anchor_penalty_sum': anchor_penalty_sum,
         'replay_enabled': bool(replay_rows),
         'replay_items_in_pool': len(replay_rows),
         'replay_per_batch': replay_per_batch if replay_rows else 0,

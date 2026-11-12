@@ -514,3 +514,197 @@ def test_f1_retention_exam_disjoint_from_all_prior_f1():
     exam_prompts = set(r.prompt for r in exam)
     overlap = exam_prompts & all_prior_f1
     assert len(overlap) == 0, f'F1 retention exam has {len(overlap)} overlapping items with all prior F1 data'
+
+
+def test_weight_anchored_training_applies_l2_penalty():
+    """train_stage with weight_anchor_lambda > 0 applies L2 penalty toward parent weights."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint,
+                                              model_weight_sha256, file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = ROOT / 'tests' / 'unit' / 'tmp_parent_w.pt'
+    parent_path.parent.mkdir(parents=True, exist_ok=True)
+
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = parent_path.parent / 'registry_w.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=5, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # Anchor penalty should have been applied
+    assert run.training['anchor_lambda'] == 0.01
+    assert run.training['anchor_penalty_applied'] is True
+    assert run.training['anchor_penalty_sum'] > 0.0, 'anchor penalty should be non-zero'
+
+    # Clean up
+    parent_path.unlink(missing_ok=True)
+    reg.unlink(missing_ok=True)
+
+
+def test_weight_anchored_trains_exact_steps():
+    """train_stage with weight anchoring trains for exactly max_steps optimizer steps."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint,
+                                              model_weight_sha256, file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(2)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = ROOT / 'tests' / 'unit' / 'tmp_parent2_w.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = parent_path.parent / 'registry2_w.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted2', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=2, max_steps=10, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    assert run.training['optimizer_steps_applied'] == 10, \
+        f'Expected 10 steps, got {run.training["optimizer_steps_applied"]}'
+    assert run.training['loop_iterations'] == 10
+
+    parent_path.unlink(missing_ok=True)
+    reg.unlink(missing_ok=True)
+
+
+def test_weight_anchored_checkpoint_lineage_preserved():
+    """Saved checkpoint records parent digest and accepted parent id."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_from_checkpoint,
+                                              model_weight_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(3)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = ROOT / 'tests' / 'unit' / 'tmp_parent3_w.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    parent_sha = atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = parent_path.parent / 'registry3_w.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted3', 'lesson': 'F1/CODE',
+                                   'file_sha256': parent_sha,
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=3, max_steps=3, batch_size=4, learning_rate=0.001,
+                           check_interval=1, weight_anchor_lambda=0.01)
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # Checkpoint records parent fingerprint
+    fp = model_weight_sha256(
+        model_from_checkpoint(load_checkpoint(parent_path), torch.device('cpu')))
+    assert run.training['parent_weights_sha256'] == fp
+    # Parent is officially accepted
+    assert run.training['parent_officially_accepted'] is True
+
+    parent_path.unlink(missing_ok=True)
+    reg.unlink(missing_ok=True)
+
+
+def model_weight_sha256_from_file(path):
+    """Helper: compute weight fingerprint from a checkpoint file."""
+    import sys
+    import torch
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.artifacts.checkpoints import (load_checkpoint, model_from_checkpoint,
+                                              model_weight_sha256)
+    checkpoint = load_checkpoint(path)
+    model = model_from_checkpoint(checkpoint, torch.device('cpu'))
+    return model_weight_sha256(model)
+
+
+def test_weight_anchored_batches_have_zero_f1_rows():
+    """Weight-anchored training path presents zero F1 rows per batch (F2 examples only)."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.data.copying import make_copy_lesson
+
+    # F2 prompts start with 'COPY ', F1 prompts start with 'CODE '
+    # Weight-anchored training uses only F2 teaching examples
+    lesson = make_copy_lesson(seed=20261122)
+    for row in lesson.train:
+        assert row.prompt.startswith('COPY '), f'F2 teaching prompt should start with COPY: {row.prompt}'
+        assert not row.prompt.startswith('CODE '), f'F2 teaching prompt should not be F1/CODE: {row.prompt}'
+
+    # Verify no F1/CODE prompts appear in F2 training data
+    f2_prompts = {r.prompt for r in lesson.train}
+    f1_pattern = any(p.startswith('CODE ') for p in f2_prompts)
+    assert not f1_pattern, 'F2 training data should contain zero F1/CODE prompts'

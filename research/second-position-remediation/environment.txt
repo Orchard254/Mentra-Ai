@@ -1,0 +1,7 @@
+python: Python 3.14.7
+torch: 2.15.0+cpu
+cuda_available: False
+base_main: 03a1f268b005e0d2573e1ff9f15f9993f6b02c02
+branch: research/second-position-remediation
+platform: win32, CPU 2 threads, deterministic algorithms, 2026-11-12
+confirmation_opened: false; no network, no paid resources, no credentials

@@ -17,6 +17,12 @@ These rules are mandatory for agents working in this repository. **Read `docs/pr
 
 **Historical achievement rule:** The archive includes controlled positive knowledge transfer and reduced *target acquisition steps* in some studies, and reduced verifier-query costs in others. Preserve those gains and use them to inform engineering. Report **all-in** learning costs and the scope of the result, not either blanket denial of progress or unsupported scientific breakthrough. V0.46-a2 completed mixed-pretrain runs were faster on target acquisition (6/6 completed) but verdict remained inconclusive (4 incomplete, heavy prior cost); V0.45 showed negative transfer (10/10 seeds). See the contract and fixed archive.
 
+## Required classroom-style teaching methodology
+
+Use **worked examples → guided missing-element exercises → progressively independent unseen tasks → corrective feedback → mastery exams**. Explain errors with a different **verified, well-structured example** when the original fails. After a lesson reaches mastery, **apply** the skill in later tasks instead of endlessly drilling the same basics; periodically test retention and provide remediation if actual forgetting occurs. Measure **relearning cost** separately from initial acquisition cost.
+
+**Do not confuse supervised correction and reinforcement learning:** supervised targets/loss train correct examples; RL requires a chosen verifiable reward/action setup. No coercion or corporal-punishment analogies. Agent-produced or optional third-party LLM-produced lesson material requires independent verification, dataset rights and protected examination separation. See [the Academy learning contract](docs/product/LEARNING_CONTRACT.md).
+
 ## Stage-gated delivery program (required)
 
 The strategic delivery plan is [`docs/product/DELIVERY_PLAN.md`](docs/product/DELIVERY_PLAN.md) and the machine-readable dependency/evidence contract is [`agents/program.json`](agents/program.json); [program issue #46](https://github.com/Orchard254/Mentra-Ai/issues/46) coordinates the work. **The 9 delivery gates are NOT 9 new software modules.** Keep the existing 16-domain architecture frozen unless an approved ADR and migration tests justify changing it.

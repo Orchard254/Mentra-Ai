@@ -18,22 +18,21 @@ At each lesson, measure **new acquisition, rule generalization, how prior master
 
 See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact teaching, transfer and examination requirements.
 
-## Experimental K0 classroom training (not graduation)
+## First Academy lesson: raw pattern prerequisites (candidate only)
 
-This implementation stage teaches the **native** student using K0 question/answer exercise pairs, rather than feeding JSONL as a raw next-byte corpus. The answer-only objective masks question and hint tokens from the training loss. It writes a **candidate checkpoint**, not an accepted student or a passed kindergarten exam.
+**Owner correction, 2026-11-12:** We originally started with English questions about uppercase/lowercase before the student knew the alphabet, its arrangement or its size. The resulting native student answered "uppercase" to all 52 familiar case examples and failed 20/20 public diagnostic questions. Lower teacher-forced loss did **not** establish the intended learning. See [ADR 0005](docs/architecture/adr/0005-novice-pattern-prerequisites.md) and the [binding contract](docs/product/LEARNING_CONTRACT.md).
 
-```bash
-mentra academy-train \
-  --train-exercises datasets/academy/k0/teaching_examples.jsonl \
-  --val-exercises datasets/academy/k0/validation_examples.jsonl \
-  --output-dir output/academy-k0 --max-steps 100
-mentra academy-evaluate \
-  --checkpoint output/academy-k0/candidate.pt \
-  --exercises datasets/academy/k0/diagnostic_examples.jsonl \
-  --split diagnostic
+Mentra now enforces **K0.P0 raw symbol copying → K0.P1 repeating/alternating pattern contrasts → K0.P2A alphabet inventory/order → K0.P2B size of inventory (26) → K0.P3 uppercase/lowercase → K1 combining known symbols**. Each stage may run only when its dependencies are independently accepted. **Only P0 is implemented today**; later stages remain blocked pending a protected exam/accepted-checkpoint mechanism. The early 495 public English-answer exercises remain available for negative controls but are not the initial classroom data.
+
+```powershell
+py -m mentra academy-plan
+py -m mentra academy-foundation-train --train-file datasets/academy/foundation/k0_p0_train.jsonl --val-file datasets/academy/foundation/k0_p0_validation.jsonl --output-dir output/foundation-p0 --steps 100 --eval-every 20 --batch-size 8 --d-model 32 --n-heads 4 --n-layers 1 --context-size 16 --device cpu
+py -m mentra academy-foundation-evaluate --checkpoint output/foundation-p0/candidate.pt --data-file datasets/academy/foundation/k0_p0_diagnostic.jsonl --split diagnostic
 ```
 
-For Windows PowerShell, enter each command on one line or replace backslash continuations with backticks. Both commands are **development-only**: K0 has not passed a protected blind examination. Do not use the public validation split for final graduation. K1 cannot yet continue the same accepted checkpoint under a verified retention gate. Legacy `mentra train --resume-from` still enforces exact same-data recovery and is unchanged.
+This **raw-symbol next-byte student** starts with native project-owned random weights. P0 tests whether it can echo the next glyph; an exact last-symbol-copy strategy already scores 100%, so even P0 accuracy near 100% **does not prove pattern abstraction or alphabet knowledge**. Test repeating versus alternating patterns with novel combinations at P1 before claiming it can identify patterns. The checkpoint is always a candidate (never automatically accepted).
+
+The legacy English-question command academy-train now **fails closed** unless a researcher explicitly adds --research-only to reproduce historical results. That opt-in never marks a checkpoint as accepted or unlocks a stage. The normal train --resume-from remains protected exact-same-corpus recovery, **not** new-lesson progression.
 
 ## Permanent module ownership for AI agents
 

@@ -158,6 +158,38 @@ unsatisfiable per-category bar to the F0 constant-label bar.
    confirmation passes and the owner accepts, every candidate records
    `officially_accepted: false` and no checkpoint is promoted.
 
+7. **Amendment, 2026-11-12 (owner-approved acceptance of the first student -
+   issue #80).** PR #79 was merged as `9760cbb`; the owner selected student
+   seed 20261112 (original candidate file digest `1b009e21…`, weight
+   fingerprint `ee76ca7a…`, parent `none`) and approved official acceptance
+   in issue #80. The accepted artifact was written by
+   `research/f1-acceptance/accept.py` through the strict checkpoint
+   serializer: **identical weights** (fingerprint unchanged, verified), with
+   acceptance metadata only - `officially_accepted: true`, accepted lesson id
+   `F1/CODE`, explicit owner approval reference, lineage `parent=null`, empty
+   prior accepted-skill inventory, and development/confirmation evidence
+   digests. Accepted file digest:
+   `22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022`. The
+   original candidate was preserved read-only at
+   `output/f1-qualification/candidate-seed-20261112.pt`. The durable,
+   hash-only manifest is `research/f1-acceptance/acceptance-manifest.json`
+   (schema `mentra-accepted-checkpoints/1`); weights are never committed.
+
+   Continuation from any parent now requires listing in that registry, a
+   fresh `officially_accepted: true` artifact, a declared/recomputed
+   `final_weights_sha256` matching the registry entry, identical recorded
+   config and lineage parent - anything else fails closed before any
+   optimizer step. The frozen confirmation scorer also fails closed when a
+   scored candidate is not byte-identical to the development candidate
+   (issue #80, item 5); the recorded F1 confirmation remains valid because
+   every arm matched. Because the scorer's source hash is part of the frozen
+   protocol, future confirmation workflows must freeze a new protocol.
+
+   Acceptance is scoped: one bounded synthetic F1/CODE rule; not F2, K0,
+   Academy graduation, or a proof of general or continual learning. The
+   acceptance manifest hash, the verification transcripts and the accepted
+   file digest are recorded on issue #80.
+
 Effect on the gate: the development items, labels, thresholds, selection
 split and pass rule are untouched; only the control scope changed (run 2),
 and the qualification/provenance machinery was repaired (run 3). The

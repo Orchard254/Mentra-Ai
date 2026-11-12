@@ -1,0 +1,5 @@
+# Source and research tests live in-tree; no wheel/build step is required.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = "-ra"

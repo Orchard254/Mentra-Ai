@@ -8,6 +8,21 @@
 - Teach concepts deliberately, evaluate held-out behavior, categorize mistakes, generate targeted further lessons, verify genuine transfer and revisit only missing skills.
 - The eventual product should support dialogue, reading/writing, reasoning, math, code, analysis and instruction following.
 
+## Core product requirement: lifelong curriculum learning
+
+**The product is a continual learner, not a model that is retrained from scratch for every grade or subject.** The owner explicitly intends an education-like progression inspired by Kenyan kindergarten-to-primary teaching: recognize symbols, combine letters/syllables, connect names with objects/actions, learn relationships, use earlier knowledge for increasingly complex tasks, and advance through subject competencies.
+
+- **Persistent neural lineage:** start with one fresh Mentra student, then update **the same learned model state** for each new lesson or subject. Track parent and child checkpoint hashes, training-data lineage and stage mastery. Initial from-scratch pretraining for a new model lineage is allowed; changing grades must not silently reinitialize the learner.
+- **Prerequisite teaching:** the curriculum specifies dependencies, current mastery, diagnostic evidence, remedial lessons, and readiness to advance. Completion of a lesson or text corpus alone is never graduation.
+- **Continual retention at every step:** before and after each increment, evaluate newly taught and previously mastered abilities; failed retention is a blocked promotion, not a passed grade. Absolute zero forgetting cannot be promised; define tolerances and failure policy prospectively.
+- **Recombinable knowledge:** assess unfamiliar word compositions, paraphrases, changed names, new relationships and transfer to later skills—not memorized training questions. Retention and transfer must use protected test sets, never exposed to teacher selection.
+- **Measured improvement:** store a verifiable update of the native student weights and record examples, compute, additional memory, performance and negative outcomes. Teacher LLMs may help devise lessons, but student inference remains independent.
+- **No artificial senses:** written symbol tasks are not actual hearing or seeing; audio/visual curriculum requires implemented, independently tested modalities later.
+
+**Known current gap (2026-11-12):** `mentra.training.trainer` verifies same-data hashes on `--resume-from`, so training resumes a **single unchanged corpus**. It **does not yet provide verified sequential new-lesson learning**. No document or agent may describe checkpoint resume as proof of continual learning. Implement a separate auditable lesson-transition path with actual weights, regression tests and retention gates inside the existing `training`, `curriculum`, `memory` and `evaluation` responsibilities.
+
+**Engineering versus science:** curriculum-driven continued updating and measuring earlier-skill retention are **mandatory product behavior** from the first sequential learner milestone. Proving *superior efficiency versus strong controls*, five-skill no-old-label-rehearsal learning, and broader scientific generalization remain **independently evaluated claims**; failure to prove superiority does not make the curriculum optional.
+
 ## Two parallel scorecards
 
 1. **Product:** independently runnable checkpoint, language capability, reasoning, coding, reliability, safety, throughput, latency and inference cost.

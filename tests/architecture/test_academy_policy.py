@@ -58,7 +58,8 @@ def test_machine_program_makes_same_student_lesson_training_mandatory():
 
 def test_undeveloped_academy_modules_are_not_mislabeled_as_working():
     manifest = json.loads((ROOT / "architecture/modules.json").read_text(encoding="utf-8"))
-    assert manifest["domains"]["curriculum"]["status"] == "reserved"
+    assert manifest["domains"]["curriculum"]["status"] == "active"
+    assert manifest["domains"]["curriculum"]["allowed_initial_py"] == ["planner.py"]
     assert manifest["domains"]["memory"]["status"] == "reserved"
     doc = (ROOT / "docs/product/LEARNING_CONTRACT.md").read_text(encoding="utf-8")
     assert "new-lesson continuation" in doc

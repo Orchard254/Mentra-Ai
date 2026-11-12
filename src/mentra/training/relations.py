@@ -83,7 +83,8 @@ def score_relations(model: MentraLM, examples: tuple[RelationExample, ...]) -> d
             records.append({
                 "id": ex.id, "split": ex.split, "cohort": ex.cohort,
                 "prefix": ex.prefix, "expected": ex.expected_next,
-                "actual": tok.decode([predicted]), "correct": matched,
+                "actual": bytes([predicted]).decode("utf-8", errors="replace"),
+                "actual_byte": predicted, "correct": matched,
             })
     finally:
         model.train(was_training)

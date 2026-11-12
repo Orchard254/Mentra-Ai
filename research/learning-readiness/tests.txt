@@ -1,0 +1,54 @@
+# Verification transcript for the learning-readiness change.
+# Environment: Windows 11, CPython 3.14.7, torch 2.15.0+cpu (CPU only).
+# GitHub-hosted CI is unavailable (exhausted Actions credit); these are the
+# trusted local agent-runner results, with the exit code of every command.
+# Source tree: branch research/learning-readiness; the authoritative
+# fingerprint of the tested product source is protocol.json source_sha256.
+# git HEAD when this transcript was produced: 6c63535af231ec5336616b665cdeba0d41723502
+
+$ python -m pytest -q
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  82 passed, 3200 warnings in 16.11s
+
+$ python -m pytest -q tests/architecture
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  14 passed, 504 warnings in 0.18s
+
+$ python -m pytest -q tests/unit
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  53 passed, 2061 warnings in 9.04s
+
+$ python -m pytest -q tests/integration
+exit code: 0
+    C:\Users\orcha\AppData\Local\Programs\Python\Python314\Lib\site-packages\pytest_asyncio\plugin.py:1005: DeprecationWarning: 'asyncio.get_event_loop_policy' is deprecated and slated for removal in Python 3.16
+      return asyncio.get_event_loop_policy()
+  -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+  15 passed, 1 warning in 10.65s
+
+$ mentra doctor
+exit code: 0
+    "test_parameters": 7664,
+    "real_gradient_update": true,
+    "scope": "runtime-only; no historical checkpoints, accuracy or transfer claim"
+  }
+
+$ python -m ruff check src/mentra/data/readiness.py src/mentra/training/readiness.py src/mentra/evaluation/readiness.py src/mentra/evaluation/operations.py research/learning-readiness/run.py
+exit code: 0
+  All checks passed!
+
+$ python -m build --no-isolation
+exit code: 0
+          or your builds will no longer be supported.
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  !!
+

@@ -10,3 +10,5 @@ Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create num
 **Academy integration:** preregister unseen per-competency promotion tests, track new-skill acquisition and every previously accepted skill before and after each new lesson; explicitly block promotion on retention failure. Current byte metrics are not K0 letter mastery examinations.
 
 **Binding policy:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Do not claim this behavior is implemented until neural integration tests demonstrate it.
+
+**Readiness probe:** `readiness.py` classifies a readiness run as failed training, memorisation only, or learned mapping. It compares against an analytic constant-label control, requires terminated answers and fails closed when a measurement is missing.

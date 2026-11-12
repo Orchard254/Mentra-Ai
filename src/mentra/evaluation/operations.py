@@ -10,6 +10,7 @@ def score_operations(model, records, max_bytes=5):
     for record in records:
         grouped[len(record.prompt.encode())].append(record)
     correct = 0
+    terminated = 0
     per_answer = defaultdict(lambda: {'correct': 0, 'total': 0})
     failures = []
     negative_positions = defaultdict(lambda: {"correct": 0, "total": 0})
@@ -41,6 +42,7 @@ def score_operations(model, records, max_bytes=5):
                 for r, output, stopped in zip(batch, outputs, done):
                     answer = bytes(output).decode('utf-8', errors='replace')
                     ok = stopped and answer == r.answer
+                    terminated += int(stopped)
                     if r.prompt.startswith('SAME '):
                         parts = r.prompt.removesuffix('=').split()[1:]
                         if len(parts) == 2 and len(parts[0]) == len(parts[1]) and len(parts[0]) > 1:
@@ -79,7 +81,10 @@ def score_operations(model, records, max_bytes=5):
                                          'actual': answer, 'terminated': stopped})
     finally:
         model.train(was_training)
-    return {'correct': correct, 'total': len(records), 'accuracy': correct / len(records),
+    return {'correct': correct, 'total': len(records),
+            'accuracy': correct / len(records) if records else 0.0,
+            'terminated': terminated,
+            'termination_rate': terminated / len(records) if records else 0.0,
             'per_answer': dict(per_answer), 'failures': failures,
             'comparison_lengths': sorted(comparison_lengths),
             'negative_positions': dict(negative_positions), 'position_contexts': dict(position_contexts)}

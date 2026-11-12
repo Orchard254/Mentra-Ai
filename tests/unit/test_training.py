@@ -249,3 +249,45 @@ def test_check_interval_controls_how_often_a_checkpoint_is_scored(tmp_path):
                                    progress_path=tmp_path/'progress.json',
                                    new_groups=((rows[0],rows[1]),),check_interval=2)
     assert [item['step'] for item in result['history']]==[1,2,4,6]
+
+
+def test_readiness_training_updates_native_weights_and_scores_public_data_only():
+    from mentra.data.readiness import make_readiness_lesson
+    from mentra.training.readiness import ReadinessOptions,train_readiness
+    torch.set_num_threads(1)
+    lesson=make_readiness_lesson()
+    run=train_readiness(lesson,ReadinessOptions(seed=7,max_steps=3,batch_size=4,
+                                                 check_interval=1,d_model=16,n_layers=1,n_heads=2))
+    assert run.training['loop_iterations']==3
+    assert run.training['optimizer_steps_applied']==3
+    assert run.training['changed_parameter_tensors']>0
+    assert run.training['initial_weights_sha256']!=run.training['final_weights_sha256']
+    assert run.training['first_answer_loss']>0 and run.training['final_answer_loss']>0
+    assert run.training['answer_tokens_trained']>0
+    assert run.training['history'], 'public validation must be scored during training'
+    taught={row.prompt for row in lesson.train}
+    exam={row.prompt for row in lesson.exam}
+    assert all(row.prompt in taught for row in run.taught)
+    assert not exam&{row.prompt for row in run.taught}, 'the examination must never be taught'
+
+
+def test_readiness_control_modes_report_their_own_kind_of_failure():
+    from mentra.data.readiness import make_readiness_lesson,readiness_oracle
+    from mentra.training.readiness import ReadinessOptions,train_readiness
+    torch.set_num_threads(1)
+    lesson=make_readiness_lesson()
+    options=dict(seed=7,max_steps=3,batch_size=4,check_interval=1,
+                 d_model=16,n_layers=1,n_heads=2)
+    frozen=train_readiness(lesson,ReadinessOptions(mode='no_update',**options))
+    assert frozen.training['changed_parameter_tensors']==0
+    assert frozen.training['optimizer_steps_applied']==0
+    assert frozen.training['loop_iterations']==3
+    assert frozen.training['initial_weights_sha256']==frozen.training['final_weights_sha256']
+    untrained=train_readiness(lesson,ReadinessOptions(mode='untrained',**options))
+    assert untrained.training['optimizer_steps_applied']==0
+    assert untrained.training['loop_iterations']==0
+    assert untrained.training['first_answer_loss'] is None
+    noisy=train_readiness(lesson,ReadinessOptions(mode='shuffled_labels',**options))
+    assert any(row.answer!=readiness_oracle(row.prompt) for row in noisy.taught)
+    with pytest.raises(ValueError,match='unknown readiness mode'):
+        train_readiness(lesson,ReadinessOptions(mode='invented',**options))

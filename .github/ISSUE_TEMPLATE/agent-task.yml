@@ -1,0 +1,24 @@
+name: AI agent task
+description: A bounded implementation request with testable acceptance criteria
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: User-visible outcome
+      description: What will work after this change?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance tests and evidence
+      description: Include negative tests, independent evaluation, reproducibility, and cost if ML-related.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Scope, safety, and rollback
+      description: List modules, protected data, required permissions and rollback plan.
+    validations:
+      required: true

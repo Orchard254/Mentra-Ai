@@ -1,15 +1,23 @@
-## Change summary
+## Goal and owner-visible outcome
 
-Describe the active model/training problem this fixes and which existing behavior it preserves.
+- Linked task / acceptance criteria:
+- User-visible capability or problem fixed:
 
-## Evidence
+## Evidence (required)
 
-- [ ] Relevant native/model unit tests passed; include exact command and output.
-- [ ] Old checkpoints and previous-skill behavior remain compatible, or migration is documented.
-- [ ] For scientific claims: independent splits, matched baselines and full data/compute cost are attached.
-- [ ] All new checkpoints, generated reports and credentials stay **outside Git**.
-- [ ] No protected evaluation seeds or historical research protocols changed accidentally.
+- Source revision / checkpoint lineage:
+- Tests actually executed, commands and results:
+- Benchmark and independent held-out eval evidence, if making AI claims:
+- Training data provenance and leakage checks:
+- Parameter/token/GPU/time/teacher cost:
 
-## Status
+## Safety / review
 
-Select one: **infrastructure only** / **development experiment** / **candidate release**. Never call an infrastructure test or training-loss improvement an AI-model breakthrough.
+- [ ] No secrets, raw private data, artifacts, large model binaries or sealed-test leaks committed
+- [ ] Source model changes documented in ADR or scoped design
+- [ ] Regression and negative tests added
+- [ ] No unsupported model capability claims
+- [ ] Changes are bounded; archived historical research is untouched
+- [ ] Local tests pass, or exact blockers recorded (CI availability != pass)
+- [ ] Rollback and checkpoint compatibility explained
+- [ ] No unauthorized cloud or API cost incurred

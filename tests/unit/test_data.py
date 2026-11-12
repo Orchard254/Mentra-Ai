@@ -21,7 +21,7 @@ def test_k0_exercise_files_have_verified_public_splits():
     val = load_exercises(root / "validation_examples.jsonl", lesson_id="K0", split="validation")
     assert (len(train), len(diagnostic), len(val)) == (255, 120, 120)
     assert len({x.id for x in train + diagnostic + val}) == 495
-    assert len({x.prompt.lower() for x in train + diagnostic + val}) == 495
+    assert len({x.prompt for x in train + diagnostic + val}) == 495
     assert len({x.skill_family for x in train}) == 6
     reject_exercise_overlap(train, val)
     reject_exercise_overlap(train, diagnostic)

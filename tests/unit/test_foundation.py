@@ -71,3 +71,35 @@ def test_later_pattern_stage_cannot_train_without_accepted_prerequisite(tmp_path
             train_file=ROOT / "k0_p0_train.jsonl", val_file=ROOT / "k0_p0_validation.jsonl",
             output_dir=tmp_path / "wrong-stage", stage="K0.P1", steps=1,
         ))
+def test_foundation_loader_rejects_bad_oracle_and_wrong_stage(tmp_path: Path):
+    import json
+    original = load_foundation(ROOT / "k0_p0_train.jsonl", split="train")[0]
+    record = dict(original.__dict__)
+    path = tmp_path / "invalid.jsonl"
+    record["expected_next"] = "z" if original.expected_next != "z" else "a"
+    path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="oracle"):
+        load_foundation(path, split="train")
+    record["expected_next"] = original.expected_next
+    record["stage"] = "K0.P3"
+    path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="stage or split"):
+        load_foundation(path, split="train")
+    record["stage"] = "K0.P0"
+    record["source"] = "unknown_unverified"
+    path.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="stage or split"):
+        load_foundation(path, split="train")
+
+
+def test_foundation_rejects_overlapping_raw_input(tmp_path: Path):
+    import json
+    from mentra.data.corpus import FoundationExample
+
+    original = load_foundation(ROOT / "k0_p0_train.jsonl", split="train")[0]
+    future = FoundationExample(
+        "different-id", original.stage, "validation", original.pattern_family,
+        original.prefix, original.expected_next, original.source
+    )
+    with pytest.raises(ValueError, match="leakage"):
+        reject_foundation_overlap((original,), (future,))

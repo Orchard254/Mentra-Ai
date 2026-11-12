@@ -1,6 +1,7 @@
 {
   "schema": "mentra-accepted-checkpoints/1",
   "purpose": "Immutable lineage record for Mentra official accepted student checkpoints. Hash-only: no weight bytes are committed. The accepted artifact lives outside Git; Git carries this manifest and the activation tool.",
+  "digest_policy": "Text evidence digests (JSON) are SHA-256 of the CRLF->LF normalized file, identical to the committed LF blobs. Binary artifacts (.pt) are hashed raw and are never normalized. The manifest itself is stored LF-normalized.",
   "accepted_checkpoints": [
     {
       "id": "F1/CODE-20261112",
@@ -20,7 +21,7 @@
       "model_weights_sha256": "ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea",
       "initial_weights_sha256": "be5a2498a139b92c887a423d7ae606a3e05aa71eb0af2e187f3f0060a3d53616",
       "artifact_path": "output/accepted/f1-code-seed-20261112.pt",
-      "file_sha256": "22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022",
+      "file_sha256": "26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623",
       "parent": null,
       "prior_accepted_skills": [],
       "original_candidate_path": "output/f1-qualification/candidate-seed-20261112.pt",
@@ -28,7 +29,7 @@
       "original_candidate_preserved_readonly": true,
       "development_evidence": {
         "path": "research/f1-qualification/evidence/results.json",
-        "sha256": "0a1755f2f27614fb8b36970b65ec43798cd1e5d0b9c483ae7f7aaa576509277b",
+        "sha256": "35062ad7d0d758ad706303c7d06b2eb07a5bc325fcdb96d357500d951ec43857",
         "qualified": true,
         "controls_passed": [],
         "selected_validation_loss": 0.0004419214965309948,
@@ -39,12 +40,12 @@
       },
       "frozen_confirmation_evidence": {
         "path": "research/f1-confirmation/evidence/results.json",
-        "sha256": "47e164b718e589f6354945e7662255631f70c84b60765e0a746b33407c743932",
+        "sha256": "baaef9aa82e004ce49e3dca8b9c081cc13a1e9ab45562c9b960d8a43aa48c3ca",
         "qualified": true,
         "controls_passed": [],
         "acceptance_confirmation_sha256": "142982232f1f9932cedc4393d87b3c212685836353f3e46ca14c178002c26f56",
         "protocol_path": "research/f1-confirmation/evidence/protocol.json",
-        "protocol_sha256": "3b380bc9f8aaa5c6975323381c2707452a75d8d5d9d7c62876cd459d16b37a9d",
+        "protocol_sha256": "703567cfb00c43dff9f7c00457d62221d4012db81af3b8df4f4325329c03f212",
         "confirmation_accuracy": 1.0,
         "confirmation_termination_rate": 1.0
       }

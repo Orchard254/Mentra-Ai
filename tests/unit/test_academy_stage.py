@@ -254,8 +254,8 @@ def test_a_failed_child_leaves_the_parent_checkpoint_untouched(tmp_path, monkeyp
 
 def test_default_registry_lists_only_the_accepted_f1_artifact():
     registry = load_accepted_registry(DEFAULT_ACCEPTED_REGISTRY)
-    assert set(registry['entries']) == {'22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022'}
-    entry = registry['entries']['22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022']
+    assert set(registry['entries']) == {'26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623'}
+    entry = registry['entries']['26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623']
     assert entry['id'] == 'F1/CODE-20261112'
     assert entry['lesson'] == 'F1/CODE'
     assert entry['model_weights_sha256'] == 'ee76ca7a59cfdcde92a3bbd43709e11ef76e09e5f0bd8c1e2ede3a2f52a325ea'

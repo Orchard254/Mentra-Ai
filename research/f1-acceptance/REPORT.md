@@ -26,28 +26,37 @@ or a proof of general or continual learning.
    explicit owner approval reference, `parent=null`, empty prior accepted
    inventory, evidence digests). Accepted file:
    `output/accepted/f1-code-seed-20261112.pt` (outside Git), digest
-   `22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022`.
+   **`26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623`**.
    **Weight fingerprint unchanged**: `ee76ca7a…` (verified after reload).
    The original candidate was then set read-only and is preserved
    byte-identical at `output/f1-qualification/candidate-seed-20261112.pt`.
+
+   **Rebuilt once after independent review, before merge.** The first
+   artifact (digest `22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022`,
+   same weights) embedded evidence digests computed on CRLF working-tree
+   bytes, which do not match the committed LF blobs — the manifest failed
+   its own audit from a fresh clone. `accept.py` now defines text-evidence
+   digests as SHA-256 of the CRLF→LF normalized file (identical to the
+   committed LF blobs, verified), and `--verify` fails closed when the
+   embedded evidence digests do not match the recomputed ones (this closes
+   the verifier's D1/D2 findings). The superseded artifact was deleted
+   before merge; the rebuilt artifact's digest is the one pinned
+   everywhere. Weights were never retrained, reselected or changed in
+   either build.
 3. **Independent reload verification** of the accepted artifact: strict
    load, config equality, weight fingerprint equality, acceptance flag,
    step (1200) and `best_val_loss` preservation (0.0004419214965309948,
-   measured at selection), linkage to development evidence
-   (`0a1755f2…`) and frozen confirmation evidence (`47e164b7…`,
-   confirmation `14298223…`) + protocol (`3b380bc9…`) — all through
-   `accept.py --verify`, exit 0, no digest contradictions.
+   measured at selection), embedded evidence digests recomputed and matched
+   (development `35062ad7…`, frozen confirmation `baaef9aa…`, confirmation
+   `14298223…`, protocol `703567cf…` — all SHA-256 of the CRLF→LF
+   normalized committed bytes) — through `accept.py --verify`, exit 0.
 4. **Manifest** (hash-only, no weights):
    `research/f1-acceptance/acceptance-manifest.json`, schema
-   `mentra-accepted-checkpoints/1`. In Git the manifest is LF-normalized;
-   the **committed file digest is
-   `7544369dcb896bf5af72d6cd49d8fa40be51acf6a5dfe23458f82ddb55d11f1a`**
-   (the CRLF working-tree bytes hash to
-   `4aab095eb35f2db5d7dbab736b3f02d7678332079e46334583871d24df6d1846` —
-   same JSON, line endings only). The integrity-relevant digests
-   (artifact, evidence, weights) are identical in both. Backup/restore
-   method is recorded in the manifest. Students' weights are never
-   committed to Git.
+   `mentra-accepted-checkpoints/1`, stored LF-normalized. **Committed
+   file digest
+   `8c5c938f087c4948f761405a3d0272ddd9ccb4e8ab91f5e92e74e6b26513a2a8`**
+   (supersedes the CRLF build recorded earlier). Backup/restore method is
+   recorded in the manifest. Students' weights are never committed to Git.
 5. **Continuation hardened** (issue #80, item 4): `train_stage(parent=…)`
    now requires the parent to be listed in the committed registry with the
    exact file digest, to record `officially_accepted: true`, to match the
@@ -70,8 +79,8 @@ or a proof of general or continual learning.
 | command | exit | result |
 |---|---|---|
 | `python research/f1-qualification/lineage_check.py output/f1-qualification research/f1-qualification/evidence/results.json` | 0 | `passed: true`, 108/108 |
-| `python research/f1-acceptance/accept.py` | 0 | activation summary (weights unchanged, accepted digest `22b8b27e…`) |
-| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. manifest consistency (`manifest_sha256` `7544369d…`, LF) |
+| `python research/f1-acceptance/accept.py` | 0 | activation summary (weights unchanged, accepted digest `26dfe6a9…`) |
+| `python research/f1-acceptance/accept.py --verify` | 0 | all checks pass incl. embedded-evidence + manifest consistency (`manifest_sha256` `8c5c938f…`, LF) |
 | in-process: `verified_accepted_parent(<accepted>, …)` with default registry | 0 | accepted; entry `F1/CODE-20261112`, `parent None` |
 | in-process: `verified_accepted_parent(<original dev candidate>, …)` | 0 | `ValueError: not listed in the accepted checkpoint registry` |
 | `python -m pytest -q` | 0 | **129 passed** (incl. 18 new acceptance/confirmation tests) |
@@ -81,7 +90,7 @@ or a proof of general or continual learning.
 ## Lineage (immutable)
 
 `parent = null` → F1/CODE accepted student `F1/CODE-20261112` (accepted
-`22b8b27e…`, weights `ee76ca7a…`, initial `be5a2498…`). Development and
-frozen-confirmation evidence are each committed and digest-pinned; the F1
+`26dfe6a9…`, weights `ee76ca7a…`, initial `be5a2498…`). Development and
+frozen-confirmation evidence are each committed and LF-digest-pinned; the F1
 examination seeds are burned by design (single-use). The next stage
 (F2) can only continue from this root through the accepted registry.

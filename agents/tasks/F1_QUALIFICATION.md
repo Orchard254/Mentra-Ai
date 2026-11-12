@@ -168,12 +168,24 @@ unsatisfiable per-category bar to the F0 constant-label bar.
    acceptance metadata only - `officially_accepted: true`, accepted lesson id
    `F1/CODE`, explicit owner approval reference, lineage `parent=null`, empty
    prior accepted-skill inventory, and development/confirmation evidence
-   digests. Accepted file digest:
-   `22b8b27e5eced0096b8a25975aeb156684ac04ea8438f141be960d5fac548022`. The
+   digests. Accepted file digest (after the pre-merge rebuild described
+   below):
+   `26dfe6a9c590b5e730069aee0966d4ca0458da92dcc11bdeb7a6b610a1cc6623`. The
    original candidate was preserved read-only at
    `output/f1-qualification/candidate-seed-20261112.pt`. The durable,
    hash-only manifest is `research/f1-acceptance/acceptance-manifest.json`
    (schema `mentra-accepted-checkpoints/1`); weights are never committed.
+
+   **Pre-merge rebuild (independent review).** The first accepted artifact
+   (digest `22b8b27e…`, same weights) embedded evidence digests computed on
+   CRLF working-tree bytes, which do not match the committed LF blobs - the
+   manifest failed its own audit from a fresh clone, and `accept.py --verify`
+   could not detect it. Text-evidence digests are now defined as SHA-256 of
+   the CRLF→LF normalized file (identical to the committed blobs, verified);
+   `--verify` fails closed on embedded-evidence mismatch. The superseded
+   artifact was deleted before merge. Weights were never retrained,
+   reselected or changed; the acceptance metadata is rebuilt identically
+   except for the corrected evidence digests.
 
    Continuation from any parent now requires listing in that registry, a
    fresh `officially_accepted: true` artifact, a declared/recomputed

@@ -36,6 +36,7 @@ accepted artifact or manifest; use ``--verify`` for read-only re-verification.
 Exits 0 on success; exits 2 on any verification failure.
 """
 import argparse
+import hashlib
 import json
 import stat
 from dataclasses import asdict
@@ -67,6 +68,18 @@ EXPECTED = {
 }
 OWNER_APPROVAL = 'github issue #80 (Orchard254, 2026-11-12): APPROVED FOR OFFICIAL F1 CHECKPOINT ACCEPTANCE'
 MAIN_MERGE = '9760cbb48ba9a90c591d1644b56d214f5cfaef90'
+
+
+def evidence_sha256(path) -> str:
+    """Digest of a committed *text* evidence file.
+
+    Text files are stored in Git LF-normalized, so hashing raw working-tree
+    bytes makes the digest differ between a Windows checkout and a fresh
+    clone. The canonical evidence digest is the SHA-256 of the CRLF->LF
+    normalized file, which equals the committed blob digest. Binary
+    artifacts (``.pt``) are never normalized; they use ``file_sha256``.
+    """
+    return hashlib.sha256(Path(path).read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
 def fail(message):
@@ -119,7 +132,7 @@ def check_development_evidence(results):
         fail('development evidence lacks the measured selected validation loss')
     results['development_evidence'] = {
         'path': DEV_EVIDENCE.relative_to(REPO).as_posix(),
-        'sha256': file_sha256(DEV_EVIDENCE),
+        'sha256': evidence_sha256(DEV_EVIDENCE),
         'qualified': dev['qualified'],
         'controls_passed': dev['controls_passed'],
         'selected_validation_loss': record['training']['selected_validation_loss'],
@@ -145,12 +158,12 @@ def check_confirmation(results):
     protocol = json.loads(CONFIRM_PROTOCOL.read_text(encoding='utf-8'))
     results['confirmation_evidence'] = {
         'path': CONFIRM_EVIDENCE.relative_to(REPO).as_posix(),
-        'sha256': file_sha256(CONFIRM_EVIDENCE),
+        'sha256': evidence_sha256(CONFIRM_EVIDENCE),
         'qualified': confirmation['qualified'],
         'controls_passed': confirmation['controls_passed'],
         'acceptance_confirmation_sha256': protocol['confirmation_audit']['sha256'],
         'protocol_path': CONFIRM_PROTOCOL.relative_to(REPO).as_posix(),
-        'protocol_sha256': file_sha256(CONFIRM_PROTOCOL),
+        'protocol_sha256': evidence_sha256(CONFIRM_PROTOCOL),
         'confirmation_accuracy': record['confirmation_score']['accuracy'],
         'confirmation_termination_rate': record['confirmation_score']['termination_rate'],
     }
@@ -197,6 +210,16 @@ def check_accepted(results):
     if fingerprint != EXPECTED['final_weights_sha256']:
         fail(f'accepted artifact weights changed: {fingerprint}')
     foundation = checkpoint.get('foundation') or {}
+    embedded = {
+        'development_evidence_sha256': results['development_evidence']['sha256'],
+        'confirmation_evidence_sha256': results['confirmation_evidence']['sha256'],
+        'confirmation_protocol_sha256': results['confirmation_evidence']['protocol_sha256'],
+    }
+    for key, expected in embedded.items():
+        actual = foundation.get(key)
+        results[f'check_embedded_{key}'] = actual == expected
+        if actual != expected:
+            fail(f'accepted artifact embeds a stale {key}: {actual} != {expected}')
     checks = {
         'officially_accepted': foundation.get('officially_accepted') is True,
         'accepted_lesson_id': foundation.get('accepted_lesson_id') == EXPECTED['accepted_lesson_id'],
@@ -221,6 +244,10 @@ def write_manifest(results):
                     'checkpoints. Hash-only: no weight bytes are committed. The '
                     'accepted artifact lives outside Git; Git carries this manifest '
                     'and the activation tool.'),
+        'digest_policy': ('Text evidence digests (JSON) are SHA-256 of the CRLF->LF '
+                          'normalized file, identical to the committed LF blobs. '
+                          'Binary artifacts (.pt) are hashed raw and are never '
+                          'normalized. The manifest itself is stored LF-normalized.'),
         'accepted_checkpoints': [
             {
                 'id': 'F1/CODE-20261112',
@@ -277,6 +304,14 @@ def verify_only(results):
             fail('manifest file digest does not match the accepted artifact on disk')
         if entry['model_weights_sha256'] != EXPECTED['final_weights_sha256']:
             fail('manifest weight fingerprint mismatch')
+        for manifest_section, results_key, key in (
+                ('development_evidence', 'development_evidence', 'sha256'),
+                ('frozen_confirmation_evidence', 'confirmation_evidence', 'sha256'),
+                ('frozen_confirmation_evidence', 'confirmation_evidence', 'protocol_sha256')):
+            expected = results[results_key][key]
+            actual = entry.get(manifest_section, {}).get(key)
+            if actual != expected:
+                fail(f'manifest embeds a stale {manifest_section}.{key}: {actual} != {expected}')
         results['manifest_ok'] = True
     else:
         results['manifest_ok'] = False
@@ -300,6 +335,9 @@ def main():
         build_accepted(checkpoint, foundation, results)
         check_accepted(results)
         write_manifest(results)
+        # Defense in depth: re-verify everything, including the manifest, before
+        # declaring activation complete.
+        verify_only(results)
         # Preserve the original candidate read-only after everything verified.
         try:
             CANDIDATE.chmod(stat.S_IREAD)

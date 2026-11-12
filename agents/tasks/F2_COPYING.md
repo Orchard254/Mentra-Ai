@@ -43,7 +43,9 @@ a single accuracy number cannot hide a slice failure:
 | `shape:contains_repeat` | 160 | at least one repeated symbol |
 | `shape:first_eq_last` | 160 | first and last symbols equal |
 
-Total development examination: **1280** fresh items, every category ≥128,
+
+6 per-length categories × 160 = 960, plus 4 structural × 160 = 640, for a
+total development examination of **1600** fresh items (every category ≥128),
 all operands disjoint from teaching, validation and confirmation prompts.
 Answer is graded by exact match after termination-checked generation, as in
 F1. Training/exam hygiene identical to F1: teaching set disjoint from
@@ -59,8 +61,8 @@ module fails closed on wrong labels, overlap or thin categories
 |---|---|---|
 | teaching | 384 | training only (lengths 1–6; every symbol first-positioned per length; varied repeats) |
 | public validation | 256 | **selection only**, never an examination |
-| withheld development examination | 1280 | opened once per arm, after training |
-| F2 frozen confirmation | 1280 | separate protocol freeze + one scoring pass, a precondition of any acceptance decision |
+| withheld development examination | **1600** | opened once per arm, after training |
+| F2 frozen confirmation | **1600** | separate protocol freeze + one scoring pass, a precondition of any acceptance decision |
 | F1 retention examination | 1120 | fresh F1 items, generator seed 20261124, verified disjoint from F1 lesson prompts **and** from the 20261115 frozen confirmation items; opened only to measure retention before/after |
 
 Lesson data seed **20261122**; F2 confirmation seed **20261123**; F1-retention
@@ -108,7 +110,7 @@ measurement).
 ## What acceptance requires (NOT granted by this contract)
 
 1. The F2 development qualification passes (rule above).
-2. The F2 **frozen confirmation**: a separately frozen, independent, 1280-item
+2. The F2 **frozen confirmation**: a separately frozen, independent, 1600-item
    confirmation protocol (`research/f2-confirmation/`), committed **before**
    any candidate is scored on it; scored exactly once; same pass rule; F1
    retention measured on the fresh child.

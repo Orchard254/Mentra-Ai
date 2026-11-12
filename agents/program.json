@@ -1,6 +1,6 @@
 {
   "schema": "mentra.delivery-program.v1",
-  "purpose": "Original Mentra general-purpose model plus independently qualified advanced learning; contracts for AI-led delivery, not claims of completion.",
+  "purpose": "Original general-purpose Mentra is a curriculum-led continual learner. Sequential new lessons must update the same student and verify retained skills from the first learner milestone; scientific claims of superior data efficiency require separate tests.",
   "program_issue": "https://github.com/Orchard254/Mentra-Ai/issues/46",
   "owner_role": "Approve only account access, secrets and spending; agents implement all source and tests.",
   "domain_registry": "architecture/modules.json",
@@ -15,7 +15,10 @@
     "source_constraint": "Student neural weights start from a project-controlled random initialization; optional teacher model weights never silently become student weights.",
     "protected_data": "Sealed tests remain unseen during training, lesson selection and PR tuning; benchmark updates require independent preregistration.",
     "task_size": "One work_item per focused task/PR, split further if needed; do not close parent gate on a docs-only or test-only milestone.",
-    "unavailable_hosted_ci": "No GitHub Actions credit is currently available (owner confirmed, 2026-11-12). Do not require payment or claim hosted CI passed; verified tests in a trusted AI-agent coding environment may substitute for code-quality evidence with full logs and independent review. G00 still requires branch protection and a real supervised agent PR before any unattended merge."
+    "unavailable_hosted_ci": "No GitHub Actions credit is currently available (owner confirmed, 2026-11-12). Do not require payment or claim hosted CI passed; verified tests in a trusted AI-agent coding environment may substitute for code-quality evidence with full logs and independent review. G00 still requires branch protection and a real supervised agent PR before any unattended merge.",
+    "continual_learning_required": "Core product behavior, not optional research: after initial from-scratch initialization, each subsequent curriculum lesson must continue the same trained student lineage on newly introduced material; record parent/child checkpoint SHA, new-skill held-out results, prior-skill regression and gated promotion. Same-corpus resume does NOT satisfy this requirement.",
+    "curriculum_progression": "Kenya early-education-inspired competency path: symbol identity/case → composition → reference and meaning → relationships → reasoning → advanced subjects. Progress by demonstrated transferable mastery, not lesson exposure or school years.",
+    "scientific_separation": "Superior total data/compute efficiency, no-old-labeled-rehearsal and five-skill retention remain scientific claims evaluated under G05/G08; their uncertainty does not remove the mandatory incremental-learning behavior from G01 onward."
   },
   "gates": [
     {
@@ -75,12 +78,13 @@
         "tokenization",
         "inference"
       ],
-      "outcome": "Independently trained from-scratch weights with reproducible checkpoint provenance, actual inference and verified backup/restore.",
+      "outcome": "Independently trained native student, auditable sequential new-lesson checkpoint lineage, prior-skill retention regression and verifiable backup/restore.",
       "evidence": [
         "Two independent reproducible training runs with source/config/data hashes",
         "Full optimizer/RNG resume and independent checkpoint load verified",
         "Checkpoint stored in durable authorized storage and SHA checked after restoration",
-        "Known-size compute time, token count and negative controls reported"
+        "Known-size compute time, token count and negative controls reported",
+        "At least one real incremental lesson transition uses a different verified lesson dataset while continuing the SAME model state, records parent/child weights and tests retention on earlier learned skills; same-corpus resume alone fails this gate."
       ],
       "work_items": [
         {
@@ -91,8 +95,8 @@
         },
         {
           "id": "G01.2",
-          "title": "Prove exact checkpoint continuation",
-          "acceptance_artifact": "Deterministic resume, schema mismatch tests and offline load/inference",
+          "title": "Prove continued learning of new lessons on the same weights",
+          "acceptance_artifact": "Separate same-corpus optimizer resume from genuine new-lesson updates; verify parent/child checkpoint lineage, old-skill retention, new-skill held-out acquisition and fail-closed promotion after regression.",
           "issue_policy": "Create a bounded GitHub issue at activation; never bulk-open future speculative issues."
         },
         {
@@ -249,7 +253,7 @@
         "training",
         "evaluation"
       ],
-      "outcome": "Demonstrate efficient accumulation of skills without unacceptable forgetting or relying on old labelled-task rehearsal.",
+      "outcome": "Demonstrate higher-standard continual retention and efficient prior-knowledge reuse across multiple skills, beyond the basic mandatory incremental-learning mechanism already required by G01.",
       "evidence": [
         "Five successive new skills across at least two rule families evaluated on sealed task suites",
         "Old-skill retention and new-skill accuracy monitored at every transition",

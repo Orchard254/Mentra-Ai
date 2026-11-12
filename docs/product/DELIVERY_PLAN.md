@@ -4,12 +4,22 @@
 
 **Program issue:** [#46](https://github.com/Orchard254/Mentra-Ai/issues/46). **Machine-readable contract:** [`agents/program.json`](../../agents/program.json). **Subsystem boundaries:** [`architecture/modules.json`](../../architecture/modules.json). The 9 delivery gates below are *not* 9 new folders, 9 neural algorithms, or a reason to change the frozen 16-domain architecture.
 
+## Fundamental product contract: Mentra learns continuously
+
+The owner requires the **same evolving native Mentra student** to progress through a kindergarten-to-advanced curriculum, retaining and recombining previous knowledge. This is a **product behavior requirement, not an optional controlled curriculum research experiment**. Each lesson's new training starts from the prior student's verified weights, tracks a parent/child checkpoint lineage, measures mastery on unfamiliar inputs, and tests previously mastered lessons before promotion.
+
+**Do not confuse checkpoint recovery with lifelong learning.** The current maintained trainer resumes only with the same training-data hashes and protocol; it does **not** yet accept verified *new-lesson training* on the same student. The first true learner implementation must distinguish those two modes, prevent silent reinitialization, and reject advancement if previous-skill regression exceeds preregistered limits.
+
+Curriculum progression (letters and case → combining syllables/words → meaning/reference → subject relationships → increasingly abstract reasoning) is the **default teaching method**, inspired by the owner's experience of Kenyan schooling. G01 now includes a real sequential lesson-transition demonstration. G02/G03 extend capabilities, G04 improves targeted teaching, and G05 measures a *higher standard* of multi-skill/no-old-labeled-rehearsal retention. G08 is about a scientifically superior efficiency claim—not permission to skip implementing continual learning.
+
+**Implementation ownership:** existing `training`, `artifacts`, `curriculum`, `memory` and `evaluation` domain contracts under `architecture/modules.json`. No new unregistered source folders, separate models for each grade or numbered variants.
+
 ## Delivery gates and the proof to advance
 
 | Gate | Result that matters | Acceptance evidence | Related issues |
 |---|---|---|---|
 | **G00 — Safe AI delivery** | An actual coding agent can change code safely | Independently verified agent-runner tests (source SHA, logs, exit codes), protected `main`, a real tested agent PR, independent review, audit and rollback; explicitly disclose GitHub Actions credit blockage | [#41](https://github.com/Orchard254/Mentra-Ai/issues/41), [#45](https://github.com/Orchard254/Mentra-Ai/issues/45) |
-| **G01 — Native checkpoint** | A recoverable, separately executable model trained from random weights | Two reproducible runs, verified actual optimizer updates and resume, checkpoint checksum + restore from authorized storage, source/data/config cost record | To be scoped |
+| **G01 — Native checkpoint** | A recoverable, separately executable model trained from random weights | Two reproducible native runs, verified new-lesson update from same trained weights, earlier-skill retention and recovery, checkpoint lineage/checksum + authorized restore, source/data/config cost record | To be scoped |
 | **G02 — Foundational language** | Better verified language behavior than a weak micro-grammar | Licensed provenance, disjoint data, independently held-out reading/instruction tests, strong scratch control and honest multi-seed report | [#39](https://github.com/Orchard254/Mentra-Ai/issues/39) |
 | **G03 — Concept relations** | Generalize from understood concepts rather than seen templates | At least two different concept families, unfamiliar combinations, alternate word order/surface forms, controls and fresh-seed testing | To be scoped |
 | **G04 — Adaptive teaching** | Diagnose errors and teach missing knowledge efficiently | Independently checked teacher examples, equal-initialization/budget strong fixed/random controls, all-in teacher + student cost, replicated positive criterion | [#40](https://github.com/Orchard254/Mentra-Ai/issues/40) |
@@ -27,7 +37,7 @@ Each gate is split into **three separately reviewable work items** in [`agents/p
 | Gate | Work item 1 | Work item 2 | Work item 3 |
 |---|---|---|---|
 | G00 | Run independently verified tests in a trusted agent environment | Protect `main` and privileges | Demonstrate real AI-agent PR workflow |
-| G01 | Prove scratch-training provenance | Validate exact resume and independent inference | Backup and restore actual weights |
+| G01 | Prove scratch-training provenance | Prove new lessons update the same student without unacceptable forgetting | Backup and restore actual weights |
 | G02 | License and partition language data | Build independent language benchmarks | Train and audit native checkpoint |
 | G03 | Verifier-grounded concept tasks | Novel relational/compositional splits | Confirm transfer against controls |
 | G04 | Optional checked teacher adapter | Diagnostic lesson selection | Matched-cost adaptive comparison |

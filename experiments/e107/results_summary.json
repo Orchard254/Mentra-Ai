@@ -1,0 +1,67 @@
+{
+  "experiment": "E107_FROZEN_LEXICAL_NOUN_VERB_LABELS",
+  "scientific_scope": "only E106 synthetic surrogate; exact E105 weights unavailable; all E106 parent weights frozen",
+  "distinct_parent_checkpoints": 3,
+  "independent_label_splits_per_parent": 2,
+  "training_pairs_per_run": 18,
+  "development_pairs_per_run": 6,
+  "pos_holdout_pairs_per_run": 12,
+  "genuine_e106_oov_pairs_per_run": 20,
+  "previous_training_words_only_in_pos_training": true,
+  "pos_train_recall": {
+    "correct": 108,
+    "total": 108,
+    "accuracy": 1.0
+  },
+  "pos_development": {
+    "correct": 27,
+    "total": 36,
+    "accuracy": 0.75
+  },
+  "pos_frozen_vocab_label_holdout": {
+    "correct": 40,
+    "total": 72,
+    "accuracy": 0.5556
+  },
+  "pos_e106_unseen_vocabulary": {
+    "correct": 74,
+    "total": 120,
+    "accuracy": 0.6167
+  },
+  "random_frozen_baseline_holdout": {
+    "correct": 39,
+    "total": 72,
+    "accuracy": 0.5417
+  },
+  "edit_distance_baseline_holdout": {
+    "correct": 42,
+    "total": 72,
+    "accuracy": 0.5833
+  },
+  "random_frozen_baseline_e106_oov": {
+    "correct": 61,
+    "total": 120,
+    "accuracy": 0.5083
+  },
+  "edit_distance_baseline_e106_oov": {
+    "correct": 81,
+    "total": 120,
+    "accuracy": 0.675
+  },
+  "source_frozen_all_runs": true,
+  "raw_run_reports": [
+    "/mnt/data/mentra_e107/results/source_1301_split_17/report.json",
+    "/mnt/data/mentra_e107/results/source_1301_split_29/report.json",
+    "/mnt/data/mentra_e107/results/source_1302_split_17/report.json",
+    "/mnt/data/mentra_e107/results/source_1302_split_29/report.json",
+    "/mnt/data/mentra_e107/results/source_1303_split_17/report.json",
+    "/mnt/data/mentra_e107/results/source_1303_split_29/report.json"
+  ],
+  "limitations": [
+    "Word labels specify a selected POS, but some English words are genuinely multi-class.",
+    "A context-free word recognizer cannot determine role in an actual sentence.",
+    "POS exam words have prelearned E106 identity but no POS labels; independent E106-OOV tested separately.",
+    "Same curated words and overlapping exams across different seeds; aggregate observations not independent heldout dictionary items.",
+    "No sealed independent final set, no full repository CI, no accepted Academy checkpoint updates."
+  ]
+}

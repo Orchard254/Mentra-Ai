@@ -1,0 +1,70 @@
+{
+  "experiment": "E99",
+  "status": "exploratory; do not merge",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "new_exam_accuracy_percent": {
+    "baseline": 76.4,
+    "new_only_160": 92.8,
+    "read_old_no_update_then_new_160": 92.8,
+    "refresh_first": 93.86666666666666,
+    "interleaved": 92.6,
+    "refresh_last": 95.06666666666668,
+    "new_only_120": 92.53333333333333
+  },
+  "old_exam_accuracy_percent": {
+    "baseline": 97.83333333333333,
+    "new_only_160": 100,
+    "read_then_new": 100,
+    "refresh_first": 100,
+    "interleaved": 100,
+    "refresh_last": 99.41666666666666,
+    "new_only_120": 100
+  },
+  "old_word_pos_accuracy_percent": {
+    "baseline": 75.95,
+    "new_only_160": 89.8,
+    "read_then_new": 89.8,
+    "refresh_first": 90.9,
+    "interleaved": 92.24,
+    "refresh_last": 94.26,
+    "new_only_120": 88.21
+  },
+  "per_seed_new_percent": {
+    "refresh_first": [
+      90.66666666666667,
+      99.66666666666667,
+      90,
+      99,
+      90
+    ],
+    "interleaved": [
+      90,
+      100,
+      90,
+      93,
+      90
+    ],
+    "refresh_last": [
+      90,
+      100,
+      100,
+      95.33333333333333,
+      90
+    ]
+  },
+  "backup_checkpoints_preserved": true,
+  "focused_tests": "8 passed locally",
+  "code_and_binary_checkpoints_in": "mentra_experiment_99.zip (attached to conversation, not GitHub)",
+  "limitations": [
+    "synthetic",
+    "5 seeds",
+    "previously inspected E97 exam",
+    "model receives target index"
+  ]
+}

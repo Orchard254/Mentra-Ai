@@ -1,0 +1,107 @@
+{
+  "experiment": "E96_same_sentences_structural_annotation",
+  "status": "exploratory: average POS improvement, no per-seed reliability pass",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "train_sentences_per_seed": 480,
+  "development_sentences_per_seed": 120,
+  "test_sentences_per_seed": 240,
+  "known_ambiguous_target_words": 30,
+  "means": {
+    "target_only": {
+      "target_accuracy": 0.9516666666666665,
+      "token_pos_accuracy": 0.08299193548387096,
+      "semantic_role_accuracy": 0.21347491039426525,
+      "sentence_frame_accuracy": 0.3350000040605664
+    },
+    "all_word_tags": {
+      "target_accuracy": 0.9783333333333333,
+      "token_pos_accuracy": 0.7595497311827957,
+      "semantic_role_accuracy": 0.21010573476702507,
+      "sentence_frame_accuracy": 0.27333333641290664
+    },
+    "full_breakdown": {
+      "target_accuracy": 0.9566666666666667,
+      "token_pos_accuracy": 0.7087782258064517,
+      "semantic_role_accuracy": 0.6869014336917563,
+      "sentence_frame_accuracy": 0.7449999809265136
+    }
+  },
+  "simple_baselines": {
+    "position_only_target_accuracy": 0.8,
+    "majority_token_pos_accuracy": 0.2549462365591398,
+    "majority_role_accuracy": 0.3630510752688172,
+    "majority_frame_accuracy": 0.475
+  },
+  "easy_template_control_means": {
+    "target_only": {
+      "target_accuracy": 1.0,
+      "token_pos_accuracy": 0.08222222222222222,
+      "semantic_role_accuracy": 0.15737373737373736,
+      "sentence_frame_accuracy": 0.19333333373069764
+    },
+    "all_word_tags": {
+      "target_accuracy": 1.0,
+      "token_pos_accuracy": 0.5945454545454545,
+      "semantic_role_accuracy": 0.16828282828282828,
+      "sentence_frame_accuracy": 0.30499999672174455
+    },
+    "full_breakdown": {
+      "target_accuracy": 0.9974999999999999,
+      "token_pos_accuracy": 0.5957575757575757,
+      "semantic_role_accuracy": 0.6365656565656566,
+      "sentence_frame_accuracy": 0.7416666746139526
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 20261113,
+      "target_only": 0.9791666666666666,
+      "all_word_tags": 0.9291666666666667,
+      "full_breakdown": 0.9291666666666667,
+      "alphabet_weights_unchanged": true
+    },
+    {
+      "seed": 20261114,
+      "target_only": 0.8083333333333333,
+      "all_word_tags": 0.9791666666666666,
+      "full_breakdown": 0.9875,
+      "alphabet_weights_unchanged": true
+    },
+    {
+      "seed": 20261115,
+      "target_only": 0.9916666666666667,
+      "all_word_tags": 0.9916666666666667,
+      "full_breakdown": 0.9416666666666667,
+      "alphabet_weights_unchanged": true
+    },
+    {
+      "seed": 20261116,
+      "target_only": 1.0,
+      "all_word_tags": 1.0,
+      "full_breakdown": 0.9416666666666667,
+      "alphabet_weights_unchanged": true
+    },
+    {
+      "seed": 20261117,
+      "target_only": 0.9791666666666666,
+      "all_word_tags": 0.9916666666666667,
+      "full_breakdown": 0.9833333333333333,
+      "alphabet_weights_unchanged": true
+    }
+  ],
+  "limits": [
+    "Synthetic teacher labels, not emergent parts-of-speech semantics",
+    "More annotations per sentence are more supervision",
+    "Eight distinct test sentence templates per seed, crossed with 30 known words",
+    "Structural roles not mastered and below 95%",
+    "No E94 JOIN transfer test, just E94 toy alphabet initialization",
+    "Data design exploratory, not sealed or independent",
+    "No official Mentra F1/F2 changes"
+  ]
+}

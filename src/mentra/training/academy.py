@@ -1,16 +1,9 @@
 """Bounded Academy stage training with declared control modes and lineage.
-One stage is one lesson. Teaches a lesson to the native student,
-selects the checkpoint on the public validation split, and records
-evidence for review: optimizer moved weights, loss fell, checkpoint
-chosen on validation only (never examination), parent/child weights
-fingerprinted for lineage proof.
-
+One stage teaches one lesson, selects on public validation only, and records
+evidence for review: optimizer moved weights, loss fell, lineage fingerprinted.
 Control modes: trained, untrained, no_update, shuffled_labels.
-Parent continuation requires an explicitly accepted checkpoint;
-a bare candidate or off-digest file fails before any optimizer step.
-
-Replay of prior-lesson rows is optional and disclosed; never touches
-validation or examination scoring.
+Parent continuation requires an explicitly accepted checkpoint.
+Replay is optional and disclosed; never touches validation or examination.
 """
 from __future__ import annotations
 import json
@@ -22,11 +15,10 @@ from pathlib import Path
 import torch
 from ..artifacts.checkpoints import (file_sha256, load_checkpoint,
                                      model_from_checkpoint, model_weight_sha256)
-from ..data.foundations import Row
+from ..data.foundations import Row, digest as rows_digest
 from ..evaluation.operations import score_operations
 from ..modeling.transformer import MentraLM, ModelConfig
 from .lessons import response_batch
-
 REPO_ROOT = Path(__file__).resolve().parents[3]
 DEFAULT_ACCEPTED_REGISTRY = (REPO_ROOT / 'research' / 'f1-acceptance'
                              / 'acceptance-manifest.json')
@@ -44,33 +36,32 @@ class StageOptions:
     d_model: int = 64
     n_heads: int = 4
     n_layers: int = 2
-    # Decoding budget for validation scoring; None budgets the longest
-    # expected answer plus newline. Copying 6 symbols needs 7 bytes.
+    # Validation decoding budget; None budgets longest expected answer + newline.
     max_answer_bytes: int | None = None
-    # Weight-anchoring coefficient. loss = task_loss + lambda * ||w - w_F1||^2.
-    # Zero means no anchoring. Requires an accepted parent when > 0.
+    # loss = task_loss + lambda * ||w - w_F1||^2; zero means no anchoring.
     weight_anchor_lambda: float = 0.0
-    # No-rehearsal treatment flag: zero F1 rows, rejects replay, requires parent.
+    # No-rehearsal flag: zero F1 rows, rejects replay, requires parent.
     no_rehearsal: bool = False
+    # Treatment identity for preregistered experiment arms; None for ad-hoc runs.
+    treatment_name: str | None = None
     lesson_seed: int | None = None
     data_source: str | None = None
     exclusion_params: str | None = None
-    # Interleaved F1/F2 rehearsal (comparison baseline, explicitly gated).
+    # Interleaved F1/F2 rehearsal schedule (gated comparison baseline).
     interleaved_schedule: tuple[int, int] | None = None
     interleaved_f1_lesson: tuple[Row, ...] | None = None
     allow_interleaved: bool = False
     @classmethod
     def n21_treatment(cls, seed: int) -> 'StageOptions':
-        """Strictly validated N2.1 primary treatment: no_rehearsal=True,
-        weight_anchor_lambda=1e-4, parent required. Seed must be preregistered.
-        """
+        """N2.1 primary treatment: no_rehearsal, lambda=1e-4, preregistered seed."""
         if seed not in (20261141, 20261142, 20261143):
             raise ValueError(
                 f'N2.1 seed {seed} not in preregistered seeds '
                 '(20261141, 20261142, 20261143)')
         return cls(seed=seed, max_steps=1200, batch_size=32,
                    learning_rate=1e-3, check_interval=50,
-                   weight_anchor_lambda=1e-4, no_rehearsal=True)
+                   weight_anchor_lambda=1e-4, no_rehearsal=True,
+                   treatment_name='n21-primary')
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
                            n_heads=self.n_heads, n_layers=self.n_layers)
@@ -101,12 +92,7 @@ def stage_validation_loss(model: MentraLM, records) -> float:
         model.train(was_training)
     return float(loss.item())
 def load_accepted_registry(accepted_registry=None):
-    """Parse the accepted checkpoint registry; fails closed.
-    `accepted_registry` is an explicit path to the manifest, or ``None`` for
-    the committed default (``research/f1-acceptance/acceptance-manifest.json``).
-    A missing, unreadable or malformed registry is an error: without it, no
-    parent can be verified as accepted and continuation must refuse.
-    """
+    """Parse the accepted checkpoint registry; fails closed on any error."""
     target = Path(accepted_registry) if accepted_registry is not None else DEFAULT_ACCEPTED_REGISTRY
     if not target.is_file():
         raise ValueError(f'accepted checkpoint registry not found: {target}; '
@@ -132,17 +118,9 @@ def load_accepted_registry(accepted_registry=None):
         registry[digest] = entry
     return {'path': target, 'entries': registry}
 def verified_accepted_parent(parent, options: StageOptions, accepted_registry=None):
-    """Load a fresh, independent child from an explicitly accepted parent.
-    `parent` must be a path to a checkpoint that is **listed in the accepted
-    checkpoint registry** with the exact file digest recorded there, records
-    ``officially_accepted: true``, carries a declared ``final_weights_sha256``
-    matching both the recomputed weight fingerprint and the registry entry,
-    presents an equal recorded config, and whose declared lineage parent
-    matches the registry entry. A live model object, a bare development
-    candidate, an off-digest file or a mismatched fingerprint fails before a
-    single optimizer step runs, so a rejected or malformed parent can never
-    be mutated by the stage.
-    Returns ``(model, weights_sha256, file_sha256, foundation, entry)``.
+    """Load a fresh child from an explicitly accepted parent. The parent must
+    be listed in the accepted checkpoint registry with matching digest and
+    fingerprint. Returns ``(model, weights_sha256, file_sha256, foundation, entry)``.
     """
     if not isinstance(parent, (str, Path)):
         raise TypeError('parent must be a path to an accepted checkpoint, not a live model')
@@ -191,24 +169,11 @@ def verified_accepted_parent(parent, options: StageOptions, accepted_registry=No
     return model, fingerprint, file_sha, foundation, entry
 def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None,
                 replay=None, replay_per_batch: int = 4) -> StageRun:
-    """Teach one lesson to the native student and select on public validation.
-    `parent` is an optional path to a **checkpoint accepted by the owner** that
-    is listed in the accepted checkpoint registry: the stage loads a fresh,
-    independent child from the verified accepted parent weights instead of a
-    fresh initialization, and the run records the parent fingerprint, file
-    digest, acceptance flag and accepted-registry id so the lineage stays
-    auditable. A live model object, a bare development candidate or an
-    off-registry/off-digest file is rejected. `accepted_registry` overrides
-    the committed default registry path (mainly for tests).
-    `replay` is an optional sequence of frozen, verified rows of a prior
-    lesson, offered to the stage as disclosed replay. Every optimizer batch
-    then holds exactly ``options.batch_size - replay_per_batch`` lesson rows
-    plus ``replay_per_batch`` replay rows (4 of 32 = 12.5% by default), with
-    replay presentations and replay answer tokens counted exactly in the
-    training record. Replay rows stay out of ``taught`` (selection and
-    replay accounting are separate from the lesson copy), and replay never
-    reaches validation or examination scoring. Omitting `replay` leaves the
-    sampling path unchanged.
+    """Teach one lesson and select on public validation only. `parent` is an
+    optional accepted checkpoint path (fresh independent child loaded). `replay`
+    is optional disclosed prior-lesson rows; replay presentations and tokens are
+    counted. N2.1 primary treatment enforces preregistered seed, lambda, mode,
+    lesson_seed and F1/CODE parent at execution.
     """
     if options.mode not in MODES:
         raise ValueError(f'unknown stage mode: {options.mode}')
@@ -228,6 +193,10 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         raise ValueError(
             'no-rehearsal training requires an accepted parent checkpoint; '
             'refusing to train from a fresh initialization')
+    if options.interleaved_schedule is not None and options.no_rehearsal:
+        raise ValueError(
+            'no-rehearsal and interleaved_schedule are mutually exclusive; '
+            'step-separated F1 rehearsal re-exposes F1 labels')
     if options.interleaved_schedule is not None and not options.allow_interleaved:
         raise ValueError(
             'interleaved_schedule requires allow_interleaved=True; '
@@ -256,7 +225,17 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     else:
         model, parent_fingerprint, parent_file_sha256, parent_foundation, accepted_entry = (
             verified_accepted_parent(parent, options, accepted_registry))
-    # Freeze parent weights for weight anchoring when lambda > 0.
+    # Enforce preregistered N2.1 primary-treatment constraints at execution.
+    if options.treatment_name == 'n21-primary':
+        if (options.seed not in (20261141, 20261142, 20261143)
+                or options.weight_anchor_lambda != 1e-4
+                or options.mode != 'trained'
+                or options.lesson_seed != 20261122
+                or parent_foundation.get('accepted_lesson_id') != 'F1/CODE'):
+            raise ValueError(
+                'N2.1 primary treatment requires preregistered seed, lambda=1e-4, '
+                'mode=trained, lesson_seed=20261122, F1/CODE parent')
+    # Freeze parent weights for anchoring when lambda > 0.
     w_F1 = None
     if options.weight_anchor_lambda > 0.0:
         if parent is None:
@@ -275,21 +254,21 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     final_loss: float | None = None
     selected_loss: float | None = None
     selected_validation_loss: float | None = None
-    tokens = 0
-    replay_presentations = 0
-    replay_tokens = 0
-    iterations = 0
-    optimizer_steps = 0
+    tokens = replay_presentations = replay_tokens = 0
+    f2_steps = f1_steps = f2_presentations = f1_presentations = 0
+    f2_tokens = f1_tokens = iterations = optimizer_steps = 0
     anchor_penalty_sum = 0.0
     best = None
     started = time.monotonic()
     for step in range(1, options.max_steps + 1):
         if options.mode == 'untrained':
             break
+        is_f1_step = False
         if options.interleaved_schedule is not None:
             f2_ratio, f1_ratio = options.interleaved_schedule
             cycle = f2_ratio + f1_ratio
             use_f1 = (step - 1) % cycle >= f2_ratio
+            is_f1_step = use_f1
             source = options.interleaved_f1_lesson if use_f1 else taught
             batch = [source[rng.randrange(len(source))] for _ in range(options.batch_size)]
         elif replay_rows:
@@ -304,8 +283,7 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
             rng.shuffle(batch)
         else:
             batch = [taught[rng.randrange(len(taught))] for _ in range(options.batch_size)]
-        # No-rehearsal enforcement: reject any batch containing F1/CODE
-        # labeled examples before computing loss or applying updates.
+        # Reject F1/CODE examples before any optimizer update.
         if options.no_rehearsal:
             for row in batch:
                 if row.prompt.startswith('CODE '):
@@ -333,6 +311,14 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
             optimizer_steps += 1
         iterations = step
         tokens += int((y != -100).sum())
+        if is_f1_step:
+            f1_steps += 1
+            f1_presentations += len(batch)
+            f1_tokens += int((y != -100).sum())
+        else:
+            f2_steps += 1
+            f2_presentations += len(batch)
+            f2_tokens += int((y != -100).sum())
         value = float(loss.detach())
         first_loss = value if first_loss is None else first_loss
         final_loss = value
@@ -359,6 +345,9 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
                                                max_bytes=options.max_answer_bytes)
     changed = sum(not torch.equal(parameter.detach(), original[name])
                   for name, parameter in model.named_parameters())
+    lesson_train_digest = rows_digest(lesson.train)
+    lesson_validation_digest = rows_digest(lesson.validation)
+    lesson_exam_digest = rows_digest(lesson.exam)
     training = {
         'mode': options.mode,
         'options': asdict(options),
@@ -385,11 +374,20 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'lesson_seed': options.lesson_seed,
         'data_source': options.data_source,
         'exclusion_params': options.exclusion_params,
+        'lesson_train_sha256': lesson_train_digest,
+        'lesson_validation_sha256': lesson_validation_digest,
+        'lesson_exam_sha256': lesson_exam_digest,
         'replay_enabled': bool(replay_rows),
         'replay_items_in_pool': len(replay_rows),
         'replay_per_batch': replay_per_batch if replay_rows else 0,
         'replay_example_presentations': replay_presentations,
         'replay_answer_tokens': replay_tokens,
+        'f2_steps': f2_steps,
+        'f1_steps': f1_steps,
+        'f2_presentations': f2_presentations,
+        'f1_presentations': f1_presentations,
+        'f2_answer_tokens': f2_tokens,
+        'f1_answer_tokens': f1_tokens,
         'example_presentations': iterations * options.batch_size,
         'teaching_examples_used': len(taught),
         'history': history,

@@ -1,0 +1,71 @@
+{
+  "experiment": "E89-learned-knowledge-decisions",
+  "status": "FAILED heldout novel-operation LEARN gate",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115
+  ],
+  "environment": "local CPU PyTorch 2.10.0; focused 5 tests passed; full repo/CI not independently verified",
+  "protocol": {
+    "training_episodes_per_seed": 2400,
+    "development_episodes_per_seed": 360,
+    "heldout_seen_family_episodes": 600,
+    "heldout_unseen_family_episodes": 600,
+    "heldout_unique_pairs": 15,
+    "epochs": 32,
+    "supervised_action_labels": true,
+    "autonomous_actions": false,
+    "old_weights_frozen": true
+  },
+  "results": [
+    {
+      "seed": 20261113,
+      "validation_accuracy": 0.9777777791023254,
+      "known_family_heldout_accuracy": 0.9666666388511658,
+      "novel_family_heldout_accuracy": 0.7549999952316284,
+      "novel_family_per_class": {
+        "REUSE": 1,
+        "PENDING": 0.9800000190734863,
+        "LEARN": 0.2849999964237213
+      },
+      "true_LEARN_incorrect_PENDING": 143,
+      "true_LEARN_incorrect_REUSE": 0
+    },
+    {
+      "seed": 20261114,
+      "validation_accuracy": 0.9861111044883728,
+      "known_family_heldout_accuracy": 0.9883333444595337,
+      "novel_family_heldout_accuracy": 0.6833333373069763,
+      "novel_family_per_class": {
+        "REUSE": 1,
+        "PENDING": 0.9750000238418579,
+        "LEARN": 0.07500000298023224
+      },
+      "true_LEARN_incorrect_PENDING": 185,
+      "true_LEARN_incorrect_REUSE": 0
+    },
+    {
+      "seed": 20261115,
+      "validation_accuracy": 0.9888888597488403,
+      "known_family_heldout_accuracy": 0.9700000286102295,
+      "novel_family_heldout_accuracy": 0.6899999976158142,
+      "novel_family_per_class": {
+        "REUSE": 1,
+        "PENDING": 0.9700000286102295,
+        "LEARN": 0.10000000149011612
+      },
+      "true_LEARN_incorrect_PENDING": 180,
+      "true_LEARN_incorrect_REUSE": 0
+    }
+  ],
+  "limitations": [
+    "synthetic action labels during training",
+    "pair-wise hand-engineered features",
+    "600 episodes reuse same 15 heldout pairs",
+    "gate makes recommendation only",
+    "no genuine Mentra F1/F2 tests",
+    "not blind preregistered",
+    "no true autonomous evidence verification"
+  ]
+}

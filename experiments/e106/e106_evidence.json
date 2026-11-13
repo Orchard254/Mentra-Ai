@@ -1,0 +1,244 @@
+{
+  "study": "E106_frozen_source_word_recognition_surrogate",
+  "relation_to_E105": "Not authentic continuation; exact E105 checkpoint archive unavailable",
+  "status": "research only; do not merge/promote",
+  "protocol": {
+    "known_words": 110,
+    "unknown_train": 35,
+    "unknown_development_unused": 25,
+    "unknown_test": 67,
+    "stage1_steps": 300,
+    "stage2_steps": 350,
+    "corruption_exam_variants": "fresh random deterministic, may overlap training augmentation",
+    "frozen_source_checked": true,
+    "full_CI": "not run"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu",
+    "cpu_threads": 1
+  },
+  "script_sha256": "659c96d6a2ad654f7457cd5eb294c73113b9e02c41ad09396c764317a92f16cd",
+  "tests": "3 passed locally in 2.43s",
+  "seed_results": [
+    {
+      "seed": 1301,
+      "source_sha256": "a9af83c89327947fda683d9028edbe77b4943a94b043024fb087917e7351500f",
+      "source_frozen_unchanged": true,
+      "stage1_clean_recall": 1.0,
+      "source_parameters": 40542,
+      "new_head_parameters": 22639,
+      "seconds": 1.75,
+      "neural": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 105,
+          "total": 110,
+          "accuracy": 0.9545
+        },
+        "wrong": {
+          "correct": 104,
+          "total": 110,
+          "accuracy": 0.9455
+        },
+        "swap": {
+          "correct": 108,
+          "total": 110,
+          "accuracy": 0.9818
+        },
+        "reverse": {
+          "correct": 4,
+          "total": 110,
+          "accuracy": 0.0364
+        },
+        "unseen_real_words_rejected": {
+          "correct": 31,
+          "total": 67,
+          "accuracy": 0.4627
+        }
+      },
+      "edit_distance_baseline": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 109,
+          "total": 110,
+          "accuracy": 0.9909
+        },
+        "wrong": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "swap": {
+          "correct": 0,
+          "total": 110,
+          "accuracy": 0.0
+        },
+        "reverse": {
+          "correct": 0,
+          "total": 110,
+          "accuracy": 0.0
+        },
+        "unseen_real_words_rejected": {
+          "correct": 63,
+          "total": 67,
+          "accuracy": 0.9403
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "source_sha256": "c795c9df3eabf7ba935198dac58dbe30137102a43bd94a39459e98d6cadb7c9b",
+      "source_frozen_unchanged": true,
+      "stage1_clean_recall": 1.0,
+      "source_parameters": 40542,
+      "new_head_parameters": 22639,
+      "seconds": 1.13,
+      "neural": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 106,
+          "total": 110,
+          "accuracy": 0.9636
+        },
+        "wrong": {
+          "correct": 107,
+          "total": 110,
+          "accuracy": 0.9727
+        },
+        "swap": {
+          "correct": 109,
+          "total": 110,
+          "accuracy": 0.9909
+        },
+        "reverse": {
+          "correct": 4,
+          "total": 110,
+          "accuracy": 0.0364
+        },
+        "unseen_real_words_rejected": {
+          "correct": 39,
+          "total": 67,
+          "accuracy": 0.5821
+        }
+      },
+      "edit_distance_baseline": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 109,
+          "total": 110,
+          "accuracy": 0.9909
+        },
+        "wrong": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "swap": {
+          "correct": 5,
+          "total": 110,
+          "accuracy": 0.0455
+        },
+        "reverse": {
+          "correct": 0,
+          "total": 110,
+          "accuracy": 0.0
+        },
+        "unseen_real_words_rejected": {
+          "correct": 63,
+          "total": 67,
+          "accuracy": 0.9403
+        }
+      }
+    },
+    {
+      "seed": 1303,
+      "source_sha256": "1c559bb5b3b7cc73fdb7ffd79abd4233041e50ff617571cf310a2311cc7c7287",
+      "source_frozen_unchanged": true,
+      "stage1_clean_recall": 1.0,
+      "source_parameters": 40542,
+      "new_head_parameters": 22639,
+      "seconds": 1.08,
+      "neural": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 107,
+          "total": 110,
+          "accuracy": 0.9727
+        },
+        "wrong": {
+          "correct": 108,
+          "total": 110,
+          "accuracy": 0.9818
+        },
+        "swap": {
+          "correct": 108,
+          "total": 110,
+          "accuracy": 0.9818
+        },
+        "reverse": {
+          "correct": 2,
+          "total": 110,
+          "accuracy": 0.0182
+        },
+        "unseen_real_words_rejected": {
+          "correct": 36,
+          "total": 67,
+          "accuracy": 0.5373
+        }
+      },
+      "edit_distance_baseline": {
+        "clean": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "missing": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "wrong": {
+          "correct": 110,
+          "total": 110,
+          "accuracy": 1.0
+        },
+        "swap": {
+          "correct": 3,
+          "total": 110,
+          "accuracy": 0.0273
+        },
+        "reverse": {
+          "correct": 0,
+          "total": 110,
+          "accuracy": 0.0
+        },
+        "unseen_real_words_rejected": {
+          "correct": 63,
+          "total": 67,
+          "accuracy": 0.9403
+        }
+      }
+    }
+  ]
+}

@@ -26,3 +26,14 @@ def test_source_frozen_with_actual_training():
 def test_unknown_class_separate():
     head=RecognitionHead(110)
     assert head(torch.randn(2,64)).shape==(2,111)
+
+def test_inference_load_frozen_checkpoints(tmp_path):
+    from experiment import run
+    from predict import load, predict
+    torch.set_num_threads(1)
+    rec=run(1301,tmp_path,300,350)
+    lex,head,vocab=load(tmp_path,1301)
+    assert fingerprint(lex)==rec['source_sha256']
+    assert all(not p.requires_grad for p in [*lex.parameters(),*head.parameters()])
+    example=predict(tmp_path,1301,[vocab[0]])[0]
+    assert example['recognized']==vocab[0]

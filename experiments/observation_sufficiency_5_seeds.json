@@ -1,0 +1,100 @@
+{
+  "experiment": "observation_sufficiency_poc_88",
+  "date": "2026-11-13",
+  "source": "local CPU PyTorch sandbox",
+  "independent_focused_pytest": "6 passed after initial strict assertion failed at seed 20261114",
+  "policy": "hand-coded, no supplied sufficiency action labels",
+  "validation_acceptance_threshold": 0.95,
+  "train_acceptance_threshold": 0.95,
+  "baseline": {
+    "unseen_known_join": "30 of 30 each seed",
+    "random_outputs_accepted": 0,
+    "random_outputs_total": 5
+  },
+  "new_operation_validations_accepted": 4,
+  "new_operation_runs": 5,
+  "seeds": [
+    {
+      "seed": 20261113,
+      "coherent_train": 1,
+      "coherent_validation": 1,
+      "coherent_final_test": 1,
+      "decision": "VALIDATED_NEW_OPERATOR",
+      "noisy_train": 1,
+      "noisy_validation": 0,
+      "noisy_final_test": 0,
+      "known_join_heldout": "30/30",
+      "single_anomaly": "PENDING",
+      "noisy_decision": "PENDING",
+      "old_foundation_weights_unchanged": true,
+      "prior_join_weights_unchanged": true
+    },
+    {
+      "seed": 20261114,
+      "coherent_train": 1,
+      "coherent_validation": 0.9333333333333333,
+      "coherent_final_test": 1,
+      "decision": "PENDING",
+      "noisy_train": 1,
+      "noisy_validation": 0,
+      "noisy_final_test": 0,
+      "known_join_heldout": "30/30",
+      "single_anomaly": "PENDING",
+      "noisy_decision": "PENDING",
+      "old_foundation_weights_unchanged": true,
+      "prior_join_weights_unchanged": true
+    },
+    {
+      "seed": 20261115,
+      "coherent_train": 1,
+      "coherent_validation": 1,
+      "coherent_final_test": 1,
+      "decision": "VALIDATED_NEW_OPERATOR",
+      "noisy_train": 0.85,
+      "noisy_validation": 0,
+      "noisy_final_test": 0,
+      "known_join_heldout": "30/30",
+      "single_anomaly": "PENDING",
+      "noisy_decision": "PENDING",
+      "old_foundation_weights_unchanged": true,
+      "prior_join_weights_unchanged": true
+    },
+    {
+      "seed": 20261116,
+      "coherent_train": 1,
+      "coherent_validation": 1,
+      "coherent_final_test": 1,
+      "decision": "VALIDATED_NEW_OPERATOR",
+      "noisy_train": 0.925,
+      "noisy_validation": 0,
+      "noisy_final_test": 0.06666666666666667,
+      "known_join_heldout": "30/30",
+      "single_anomaly": "PENDING",
+      "noisy_decision": "PENDING",
+      "old_foundation_weights_unchanged": true,
+      "prior_join_weights_unchanged": true
+    },
+    {
+      "seed": 20261117,
+      "coherent_train": 1,
+      "coherent_validation": 1,
+      "coherent_final_test": 1,
+      "decision": "VALIDATED_NEW_OPERATOR",
+      "noisy_train": 0.95,
+      "noisy_validation": 0,
+      "noisy_final_test": 0,
+      "known_join_heldout": "30/30",
+      "single_anomaly": "PENDING",
+      "noisy_decision": "PENDING",
+      "old_foundation_weights_unchanged": true,
+      "prior_join_weights_unchanged": true
+    }
+  ],
+  "limitations": [
+    "synthetic outcomes given",
+    "no learned knowledge-sufficiency decision policy",
+    "new adapter is a fixed two-slot head",
+    "old weights frozen by designer",
+    "no official Mentra F1/F2 or sealed exam"
+  ]
+}

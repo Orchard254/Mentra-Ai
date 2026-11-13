@@ -11,11 +11,8 @@ F1/F2 checkpoint, and no sealed evaluation data.
 """
 from __future__ import annotations
 import argparse
-import hashlib
 import json
 import random
-import sys
-from collections import Counter
 from pathlib import Path
 from typing import NamedTuple
 

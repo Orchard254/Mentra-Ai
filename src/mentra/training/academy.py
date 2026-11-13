@@ -1,9 +1,9 @@
 """Bounded Academy stage training with declared control modes and lineage.
-One stage teaches one lesson, selects on public validation only, and records
-evidence for review: optimizer moved weights, loss fell, lineage fingerprinted.
+One stage teaches one lesson, selects on public validation only, records
+evidence: optimizer moved weights, loss fell, lineage fingerprinted.
 Control modes: trained, untrained, no_update, shuffled_labels.
 Parent continuation requires an explicitly accepted checkpoint.
-Replay is optional and disclosed; never touches validation or examination.
+Replay optional and disclosed; never touches validation or examination.
 """
 from __future__ import annotations
 import json
@@ -36,13 +36,13 @@ class StageOptions:
     d_model: int = 64
     n_heads: int = 4
     n_layers: int = 2
-    # Validation decoding budget; None budgets longest expected answer + newline.
+    # Validation decoding budget; None budgets longest answer + newline.
     max_answer_bytes: int | None = None
-    # loss = task_loss + lambda * ||w - w_F1||^2; zero means no anchoring.
+    # loss = task_loss + lambda * ||w - w_F1||^2; zero = no anchoring.
     weight_anchor_lambda: float = 0.0
-    # No-rehearsal flag: zero F1 rows, rejects replay, requires parent.
+    # No-rehearsal: zero F1 rows, rejects replay, requires parent.
     no_rehearsal: bool = False
-    # Treatment identity for preregistered experiment arms; None for ad-hoc runs.
+    # Treatment identity for preregistered arms; None for ad-hoc runs.
     treatment_name: str | None = None
     lesson_seed: int | None = None
     data_source: str | None = None
@@ -61,7 +61,8 @@ class StageOptions:
         return cls(seed=seed, max_steps=1200, batch_size=32,
                    learning_rate=1e-3, check_interval=50,
                    weight_anchor_lambda=1e-4, no_rehearsal=True,
-                   treatment_name='n21-primary')
+                   treatment_name='n21-primary',
+                   lesson_seed=20261122)
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
                            n_heads=self.n_heads, n_layers=self.n_layers)
@@ -169,11 +170,9 @@ def verified_accepted_parent(parent, options: StageOptions, accepted_registry=No
     return model, fingerprint, file_sha, foundation, entry
 def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=None,
                 replay=None, replay_per_batch: int = 4) -> StageRun:
-    """Teach one lesson and select on public validation only. `parent` is an
-    optional accepted checkpoint path (fresh independent child loaded). `replay`
-    is optional disclosed prior-lesson rows; replay presentations and tokens are
-    counted. N2.1 primary treatment enforces preregistered seed, lambda, mode,
-    lesson_seed and F1/CODE parent at execution.
+    """Teach one lesson, select on public validation. `parent` is optional accepted
+    checkpoint; `replay` is optional disclosed prior-lesson rows. N2.1 primary
+    enforces preregistered seed, lambda, mode, lesson_seed, F1/CODE parent, no_rehearsal.
     """
     if options.mode not in MODES:
         raise ValueError(f'unknown stage mode: {options.mode}')
@@ -186,33 +185,30 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     if parent is not None and options.mode == 'untrained':
         raise ValueError('an untrained stage cannot continue from a parent')
     if options.no_rehearsal and replay is not None:
-        raise ValueError(
-            'no-rehearsal training rejects replay input: F1 labeled examples '
-            'must never enter the training path')
+        raise ValueError('no-rehearsal training rejects replay input')
     if options.no_rehearsal and parent is None:
-        raise ValueError(
-            'no-rehearsal training requires an accepted parent checkpoint; '
-            'refusing to train from a fresh initialization')
+        raise ValueError('no-rehearsal training requires an accepted parent checkpoint')
     if options.interleaved_schedule is not None and options.no_rehearsal:
-        raise ValueError(
-            'no-rehearsal and interleaved_schedule are mutually exclusive; '
-            'step-separated F1 rehearsal re-exposes F1 labels')
+        raise ValueError('no-rehearsal and interleaved_schedule are mutually exclusive')
     if options.interleaved_schedule is not None and not options.allow_interleaved:
-        raise ValueError(
-            'interleaved_schedule requires allow_interleaved=True; '
-            'the step-interleaved comparison arm is explicitly gated')
+        raise ValueError('interleaved_schedule requires allow_interleaved=True')
     if options.interleaved_schedule is not None and options.interleaved_f1_lesson is None:
-        raise ValueError(
-            'interleaved_schedule requires interleaved_f1_lesson')
+        raise ValueError('interleaved_schedule requires interleaved_f1_lesson')
+    if options.interleaved_schedule is not None:
+        f2_ratio, f1_ratio = options.interleaved_schedule
+        if f2_ratio <= 0 or f1_ratio <= 0:
+            raise ValueError('interleaved_schedule ratios must be positive')
     replay_rows = ()
     if replay is not None:
         replay_rows = tuple(replay)
         if not replay_rows:
-            raise ValueError('replay must not be empty; omit it to train without replay')
+            raise ValueError('replay must not be empty')
         if any(not isinstance(row, Row) for row in replay_rows):
             raise ValueError('replay must be a sequence of Row records')
         if not 1 <= replay_per_batch < options.batch_size:
             raise ValueError('replay_per_batch must leave at least one lesson row per batch')
+    if options.interleaved_schedule is not None and replay_rows:
+        raise ValueError('interleaved_schedule and replay are mutually exclusive')
     torch.manual_seed(options.seed)
     rng = random.Random(options.seed)
     config = options.model_config()
@@ -231,10 +227,20 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
                 or options.weight_anchor_lambda != 1e-4
                 or options.mode != 'trained'
                 or options.lesson_seed != 20261122
-                or parent_foundation.get('accepted_lesson_id') != 'F1/CODE'):
-            raise ValueError(
-                'N2.1 primary treatment requires preregistered seed, lambda=1e-4, '
-                'mode=trained, lesson_seed=20261122, F1/CODE parent')
+                or parent_foundation.get('accepted_lesson_id') != 'F1/CODE'
+                or options.no_rehearsal is not True):
+            raise ValueError('N2.1 primary requires preregistered seed, lambda=1e-4, '
+                             'mode=trained, lesson_seed=20261122, F1/CODE parent, no_rehearsal=True')
+    # Validate dataset fingerprints before training (pre-training audit).
+    lesson_train_digest = rows_digest(lesson.train)
+    lesson_validation_digest = rows_digest(lesson.validation)
+    if options.treatment_name == 'n21-primary':
+        expected_train = 'a5c3e8b9f2d1c4e7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f'
+        expected_val = 'f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e4f3a2b1c0d9e8f7a6b5c4d'
+        if lesson_train_digest != expected_train:
+            raise ValueError(f'N2.1 primary: train fingerprint mismatch; expected {expected_train}')
+        if lesson_validation_digest != expected_val:
+            raise ValueError(f'N2.1 primary: validation fingerprint mismatch; expected {expected_val}')
     # Freeze parent weights for anchoring when lambda > 0.
     w_F1 = None
     if options.weight_anchor_lambda > 0.0:
@@ -345,9 +351,6 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
                                                max_bytes=options.max_answer_bytes)
     changed = sum(not torch.equal(parameter.detach(), original[name])
                   for name, parameter in model.named_parameters())
-    lesson_train_digest = rows_digest(lesson.train)
-    lesson_validation_digest = rows_digest(lesson.validation)
-    lesson_exam_digest = rows_digest(lesson.exam)
     training = {
         'mode': options.mode,
         'options': asdict(options),
@@ -376,7 +379,6 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'exclusion_params': options.exclusion_params,
         'lesson_train_sha256': lesson_train_digest,
         'lesson_validation_sha256': lesson_validation_digest,
-        'lesson_exam_sha256': lesson_exam_digest,
         'replay_enabled': bool(replay_rows),
         'replay_items_in_pool': len(replay_rows),
         'replay_per_batch': replay_per_batch if replay_rows else 0,

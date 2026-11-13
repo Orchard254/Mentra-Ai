@@ -1,0 +1,200 @@
+{
+  "experiment": "E93 staged emergent composition",
+  "status": "pair learning pass; zero-shot recursion fail; few-shot reuse inconclusive overall",
+  "seeds": [
+    {
+      "seed": 20261113,
+      "alphabet_accuracy": 1,
+      "pair_heldout_exact": 1,
+      "zero_shot_2plus2_exact": 0.035,
+      "stage3_transfer_exact": 1,
+      "stage3_scratch_exact": 1,
+      "reverse_orientation_control_exact": 1,
+      "stage1_stage2_unchanged": true,
+      "stage3_validated_adapter_frozen": true
+    },
+    {
+      "seed": 20261114,
+      "alphabet_accuracy": 1,
+      "pair_heldout_exact": 1,
+      "zero_shot_2plus2_exact": 0.005,
+      "stage3_transfer_exact": 1,
+      "stage3_scratch_exact": 1,
+      "reverse_orientation_control_exact": 1,
+      "stage1_stage2_unchanged": true,
+      "stage3_validated_adapter_frozen": true
+    },
+    {
+      "seed": 20261115,
+      "alphabet_accuracy": 1,
+      "pair_heldout_exact": 1,
+      "zero_shot_2plus2_exact": 0.12,
+      "stage3_transfer_exact": 1,
+      "stage3_scratch_exact": 1,
+      "reverse_orientation_control_exact": 1,
+      "stage1_stage2_unchanged": true,
+      "stage3_validated_adapter_frozen": true
+    },
+    {
+      "seed": 20261116,
+      "alphabet_accuracy": 1,
+      "pair_heldout_exact": 1,
+      "zero_shot_2plus2_exact": 0,
+      "stage3_transfer_exact": 1,
+      "stage3_scratch_exact": 1,
+      "reverse_orientation_control_exact": 1,
+      "stage1_stage2_unchanged": true,
+      "stage3_validated_adapter_frozen": true
+    },
+    {
+      "seed": 20261117,
+      "alphabet_accuracy": 1,
+      "pair_heldout_exact": 1,
+      "zero_shot_2plus2_exact": 0.515,
+      "stage3_transfer_exact": 1,
+      "stage3_scratch_exact": 1,
+      "reverse_orientation_control_exact": 1,
+      "stage1_stage2_unchanged": true,
+      "stage3_validated_adapter_frozen": true
+    }
+  ],
+  "protocol": {
+    "alphabet_size": 26,
+    "stage2_pair_train": 460,
+    "stage2_pair_dev": 100,
+    "stage2_pair_test": 116,
+    "stage3_2plus2_train": 72,
+    "stage3_2plus2_test": 200,
+    "stage2_update_steps": 250,
+    "stage3_update_steps": 350,
+    "matched_budget_update_steps": 120,
+    "output_labels_provided": true,
+    "operation_labels_provided": false,
+    "output_length_is_given": true,
+    "pointer_copy_inductive_bias": true
+  },
+  "new_trainable_weights": {
+    "stage2_composer": 2801,
+    "stage3_adapter": 729,
+    "stage3_scratch": 2801
+  },
+  "means": {
+    "pair_heldout_exact": 1,
+    "zero_shot_2plus2_exact": 0.135,
+    "stage3_transfer_exact": 1,
+    "stage3_scratch_exact": 1
+  },
+  "matched_budget": [
+    {
+      "examples": 4,
+      "transfer_by_seed": [
+        0.38,
+        0.15,
+        0.19,
+        0.23,
+        0.25
+      ],
+      "scratch_by_seed": [
+        0.06,
+        0.02,
+        0.11,
+        0.03,
+        0.01
+      ],
+      "transfer_mean": 0.24,
+      "scratch_mean": 0.046
+    },
+    {
+      "examples": 8,
+      "transfer_by_seed": [
+        0.62,
+        0.44,
+        0.2,
+        0.63,
+        0.49
+      ],
+      "scratch_by_seed": [
+        0.62,
+        0.12,
+        0.78,
+        0.14,
+        0.29
+      ],
+      "transfer_mean": 0.476,
+      "scratch_mean": 0.39
+    },
+    {
+      "examples": 16,
+      "transfer_by_seed": [
+        0.99,
+        1,
+        0.79,
+        0.96,
+        1
+      ],
+      "scratch_by_seed": [
+        1,
+        0.92,
+        1,
+        0.9,
+        1
+      ],
+      "transfer_mean": 0.948,
+      "scratch_mean": 0.964
+    },
+    {
+      "examples": 32,
+      "transfer_by_seed": [
+        1,
+        1,
+        0.99,
+        0.94,
+        1
+      ],
+      "scratch_by_seed": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "transfer_mean": 0.986,
+      "scratch_mean": 1
+    },
+    {
+      "examples": 72,
+      "transfer_by_seed": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "scratch_by_seed": [
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "transfer_mean": 1,
+      "scratch_mean": 1
+    }
+  ],
+  "local_focused_tests": "6 passed",
+  "gate": {
+    "frozen_symbol_weights": "pass",
+    "frozen_pair_weights": "pass",
+    "pair_heldout_at_least_95_each_seed": "pass",
+    "zero_shot_recursive_at_least_95_each_seed": "fail",
+    "fewer_new_params_for_stage3": "pass",
+    "more_sample_efficient_than_scratch_for_all_budgets": "fail"
+  },
+  "limitations": [
+    "synthetic supervised input/output observations",
+    "copy pointer and output length provided by architecture",
+    "no novel autonomous operation discovery",
+    "no persistent new neuron per composite",
+    "not official F1 F2 or independent blind evaluation"
+  ]
+}

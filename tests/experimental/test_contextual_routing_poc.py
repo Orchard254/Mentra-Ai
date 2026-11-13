@@ -5,7 +5,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'experiments'))
 from contextual_routing_poc import (  # noqa: E402
-    TRAIN_JOIN, TRAIN_REVERSE, TEST_JOIN, TEST_REVERSE,
+    TRAIN_JOIN, TRAIN_REVERSE, DEV_JOIN, DEV_REVERSE, TEST_JOIN, TEST_REVERSE,
     all_pairs_and_splits, run,
 )
 
@@ -21,6 +21,7 @@ def test_disjoint_pairs_and_instruction_templates():
     assert set(route_dev).isdisjoint(withheld)
     assert set(TRAIN_JOIN).isdisjoint(TEST_JOIN)
     assert set(TRAIN_REVERSE).isdisjoint(TEST_REVERSE)
+    assert set(DEV_JOIN + DEV_REVERSE).isdisjoint(TRAIN_JOIN + TRAIN_REVERSE + TEST_JOIN + TEST_REVERSE)
 
 
 @pytest.mark.parametrize('seed', [20261113, 20261114, 20261115, 20261116, 20261117])

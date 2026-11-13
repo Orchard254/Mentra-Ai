@@ -1,0 +1,108 @@
+{
+  "experiment": "E91-contextual-operation-plan-routing",
+  "status": "partial success; reliability gates failed",
+  "seeds": [
+    {
+      "seed": 20261113,
+      "gru_accuracy": 0.9166666666666666,
+      "bag_of_words_accuracy": 0.8333333333333334,
+      "frozen_weights_unchanged": true,
+      "expert_heldout_scores": {
+        "JOIN": 1,
+        "REVERSE": 1,
+        "SHIFT_FIRST": 1
+      }
+    },
+    {
+      "seed": 20261114,
+      "gru_accuracy": 0.875,
+      "bag_of_words_accuracy": 0.7083333333333334,
+      "frozen_weights_unchanged": true,
+      "expert_heldout_scores": {
+        "JOIN": 1,
+        "REVERSE": 1,
+        "SHIFT_FIRST": 1
+      }
+    },
+    {
+      "seed": 20261115,
+      "gru_accuracy": 0.9583333333333334,
+      "bag_of_words_accuracy": 0.7083333333333334,
+      "frozen_weights_unchanged": true,
+      "expert_heldout_scores": {
+        "JOIN": 1,
+        "REVERSE": 1,
+        "SHIFT_FIRST": 1
+      }
+    },
+    {
+      "seed": 20261116,
+      "gru_accuracy": 0.9166666666666666,
+      "bag_of_words_accuracy": 0.7083333333333334,
+      "frozen_weights_unchanged": true,
+      "expert_heldout_scores": {
+        "JOIN": 1,
+        "REVERSE": 1,
+        "SHIFT_FIRST": 1
+      }
+    },
+    {
+      "seed": 20261117,
+      "gru_accuracy": 0.7083333333333334,
+      "bag_of_words_accuracy": 0.7916666666666666,
+      "frozen_weights_unchanged": true,
+      "expert_heldout_scores": {
+        "JOIN": 1,
+        "REVERSE": 1,
+        "SHIFT_FIRST": 1
+      }
+    }
+  ],
+  "aggregate": {
+    "gru_mean_accuracy": 0.875,
+    "bow_mean_accuracy": 0.75,
+    "tests_evaluated": 3600,
+    "per_class_correct": {
+      "JOIN": 480,
+      "PENDING": 510,
+      "REVERSE": 570,
+      "REVERSE_THEN_SHIFT": 570,
+      "SHIFT_FIRST": 570,
+      "SHIFT_THEN_REVERSE": 450
+    },
+    "per_class_total": 600,
+    "OOD_correct_counts": {
+      "unseen_composition": {
+        "correct": 5,
+        "total": 15
+      },
+      "unseen_negation_join": {
+        "correct": 1,
+        "total": 10
+      },
+      "unseen_negation_reverse": {
+        "correct": 3,
+        "total": 10
+      },
+      "unseen_unknown": {
+        "correct": 8,
+        "total": 15
+      },
+      "unsupported_meaning": {
+        "correct": 18,
+        "total": 20
+      }
+    }
+  },
+  "data_design": {
+    "train_instruction_templates": 80,
+    "dev_instruction_templates": 19,
+    "test_instruction_templates": 24,
+    "heldout_letter_pairs": 30,
+    "test_cases_per_seed": 720,
+    "synthetic_supervised_plan_labels": true,
+    "frozen_experts": true
+  },
+  "local_tests": "8 passed",
+  "hosted_ci": "not independently verified"
+}

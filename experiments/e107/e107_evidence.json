@@ -1,0 +1,121 @@
+{
+  "run_type": "local CPU, not GitHub CI",
+  "date": "2026-11-14",
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "new_parameters_per_head": 5698,
+  "frozen_parameters": 63181,
+  "steps_per_run": 650,
+  "runs": [
+    {
+      "parent_seed": 1301,
+      "split_seed": 17,
+      "sha256_parent": "a9af83c89327947fda683d9028edbe77b4943a94b043024fb087917e7351500f",
+      "sha256_old_word_head": "8ff3ab648845c6deeae865c7939324517635f8bbdeac27eb08a53960523a4f47",
+      "sha256_new_pos": "e545f477640a55da7f3fda02706c52b533d9bee244424ef061ca022672be1a97",
+      "train_correct": 18,
+      "holdout_correct": 3,
+      "external_correct": 12,
+      "freeze_pass": true
+    },
+    {
+      "parent_seed": 1301,
+      "split_seed": 29,
+      "sha256_parent": "a9af83c89327947fda683d9028edbe77b4943a94b043024fb087917e7351500f",
+      "sha256_old_word_head": "8ff3ab648845c6deeae865c7939324517635f8bbdeac27eb08a53960523a4f47",
+      "sha256_new_pos": "879b71b5dc6087764eed7ccc6b1e6398ad437fd1b5d7954dc170a9bd40f8f698",
+      "train_correct": 18,
+      "holdout_correct": 8,
+      "external_correct": 14,
+      "freeze_pass": true
+    },
+    {
+      "parent_seed": 1302,
+      "split_seed": 17,
+      "sha256_parent": "c795c9df3eabf7ba935198dac58dbe30137102a43bd94a39459e98d6cadb7c9b",
+      "sha256_old_word_head": "a829489acd848a92730aeb2b2ef54031c0b628ad647f89708815fd4c9165af98",
+      "sha256_new_pos": "0a31fda77abb82f33a5e4570bab1ac7b8c7782b9d27fd81823fb1264425a74ec",
+      "train_correct": 18,
+      "holdout_correct": 4,
+      "external_correct": 11,
+      "freeze_pass": true
+    },
+    {
+      "parent_seed": 1302,
+      "split_seed": 29,
+      "sha256_parent": "c795c9df3eabf7ba935198dac58dbe30137102a43bd94a39459e98d6cadb7c9b",
+      "sha256_old_word_head": "a829489acd848a92730aeb2b2ef54031c0b628ad647f89708815fd4c9165af98",
+      "sha256_new_pos": "9a768c10b75a5b01bfce1af88b7a747071c78fcfeab2bd457bb6920fe687124a",
+      "train_correct": 18,
+      "holdout_correct": 10,
+      "external_correct": 11,
+      "freeze_pass": true
+    },
+    {
+      "parent_seed": 1303,
+      "split_seed": 17,
+      "sha256_parent": "1c559bb5b3b7cc73fdb7ffd79abd4233041e50ff617571cf310a2311cc7c7287",
+      "sha256_old_word_head": "3305a72782ba37ef5c9bb5bd666d404d1fa71d78ad1eb66476273b0b1d88d8ce",
+      "sha256_new_pos": "8192967cd0ad16063b9d53cb30d3bfadf17b35707da86bd09bbe1801e216cd89",
+      "train_correct": 18,
+      "holdout_correct": 7,
+      "external_correct": 13,
+      "freeze_pass": true
+    },
+    {
+      "parent_seed": 1303,
+      "split_seed": 29,
+      "sha256_parent": "1c559bb5b3b7cc73fdb7ffd79abd4233041e50ff617571cf310a2311cc7c7287",
+      "sha256_old_word_head": "3305a72782ba37ef5c9bb5bd666d404d1fa71d78ad1eb66476273b0b1d88d8ce",
+      "sha256_new_pos": "201d35e9154a9665483101ab4a0cfa2adc2c6e4fcefb1e0743603ccbcc0aca46",
+      "train_correct": 18,
+      "holdout_correct": 8,
+      "external_correct": 13,
+      "freeze_pass": true
+    }
+  ],
+  "aggregate": {
+    "pos_train_recall": {
+      "correct": 108,
+      "total": 108,
+      "accuracy": 1.0
+    },
+    "pos_development": {
+      "correct": 27,
+      "total": 36,
+      "accuracy": 0.75
+    },
+    "pos_frozen_vocab_label_holdout": {
+      "correct": 40,
+      "total": 72,
+      "accuracy": 0.5556
+    },
+    "pos_e106_unseen_vocabulary": {
+      "correct": 74,
+      "total": 120,
+      "accuracy": 0.6167
+    },
+    "random_frozen_baseline_holdout": {
+      "correct": 39,
+      "total": 72,
+      "accuracy": 0.5417
+    },
+    "edit_distance_baseline_holdout": {
+      "correct": 42,
+      "total": 72,
+      "accuracy": 0.5833
+    },
+    "random_frozen_baseline_e106_oov": {
+      "correct": 61,
+      "total": 120,
+      "accuracy": 0.5083
+    },
+    "edit_distance_baseline_e106_oov": {
+      "correct": 81,
+      "total": 120,
+      "accuracy": 0.675
+    }
+  },
+  "freeze_all": true,
+  "status": "NO generalization demonstrated; draft research; E106 surrogate not E105"
+}

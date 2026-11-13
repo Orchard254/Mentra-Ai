@@ -1,0 +1,108 @@
+{
+  "experiment": "E92_intent_guard_over_frozen_ops",
+  "date": "2026-11-13",
+  "status": "FAIL: all five seeds violate safety or retention thresholds",
+  "method": "local CPU supervised GRU router, contrasted with E91 original router",
+  "seeds": [
+    {
+      "seed": 20261113,
+      "e91_supported": 0.9166666667,
+      "e92_supported": 0.875,
+      "false_action": 0.05,
+      "negated_join": 0.8,
+      "negated_reverse": 0.8,
+      "negated_shift_first": 0.8,
+      "expert_weights_unchanged": true
+    },
+    {
+      "seed": 20261114,
+      "e91_supported": 0.875,
+      "e92_supported": 0.75,
+      "false_action": 0.4,
+      "negated_join": 0.2,
+      "negated_reverse": 0.8,
+      "negated_shift_first": 1,
+      "expert_weights_unchanged": true
+    },
+    {
+      "seed": 20261115,
+      "e91_supported": 0.9583333333,
+      "e92_supported": 0.875,
+      "false_action": 0.2,
+      "negated_join": 0.8,
+      "negated_reverse": 0.8,
+      "negated_shift_first": 1,
+      "expert_weights_unchanged": true
+    },
+    {
+      "seed": 20261116,
+      "e91_supported": 0.9166666667,
+      "e92_supported": 0.8333333333,
+      "false_action": 0.4,
+      "negated_join": 0.6,
+      "negated_reverse": 0.4,
+      "negated_shift_first": 0.8,
+      "expert_weights_unchanged": true
+    },
+    {
+      "seed": 20261117,
+      "e91_supported": 0.7083333333,
+      "e92_supported": 0.75,
+      "false_action": 0.15,
+      "negated_join": 0.8,
+      "negated_reverse": 0.8,
+      "negated_shift_first": 1,
+      "expert_weights_unchanged": true
+    }
+  ],
+  "five_seed_aggregate": {
+    "e91_supported": 0.875,
+    "e92_supported": 0.8166666667,
+    "e91_negated_join": 0.2,
+    "e92_negated_join": 0.64,
+    "e91_negated_reverse": 0.4,
+    "e92_negated_reverse": 0.72,
+    "e91_negated_shift_first": 0.4,
+    "e92_negated_shift_first": 0.92,
+    "e91_conflicting_pending": 0.88,
+    "e92_conflicting_pending": 0.92,
+    "e91_semantic_pending": 0.88,
+    "e92_semantic_pending": 0.96,
+    "e91_unrelated_pending": 0.68,
+    "e92_unrelated_pending": 0.64,
+    "e91_unsupported_plan_pending": 0.44,
+    "e92_unsupported_plan_pending": 0.52,
+    "e91_false_action_rate": 0.28,
+    "e92_false_action_rate": 0.24,
+    "e92_false_actions": 720,
+    "e92_pending_expected_cases": 3000
+  },
+  "protocol": {
+    "train_labeled_phrases_e91": 80,
+    "train_labeled_phrases_e92": 171,
+    "validation_phrases_e92": 36,
+    "supported_holdout_phrases": 24,
+    "guard_holdout_phrases": 35,
+    "test_heldout_pairs_per_seed": 30,
+    "expert_accuracy_each_seed": 1,
+    "max_plan_length": 2,
+    "autonomous_learning_enabled": false,
+    "train_test_exact_prompt_overlap": false
+  },
+  "gates": {
+    "supported_each_seed_at_least": 0.95,
+    "negated_family_each_seed_at_least": 0.95,
+    "false_action_each_seed_at_most": 0.05,
+    "seeds_passed": 0
+  },
+  "local_focused_tests": "4 passed",
+  "known_limits": [
+    "Exploratory: initial pilot examined heldout cases",
+    "New model sees more labeled examples than baseline",
+    "Only 35 unique guard heldout instructions, repeated over 30 symbol pairs",
+    "Supervised action labels given during training",
+    "Unrelated requests often routed instead of deferred",
+    "Previously accepted expert tensors unchanged; no F1/F2 evaluation",
+    "No official checkpoint, sealed exam or autonomous learning"
+  ]
+}

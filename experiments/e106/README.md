@@ -21,9 +21,10 @@ Run:
 ```bash
 python -m pytest test_experiment.py -q
 python experiment.py --output results --stage1-steps 300 --stage2-steps 350 --seeds 1301 1302 1303
+python predict.py pencil pncil garden --checkpoints results --seed 1301
 ```
 
-Requires Python 3.10+, PyTorch and pytest. CPU-only; no paid service or external pretrained model. Verify `results/summary.json` and each seed's results. There is no independent sealed exam or full repo CI claim.
+Requires Python 3.10+, PyTorch and pytest. CPU-only; no paid service or external pretrained model. Verify `results/summary.json` and each seed's results. There is no independent sealed exam or full repo CI claim. The inference helper loads saved weights with strict shapes and SHA-256 provenance checks and performs no training. Model confidence is **uncalibrated** and must not be treated as a reliable probability of correctness.
 
 ## Results (3 seeds)
 

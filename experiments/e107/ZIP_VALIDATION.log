@@ -1,0 +1,30 @@
+......                                                                   [100%]
+6 passed in 2.65s
+  },
+  "pos_e106_unseen_vocabulary": {
+    "correct": 74,
+    "total": 120,
+    "accuracy": 0.6167
+  },
+  "random_frozen_baseline_holdout": {
+    "correct": 39,
+    "total": 72,
+    "accuracy": 0.5417
+  },
+  "edit_distance_baseline_holdout": {
+    "correct": 42,
+    "total": 72,
+    "accuracy": 0.5833
+  },
+  "random_frozen_baseline_e106_oov": {
+    "correct": 61,
+    "total": 120,
+    "accuracy": 0.5083
+  },
+  "edit_distance_baseline_e106_oov": {
+    "correct": 81,
+    "total": 120,
+    "accuracy": 0.675
+  },
+  "source_frozen_all_runs": true
+}

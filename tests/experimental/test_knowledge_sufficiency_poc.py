@@ -24,6 +24,8 @@ def test_knowledge_sufficiency_heldout_and_retention(seed):
     assert set(result['class_accuracy']) == set(LABELS)
     for name, accuracy in result['class_accuracy'].items():
         assert accuracy >= .95, (seed, name, accuracy)
+    assert result['example_decisions']['case_1']['expected'] == 'REUSE'
+    assert result['example_decisions']['case_4']['expected'] == 'PENDING'
     for name, example in result['example_decisions'].items():
         assert example['gate_output'] == example['expected'], (seed, name)
 

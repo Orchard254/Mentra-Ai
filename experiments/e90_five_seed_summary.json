@@ -1,0 +1,87 @@
+{
+  "experiment": "E90-frozen-expert-contextual-router",
+  "date": "2026-11-13",
+  "status": "PASS on controlled contextual routing; FAIL on ambiguous/unsupported intent",
+  "protocol": {
+    "expert_training_pairs": 70,
+    "expert_test_pairs": 30,
+    "router_training_pairs": 50,
+    "router_dev_pairs": 10,
+    "router_supervised_examples": 800,
+    "final_test_cases_per_seed": 240,
+    "train_templates_per_operation": 8,
+    "dev_templates_per_operation": 4,
+    "final_templates_per_operation": 4,
+    "freeze_accepted_weights": true,
+    "expert_choice_labels_in_loss": false,
+    "supervised_output_targets": true
+  },
+  "seeds": [
+    {
+      "seed": 20261113,
+      "join_heldout_accuracy": 1,
+      "reverse_heldout_accuracy": 1,
+      "router_heldout_output_accuracy": 1,
+      "router_heldout_expert_selection_accuracy": 1,
+      "heldout_cases": 240,
+      "old_neural_parameter_digests_unchanged": true
+    },
+    {
+      "seed": 20261114,
+      "join_heldout_accuracy": 1,
+      "reverse_heldout_accuracy": 1,
+      "router_heldout_output_accuracy": 1,
+      "router_heldout_expert_selection_accuracy": 1,
+      "heldout_cases": 240,
+      "old_neural_parameter_digests_unchanged": true
+    },
+    {
+      "seed": 20261115,
+      "join_heldout_accuracy": 1,
+      "reverse_heldout_accuracy": 1,
+      "router_heldout_output_accuracy": 1,
+      "router_heldout_expert_selection_accuracy": 1,
+      "heldout_cases": 240,
+      "old_neural_parameter_digests_unchanged": true
+    },
+    {
+      "seed": 20261116,
+      "join_heldout_accuracy": 1,
+      "reverse_heldout_accuracy": 1,
+      "router_heldout_output_accuracy": 1,
+      "router_heldout_expert_selection_accuracy": 1,
+      "heldout_cases": 240,
+      "old_neural_parameter_digests_unchanged": true
+    },
+    {
+      "seed": 20261117,
+      "join_heldout_accuracy": 1,
+      "reverse_heldout_accuracy": 1,
+      "router_heldout_output_accuracy": 1,
+      "router_heldout_expert_selection_accuracy": 1,
+      "heldout_cases": 240,
+      "old_neural_parameter_digests_unchanged": true
+    }
+  ],
+  "aggregate": {
+    "correct_supported_cases": 1200,
+    "total_supported_cases": 1200,
+    "conflicting_instructions_abstained": 4,
+    "conflicting_instructions_tested": 10,
+    "fully_oov_instructions_abstained": 20,
+    "fully_oov_instructions_tested": 20,
+    "posthoc_semantic_instruction_wrong_confident_routes": 3,
+    "posthoc_semantic_instruction_seeds": 3,
+    "focused_local_tests": "7 passed",
+    "full_repo_suite": "not independently run",
+    "github_ci": "not independently verified"
+  },
+  "limitations": [
+    "Trained on synthetic instruction and desired output examples, not genuine language semantics",
+    "OOV tokens collapse to zero and can appear safely uncertain for the wrong reason",
+    "Conflicting phrases were falsely routed 6/10 times",
+    "Semantic instruction read the meaning of am falsely selected REVERSE 3/3 posthoc seeds",
+    "Frozen experts have fixed two-token output; no MAMA or grammar comprehension",
+    "No official F1/CODE-to-F2/COPY training, sealed exams, or autonomous new capacity growth"
+  ]
+}

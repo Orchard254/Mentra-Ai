@@ -36,6 +36,14 @@ TRAIN_REVERSE = (
     "please flip symbols", "turn letters around", "turn symbols around",
     "read letters backwards", "read symbols backwards",
 )
+DEV_JOIN = (
+    "please join symbols", "join letters now", "put letters together now",
+    "make symbols in order now",
+)
+DEV_REVERSE = (
+    "please reverse symbols", "reverse letters now", "flip symbols now",
+    "read symbols backwards now",
+)
 TEST_JOIN = (
     "please combine letters now", "join symbols", "combine symbols now",
     "please put symbols together",
@@ -209,12 +217,13 @@ def run(seed: int = 20261113):
     foundation, join, reverse, before = pretrain_frozen_experts(seed, teach, heldout)
     vocab = vocab_for_train()
     train_data = trials(router_train, TRAIN_JOIN, TRAIN_REVERSE)
-    dev_data = trials(router_dev, TEST_JOIN, TEST_REVERSE)
+    dev_data = trials(router_dev, DEV_JOIN, DEV_REVERSE)
     test_data = trials(heldout, TEST_JOIN, TEST_REVERSE)
     assert not set(router_train) & set(heldout)
     assert not set(teach) & set(heldout)
     assert not set(TRAIN_JOIN) & set(TEST_JOIN)
     assert not set(TRAIN_REVERSE) & set(TEST_REVERSE)
+    assert not set(DEV_JOIN + DEV_REVERSE) & set(TRAIN_JOIN + TRAIN_REVERSE + TEST_JOIN + TEST_REVERSE)
     assert len(train_data) == 800 and len(test_data) == 240
     all_context, all_input, all_out = batch_tensors(train_data, vocab)
 

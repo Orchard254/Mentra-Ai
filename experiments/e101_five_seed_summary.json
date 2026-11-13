@@ -1,0 +1,99 @@
+{
+  "experiment": "E101",
+  "status": "FAIL_100_PERCENT_GRAMMAR_DEVELOPMENT_REQUIREMENT",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "protocol": {
+    "alphabet": "26 identity labels pretrained then frozen",
+    "join": "156 1+1 labeled pairs, 440 heldout pairs; frozen and applied to reconstruct every downstream token",
+    "stage2": "30 ambiguous stems in noun and verb roles; 360 vs 1080 sentence examples with 2–8 tokens; 300 dev, 300 test; 400 optimizer steps maximum",
+    "stage2_graduation_gate": "100% on training and on separately reserved development templates; no seed met criterion",
+    "stage3": "69 noun-only + 82 verb-only + 12 dual-role isolated words (175 labels), 240 steps, zero sentences used during lexical training",
+    "control": "frozen grammar + separately trained word-label head",
+    "intervention": "word encoder allowed updates while word labels are taught; alphabet, JOIN, RNN, grammar classifier unchanged",
+    "test": "heldout sentence templates using listed stems; word categories deliberately consistent with sentence role for the single-category stems; dual-role stems appear as both nouns and verbs",
+    "fusion": "fixed logit weights: 0, 0.2, 0.5, 1.0; not learned or tuned on test",
+    "independent_sealed_test": false
+  },
+  "per_seed": [
+    {
+      "seed": 20261113,
+      "join_pair_accuracy": 1,
+      "dense_train": 1,
+      "dense_dev": 0.89667,
+      "dense_test": 0.73333,
+      "sparse_test": 0.57667,
+      "old_grammar_after_plastic": 0.64333
+    },
+    {
+      "seed": 20261114,
+      "join_pair_accuracy": 1,
+      "dense_train": 1,
+      "dense_dev": 0.84333,
+      "dense_test": 0.76,
+      "sparse_test": 0.73333,
+      "old_grammar_after_plastic": 0.69667
+    },
+    {
+      "seed": 20261115,
+      "join_pair_accuracy": 0.931818,
+      "dense_train": 0.99907,
+      "dense_dev": 0.80333,
+      "dense_test": 0.79667,
+      "sparse_test": 0.75333,
+      "old_grammar_after_plastic": 0.67333,
+      "join_corrupted_words": 54
+    },
+    {
+      "seed": 20261116,
+      "join_pair_accuracy": 1,
+      "dense_train": 0.91574,
+      "dense_dev": 0.81333,
+      "dense_test": 0.71333,
+      "sparse_test": 0.60667,
+      "old_grammar_after_plastic": 0.68333
+    },
+    {
+      "seed": 20261117,
+      "join_pair_accuracy": 1,
+      "dense_train": 1,
+      "dense_dev": 0.77,
+      "dense_test": 0.77,
+      "sparse_test": 0.63,
+      "old_grammar_after_plastic": 0.69667
+    }
+  ],
+  "five_seed_means": {
+    "sparse_360_test": 0.66,
+    "dense_1080_training": 0.982962,
+    "dense_1080_dev": 0.825332,
+    "dense_1080_test": 0.754666,
+    "newly_listed_words_sentence_grammar_only": 0.759084,
+    "old_grammar_after_frozen": 0.754666,
+    "old_grammar_after_word_encoder_updates": 0.678666,
+    "list_only_all": 0.93143,
+    "list_only_single_category": 1,
+    "list_only_dual_role": 0.5,
+    "new_words_frozen_grammar_20pct_label": 0.816686,
+    "new_words_frozen_grammar_50pct_label": 0.882744,
+    "new_words_plastic_grammar_20pct_label": 0.763888,
+    "frozen_new_words_20pct_alpha_dual_role": 0.726667,
+    "frozen_new_words_20pct_alpha_single_category": 0.830993
+  },
+  "limitations": [
+    "No grammar stage passed 100% development, so no graduate model was frozen",
+    "Labels-only classifier reaches 100% for 151 single-category words because sentences align category to role; does not prove general grammar",
+    "12 dual-role words are inherently ambiguous in isolated form",
+    "Plastic arm has more trainable parameters; only shared word encoder receives gradients from isolated word classification",
+    "Frozen alphabet + JOIN architecture has strong ordered-copy bias",
+    "One seed's JOIN remains below reliability threshold and corrupts 54 downstream word reconstructions",
+    "Toy synthetic grammar and operational labels; no blind third-party validation",
+    "Previous official Mentra F1/F2 checkpoints and main remain unmodified",
+    "Executable code and recoverable checkpoints are in the separately provided E101 ZIP archive, not this GitHub report PR"
+  ]
+}

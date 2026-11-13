@@ -1,0 +1,112 @@
+{
+  "study": "E98_unfrozen_continuation_backup",
+  "status": "EXPLORATORY_PARTIAL_SUCCESS_not_graduated",
+  "base": "E96 all_word_tags; reconstructed exact E97 predictions; original backups kept in downloadable research archive",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "train": {
+    "old_labeled_sentence_examples": 480,
+    "new_labeled_sentence_examples": 1530,
+    "development_examples": 300,
+    "unseen_new_template_exam_examples": 300,
+    "previous_E97_decisions": 80,
+    "additional_update_budget": 160,
+    "training_conditions": [
+      "original",
+      "old_only",
+      "new_only",
+      "new_plus_replay"
+    ],
+    "all_21347_weights_unfrozen": true,
+    "alphabet_weights_updated_in_all_continuation_arms": true
+  },
+  "five_seed_means": {
+    "original": {
+      "E97_correct_of_400": 387,
+      "E97_accuracy": 0.9675,
+      "new_exam_accuracy": 0.764,
+      "original_E96_heldout_accuracy": 0.9783333333333333
+    },
+    "old_only": {
+      "E97_correct_of_400": 379,
+      "E97_accuracy": 0.9475,
+      "new_exam_accuracy": 0.8153333333333332,
+      "original_E96_heldout_accuracy": 0.9558333333333333
+    },
+    "new_only": {
+      "E97_correct_of_400": 400,
+      "E97_accuracy": 1,
+      "new_exam_accuracy": 0.8880000000000001,
+      "original_E96_heldout_accuracy": 0.9991666666666668
+    },
+    "new_plus_replay": {
+      "E97_correct_of_400": 400,
+      "E97_accuracy": 1,
+      "new_exam_accuracy": 0.9053333333333333,
+      "original_E96_heldout_accuracy": 0.9975
+    }
+  },
+  "per_seed": [
+    {
+      "seed": 20261113,
+      "new_exam_before": 0.8133333333333334,
+      "new_exam_after": 0.9,
+      "old_heldout_before": 0.9291666666666667,
+      "old_heldout_after": 1
+    },
+    {
+      "seed": 20261114,
+      "new_exam_before": 0.8133333333333334,
+      "new_exam_after": 0.95,
+      "old_heldout_before": 0.9791666666666666,
+      "old_heldout_after": 1
+    },
+    {
+      "seed": 20261115,
+      "new_exam_before": 0.6933333333333334,
+      "new_exam_after": 0.8966666666666666,
+      "old_heldout_before": 0.9916666666666667,
+      "old_heldout_after": 0.9916666666666667
+    },
+    {
+      "seed": 20261116,
+      "new_exam_before": 0.8933333333333333,
+      "new_exam_after": 0.92,
+      "old_heldout_before": 1,
+      "old_heldout_after": 1
+    },
+    {
+      "seed": 20261117,
+      "new_exam_before": 0.6066666666666667,
+      "new_exam_after": 0.86,
+      "old_heldout_before": 0.9916666666666667,
+      "old_heldout_after": 0.9958333333333333
+    }
+  ],
+  "post_training_new_exam_errors": {
+    "total": 142,
+    "noun_mislabeled_verb": 129,
+    "verb_mislabeled_noun": 13,
+    "concentrated_failure_pattern": "my [NOUN] might change today"
+  },
+  "backup_recovery": {
+    "original_model_backups": 5,
+    "full_model_checkpoints_per_arm": 5,
+    "continued_arms": 3,
+    "sha256_hash_verified": true,
+    "git_checkpoint_storage": "not included; complete downloadable research ZIP with all 20 .pt files"
+  },
+  "tests": "5 focused local pytest tests passed",
+  "limitations": [
+    "E97 mistakes were observed when constructing new examples: E97 is not blind",
+    "10 highly templated new test structures, not natural-language capability certification",
+    "model supplied target token index",
+    "not official Mentra checkpoint; original pretrained models were re-created from source",
+    "95% graduation target fails"
+  ]
+}

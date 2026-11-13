@@ -15,7 +15,6 @@ from __future__ import annotations
 import hashlib
 import json
 import random
-from dataclasses import dataclass
 
 import torch
 from torch import nn
@@ -203,7 +202,7 @@ def evaluate_stream(foundation: PrimitiveKnowledge, join: LearnedJoin,
 
 
 def run(seed: int = SEED) -> dict:
-    foundation, join, teaching, join_heldout, foundation_hash, join_hash, old_score = (
+    foundation, join, _teaching, join_heldout, foundation_hash, join_hash, old_score = (
         build_foundation_and_join(seed))
     streams = generate_raw_streams(seed)
     join_reuse = [(pair, pair) for pair in join_heldout]

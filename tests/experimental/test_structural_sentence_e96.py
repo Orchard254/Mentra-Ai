@@ -1,7 +1,7 @@
 """Focused controls for the exploratory E96 sentence decomposition study."""
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'experiments'))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'experiments'))
 import pytest
 import torch
 from structural_sentence_e96 import (STEMS,POS,ROLES,datasets,encode,SentenceModel,

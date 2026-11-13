@@ -1,0 +1,101 @@
+{
+  "name": "E108_novel_labeled_to_familiar_unlabeled",
+  "date": "2026-11-14",
+  "source": "E106 surrogate NOT E105",
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "split_seeds": [
+    17,
+    29
+  ],
+  "metrics": {
+    "teach_recall": {
+      "stage_a": {
+        "correct": 96,
+        "total": 96,
+        "accuracy": 1.0
+      },
+      "stage_b": {
+        "correct": 71,
+        "total": 96,
+        "accuracy": 0.7396
+      }
+    },
+    "novel_exam": {
+      "stage_a": {
+        "correct": 20,
+        "total": 24,
+        "accuracy": 0.8333
+      },
+      "stage_b": {
+        "correct": 10,
+        "total": 24,
+        "accuracy": 0.4167
+      }
+    },
+    "familiar_unlabeled_pool": {
+      "stage_a": {
+        "correct": 71,
+        "total": 144,
+        "accuracy": 0.4931
+      },
+      "stage_b": {
+        "correct": 70,
+        "total": 144,
+        "accuracy": 0.4861
+      }
+    },
+    "familiar_inductive": {
+      "stage_a": {
+        "correct": 43,
+        "total": 72,
+        "accuracy": 0.5972
+      },
+      "stage_b": {
+        "correct": 39,
+        "total": 72,
+        "accuracy": 0.5417
+      }
+    },
+    "random_frozen_source_inductive": {
+      "correct": 47,
+      "total": 72,
+      "accuracy": 0.6528
+    },
+    "edit_distance_inductive": {
+      "correct": 60,
+      "total": 72,
+      "accuracy": 0.8333
+    },
+    "random_frozen_source_novel_exam": {
+      "correct": 18,
+      "total": 24,
+      "accuracy": 0.75
+    },
+    "edit_distance_novel_exam": {
+      "correct": 18,
+      "total": 24,
+      "accuracy": 0.75
+    }
+  },
+  "all_old_frozen": true,
+  "novel_train_labeled_per_run": 16,
+  "familiar_unlabeled_train_per_run": 24,
+  "familiar_inductive_test_per_run": 12,
+  "novel_exam_per_run": 4,
+  "max_new_labelled_words_used": 20,
+  "stage_b_training_gold_labels_count": 0,
+  "limitations": [
+    "Stage B pseudolabels originate from Stage A; apparent changes cannot establish noun/verb semantics without trusted external test labels",
+    "Some words can be nouns or verbs; only isolated conventionally selected roles tested",
+    "The same words recur across six seeds/splits; aggregated counts are repeated measurements, not independent vocabulary items",
+    "E106 is a surrogate unrelated to missing E105 checkpoints or official student lineage",
+    "Novel training words were previously part of E106 OOV exam; E106 historical test is not sealed here",
+    "No independently protected sealed test or full-repository CI in this local experiment"
+  ]
+}

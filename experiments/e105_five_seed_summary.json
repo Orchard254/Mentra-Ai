@@ -1,0 +1,46 @@
+{
+  "experiment": "E105_unlabeled_word_identity",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "input": "163 word spellings only; no noun/verb labels, definitions, or sentences",
+  "self_supervision": "internally generated identity index and original spelling",
+  "source_weights_frozen": true,
+  "word_model_frozen_after_training": true,
+  "new_trainable_parameters": 45467,
+  "source_join_errors_by_seed": {
+    "20261113": 0,
+    "20261114": 0,
+    "20261115": 35,
+    "20261116": 0,
+    "20261117": 0
+  },
+  "evaluation_correct_of_815": {
+    "clean_only": {
+      "clean": 815,
+      "missing": 531,
+      "wrong": 788,
+      "reversed_input": 61
+    },
+    "self_denoise": {
+      "clean": 815,
+      "missing": 803,
+      "wrong": 809,
+      "reversed_input": 61
+    }
+  },
+  "focused_local_tests": "10 passed, including re-run after extracting archive",
+  "reproducible_full_source_and_checkpoints": "Available in downloadable experiment archive",
+  "conclusion": "Preserved foundation and new unlabeled lexical identity memory; grammar and word meaning not learned",
+  "limits": [
+    "Word identity indices and original word spellings provide self-supervised training targets, not fully label-free optimization",
+    "Clean-word test reuses training vocabulary",
+    "Denoising probes are new examples within trained corruption families, not novel words",
+    "163 memory nodes were allocated by code, not grown autonomously",
+    "Prior JOIN seed 20261115 still has 35/163 word transcription errors"
+  ]
+}

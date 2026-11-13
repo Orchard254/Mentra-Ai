@@ -1,0 +1,70 @@
+{
+  "experiment": "E109",
+  "scope": "independent research on E106 frozen surrogate and frozen E108 POS; E105 missing",
+  "date": "2026-11-14",
+  "model_seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "data_seeds": [
+    81109,
+    81110,
+    81111
+  ],
+  "steps_each": 325,
+  "train_pairs_each": 560,
+  "preexisting_parameters_frozen": 68879,
+  "new_head_trainable_parameters": 2736,
+  "model_head_saved_bytes": 15925,
+  "cmudict_version": "1.1.3",
+  "torch": "2.10.0+cpu",
+  "metrics": {
+    "train": {
+      "correct": 1680,
+      "total": 1680,
+      "accuracy": 1.0
+    },
+    "development": {
+      "correct": 270,
+      "total": 270,
+      "accuracy": 1.0
+    },
+    "heldout_real": {
+      "correct": 403,
+      "total": 405,
+      "accuracy": 0.995062
+    },
+    "heldout_nonce": {
+      "correct": 393,
+      "total": 405,
+      "accuracy": 0.97037
+    }
+  },
+  "controls": {
+    "random_frozen_char_embedding_matched_training": {
+      "heldout_real": {
+        "correct": 397,
+        "total": 405,
+        "accuracy": 0.980247
+      },
+      "heldout_nonce": {
+        "correct": 361,
+        "total": 405,
+        "accuracy": 0.891358
+      }
+    },
+    "untrained_head_real": {
+      "correct": 1,
+      "total": 405
+    },
+    "python_symbolic_reverse": {
+      "heldout_real_correct": 405,
+      "heldout_nonce_correct": 405
+    }
+  },
+  "old_predictions_exact_all_runs": true,
+  "old_models_hash_identical_all_runs": true,
+  "focused_tests": "8 passed locally",
+  "recommendation": "research-only, hold all earlier weights frozen; no merge or Academy promotion"
+}

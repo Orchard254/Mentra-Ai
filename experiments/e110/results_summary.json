@@ -1,0 +1,164 @@
+{
+  "experiment": "E110_INPUT_INSTRUCTION_OUTPUT_ROUTER",
+  "scope": "E106 surrogate, E108 Stage-A POS, E109 reversal frozen, not E105 or accepted Academy",
+  "run_seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "word_data_seeds": [
+    91010,
+    91011,
+    91012
+  ],
+  "train_commands": 8,
+  "heldout_commands_composition_per_task": 4,
+  "heldout_semantic_synonyms_per_task": 3,
+  "steps_per_seed": 350,
+  "batch_size": 80,
+  "new_parameters_per_seed": 5090,
+  "frozen_parameters_per_seed": 71615,
+  "dataset_sizes_per_seed": {
+    "train": 270,
+    "dev": 54,
+    "heldout_real": 135,
+    "heldout_nonce": 108
+  },
+  "old_weights_and_outputs_unchanged": true,
+  "aggregates": {
+    "trained_command_new_real_words": {
+      "correct": 6464,
+      "total": 6480,
+      "accuracy": 0.997531,
+      "per_seed_correct": [
+        2152,
+        2160,
+        2152
+      ],
+      "per_seed_total": [
+        2160,
+        2160,
+        2160
+      ]
+    },
+    "trained_command_new_nonce": {
+      "correct": 5120,
+      "total": 5184,
+      "accuracy": 0.987654,
+      "per_seed_correct": [
+        1712,
+        1712,
+        1696
+      ],
+      "per_seed_total": [
+        1728,
+        1728,
+        1728
+      ]
+    },
+    "compositional_command_new_real": {
+      "correct": 3232,
+      "total": 3240,
+      "accuracy": 0.997531,
+      "per_seed_correct": [
+        1076,
+        1080,
+        1076
+      ],
+      "per_seed_total": [
+        1080,
+        1080,
+        1080
+      ]
+    },
+    "unseen_synonyms_new_real": {
+      "correct": 1483,
+      "total": 2430,
+      "accuracy": 0.610288,
+      "per_seed_correct": [
+        404,
+        540,
+        539
+      ],
+      "per_seed_total": [
+        810,
+        810,
+        810
+      ]
+    },
+    "negated_commands_new_real": {
+      "correct": 807,
+      "total": 1620,
+      "accuracy": 0.498148,
+      "per_seed_correct": [
+        269,
+        269,
+        269
+      ],
+      "per_seed_total": [
+        540,
+        540,
+        540
+      ]
+    }
+  },
+  "baseline_per_seed": [
+    {
+      "constant_COPY_on_balanced_tasks": 0.5,
+      "constant_REVERSE_on_balanced_tasks": 0.496296,
+      "oracle_instruction_router_with_frozen_E109": 0.996296,
+      "direct_python_copy_or_reverse": 1.0,
+      "pretrained_reverse_correct_on_forward_inputs": 134
+    },
+    {
+      "constant_COPY_on_balanced_tasks": 0.5,
+      "constant_REVERSE_on_balanced_tasks": 0.5,
+      "oracle_instruction_router_with_frozen_E109": 1.0,
+      "direct_python_copy_or_reverse": 1.0,
+      "pretrained_reverse_correct_on_forward_inputs": 135
+    },
+    {
+      "constant_COPY_on_balanced_tasks": 0.5,
+      "constant_REVERSE_on_balanced_tasks": 0.496296,
+      "oracle_instruction_router_with_frozen_E109": 0.996296,
+      "direct_python_copy_or_reverse": 1.0,
+      "pretrained_reverse_correct_on_forward_inputs": 134
+    }
+  ],
+  "example_inputs_outputs": {
+    "prompt": [
+      [
+        "COPY",
+        "pencil"
+      ],
+      [
+        "REVERSE",
+        "pencil"
+      ],
+      [
+        "KEEP SAME",
+        "garden"
+      ],
+      [
+        "READ BACKWARDS",
+        "garden"
+      ]
+    ],
+    "model_outputs": [
+      "pencil",
+      "licnep",
+      "garden",
+      "nedrag"
+    ]
+  },
+  "limitations": [
+    "Surrogate research weights; NOT E105 or official Academy continuing learner",
+    "Architecture directly supplies COPY and learned E109 REVERSE paths; only router is trained",
+    "Commands and input word are separately delimited fields, not parsed from arbitrary text",
+    "Training uses correct output strings, not explicit mode labels",
+    "Unseen word tests exclude all E109 real/nonce sets but lengths 4-12 overlap",
+    "Unseen paraphrase/negation trials are diagnostic, not guaranteed semantic transfer",
+    "Synthetic words and instructions, no audio/visual/grounded meaning",
+    "No independently held sealed examination and no claim of general-purpose NLP"
+  ]
+}

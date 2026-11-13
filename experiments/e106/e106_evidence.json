@@ -19,7 +19,7 @@
     "cpu_threads": 1
   },
   "script_sha256": "659c96d6a2ad654f7457cd5eb294c73113b9e02c41ad09396c764317a92f16cd",
-  "tests": "3 passed locally in 2.43s",
+  "tests": "4 passed locally in 3.72s (including frozen checkpoint inference)",
   "seed_results": [
     {
       "seed": 1301,

@@ -232,7 +232,8 @@ def run(seed: int = SEED) -> dict:
                  for label, group in cases_by_label.items()}
     feature_examples = {}
     selected = [
-        next(c for c in testing if c.operation == 'JOIN'),
+        next(c for c in testing if c.operation == 'JOIN'
+             and c.known_components and c.join_confidence > 0.9),
         next(c for c in testing if c.operation != 'JOIN' and c.corroborated_examples == 0),
         next(c for c in testing if c.operation != 'JOIN'
              and c.corroborated_examples == 5 and c.agreement == 1.0),

@@ -1,0 +1,98 @@
+{
+  "experiment": "E102",
+  "status": "RESEARCH_ONLY_TRANSFER_NOT_PROVED",
+  "source": "E101 saved E94 alphabet+JOIN checkpoints",
+  "all_old_weight_hashes_unchanged": true,
+  "seed_count": 5,
+  "protocol": {
+    "source_frozen": true,
+    "joined_input_preprocessing": true,
+    "known_train_words": 114,
+    "fully_unseen_words": 37,
+    "train_relation_labels": 1400,
+    "validation_relation_labels": 300,
+    "withheld_seen_pair_relations": 500,
+    "withheld_unseen_word_relations": 500,
+    "steps": 350,
+    "word_only_labels_for_direct_control": 114,
+    "category_orientation": "five teacher-labeled nouns + five teacher-labeled verbs",
+    "saved_grammar": "E101 non-graduated frozen",
+    "full_test_code_and_checkpoint_copies": "separate conversation ZIP"
+  },
+  "five_seed_means": {
+    "new_pairings_seen_words": 0.998,
+    "new_pairings_both_unseen_words": 0.514,
+    "known_word_category_relational": 1,
+    "known_word_category_direct": 1,
+    "unseen_word_category_relational": 0.57838,
+    "unseen_word_category_direct": 0.61621,
+    "old_frozen_sentence_grammar": 0.76351,
+    "grammar_plus_comparison_prior": 0.93088,
+    "grammar_plus_direct_label_prior": 0.9793
+  },
+  "rows": [
+    {
+      "seed": 20261113,
+      "seen_pair": 0.99999994,
+      "unseen_pair": 0.502,
+      "unseen_word": 0.48649,
+      "direct_unseen_word": 0.59459,
+      "grammar": 0.7614,
+      "grammar_plus_compare": 0.93333,
+      "grammar_plus_direct": 0.99649,
+      "join_word_errors": 0
+    },
+    {
+      "seed": 20261114,
+      "seen_pair": 1,
+      "unseen_pair": 0.536,
+      "unseen_word": 0.64865,
+      "direct_unseen_word": 0.59459,
+      "grammar": 0.79123,
+      "grammar_plus_compare": 0.81754,
+      "grammar_plus_direct": 0.98596,
+      "join_word_errors": 0
+    },
+    {
+      "seed": 20261115,
+      "seen_pair": 1,
+      "unseen_pair": 0.476,
+      "unseen_word": 0.54054,
+      "direct_unseen_word": 0.7027,
+      "grammar": 0.77544,
+      "grammar_plus_compare": 0.99649,
+      "grammar_plus_direct": 0.99825,
+      "join_word_errors": 40
+    },
+    {
+      "seed": 20261116,
+      "seen_pair": 0.99,
+      "unseen_pair": 0.53,
+      "unseen_word": 0.62162,
+      "direct_unseen_word": 0.59459,
+      "grammar": 0.71579,
+      "grammar_plus_compare": 0.99825,
+      "grammar_plus_direct": 1,
+      "join_word_errors": 0
+    },
+    {
+      "seed": 20261117,
+      "seen_pair": 1,
+      "unseen_pair": 0.526,
+      "unseen_word": 0.59459,
+      "direct_unseen_word": 0.59459,
+      "grammar": 0.77368,
+      "grammar_plus_compare": 0.90877,
+      "grammar_plus_direct": 0.91579,
+      "join_word_errors": 0
+    }
+  ],
+  "notes": [
+    "Comparison receives more labeled examples than direct: 1,400 pair relation labels vs 114 word-category labels.",
+    "The 37 unseen words cannot generally be classified semantically from frozen alphabet and JOIN alone.",
+    "Seed 20261115 inherited an imperfect JOIN transducer.",
+    "Taught single-role word sentence exams are label-consistent by construction; not contextual ambiguity tests.",
+    "No approved mainline Mentra skill was changed or graduated.",
+    "Seven focused tests passed locally and in extracted ZIP; full GitHub CI unverified."
+  ]
+}

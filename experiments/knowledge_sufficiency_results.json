@@ -1,0 +1,96 @@
+{
+  "experiment": "bounded-knowledge-sufficiency-poc",
+  "status": "synthetic, non-sealed, exploratory",
+  "runtime": "local CPU, PyTorch; no official F1/F2 artifact accessed",
+  "protocol": {
+    "alphabet": "ABCDMNOPRW",
+    "identity_optimizer_steps": 200,
+    "join_optimizer_steps": 500,
+    "gate_optimizer_steps": 350,
+    "join_training_pairs": 70,
+    "join_withheld_pairs": 30,
+    "gate_development_pairs": 15,
+    "gate_test_pairs": 15,
+    "gate_test_cases_per_seed": 360,
+    "gate_features": [
+      "known_operation",
+      "known_components",
+      "join_confidence",
+      "corroborated_examples",
+      "independent_sources",
+      "agreement"
+    ]
+  },
+  "first_attempt": {
+    "status": "FAILED",
+    "seed": 20261113,
+    "heldout_accuracy": 0.5909090909090909,
+    "baseline_accuracy": 0.2727272727272727,
+    "cause": "spurious pair_seen feature, train/test novelty distribution shift"
+  },
+  "corrected_results": [
+    {
+      "seed": 20261113,
+      "gate_heldout_accuracy": 1,
+      "novelty_only_baseline": 0.25,
+      "reuse_accuracy": 1,
+      "pending_accuracy": 1,
+      "learn_accuracy": 1,
+      "old_foundation_sha_unchanged": true,
+      "join_sha_unchanged": true,
+      "join_heldout_accuracy": 1
+    },
+    {
+      "seed": 20261114,
+      "gate_heldout_accuracy": 1,
+      "novelty_only_baseline": 0.25,
+      "reuse_accuracy": 1,
+      "pending_accuracy": 1,
+      "learn_accuracy": 1,
+      "old_foundation_sha_unchanged": true,
+      "join_sha_unchanged": true,
+      "join_heldout_accuracy": 1
+    },
+    {
+      "seed": 20261115,
+      "gate_heldout_accuracy": 1,
+      "novelty_only_baseline": 0.25,
+      "reuse_accuracy": 1,
+      "pending_accuracy": 1,
+      "learn_accuracy": 1,
+      "old_foundation_sha_unchanged": true,
+      "join_sha_unchanged": true,
+      "join_heldout_accuracy": 1
+    },
+    {
+      "seed": 20261116,
+      "gate_heldout_accuracy": 1,
+      "novelty_only_baseline": 0.25,
+      "reuse_accuracy": 1,
+      "pending_accuracy": 1,
+      "learn_accuracy": 1,
+      "old_foundation_sha_unchanged": true,
+      "join_sha_unchanged": true,
+      "join_heldout_accuracy": 1
+    },
+    {
+      "seed": 20261117,
+      "gate_heldout_accuracy": 1,
+      "novelty_only_baseline": 0.25,
+      "reuse_accuracy": 1,
+      "pending_accuracy": 1,
+      "learn_accuracy": 1,
+      "old_foundation_sha_unchanged": true,
+      "join_sha_unchanged": true,
+      "join_heldout_accuracy": 1
+    }
+  ],
+  "local_focused_pytest": "4 passed",
+  "caveats": [
+    "Teacher labels and evidence inputs synthetic; classifier imitates policy",
+    "No new operation training or self-directed learning",
+    "No real forgetting resolved",
+    "Not a preregistered blind study; corrected after initial failure",
+    "Full repository suite and CI not independently verified"
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "experiment": "E95_contextual_noun_verb_staged_learning",
+  "status": "FAIL: no seed met 95% new-word+new-frame acceptance gate",
+  "stage1_frozen_identified_letters": 26,
+  "stage2_frozen_join_heldout_accuracy": 1,
+  "stage2_join_checkpoint_sha256": "950af89645c35fc83eeb9f022aea7cc5a1b48e795d595017dc61a65160181ee6",
+  "stage1_foundation_sha256": "6effcac4d386b1d8e0d9d49d8b83148b8538f8039e311a64774221ce568e0056",
+  "reconstructed_words": 132,
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "metrics": {
+    "frozen_learned_context": [
+      0.59375,
+      0.65625,
+      0.59375,
+      0.5625,
+      0.5625
+    ],
+    "random_frozen_context": [
+      0.703125,
+      0.578125,
+      0.71875,
+      0.796875,
+      0.578125
+    ],
+    "trainable_scratch_context": [
+      0.71875,
+      0.609375,
+      0.734375,
+      1,
+      0.578125
+    ],
+    "frozen_learned_target_only": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ]
+  },
+  "means": {
+    "frozen_learned_context": 0.59375,
+    "random_frozen_context": 0.675,
+    "trainable_scratch_context": 0.728125,
+    "frozen_learned_target_only": 0.5,
+    "frozen_known_frame_new_word": 0.7875,
+    "frozen_new_frame_known_word": 0.5971153846153847,
+    "frozen_nonce_new_frame": 0.596875
+  },
+  "dataset": {
+    "train_cases_per_seed": 624,
+    "dev_cases_per_seed": 64,
+    "final_newword_newframe_cases_per_seed": 64,
+    "train_stems": 26,
+    "dev_stems": 8,
+    "test_stems": 8,
+    "noun_frames_train": 12,
+    "verb_frames_train": 12,
+    "noun_frames_test": 4,
+    "verb_frames_test": 4
+  },
+  "trainable_parameters": {
+    "frozen_context": 19826,
+    "random_frozen_context": 19826,
+    "scratch_context": 20242,
+    "frozen_target_only": 3314
+  },
+  "gates": {
+    "old_params_unchanged": true,
+    "context_beats_target_only_each_seed": true,
+    "at_least_95_percent_every_seed": false,
+    "frozen_improves_over_scratch_each_seed": false,
+    "stage3_promoted": false
+  },
+  "focused_local_tests": "6 passed",
+  "source": "See downloadable Experiment #95 ZIP in ChatGPT session; this draft currently archives research only, not executable source",
+  "warning": "Exploratory synthetic labeled examples; E94 frozen JOIN merely reconstructs spelling, no claim of language understanding."
+}

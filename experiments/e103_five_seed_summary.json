@@ -1,0 +1,129 @@
+{
+  "experiment": "E103",
+  "status": "PARTIAL; 100% taught-word recall but not contextual mastery",
+  "seeds": [
+    20261113,
+    20261114,
+    20261115,
+    20261116,
+    20261117
+  ],
+  "data": {
+    "noun_only_labels": 69,
+    "verb_only_labels": 82,
+    "taught_words_total": 151,
+    "sentence_train_per_seed": 720,
+    "validation_per_seed": 300,
+    "heldout_known_label_unseen_sentence_per_seed": 515,
+    "heldout_ambiguous_per_seed": 60,
+    "heldout_opposite_role_per_seed": 16
+  },
+  "five_seed_total": {
+    "frozen_word_labels": {
+      "new_sentences": {
+        "correct": 2515,
+        "total": 2575
+      },
+      "original_list_retention": {
+        "correct": 755,
+        "total": 755
+      },
+      "ambiguous": {
+        "correct": 152,
+        "total": 300
+      },
+      "opposite_role": {
+        "correct": 1,
+        "total": 80
+      }
+    },
+    "frozen_random": {
+      "new_sentences": {
+        "correct": 1660,
+        "total": 2575
+      },
+      "original_list_retention": {
+        "correct": 374,
+        "total": 755
+      },
+      "ambiguous": {
+        "correct": 197,
+        "total": 300
+      },
+      "opposite_role": {
+        "correct": 60,
+        "total": 80
+      }
+    },
+    "frozen_shuffled": {
+      "new_sentences": {
+        "correct": 1838,
+        "total": 2575
+      },
+      "original_list_retention": {
+        "correct": 393,
+        "total": 755
+      },
+      "ambiguous": {
+        "correct": 214,
+        "total": 300
+      },
+      "opposite_role": {
+        "correct": 52,
+        "total": 80
+      }
+    },
+    "plastic_word_labels": {
+      "new_sentences": {
+        "correct": 2019,
+        "total": 2575
+      },
+      "original_list_retention": {
+        "correct": 641,
+        "total": 755
+      },
+      "ambiguous": {
+        "correct": 181,
+        "total": 300
+      },
+      "opposite_role": {
+        "correct": 34,
+        "total": 80
+      }
+    },
+    "simple_frozen_word_lookup": {
+      "new_sentences": {
+        "correct": 2575,
+        "total": 2575
+      },
+      "opposite_role": {
+        "correct": 0,
+        "total": 80
+      }
+    }
+  },
+  "run_heldout_frozen_label_accuracy": [
+    0.99612,
+    1,
+    1,
+    1,
+    0.88738
+  ],
+  "checkpoint_integrity": {
+    "original_alphabet_and_JOIN_weights_unchanged": true,
+    "frozen_word_stage_unchanged": true,
+    "poor_JOIN_seed_reconstruction_errors": {
+      "20261115": 46
+    }
+  },
+  "caveats": [
+    "single-category learned label is not the same as role in every sentence",
+    "test words were all explicitly taught in stage1",
+    "100 percent stage1 is training recall, not independent graduation",
+    "synthetic sentence templates",
+    "source and models provided in downloadable experiment archive; PR report is not a full runnable commit"
+  ],
+  "focused_local_tests": "11 passed",
+  "full_repo_CI": "not independently verified",
+  "merge_authorized": false
+}

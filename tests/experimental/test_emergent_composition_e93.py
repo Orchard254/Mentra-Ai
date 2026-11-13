@@ -2,7 +2,7 @@
 from __future__ import annotations
 import sys
 from pathlib import Path
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parents[2] / 'experiments'))
 import torch
 from emergent_composition_e93 import (ABC,PAD,make_case,make_pairs,make_quads,
                                       learn_symbols,digest,run,run_reverse_control,

@@ -1,0 +1,8 @@
+Independent archive extraction check (2026-11-14)
+Source: mentra_e109_frozen_reverse_learning.zip
+33 source/weight/result files in SHA256_MANIFEST.txt verified byte for byte after fresh extraction.
+Command: cd mentra_e109 && python -m pytest test_e109_reverse_recovery.py -q
+Output: 8 passed in 4.53s
+Command: python e109_reverse_recovery.py --seed 1301 --steps 325 --output-dir /mnt/data/mentra_e109_verify_rerun
+Output (first-seed exact reproduction): train 1.0, development 1.0, heldout_real 1.0, heldout_nonce 0.97037
+Updated test paths validated locally after this initial extraction check. No official repository CI executed.

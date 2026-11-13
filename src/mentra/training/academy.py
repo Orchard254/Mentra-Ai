@@ -1,44 +1,16 @@
 """Bounded Academy stage training with declared control modes and lineage.
-One stage is one lesson. This module teaches a lesson to the native student,
-selects the checkpoint on the **public validation** split, and records enough
-evidence for a reviewer to judge the run without trusting the log:
-* the optimizer actually moved the weights, and by how much;
-* the loss really fell;
-* the checkpoint that would be proposed was chosen on validation only, never
-  on an examination;
-* the parent and child weights are fingerprinted, so a later lesson can
-  continue from the accepted child and a reviewer can prove the lineage.
-Three declared control modes exist because a harness that cannot report a
-failed run cannot be trusted to report a successful one:
-``trained``
-    Ordinary supervised training on the verified teaching answers.
-``untrained``
-    No optimizer step at all; the freshly initialized student is scored.
-``no_update``
-    Gradients are computed but the optimizer step is never applied, so the
-    weights cannot change and the count of applied optimizer steps stays zero.
-``shuffled_labels``
-    The taught answers are permuted, so the student can memorise wrong answers
-    and still fail the withheld examination.
-The examination split is never read here. Only the caller opens it, once,
-after training has finished.
-Parent continuation is restricted to **explicitly accepted** checkpoints: the
-parent is a **checkpoint path**, loaded fresh from verified trusted weights -
-never an in-memory model object - and it must be listed in the accepted
-checkpoint registry (``research/f1-acceptance/acceptance-manifest.json``) with
-the file digest recorded there, record ``officially_accepted: true``, carry a
-declared ``final_weights_sha256`` matching both the recomputed weight
-fingerprint and the registry entry, and present an equal recorded config.
-A bare development candidate, an off-digest file or a mismatched fingerprint
-fails before any optimizer step, leaving the parent checkpoint byte-for-byte
-untouched.
-Replay of prior-lesson verified rows is optional and **disclosed**: the
-``replay`` argument carries the prior rows and ``replay_per_batch`` fixes how
-many share every optimizer batch (the F2 contract uses 4 of 32, i.e. 12.5%).
-Replay presentations and replay answer tokens are counted exactly in the
-training record. Replay never touches validation or examination scoring and
-never weakens the parent checks; with no ``replay`` the sampling path is
-byte-for-byte the pre-replay path.
+One stage is one lesson. Teaches a lesson to the native student,
+selects the checkpoint on the public validation split, and records
+evidence for review: optimizer moved weights, loss fell, checkpoint
+chosen on validation only (never examination), parent/child weights
+fingerprinted for lineage proof.
+
+Control modes: trained, untrained, no_update, shuffled_labels.
+Parent continuation requires an explicitly accepted checkpoint;
+a bare candidate or off-digest file fails before any optimizer step.
+
+Replay of prior-lesson rows is optional and disclosed; never touches
+validation or examination scoring.
 """
 from __future__ import annotations
 import json
@@ -72,21 +44,33 @@ class StageOptions:
     d_model: int = 64
     n_heads: int = 4
     n_layers: int = 2
-    # Decoding budget for validation scoring, including the terminating
-    # newline. ``None`` budgets the longest expected validation answer plus
-    # its newline (lesson-aware); an explicit budget smaller than that fails
-    # closed inside score_operations. Copying 6 symbols + newline needs 7.
+    # Decoding budget for validation scoring; None budgets the longest
+    # expected answer plus newline. Copying 6 symbols needs 7 bytes.
     max_answer_bytes: int | None = None
-    # Weight-anchoring regularization coefficient. When > 0 and a parent is
-    # provided, the loss becomes task_loss + lambda * ||w - w_F1||^2, where
-    # w_F1 are the accepted parent weights frozen at the start of training.
-    # Zero (default) means no anchoring - ordinary supervised training.
+    # Weight-anchoring coefficient. loss = task_loss + lambda * ||w - w_F1||^2.
+    # Zero means no anchoring. Requires an accepted parent when > 0.
     weight_anchor_lambda: float = 0.0
-    # No-rehearsal treatment flag. When True, training presents zero F1/CODE
-    # labeled rows, rejects any replay input, and requires an accepted parent
-    # checkpoint. This is the N2.1 primary treatment configuration; it fails
-    # closed before any optimizer update if an F1 example would enter a batch.
+    # No-rehearsal treatment flag: zero F1 rows, rejects replay, requires parent.
     no_rehearsal: bool = False
+    lesson_seed: int | None = None
+    data_source: str | None = None
+    exclusion_params: str | None = None
+    # Interleaved F1/F2 rehearsal (comparison baseline, explicitly gated).
+    interleaved_schedule: tuple[int, int] | None = None
+    interleaved_f1_lesson: tuple[Row, ...] | None = None
+    allow_interleaved: bool = False
+    @classmethod
+    def n21_treatment(cls, seed: int) -> 'StageOptions':
+        """Strictly validated N2.1 primary treatment: no_rehearsal=True,
+        weight_anchor_lambda=1e-4, parent required. Seed must be preregistered.
+        """
+        if seed not in (20261141, 20261142, 20261143):
+            raise ValueError(
+                f'N2.1 seed {seed} not in preregistered seeds '
+                '(20261141, 20261142, 20261143)')
+        return cls(seed=seed, max_steps=1200, batch_size=32,
+                   learning_rate=1e-3, check_interval=50,
+                   weight_anchor_lambda=1e-4, no_rehearsal=True)
     def model_config(self) -> ModelConfig:
         return ModelConfig(context_size=self.context_size, d_model=self.d_model,
                            n_heads=self.n_heads, n_layers=self.n_layers)
@@ -244,6 +228,13 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         raise ValueError(
             'no-rehearsal training requires an accepted parent checkpoint; '
             'refusing to train from a fresh initialization')
+    if options.interleaved_schedule is not None and not options.allow_interleaved:
+        raise ValueError(
+            'interleaved_schedule requires allow_interleaved=True; '
+            'the step-interleaved comparison arm is explicitly gated')
+    if options.interleaved_schedule is not None and options.interleaved_f1_lesson is None:
+        raise ValueError(
+            'interleaved_schedule requires interleaved_f1_lesson')
     replay_rows = ()
     if replay is not None:
         replay_rows = tuple(replay)
@@ -295,7 +286,13 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
     for step in range(1, options.max_steps + 1):
         if options.mode == 'untrained':
             break
-        if replay_rows:
+        if options.interleaved_schedule is not None:
+            f2_ratio, f1_ratio = options.interleaved_schedule
+            cycle = f2_ratio + f1_ratio
+            use_f1 = (step - 1) % cycle >= f2_ratio
+            source = options.interleaved_f1_lesson if use_f1 else taught
+            batch = [source[rng.randrange(len(source))] for _ in range(options.batch_size)]
+        elif replay_rows:
             f2_count = options.batch_size - replay_per_batch
             replay_batch = [replay_rows[rng.randrange(len(replay_rows))]
                             for _ in range(replay_per_batch)]
@@ -385,6 +382,9 @@ def train_stage(lesson, options: StageOptions, parent=None, accepted_registry=No
         'anchor_penalty_applied': w_F1 is not None,
         'anchor_penalty_sum': anchor_penalty_sum,
         'no_rehearsal': options.no_rehearsal,
+        'lesson_seed': options.lesson_seed,
+        'data_source': options.data_source,
+        'exclusion_params': options.exclusion_params,
         'replay_enabled': bool(replay_rows),
         'replay_items_in_pool': len(replay_rows),
         'replay_per_batch': replay_per_batch if replay_rows else 0,

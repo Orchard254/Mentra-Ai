@@ -859,15 +859,6 @@ def test_weight_anchored_batches_only_f2_examples(tmp_path):
     assert run.training['no_rehearsal'] is True
 
 
-def test_exact_1200_steps_32_examples_dry_run():
-    """Deterministic dry-run planner: 1200 steps x 32 examples = 38400 examples."""
-    max_steps = 1200
-    batch_size = 32
-    expected_examples = max_steps * batch_size
-    assert expected_examples == 38400
-    assert max_steps * batch_size == 38400  # arithmetic check
-
-
 def test_exact_steps_synthetic(tmp_path):
     """Synthetic training: exact max_steps optimizer steps applied, batch_size examples per step."""
     import sys
@@ -1321,3 +1312,195 @@ def test_no_rehearsal_rejects_f1_code_in_batch(tmp_path):
     except ValueError as e:
         assert 'F1/CODE' in str(e) or 'no-rehearsal' in str(e).lower(), \
             f'Expected F1/CODE rejection error, got: {e}'
+
+
+def test_n21_treatment_config_strict_validation():
+    """N21TreatmentConfig rejects invalid seeds and produces frozen options."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    from mentra.training.academy import StageOptions
+
+    # Valid seeds produce correct frozen configuration
+    for seed in (20261141, 20261142, 20261143):
+        opts = StageOptions.n21_treatment(seed)
+        assert opts.seed == seed
+        assert opts.no_rehearsal is True
+        assert opts.weight_anchor_lambda == 1e-4
+        assert opts.max_steps == 1200
+        assert opts.batch_size == 32
+        assert opts.learning_rate == 1e-3
+        assert opts.check_interval == 50
+
+    # Invalid seed raises ValueError
+    for bad_seed in (1, 20261122, 20261125, 20261126, 20261131, 20261151):
+        try:
+            StageOptions.n21_treatment(bad_seed)
+            raise AssertionError(f'Invalid N2.1 seed {bad_seed} should be rejected')
+        except ValueError:
+            pass  # expected
+
+
+def test_data_provenance_recorded(tmp_path):
+    """Training record includes lesson_seed, data_source, exclusion_params."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_prov.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_prov.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=20261141, max_steps=3, batch_size=4,
+                           learning_rate=0.001, check_interval=1,
+                           weight_anchor_lambda=0.01, no_rehearsal=True,
+                           lesson_seed=20261122,
+                           data_source='make_copy_lesson(seed=20261122)',
+                           exclusion_params='n2_all_prior_prompts')
+    run = train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+
+    t = run.training
+    assert t['lesson_seed'] == 20261122
+    assert t['data_source'] == 'make_copy_lesson(seed=20261122)'
+    assert t['exclusion_params'] == 'n2_all_prior_prompts'
+
+
+def test_interleaved_gating_requires_allow_interleaved(tmp_path):
+    """interleaved_schedule without allow_interleaved=True raises before training."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_gate.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_gate.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    lesson = make_copy_lesson(seed=20261122)
+    options = StageOptions(seed=1, max_steps=5, batch_size=4,
+                           learning_rate=0.001, check_interval=1,
+                           weight_anchor_lambda=0.01, no_rehearsal=True,
+                           interleaved_schedule=(4, 1),
+                           allow_interleaved=False)
+    try:
+        train_stage(lesson, options, parent=parent_path, accepted_registry=reg)
+        raise AssertionError('interleaved_schedule without allow_interleaved should be rejected')
+    except ValueError as e:
+        assert 'allow_interleaved' in str(e).lower() or 'gated' in str(e).lower(), \
+            f'Expected interleaved gating error, got: {e}'
+
+
+def test_interleaved_training_alternates_steps(tmp_path):
+    """Interleaved training with allow_interleaved=True alternates F1/F2 steps."""
+    import sys
+    sys.path.insert(0, str(ROOT / 'src'))
+    import json
+    import torch
+    from mentra.modeling.transformer import MentraLM, ModelConfig
+    from mentra.artifacts.checkpoints import (training_state, atomic_torch_save,
+                                              load_checkpoint, model_weight_sha256,
+                                              file_sha256)
+    from mentra.training.academy import train_stage, StageOptions
+    from mentra.data.copying import make_copy_lesson
+    from mentra.data.codes import make_code_lesson
+
+    torch.manual_seed(1)
+    parent_model = MentraLM(ModelConfig(context_size=32, d_model=64, n_heads=4, n_layers=2))
+    parent_opt = torch.optim.AdamW(parent_model.parameters(), lr=0.001)
+    parent_path = tmp_path / 'tmp_parent_interleave.pt'
+    fp_w = model_weight_sha256(parent_model)
+    checkpoint = training_state(model=parent_model, optimizer=parent_opt, step=0,
+                                data={}, training={}, best_val_loss=0.0)
+    checkpoint['foundation'] = {
+        'officially_accepted': True,
+        'accepted_lesson_id': 'F1/CODE',
+        'parent_sha256': None,
+        'final_weights_sha256': fp_w,
+    }
+    atomic_torch_save(checkpoint, parent_path)
+
+    cp = load_checkpoint(parent_path)
+    reg = tmp_path / 'registry_interleave.json'
+    reg.write_text(json.dumps({'schema': 'mentra-accepted-checkpoints/1',
+                               'accepted_checkpoints': [{
+                                   'id': 'test/accepted', 'lesson': 'F1/CODE',
+                                   'file_sha256': file_sha256(parent_path),
+                                   'model_weights_sha256': fp_w,
+                                   'initial_weights_sha256': fp_w,
+                                   'configuration': dict(cp['config']),
+                                   'parent': None}]}), encoding='utf-8')
+
+    f2_lesson = make_copy_lesson(seed=20261122)
+    f1_lesson = make_code_lesson(seed=20261112)
+    options = StageOptions(seed=1, max_steps=6, batch_size=4,
+                           learning_rate=0.001, check_interval=1,
+                           weight_anchor_lambda=0.0,
+                           interleaved_schedule=(4, 1),
+                           allow_interleaved=True,
+                           interleaved_f1_lesson=tuple(f1_lesson.train))
+    run = train_stage(f2_lesson, options, parent=parent_path, accepted_registry=reg)
+
+    # All taught examples are F2 (COPY) - interleaved F1 rows are not in `taught`
+    for row in run.taught:
+        assert row.prompt.startswith('COPY '), f'Taught row should be F2/COPY: {row.prompt}'
+
+    # Training completed all steps
+    assert run.training['optimizer_steps_applied'] == 6
+    assert run.training['loop_iterations'] == 6

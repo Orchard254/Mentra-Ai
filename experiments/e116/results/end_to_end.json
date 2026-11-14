@@ -1,0 +1,35 @@
+{
+  "1301": {
+    "heldout_total": 65880,
+    "original_errors": 85,
+    "requested_help": 186,
+    "e112_unique_proposals": 0,
+    "accepted_changes": 0,
+    "repaired": 0,
+    "broken": 0,
+    "after_correct": 65795,
+    "changed_cases": []
+  },
+  "1302": {
+    "heldout_total": 65880,
+    "original_errors": 85,
+    "requested_help": 180,
+    "e112_unique_proposals": 0,
+    "accepted_changes": 0,
+    "repaired": 0,
+    "broken": 0,
+    "after_correct": 65795,
+    "changed_cases": []
+  },
+  "1303": {
+    "heldout_total": 65880,
+    "original_errors": 85,
+    "requested_help": 187,
+    "e112_unique_proposals": 0,
+    "accepted_changes": 0,
+    "repaired": 0,
+    "broken": 0,
+    "after_correct": 65795,
+    "changed_cases": []
+  }
+}

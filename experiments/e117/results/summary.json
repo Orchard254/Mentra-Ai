@@ -1,0 +1,2073 @@
+{
+  "experiment": "E117_OPEN_VOCABULARY_SOURCE_GROUNDED_REPAIR",
+  "lineage": "E106 surrogate; NOT authentic E105 or official Academy",
+  "source_sha": "a1af051d2b6c4173dc80fe8ead1010dc71af95c5f2ec727e094f79c4b1a0481f",
+  "train_dev_test_sizes": {
+    "train": 64580,
+    "dev": 22264,
+    "test": 21960
+  },
+  "baseline_direct_reverse": "100% by construction on these exact-string reversal tasks",
+  "experimental_limit": "Neural candidate trained for reverse order using explicit copy-pointer inductive bias; verifier uses deterministic reverse-equality, which alone suffices to solve task.",
+  "runs": {
+    "1301": {
+      "training": {
+        "genuine_error_train_types": 176,
+        "genuine_error_dev_types": 87,
+        "train_all_types": 1186,
+        "dev_all_types": 267
+      },
+      "selected": {
+        "checkpoint_step": 300,
+        "dev_correct": 267,
+        "dev_total": 267
+      },
+      "new_head_sha": "2d01d074039756ef2d4c04bcb00740e47acde9a301e234b094874c25d9ee5437",
+      "new_params": 2736,
+      "parent_fingerprints": null,
+      "native_heldout_error_candidates": {
+        "correct": 30,
+        "total": 30,
+        "all_failures": []
+      },
+      "nonce_900": {
+        "old_correct": 889,
+        "new_correct": 900,
+        "total": 900
+      }
+    },
+    "1302": {
+      "training": {
+        "genuine_error_train_types": 176,
+        "genuine_error_dev_types": 87,
+        "train_all_types": 1186,
+        "dev_all_types": 267
+      },
+      "selected": {
+        "checkpoint_step": 250,
+        "dev_correct": 267,
+        "dev_total": 267
+      },
+      "new_head_sha": "49dd7a11ac57ccf0c5594014dc17f3f02870d01c23e57f5496c50ea2f96882b1",
+      "new_params": 2736,
+      "parent_fingerprints": null,
+      "native_heldout_error_candidates": {
+        "correct": 17,
+        "total": 17,
+        "all_failures": []
+      },
+      "nonce_900": {
+        "old_correct": 882,
+        "new_correct": 897,
+        "total": 900
+      }
+    },
+    "1303": {
+      "training": {
+        "genuine_error_train_types": 176,
+        "genuine_error_dev_types": 87,
+        "train_all_types": 1186,
+        "dev_all_types": 267
+      },
+      "selected": {
+        "checkpoint_step": 250,
+        "dev_correct": 267,
+        "dev_total": 267
+      },
+      "new_head_sha": "5bdbc628e6729391ddd197322ba702b1f3f390bfa4c4f1a7a5d9dae8754437ee",
+      "new_params": 2736,
+      "parent_fingerprints": null,
+      "native_heldout_error_candidates": {
+        "correct": 38,
+        "total": 38,
+        "all_failures": []
+      },
+      "nonce_900": {
+        "old_correct": 881,
+        "new_correct": 899,
+        "total": 900
+      }
+    }
+  },
+  "gate_seed": 1301,
+  "end_to_end": {
+    "1301": {
+      "heldout_model_word_cases": 65880,
+      "natural_errors": 85,
+      "E116_requests": 186,
+      "new_head_candidates_exact": 186,
+      "source_verified": 186,
+      "real_errors_repaired": 81,
+      "correct_outputs_damaged": 0,
+      "after_correct": 65876,
+      "before_correct": 65795,
+      "all_repairs": [
+        {
+          "parent_seed": 1301,
+          "input": "eibmorcreba",
+          "E109": "aeercrombie",
+          "E117": "abercrombie",
+          "final": "abercrombie",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitarreba",
+          "E109": "aeerrations",
+          "E117": "aberrations",
+          "final": "aberrations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitanimoba",
+          "E109": "aoomination",
+          "E117": "abomination",
+          "final": "abomination",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "tnemnruojda",
+          "E109": "addournment",
+          "E117": "adjournment",
+          "final": "adjournment",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "thguohterofa",
+          "E109": "aoorethought",
+          "E117": "aforethought",
+          "final": "aforethought",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "stsinacirfa",
+          "E109": "arricanists",
+          "E117": "africanists",
+          "final": "africanists",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "dezinacirfa",
+          "E109": "arricanized",
+          "E117": "africanized",
+          "final": "africanized",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modrenakirfa",
+          "E109": "arrikanerdom",
+          "E117": "afrikanerdom",
+          "final": "afrikanerdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "nonmemaga",
+          "E109": "aaamemnon",
+          "E117": "agamemnon",
+          "final": "agamemnon",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ssenisubirga",
+          "E109": "arribusiness",
+          "E117": "agribusiness",
+          "final": "agribusiness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "larutlucirga",
+          "E109": "arricultural",
+          "E117": "agricultural",
+          "final": "agricultural",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "erutlucirga",
+          "E109": "arriculture",
+          "E117": "agriculture",
+          "final": "agriculture",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "scitenegirga",
+          "E109": "arrigenetics",
+          "E117": "agrigenetics",
+          "final": "agrigenetics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylsuoigerge",
+          "E109": "erregiously",
+          "E117": "egregiously",
+          "final": "egregiously",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "renki",
+          "E109": "kkner",
+          "E117": "ikner",
+          "final": "ikner",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylevitcejbo",
+          "E109": "oojectively",
+          "E117": "objectively",
+          "final": "objectively",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ytivitcejbo",
+          "E109": "oojectivity",
+          "E117": "objectivity",
+          "final": "objectivity",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitagilbo",
+          "E109": "ooligations",
+          "E117": "obligations",
+          "final": "obligations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "detaretilbo",
+          "E109": "ooliterated",
+          "E117": "obliterated",
+          "final": "obliterated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "setaretilbo",
+          "E109": "ooliterates",
+          "E117": "obliterates",
+          "final": "obliterates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "lacirtetsbo",
+          "E109": "oostetrical",
+          "E117": "obstetrical",
+          "final": "obstetrical",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitcurtsbo",
+          "E109": "oostructing",
+          "E117": "obstructing",
+          "final": "obstructing",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitcurtsbo",
+          "E109": "oostruction",
+          "E117": "obstruction",
+          "final": "obstruction",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "evitcurtsbo",
+          "E109": "oostructive",
+          "E117": "obstructive",
+          "final": "obstructive",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modlaiciffo",
+          "E109": "ooficialdom",
+          "E117": "officialdom",
+          "final": "officialdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitaiciffo",
+          "E109": "ooficiating",
+          "E117": "officiating",
+          "final": "officiating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "aimedaca",
+          "E109": "aaademia",
+          "E117": "academia",
+          "final": "academia",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "cimedaca",
+          "E109": "aaademic",
+          "E117": "academic",
+          "final": "academic",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "scimedaca",
+          "E109": "aaademics",
+          "E117": "academics",
+          "final": "academics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "seimedaca",
+          "E109": "aaademies",
+          "E117": "academies",
+          "final": "academies",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ellebama",
+          "E109": "aaabelle",
+          "E117": "amabelle",
+          "final": "amabelle",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "etnarama",
+          "E109": "aaarante",
+          "E117": "amarante",
+          "final": "amarante",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "htnarama",
+          "E109": "aaaranth",
+          "E117": "amaranth",
+          "final": "amaranth",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "otterama",
+          "E109": "aaaretto",
+          "E117": "amaretto",
+          "final": "amaretto",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "asograma",
+          "E109": "aaargosa",
+          "E117": "amargosa",
+          "final": "amargosa",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "allirama",
+          "E109": "aaarilla",
+          "E117": "amarilla",
+          "final": "amarilla",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ollirama",
+          "E109": "aaarillo",
+          "E117": "amarillo",
+          "final": "amarillo",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sruetama",
+          "E109": "aaateurs",
+          "E117": "amateurs",
+          "final": "amateurs",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "detarepsaxe",
+          "E109": "eaasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "gnitarepsaxe",
+          "E109": "eaasperating",
+          "E117": "exasperating",
+          "final": "exasperating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitanimoba",
+          "E109": "aoominations",
+          "E117": "abominations",
+          "final": "abominations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "naicimedaca",
+          "E109": "aaademician",
+          "E117": "academician",
+          "final": "academician",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ssendrawkwa",
+          "E109": "aakwardness",
+          "E117": "awkwardness",
+          "final": "awkwardness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ikceiwezrd",
+          "E109": "drrewiecki",
+          "E117": "drzewiecki",
+          "final": "drzewiecki",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "volevkrihzd",
+          "E109": "dhhirkvelov",
+          "E117": "dzhirkvelov",
+          "final": "dzhirkvelov",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlefnekce",
+          "E109": "eekenfelder",
+          "E117": "eckenfelder",
+          "final": "eckenfelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enirhpenipe",
+          "E109": "eeinephrine",
+          "E117": "epinephrine",
+          "final": "epinephrine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detarepsaxe",
+          "E109": "eeasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnideecxe",
+          "E109": "eeceedingly",
+          "E117": "exceedingly",
+          "final": "exceedingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yltnellecxe",
+          "E109": "eecellently",
+          "E117": "excellently",
+          "final": "excellently",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "lanoitpecxe",
+          "E109": "eeceptional",
+          "E117": "exceptional",
+          "final": "exceptional",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "setairtapxe",
+          "E109": "eepatriates",
+          "E117": "expatriates",
+          "final": "expatriates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoisserpxe",
+          "E109": "eepressions",
+          "E117": "expressions",
+          "final": "expressions",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etairporpxe",
+          "E109": "eepropriate",
+          "E117": "expropriate",
+          "final": "expropriate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitcejbo",
+          "E109": "oojections",
+          "E117": "objections",
+          "final": "objections",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "sevitcejbo",
+          "E109": "oojectives",
+          "E117": "objectives",
+          "final": "objectives",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "gnitagilbo",
+          "E109": "ooligating",
+          "E117": "obligating",
+          "final": "obligating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "noitagilbo",
+          "E109": "ooligation",
+          "E117": "obligation",
+          "final": "obligation",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yrotagilbo",
+          "E109": "ooligatory",
+          "E117": "obligatory",
+          "final": "obligatory",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnigilbo",
+          "E109": "ooligingly",
+          "E117": "obligingly",
+          "final": "obligingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etaretilbo",
+          "E109": "ooliterate",
+          "E117": "obliterate",
+          "final": "obliterate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "scirtetsbo",
+          "E109": "oostetrics",
+          "E117": "obstetrics",
+          "final": "obstetrics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detcurtsbo",
+          "E109": "oostructed",
+          "E117": "obstructed",
+          "final": "obstructed",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaniatbo",
+          "E109": "ootainable",
+          "E117": "obtainable",
+          "final": "obtainable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enimalopocs",
+          "E109": "soopolamine",
+          "E117": "scopolamine",
+          "final": "scopolamine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "nahtanimaws",
+          "E109": "saaminathan",
+          "E117": "swaminathan",
+          "final": "swaminathan",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "retsubpmaws",
+          "E109": "saampbuster",
+          "E117": "swampbuster",
+          "final": "swampbuster",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "hguabztraws",
+          "E109": "saartzbaugh",
+          "E117": "swartzbaugh",
+          "final": "swartzbaugh",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rednalztraws",
+          "E109": "saartzlander",
+          "E117": "swartzlander",
+          "final": "swartzlander",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlewztraws",
+          "E109": "saartzwelder",
+          "E117": "swartzwelder",
+          "final": "swartzwelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "strihstaews",
+          "E109": "seeatshirts",
+          "E117": "sweatshirts",
+          "final": "sweatshirts",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "straehteews",
+          "E109": "seeethearts",
+          "E117": "sweethearts",
+          "final": "sweethearts",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rebmucnenu",
+          "E109": "unnncumber",
+          "E117": "unencumber",
+          "final": "unencumber",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "decrofnenu",
+          "E109": "unnnforced",
+          "E117": "unenforced",
+          "final": "unenforced",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaivnenu",
+          "E109": "unnnviable",
+          "E117": "unenviable",
+          "final": "unenviable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "iksnisezrw",
+          "E109": "wrresinski",
+          "E117": "wrzesinski",
+          "final": "wrzesinski",
+          "verified": true
+        }
+      ],
+      "some_abstentions": []
+    },
+    "1302": {
+      "heldout_model_word_cases": 65880,
+      "natural_errors": 85,
+      "E116_requests": 180,
+      "new_head_candidates_exact": 180,
+      "source_verified": 180,
+      "real_errors_repaired": 81,
+      "correct_outputs_damaged": 0,
+      "after_correct": 65876,
+      "before_correct": 65795,
+      "all_repairs": [
+        {
+          "parent_seed": 1301,
+          "input": "eibmorcreba",
+          "E109": "aeercrombie",
+          "E117": "abercrombie",
+          "final": "abercrombie",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitarreba",
+          "E109": "aeerrations",
+          "E117": "aberrations",
+          "final": "aberrations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitanimoba",
+          "E109": "aoomination",
+          "E117": "abomination",
+          "final": "abomination",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "tnemnruojda",
+          "E109": "addournment",
+          "E117": "adjournment",
+          "final": "adjournment",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "thguohterofa",
+          "E109": "aoorethought",
+          "E117": "aforethought",
+          "final": "aforethought",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "stsinacirfa",
+          "E109": "arricanists",
+          "E117": "africanists",
+          "final": "africanists",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "dezinacirfa",
+          "E109": "arricanized",
+          "E117": "africanized",
+          "final": "africanized",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modrenakirfa",
+          "E109": "arrikanerdom",
+          "E117": "afrikanerdom",
+          "final": "afrikanerdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "nonmemaga",
+          "E109": "aaamemnon",
+          "E117": "agamemnon",
+          "final": "agamemnon",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ssenisubirga",
+          "E109": "arribusiness",
+          "E117": "agribusiness",
+          "final": "agribusiness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "larutlucirga",
+          "E109": "arricultural",
+          "E117": "agricultural",
+          "final": "agricultural",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "erutlucirga",
+          "E109": "arriculture",
+          "E117": "agriculture",
+          "final": "agriculture",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "scitenegirga",
+          "E109": "arrigenetics",
+          "E117": "agrigenetics",
+          "final": "agrigenetics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylsuoigerge",
+          "E109": "erregiously",
+          "E117": "egregiously",
+          "final": "egregiously",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "renki",
+          "E109": "kkner",
+          "E117": "ikner",
+          "final": "ikner",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylevitcejbo",
+          "E109": "oojectively",
+          "E117": "objectively",
+          "final": "objectively",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ytivitcejbo",
+          "E109": "oojectivity",
+          "E117": "objectivity",
+          "final": "objectivity",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitagilbo",
+          "E109": "ooligations",
+          "E117": "obligations",
+          "final": "obligations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "detaretilbo",
+          "E109": "ooliterated",
+          "E117": "obliterated",
+          "final": "obliterated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "setaretilbo",
+          "E109": "ooliterates",
+          "E117": "obliterates",
+          "final": "obliterates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "lacirtetsbo",
+          "E109": "oostetrical",
+          "E117": "obstetrical",
+          "final": "obstetrical",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitcurtsbo",
+          "E109": "oostructing",
+          "E117": "obstructing",
+          "final": "obstructing",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitcurtsbo",
+          "E109": "oostruction",
+          "E117": "obstruction",
+          "final": "obstruction",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "evitcurtsbo",
+          "E109": "oostructive",
+          "E117": "obstructive",
+          "final": "obstructive",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modlaiciffo",
+          "E109": "ooficialdom",
+          "E117": "officialdom",
+          "final": "officialdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitaiciffo",
+          "E109": "ooficiating",
+          "E117": "officiating",
+          "final": "officiating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "elbarohsffo",
+          "E109": "oofshorable",
+          "E117": "offshorable",
+          "final": "offshorable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "aimedaca",
+          "E109": "aaademia",
+          "E117": "academia",
+          "final": "academia",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "cimedaca",
+          "E109": "aaademic",
+          "E117": "academic",
+          "final": "academic",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "scimedaca",
+          "E109": "aaademics",
+          "E117": "academics",
+          "final": "academics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "seimedaca",
+          "E109": "aaademies",
+          "E117": "academies",
+          "final": "academies",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ellebama",
+          "E109": "aaabelle",
+          "E117": "amabelle",
+          "final": "amabelle",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "etnarama",
+          "E109": "aaarante",
+          "E117": "amarante",
+          "final": "amarante",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "htnarama",
+          "E109": "aaaranth",
+          "E117": "amaranth",
+          "final": "amaranth",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "otterama",
+          "E109": "aaaretto",
+          "E117": "amaretto",
+          "final": "amaretto",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "asograma",
+          "E109": "aaargosa",
+          "E117": "amargosa",
+          "final": "amargosa",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "allirama",
+          "E109": "aaarilla",
+          "E117": "amarilla",
+          "final": "amarilla",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ollirama",
+          "E109": "aaarillo",
+          "E117": "amarillo",
+          "final": "amarillo",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sruetama",
+          "E109": "aaateurs",
+          "E117": "amateurs",
+          "final": "amateurs",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "detarepsaxe",
+          "E109": "eaasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "gnitarepsaxe",
+          "E109": "eaasperating",
+          "E117": "exasperating",
+          "final": "exasperating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitanimoba",
+          "E109": "aoominations",
+          "E117": "abominations",
+          "final": "abominations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "naicimedaca",
+          "E109": "aaademician",
+          "E117": "academician",
+          "final": "academician",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ssendrawkwa",
+          "E109": "aakwardness",
+          "E117": "awkwardness",
+          "final": "awkwardness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ikceiwezrd",
+          "E109": "drrewiecki",
+          "E117": "drzewiecki",
+          "final": "drzewiecki",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "volevkrihzd",
+          "E109": "dhhirkvelov",
+          "E117": "dzhirkvelov",
+          "final": "dzhirkvelov",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlefnekce",
+          "E109": "eekenfelder",
+          "E117": "eckenfelder",
+          "final": "eckenfelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enirhpenipe",
+          "E109": "eeinephrine",
+          "E117": "epinephrine",
+          "final": "epinephrine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detarepsaxe",
+          "E109": "eeasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnideecxe",
+          "E109": "eeceedingly",
+          "E117": "exceedingly",
+          "final": "exceedingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yltnellecxe",
+          "E109": "eecellently",
+          "E117": "excellently",
+          "final": "excellently",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "lanoitpecxe",
+          "E109": "eeceptional",
+          "E117": "exceptional",
+          "final": "exceptional",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "setairtapxe",
+          "E109": "eepatriates",
+          "E117": "expatriates",
+          "final": "expatriates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoisserpxe",
+          "E109": "eepressions",
+          "E117": "expressions",
+          "final": "expressions",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etairporpxe",
+          "E109": "eepropriate",
+          "E117": "expropriate",
+          "final": "expropriate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitcejbo",
+          "E109": "oojections",
+          "E117": "objections",
+          "final": "objections",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "sevitcejbo",
+          "E109": "oojectives",
+          "E117": "objectives",
+          "final": "objectives",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "gnitagilbo",
+          "E109": "ooligating",
+          "E117": "obligating",
+          "final": "obligating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "noitagilbo",
+          "E109": "ooligation",
+          "E117": "obligation",
+          "final": "obligation",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yrotagilbo",
+          "E109": "ooligatory",
+          "E117": "obligatory",
+          "final": "obligatory",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnigilbo",
+          "E109": "ooligingly",
+          "E117": "obligingly",
+          "final": "obligingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etaretilbo",
+          "E109": "ooliterate",
+          "E117": "obliterate",
+          "final": "obliterate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "scirtetsbo",
+          "E109": "oostetrics",
+          "E117": "obstetrics",
+          "final": "obstetrics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detcurtsbo",
+          "E109": "oostructed",
+          "E117": "obstructed",
+          "final": "obstructed",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaniatbo",
+          "E109": "ootainable",
+          "E117": "obtainable",
+          "final": "obtainable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enimalopocs",
+          "E109": "soopolamine",
+          "E117": "scopolamine",
+          "final": "scopolamine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "nahtanimaws",
+          "E109": "saaminathan",
+          "E117": "swaminathan",
+          "final": "swaminathan",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "retsubpmaws",
+          "E109": "saampbuster",
+          "E117": "swampbuster",
+          "final": "swampbuster",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "hguabztraws",
+          "E109": "saartzbaugh",
+          "E117": "swartzbaugh",
+          "final": "swartzbaugh",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rednalztraws",
+          "E109": "saartzlander",
+          "E117": "swartzlander",
+          "final": "swartzlander",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlewztraws",
+          "E109": "saartzwelder",
+          "E117": "swartzwelder",
+          "final": "swartzwelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "strihstaews",
+          "E109": "seeatshirts",
+          "E117": "sweatshirts",
+          "final": "sweatshirts",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rebmucnenu",
+          "E109": "unnncumber",
+          "E117": "unencumber",
+          "final": "unencumber",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "decrofnenu",
+          "E109": "unnnforced",
+          "E117": "unenforced",
+          "final": "unenforced",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaivnenu",
+          "E109": "unnnviable",
+          "E117": "unenviable",
+          "final": "unenviable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "iksnisezrw",
+          "E109": "wrresinski",
+          "E117": "wrzesinski",
+          "final": "wrzesinski",
+          "verified": true
+        }
+      ],
+      "some_abstentions": []
+    },
+    "1303": {
+      "heldout_model_word_cases": 65880,
+      "natural_errors": 85,
+      "E116_requests": 187,
+      "new_head_candidates_exact": 187,
+      "source_verified": 187,
+      "real_errors_repaired": 80,
+      "correct_outputs_damaged": 0,
+      "after_correct": 65875,
+      "before_correct": 65795,
+      "all_repairs": [
+        {
+          "parent_seed": 1301,
+          "input": "eibmorcreba",
+          "E109": "aeercrombie",
+          "E117": "abercrombie",
+          "final": "abercrombie",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitarreba",
+          "E109": "aeerrations",
+          "E117": "aberrations",
+          "final": "aberrations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitanimoba",
+          "E109": "aoomination",
+          "E117": "abomination",
+          "final": "abomination",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "tnemnruojda",
+          "E109": "addournment",
+          "E117": "adjournment",
+          "final": "adjournment",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "thguohterofa",
+          "E109": "aoorethought",
+          "E117": "aforethought",
+          "final": "aforethought",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "stsinacirfa",
+          "E109": "arricanists",
+          "E117": "africanists",
+          "final": "africanists",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "dezinacirfa",
+          "E109": "arricanized",
+          "E117": "africanized",
+          "final": "africanized",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modrenakirfa",
+          "E109": "arrikanerdom",
+          "E117": "afrikanerdom",
+          "final": "afrikanerdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "nonmemaga",
+          "E109": "aaamemnon",
+          "E117": "agamemnon",
+          "final": "agamemnon",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ssenisubirga",
+          "E109": "arribusiness",
+          "E117": "agribusiness",
+          "final": "agribusiness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "larutlucirga",
+          "E109": "arricultural",
+          "E117": "agricultural",
+          "final": "agricultural",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "erutlucirga",
+          "E109": "arriculture",
+          "E117": "agriculture",
+          "final": "agriculture",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "scitenegirga",
+          "E109": "arrigenetics",
+          "E117": "agrigenetics",
+          "final": "agrigenetics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylsuoigerge",
+          "E109": "erregiously",
+          "E117": "egregiously",
+          "final": "egregiously",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "renki",
+          "E109": "kkner",
+          "E117": "ikner",
+          "final": "ikner",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ylevitcejbo",
+          "E109": "oojectively",
+          "E117": "objectively",
+          "final": "objectively",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "ytivitcejbo",
+          "E109": "oojectivity",
+          "E117": "objectivity",
+          "final": "objectivity",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "snoitagilbo",
+          "E109": "ooligations",
+          "E117": "obligations",
+          "final": "obligations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "detaretilbo",
+          "E109": "ooliterated",
+          "E117": "obliterated",
+          "final": "obliterated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "setaretilbo",
+          "E109": "ooliterates",
+          "E117": "obliterates",
+          "final": "obliterates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "lacirtetsbo",
+          "E109": "oostetrical",
+          "E117": "obstetrical",
+          "final": "obstetrical",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitcurtsbo",
+          "E109": "oostructing",
+          "E117": "obstructing",
+          "final": "obstructing",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "noitcurtsbo",
+          "E109": "oostruction",
+          "E117": "obstruction",
+          "final": "obstruction",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "evitcurtsbo",
+          "E109": "oostructive",
+          "E117": "obstructive",
+          "final": "obstructive",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "modlaiciffo",
+          "E109": "ooficialdom",
+          "E117": "officialdom",
+          "final": "officialdom",
+          "verified": true
+        },
+        {
+          "parent_seed": 1301,
+          "input": "gnitaiciffo",
+          "E109": "ooficiating",
+          "E117": "officiating",
+          "final": "officiating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "aimedaca",
+          "E109": "aaademia",
+          "E117": "academia",
+          "final": "academia",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "cimedaca",
+          "E109": "aaademic",
+          "E117": "academic",
+          "final": "academic",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "scimedaca",
+          "E109": "aaademics",
+          "E117": "academics",
+          "final": "academics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "seimedaca",
+          "E109": "aaademies",
+          "E117": "academies",
+          "final": "academies",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ellebama",
+          "E109": "aaabelle",
+          "E117": "amabelle",
+          "final": "amabelle",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "etnarama",
+          "E109": "aaarante",
+          "E117": "amarante",
+          "final": "amarante",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "htnarama",
+          "E109": "aaaranth",
+          "E117": "amaranth",
+          "final": "amaranth",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "otterama",
+          "E109": "aaaretto",
+          "E117": "amaretto",
+          "final": "amaretto",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "asograma",
+          "E109": "aaargosa",
+          "E117": "amargosa",
+          "final": "amargosa",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "allirama",
+          "E109": "aaarilla",
+          "E117": "amarilla",
+          "final": "amarilla",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "ollirama",
+          "E109": "aaarillo",
+          "E117": "amarillo",
+          "final": "amarillo",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sesillyrama",
+          "E109": "aaaryllises",
+          "E117": "amaryllises",
+          "final": "amaryllises",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "sruetama",
+          "E109": "aaateurs",
+          "E117": "amateurs",
+          "final": "amateurs",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "detarepsaxe",
+          "E109": "eaasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "gnitarepsaxe",
+          "E109": "eaasperating",
+          "E117": "exasperating",
+          "final": "exasperating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1302,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitanimoba",
+          "E109": "aoominations",
+          "E117": "abominations",
+          "final": "abominations",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "naicimedaca",
+          "E109": "aaademician",
+          "E117": "academician",
+          "final": "academician",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ssendrawkwa",
+          "E109": "aakwardness",
+          "E117": "awkwardness",
+          "final": "awkwardness",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ikceiwezrd",
+          "E109": "drrewiecki",
+          "E117": "drzewiecki",
+          "final": "drzewiecki",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "volevkrihzd",
+          "E109": "dhhirkvelov",
+          "E117": "dzhirkvelov",
+          "final": "dzhirkvelov",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlefnekce",
+          "E109": "eekenfelder",
+          "E117": "eckenfelder",
+          "final": "eckenfelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enirhpenipe",
+          "E109": "eeinephrine",
+          "E117": "epinephrine",
+          "final": "epinephrine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detarepsaxe",
+          "E109": "eeasperated",
+          "E117": "exasperated",
+          "final": "exasperated",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnideecxe",
+          "E109": "eeceedingly",
+          "E117": "exceedingly",
+          "final": "exceedingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yltnellecxe",
+          "E109": "eecellently",
+          "E117": "excellently",
+          "final": "excellently",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "lanoitpecxe",
+          "E109": "eeceptional",
+          "E117": "exceptional",
+          "final": "exceptional",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbasicrexe",
+          "E109": "eeercisable",
+          "E117": "exercisable",
+          "final": "exercisable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "setairtapxe",
+          "E109": "eepatriates",
+          "E117": "expatriates",
+          "final": "expatriates",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoisserpxe",
+          "E109": "eepressions",
+          "E117": "expressions",
+          "final": "expressions",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etairporpxe",
+          "E109": "eepropriate",
+          "E117": "expropriate",
+          "final": "expropriate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "snoitcejbo",
+          "E109": "oojections",
+          "E117": "objections",
+          "final": "objections",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "sevitcejbo",
+          "E109": "oojectives",
+          "E117": "objectives",
+          "final": "objectives",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "gnitagilbo",
+          "E109": "ooligating",
+          "E117": "obligating",
+          "final": "obligating",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "noitagilbo",
+          "E109": "ooligation",
+          "E117": "obligation",
+          "final": "obligation",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "yrotagilbo",
+          "E109": "ooligatory",
+          "E117": "obligatory",
+          "final": "obligatory",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "ylgnigilbo",
+          "E109": "ooligingly",
+          "E117": "obligingly",
+          "final": "obligingly",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "etaretilbo",
+          "E109": "ooliterate",
+          "E117": "obliterate",
+          "final": "obliterate",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "scirtetsbo",
+          "E109": "oostetrics",
+          "E117": "obstetrics",
+          "final": "obstetrics",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "detcurtsbo",
+          "E109": "oostructed",
+          "E117": "obstructed",
+          "final": "obstructed",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaniatbo",
+          "E109": "ootainable",
+          "E117": "obtainable",
+          "final": "obtainable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "enimalopocs",
+          "E109": "soopolamine",
+          "E117": "scopolamine",
+          "final": "scopolamine",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "nahtanimaws",
+          "E109": "saaminathan",
+          "E117": "swaminathan",
+          "final": "swaminathan",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "retsubpmaws",
+          "E109": "saampbuster",
+          "E117": "swampbuster",
+          "final": "swampbuster",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "hguabztraws",
+          "E109": "saartzbaugh",
+          "E117": "swartzbaugh",
+          "final": "swartzbaugh",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rednalztraws",
+          "E109": "saartzlander",
+          "E117": "swartzlander",
+          "final": "swartzlander",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "redlewztraws",
+          "E109": "saartzwelder",
+          "E117": "swartzwelder",
+          "final": "swartzwelder",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "strihstaews",
+          "E109": "seeatshirts",
+          "E117": "sweatshirts",
+          "final": "sweatshirts",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "rebmucnenu",
+          "E109": "unnncumber",
+          "E117": "unencumber",
+          "final": "unencumber",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "decrofnenu",
+          "E109": "unnnforced",
+          "E117": "unenforced",
+          "final": "unenforced",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "elbaivnenu",
+          "E109": "unnnviable",
+          "E117": "unenviable",
+          "final": "unenviable",
+          "verified": true
+        },
+        {
+          "parent_seed": 1303,
+          "input": "iksnisezrw",
+          "E109": "wrresinski",
+          "E117": "wrzesinski",
+          "final": "wrzesinski",
+          "verified": true
+        }
+      ],
+      "some_abstentions": []
+    }
+  }
+}

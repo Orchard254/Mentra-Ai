@@ -1,0 +1,605 @@
+{
+  "experiment": "E124_COUNTERFACTUALS_AND_FROZEN_GRAPH_REUSE",
+  "runs": [
+    {
+      "seed": 1301,
+      "parent_fingerprints": {
+        "memory": "31a99ae2a7d95882ab32b7e726110317b7c848197acedc580f7578862ccd3ee7",
+        "type": "9efea074398d98baad7c3733eae3c1bf0053a503e3f1949b68549a9d1e498d7e",
+        "e121": "ddcd2d33d07153f95d0ebe9fff79ae39c38cc2a4eacf3f5c31123fbcb36637b8",
+        "e123": "3fb384f9d3daa3e47a44909f68795a242c72b413ea99ec9555c315ddc8a38467"
+      },
+      "counterfactual": {
+        "n": 1000,
+        "bad_source_wrong": 348,
+        "mean_conf_in_copied_source_correct_metadata": 0.66805,
+        "mean_conf_in_copied_source_false_independence": 0.73445,
+        "mean_false_conf_in_wrong_copied_source_correct_metadata": 0.3247,
+        "mean_false_conf_in_wrong_copied_source_false_independence": 0.42936,
+        "fraction_correcting_false_independence_in_expected_direction": 0.931,
+        "avg_absolute_change": 0.06971,
+        "snapshot": [
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.28428,
+            "p1_mislabeled_independent": 0.23583
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.04658,
+            "p1_mislabeled_independent": 0.02187
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.0247,
+            "p1_mislabeled_independent": 0.00989
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.65602,
+            "p1_mislabeled_independent": 0.71579
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.44406,
+            "p1_mislabeled_independent": 0.50153
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.13884,
+            "p1_mislabeled_independent": 0.06557
+          },
+          {
+            "truth": 0,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.04497,
+            "p1_mislabeled_independent": 0.05946
+          },
+          {
+            "truth": 0,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.15152,
+            "p1_mislabeled_independent": 0.35145
+          }
+        ]
+      },
+      "graph_replay": {
+        "n": 320,
+        "aligned": 320,
+        "answered": 173,
+        "correct": 149,
+        "wrong": 24,
+        "abstained": 147,
+        "caveat": "Fixed matching and endpoint rule; learned E121 row score + E124 trust; not autonomously learned stopping",
+        "examples": [
+          {
+            "mode": "short_graph",
+            "query_alias": "scalpel",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 5,
+            "selected_node": 5,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.4632
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 3,
+            "selected_node": 3,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.4341
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "scalpel",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 10,
+            "selected_node": 10,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.6651
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 5,
+            "selected_node": 5,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.2036
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "dagger",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 15,
+            "selected_node": 15,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.0808
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "tortoise",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 2,
+            "selected_node": 2,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.5781
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 9,
+            "selected_node": 9,
+            "response": "1",
+            "gold": 1,
+            "estimated_p1": 0.9365
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 12,
+            "selected_node": 12,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.4533
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "python",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 21,
+            "selected_node": 21,
+            "response": "1",
+            "gold": 0,
+            "estimated_p1": 0.7707
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "python",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 7,
+            "selected_node": 7,
+            "response": "1",
+            "gold": 1,
+            "estimated_p1": 0.8476
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1302,
+      "parent_fingerprints": {
+        "memory": "56f72bcac6f77c177c967a5e2aa072cd4dca0a0abf199bf9a45730d1965835fc",
+        "type": "8ad3c8b89f2e103b396960fb08508be36df0ee39af0ca12722e74ad36f676fb7",
+        "e121": "3ec2ebd615bd6340df906fef92c8aebfcfd1f147e2af72c67468acc5dc234b6e",
+        "e123": "5b4a1b423ce96b78b00c1a603f8ba2a6201ac2484a93855da19218ffd7df293a"
+      },
+      "counterfactual": {
+        "n": 1000,
+        "bad_source_wrong": 317,
+        "mean_conf_in_copied_source_correct_metadata": 0.67407,
+        "mean_conf_in_copied_source_false_independence": 0.73676,
+        "mean_false_conf_in_wrong_copied_source_correct_metadata": 0.30369,
+        "mean_false_conf_in_wrong_copied_source_false_independence": 0.40159,
+        "fraction_correcting_false_independence_in_expected_direction": 0.922,
+        "avg_absolute_change": 0.06781,
+        "snapshot": [
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.98047,
+            "p1_mislabeled_independent": 0.99301
+          },
+          {
+            "truth": 1,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.9076,
+            "p1_mislabeled_independent": 0.72718
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.95632,
+            "p1_mislabeled_independent": 0.97812
+          },
+          {
+            "truth": 1,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.69401,
+            "p1_mislabeled_independent": 0.42758
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.29375,
+            "p1_mislabeled_independent": 0.13003
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.02517,
+            "p1_mislabeled_independent": 0.04601
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.9587,
+            "p1_mislabeled_independent": 0.96543
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.93973,
+            "p1_mislabeled_independent": 0.98518
+          }
+        ]
+      },
+      "graph_replay": {
+        "n": 320,
+        "aligned": 320,
+        "answered": 157,
+        "correct": 144,
+        "wrong": 13,
+        "abstained": 163,
+        "caveat": "Fixed matching and endpoint rule; learned E121 row score + E124 trust; not autonomously learned stopping",
+        "examples": [
+          {
+            "mode": "short_graph",
+            "query_alias": "dagger",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 5,
+            "selected_node": 5,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.717
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "scalpel",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 8,
+            "selected_node": 8,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.6679
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 7,
+            "selected_node": 7,
+            "response": "1",
+            "gold": 1,
+            "estimated_p1": 0.8253
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "python",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 20,
+            "selected_node": 20,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.2231
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 5,
+            "selected_node": 5,
+            "response": "1",
+            "gold": 1,
+            "estimated_p1": 0.9526
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 3,
+            "selected_node": 3,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.4411
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 6,
+            "selected_node": 6,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.4621
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "python",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 6,
+            "selected_node": 6,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.6111
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 14,
+            "selected_node": 14,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.2719
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 2,
+            "selected_node": 2,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.366
+          }
+        ]
+      }
+    },
+    {
+      "seed": 1303,
+      "parent_fingerprints": {
+        "memory": "187f131f58fc67e6dfa38b9b98d3fe9f3402a64a4b7a89e9d83b81a5adfae8e3",
+        "type": "4142e6a94ea9554f1a887b6e549a81fed3330696d00b7e1887f66a2218625c66",
+        "e121": "ce31dd0075ac877331e7c187a3744c475ac94f3e580b57d35e84472244072f0f",
+        "e123": "2e4587324646bc9cdf5df0c855eeae173e6e9785cf351b05698bd0b5a4ae87b9"
+      },
+      "counterfactual": {
+        "n": 1000,
+        "bad_source_wrong": 328,
+        "mean_conf_in_copied_source_correct_metadata": 0.67203,
+        "mean_conf_in_copied_source_false_independence": 0.7359,
+        "mean_false_conf_in_wrong_copied_source_correct_metadata": 0.32691,
+        "mean_false_conf_in_wrong_copied_source_false_independence": 0.42649,
+        "fraction_correcting_false_independence_in_expected_direction": 0.947,
+        "avg_absolute_change": 0.06744,
+        "snapshot": [
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.06647,
+            "p1_mislabeled_independent": 0.04038
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.31048,
+            "p1_mislabeled_independent": 0.30156
+          },
+          {
+            "truth": 0,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.04189,
+            "p1_mislabeled_independent": 0.04525
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.03952,
+            "p1_mislabeled_independent": 0.01548
+          },
+          {
+            "truth": 1,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.50839,
+            "p1_mislabeled_independent": 0.35891
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.97472,
+            "p1_mislabeled_independent": 0.98653
+          },
+          {
+            "truth": 0,
+            "copied_vote": 0,
+            "p1_correct_metadata": 0.03123,
+            "p1_mislabeled_independent": 0.01393
+          },
+          {
+            "truth": 1,
+            "copied_vote": 1,
+            "p1_correct_metadata": 0.63398,
+            "p1_mislabeled_independent": 0.75064
+          }
+        ]
+      },
+      "graph_replay": {
+        "n": 320,
+        "aligned": 320,
+        "answered": 148,
+        "correct": 140,
+        "wrong": 8,
+        "abstained": 172,
+        "caveat": "Fixed matching and endpoint rule; learned E121 row score + E124 trust; not autonomously learned stopping",
+        "examples": [
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 5,
+            "selected_node": 5,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.3692
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "scalpel",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 23,
+            "selected_node": 23,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.1081
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "tortoise",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 12,
+            "selected_node": 12,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.0871
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "machete",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 21,
+            "selected_node": 21,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.7094
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "tortoise",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 19,
+            "selected_node": 19,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.0844
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "dagger",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 13,
+            "selected_node": 13,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.4289
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 22,
+            "selected_node": 22,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.5135
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "python",
+            "actual_hops": 5,
+            "selected_hops": 5,
+            "status": "endpoint",
+            "expected_node": 21,
+            "selected_node": 21,
+            "response": "ABSTAIN",
+            "gold": 1,
+            "estimated_p1": 0.7212
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "cobra",
+            "actual_hops": 6,
+            "selected_hops": 6,
+            "status": "endpoint",
+            "expected_node": 11,
+            "selected_node": 11,
+            "response": "0",
+            "gold": 0,
+            "estimated_p1": 0.1222
+          },
+          {
+            "mode": "short_graph",
+            "query_alias": "scalpel",
+            "actual_hops": 4,
+            "selected_hops": 4,
+            "status": "endpoint",
+            "expected_node": 10,
+            "selected_node": 10,
+            "response": "ABSTAIN",
+            "gold": 0,
+            "estimated_p1": 0.349
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "seed": 1301,
+  "method": "neural_plus_exact",
+  "mode": "no_copy",
+  "episode": 17,
+  "decisions": "assert copy or abstain, no negative causal verdict",
+  "asserted_copy_links": [],
+  "abstained_possible_edges": 20,
+  "visible_probe_count": 68,
+  "hidden_true_links_revealed_after_prediction": [],
+  "false_accusations": [],
+  "correctly_asserted_links": []
+}

@@ -1,0 +1,3 @@
+NO-HARD-ERROR CONTROL 1301 17 / 30 dev {'checkpoint_step': 325, 'dev_correct': 253, 'dev_total': 267}
+NO-HARD-ERROR CONTROL 1302 17 / 17 dev {'checkpoint_step': 325, 'dev_correct': 267, 'dev_total': 267}
+NO-HARD-ERROR CONTROL 1303 38 / 38 dev {'checkpoint_step': 300, 'dev_correct': 267, 'dev_total': 267}

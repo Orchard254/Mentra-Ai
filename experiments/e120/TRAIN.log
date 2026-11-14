@@ -1,0 +1,42 @@
+{
+  "train_families_original": {
+    "correct": 648,
+    "total": 648,
+    "row_correct": 648,
+    "row_total": 648,
+    "nearest": 325,
+    "symbolic": 648
+  },
+  "train_families_rewired": {
+    "correct": 648,
+    "total": 648,
+    "row_correct": 648,
+    "row_total": 648,
+    "nearest": 334,
+    "symbolic": 648
+  },
+  "heldout_alias_rewired": {
+    "correct": 960,
+    "total": 960,
+    "row_correct": 960,
+    "row_total": 960,
+    "nearest": 501,
+    "symbolic": 960
+  },
+  "heldout_parent_original": {
+    "correct": 720,
+    "total": 720,
+    "row_correct": 720,
+    "row_total": 720,
+    "nearest": 358,
+    "symbolic": 720
+  },
+  "heldout_parent_rewired": {
+    "correct": 720,
+    "total": 720,
+    "row_correct": 720,
+    "row_total": 720,
+    "nearest": 377,
+    "symbolic": 720
+  }
+}

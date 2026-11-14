@@ -1,0 +1,254 @@
+/opt/pyvenv/bin/python e137.py 
+ {
+  "n_worlds": 12,
+  "n_eval": 288,
+  "entity_recall": 1.0,
+  "entity_precision": 1.0,
+  "count_motifs": 73.75,
+  "by_method": {
+    "pattern_mdl": {
+      "correct": 197,
+      "total": 288,
+      "hard_correct": 43,
+      "hard_total": 96,
+      "accuracy": 0.6840277777777778,
+      "hard_accuracy": 0.4479166666666667
+    },
+    "pattern_count": {
+      "correct": 171,
+      "total": 288,
+      "hard_correct": 40,
+      "hard_total": 96,
+      "accuracy": 0.59375,
+      "hard_accuracy": 0.4166666666666667
+    },
+    "raw_unigram": {
+      "correct": 271,
+      "total": 288,
+      "hard_correct": 79,
+      "hard_total": 96,
+      "accuracy": 0.9409722222222222,
+      "hard_accuracy": 0.8229166666666666
+    },
+    "raw_2_3gram": {
+      "correct": 265,
+      "total": 288,
+      "hard_correct": 74,
+      "hard_total": 96,
+      "accuracy": 0.9201388888888888,
+      "hard_accuracy": 0.7708333333333334
+    },
+    "shuffled_motifs": {
+      "correct": 82,
+      "total": 288,
+      "hard_c
+/opt/pyvenv/bin/python posthoc_prune.py 
+ {
+  "old": {
+    "worlds": 12,
+    "removed_mean": 31.5,
+    "metrics": {
+      "pattern_mdl": {
+        "correct": 197,
+        "total": 288,
+        "accuracy": 0.6840277777777778,
+        "hard_correct": 43,
+        "hard_total": 96
+      },
+      "after_pruning": {
+        "correct": 263,
+        "total": 288,
+        "accuracy": 0.9131944444444444,
+        "hard_correct": 73,
+        "hard_total": 96
+      },
+      "raw_unigram": {
+        "correct": 271,
+        "total": 288,
+        "accuracy": 0.9409722222222222,
+        "hard_correct": 79,
+        "hard_total": 96
+      },
+      "raw_2_3gram": {
+        "correct": 265,
+        "total": 288,
+        "accuracy": 0.9201388888888888,
+        "hard_correct": 74,
+        "hard_total": 96
+      },
+      "shuffled_motifs": {
+        "correct": 82,
+        "total": 288,
+        "accuracy": 0.2847222222222222,
+        "hard_correct": 26,
+        "hard_total": 96
+      },
+      "oracle_feature_jaccard": {
+        "correct": 277,
+        
+/opt/pyvenv/bin/python style_stress.py 
+ {
+  "worlds": 12,
+  "mean_slot_recall": 1.0,
+  "mean_slot_precision": 1.0,
+  "metrics": {
+    "pattern_mdl": {
+      "correct": 152,
+      "total": 288,
+      "accuracy": 0.5277777777777778
+    },
+    "pattern_pruned": {
+      "correct": 194,
+      "total": 288,
+      "accuracy": 0.6736111111111112
+    },
+    "raw_unigram": {
+      "correct": 266,
+      "total": 288,
+      "accuracy": 0.9236111111111112
+    },
+    "oracle": {
+      "correct": 278,
+      "total": 288,
+      "accuracy": 0.9652777777777778
+    }
+  }
+}
+
+/opt/pyvenv/bin/python -m pytest -q test_e137.py 
+ ..........                                                               [100%]
+10 passed in 0.07s
+
+/opt/pyvenv/bin/python e137.py 
+ {
+  "n_worlds": 12,
+  "n_eval": 288,
+  "entity_recall": 1.0,
+  "entity_precision": 1.0,
+  "count_motifs": 73.75,
+  "by_method": {
+    "pattern_mdl": {
+      "correct": 197,
+      "total": 288,
+      "hard_correct": 43,
+      "hard_total": 96,
+      "accuracy": 0.6840277777777778,
+      "hard_accuracy": 0.4479166666666667
+    },
+    "pattern_count": {
+      "correct": 171,
+      "total": 288,
+      "hard_correct": 40,
+      "hard_total": 96,
+      "accuracy": 0.59375,
+      "hard_accuracy": 0.4166666666666667
+    },
+    "raw_unigram": {
+      "correct": 271,
+      "total": 288,
+      "hard_correct": 79,
+      "hard_total": 96,
+      "accuracy": 0.9409722222222222,
+      "hard_accuracy": 0.8229166666666666
+    },
+    "raw_2_3gram": {
+      "correct": 265,
+      "total": 288,
+      "hard_correct": 74,
+      "hard_total": 96,
+      "accuracy": 0.9201388888888888,
+      "hard_accuracy": 0.7708333333333334
+    },
+    "shuffled_motifs": {
+      "correct": 82,
+      "total": 288,
+      "hard_c
+/opt/pyvenv/bin/python posthoc_prune.py 
+ {
+  "old": {
+    "worlds": 12,
+    "removed_mean": 31.5,
+    "metrics": {
+      "pattern_mdl": {
+        "correct": 197,
+        "total": 288,
+        "accuracy": 0.6840277777777778,
+        "hard_correct": 43,
+        "hard_total": 96
+      },
+      "after_pruning": {
+        "correct": 263,
+        "total": 288,
+        "accuracy": 0.9131944444444444,
+        "hard_correct": 73,
+        "hard_total": 96
+      },
+      "raw_unigram": {
+        "correct": 271,
+        "total": 288,
+        "accuracy": 0.9409722222222222,
+        "hard_correct": 79,
+        "hard_total": 96
+      },
+      "raw_2_3gram": {
+        "correct": 265,
+        "total": 288,
+        "accuracy": 0.9201388888888888,
+        "hard_correct": 74,
+        "hard_total": 96
+      },
+      "shuffled_motifs": {
+        "correct": 82,
+        "total": 288,
+        "accuracy": 0.2847222222222222,
+        "hard_correct": 26,
+        "hard_total": 96
+      },
+      "oracle_feature_jaccard": {
+        "correct": 277,
+        
+/opt/pyvenv/bin/python style_stress.py 
+ {
+  "worlds": 12,
+  "mean_slot_recall": 1.0,
+  "mean_slot_precision": 1.0,
+  "metrics": {
+    "pattern_mdl": {
+      "correct": 152,
+      "total": 288,
+      "accuracy": 0.5277777777777778
+    },
+    "pattern_pruned": {
+      "correct": 194,
+      "total": 288,
+      "accuracy": 0.6736111111111112
+    },
+    "raw_unigram": {
+      "correct": 266,
+      "total": 288,
+      "accuracy": 0.9236111111111112
+    },
+    "oracle": {
+      "correct": 278,
+      "total": 288,
+      "accuracy": 0.9652777777777778
+    }
+  }
+}
+
+/opt/pyvenv/bin/python -m pytest -q test_e137.py 
+ ..........                                                               [100%]
+10 passed in 0.08s
+
+{
+  "all_reproduced": true,
+  "count": 6,
+  "shas": {
+    "SUMMARY.json": "4e640cecd90e0c96a57ba48e2b6c7695d2e7b6e68b40d7bef47b997098782aff",
+    "RESULTS.json": "719ee64111627c2f7775ee472d5c20e171c2024bcbf32eec3e59970b7b1025ac",
+    "POSTHOC_RESULTS.json": "cb4c55896898afc88a62cc49f0ed25131db801d9690e0685661b681650fbd043",
+    "POSTHOC_SUMMARY.json": "6b2c7e514fc6c0d6c4bc0237c21266e46deba6d227b4cb6b860fc2a5250b2133",
+    "STYLE_STRESS_RESULTS.json": "851b81e54dc247d8c9eff81b9ea50bcab0644333a0ae0c49c4e81d1a5eb1c917",
+    "STYLE_STRESS_SUMMARY.json": "3eb0624755a384deb60fd3202f2982009a38a6697a61f70bfd36e253b02997a6"
+  }
+}

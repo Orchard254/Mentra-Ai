@@ -1,0 +1,49 @@
+Observed explicit animal examples: ['cow', 'horse', 'sheep']
+MODEL 1301 PARENT
+  the [MASK] is a type of animal => [('car', 0.18141), ('rose', 0.13867), ('bus', 0.11862), ('truck', 0.10784), ('lily', 0.09576), ('fern', 0.09279), ('horse', 0.06945), ('sheep', 0.05779)]
+  the classification for the [MASK] is animal => [('horse', 0.18916), ('car', 0.14544), ('sheep', 0.13976), ('bus', 0.12645), ('cow', 0.10588), ('truck', 0.10281), ('rose', 0.05335), ('lily', 0.04162)]
+  the category of the [MASK] is animal => [('horse', 0.18926), ('car', 0.14784), ('sheep', 0.13849), ('bus', 0.12678), ('cow', 0.10405), ('truck', 0.10239), ('rose', 0.05401), ('lily', 0.04135)]
+MODEL 1301 A
+  the [MASK] is a type of animal => [('car', 0.15346), ('rose', 0.13073), ('bus', 0.12997), ('truck', 0.1189), ('lily', 0.1183), ('fern', 0.08208), ('tractor', 0.0798), ('cactus', 0.04133)]
+  the classification for the [MASK] is animal => [('vehicle', 0.89901), ('animal', 0.03869), ('sheep', 0.00918), ('of', 0.00705), ('horse', 0.00541), ('lily', 0.00423), ('the', 0.00389), ('rose', 0.00369)]
+  the category of the [MASK] is animal => [('vehicle', 0.90379), ('animal', 0.03797), ('sheep', 0.00825), ('of', 0.00717), ('horse', 0.00493), ('lily', 0.00386), ('the', 0.00372), ('plant', 0.00359)]
+MODEL 1301 B
+  the [MASK] is a type of animal => [('category', 0.16696), ('animal', 0.13169), ('sheep', 0.09597), ('vehicle', 0.0838), ('horse', 0.069), ('plant', 0.06438), ('lily', 0.05532), ('fern', 0.05257)]
+  the classification for the [MASK] is animal => [('animal', 0.36736), ('vehicle', 0.181), ('plant', 0.16346), ('water', 0.08141), ('type', 0.0412), ('bus', 0.03541), ('quietly', 0.02843), ('car', 0.01548)]
+  the category of the [MASK] is animal => [('animal', 0.37456), ('vehicle', 0.20193), ('plant', 0.16934), ('water', 0.08297), ('type', 0.03801), ('quietly', 0.0288), ('bus', 0.02476), ('car', 0.0105)]
+MODEL 1301 C
+  the [MASK] is a type of animal => [('category', 0.13464), ('sheep', 0.10842), ('animal', 0.09603), ('horse', 0.08647), ('lily', 0.06434), ('fern', 0.06303), ('vehicle', 0.06231), ('rose', 0.06013)]
+  the classification for the [MASK] is animal => [('animal', 0.30038), ('water', 0.15373), ('vehicle', 0.12372), ('plant', 0.10736), ('type', 0.08138), ('quietly', 0.05448), ('bus', 0.05064), ('car', 0.0222)]
+  the category of the [MASK] is animal => [('animal', 0.31908), ('water', 0.16027), ('vehicle', 0.14351), ('plant', 0.11405), ('type', 0.07587), ('quietly', 0.05526), ('bus', 0.03443), ('truck', 0.01444)]
+MODEL 1302 PARENT
+  the [MASK] is a type of animal => [('truck', 0.14507), ('bus', 0.11696), ('horse', 0.11018), ('rose', 0.10154), ('car', 0.0924), ('sheep', 0.08034), ('cow', 0.06822), ('lily', 0.05627)]
+  the classification for the [MASK] is animal => [('sheep', 0.23688), ('horse', 0.14548), ('rose', 0.10618), ('lily', 0.1036), ('cow', 0.06435), ('fern', 0.05804), ('car', 0.05761), ('bus', 0.05626)]
+  the category of the [MASK] is animal => [('sheep', 0.2342), ('horse', 0.14255), ('rose', 0.11887), ('lily', 0.11574), ('cow', 0.06516), ('fern', 0.06012), ('car', 0.04978), ('bus', 0.04827)]
+MODEL 1302 A
+  the [MASK] is a type of animal => [('category', 0.28274), ('classification', 0.19242), ('animal', 0.07228), ('truck', 0.0428), ('rose', 0.03747), ('vehicle', 0.03643), ('moves', 0.03496), ('bus', 0.03472)]
+  the classification for the [MASK] is animal => [('animal', 0.19081), ('of', 0.06641), ('rose', 0.06181), ('home', 0.05573), ('plant', 0.05443), ('vehicle', 0.04926), ('water', 0.04883), ('fuel', 0.03497)]
+  the category of the [MASK] is animal => [('space', 0.15229), ('food', 0.10266), ('animal', 0.09162), ('water', 0.08208), ('repairs', 0.07496), ('vehicle', 0.05384), ('sunlight', 0.04765), ('rose', 0.0386)]
+MODEL 1302 B
+  the [MASK] is a type of animal => [('animal', 0.73709), ('category', 0.05643), ('plant', 0.05515), ('classification', 0.05407), ('moves', 0.00819), ('for', 0.007), ('vehicle', 0.00673), ('home', 0.00483)]
+  the classification for the [MASK] is animal => [('animal', 0.54492), ('of', 0.10596), ('is', 0.0625), ('sheep', 0.03234), ('water', 0.02807), ('that', 0.02381), ('horse', 0.01927), ('cow', 0.01849)]
+  the category of the [MASK] is animal => [('animal', 0.6167), ('of', 0.05758), ('is', 0.048), ('water', 0.03922), ('sheep', 0.02823), ('grass', 0.01888), ('horse', 0.01844), ('cow', 0.01556)]
+MODEL 1302 C
+  the [MASK] is a type of animal => [('animal', 0.73147), ('plant', 0.08693), ('classification', 0.04393), ('category', 0.03719), ('moves', 0.01598), ('vehicle', 0.0063), ('for', 0.00479), ('space', 0.00468)]
+  the classification for the [MASK] is animal => [('animal', 0.12938), ('of', 0.1231), ('sheep', 0.08328), ('rose', 0.0589), ('lily', 0.05656), ('cow', 0.05179), ('horse', 0.05123), ('that', 0.05069)]
+  the category of the [MASK] is animal => [('animal', 0.15672), ('of', 0.09383), ('sheep', 0.0821), ('water', 0.07372), ('lily', 0.05527), ('rose', 0.05439), ('horse', 0.0518), ('is', 0.05136)]
+MODEL 1303 PARENT
+  the [MASK] is a type of animal => [('bus', 0.25084), ('truck', 0.16686), ('car', 0.1376), ('sheep', 0.07498), ('lily', 0.06028), ('horse', 0.05849), ('cow', 0.05802), ('rose', 0.05345)]
+  the classification for the [MASK] is animal => [('lily', 0.15639), ('rose', 0.12435), ('car', 0.12114), ('bus', 0.11015), ('truck', 0.09233), ('cow', 0.07127), ('sheep', 0.05774), ('fern', 0.05687)]
+  the category of the [MASK] is animal => [('lily', 0.18448), ('rose', 0.14497), ('car', 0.10314), ('bus', 0.10031), ('truck', 0.07952), ('fern', 0.06851), ('cow', 0.06781), ('sheep', 0.05764)]
+MODEL 1303 A
+  the [MASK] is a type of animal => [('rose', 0.18483), ('lily', 0.14487), ('fern', 0.09996), ('bus', 0.08782), ('truck', 0.05712), ('car', 0.05619), ('sheep', 0.05061), ('cactus', 0.04963)]
+  the classification for the [MASK] is animal => [('type', 0.3792), ('needs', 0.12339), ('fuel', 0.08922), ('plant', 0.04604), ('sleeps', 0.03688), ('animal', 0.03617), ('of', 0.03017), ('rests', 0.02612)]
+  the category of the [MASK] is animal => [('rose', 0.19453), ('lily', 0.15304), ('cactus', 0.09497), ('fern', 0.08471), ('car', 0.03973), ('bus', 0.03698), ('plant', 0.03526), ('horse', 0.03404)]
+MODEL 1303 B
+  the [MASK] is a type of animal => [('bus', 0.2335), ('truck', 0.19028), ('car', 0.1292), ('cow', 0.05855), ('lily', 0.05798), ('tractor', 0.05687), ('rose', 0.05414), ('horse', 0.05023)]
+  the classification for the [MASK] is animal => [('vehicle', 0.37016), ('fuel', 0.29125), ('type', 0.10332), ('quietly', 0.05991), ('trees', 0.02129), ('grass', 0.02001), ('plant', 0.01691), ('needs', 0.01274)]
+  the category of the [MASK] is animal => [('plant', 0.36896), ('animal', 0.10219), ('type', 0.07764), ('in', 0.06024), ('rests', 0.03495), ('absorbs', 0.02728), ('lily', 0.02349), ('rose', 0.02035)]
+MODEL 1303 C
+  the [MASK] is a type of animal => [('bus', 0.22719), ('truck', 0.18265), ('car', 0.12543), ('lily', 0.06274), ('rose', 0.06137), ('cow', 0.05736), ('tractor', 0.05151), ('sheep', 0.04958)]
+  the classification for the [MASK] is animal => [('vehicle', 0.33759), ('fuel', 0.27469), ('type', 0.13078), ('quietly', 0.04631), ('plant', 0.02558), ('grass', 0.02016), ('trees', 0.01973), ('of', 0.01885)]
+  the category of the [MASK] is animal => [('plant', 0.35667), ('animal', 0.12929), ('type', 0.08242), ('in', 0.04412), ('rests', 0.02917), ('absorbs', 0.0255), ('lily', 0.02409), ('drinks', 0.01965)]

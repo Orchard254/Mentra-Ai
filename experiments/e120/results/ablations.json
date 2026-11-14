@@ -1,0 +1,124 @@
+{
+  "experiment": "E120_POST_HOC_ABLATIONS",
+  "seeds": {
+    "1301": {
+      "heldout_alias": {
+        "seed": 1301,
+        "group": "heldout_alias",
+        "examples": 640,
+        "normal": 640,
+        "symbolic": 640,
+        "nearest_without_relation": 330,
+        "untrained_neural": 82,
+        "no_query": 97,
+        "wrong_relation_request": 10,
+        "wrong_parent_keys": 68,
+        "wrong_relation_labels": 10,
+        "no_table_copy_prior": 40
+      },
+      "heldout_parent": {
+        "seed": 1301,
+        "group": "heldout_parent",
+        "examples": 480,
+        "normal": 480,
+        "symbolic": 480,
+        "nearest_without_relation": 251,
+        "untrained_neural": 57,
+        "no_query": 15,
+        "wrong_relation_request": 14,
+        "wrong_parent_keys": 53,
+        "wrong_relation_labels": 14,
+        "no_table_copy_prior": 17
+      }
+    },
+    "1302": {
+      "heldout_alias": {
+        "seed": 1302,
+        "group": "heldout_alias",
+        "examples": 640,
+        "normal": 640,
+        "symbolic": 640,
+        "nearest_without_relation": 311,
+        "untrained_neural": 69,
+        "no_query": 95,
+        "wrong_relation_request": 10,
+        "wrong_parent_keys": 45,
+        "wrong_relation_labels": 10,
+        "no_table_copy_prior": 30
+      },
+      "heldout_parent": {
+        "seed": 1302,
+        "group": "heldout_parent",
+        "examples": 480,
+        "normal": 480,
+        "symbolic": 480,
+        "nearest_without_relation": 229,
+        "untrained_neural": 49,
+        "no_query": 16,
+        "wrong_relation_request": 4,
+        "wrong_parent_keys": 36,
+        "wrong_relation_labels": 4,
+        "no_table_copy_prior": 19
+      }
+    },
+    "1303": {
+      "heldout_alias": {
+        "seed": 1303,
+        "group": "heldout_alias",
+        "examples": 640,
+        "normal": 640,
+        "symbolic": 640,
+        "nearest_without_relation": 325,
+        "untrained_neural": 75,
+        "no_query": 88,
+        "wrong_relation_request": 13,
+        "wrong_parent_keys": 46,
+        "wrong_relation_labels": 13,
+        "no_table_copy_prior": 35
+      },
+      "heldout_parent": {
+        "seed": 1303,
+        "group": "heldout_parent",
+        "examples": 480,
+        "normal": 480,
+        "symbolic": 480,
+        "nearest_without_relation": 236,
+        "untrained_neural": 50,
+        "no_query": 15,
+        "wrong_relation_request": 5,
+        "wrong_parent_keys": 38,
+        "wrong_relation_labels": 5,
+        "no_table_copy_prior": 15
+      }
+    }
+  },
+  "aggregate": {
+    "heldout_alias": {
+      "seed": 3906,
+      "examples": 1920,
+      "normal": 1920,
+      "symbolic": 1920,
+      "nearest_without_relation": 966,
+      "untrained_neural": 226,
+      "no_query": 280,
+      "wrong_relation_request": 33,
+      "wrong_parent_keys": 159,
+      "wrong_relation_labels": 33,
+      "no_table_copy_prior": 105
+    },
+    "heldout_parent": {
+      "seed": 3906,
+      "examples": 1440,
+      "normal": 1440,
+      "symbolic": 1440,
+      "nearest_without_relation": 716,
+      "untrained_neural": 156,
+      "no_query": 46,
+      "wrong_relation_request": 23,
+      "wrong_parent_keys": 127,
+      "wrong_relation_labels": 23,
+      "no_table_copy_prior": 51
+    }
+  },
+  "caveat": "Ablations performed after seeing high validation scores. Query, edge keys, and edge relation inputs are separate structured fields, not text. Random head is not a trained control. The fixed E119 shortcut is given the prior full trained fact mapping. Symbolic join is optimal and unlearned."
+}

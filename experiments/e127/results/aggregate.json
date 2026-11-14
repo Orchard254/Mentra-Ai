@@ -1,0 +1,149 @@
+{
+  "experiment": "E127",
+  "verdict": "new neural learned lagged dependencies but lost to nonneural baseline; common shocks and false copying remain",
+  "source": "first independently implemented E127 simulator, still model-author-created and not externally blinded",
+  "new_trainable_weights_per_seed": 1756,
+  "old_weights_frozen": true,
+  "data": "3 model lineages \u00d7 6 conditions \u00d7 180 main networks + 140 post-training confirmation networks per condition",
+  "seed_split": "training/development use different RNG from main test and post-training confirmation",
+  "warnings": [
+    "E126 original pretraining and E127 investigation use simulator-generated binary data, not natural reports",
+    "E127 architecture explicitly contains lag0/1/2 experts and pre-engineered time-alignment features",
+    "E127 regression is not original E105 Academy checkpoint; E106 surrogate lineage",
+    "the selected decision threshold 0.5 is fixed; other thresholds in controls are post-hoc",
+    "statistical baseline devised after initial E127 accuracy inspected; its explicit cutoff is fixed, not test-label-selected",
+    "same authored E127 generator family used for new head training and its tests",
+    "correlation and common cause not causally identifiable from passive binary reports without additional interventions",
+    "no repository CI run; all test results are local"
+  ],
+  "rows": [
+    {
+      "test": "clean_new",
+      "n_main": 540,
+      "E126_frozen": 487,
+      "E127_new": 355,
+      "E127_posthoc_q70": 500,
+      "statistical_lag": 518,
+      "independent_all": 55,
+      "n_confirmation": 420,
+      "confirmation_E126": 385,
+      "confirmation_E127": 276,
+      "confirmation_statistical": 384,
+      "confirmation_E127_posthoc_q70": 380,
+      "mean_test_utility_E127": 0.28445,
+      "mean_test_utility_lag_statistical": 0.33194,
+      "mean_test_utility_independent": 0.27444
+    },
+    {
+      "test": "delayed",
+      "n_main": 540,
+      "E126_frozen": 49,
+      "E127_new": 352,
+      "E127_posthoc_q70": 477,
+      "statistical_lag": 484,
+      "independent_all": 61,
+      "n_confirmation": 420,
+      "confirmation_E126": 39,
+      "confirmation_E127": 280,
+      "confirmation_statistical": 377,
+      "confirmation_E127_posthoc_q70": 383,
+      "mean_test_utility_E127": 0.12945,
+      "mean_test_utility_lag_statistical": 0.13722,
+      "mean_test_utility_independent": 0.23028
+    },
+    {
+      "test": "drifting",
+      "n_main": 540,
+      "E126_frozen": 113,
+      "E127_new": 442,
+      "E127_posthoc_q70": 506,
+      "statistical_lag": 530,
+      "independent_all": 54,
+      "n_confirmation": 420,
+      "confirmation_E126": 73,
+      "confirmation_E127": 344,
+      "confirmation_statistical": 403,
+      "confirmation_E127_posthoc_q70": 396,
+      "mean_test_utility_E127": 0.05555,
+      "mean_test_utility_lag_statistical": 0.03833,
+      "mean_test_utility_independent": 0.095
+    },
+    {
+      "test": "common_shock",
+      "n_main": 540,
+      "E126_frozen": 8,
+      "E127_new": 128,
+      "E127_posthoc_q70": 283,
+      "statistical_lag": 252,
+      "independent_all": 73,
+      "n_confirmation": 420,
+      "confirmation_E126": 1,
+      "confirmation_E127": 81,
+      "confirmation_statistical": 188,
+      "confirmation_E127_posthoc_q70": 206,
+      "mean_test_utility_E127": 0.12528,
+      "mean_test_utility_lag_statistical": 0.1175,
+      "mean_test_utility_independent": 0.09889
+    },
+    {
+      "test": "combined",
+      "n_main": 540,
+      "E126_frozen": 28,
+      "E127_new": 275,
+      "E127_posthoc_q70": 416,
+      "statistical_lag": 436,
+      "independent_all": 51,
+      "n_confirmation": 420,
+      "confirmation_E126": 15,
+      "confirmation_E127": 213,
+      "confirmation_statistical": 335,
+      "confirmation_E127_posthoc_q70": 318,
+      "mean_test_utility_E127": 0.21584,
+      "mean_test_utility_lag_statistical": 0.22972,
+      "mean_test_utility_independent": 0.27417
+    },
+    {
+      "test": "counterfactual_no_copy",
+      "n_main": 540,
+      "E126_frozen": 5,
+      "E127_new": 274,
+      "E127_posthoc_q70": 462,
+      "statistical_lag": 326,
+      "independent_all": 540,
+      "n_confirmation": 420,
+      "confirmation_E126": 11,
+      "confirmation_E127": 203,
+      "confirmation_statistical": 251,
+      "confirmation_E127_posthoc_q70": 364,
+      "mean_test_utility_E127": 0.38472,
+      "mean_test_utility_lag_statistical": 0.42583,
+      "mean_test_utility_independent": 0.39333
+    }
+  ],
+  "saved_checkpoint_hashes": [
+    {
+      "path": "mentra_e124/results/seed_1301_trust.pt",
+      "sha256": "37115487f7778d5742c2c834d04cafaaa87b8d1e44de4c7abef0d072202b8da0"
+    },
+    {
+      "path": "mentra_e125/results/seed_1301_copy.pt",
+      "sha256": "cafe606d25def07e8bd4f90bb07afc53f0b036623431f56f380102e1ae2bf91c"
+    },
+    {
+      "path": "mentra_e126/results/seed_1301_unsupervised.pt",
+      "sha256": "7ee56df252a62adbf49aaa635149243a042347b4bc2b422a525fa2e4ee59a8ae"
+    },
+    {
+      "path": "mentra_e127/results/seed_1301_temporal.pt",
+      "sha256": "acfdc7560dcef9d946d285d9c50e54a1c0ea04720f742601978567c3a7a37915"
+    },
+    {
+      "path": "mentra_e127/results/seed_1302_temporal.pt",
+      "sha256": "18610c72ef07aec49adba48fb04a7bb854bd2d056ed4fcc8dabdba137ee02e85"
+    },
+    {
+      "path": "mentra_e127/results/seed_1303_temporal.pt",
+      "sha256": "0e76adee5a92f0277b26718d37c2592cbb64c98458feec1dc35052c8b684d6a0"
+    }
+  ]
+}

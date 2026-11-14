@@ -1,0 +1,155 @@
+{
+  "steps": 1600,
+  "seeds": [
+    41,
+    42,
+    43
+  ],
+  "training_examples": 16000,
+  "memory_sentences_per_world": 54,
+  "worlds_per_test_split": 18,
+  "membership_queries_per_seed_split": 486,
+  "models_trained": 6,
+  "checkpoint_reproduced": 6,
+  "focused_tests": 10,
+  "summary": {
+    "ordered_neural": {
+      "world_list_known_templates": {
+        "f1": 0.8864,
+        "precision": 0.8034,
+        "recall": 1.0,
+        "accuracy": 0.9102,
+        "aggregate_tp": 486,
+        "aggregate_fp": 131
+      },
+      "world_list_UNSEEN_templates": {
+        "f1": 0.241,
+        "precision": 0.4286,
+        "recall": 0.2017,
+        "accuracy": 0.6337,
+        "aggregate_tp": 98,
+        "aggregate_fp": 146
+      },
+      "heldout_names_known_templates": {
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "accuracy": 1.0,
+        "aggregate_tp": 3558,
+        "aggregate_fp": 0
+      },
+      "heldout_names_UNSEEN_templates": {
+        "f1": 0.2395,
+        "precision": 0.6667,
+        "recall": 0.163,
+        "accuracy": 0.6964,
+        "aggregate_tp": 532,
+        "aggregate_fp": 0
+      }
+    },
+    "bag_neural": {
+      "world_list_known_templates": {
+        "f1": 0.6749,
+        "precision": 0.5122,
+        "recall": 0.9918,
+        "accuracy": 0.679,
+        "aggregate_tp": 482,
+        "aggregate_fp": 464
+      },
+      "world_list_UNSEEN_templates": {
+        "f1": 0.5793,
+        "precision": 0.4586,
+        "recall": 0.7881,
+        "accuracy": 0.6214,
+        "aggregate_tp": 383,
+        "aggregate_fp": 449
+      },
+      "heldout_names_known_templates": {
+        "f1": 0.9475,
+        "precision": 0.9073,
+        "recall": 0.9916,
+        "accuracy": 0.9566,
+        "aggregate_tp": 3528,
+        "aggregate_fp": 361
+      },
+      "heldout_names_UNSEEN_templates": {
+        "f1": 0.7763,
+        "precision": 0.8375,
+        "recall": 0.7442,
+        "accuracy": 0.8577,
+        "aggregate_tp": 2429,
+        "aggregate_fp": 446
+      }
+    },
+    "lexical": {
+      "world_list_known_templates": {
+        "tp": 162,
+        "fp": 324,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "accuracy": 0.3333,
+        "top_evidence_recall": 0.8395,
+        "num_worlds": 18,
+        "num_queries": 486
+      },
+      "world_list_UNSEEN_templates": {
+        "tp": 162,
+        "fp": 324,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.3333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "accuracy": 0.3333,
+        "top_evidence_recall": 0.8951,
+        "num_worlds": 18,
+        "num_queries": 486
+      }
+    },
+    "rules": {
+      "world_list_known_templates": {
+        "tp": 162,
+        "fp": 0,
+        "fn": 0,
+        "tn": 324,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0,
+        "top_evidence_recall": 1.0,
+        "num_worlds": 18,
+        "num_queries": 486
+      },
+      "world_list_UNSEEN_templates": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 162,
+        "tn": 324,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.6667,
+        "top_evidence_recall": 0.0123,
+        "num_worlds": 18,
+        "num_queries": 486
+      }
+    }
+  },
+  "ablation": {
+    "known": {
+      "gold_top_rate": 1.0,
+      "full_accept_rate": 1.0,
+      "removed_support_flip_rate": 0.9609,
+      "removed_irrelevant_flip_rate": 0.0
+    },
+    "unseen": {
+      "gold_top_rate": 0.8539,
+      "full_accept_rate": 0.2017,
+      "removed_support_flip_rate": 0.1626,
+      "removed_irrelevant_flip_rate": 0.0021
+    }
+  }
+}

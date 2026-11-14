@@ -1,0 +1,3403 @@
+{
+  "title": "E132 foundation observation-only pattern discovery",
+  "protocol_sha256": "44d438c94c282186734d5dcaf548187a47dc01ad035f15800f2c3af9c36789d3",
+  "training_sentences": 585,
+  "unique_training_sentences": 531,
+  "test_fact_count": 216,
+  "test_category_count": 9,
+  "registered_words": 63,
+  "provisional_words": {},
+  "fixed_alphabet": "abcdefghijklmnopqrstuvwxyz",
+  "no_actual_neuron_allocation": true,
+  "manual_whitespace_token_boundaries": true,
+  "heldout_categories": {
+    "goat": "animal",
+    "tractor": "vehicle",
+    "cactus": "plant"
+  },
+  "seeds": [
+    {
+      "seed": 1301,
+      "curve": [
+        [
+          90,
+          1.3789
+        ],
+        [
+          180,
+          0.8479
+        ],
+        [
+          270,
+          0.4791
+        ],
+        [
+          360,
+          0.4728
+        ],
+        [
+          450,
+          0.3211
+        ]
+      ],
+      "summary": {
+        "fact": {
+          "total": 216,
+          "neural": 16,
+          "ngram": 104,
+          "retrieval": 181,
+          "fused": 20,
+          "provisional": 87,
+          "mean_confidence": 0.5207
+        },
+        "category": {
+          "total": 9,
+          "neural": 3,
+          "ngram": 3,
+          "retrieval": 5,
+          "fused": 3,
+          "provisional": 9,
+          "mean_confidence": 0.4144
+        }
+      },
+      "samples": [
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "is",
+            "a",
+            "type",
+            "of",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "vehicle",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.3777316212654114,
+          "margin": 0.07653045654296875,
+          "top5": [
+            [
+              "plant",
+              0.3777316212654114
+            ],
+            [
+              "vehicle",
+              0.3012011647224426
+            ],
+            [
+              "animal",
+              0.2933230996131897
+            ],
+            [
+              "of",
+              0.00504880677908659
+            ],
+            [
+              "today",
+              0.004231987055391073
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.5172037482261658
+            ],
+            [
+              "of",
+              0.21953918039798737
+            ],
+            [
+              "type",
+              0.10559426248073578
+            ],
+            [
+              "the",
+              0.05958987772464752
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.41507965326309204,
+          "margin": 0.09364518523216248,
+          "top5": [
+            [
+              "plant",
+              0.41507965326309204
+            ],
+            [
+              "animal",
+              0.32143446803092957
+            ],
+            [
+              "vehicle",
+              0.24072928726673126
+            ],
+            [
+              "a",
+              0.005917638074606657
+            ],
+            [
+              "the",
+              0.0047660102136433125
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7404232621192932
+            ],
+            [
+              "for",
+              0.08625516295433044
+            ],
+            [
+              "classification",
+              0.06382288783788681
+            ],
+            [
+              "goat",
+              0.04634538292884827
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.4475313425064087,
+          "margin": 0.1601361334323883,
+          "top5": [
+            [
+              "plant",
+              0.4475313425064087
+            ],
+            [
+              "animal",
+              0.2873952090740204
+            ],
+            [
+              "vehicle",
+              0.24474146962165833
+            ],
+            [
+              "of",
+              0.005446930881589651
+            ],
+            [
+              "a",
+              0.0041711959056556225
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.643263041973114
+            ],
+            [
+              "category",
+              0.19928473234176636
+            ],
+            [
+              "of",
+              0.0623222216963768
+            ],
+            [
+              "goat",
+              0.0402638241648674
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "tractor",
+            "is",
+            "a",
+            "type",
+            "of",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.3851596713066101,
+          "margin": 0.08767735958099365,
+          "top5": [
+            [
+              "plant",
+              0.3851596713066101
+            ],
+            [
+              "vehicle",
+              0.29748231172561646
+            ],
+            [
+              "animal",
+              0.29189103841781616
+            ],
+            [
+              "of",
+              0.004359950311481953
+            ],
+            [
+              "today",
+              0.0037449481897056103
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.5298690795898438
+            ],
+            [
+              "of",
+              0.2249152660369873
+            ],
+            [
+              "type",
+              0.10818006098270416
+            ],
+            [
+              "the",
+              0.061049122363328934
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.4127052128314972,
+          "margin": 0.0906037986278534,
+          "top5": [
+            [
+              "plant",
+              0.4127052128314972
+            ],
+            [
+              "animal",
+              0.3221014142036438
+            ],
+            [
+              "vehicle",
+              0.24022474884986877
+            ],
+            [
+              "a",
+              0.00649696309119463
+            ],
+            [
+              "the",
+              0.006269395351409912
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7571434378623962
+            ],
+            [
+              "for",
+              0.08820296823978424
+            ],
+            [
+              "classification",
+              0.06526413559913635
+            ],
+            [
+              "the",
+              0.04167645797133446
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.45016810297966003,
+          "margin": 0.1648884117603302,
+          "top5": [
+            [
+              "plant",
+              0.45016810297966003
+            ],
+            [
+              "animal",
+              0.28527969121932983
+            ],
+            [
+              "vehicle",
+              0.24399183690547943
+            ],
+            [
+              "of",
+              0.005155606660991907
+            ],
+            [
+              "a",
+              0.004246728494763374
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.6558457612991333
+            ],
+            [
+              "category",
+              0.2031828910112381
+            ],
+            [
+              "of",
+              0.06354129314422607
+            ],
+            [
+              "the",
+              0.0361005961894989
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "cactus",
+            "is",
+            "a",
+            "type",
+            "of",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.38223740458488464,
+          "margin": 0.08380842208862305,
+          "top5": [
+            [
+              "plant",
+              0.38223740458488464
+            ],
+            [
+              "vehicle",
+              0.2984289824962616
+            ],
+            [
+              "animal",
+              0.2949926555156708
+            ],
+            [
+              "of",
+              0.004517808090895414
+            ],
+            [
+              "category",
+              0.003381056245416403
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.5364461541175842
+            ],
+            [
+              "of",
+              0.22770705819129944
+            ],
+            [
+              "type",
+              0.10952286422252655
+            ],
+            [
+              "the",
+              0.061806902289390564
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.41082918643951416,
+          "margin": 0.0873771607875824,
+          "top5": [
+            [
+              "plant",
+              0.41082918643951416
+            ],
+            [
+              "animal",
+              0.32345202565193176
+            ],
+            [
+              "vehicle",
+              0.24116337299346924
+            ],
+            [
+              "a",
+              0.00627881707623601
+            ],
+            [
+              "the",
+              0.005966567900031805
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7658017873764038
+            ],
+            [
+              "for",
+              0.0892116129398346
+            ],
+            [
+              "classification",
+              0.06601046770811081
+            ],
+            [
+              "the",
+              0.04215305298566818
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.4482174217700958,
+          "margin": 0.16195213794708252,
+          "top5": [
+            [
+              "plant",
+              0.4482174217700958
+            ],
+            [
+              "animal",
+              0.2862652838230133
+            ],
+            [
+              "vehicle",
+              0.2451297491788864
+            ],
+            [
+              "of",
+              0.005383073352277279
+            ],
+            [
+              "a",
+              0.004077735356986523
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.66233229637146
+            ],
+            [
+              "category",
+              0.2051924467086792
+            ],
+            [
+              "of",
+              0.0641697347164154
+            ],
+            [
+              "the",
+              0.036457642912864685
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 7,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "home",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "home",
+          "prob": 0.4313274323940277,
+          "margin": 0.3078761547803879,
+          "top5": [
+            [
+              "home",
+              0.4313274323940277
+            ],
+            [
+              "grass",
+              0.12345127761363983
+            ],
+            [
+              "trees",
+              0.09676049649715424
+            ],
+            [
+              "vehicle",
+              0.0307991411536932
+            ],
+            [
+              "we",
+              0.030653534457087517
+            ]
+          ],
+          "attended": [
+            [
+              "eats",
+              0.4884498119354248
+            ],
+            [
+              "we",
+              0.13780751824378967
+            ],
+            [
+              "outside",
+              0.12386962026357651
+            ],
+            [
+              "goat",
+              0.1118643581867218
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "eats",
+            "grass",            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "parks",
+          "ngram": "the",
+          "retrieval": "grass",
+          "fused": "parks",
+          "prob": 0.5883128643035889,
+          "margin": 0.3792378902435303,
+          "top5": [
+            [
+              "parks",
+              0.5883128643035889
+            ],
+            [
+              "walks",
+              0.2090749740600586
+            ],
+            [
+              "rests",
+              0.18937446177005768
+            ],
+            [
+              "moves",
+              0.0029506294522434473
+            ],
+            [
+              "near",
+              0.002565548289567232
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.8523803949356079
+            ],
+            [
+              "eats",
+              0.06295620650053024
+            ],
+            [
+              "today",
+              0.05689409002661705
+            ],
+            [
+              "the",
+              0.02383340336382389
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 8,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "the",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "the",
+          "prob": 0.7157703638076782,
+          "margin": 0.6269786208868027,
+          "top5": [
+            [
+              "the",
+              0.7157703638076782
+            ],
+            [
+              "that",
+              0.08879174292087555
+            ],
+            [
+              "we",
+              0.051536593586206436
+            ],
+            [
+              "of",
+              0.022002995014190674
+            ],
+            [
+              "often",
+              0.015454006381332874
+            ]
+          ],
+          "attended": [
+            [
+              "goat",
+              0.3577035367488861
+            ],
+            [
+              "eats",
+              0.2168349325656891
+            ],
+            [
+              "home",
+              0.17327746748924255
+            ],
+            [
+              "that",
+              0.09263119101524353
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 7,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "water",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "water",
+          "prob": 0.24856483936309814,
+          "margin": 0.18162419646978378,
+          "top5": [
+            [
+              "water",
+              0.24856483936309814
+            ],
+            [
+              "vehicle",
+              0.06694064289331436
+            ],
+            [
+              "is",
+              0.060630880296230316
+            ],
+            [
+              "trees",
+              0.05375044420361519
+            ],
+            [
+              "that",
+              0.04712660238146782
+            ]
+          ],
+          "attended": [
+            [
+              "drinks",
+              0.48068660497665405
+            ],
+            [
+              "we",
+              0.1398988664150238
+            ],
+            [
+              "outside",
+              0.12574945390224457
+            ],
+            [
+              "goat",
+              0.11356200277805328
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "drinks",
+            "water",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "parks",
+          "ngram": "the",
+          "retrieval": "water",
+          "fused": "parks",
+          "prob": 0.5921416282653809,
+          "margin": 0.38248100876808167,
+          "top5": [
+            [
+              "parks",
+              0.5921416282653809
+            ],
+            [
+              "walks",
+              0.2096606194972992
+            ],
+            [
+              "rests",
+              0.18463969230651855
+            ],
+            [
+              "moves",
+              0.002883405424654484
+            ],
+            [
+              "near",
+              0.002771772677078843
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.8643800616264343
+            ],
+            [
+              "today",
+              0.05769503489136696
+            ],
+            [
+              "drinks",
+              0.04976475611329079
+            ],
+            [
+              "the",
+              0.02416892535984516
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 8,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "the",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "the",
+          "prob": 0.6190975308418274,
+          "margin": 0.49572252482175827,
+          "top5": [
+            [
+              "the",
+              0.6190975308418274
+            ],
+            [
+              "that",
+              0.12337500602006912
+            ],
+            [
+              "of",
+              0.07596772164106369
+            ],
+            [
+              "we",
+              0.051964715123176575
+            ],
+            [
+              "usually",
+              0.018891939893364906
+            ]
+          ],
+          "attended": [
+            [
+              "goat",
+              0.37201958894729614
+            ],
+            [
+              "drinks",
+              0.18549099564552307
+            ],
+            [
+              "home",
+              0.18021239340305328
+            ],
+            [
+              "that",
+              0.09633848071098328
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "walks",
+            "outside"
+          ],
+          "mask": 7,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "today",
+          "ngram": "outside",
+          "retrieval": "outside",
+          "fused": "today",
+          "prob": 0.1901930719614029,
+          "margin": 0.08535975217819214,
+          "top5": [
+            [
+              "today",
+              0.1901930719614029
+            ],
+            [
+              "trees",
+              0.10483331978321075
+            ],
+            [
+              "outside",
+              0.08197785168886185
+            ],
+            [
+              "wheels",
+              0.07170820236206055
+            ],
+            [
+              "we",
+              0.07082690298557281
+            ]
+          ],
+          "attended": [
+            [
+              "walks",
+              0.2558470368385315
+            ],
+            [
+              "we",
+              0.20046885311603546
+            ],
+            [
+              "outside",
+              0.18019337952136993
+            ],
+            [
+              "goat",
+              0.16272930800914764
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "walks",
+            "outside",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "parks",
+          "ngram": "the",
+          "retrieval": "outside",
+          "fused": "parks",
+          "prob": 0.5951963663101196,
+          "margin": 0.3884183019399643,
+          "top5": [
+            [
+              "parks",
+              0.5951963663101196
+            ],
+            [
+              "walks",
+              0.20677806437015533
+            ],
+            [
+              "rests",
+              0.18426334857940674
+            ],
+            [
+              "near",
+              0.002843485912308097
+            ],
+            [
+              "moves",
+              0.0027554386761039495
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.8710443377494812
+            ],
+            [
+              "today",
+              0.0581398569047451
+            ],
+            [
+              "walks",
+              0.04243851825594902
+            ],
+            [
+              "the",
+              0.024355264380574226
+            ]
+          ],
+          "provisional": false
+        }
+      ],
+      "model_parameters": 26802,
+      "category_overlap_baseline": {
+        "goat": "animal",
+        "tractor": "vehicle",
+        "cactus": "plant"
+      },
+      "fingerprint": "bfb0f5c495a366299fb2c0af99aec05c39585d67ba031db22735c59f3e6524dd"
+    },
+    {
+      "seed": 1302,
+      "curve": [
+        [
+          90,
+          1.4013
+        ],
+        [
+          180,
+          0.6132
+        ],
+        [
+          270,
+          0.5882
+        ],
+        [
+          360,
+          0.6313
+        ],
+        [
+          450,
+          0.5069
+        ]
+      ],
+      "summary": {
+        "fact": {
+          "total": 216,
+          "neural": 38,
+          "ngram": 104,
+          "retrieval": 181,
+          "fused": 41,
+          "provisional": 182,
+          "mean_confidence": 0.4983
+        },
+        "category": {
+          "total": 9,
+          "neural": 3,
+          "ngram": 3,
+          "retrieval": 5,
+          "fused": 4,
+          "provisional": 9,
+          "mean_confidence": 0.4604
+        }
+      },
+      "samples": [
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "is",
+            "a",
+            "type",
+            "of",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "vehicle",
+          "ngram": "vehicle",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.4563496708869934,
+          "margin": 0.0676761269569397,
+          "top5": [
+            [
+              "vehicle",
+              0.4563496708869934
+            ],
+            [
+              "plant",
+              0.3886735439300537
+            ],
+            [
+              "animal",
+              0.12781645357608795
+            ],
+            [
+              "of",
+              0.006655113771557808
+            ],
+            [
+              "type",
+              0.003929647151380777
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.8062222599983215
+            ],
+            [
+              "type",
+              0.13043175637722015
+            ],
+            [
+              "the",
+              0.029962990432977676
+            ],
+            [
+              "a",
+              0.01651444472372532
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.46360889077186584,
+          "margin": 0.08095294237136841,
+          "top5": [
+            [
+              "plant",
+              0.46360889077186584
+            ],
+            [
+              "vehicle",
+              0.38265594840049744
+            ],
+            [
+              "animal",
+              0.13264572620391846
+            ],
+            [
+              "the",
+              0.002945340471342206
+            ],
+            [
+              "category",
+              0.002528134034946561
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7798668146133423
+            ],
+            [
+              "goat",
+              0.09800799936056137
+            ],
+            [
+              "the",
+              0.06415031850337982
+            ],
+            [
+              "for",
+              0.0363023579120636
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.4706653952598572,
+          "margin": 0.10073596239089966,
+          "top5": [
+            [
+              "plant",
+              0.4706653952598572
+            ],
+            [
+              "vehicle",
+              0.3699294328689575
+            ],
+            [
+              "animal",
+              0.1375676691532135
+            ],
+            [
+              "the",
+              0.0033998338039964437
+            ],
+            [
+              "wind",
+              0.0026967378798872232
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7333375215530396
+            ],
+            [
+              "goat",
+              0.09216053783893585
+            ],
+            [
+              "the",
+              0.06032291054725647
+            ],
+            [
+              "of",
+              0.05820061266422272
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "tractor",
+            "is",
+            "a",
+            "type",
+            "of",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "vehicle",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "vehicle",          "prob": 0.4553433358669281,
+          "margin": 0.06561264395713806,
+          "top5": [
+            [
+              "vehicle",
+              0.4553433358669281
+            ],
+            [
+              "plant",
+              0.38973069190979004
+            ],
+            [
+              "animal",
+              0.12769706547260284
+            ],
+            [
+              "of",
+              0.006798031274229288
+            ],
+            [
+              "type",
+              0.003837830387055874
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.8073757290840149
+            ],
+            [
+              "type",
+              0.1306183636188507
+            ],
+            [
+              "the",
+              0.030005857348442078
+            ],
+            [
+              "a",
+              0.016538072377443314
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "vehicle",
+          "prob": 0.4585969150066376,
+          "margin": 0.06823283433914185,
+          "top5": [
+            [
+              "plant",
+              0.4585969150066376
+            ],
+            [
+              "vehicle",
+              0.3903640806674957
+            ],
+            [
+              "animal",
+              0.13113053143024445
+            ],
+            [
+              "the",
+              0.0031381070148199797
+            ],
+            [
+              "of",
+              0.0025117392651736736
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.8096414804458618
+            ],
+            [
+              "the",
+              0.0665995255112648
+            ],
+            [
+              "tractor",
+              0.06357076019048691
+            ],
+            [
+              "for",
+              0.037688352167606354
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.4693228304386139,
+          "margin": 0.09392973780632019,
+          "top5": [
+            [
+              "plant",
+              0.4693228304386139
+            ],
+            [
+              "vehicle",
+              0.3753930926322937
+            ],
+            [
+              "animal",
+              0.13420848548412323
+            ],
+            [
+              "the",
+              0.0038333330303430557
+            ],
+            [
+              "wind",
+              0.0025840094313025475
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.759605348110199
+            ],
+            [
+              "the",
+              0.06248364970088005
+            ],
+            [
+              "of",
+              0.060285329818725586
+            ],
+            [
+              "tractor",
+              0.059642065316438675
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "cactus",
+            "is",
+            "a",
+            "type",
+            "of",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "vehicle",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "vehicle",
+          "prob": 0.4553784430027008,
+          "margin": 0.0650891661643982,
+          "top5": [
+            [
+              "vehicle",
+              0.4553784430027008
+            ],
+            [
+              "plant",
+              0.3902892768383026
+            ],
+            [
+              "animal",
+              0.1275184601545334
+            ],
+            [
+              "of",
+              0.006578539032489061
+            ],
+            [
+              "type",
+              0.003798502730205655
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.8058375716209412
+            ],
+            [
+              "type",
+              0.13036951422691345
+            ],
+            [
+              "the",
+              0.02994869276881218
+            ],
+            [
+              "a",
+              0.016506565734744072
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.45212993025779724,
+          "margin": 0.05914101004600525,
+          "top5": [
+            [
+              "plant",
+              0.45212993025779724
+            ],
+            [
+              "vehicle",
+              0.392988920211792
+            ],
+            [
+              "animal",
+              0.13362883031368256
+            ],
+            [
+              "the",
+              0.004066063556820154
+            ],
+            [
+              "of",
+              0.0027304186951369047
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7704007029533386
+            ],
+            [
+              "cactus",
+              0.10895653814077377
+            ],
+            [
+              "the",
+              0.06337165832519531
+            ],
+            [
+              "for",
+              0.03586171567440033
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.4618174731731415,
+          "margin": 0.08535107970237732,
+          "top5": [
+            [
+              "plant",
+              0.4618174731731415
+            ],
+            [
+              "vehicle",
+              0.37646639347076416
+            ],
+            [
+              "animal",
+              0.13846156001091003
+            ],
+            [
+              "the",
+              0.004790660459548235
+            ],
+            [
+              "wind",
+              0.0032717620488256216
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7249611616134644
+            ],
+            [
+              "cactus",
+              0.1025300920009613
+            ],
+            [
+              "the",
+              0.05963388830423355
+            ],
+            [
+              "of",
+              0.05753583088517189
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 7,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "grass",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "grass",
+          "prob": 0.8395105600357056,
+          "margin": 0.8037719205021858,
+          "top5": [
+            [
+              "grass",
+              0.8395105600357056
+            ],
+            [
+              "water",
+              0.035738639533519745
+            ],
+            [
+              "roads",
+              0.015936754643917084
+            ],
+            [
+              "quietly",
+              0.01238252129405737
+            ],
+            [
+              "we",
+              0.011927742511034012
+            ]
+          ],
+          "attended": [
+            [
+              "eats",
+              0.6162691116333008
+            ],
+            [
+              "observed",
+              0.14461840689182281
+            ],
+            [
+              "goat",
+              0.1228778064250946
+            ],
+            [
+              "outside",
+              0.08408192545175552
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "eats",
+            "grass",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "rests",
+          "ngram": "the",
+          "retrieval": "grass",
+          "fused": "rests",
+          "prob": 0.5074138045310974,
+          "margin": 0.2339053452014923,
+          "top5": [
+            [
+              "rests",
+              0.5074138045310974
+            ],
+            [
+              "parks",
+              0.2735084593296051
+            ],
+            [
+              "walks",
+              0.1999111771583557
+            ],
+            [
+              "tractor",
+              0.005844258237630129
+            ],
+            [
+              "runs",
+              0.005518421530723572
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.8962693810462952
+            ],
+            [
+              "today",
+              0.06278441846370697
+            ],
+            [
+              "eats",
+              0.03692151978611946
+            ],
+            [
+              "the",
+              0.0037646822165697813
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 8,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "observed",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "observed",
+          "prob": 0.5082610249519348,
+          "margin": 0.33480001986026764,
+          "top5": [
+            [
+              "observed",
+              0.5082610249519348
+            ],
+            [
+              "for",
+              0.17346100509166718
+            ],
+            [
+              "uses",
+              0.10383643954992294
+            ],
+            [
+              "eats",
+              0.05464524030685425
+            ],
+            [
+              "the",
+              0.03773489221930504
+            ]
+          ],
+          "attended": [
+            [
+              "that",
+              0.8779759407043457
+            ],
+            [
+              "observed",
+              0.04609651863574982
+            ],
+            [
+              "home",
+              0.022553151473402977
+            ],
+            [
+              "we",
+              0.021860718727111816
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 7,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "water",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "water",
+          "prob": 0.5341012477874756,
+          "margin": 0.37224337458610535,
+          "top5": [
+            [
+              "water",
+              0.5341012477874756
+            ],
+            [
+              "quietly",
+              0.16185787320137024
+            ],
+            [
+              "we",
+              0.05903955176472664
+            ],
+            [
+              "fuel",
+              0.038755059242248535
+            ],
+            [
+              "grass",
+              0.0338769294321537
+            ]
+          ],
+          "attended": [
+            [
+              "observed",
+              0.3095172047615051
+            ],
+            [
+              "goat",
+              0.2629871964454651
+            ],
+            [
+              "outside",
+              0.17995497584342957
+            ],
+            [
+              "drinks",
+              0.17872624099254608
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "drinks",
+            "water",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "rests",
+          "ngram": "the",
+          "retrieval": "water",
+          "fused": "rests",
+          "prob": 0.49345436692237854,
+          "margin": 0.2098270058631897,
+          "top5": [
+            [
+              "rests",
+              0.49345436692237854
+            ],
+            [
+              "parks",
+              0.28362736105918884
+            ],
+            [
+              "walks",
+              0.2048441618680954
+            ],
+            [
+              "tractor",
+              0.0052883205935359
+            ],
+            [
+              "runs",
+              0.005254069343209267
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.9251753091812134
+            ],
+            [
+              "today",
+              0.06480930000543594
+            ],
+            [
+              "drinks",
+              0.005860856734216213
+            ],
+            [
+              "the",
+              0.0038860985077917576
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 8,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "observed",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "observed",
+          "prob": 0.506905198097229,
+          "margin": 0.33738601207733154,
+          "top5": [            [
+              "observed",
+              0.506905198097229
+            ],
+            [
+              "for",
+              0.16951918601989746
+            ],
+            [
+              "uses",
+              0.1054505705833435
+            ],
+            [
+              "eats",
+              0.05853327736258507
+            ],
+            [
+              "the",
+              0.03880930319428444
+            ]
+          ],
+          "attended": [
+            [
+              "that",
+              0.8831760883331299
+            ],
+            [
+              "observed",
+              0.04636954143643379
+            ],
+            [
+              "home",
+              0.022686731070280075
+            ],
+            [
+              "we",
+              0.021990196779370308
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "walks",
+            "outside"
+          ],
+          "mask": 7,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "outside",
+          "ngram": "outside",
+          "retrieval": "outside",
+          "fused": "outside",
+          "prob": 0.757847011089325,
+          "margin": 0.6674326658248901,
+          "top5": [
+            [
+              "outside",
+              0.757847011089325
+            ],
+            [
+              "at",
+              0.09041434526443481
+            ],
+            [
+              "water",
+              0.021389974281191826
+            ],
+            [
+              "goat",
+              0.02044958807528019
+            ],
+            [
+              "quietly",
+              0.0199984610080719
+            ]
+          ],
+          "attended": [
+            [
+              "walks",
+              0.714203953742981
+            ],
+            [
+              "observed",
+              0.10770928114652634
+            ],
+            [
+              "goat",
+              0.09151723235845566
+            ],
+            [
+              "outside",
+              0.06262275576591492
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "walks",
+            "outside",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "rests",
+          "ngram": "the",
+          "retrieval": "outside",
+          "fused": "rests",
+          "prob": 0.5227429270744324,
+          "margin": 0.257760226726532,
+          "top5": [
+            [
+              "rests",
+              0.5227429270744324
+            ],
+            [
+              "parks",
+              0.2649827003479004
+            ],
+            [
+              "walks",
+              0.19321635365486145
+            ],
+            [
+              "tractor",
+              0.005828346591442823
+            ],
+            [
+              "runs",
+              0.005486465059220791
+            ]
+          ],
+          "attended": [
+            [
+              "outside",
+              0.8926344513893127
+            ],
+            [
+              "today",
+              0.0625297874212265
+            ],
+            [
+              "walks",
+              0.04082736372947693
+            ],
+            [
+              "the",
+              0.003749414114281535
+            ]
+          ],
+          "provisional": true
+        }
+      ],
+      "model_parameters": 26802,
+      "category_overlap_baseline": {
+        "goat": "animal",
+        "tractor": "vehicle",
+        "cactus": "plant"
+      },
+      "fingerprint": "1bdc3f8c8d1ab1a1d25e78c8d88d41c1b7a04d4aa367ee1b38c30bb629f5c57c"
+    },
+    {
+      "seed": 1303,
+      "curve": [
+        [
+          90,
+          1.6664
+        ],
+        [
+          180,
+          0.8042
+        ],
+        [
+          270,
+          0.5244
+        ],
+        [
+          360,
+          0.5624
+        ],
+        [
+          450,
+          0.4197
+        ]
+      ],
+      "summary": {
+        "fact": {
+          "total": 216,
+          "neural": 36,
+          "ngram": 104,
+          "retrieval": 181,
+          "fused": 38,
+          "provisional": 115,
+          "mean_confidence": 0.5754
+        },
+        "category": {
+          "total": 9,
+          "neural": 3,
+          "ngram": 3,
+          "retrieval": 5,
+          "fused": 3,
+          "provisional": 9,
+          "mean_confidence": 0.5216
+        }
+      },
+      "samples": [
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "is",
+            "a",
+            "type",
+            "of",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "vehicle",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.462564080953598,
+          "margin": 0.014175593852996826,
+          "top5": [
+            [
+              "plant",
+              0.462564080953598
+            ],
+            [
+              "animal",
+              0.4483884871006012
+            ],
+            [
+              "vehicle",
+              0.06166553124785423
+            ],
+            [
+              "type",
+              0.006005121394991875
+            ],
+            [
+              "in",
+              0.0039879316464066505
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.6446296572685242
+            ],
+            [
+              "goat",
+              0.10882250219583511
+            ],
+            [
+              "is",
+              0.08904161304235458
+            ],
+            [
+              "type",
+              0.08115297555923462
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "animal",
+          "prob": 0.5393195152282715,
+          "margin": 0.12693363428115845,
+          "top5": [
+            [
+              "animal",
+              0.5393195152282715
+            ],
+            [
+              "plant",
+              0.41238588094711304
+            ],
+            [
+              "vehicle",
+              0.028576822951436043
+            ],
+            [
+              "of",
+              0.00440083397552371
+            ],
+            [
+              "classification",
+              0.004073529038578272
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.6740463376045227
+            ],
+            [
+              "goat",
+              0.16118459403514862
+            ],
+            [
+              "classification",
+              0.08746956288814545
+            ],
+            [
+              "the",
+              0.028576921671628952
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "goat",
+            "is",
+            "animal"
+          ],
+          "mask": 6,
+          "answer": "animal",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.5140551328659058,
+          "margin": 0.07364282011985779,
+          "top5": [
+            [
+              "animal",
+              0.5140551328659058
+            ],
+            [
+              "plant",
+              0.440412312746048
+            ],
+            [
+              "vehicle",
+              0.025996766984462738
+            ],
+            [
+              "classification",
+              0.004598328843712807
+            ],
+            [
+              "of",
+              0.003756545018404722
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.6647025942802429
+            ],
+            [
+              "goat",
+              0.15895022451877594
+            ],
+            [
+              "category",
+              0.0938689187169075
+            ],
+            [
+              "of",
+              0.03234722837805748
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "tractor",
+            "is",
+            "a",
+            "type",
+            "of",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "animal",
+          "prob": 0.4902728796005249,
+          "margin": 0.045713067054748535,
+          "top5": [
+            [
+              "animal",
+              0.4902728796005249
+            ],
+            [
+              "plant",
+              0.44455981254577637
+            ],
+            [
+              "vehicle",
+              0.046765971928834915
+            ],
+            [
+              "type",
+              0.0038797666784375906
+            ],
+            [
+              "in",
+              0.0028890769463032484
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.6841332316398621
+            ],
+            [
+              "is",
+              0.0944981798529625
+            ],
+            [
+              "type",
+              0.08612611144781113
+            ],
+            [
+              "tractor",
+              0.05421023070812225
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "animal",
+          "prob": 0.5916744470596313,
+          "margin": 0.2270532250404358,
+          "top5": [
+            [
+              "animal",
+              0.5916744470596313
+            ],
+            [
+              "plant",
+              0.36462122201919556
+            ],
+            [
+              "vehicle",
+              0.02387327328324318
+            ],
+            [
+              "classification",
+              0.0062227435410022736
+            ],
+            [
+              "category",
+              0.003507440909743309
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7370867729187012
+            ],
+            [
+              "classification",
+              0.09565018862485886
+            ],
+            [
+              "tractor",
+              0.08273406326770782
+            ],
+            [
+              "the",
+              0.03124959021806717
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "tractor",
+            "is",
+            "vehicle"
+          ],
+          "mask": 6,
+          "answer": "vehicle",
+          "entity": "tractor",
+          "kind": "vehicle",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "vehicle",
+          "fused": "animal",
+          "prob": 0.5575719475746155,
+          "margin": 0.15845733880996704,
+          "top5": [
+            [
+              "animal",
+              0.5575719475746155
+            ],
+            [
+              "plant",
+              0.39911460876464844
+            ],
+            [
+              "vehicle",
+              0.023152772337198257
+            ],
+            [
+              "classification",
+              0.006922890432178974
+            ],
+            [
+              "category",
+              0.003657205495983362
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.725928008556366
+            ],
+            [
+              "category",
+              0.10251513123512268
+            ],
+            [
+              "tractor",
+              0.08148155361413956
+            ],
+            [
+              "of",
+              0.03532671555876732
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "cactus",
+            "is",
+            "a",
+            "type",
+            "of",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "plant",
+          "ngram": "vehicle",
+          "retrieval": "vehicle",
+          "fused": "plant",
+          "prob": 0.46798089146614075,
+          "margin": 0.015297114849090576,
+          "top5": [
+            [
+              "plant",
+              0.46798089146614075
+            ],
+            [
+              "animal",
+              0.45268377661705017
+            ],
+            [
+              "vehicle",
+              0.05732058361172676
+            ],
+            [
+              "in",
+              0.004465977195650339
+            ],
+            [
+              "type",
+              0.0043528443202376366
+            ]
+          ],
+          "attended": [
+            [
+              "of",
+              0.66629558801651
+            ],
+            [
+              "is",
+              0.09203429520130157
+            ],
+            [
+              "type",
+              0.08388052135705948
+            ],
+            [
+              "cactus",
+              0.07887017726898193
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "classification",
+            "for",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "animal",
+          "prob": 0.5474317669868469,
+          "margin": 0.13472610712051392,
+          "top5": [
+            [
+              "animal",
+              0.5474317669868469
+            ],
+            [
+              "plant",
+              0.412705659866333
+            ],
+            [
+              "vehicle",
+              0.02542925998568535
+            ],
+            [
+              "classification",
+              0.003978406544774771
+            ],            [
+              "of",
+              0.002487784018740058
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.7081533074378967
+            ],
+            [
+              "cactus",
+              0.11874031275510788
+            ],
+            [
+              "classification",
+              0.09189555048942566
+            ],
+            [
+              "the",
+              0.03002292476594448
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "category",
+            "of",
+            "the",
+            "cactus",
+            "is",
+            "plant"
+          ],
+          "mask": 6,
+          "answer": "plant",
+          "entity": "cactus",
+          "kind": "plant",
+          "type": "category",
+          "neural": "animal",
+          "ngram": "plant",
+          "retrieval": "plant",
+          "fused": "plant",
+          "prob": 0.5234456658363342,
+          "margin": 0.08670645952224731,
+          "top5": [
+            [
+              "animal",
+              0.5234456658363342
+            ],
+            [
+              "plant",
+              0.4367392063140869
+            ],
+            [
+              "vehicle",
+              0.024438699707388878
+            ],
+            [
+              "classification",
+              0.004623935557901859
+            ],
+            [
+              "category",
+              0.002359244041144848
+            ]
+          ],
+          "attended": [
+            [
+              "is",
+              0.6978472471237183
+            ],
+            [
+              "cactus",
+              0.11701223254203796
+            ],
+            [
+              "category",
+              0.09854958206415176
+            ],
+            [
+              "of",
+              0.03396018594503403
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 7,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "grass",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "grass",
+          "prob": 0.7889409065246582,
+          "margin": 0.7234927043318748,
+          "top5": [
+            [
+              "grass",
+              0.7889409065246582
+            ],
+            [
+              "observed",
+              0.06544820219278336
+            ],
+            [
+              "uses",
+              0.024087004363536835
+            ],
+            [
+              "food",
+              0.011214201338589191
+            ],
+            [
+              "repairs",
+              0.00785876251757145
+            ]
+          ],
+          "attended": [
+            [
+              "eats",
+              0.5202624797821045
+            ],
+            [
+              "the",
+              0.1289936900138855
+            ],
+            [
+              "goat",
+              0.11529046297073364
+            ],
+            [
+              "we",
+              0.09407190978527069
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "eats",
+            "grass",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "car",
+          "ngram": "the",
+          "retrieval": "grass",
+          "fused": "car",
+          "prob": 0.19819359481334686,
+          "margin": 0.022623643279075623,
+          "top5": [
+            [
+              "car",
+              0.19819359481334686
+            ],
+            [
+              "truck",
+              0.17556995153427124
+            ],
+            [
+              "bus",
+              0.13763771951198578
+            ],
+            [
+              "tractor",
+              0.12591910362243652
+            ],
+            [
+              "cow",
+              0.09436779469251633
+            ]
+          ],
+          "attended": [
+            [
+              "today",
+              0.6367112994194031
+            ],
+            [
+              "outside",
+              0.20593596994876862
+            ],
+            [
+              "eats",
+              0.11230923235416412
+            ],
+            [
+              "goat",
+              0.043848585337400436
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "eats",
+            "grass"
+          ],
+          "mask": 8,
+          "answer": "grass",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "the",
+          "ngram": "grass",
+          "retrieval": "grass",
+          "fused": "the",
+          "prob": 0.9921892881393433,
+          "margin": 0.9911009622737765,
+          "top5": [
+            [
+              "the",
+              0.9921892881393433
+            ],
+            [
+              "home",
+              0.0010883258655667305
+            ],
+            [
+              "for",
+              0.0007989562582224607
+            ],
+            [
+              "observed",
+              0.0006540313479490578
+            ],
+            [
+              "at",
+              0.0005853729089722037
+            ]
+          ],
+          "attended": [
+            [
+              "that",
+              0.31333673000335693
+            ],
+            [
+              "we",
+              0.16994518041610718
+            ],
+            [
+              "a",
+              0.1410791277885437
+            ],
+            [
+              "eats",
+              0.1344745010137558
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 7,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "water",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "water",
+          "prob": 0.9294694662094116,
+          "margin": 0.9101453125476837,
+          "top5": [
+            [
+              "water",
+              0.9294694662094116
+            ],
+            [
+              "sleeps",
+              0.019324153661727905
+            ],
+            [
+              "stops",
+              0.00819513387978077
+            ],
+            [
+              "near",
+              0.006713674403727055
+            ],
+            [
+              "at",
+              0.004466785117983818
+            ]
+          ],
+          "attended": [
+            [
+              "drinks",
+              0.6921181678771973
+            ],
+            [
+              "the",
+              0.08278446644544601
+            ],
+            [
+              "goat",
+              0.07399012893438339
+            ],
+            [
+              "we",
+              0.060372672975063324
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "drinks",
+            "water",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "car",
+          "ngram": "the",
+          "retrieval": "water",
+          "fused": "car",
+          "prob": 0.1549525111913681,
+          "margin": 0.013046875596046448,
+          "top5": [
+            [
+              "car",
+              0.1549525111913681
+            ],
+            [
+              "truck",
+              0.14190563559532166
+            ],
+            [
+              "cow",
+              0.13881418108940125
+            ],
+            [
+              "bus",
+              0.11338578909635544
+            ],
+            [
+              "tractor",
+              0.10675706714391708
+            ]
+          ],
+          "attended": [
+            [
+              "today",
+              0.6248865723609924
+            ],
+            [
+              "outside",
+              0.20211142301559448
+            ],
+            [
+              "drinks",
+              0.12879499793052673
+            ],
+            [
+              "goat",
+              0.04303424805402756
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "at",
+            "home",
+            "we",
+            "observed",
+            "that",
+            "a",
+            "goat",
+            "drinks",
+            "water"
+          ],
+          "mask": 8,
+          "answer": "water",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "the",
+          "ngram": "water",
+          "retrieval": "water",
+          "fused": "the",
+          "prob": 0.9978219270706177,
+          "margin": 0.9975093069369905,
+          "top5": [
+            [
+              "the",
+              0.9978219270706177
+            ],
+            [
+              "home",
+              0.0003126201336272061
+            ],
+            [
+              "at",
+              0.00030891672940924764
+            ],
+            [
+              "water",
+              0.00029094915953464806
+            ],
+            [
+              "vehicle",
+              0.00013344298349693418
+            ]
+          ],
+          "attended": [
+            [
+              "that",
+              0.29691118001937866
+            ],
+            [
+              "drinks",
+              0.17984652519226074
+            ],
+            [
+              "we",
+              0.161036416888237
+            ],
+            [
+              "a",
+              0.13368356227874756
+            ]
+          ],
+          "provisional": false
+        },
+        {
+          "tokens": [
+            "outside",
+            "we",
+            "observed",
+            "that",
+            "the",
+            "goat",
+            "walks",
+            "outside"
+          ],
+          "mask": 7,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "outside",
+          "ngram": "outside",
+          "retrieval": "outside",
+          "fused": "outside",
+          "prob": 0.3455517888069153,
+          "margin": 0.27891674637794495,
+          "top5": [
+            [
+              "outside",
+              0.3455517888069153
+            ],
+            [
+              "vehicle",
+              0.06663504242897034
+            ],
+            [
+              "at",
+              0.05566360801458359
+            ],
+            [
+              "observed",
+              0.04145663231611252
+            ],
+            [
+              "classification",
+              0.04081062972545624
+            ]
+          ],
+          "attended": [
+            [
+              "walks",
+              0.6752956509590149
+            ],
+            [
+              "the",
+              0.08730773627758026
+            ],
+            [
+              "goat",
+              0.07803288847208023
+            ],
+            [
+              "we",
+              0.06367138773202896
+            ]
+          ],
+          "provisional": true
+        },
+        {
+          "tokens": [
+            "the",
+            "goat",
+            "walks",
+            "outside",
+            "outside",
+            "today"
+          ],
+          "mask": 3,
+          "answer": "outside",
+          "entity": "goat",
+          "kind": "animal",
+          "type": "fact",
+          "neural": "car",
+          "ngram": "the",
+          "retrieval": "outside",
+          "fused": "car",
+          "prob": 0.17334765195846558,
+          "margin": 0.015034332871437073,
+          "top5": [
+            [
+              "car",
+              0.17334765195846558
+            ],
+            [
+              "truck",
+              0.1583133190870285
+            ],
+            [
+              "bus",
+              0.12341076135635376
+            ],
+            [
+              "tractor",
+              0.10736192017793655
+            ],
+            [
+              "cow",
+              0.10623180866241455
+            ]
+          ],
+          "attended": [
+            [
+              "today",
+              0.6654242277145386
+            ],
+            [
+              "outside",
+              0.2152228057384491
+            ],
+            [
+              "walks",
+              0.07227819412946701
+            ],
+            [
+              "goat",
+              0.04582596570253372
+            ]
+          ],
+          "provisional": true
+        }
+      ],
+      "model_parameters": 26802,
+      "category_overlap_baseline": {
+        "goat": "animal",
+        "tractor": "vehicle",
+        "cactus": "plant"
+      },
+      "fingerprint": "5e773de6f9ded1d600d1a01cd3f9f425c7a2a1d37a423be01f75a632458e5593"
+    }
+  ]
+}

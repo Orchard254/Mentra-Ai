@@ -1,0 +1,612 @@
+[
+  {
+    "word": "abandonment",
+    "predicted": "aaandonment",
+    "split": "dev"
+  },
+  {
+    "word": "abercrombie",
+    "predicted": "aeercrombie",
+    "split": "test"
+  },
+  {
+    "word": "aberrations",
+    "predicted": "aeerrations",
+    "split": "test"
+  },
+  {
+    "word": "abnormality",
+    "predicted": "annormality",
+    "split": "train"
+  },
+  {
+    "word": "abomination",
+    "predicted": "aoomination",
+    "split": "test"
+  },
+  {
+    "word": "abortionist",
+    "predicted": "aoortionist",
+    "split": "train"
+  },
+  {
+    "word": "adjournment",
+    "predicted": "addournment",
+    "split": "test"
+  },
+  {
+    "word": "adjudicated",
+    "predicted": "addudicated",
+    "split": "train"
+  },
+  {
+    "word": "adjudicating",
+    "predicted": "aduudicating",
+    "split": "train"
+  },
+  {
+    "word": "adjudication",
+    "predicted": "aduudication",
+    "split": "train"
+  },
+  {
+    "word": "adjustables",
+    "predicted": "addustables",
+    "split": "train"
+  },
+  {
+    "word": "adjustments",
+    "predicted": "addustments",
+    "split": "train"
+  },
+  {
+    "word": "afanasyev",
+    "predicted": "aaanasyev",
+    "split": "train"
+  },
+  {
+    "word": "afghanistan",
+    "predicted": "aaghanistan",
+    "split": "dev"
+  },
+  {
+    "word": "aficionados",
+    "predicted": "aiicionados",
+    "split": "train"
+  },
+  {
+    "word": "aforethought",
+    "predicted": "aoorethought",
+    "split": "test"
+  },
+  {
+    "word": "africanists",
+    "predicted": "arricanists",
+    "split": "test"
+  },
+  {
+    "word": "africanized",
+    "predicted": "arricanized",
+    "split": "test"
+  },
+  {
+    "word": "afrikanerdom",
+    "predicted": "arrikanerdom",
+    "split": "test"
+  },
+  {
+    "word": "afroamerican",
+    "predicted": "arroamerican",
+    "split": "train"
+  },
+  {
+    "word": "afrocentric",
+    "predicted": "arrocentric",
+    "split": "train"
+  },
+  {
+    "word": "afterburner",
+    "predicted": "atterburner",
+    "split": "dev"
+  },
+  {
+    "word": "aftereffect",
+    "predicted": "attereffect",
+    "split": "dev"
+  },
+  {
+    "word": "afterimages",
+    "predicted": "atterimages",
+    "split": "dev"
+  },
+  {
+    "word": "aftermarket",
+    "predicted": "attermarket",
+    "split": "dev"
+  },
+  {
+    "word": "aftershaves",
+    "predicted": "attershaves",
+    "split": "dev"
+  },
+  {
+    "word": "aftershocks",
+    "predicted": "attershocks",
+    "split": "dev"
+  },
+  {
+    "word": "aftertastes",
+    "predicted": "attertastes",
+    "split": "dev"
+  },
+  {
+    "word": "agamemnon",
+    "predicted": "aaamemnon",
+    "split": "test"
+  },
+  {
+    "word": "aganbegyan",
+    "predicted": "aaanbegyan",
+    "split": "train"
+  },
+  {
+    "word": "agonizingly",
+    "predicted": "aoonizingly",
+    "split": "dev"
+  },
+  {
+    "word": "agoraphobia",
+    "predicted": "aooraphobia",
+    "split": "dev"
+  },
+  {
+    "word": "agostinelli",
+    "predicted": "aoostinelli",
+    "split": "train"
+  },
+  {
+    "word": "agrarianism",
+    "predicted": "arrarianism",
+    "split": "train"
+  },
+  {
+    "word": "agribusiness",
+    "predicted": "arribusiness",
+    "split": "test"
+  },
+  {
+    "word": "agricultural",
+    "predicted": "arricultural",
+    "split": "test"
+  },
+  {
+    "word": "agriculture",
+    "predicted": "arriculture",
+    "split": "test"
+  },
+  {
+    "word": "agrigenetics",
+    "predicted": "arrigenetics",
+    "split": "test"
+  },
+  {
+    "word": "agrochemical",
+    "predicted": "arrochemical",
+    "split": "train"
+  },
+  {
+    "word": "amalgamated",
+    "predicted": "aaalgamated",
+    "split": "train"
+  },
+  {
+    "word": "amalgamates",
+    "predicted": "aaalgamates",
+    "split": "train"
+  },
+  {
+    "word": "amaryllises",
+    "predicted": "aaaryllises",
+    "split": "test"
+  },
+  {
+    "word": "avalanches",
+    "predicted": "aaalanches",
+    "split": "train"
+  },
+  {
+    "word": "boilerplates",
+    "predicted": "bollerplates",
+    "split": "train"
+  },
+  {
+    "word": "childbearing",
+    "predicted": "chlldbearing",
+    "split": "train"
+  },
+  {
+    "word": "childraising",
+    "predicted": "chlldraising",
+    "split": "train"
+  },
+  {
+    "word": "efficiently",
+    "predicted": "eeficiently",
+    "split": "train"
+  },
+  {
+    "word": "egalitarian",
+    "predicted": "eaalitarian",
+    "split": "train"
+  },
+  {
+    "word": "egotistical",
+    "predicted": "eootistical",
+    "split": "dev"
+  },
+  {
+    "word": "egregiously",
+    "predicted": "erregiously",
+    "split": "test"
+  },
+  {
+    "word": "ekern",
+    "predicted": "kkern",
+    "split": "dev"
+  },
+  {
+    "word": "ekeus",
+    "predicted": "kkeus",
+    "split": "train"
+  },
+  {
+    "word": "eking",
+    "predicted": "kking",
+    "split": "dev"
+  },
+  {
+    "word": "ekins",
+    "predicted": "kkins",
+    "split": "dev"
+  },
+  {
+    "word": "ekman",
+    "predicted": "kkman",
+    "split": "dev"
+  },
+  {
+    "word": "emergencies",
+    "predicted": "eeergencies",
+    "split": "dev"
+  },
+  {
+    "word": "evenhanded",
+    "predicted": "eeenhanded",
+    "split": "train"
+  },
+  {
+    "word": "eventuality",
+    "predicted": "eeentuality",
+    "split": "train"
+  },
+  {
+    "word": "eventually",
+    "predicted": "eeentually",
+    "split": "train"
+  },
+  {
+    "word": "everglades",
+    "predicted": "eeerglades",
+    "split": "dev"
+  },
+  {
+    "word": "evergreens",
+    "predicted": "eeergreens",
+    "split": "dev"
+  },
+  {
+    "word": "everingham",
+    "predicted": "eeeringham",
+    "split": "dev"
+  },
+  {
+    "word": "everington",
+    "predicted": "eeerington",
+    "split": "dev"
+  },
+  {
+    "word": "everlasting",
+    "predicted": "eeerlasting",
+    "split": "dev"
+  },
+  {
+    "word": "everyplace",
+    "predicted": "eeeryplace",
+    "split": "dev"
+  },
+  {
+    "word": "everything",
+    "predicted": "eeerything",
+    "split": "dev"
+  },
+  {
+    "word": "everythings",
+    "predicted": "eeerythings",
+    "split": "dev"
+  },
+  {
+    "word": "everywhere",
+    "predicted": "eeerywhere",
+    "split": "dev"
+  },
+  {
+    "word": "executioner",
+    "predicted": "eeecutioner",
+    "split": "train"
+  },
+  {
+    "word": "exemplified",
+    "predicted": "eeemplified",
+    "split": "train"
+  },
+  {
+    "word": "exemplifies",
+    "predicted": "eeemplifies",
+    "split": "train"
+  },
+  {
+    "word": "exercisable",
+    "predicted": "eeercisable",
+    "split": "test"
+  },
+  {
+    "word": "ignominious",
+    "predicted": "innominious",
+    "split": "train"
+  },
+  {
+    "word": "ikaes",
+    "predicted": "kkaes",
+    "split": "train"
+  },
+  {
+    "word": "ikard",
+    "predicted": "kkard",
+    "split": "train"
+  },
+  {
+    "word": "ikeda",
+    "predicted": "kkeda",
+    "split": "train"
+  },
+  {
+    "word": "ikerd",
+    "predicted": "kkerd",
+    "split": "train"
+  },
+  {
+    "word": "ikner",
+    "predicted": "kkner",
+    "split": "test"
+  },
+  {
+    "word": "majestically",
+    "predicted": "maeestically",
+    "split": "train"
+  },
+  {
+    "word": "majoritarian",
+    "predicted": "maooritarian",
+    "split": "train"
+  },
+  {
+    "word": "oberholtzer",
+    "predicted": "oeerholtzer",
+    "split": "train"
+  },
+  {
+    "word": "obfuscation",
+    "predicted": "oofuscation",
+    "split": "train"
+  },
+  {
+    "word": "objectively",
+    "predicted": "oojectively",
+    "split": "test"
+  },
+  {
+    "word": "objectivity",
+    "predicted": "oojectivity",
+    "split": "test"
+  },
+  {
+    "word": "obligations",
+    "predicted": "ooligations",
+    "split": "test"
+  },
+  {
+    "word": "obliterated",
+    "predicted": "ooliterated",
+    "split": "test"
+  },
+  {
+    "word": "obliterates",
+    "predicted": "ooliterates",
+    "split": "test"
+  },
+  {
+    "word": "obscenities",
+    "predicted": "ooscenities",
+    "split": "dev"
+  },
+  {
+    "word": "observables",
+    "predicted": "ooservables",
+    "split": "train"
+  },
+  {
+    "word": "observances",
+    "predicted": "ooservances",
+    "split": "train"
+  },
+  {
+    "word": "observateur",
+    "predicted": "ooservateur",
+    "split": "train"
+  },
+  {
+    "word": "observatory",
+    "predicted": "ooservatory",
+    "split": "train"
+  },
+  {
+    "word": "obsessional",
+    "predicted": "oosessional",
+    "split": "train"
+  },
+  {
+    "word": "obsessively",
+    "predicted": "oosessively",
+    "split": "train"
+  },
+  {
+    "word": "obsolescent",
+    "predicted": "oosolescent",
+    "split": "train"
+  },
+  {
+    "word": "obstetrical",
+    "predicted": "oostetrical",
+    "split": "test"
+  },
+  {
+    "word": "obstructing",
+    "predicted": "oostructing",
+    "split": "test"
+  },
+  {
+    "word": "obstruction",
+    "predicted": "oostruction",
+    "split": "test"
+  },
+  {
+    "word": "obstructive",
+    "predicted": "oostructive",
+    "split": "test"
+  },
+  {
+    "word": "offensively",
+    "predicted": "oofensively",
+    "split": "train"
+  },
+  {
+    "word": "officialdom",
+    "predicted": "ooficialdom",
+    "split": "test"
+  },
+  {
+    "word": "officiating",
+    "predicted": "ooficiating",
+    "split": "test"
+  },
+  {
+    "word": "offshorable",
+    "predicted": "oofshorable",
+    "split": "test"
+  },
+  {
+    "word": "oglethorpe",
+    "predicted": "oolethorpe",
+    "split": "dev"
+  },
+  {
+    "word": "okoniewski",
+    "predicted": "oooniewski",
+    "split": "train"
+  },
+  {
+    "word": "pfefferkorn",
+    "predicted": "peefferkorn",
+    "split": "train"
+  },
+  {
+    "word": "pforzheimer",
+    "predicted": "poorzheimer",
+    "split": "dev"
+  },
+  {
+    "word": "philadelphia",
+    "predicted": "phlladelphia",
+    "split": "dev"
+  },
+  {
+    "word": "philanderers",
+    "predicted": "phllanderers",
+    "split": "dev"
+  },
+  {
+    "word": "philandering",
+    "predicted": "phllandering",
+    "split": "dev"
+  },
+  {
+    "word": "philanthropy",
+    "predicted": "phllanthropy",
+    "split": "dev"
+  },
+  {
+    "word": "philharmonia",
+    "predicted": "phllharmonia",
+    "split": "dev"
+  },
+  {
+    "word": "philharmonic",
+    "predicted": "phllharmonic",
+    "split": "dev"
+  },
+  {
+    "word": "philodendron",
+    "predicted": "phllodendron",
+    "split": "dev"
+  },
+  {
+    "word": "philosophers",
+    "predicted": "phllosophers",
+    "split": "dev"
+  },
+  {
+    "word": "philosophies",
+    "predicted": "phllosophies",
+    "split": "dev"
+  },
+  {
+    "word": "rejectionist",
+    "predicted": "reeectionist",
+    "split": "dev"
+  },
+  {
+    "word": "rejuvenation",
+    "predicted": "reuuvenation",
+    "split": "dev"
+  },
+  {
+    "word": "shillingburg",
+    "predicted": "shlllingburg",
+    "split": "train"
+  },
+  {
+    "word": "tribulations",
+    "predicted": "trbbulations",
+    "split": "dev"
+  },
+  {
+    "word": "unilaterally",
+    "predicted": "unllaterally",
+    "split": "train"
+  },
+  {
+    "word": "vaillancourt",
+    "predicted": "valllancourt",
+    "split": "test"
+  }
+]

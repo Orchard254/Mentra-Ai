@@ -1,0 +1,11 @@
+E135 CONTROLLED REAL-WORD EXAMPLE (NO MODEL TRAINING)
+seed 41 animals ['cow', 'horse', 'sheep']
+  cf {'direct': 0.999977, 'remove_type': 0.999997, 'remove_identity': 0.0, 'add_negation': 5e-06, 'irrelevant_prefix': 0.999995, 'reverse_roles': 2.8e-05, 'unrelated_mention': 0.003596}
+  wrong examples: [('in the report somebody mentioned fpayswp and dvvjldj together', 0.98427), ('in the report somebody mentioned qqjpgnd and etumrgd together', 0.98427)]
+seed 42 animals ['cow', 'horse', 'sheep']
+  cf {'direct': 0.999994, 'remove_type': 0.9999, 'remove_identity': 0.0, 'add_negation': 0.0, 'irrelevant_prefix': 0.999998, 'reverse_roles': 1.1e-05, 'unrelated_mention': 1.8e-05}
+  wrong examples: [('yesterday phjenqk can be found near the ixnxafk sign as recorded', 0.99924), ('wlvyzey can be found near the nyrxmxx sign in this document', 0.99911)]
+seed 43 animals ['cow', 'horse', 'sheep', 'goat']
+  cf {'direct': 0.999988, 'remove_type': 0.999996, 'remove_identity': 3e-06, 'add_negation': 5e-06, 'irrelevant_prefix': 0.999987, 'reverse_roles': 4.6e-05, 'unrelated_mention': 0.093112}
+  wrong examples: [('the jicahrm is near the ixnxafk poster in this document', 0.9999), ('in the report the jevnflv is near the jwmgmwb poster', 0.99995)]
+Saved /mnt/data/mentra_e135_pruning/DIAGNOSIS.json

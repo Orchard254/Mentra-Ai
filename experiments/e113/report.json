@@ -1,0 +1,1808 @@
+{
+  "experiment": "E113_READ_ONLY_CROSS_SKILL_REVERSAL_REPAIR",
+  "hypothesis": "E112 frozen masked word memory can rescue previously wrong E109 reverse outputs on stored words",
+  "caveat": "NO NEW TRAINING: orchestrated learned components with hardcoded one-position search and confidence threshold; NOT autonomous skill acquisition",
+  "confidence_threshold": 0.9,
+  "reversal_uncertainty_gate": 0.75,
+  "retrospective_tuning": true,
+  "word_bank_has_historical_failure_targets": true,
+  "fresh_words_data_source": "offline cmudict, all earlier E106-E112 word exposures excluded",
+  "fresh_test_ids_sha256": "e75b51434b026fd57c3e016886c041c6d9010769a42531b603dfd4c5664c0e83",
+  "fresh_words_count": 270,
+  "seeds": [
+    {
+      "seed": 1301,
+      "parent_hashes": {
+        "source": "a9af83c89327947fda683d9028edbe77b4943a94b043024fb087917e7351500f",
+        "recognizer": "8ff3ab648845c6deeae865c7939324517635f8bbdeac27eb08a53960523a4f47",
+        "pos": "0265b148eef86100fa837ecc722640d2d3455ebc04b15d181698d947254d8593",
+        "reverse": "70eafe1e85a3b59d3f16dbc9122053f9794c58408c65f02b579598bc718f2e1e",
+        "router": "cc2d805a283fa337ef5db7c06e9a7033effdc48caa8576b59e175fa4758619dc",
+        "cloze": "d867aa68c3b782eac0ad16102e8a507bdeb8c9665c2d2703a23ee2871dd240c4",
+        "memory": "25a9f925284520e65df4fe155aceec9a02e75672cee209f065447a500a3eb325"
+      },
+      "bank_size": 114,
+      "datasets": {
+        "prior_heldout_real": {
+          "scores": {
+            "old_reverse": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            },
+            "neural_reuse": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            },
+            "unique_lexicon": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            },
+            "shuffled_word_ids": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            }
+          },
+          "neural_changed": 0,
+          "neural_fixed": 0,
+          "neural_broke": 0,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 0,
+          "examples": [],
+          "all_noteworthy": [],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "neural_reuse": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "unique_lexicon": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "shuffled_word_ids": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [],
+            "all_noteworthy": []
+          }
+        },
+        "prior_heldout_nonce": {
+          "scores": {
+            "old_reverse": {
+              "correct": 131,
+              "total": 135,
+              "accuracy": 0.97037
+            },
+            "neural_reuse": {
+              "correct": 131,
+              "total": 135,
+              "accuracy": 0.97037
+            },
+            "unique_lexicon": {
+              "correct": 131,
+              "total": 135,
+              "accuracy": 0.97037
+            },
+            "shuffled_word_ids": {
+              "correct": 131,
+              "total": 135,
+              "accuracy": 0.97037
+            }
+          },
+          "neural_changed": 0,
+          "neural_fixed": 0,
+          "neural_broke": 0,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 0,
+          "examples": [
+            {
+              "word": "jgtbjpkachl",
+              "reversed_input": "lhcakpjbtgj",
+              "old_reverse": "ggtbjpkachl",
+              "neural_reuse": "ggtbjpkachl",
+              "lexicon": "ggtbjpkachl",
+              "shuffled_word_ids": "ggtbjpkachl",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "mflqoruwhdb",
+              "reversed_input": "bdhwuroqlfm",
+              "old_reverse": "mllqoruwhdb",
+              "neural_reuse": "mllqoruwhdb",
+              "lexicon": "mllqoruwhdb",
+              "shuffled_word_ids": "mllqoruwhdb",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "oujmxwthtaki",
+              "reversed_input": "ikathtwxmjuo",
+              "old_reverse": "oummxwthtaki",
+              "neural_reuse": "oummxwthtaki",
+              "lexicon": "oummxwthtaki",
+              "shuffled_word_ids": "oummxwthtaki",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "zrjcjcqjxsxz",
+              "reversed_input": "zxsxjqcjcjrz",
+              "old_reverse": "zrccjcqjxsxz",
+              "neural_reuse": "zrccjcqjxsxz",
+              "lexicon": "zrccjcqjxsxz",
+              "shuffled_word_ids": "zrccjcqjxsxz",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "jgtbjpkachl",
+              "reversed_input": "lhcakpjbtgj",
+              "old_reverse": "ggtbjpkachl",
+              "neural_reuse": "ggtbjpkachl",
+              "lexicon": "ggtbjpkachl",
+              "shuffled_word_ids": "ggtbjpkachl",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "mflqoruwhdb",
+              "reversed_input": "bdhwuroqlfm",
+              "old_reverse": "mllqoruwhdb",
+              "neural_reuse": "mllqoruwhdb",
+              "lexicon": "mllqoruwhdb",
+              "shuffled_word_ids": "mllqoruwhdb",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "oujmxwthtaki",
+              "reversed_input": "ikathtwxmjuo",
+              "old_reverse": "oummxwthtaki",
+              "neural_reuse": "oummxwthtaki",
+              "lexicon": "oummxwthtaki",
+              "shuffled_word_ids": "oummxwthtaki",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "zrjcjcqjxsxz",
+              "reversed_input": "zxsxjqcjcjrz",
+              "old_reverse": "zrccjcqjxsxz",
+              "neural_reuse": "zrccjcqjxsxz",
+              "lexicon": "zrccjcqjxsxz",
+              "shuffled_word_ids": "zrccjcqjxsxz",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 131,
+                "total": 135,
+                "accuracy": 0.97037
+              },
+              "neural_reuse": {
+                "correct": 131,
+                "total": 135,
+                "accuracy": 0.97037
+              },
+              "unique_lexicon": {
+                "correct": 131,
+                "total": 135,
+                "accuracy": 0.97037
+              },
+              "shuffled_word_ids": {
+                "correct": 131,
+                "total": 135,
+                "accuracy": 0.97037
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "jgtbjpkachl",
+                "reversed_input": "lhcakpjbtgj",
+                "old_reverse": "ggtbjpkachl",
+                "neural_reuse": "ggtbjpkachl",
+                "lexicon": "ggtbjpkachl",
+                "shuffled_word_ids": "ggtbjpkachl",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "mflqoruwhdb",
+                "reversed_input": "bdhwuroqlfm",
+                "old_reverse": "mllqoruwhdb",
+                "neural_reuse": "mllqoruwhdb",
+                "lexicon": "mllqoruwhdb",
+                "shuffled_word_ids": "mllqoruwhdb",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "oujmxwthtaki",
+                "reversed_input": "ikathtwxmjuo",
+                "old_reverse": "oummxwthtaki",
+                "neural_reuse": "oummxwthtaki",
+                "lexicon": "oummxwthtaki",
+                "shuffled_word_ids": "oummxwthtaki",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "zrjcjcqjxsxz",
+                "reversed_input": "zxsxjqcjcjrz",
+                "old_reverse": "zrccjcqjxsxz",
+                "neural_reuse": "zrccjcqjxsxz",
+                "lexicon": "zrccjcqjxsxz",
+                "shuffled_word_ids": "zrccjcqjxsxz",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "jgtbjpkachl",
+                "reversed_input": "lhcakpjbtgj",
+                "old_reverse": "ggtbjpkachl",
+                "neural_reuse": "ggtbjpkachl",
+                "lexicon": "ggtbjpkachl",
+                "shuffled_word_ids": "ggtbjpkachl",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "mflqoruwhdb",
+                "reversed_input": "bdhwuroqlfm",
+                "old_reverse": "mllqoruwhdb",
+                "neural_reuse": "mllqoruwhdb",
+                "lexicon": "mllqoruwhdb",
+                "shuffled_word_ids": "mllqoruwhdb",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "oujmxwthtaki",
+                "reversed_input": "ikathtwxmjuo",
+                "old_reverse": "oummxwthtaki",
+                "neural_reuse": "oummxwthtaki",
+                "lexicon": "oummxwthtaki",
+                "shuffled_word_ids": "oummxwthtaki",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "zrjcjcqjxsxz",
+                "reversed_input": "zxsxjqcjcjrz",
+                "old_reverse": "zrccjcqjxsxz",
+                "neural_reuse": "zrccjcqjxsxz",
+                "lexicon": "zrccjcqjxsxz",
+                "shuffled_word_ids": "zrccjcqjxsxz",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ]
+          }
+        },
+        "fresh_lexical_types": {
+          "scores": {
+            "old_reverse": {
+              "correct": 270,
+              "total": 270,
+              "accuracy": 1.0
+            },
+            "neural_reuse": {
+              "correct": 269,
+              "total": 270,
+              "accuracy": 0.996296
+            },
+            "unique_lexicon": {
+              "correct": 269,
+              "total": 270,
+              "accuracy": 0.996296
+            },
+            "shuffled_word_ids": {
+              "correct": 270,
+              "total": 270,
+              "accuracy": 1.0
+            }
+          },
+          "neural_changed": 1,
+          "neural_fixed": 0,
+          "neural_broke": 1,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 1,
+          "examples": [
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9999,
+                "masked_position": 0
+              }
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9999,
+                "masked_position": 0
+              }
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "neural_reuse": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "unique_lexicon": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "shuffled_word_ids": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [],
+            "all_noteworthy": []
+          }
+        }
+      },
+      "all_previous_outputs_unchanged": true
+    },
+    {
+      "seed": 1302,
+      "parent_hashes": {
+        "source": "c795c9df3eabf7ba935198dac58dbe30137102a43bd94a39459e98d6cadb7c9b",
+        "recognizer": "a829489acd848a92730aeb2b2ef54031c0b628ad647f89708815fd4c9165af98",
+        "pos": "eb3aa9da8ff267397ae09585a4f224bf0a1e3318c7aec4d3e9f2ed54f5c9ac37",
+        "reverse": "3145fe75ff84eaaf3a1025711fa885dc86b05dd8a503e362b7d6df359fe630fe",
+        "router": "ffaa3a1205dfba16369e6e2044a5f0be1a7e982dde822a794fbd7d4203231420",
+        "cloze": "f430a1c162ea409076b01867d66500b51f82469479a2b1440489fa7a9386e29b",
+        "memory": "239ee895154cb7f2fe8f7dc51d8c4bc7c2f2909d57c9d0f95cd92f7fda7369f4"
+      },
+      "bank_size": 114,
+      "datasets": {
+        "prior_heldout_real": {
+          "scores": {
+            "old_reverse": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            },
+            "neural_reuse": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            },
+            "unique_lexicon": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            },
+            "shuffled_word_ids": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            }
+          },
+          "neural_changed": 2,
+          "neural_fixed": 1,
+          "neural_broke": 1,
+          "lexicon_fixed": 1,
+          "lexicon_broke": 1,
+          "examples": [
+            {
+              "word": "exasperation",
+              "reversed_input": "noitarepsaxe",
+              "old_reverse": "eaasperation",
+              "neural_reuse": "exasperation",
+              "lexicon": "exasperation",
+              "shuffled_word_ids": "eaasperation",
+              "neural_changed": true,
+              "old_correct": false,
+              "now_correct": true,
+              "neural_repair": {
+                "old": "eaasperation",
+                "new": "exasperation",
+                "confidence": 0.9998,
+                "masked_position": 1
+              }
+            },
+            {
+              "word": "seamon",
+              "reversed_input": "nomaes",
+              "old_reverse": "seamon",
+              "neural_reuse": "season",
+              "lexicon": "season",
+              "shuffled_word_ids": "seamon",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "seamon",
+                "new": "season",
+                "confidence": 0.9988,
+                "masked_position": 3
+              }
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "exasperation",
+              "reversed_input": "noitarepsaxe",
+              "old_reverse": "eaasperation",
+              "neural_reuse": "exasperation",
+              "lexicon": "exasperation",
+              "shuffled_word_ids": "eaasperation",
+              "neural_changed": true,
+              "old_correct": false,
+              "now_correct": true,
+              "neural_repair": {
+                "old": "eaasperation",
+                "new": "exasperation",
+                "confidence": 0.9998,
+                "masked_position": 1
+              }
+            },
+            {
+              "word": "seamon",
+              "reversed_input": "nomaes",
+              "old_reverse": "seamon",
+              "neural_reuse": "season",
+              "lexicon": "season",
+              "shuffled_word_ids": "seamon",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "seamon",
+                "new": "season",
+                "confidence": 0.9988,
+                "masked_position": 3
+              }
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 134,
+                "total": 135,
+                "accuracy": 0.992593
+              },
+              "neural_reuse": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "unique_lexicon": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "shuffled_word_ids": {
+                "correct": 134,
+                "total": 135,
+                "accuracy": 0.992593
+              }
+            },
+            "neural_changed": 1,
+            "neural_fixed": 1,
+            "neural_broke": 0,
+            "lexicon_fixed": 1,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "exasperation",
+                "reversed_input": "noitarepsaxe",
+                "old_reverse": "eaasperation",
+                "neural_reuse": "exasperation",
+                "lexicon": "exasperation",
+                "shuffled_word_ids": "eaasperation",
+                "neural_changed": true,
+                "old_correct": false,
+                "now_correct": true,
+                "neural_repair": {
+                  "old": "eaasperation",
+                  "new": "exasperation",
+                  "confidence": 0.9998,
+                  "masked_position": 1,
+                  "reversal_old_char_confidence": 0.527034
+                }
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "exasperation",
+                "reversed_input": "noitarepsaxe",
+                "old_reverse": "eaasperation",
+                "neural_reuse": "exasperation",
+                "lexicon": "exasperation",
+                "shuffled_word_ids": "eaasperation",
+                "neural_changed": true,
+                "old_correct": false,
+                "now_correct": true,
+                "neural_repair": {
+                  "old": "eaasperation",
+                  "new": "exasperation",
+                  "confidence": 0.9998,
+                  "masked_position": 1,
+                  "reversal_old_char_confidence": 0.527034
+                }
+              }
+            ]
+          }
+        },
+        "prior_heldout_nonce": {
+          "scores": {
+            "old_reverse": {
+              "correct": 132,
+              "total": 135,
+              "accuracy": 0.977778
+            },
+            "neural_reuse": {
+              "correct": 132,
+              "total": 135,
+              "accuracy": 0.977778
+            },
+            "unique_lexicon": {
+              "correct": 132,
+              "total": 135,
+              "accuracy": 0.977778
+            },
+            "shuffled_word_ids": {
+              "correct": 132,
+              "total": 135,
+              "accuracy": 0.977778
+            }
+          },
+          "neural_changed": 0,
+          "neural_fixed": 0,
+          "neural_broke": 0,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 0,
+          "examples": [
+            {
+              "word": "eqkss",
+              "reversed_input": "sskqe",
+              "old_reverse": "qqkss",
+              "neural_reuse": "qqkss",
+              "lexicon": "qqkss",
+              "shuffled_word_ids": "qqkss",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "ezknjwstgjs",
+              "reversed_input": "sjgtswjnkze",
+              "old_reverse": "ekknjwstgjs",
+              "neural_reuse": "ekknjwstgjs",
+              "lexicon": "ekknjwstgjs",
+              "shuffled_word_ids": "ekknjwstgjs",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "fqllrwkydyse",
+              "reversed_input": "esydykwrllqf",
+              "old_reverse": "flllrwkydyse",
+              "neural_reuse": "flllrwkydyse",
+              "lexicon": "flllrwkydyse",
+              "shuffled_word_ids": "flllrwkydyse",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "eqkss",
+              "reversed_input": "sskqe",
+              "old_reverse": "qqkss",
+              "neural_reuse": "qqkss",
+              "lexicon": "qqkss",
+              "shuffled_word_ids": "qqkss",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "ezknjwstgjs",
+              "reversed_input": "sjgtswjnkze",
+              "old_reverse": "ekknjwstgjs",
+              "neural_reuse": "ekknjwstgjs",
+              "lexicon": "ekknjwstgjs",
+              "shuffled_word_ids": "ekknjwstgjs",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "fqllrwkydyse",
+              "reversed_input": "esydykwrllqf",
+              "old_reverse": "flllrwkydyse",
+              "neural_reuse": "flllrwkydyse",
+              "lexicon": "flllrwkydyse",
+              "shuffled_word_ids": "flllrwkydyse",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 132,
+                "total": 135,
+                "accuracy": 0.977778
+              },
+              "neural_reuse": {
+                "correct": 132,
+                "total": 135,
+                "accuracy": 0.977778
+              },
+              "unique_lexicon": {
+                "correct": 132,
+                "total": 135,
+                "accuracy": 0.977778
+              },
+              "shuffled_word_ids": {
+                "correct": 132,
+                "total": 135,
+                "accuracy": 0.977778
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "eqkss",
+                "reversed_input": "sskqe",
+                "old_reverse": "qqkss",
+                "neural_reuse": "qqkss",
+                "lexicon": "qqkss",
+                "shuffled_word_ids": "qqkss",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "ezknjwstgjs",
+                "reversed_input": "sjgtswjnkze",
+                "old_reverse": "ekknjwstgjs",
+                "neural_reuse": "ekknjwstgjs",
+                "lexicon": "ekknjwstgjs",
+                "shuffled_word_ids": "ekknjwstgjs",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "fqllrwkydyse",
+                "reversed_input": "esydykwrllqf",
+                "old_reverse": "flllrwkydyse",
+                "neural_reuse": "flllrwkydyse",
+                "lexicon": "flllrwkydyse",
+                "shuffled_word_ids": "flllrwkydyse",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "eqkss",
+                "reversed_input": "sskqe",
+                "old_reverse": "qqkss",
+                "neural_reuse": "qqkss",
+                "lexicon": "qqkss",
+                "shuffled_word_ids": "qqkss",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "ezknjwstgjs",
+                "reversed_input": "sjgtswjnkze",
+                "old_reverse": "ekknjwstgjs",
+                "neural_reuse": "ekknjwstgjs",
+                "lexicon": "ekknjwstgjs",
+                "shuffled_word_ids": "ekknjwstgjs",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "fqllrwkydyse",
+                "reversed_input": "esydykwrllqf",
+                "old_reverse": "flllrwkydyse",
+                "neural_reuse": "flllrwkydyse",
+                "lexicon": "flllrwkydyse",
+                "shuffled_word_ids": "flllrwkydyse",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ]
+          }
+        },
+        "fresh_lexical_types": {
+          "scores": {
+            "old_reverse": {
+              "correct": 270,
+              "total": 270,
+              "accuracy": 1.0
+            },
+            "neural_reuse": {
+              "correct": 269,
+              "total": 270,
+              "accuracy": 0.996296
+            },
+            "unique_lexicon": {
+              "correct": 269,
+              "total": 270,
+              "accuracy": 0.996296
+            },
+            "shuffled_word_ids": {
+              "correct": 270,
+              "total": 270,
+              "accuracy": 1.0
+            }
+          },
+          "neural_changed": 1,
+          "neural_fixed": 0,
+          "neural_broke": 1,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 1,
+          "examples": [
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9997,
+                "masked_position": 0
+              }
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9997,
+                "masked_position": 0
+              }
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "neural_reuse": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "unique_lexicon": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              },
+              "shuffled_word_ids": {
+                "correct": 270,
+                "total": 270,
+                "accuracy": 1.0
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [],
+            "all_noteworthy": []
+          }
+        }
+      },
+      "all_previous_outputs_unchanged": true
+    },
+    {
+      "seed": 1303,
+      "parent_hashes": {
+        "source": "1c559bb5b3b7cc73fdb7ffd79abd4233041e50ff617571cf310a2311cc7c7287",
+        "recognizer": "3305a72782ba37ef5c9bb5bd666d404d1fa71d78ad1eb66476273b0b1d88d8ce",
+        "pos": "ef5f3fff29b1379e9e6a2e070708c064da2cf94be56ae2993476c35b0e38d64d",
+        "reverse": "997bfb39bc7e725c1e8a7b47be8ad451456d4810e883f2354ff895eb35c7b068",
+        "router": "fa20208b02420f8cda6b74147af82ee45050a5f7b5d081104df64ccbd36e39bb",
+        "cloze": "724af90b06f0f05881d735318f1cb28b82aec2b727f72b1ffd404ffdde823480",
+        "memory": "f653e4a8480425068884291ca00125d2f29fa32b8d94671ad88a13d47cfc9ec0"
+      },
+      "bank_size": 114,
+      "datasets": {
+        "prior_heldout_real": {
+          "scores": {
+            "old_reverse": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            },
+            "neural_reuse": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            },
+            "unique_lexicon": {
+              "correct": 135,
+              "total": 135,
+              "accuracy": 1.0
+            },
+            "shuffled_word_ids": {
+              "correct": 134,
+              "total": 135,
+              "accuracy": 0.992593
+            }
+          },
+          "neural_changed": 1,
+          "neural_fixed": 1,
+          "neural_broke": 0,
+          "lexicon_fixed": 1,
+          "lexicon_broke": 0,
+          "examples": [
+            {
+              "word": "expensively",
+              "reversed_input": "ylevisnepxe",
+              "old_reverse": "eepensively",
+              "neural_reuse": "expensively",
+              "lexicon": "expensively",
+              "shuffled_word_ids": "eepensively",
+              "neural_changed": true,
+              "old_correct": false,
+              "now_correct": true,
+              "neural_repair": {
+                "old": "eepensively",
+                "new": "expensively",
+                "confidence": 0.9997,
+                "masked_position": 1
+              }
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "expensively",
+              "reversed_input": "ylevisnepxe",
+              "old_reverse": "eepensively",
+              "neural_reuse": "expensively",
+              "lexicon": "expensively",
+              "shuffled_word_ids": "eepensively",
+              "neural_changed": true,
+              "old_correct": false,
+              "now_correct": true,
+              "neural_repair": {
+                "old": "eepensively",
+                "new": "expensively",
+                "confidence": 0.9997,
+                "masked_position": 1
+              }
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 134,
+                "total": 135,
+                "accuracy": 0.992593
+              },
+              "neural_reuse": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "unique_lexicon": {
+                "correct": 135,
+                "total": 135,
+                "accuracy": 1.0
+              },
+              "shuffled_word_ids": {
+                "correct": 134,
+                "total": 135,
+                "accuracy": 0.992593
+              }
+            },
+            "neural_changed": 1,
+            "neural_fixed": 1,
+            "neural_broke": 0,
+            "lexicon_fixed": 1,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "expensively",
+                "reversed_input": "ylevisnepxe",
+                "old_reverse": "eepensively",
+                "neural_reuse": "expensively",
+                "lexicon": "expensively",
+                "shuffled_word_ids": "eepensively",
+                "neural_changed": true,
+                "old_correct": false,
+                "now_correct": true,
+                "neural_repair": {
+                  "old": "eepensively",
+                  "new": "expensively",
+                  "confidence": 0.9997,
+                  "masked_position": 1,
+                  "reversal_old_char_confidence": 0.67076
+                }
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "expensively",
+                "reversed_input": "ylevisnepxe",
+                "old_reverse": "eepensively",
+                "neural_reuse": "expensively",
+                "lexicon": "expensively",
+                "shuffled_word_ids": "eepensively",
+                "neural_changed": true,
+                "old_correct": false,
+                "now_correct": true,
+                "neural_repair": {
+                  "old": "eepensively",
+                  "new": "expensively",
+                  "confidence": 0.9997,
+                  "masked_position": 1,
+                  "reversal_old_char_confidence": 0.67076
+                }
+              }
+            ]
+          }
+        },
+        "prior_heldout_nonce": {
+          "scores": {
+            "old_reverse": {
+              "correct": 130,
+              "total": 135,
+              "accuracy": 0.962963
+            },
+            "neural_reuse": {
+              "correct": 130,
+              "total": 135,
+              "accuracy": 0.962963
+            },
+            "unique_lexicon": {
+              "correct": 130,
+              "total": 135,
+              "accuracy": 0.962963
+            },
+            "shuffled_word_ids": {
+              "correct": 130,
+              "total": 135,
+              "accuracy": 0.962963
+            }
+          },
+          "neural_changed": 0,
+          "neural_fixed": 0,
+          "neural_broke": 0,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 0,
+          "examples": [
+            {
+              "word": "bjerpgneefc",
+              "reversed_input": "cfeengprejb",
+              "old_reverse": "beerpgneefc",
+              "neural_reuse": "beerpgneefc",
+              "lexicon": "beerpgneefc",
+              "shuffled_word_ids": "beerpgneefc",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "bzajqenscve",
+              "reversed_input": "evcsneqjazb",
+              "old_reverse": "baajqenscve",
+              "neural_reuse": "baajqenscve",
+              "lexicon": "baajqenscve",
+              "shuffled_word_ids": "baajqenscve",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "njvunspkroy",
+              "reversed_input": "yorkpsnuvjn",
+              "old_reverse": "nnvunspkroy",
+              "neural_reuse": "nnvunspkroy",
+              "lexicon": "nnvunspkroy",
+              "shuffled_word_ids": "nnvunspkroy",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "pwaneucwngj",
+              "reversed_input": "jgnwcuenawp",
+              "old_reverse": "paaneucwngj",
+              "neural_reuse": "paaneucwngj",
+              "lexicon": "paaneucwngj",
+              "shuffled_word_ids": "paaneucwngj",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "twlrtjxbgix",
+              "reversed_input": "xigbxjtrlwt",
+              "old_reverse": "tllrtjxbgix",
+              "neural_reuse": "tllrtjxbgix",
+              "lexicon": "tllrtjxbgix",
+              "shuffled_word_ids": "tllrtjxbgix",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "bjerpgneefc",
+              "reversed_input": "cfeengprejb",
+              "old_reverse": "beerpgneefc",
+              "neural_reuse": "beerpgneefc",
+              "lexicon": "beerpgneefc",
+              "shuffled_word_ids": "beerpgneefc",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "bzajqenscve",
+              "reversed_input": "evcsneqjazb",
+              "old_reverse": "baajqenscve",
+              "neural_reuse": "baajqenscve",
+              "lexicon": "baajqenscve",
+              "shuffled_word_ids": "baajqenscve",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "njvunspkroy",
+              "reversed_input": "yorkpsnuvjn",
+              "old_reverse": "nnvunspkroy",
+              "neural_reuse": "nnvunspkroy",
+              "lexicon": "nnvunspkroy",
+              "shuffled_word_ids": "nnvunspkroy",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "pwaneucwngj",
+              "reversed_input": "jgnwcuenawp",
+              "old_reverse": "paaneucwngj",
+              "neural_reuse": "paaneucwngj",
+              "lexicon": "paaneucwngj",
+              "shuffled_word_ids": "paaneucwngj",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "twlrtjxbgix",
+              "reversed_input": "xigbxjtrlwt",
+              "old_reverse": "tllrtjxbgix",
+              "neural_reuse": "tllrtjxbgix",
+              "lexicon": "tllrtjxbgix",
+              "shuffled_word_ids": "tllrtjxbgix",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 130,
+                "total": 135,
+                "accuracy": 0.962963
+              },
+              "neural_reuse": {
+                "correct": 130,
+                "total": 135,
+                "accuracy": 0.962963
+              },
+              "unique_lexicon": {
+                "correct": 130,
+                "total": 135,
+                "accuracy": 0.962963
+              },
+              "shuffled_word_ids": {
+                "correct": 130,
+                "total": 135,
+                "accuracy": 0.962963
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "bjerpgneefc",
+                "reversed_input": "cfeengprejb",
+                "old_reverse": "beerpgneefc",
+                "neural_reuse": "beerpgneefc",
+                "lexicon": "beerpgneefc",
+                "shuffled_word_ids": "beerpgneefc",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "bzajqenscve",
+                "reversed_input": "evcsneqjazb",
+                "old_reverse": "baajqenscve",
+                "neural_reuse": "baajqenscve",
+                "lexicon": "baajqenscve",
+                "shuffled_word_ids": "baajqenscve",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "njvunspkroy",
+                "reversed_input": "yorkpsnuvjn",
+                "old_reverse": "nnvunspkroy",
+                "neural_reuse": "nnvunspkroy",
+                "lexicon": "nnvunspkroy",
+                "shuffled_word_ids": "nnvunspkroy",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "pwaneucwngj",
+                "reversed_input": "jgnwcuenawp",
+                "old_reverse": "paaneucwngj",
+                "neural_reuse": "paaneucwngj",
+                "lexicon": "paaneucwngj",
+                "shuffled_word_ids": "paaneucwngj",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "twlrtjxbgix",
+                "reversed_input": "xigbxjtrlwt",
+                "old_reverse": "tllrtjxbgix",
+                "neural_reuse": "tllrtjxbgix",
+                "lexicon": "tllrtjxbgix",
+                "shuffled_word_ids": "tllrtjxbgix",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "bjerpgneefc",
+                "reversed_input": "cfeengprejb",
+                "old_reverse": "beerpgneefc",
+                "neural_reuse": "beerpgneefc",
+                "lexicon": "beerpgneefc",
+                "shuffled_word_ids": "beerpgneefc",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "bzajqenscve",
+                "reversed_input": "evcsneqjazb",
+                "old_reverse": "baajqenscve",
+                "neural_reuse": "baajqenscve",
+                "lexicon": "baajqenscve",
+                "shuffled_word_ids": "baajqenscve",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "njvunspkroy",
+                "reversed_input": "yorkpsnuvjn",
+                "old_reverse": "nnvunspkroy",
+                "neural_reuse": "nnvunspkroy",
+                "lexicon": "nnvunspkroy",
+                "shuffled_word_ids": "nnvunspkroy",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "pwaneucwngj",
+                "reversed_input": "jgnwcuenawp",
+                "old_reverse": "paaneucwngj",
+                "neural_reuse": "paaneucwngj",
+                "lexicon": "paaneucwngj",
+                "shuffled_word_ids": "paaneucwngj",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "twlrtjxbgix",
+                "reversed_input": "xigbxjtrlwt",
+                "old_reverse": "tllrtjxbgix",
+                "neural_reuse": "tllrtjxbgix",
+                "lexicon": "tllrtjxbgix",
+                "shuffled_word_ids": "tllrtjxbgix",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ]
+          }
+        },
+        "fresh_lexical_types": {
+          "scores": {
+            "old_reverse": {
+              "correct": 267,
+              "total": 270,
+              "accuracy": 0.988889
+            },
+            "neural_reuse": {
+              "correct": 266,
+              "total": 270,
+              "accuracy": 0.985185
+            },
+            "unique_lexicon": {
+              "correct": 266,
+              "total": 270,
+              "accuracy": 0.985185
+            },
+            "shuffled_word_ids": {
+              "correct": 267,
+              "total": 270,
+              "accuracy": 0.988889
+            }
+          },
+          "neural_changed": 1,
+          "neural_fixed": 0,
+          "neural_broke": 1,
+          "lexicon_fixed": 0,
+          "lexicon_broke": 1,
+          "examples": [
+            {
+              "word": "equivalency",
+              "reversed_input": "ycnelaviuqe",
+              "old_reverse": "eeuivalency",
+              "neural_reuse": "eeuivalency",
+              "lexicon": "eeuivalency",
+              "shuffled_word_ids": "eeuivalency",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "exclusively",
+              "reversed_input": "ylevisulcxe",
+              "old_reverse": "eeclusively",
+              "neural_reuse": "eeclusively",
+              "lexicon": "eeclusively",
+              "shuffled_word_ids": "eeclusively",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9998,
+                "masked_position": 0
+              }
+            },
+            {
+              "word": "unencumber",
+              "reversed_input": "rebmucnenu",
+              "old_reverse": "unnncumber",
+              "neural_reuse": "unnncumber",
+              "lexicon": "unnncumber",
+              "shuffled_word_ids": "unnncumber",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "all_noteworthy": [
+            {
+              "word": "equivalency",
+              "reversed_input": "ycnelaviuqe",
+              "old_reverse": "eeuivalency",
+              "neural_reuse": "eeuivalency",
+              "lexicon": "eeuivalency",
+              "shuffled_word_ids": "eeuivalency",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "exclusively",
+              "reversed_input": "ylevisulcxe",
+              "old_reverse": "eeclusively",
+              "neural_reuse": "eeclusively",
+              "lexicon": "eeclusively",
+              "shuffled_word_ids": "eeclusively",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            },
+            {
+              "word": "laughter",
+              "reversed_input": "rethgual",
+              "old_reverse": "laughter",
+              "neural_reuse": "daughter",
+              "lexicon": "daughter",
+              "shuffled_word_ids": "laughter",
+              "neural_changed": true,
+              "old_correct": true,
+              "now_correct": false,
+              "neural_repair": {
+                "old": "laughter",
+                "new": "daughter",
+                "confidence": 0.9998,
+                "masked_position": 0
+              }
+            },
+            {
+              "word": "unencumber",
+              "reversed_input": "rebmucnenu",
+              "old_reverse": "unnncumber",
+              "neural_reuse": "unnncumber",
+              "lexicon": "unnncumber",
+              "shuffled_word_ids": "unnncumber",
+              "neural_changed": false,
+              "old_correct": false,
+              "now_correct": false,
+              "neural_repair": null
+            }
+          ],
+          "gated": {
+            "scores": {
+              "old_reverse": {
+                "correct": 267,
+                "total": 270,
+                "accuracy": 0.988889
+              },
+              "neural_reuse": {
+                "correct": 267,
+                "total": 270,
+                "accuracy": 0.988889
+              },
+              "unique_lexicon": {
+                "correct": 267,
+                "total": 270,
+                "accuracy": 0.988889
+              },
+              "shuffled_word_ids": {
+                "correct": 267,
+                "total": 270,
+                "accuracy": 0.988889
+              }
+            },
+            "neural_changed": 0,
+            "neural_fixed": 0,
+            "neural_broke": 0,
+            "lexicon_fixed": 0,
+            "lexicon_broke": 0,
+            "examples": [
+              {
+                "word": "equivalency",
+                "reversed_input": "ycnelaviuqe",
+                "old_reverse": "eeuivalency",
+                "neural_reuse": "eeuivalency",
+                "lexicon": "eeuivalency",
+                "shuffled_word_ids": "eeuivalency",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "exclusively",
+                "reversed_input": "ylevisulcxe",
+                "old_reverse": "eeclusively",
+                "neural_reuse": "eeclusively",
+                "lexicon": "eeclusively",
+                "shuffled_word_ids": "eeclusively",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "unencumber",
+                "reversed_input": "rebmucnenu",
+                "old_reverse": "unnncumber",
+                "neural_reuse": "unnncumber",
+                "lexicon": "unnncumber",
+                "shuffled_word_ids": "unnncumber",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ],
+            "all_noteworthy": [
+              {
+                "word": "equivalency",
+                "reversed_input": "ycnelaviuqe",
+                "old_reverse": "eeuivalency",
+                "neural_reuse": "eeuivalency",
+                "lexicon": "eeuivalency",
+                "shuffled_word_ids": "eeuivalency",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "exclusively",
+                "reversed_input": "ylevisulcxe",
+                "old_reverse": "eeclusively",
+                "neural_reuse": "eeclusively",
+                "lexicon": "eeclusively",
+                "shuffled_word_ids": "eeclusively",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              },
+              {
+                "word": "unencumber",
+                "reversed_input": "rebmucnenu",
+                "old_reverse": "unnncumber",
+                "neural_reuse": "unnncumber",
+                "lexicon": "unnncumber",
+                "shuffled_word_ids": "unnncumber",
+                "neural_changed": false,
+                "old_correct": false,
+                "now_correct": false,
+                "neural_repair": null
+              }
+            ]
+          }
+        }
+      },
+      "all_previous_outputs_unchanged": true
+    }
+  ],
+  "summary": {
+    "prior_heldout_real": {
+      "old_reverse": {
+        "correct": 403,
+        "total": 405,
+        "accuracy": 0.995062
+      },
+      "neural_reuse": {
+        "correct": 404,
+        "total": 405,
+        "accuracy": 0.997531
+      },
+      "unique_lexicon": {
+        "correct": 404,
+        "total": 405,
+        "accuracy": 0.997531
+      },
+      "shuffled_word_ids": {
+        "correct": 403,
+        "total": 405,
+        "accuracy": 0.995062
+      },
+      "neural_fixed": 2,
+      "neural_broke": 1,
+      "neural_changed": 3,
+      "lexicon_fixed": 2,
+      "lexicon_broke": 1,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 403,
+          "total": 405,
+          "accuracy": 0.995062
+        },
+        "neural_reuse": {
+          "correct": 405,
+          "total": 405,
+          "accuracy": 1.0
+        },
+        "unique_lexicon": {
+          "correct": 405,
+          "total": 405,
+          "accuracy": 1.0
+        },
+        "shuffled_word_ids": {
+          "correct": 403,
+          "total": 405,
+          "accuracy": 0.995062
+        },
+        "neural_fixed": 2,
+        "neural_broke": 0,
+        "neural_changed": 2,
+        "lexicon_fixed": 2,
+        "lexicon_broke": 0
+      }
+    },
+    "prior_heldout_nonce": {
+      "old_reverse": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "neural_reuse": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "unique_lexicon": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "shuffled_word_ids": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "neural_fixed": 0,
+      "neural_broke": 0,
+      "neural_changed": 0,
+      "lexicon_fixed": 0,
+      "lexicon_broke": 0,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "neural_reuse": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "unique_lexicon": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "shuffled_word_ids": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "neural_fixed": 0,
+        "neural_broke": 0,
+        "neural_changed": 0,
+        "lexicon_fixed": 0,
+        "lexicon_broke": 0
+      }
+    },
+    "fresh_lexical_types": {
+      "old_reverse": {
+        "correct": 807,
+        "total": 810,
+        "accuracy": 0.996296
+      },
+      "neural_reuse": {
+        "correct": 804,
+        "total": 810,
+        "accuracy": 0.992593
+      },
+      "unique_lexicon": {
+        "correct": 804,
+        "total": 810,
+        "accuracy": 0.992593
+      },
+      "shuffled_word_ids": {
+        "correct": 807,
+        "total": 810,
+        "accuracy": 0.996296
+      },
+      "neural_fixed": 0,
+      "neural_broke": 3,
+      "neural_changed": 3,
+      "lexicon_fixed": 0,
+      "lexicon_broke": 3,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "neural_reuse": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "unique_lexicon": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "shuffled_word_ids": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "neural_fixed": 0,
+        "neural_broke": 0,
+        "neural_changed": 0,
+        "lexicon_fixed": 0,
+        "lexicon_broke": 0
+      }
+    }
+  }
+}

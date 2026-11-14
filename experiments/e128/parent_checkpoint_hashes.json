@@ -1,0 +1,17 @@
+{
+  "mentra_e124/results/seed_1301_trust.pt": "37115487f7778d5742c2c834d04cafaaa87b8d1e44de4c7abef0d072202b8da0",
+  "mentra_e124/results/seed_1302_trust.pt": "11095446a6a8d78fa7f2d0295b03a49282178eb0d2a26261b4134a5b9f358003",
+  "mentra_e124/results/seed_1303_trust.pt": "06c8af6c11f67f3a2104182b2835b6a5e76eda7a1cba51dce4575d01aa235b20",
+  "mentra_e125/results/seed_1301_copy.pt": "cafe606d25def07e8bd4f90bb07afc53f0b036623431f56f380102e1ae2bf91c",
+  "mentra_e125/results/seed_1302_copy.pt": "6a0045218a8e6fe512112898d4e602f6f5a6f5e0337b3619889e5cc143957528",
+  "mentra_e125/results/seed_1303_copy.pt": "138d7097f0138014e1fe673b940c3248f31e6b5ba9e9b9e765d384040f395767",
+  "mentra_e126/results/seed_1301_unsupervised.pt": "7ee56df252a62adbf49aaa635149243a042347b4bc2b422a525fa2e4ee59a8ae",
+  "mentra_e126/results/seed_1302_unsupervised.pt": "0fa5bd713648bb43e7662a75b10035c9ef63a6f1fa1e037e237feda30b93dde5",
+  "mentra_e126/results/seed_1303_unsupervised.pt": "10d83d01731e2f869c47053096784df9dc614483a20af35c6cb36bd2add49243",
+  "mentra_e127/results/seed_1301_temporal.pt": "acfdc7560dcef9d946d285d9c50e54a1c0ea04720f742601978567c3a7a37915",
+  "mentra_e127/results/seed_1302_temporal.pt": "18610c72ef07aec49adba48fb04a7bb854bd2d056ed4fcc8dabdba137ee02e85",
+  "mentra_e127/results/seed_1303_temporal.pt": "0e76adee5a92f0277b26718d37c2592cbb64c98458feec1dc35052c8b684d6a0",
+  "mentra_e128/results/seed_1301_intervention.pt": "f77767f4f99bdc8370dd4942b2a318ce36cd7f7a2e6f3d30dec9fe5b58aa0da5",
+  "mentra_e128/results/seed_1302_intervention.pt": "5a793d076922f09f9d3f74acd085f3e9db4b1ed79af16b6369c0a4eecf43781d",
+  "mentra_e128/results/seed_1303_intervention.pt": "00b8212f4e42a9cb2be94003ebf5f3b3922af2a70023e253d1774795d60bc496"
+}

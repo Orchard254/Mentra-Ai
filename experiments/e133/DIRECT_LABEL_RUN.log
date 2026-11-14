@@ -1,0 +1,4 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: DIRECT_LABEL_RUN.log>index,C 1301 known {'correct': 9, 'total': 27} held_taught {'correct': 3, 'total': 9} facts {'correct': 78, 'total': 216} old {'correct': 63, 'total': 100}
+0,C 1302 known {'correct': 21, 'total': 27} held_taught {'correct': 7, 'total': 9} facts {'correct': 50, 'total': 216} old {'correct': 67, 'total': 100}
+1,C 1303 known {'correct': 27, 'total': 27} held_taught {'correct': 9, 'total': 9} facts {'correct': 76, 'total': 216} old {'correct': 62, 'total': 100}

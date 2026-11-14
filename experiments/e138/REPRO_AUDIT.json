@@ -1,0 +1,36 @@
+{
+  "exact_matches": 5,
+  "total": 5,
+  "checks": [
+    {
+      "path": "neural_17.pt",
+      "sha_original": "47239e1445639ab658e2999156164e33300234a146238e7e83f8dc064b6f47ac",
+      "sha_reproduced": "47239e1445639ab658e2999156164e33300234a146238e7e83f8dc064b6f47ac",
+      "match": true
+    },
+    {
+      "path": "neural_29.pt",
+      "sha_original": "7651740bf18b1def56a14fb1839c377136120947dbc00d5076476325e224dd1c",
+      "sha_reproduced": "7651740bf18b1def56a14fb1839c377136120947dbc00d5076476325e224dd1c",
+      "match": true
+    },
+    {
+      "path": "neural_41.pt",
+      "sha_original": "083b7543691509df4ba4591a8b7c30f36482a5401d55491909616c4818d185c0",
+      "sha_reproduced": "083b7543691509df4ba4591a8b7c30f36482a5401d55491909616c4818d185c0",
+      "match": true
+    },
+    {
+      "path": "RESULTS.json",
+      "sha_original": "1b0c0a38f3f2af29e1dc90b5308f3f81aeaf5c9385b5e31a91bf4ba7c8a19ed4",
+      "sha_reproduced": "1b0c0a38f3f2af29e1dc90b5308f3f81aeaf5c9385b5e31a91bf4ba7c8a19ed4",
+      "match": true
+    },
+    {
+      "path": "SUMMARY.json",
+      "sha_original": "fc57e85e26d1aa7d9ea850de1c8a6983e72fd38bc16f40938341454c77e5f2bd",
+      "sha_reproduced": "fc57e85e26d1aa7d9ea850de1c8a6983e72fd38bc16f40938341454c77e5f2bd",
+      "match": true
+    }
+  ]
+}

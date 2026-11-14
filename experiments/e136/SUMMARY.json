@@ -1,0 +1,106 @@
+{
+  "cross_observation_consolidation": {
+    "accuracy": 0.9456018518518519,
+    "by_seed_accuracy": {
+      "31": 0.9618055555555556,
+      "37": 0.9479166666666666,
+      "43": 0.9270833333333334
+    },
+    "correct": 817,
+    "hard_accuracy": 0.84375,
+    "standard_accuracy": 0.9965277777777778,
+    "total": 864
+  },
+  "diffs": {
+    "behind_jaccard": -0.01967592592592593,
+    "identity_drop": 0.0,
+    "over_extra": 0.09259259259259256,
+    "over_observation": 0.10416666666666663,
+    "over_shuffled": 0.03819444444444442
+  },
+  "extra_observation_training": {
+    "accuracy": 0.8530092592592593,
+    "by_seed_accuracy": {
+      "31": 0.8854166666666666,
+      "37": 0.8611111111111112,
+      "43": 0.8125
+    },
+    "correct": 737,
+    "hard_accuracy": 0.6979166666666666,
+    "standard_accuracy": 0.9305555555555556,
+    "total": 864
+  },
+  "gates": {
+    "identity_retention_under_5pp_loss": true,
+    "improves_over_extra_exposure_5pp": true,
+    "improves_over_observation_5pp": true,
+    "improves_over_shuffled_5pp": false,
+    "qualified": false,
+    "two_seeds_improve_over_extra": true,
+    "within_5pp_of_jaccard": true
+  },
+  "identity_retention": {
+    "cross_observation_consolidation_identity": 1.0,
+    "extra_observation_identity": 1.0,
+    "observation_only_identity": 1.0,
+    "shuffled_pair_control_identity": 1.0
+  },
+  "jaccard_retrieval": {
+    "accuracy": 0.9652777777777778,
+    "by_seed_accuracy": {
+      "31": 0.9652777777777778,
+      "37": 0.9652777777777778,
+      "43": 0.9652777777777778
+    },
+    "correct": 834,
+    "hard_accuracy": 0.90625,
+    "standard_accuracy": 0.9947916666666666,
+    "total": 864
+  },
+  "observation_only": {
+    "accuracy": 0.8414351851851852,
+    "by_seed_accuracy": {
+      "31": 0.8680555555555556,
+      "37": 0.8541666666666666,
+      "43": 0.8020833333333334
+    },
+    "correct": 727,
+    "hard_accuracy": 0.6909722222222222,
+    "standard_accuracy": 0.9166666666666666,
+    "total": 864
+  },
+  "observations_per_world": 224,
+  "protocol_sha256": "10d9018137203f6abf5b2042e10385fce50cb91ce1aca6415228ca9c1044cc28",
+  "reported_as_research_only": true,
+  "runtime_sec": 10.999019805999524,
+  "seeds": [
+    31,
+    37,
+    43
+  ],
+  "shuffled_pair_control": {
+    "accuracy": 0.9074074074074074,
+    "by_seed_accuracy": {
+      "31": 0.9305555555555556,
+      "37": 0.8993055555555556,
+      "43": 0.8923611111111112
+    },
+    "correct": 784,
+    "hard_accuracy": 0.7777777777777778,
+    "standard_accuracy": 0.9722222222222222,
+    "total": 864
+  },
+  "weighted_overlap": {
+    "accuracy": 0.9652777777777778,
+    "by_seed_accuracy": {
+      "31": 0.9652777777777778,
+      "37": 0.9652777777777778,
+      "43": 0.9652777777777778
+    },
+    "correct": 834,
+    "hard_accuracy": 0.8958333333333334,
+    "standard_accuracy": 1.0,
+    "total": 864
+  },
+  "world_count": 12
+}

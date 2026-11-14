@@ -1,0 +1,13 @@
+OOV instruction words: ['animals', 'give', 'list', 'me']
+1301 PARENT top1 by category {'animal': 'car', 'vehicle': 'car', 'plant': 'car'} top5 animal 0 TV 0.0036 0.0015
+1301 A top1 by category {'animal': 'car', 'vehicle': 'car', 'plant': 'car'} top5 animal 0 TV 0.0064 0.0075
+1301 B top1 by category {'animal': 'category', 'vehicle': 'category', 'plant': 'category'} top5 animal 2 TV 0.0068 0.0025
+1301 C top1 by category {'animal': 'category', 'vehicle': 'category', 'plant': 'category'} top5 animal 2 TV 0.0072 0.002
+1302 PARENT top1 by category {'animal': 'truck', 'vehicle': 'truck', 'plant': 'truck'} top5 animal 1 TV 0.0318 0.0142
+1302 A top1 by category {'animal': 'category', 'vehicle': 'category', 'plant': 'category'} top5 animal 0 TV 0.0186 0.0478
+1302 B top1 by category {'animal': 'animal', 'vehicle': 'animal', 'plant': 'animal'} top5 animal 0 TV 0.0186 0.0205
+1302 C top1 by category {'animal': 'animal', 'vehicle': 'animal', 'plant': 'animal'} top5 animal 0 TV 0.0344 0.0168
+1303 PARENT top1 by category {'animal': 'bus', 'vehicle': 'bus', 'plant': 'bus'} top5 animal 1 TV 0.009 0.0177
+1303 A top1 by category {'animal': 'rose', 'vehicle': 'rose', 'plant': 'rose'} top5 animal 0 TV 0.0107 0.0281
+1303 B top1 by category {'animal': 'bus', 'vehicle': 'bus', 'plant': 'bus'} top5 animal 1 TV 0.0162 0.0354
+1303 C top1 by category {'animal': 'bus', 'vehicle': 'bus', 'plant': 'bus'} top5 animal 0 TV 0.0158 0.0462

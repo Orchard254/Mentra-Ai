@@ -1,0 +1,188 @@
+{
+  "experiment": "E113",
+  "model": "Frozen E106-E112 surrogate (not Academy)",
+  "new_trained_parameters": 0,
+  "loaded_frozen_parameters": 149039,
+  "tests": "8 passed locally",
+  "posterior_threshold_selected": true,
+  "first_pass": {
+    "prior_heldout_real": {
+      "old_reverse": {
+        "correct": 403,
+        "total": 405,
+        "accuracy": 0.995062
+      },
+      "neural_reuse": {
+        "correct": 404,
+        "total": 405,
+        "accuracy": 0.997531
+      },
+      "unique_lexicon": {
+        "correct": 404,
+        "total": 405,
+        "accuracy": 0.997531
+      },
+      "shuffled_word_ids": {
+        "correct": 403,
+        "total": 405,
+        "accuracy": 0.995062
+      },
+      "neural_fixed": 2,
+      "neural_broke": 1,
+      "neural_changed": 3,
+      "lexicon_fixed": 2,
+      "lexicon_broke": 1,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 403,
+          "total": 405,
+          "accuracy": 0.995062
+        },
+        "neural_reuse": {
+          "correct": 405,
+          "total": 405,
+          "accuracy": 1.0
+        },
+        "unique_lexicon": {
+          "correct": 405,
+          "total": 405,
+          "accuracy": 1.0
+        },
+        "shuffled_word_ids": {
+          "correct": 403,
+          "total": 405,
+          "accuracy": 0.995062
+        },
+        "neural_fixed": 2,
+        "neural_broke": 0,
+        "neural_changed": 2,
+        "lexicon_fixed": 2,
+        "lexicon_broke": 0
+      }
+    },
+    "prior_heldout_nonce": {
+      "old_reverse": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "neural_reuse": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "unique_lexicon": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "shuffled_word_ids": {
+        "correct": 393,
+        "total": 405,
+        "accuracy": 0.97037
+      },
+      "neural_fixed": 0,
+      "neural_broke": 0,
+      "neural_changed": 0,
+      "lexicon_fixed": 0,
+      "lexicon_broke": 0,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "neural_reuse": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "unique_lexicon": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "shuffled_word_ids": {
+          "correct": 393,
+          "total": 405,
+          "accuracy": 0.97037
+        },
+        "neural_fixed": 0,
+        "neural_broke": 0,
+        "neural_changed": 0,
+        "lexicon_fixed": 0,
+        "lexicon_broke": 0
+      }
+    },
+    "fresh_lexical_types": {
+      "old_reverse": {
+        "correct": 807,
+        "total": 810,
+        "accuracy": 0.996296
+      },
+      "neural_reuse": {
+        "correct": 804,
+        "total": 810,
+        "accuracy": 0.992593
+      },
+      "unique_lexicon": {
+        "correct": 804,
+        "total": 810,
+        "accuracy": 0.992593
+      },
+      "shuffled_word_ids": {
+        "correct": 807,
+        "total": 810,
+        "accuracy": 0.996296
+      },
+      "neural_fixed": 0,
+      "neural_broke": 3,
+      "neural_changed": 3,
+      "lexicon_fixed": 0,
+      "lexicon_broke": 3,
+      "uncertainty_gate": {
+        "old_reverse": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "neural_reuse": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "unique_lexicon": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "shuffled_word_ids": {
+          "correct": 807,
+          "total": 810,
+          "accuracy": 0.996296
+        },
+        "neural_fixed": 0,
+        "neural_broke": 0,
+        "neural_changed": 0,
+        "lexicon_fixed": 0,
+        "lexicon_broke": 0
+      }
+    }
+  },
+  "separate_confirmation": {
+    "old": 809,
+    "combined": 809,
+    "lexicon": 809,
+    "shuffled_memory_ids": 809,
+    "total": 810,
+    "false_corrections": 0,
+    "true_repairs": 0
+  },
+  "confirmation_distinct_word_types": 270,
+  "notes": [
+    "two historical real-word reversal errors fixed",
+    "lexicon confidence baseline matches",
+    "no repair of unseen lexical identities",
+    "ungated false corrections fully retained"
+  ]
+}

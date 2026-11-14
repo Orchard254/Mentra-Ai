@@ -1,0 +1,142 @@
+{
+  "experiment": "E122_posthoc_independent_OOD_controls",
+  "protocol": "Additional distinct RNG seed; no retraining or threshold tuning after primary evaluation",
+  "runs": [
+    {
+      "seed": 1301,
+      "datasets": {
+        "independent_24nodes_6hops": {
+          "methods": {
+            "learned_correct": 108,
+            "untrained_correct": 0,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 106,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 36,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": []
+        },
+        "independent_96nodes_10hops": {
+          "methods": {
+            "learned_correct": 108,
+            "untrained_correct": 0,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 103,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 36,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": []
+        }
+      },
+      "frozen_parent_fingerprint": "ddcd2d33d07153f95d0ebe9fff79ae39c38cc2a4eacf3f5c31123fbcb36637b8"
+    },
+    {
+      "seed": 1302,
+      "datasets": {
+        "independent_24nodes_6hops": {
+          "methods": {
+            "learned_correct": 108,
+            "untrained_correct": 0,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 106,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 36,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": []
+        },
+        "independent_96nodes_10hops": {
+          "methods": {
+            "learned_correct": 107,
+            "untrained_correct": 0,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 105,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 35,
+            "ANSWER->AMBIGUOUS": 1,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": [
+            {
+              "mode": "answer",
+              "expected": "ANSWER",
+              "predicted": "AMBIGUOUS",
+              "depth": 10,
+              "node": 67,
+              "got_node": null
+            }
+          ]
+        }
+      },
+      "frozen_parent_fingerprint": "3ec2ebd615bd6340df906fef92c8aebfcfd1f147e2af72c67468acc5dc234b6e"
+    },
+    {
+      "seed": 1303,
+      "datasets": {
+        "independent_24nodes_6hops": {
+          "methods": {
+            "learned_correct": 108,
+            "untrained_correct": 36,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 108,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 36,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": []
+        },
+        "independent_96nodes_10hops": {
+          "methods": {
+            "learned_correct": 108,
+            "untrained_correct": 36,
+            "no_terminal_feature_correct": 72,
+            "no_E121_score_features_correct": 104,
+            "no_relation_features_correct": 36,
+            "fixed_heuristic_correct": 108,
+            "symbolic_correct": 108,
+            "total": 108
+          },
+          "confusion": {
+            "ANSWER->ANSWER": 36,
+            "MISSING->MISSING": 36,
+            "AMBIGUOUS->AMBIGUOUS": 36
+          },
+          "failures": []
+        }
+      },
+      "frozen_parent_fingerprint": "ce31dd0075ac877331e7c187a3744c475ac94f3e580b57d35e84472244072f0f"
+    }
+  ]
+}

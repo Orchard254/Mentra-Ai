@@ -1,0 +1,360 @@
+{
+  "1301": {
+    "total": 21960,
+    "old_correct": 21930,
+    "failure_focused_correct": 21959,
+    "no_genuine_errors_control_correct": 21689,
+    "failure_focused_errors": [
+      {
+        "input": "inilogu",
+        "gold": "ugolini",
+        "output": "ggolini"
+      }
+    ],
+    "ablation_errors": [
+      {
+        "input": "needreba",
+        "gold": "aberdeen",
+        "output": "aaerdeen"
+      },
+      {
+        "input": "tnarreba",
+        "gold": "aberrant",
+        "output": "aaerrant"
+      },
+      {
+        "input": "lanoitarreba",
+        "gold": "aberrational",
+        "output": "aeerrational"
+      },
+      {
+        "input": "noitalba",
+        "gold": "ablation",
+        "output": "aalation"
+      },
+      {
+        "input": "noitanimoba",
+        "gold": "abomination",
+        "output": "aoomination"
+      },
+      {
+        "input": "snoitanimoba",
+        "gold": "abominations",
+        "output": "aoominations"
+      },
+      {
+        "input": "etagorba",
+        "gold": "abrogate",
+        "output": "aarogate"
+      },
+      {
+        "input": "etulosba",
+        "gold": "absolute",
+        "output": "aasolute"
+      },
+      {
+        "input": "devlosba",
+        "gold": "absolved",
+        "output": "aasolved"
+      },
+      {
+        "input": "sevlosba",
+        "gold": "absolves",
+        "output": "aasolves"
+      },
+      {
+        "input": "debrosba",
+        "gold": "absorbed",
+        "output": "aasorbed"
+      },
+      {
+        "input": "rebrosba",
+        "gold": "absorber",
+        "output": "aasorber"
+      },
+      {
+        "input": "tcartsba",
+        "gold": "abstract",
+        "output": "aastract"
+      },
+      {
+        "input": "esurtsba",
+        "gold": "abstruse",
+        "output": "aastruse"
+      },
+      {
+        "input": "detceffa",
+        "gold": "affected",
+        "output": "aafected"
+      },
+      {
+        "input": "tnereffa",
+        "gold": "afferent",
+        "output": "aaferent"
+      },
+      {
+        "input": "diaserofa",
+        "gold": "aforesaid",
+        "output": "aooresaid"
+      },
+      {
+        "input": "snacirfa",
+        "gold": "africans",
+        "output": "aaricans"
+      },
+      {
+        "input": "nonmemaga",
+        "gold": "agamemnon",
+        "output": "aaamemnon"
+      },
+      {
+        "input": "detatiga",
+        "gold": "agitated",
+        "output": "aaitated"
+      },
+      {
+        "input": "gnitatiga",
+        "gold": "agitating",
+        "output": "aaitating"
+      },
+      {
+        "input": "noitatiga",
+        "gold": "agitation",
+        "output": "aaitation"
+      },
+      {
+        "input": "rotatiga",
+        "gold": "agitator",
+        "output": "aaitator"
+      },
+      {
+        "input": "srotatiga",
+        "gold": "agitators",
+        "output": "aaitators"
+      },
+      {
+        "input": "porptiga",
+        "gold": "agitprop",
+        "output": "aaitprop"
+      },
+      {
+        "input": "knabirga",
+        "gold": "agribank",
+        "output": "aaribank"
+      },
+      {
+        "input": "alocirga",
+        "gold": "agricola",
+        "output": "aaricola"
+      },
+      {
+        "input": "elocirga",
+        "gold": "agricole",
+        "output": "aaricole"
+      },
+      {
+        "input": "leufirga",
+        "gold": "agrifuel",
+        "output": "aarifuel"
+      },
+      {
+        "input": "sleufirga",
+        "gold": "agrifuels",
+        "output": "aarifuels"
+      },
+      {
+        "input": "rosivirga",
+        "gold": "agrivisor",
+        "output": "aarivisor"
+      },
+      {
+        "input": "etacauga",
+        "gold": "aguacate",
+        "output": "aauacate"
+      },
+      {
+        "input": "allidauga",
+        "gold": "aguadilla",
+        "output": "aauadilla"
+      },
+      {
+        "input": "areliuga",
+        "gold": "aguilera",
+        "output": "aauilera"
+      },
+      {
+        "input": "ralliuga",
+        "gold": "aguillar",
+        "output": "aauillar"
+      },
+      {
+        "input": "dralliuga",
+        "gold": "aguillard",
+        "output": "aauillard"
+      },
+      {
+        "input": "nolliuga",
+        "gold": "aguillon",
+        "output": "aauillon"
+      },
+      {
+        "input": "aganiuga",
+        "gold": "aguinaga",
+        "output": "aauinaga"
+      },
+      {
+        "input": "elbaliava",
+        "gold": "available",
+        "output": "aaailable"
+      },
+      {
+        "input": "gnicaffe",
+        "gold": "effacing",
+        "output": "eefacing"
+      },
+      {
+        "input": "sdaehgge",
+        "gold": "eggheads",
+        "output": "eegheads"
+      },
+      {
+        "input": "notselgge",
+        "gold": "eggleston",
+        "output": "eegleston"
+      },
+      {
+        "input": "notelgge",
+        "gold": "eggleton",
+        "output": "eegleton"
+      },
+      {
+        "input": "suoigerge",
+        "gold": "egregious",
+        "output": "eeregious"
+      },
+      {
+        "input": "elbasicrexe",
+        "gold": "exercisable",
+        "output": "eeercisable"
+      },
+      {
+        "input": "trahelgi",
+        "gold": "iglehart",
+        "output": "iilehart"
+      },
+      {
+        "input": "saiselgi",
+        "gold": "iglesias",
+        "output": "iilesias"
+      },
+      {
+        "input": "namgi",
+        "gold": "igman",
+        "output": "ggman"
+      },
+      {
+        "input": "renki",
+        "gold": "ikner",
+        "output": "kkner"
+      },
+      {
+        "input": "snevi",
+        "gold": "ivens",
+        "output": "vvens"
+      },
+      {
+        "input": "detcejbo",
+        "gold": "objected",
+        "output": "oojected"
+      },
+      {
+        "input": "gnitcejbo",
+        "gold": "objecting",
+        "output": "oojecting"
+      },
+      {
+        "input": "noitcejbo",
+        "gold": "objection",
+        "output": "oojection"
+      },
+      {
+        "input": "evitcejbo",
+        "gold": "objective",
+        "output": "oojective"
+      },
+      {
+        "input": "ylevitcejbo",
+        "gold": "objectively",
+        "output": "bbbectively"
+      },
+      {
+        "input": "ytivitcejbo",
+        "gold": "objectivity",
+        "output": "bbbectivity"
+      },
+      {
+        "input": "rotcejbo",
+        "gold": "objector",
+        "output": "oojector"
+      },
+      {
+        "input": "srotcejbo",
+        "gold": "objectors",
+        "output": "oojectors"
+      },
+      {
+        "input": "etagilbo",
+        "gold": "obligate",
+        "output": "ooligate"
+      },
+      {
+        "input": "detagilbo",
+        "gold": "obligated",
+        "output": "ooligated"
+      }
+    ]
+  },
+  "1302": {
+    "total": 21960,
+    "old_correct": 21943,
+    "failure_focused_correct": 21958,
+    "no_genuine_errors_control_correct": 21960,
+    "failure_focused_errors": [
+      {
+        "input": "sffo",
+        "gold": "offs",
+        "output": "fffs"
+      },
+      {
+        "input": "yldwerhs",
+        "gold": "shrewdly",
+        "output": "shrewwly"
+      }
+    ],
+    "ablation_errors": []
+  },
+  "1303": {
+    "total": 21960,
+    "old_correct": 21922,
+    "failure_focused_correct": 21957,
+    "no_genuine_errors_control_correct": 21960,
+    "failure_focused_errors": [
+      {
+        "input": "tdnerheb",
+        "gold": "behrendt",
+        "output": "behrentt"
+      },
+      {
+        "input": "tdnasnav",
+        "gold": "vansandt",
+        "output": "vansantt"
+      },
+      {
+        "input": "tdnaznav",
+        "gold": "vanzandt",
+        "output": "vanzantt"
+      }
+    ],
+    "ablation_errors": []
+  }
+}

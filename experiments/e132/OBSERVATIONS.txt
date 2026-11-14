@@ -1,0 +1,585 @@
+the horse sleeps quietly
+we observed that the bus uses fuel
+today the sheep sleeps quietly
+the bus usually needs repairs at home
+we observed that the cactus bends in wind
+the fern rests outside
+the classification for the rose is plant
+the truck usually moves on roads at home
+we observed that the fern needs sunlight
+today the sheep rests near trees
+the horse rests near trees
+sometimes a truck uses fuel
+the category of the truck is vehicle
+the car usually parks outside at home
+a horse often drinks water
+the truck stops quietly
+a fern often needs sunlight
+at home the lily needs space
+sometimes a lily needs sunlight
+the car usually needs repairs at home
+at home the horse rests near trees
+the lily grows in soil
+the classification for the bus is vehicle
+the category of the horse is animal
+the bus is a type of vehicle
+today the lily grows in soil
+at home the goat walks outside
+the bus is a type of vehicle
+a cactus often needs space
+today the cactus absorbs water
+a car often stops quietly
+sometimes a cow drinks water
+the bus moves on roads
+sometimes a goat rests near trees
+at home the rose grows in soil
+the category of the rose is plant
+at home the rose needs sunlight
+the sheep sleeps quietly
+at home the truck needs repairs
+today the sheep eats grass
+sometimes a rose rests outside
+the cow usually drinks water at home
+today the cactus needs space
+the truck runs on wheels
+a goat often eats grass
+sometimes a goat needs food
+the lily usually needs sunlight at home
+the category of the sheep is animal
+today the truck moves on roads
+at home the truck uses fuel
+the bus usually runs on wheels at home
+we observed that the goat walks outside
+at home the cactus bends in wind
+at home the rose bends in wind
+a bus often parks outside
+the tractor usually parks outside at home
+the goat drinks water
+at home the horse eats grass
+today the car runs on wheels
+a rose often absorbs water
+the fern usually needs space at home
+today the fern needs space
+a tractor often moves on roads
+at home the cactus needs sunlight
+the category of the sheep is animal
+the cow is a type of animal
+we observed that the goat drinks water
+the category of the car is vehicle
+the sheep usually needs food at home
+sometimes a fern needs sunlight
+today the bus parks outside
+today the goat walks outside
+at home the fern bends in wind
+the fern bends in wind
+at home the cow rests near trees
+the cow needs food
+the category of the lily is plant
+the classification for the fern is plant
+at home the tractor moves on roads
+a cactus often rests outside
+the bus is a type of vehicle
+we observed that the truck moves on roads
+today the car parks outside
+today the bus stops quietly
+the sheep usually sleeps quietly at home
+sometimes a sheep walks outside
+the category of the bus is vehicle
+today the truck needs repairs
+the horse is a type of animal
+we observed that the truck stops quietly
+sometimes a car uses fuel
+a car often parks outside
+today the fern absorbs water
+sometimes a car needs repairs
+the lily usually needs space at home
+at home the cow walks outside
+the rose usually needs sunlight at home
+today the cow drinks water
+a horse often eats grass
+today the fern grows in soil
+a car often uses fuel
+we observed that the sheep walks outside
+the classification for the cow is animal
+sometimes a tractor uses fuel
+a goat often drinks water
+the classification for the horse is animal
+the fern is a type of plant
+the cow is a type of animal
+sometimes a fern rests outside
+sometimes a fern absorbs water
+sometimes a lily absorbs water
+today the rose bends in wind
+a goat often walks outside
+at home the goat sleeps quietly
+we observed that the rose needs sunlight
+the goat usually eats grass at home
+the category of the bus is vehicle
+a cactus often needs sunlight
+the goat eats grass
+the category of the truck is vehicle
+the cow drinks water
+a truck often stops quietly
+the car is a type of vehicle
+sometimes a cow eats grass
+the classification for the car is vehicle
+the cactus absorbs water
+we observed that the cow needs food
+the sheep usually rests near trees at home
+the lily usually absorbs water at home
+the lily usually rests outside at home
+the cactus needs sunlight
+the fern is a type of plant
+sometimes a horse drinks water
+the goat needs food
+at home the truck moves on roads
+the horse usually walks outside at home
+the tractor stops quietly
+today the horse drinks water
+the cow walks outside
+we observed that the cactus rests outside
+a sheep often sleeps quietly
+the bus usually parks outside at home
+sometimes a sheep rests near trees
+we observed that the horse eats grass
+the classification for the horse is animal
+today the fern bends in wind
+sometimes a truck parks outside
+sometimes a cactus grows in soil
+the truck usually parks outside at home
+the car usually stops quietly at home
+the lily absorbs water
+we observed that the lily absorbs water
+the tractor moves on roads
+sometimes a bus runs on wheels
+the lily needs sunlight
+the rose usually rests outside at home
+the bus runs on wheels
+the tractor runs on wheels
+sometimes a lily grows in soil
+the classification for the bus is vehicle
+the lily rests outside
+today the car moves on roads
+we observed that the car parks outside
+we observed that the sheep eats grass
+the bus usually uses fuel at home
+we observed that the car runs on wheels
+the sheep rests near trees
+the cow eats grass
+the rose needs space
+today the horse rests near trees
+sometimes a sheep needs food
+a rose often bends in wind
+the sheep usually walks outside at home
+today the lily needs space
+at home the fern grows in soil
+the car parks outside
+the tractor parks outside
+at home the sheep eats grass
+we observed that the goat eats grass
+at home the truck parks outside
+sometimes a tractor stops quietly
+the tractor usually stops quietly at home
+sometimes a sheep drinks water
+today the lily rests outside
+we observed that the rose needs space
+sometimes a cow needs food
+sometimes a rose bends in wind
+the rose usually absorbs water at home
+today the rose absorbs water
+the classification for the fern is plant
+at home the bus uses fuel
+sometimes a cactus needs space
+the classification for the horse is animal
+the goat sleeps quietly
+the truck moves on roads
+we observed that the bus runs on wheels
+the rose bends in wind
+a sheep often rests near trees
+we observed that the bus stops quietly
+the rose usually needs space at home
+at home the goat needs food
+today the rose needs space
+today the tractor moves on roads
+sometimes a cow sleeps quietly
+sometimes a fern bends in wind
+the rose is a type of plant
+we observed that the rose grows in soil
+the rose grows in soil
+we observed that the car moves on roads
+the cow rests near trees
+today the sheep walks outside
+the goat usually walks outside at home
+we observed that the tractor runs on wheels
+the sheep usually drinks water at home
+a bus often uses fuel
+sometimes a fern grows in soil
+the rose absorbs water
+a car often moves on roads
+today the goat sleeps quietly
+a tractor often needs repairs
+we observed that the lily needs space
+a lily often needs sunlight
+sometimes a bus needs repairs
+at home the fern rests outside
+sometimes a bus moves on roads
+the category of the car is vehicle
+today the cactus needs sunlight
+sometimes a horse walks outside
+the cactus bends in wind
+the classification for the truck is vehicle
+at home the goat rests near trees
+sometimes a goat walks outside
+the tractor usually runs on wheels at home
+the horse needs food
+we observed that the cow eats grass
+a lily often grows in soil
+the car stops quietly
+the goat usually needs food at home
+the category of the fern is plant
+we observed that the cactus absorbs water
+a cow often needs food
+the category of the car is vehicle
+the classification for the sheep is animal
+a rose often rests outside
+the cow usually eats grass at home
+today the tractor uses fuel
+we observed that the fern rests outside
+the category of the rose is plant
+a lily often rests outside
+sometimes a rose needs space
+we observed that the bus needs repairs
+a tractor often parks outside
+the category of the cow is animal
+the cow usually sleeps quietly at home
+sometimes a tractor needs repairs
+the tractor usually uses fuel at home
+the fern usually needs sunlight at home
+the classification for the truck is vehicle
+the tractor uses fuel
+today the cow walks outside
+the truck is a type of vehicle
+at home the cow needs food
+at home the sheep rests near trees
+the sheep walks outside
+a fern often bends in wind
+the lily usually bends in wind at home
+the truck uses fuel
+we observed that the tractor moves on roads
+sometimes a car stops quietly
+a horse often sleeps quietly
+the classification for the sheep is animal
+today the sheep drinks water
+today the fern rests outside
+the sheep usually eats grass at home
+today the goat eats grass
+at home the sheep drinks water
+today the rose needs sunlight
+a lily often absorbs water
+sometimes a cactus absorbs water
+today the cactus rests outside
+the classification for the lily is plant
+at home the car parks outside
+today the bus needs repairs
+a truck often parks outside
+at home the lily bends in wind
+at home the bus runs on wheels
+the horse usually sleeps quietly at home
+at home the lily grows in soil
+we observed that the cactus needs space
+today the bus moves on roads
+at home the cow sleeps quietly
+a truck often moves on roads
+today the horse needs food
+we observed that the goat needs food
+the classification for the fern is plant
+the cow usually rests near trees at home
+the rose usually bends in wind at home
+the bus parks outside
+the horse usually eats grass at home
+the lily is a type of plant
+the cactus usually grows in soil at home
+the fern usually rests outside at home
+we observed that the horse walks outside
+at home the bus parks outside
+the classification for the truck is vehicle
+today the goat needs food
+a sheep often needs food
+today the sheep needs food
+a horse often walks outside
+the bus uses fuel
+the lily usually grows in soil at home
+the cow usually needs food at home
+the category of the cow is animal
+a bus often stops quietly
+the tractor usually moves on roads at home
+a lily often bends in wind
+sometimes a bus stops quietly
+a fern often absorbs water
+at home the car runs on wheels
+at home the sheep needs food
+the bus needs repairs
+today the tractor runs on wheels
+the horse eats grass
+the car usually runs on wheels at home
+the truck is a type of vehicle
+a rose often needs sunlight
+we observed that the lily bends in wind
+today the horse walks outside
+the goat rests near trees
+today the cactus bends in wind
+sometimes a fern needs space
+the bus stops quietly
+at home the truck stops quietly
+the cow is a type of animal
+the category of the truck is vehicle
+we observed that the cow drinks water
+the cactus grows in soil
+the classification for the rose is plant
+today the cow eats grass
+the car needs repairs
+the classification for the lily is plant
+the truck usually runs on wheels at home
+at home the tractor runs on wheels
+we observed that the lily needs sunlight
+a fern often grows in soil
+the fern usually absorbs water at home
+a goat often needs food
+today the cow rests near trees
+we observed that the bus moves on roads
+at home the car uses fuel
+we observed that the cow rests near trees
+a horse often rests near trees
+the rose is a type of plant
+at home the sheep sleeps quietly
+we observed that the horse sleeps quietly
+sometimes a cow walks outside
+we observed that the tractor stops quietly
+today the car stops quietly
+the category of the rose is plant
+today the tractor parks outside
+sometimes a car runs on wheels
+the sheep needs food
+at home the rose rests outside
+a cow often walks outside
+today the cow needs food
+a truck often uses fuel
+we observed that the sheep sleeps quietly
+today the car uses fuel
+sometimes a horse needs food
+we observed that the fern absorbs water
+a truck often runs on wheels
+we observed that the cactus grows in soil
+we observed that the rose absorbs water
+the classification for the sheep is animal
+the cactus usually needs sunlight at home
+at home the tractor parks outside
+we observed that the lily grows in soil
+the fern needs sunlight
+we observed that the sheep rests near trees
+the horse is a type of animal
+sometimes a sheep eats grass
+the category of the lily is plant
+the horse walks outside
+a tractor often runs on wheels
+today the rose grows in soil
+the bus usually moves on roads at home
+the car usually moves on roads at home
+today the car needs repairs
+the cactus usually bends in wind at home
+a truck often needs repairs
+a rose often needs space
+today the tractor needs repairs
+the sheep is a type of animal
+sometimes a cactus bends in wind
+the classification for the cow is animal
+a car often needs repairs
+we observed that the truck uses fuel
+we observed that the fern bends in wind
+sometimes a car moves on roads
+the fern is a type of plant
+the category of the bus is vehicle
+a lily often needs space
+we observed that the rose bends in wind
+a bus often moves on roads
+the horse drinks water
+at home the rose absorbs water
+sometimes a lily rests outside
+we observed that the car uses fuel
+the horse is a type of animal
+sometimes a horse rests near trees
+the classification for the car is vehicle
+a sheep often walks outside
+the category of the horse is animal
+the cactus usually rests outside at home
+a horse often needs food
+the rose rests outside
+at home the rose needs space
+the horse usually rests near trees at home
+the category of the horse is animal
+at home the car needs repairs
+we observed that the bus parks outside
+we observed that the rose rests outside
+the classification for the rose is plant
+today the lily needs sunlight
+the car usually uses fuel at home
+we observed that the goat rests near trees
+a cow often sleeps quietly
+the fern needs space
+the classification for the cow is animal
+the truck usually stops quietly at home
+the bus usually stops quietly at home
+a cow often rests near trees
+we observed that the goat sleeps quietly
+at home the cow eats grass
+today the lily bends in wind
+at home the fern needs sunlight
+a goat often sleeps quietly
+sometimes a truck moves on roads
+sometimes a bus parks outside
+sometimes a cactus rests outside
+the truck parks outside
+we observed that the sheep needs food
+sometimes a car parks outside
+today the rose rests outside
+we observed that the horse rests near trees
+at home the bus moves on roads
+the sheep is a type of animal
+a cactus often absorbs water
+at home the cactus needs space
+at home the lily absorbs water
+we observed that the horse needs food
+at home the tractor needs repairs
+we observed that the fern grows in soil
+today the horse sleeps quietly
+a cow often drinks water
+we observed that the cow sleeps quietly
+a fern often rests outside
+sometimes a sheep sleeps quietly
+today the bus uses fuel
+at home the goat drinks water
+at home the car stops quietly
+we observed that the truck runs on wheels
+the category of the lily is plant
+the classification for the car is vehicle
+the lily is a type of plant
+sometimes a truck runs on wheels
+the goat walks outside
+today the tractor stops quietly
+today the truck runs on wheels
+today the fern needs sunlight
+the car uses fuel
+a sheep often eats grass
+sometimes a lily bends in wind
+sometimes a goat drinks water
+the cactus usually needs space at home
+the car is a type of vehicle
+sometimes a bus uses fuel
+at home the tractor uses fuel
+we observed that the cactus needs sunlight
+today the lily absorbs water
+the goat usually drinks water at home
+at home the cactus rests outside
+a tractor often uses fuel
+we observed that the sheep drinks water
+we observed that the cow walks outside
+we observed that the truck needs repairs
+a bus often needs repairs
+sometimes a horse sleeps quietly
+at home the horse sleeps quietly
+a rose often grows in soil
+we observed that the fern needs space
+the car runs on wheels
+the category of the fern is plant
+today the goat rests near trees
+the car is a type of vehicle
+sometimes a goat eats grass
+we observed that the horse drinks water
+sometimes a rose grows in soil
+at home the cactus absorbs water
+we observed that the truck parks outside
+we observed that the car needs repairs
+sometimes a cow rests near trees
+the goat usually sleeps quietly at home
+the lily is a type of plant
+the truck usually needs repairs at home
+the tractor needs repairs
+the category of the fern is plant
+the tractor usually needs repairs at home
+a cactus often bends in wind
+sometimes a tractor parks outside
+the category of the sheep is animal
+at home the bus stops quietly
+we observed that the tractor needs repairs
+we observed that the lily rests outside
+at home the cow drinks water
+the cow usually walks outside at home
+sometimes a rose absorbs water
+at home the lily rests outside
+the classification for the lily is plant
+the cactus needs space
+a sheep often drinks water
+the cow sleeps quietly
+at home the horse drinks water
+today the horse eats grass
+today the goat drinks water
+the category of the cow is animal
+at home the sheep walks outside
+the sheep eats grass
+at home the truck runs on wheels
+sometimes a goat sleeps quietly
+the truck is a type of vehicle
+the truck needs repairs
+a goat often rests near trees
+the goat usually rests near trees at home
+today the cow sleeps quietly
+we observed that the tractor parks outside
+a bus often runs on wheels
+the horse usually drinks water at home
+the cactus rests outside
+the truck usually uses fuel at home
+the fern grows in soil
+we observed that the tractor uses fuel
+today the truck uses fuel
+at home the horse needs food
+a car often runs on wheels
+today the cactus grows in soil
+at home the bus needs repairs
+at home the horse walks outside
+we observed that the car stops quietly
+at home the car moves on roads
+sometimes a cactus needs sunlight
+a cactus often grows in soil
+the fern absorbs water
+the fern usually grows in soil at home
+today the truck parks outside
+sometimes a horse eats grass
+today the bus runs on wheels
+the rose usually grows in soil at home
+today the truck stops quietly
+at home the goat eats grass
+a tractor often stops quietly
+the cactus usually absorbs water at home
+at home the cactus grows in soil
+at home the fern needs space
+sometimes a truck stops quietly
+sometimes a tractor moves on roads
+at home the tractor stops quietly
+the fern usually bends in wind at home
+the lily needs space
+sometimes a truck needs repairs
+a fern often needs space
+the sheep drinks water
+the rose is a type of plant
+the sheep is a type of animal
+the car moves on roads
+the horse usually needs food at home
+the rose needs sunlight
+at home the lily needs sunlight
+the lily bends in wind
+sometimes a lily needs space
+a cow often eats grass
+at home the fern absorbs water
+sometimes a tractor runs on wheels
+sometimes a rose needs sunlight
+the classification for the bus is vehicle

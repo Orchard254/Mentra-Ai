@@ -1,0 +1,24 @@
+{
+  "by_case": {
+    "contrast": {
+      "false_accepted": 12,
+      "total": 36
+    },
+    "negation": {
+      "false_accepted": 36,
+      "total": 36
+    },
+    "quotation": {
+      "false_accepted": 36,
+      "total": 36
+    },
+    "reverse": {
+      "false_accepted": 36,
+      "total": 36
+    }
+  },
+  "two_bad_sources": {
+    "false_consolidated": 36,
+    "total": 36
+  }
+}

@@ -1,0 +1,18 @@
+RUN 1301 trained_param 625 step 425 predictive_dev_nll 0.52744
+  main grouped 420 vs no-label corr 360 vs supervised E125 433 N 450
+  short grouped 328 vs no-label corr 343 vs supervised E125 338 N 450
+  weak grouped 284 vs no-label corr 314 vs supervised E125 265 N 450
+  confounded grouped 239 vs no-label corr 112 vs supervised E125 261 N 450
+  seven grouped 403 vs no-label corr 309 vs supervised E125 417 N 450
+RUN 1302 trained_param 625 step 450 predictive_dev_nll 0.53506
+  main grouped 423 vs no-label corr 367 vs supervised E125 423 N 450
+  short grouped 352 vs no-label corr 354 vs supervised E125 344 N 450
+  weak grouped 247 vs no-label corr 315 vs supervised E125 286 N 450
+  confounded grouped 247 vs no-label corr 108 vs supervised E125 202 N 450
+  seven grouped 413 vs no-label corr 312 vs supervised E125 406 N 450
+RUN 1303 trained_param 625 step 450 predictive_dev_nll 0.52558
+  main grouped 426 vs no-label corr 347 vs supervised E125 429 N 450
+  short grouped 323 vs no-label corr 341 vs supervised E125 333 N 450
+  weak grouped 273 vs no-label corr 318 vs supervised E125 287 N 450
+  confounded grouped 236 vs no-label corr 119 vs supervised E125 226 N 450
+  seven grouped 404 vs no-label corr 296 vs supervised E125 414 N 450

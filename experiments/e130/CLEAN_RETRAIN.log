@@ -1,0 +1,334 @@
+SEED 1301 audit 1421 feedback_updates 209 test {'static_e129': (289, 8), 'feedback_neural': (297, 7), 'shuffled_feedback': (123, 3), 'original_logistic': (291, 6), 'feedback_logistic': (291, 6), 'e129_fixed_threshold': (264, 5), 'feedback_fixed_threshold': (208, 3), 'exact_binomial': (222, 10), 'frozen_e129_strict': (211, 5), 'feedback_strict': (220, 6)}
+SEED 1302 audit 1422 feedback_updates 210 test {'static_e129': (290, 6), 'feedback_neural': (298, 8), 'shuffled_feedback': (284, 12), 'original_logistic': (285, 6), 'feedback_logistic': (284, 6), 'e129_fixed_threshold': (261, 5), 'feedback_fixed_threshold': (151, 0), 'exact_binomial': (225, 10), 'frozen_e129_strict': (216, 3), 'feedback_strict': (224, 3)}
+SEED 1303 audit 1515 feedback_updates 210 test {'static_e129': (249, 5), 'feedback_neural': (220, 4), 'shuffled_feedback': (167, 6), 'original_logistic': (206, 4), 'feedback_logistic': (204, 4), 'e129_fixed_threshold': (282, 7), 'feedback_fixed_threshold': (197, 3), 'exact_binomial': (223, 9), 'frozen_e129_strict': (222, 3), 'feedback_strict': (196, 2)}
+AGGREGATE {
+  "heldout_challenge": {
+    "n_networks": 630,
+    "n_pairs": 12600,
+    "methods": {
+      "e129_fixed_threshold": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 807,
+        "fp": 17,
+        "fn": 227,
+        "abstained": 11776,
+        "recall": 0.780464,
+        "fp_rate": 0.00147,
+        "utility": 0.1534603,
+        "exact_networks": 429,
+        "any_false_networks": 17,
+        "null_networks_falsely_accused": 3
+      },
+      "exact_binomial": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 670,
+        "fp": 29,
+        "fn": 364,
+        "abstained": 11901,
+        "recall": 0.647969,
+        "fp_rate": 0.002507,
+        "utility": 0.1407222,
+        "exact_networks": 344,
+        "any_false_networks": 26,
+        "null_networks_falsely_accused": 8
+      },
+      "feedback_fixed_threshold": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 556,
+        "fp": 6,
+        "fn": 478,
+        "abstained": 12038,
+        "recall": 0.537718,
+        "fp_rate": 0.000519,
+        "utility": 0.1382381,
+        "exact_networks": 305,
+        "any_false_networks": 6,
+        "null_networks_falsely_accused": 1
+      },
+      "feedback_logistic": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 779,
+        "fp": 16,
+        "fn": 255,
+        "abstained": 11805,
+        "recall": 0.753385,
+        "fp_rate": 0.001383,
+        "utility": 0.1517063,
+        "exact_networks": 423,
+        "any_false_networks": 15,
+        "null_networks_falsely_accused": 1
+      },
+      "feedback_neural": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 815,
+        "fp": 19,
+        "fn": 219,
+        "abstained": 11766,
+        "recall": 0.788201,
+        "fp_rate": 0.001643,
+        "utility": 0.1535397,
+        "exact_networks": 442,
+        "any_false_networks": 16,
+        "null_networks_falsely_accused": 3
+      },
+      "feedback_strict": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 640,
+        "fp": 11,
+        "fn": 394,
+        "abstained": 11949,
+        "recall": 0.618956,
+        "fp_rate": 0.000951,
+        "utility": 0.1430079,
+        "exact_networks": 339,
+        "any_false_networks": 10,
+        "null_networks_falsely_accused": 2
+      },
+      "frozen_e129_strict": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 649,
+        "fp": 11,
+        "fn": 385,
+        "abstained": 11940,
+        "recall": 0.62766,
+        "fp_rate": 0.000951,
+        "utility": 0.1436508,
+        "exact_networks": 343,
+        "any_false_networks": 11,
+        "null_networks_falsely_accused": 2
+      },
+      "original_logistic": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 782,
+        "fp": 16,
+        "fn": 252,
+        "abstained": 11802,
+        "recall": 0.756286,
+        "fp_rate": 0.001383,
+        "utility": 0.1519206,
+        "exact_networks": 425,
+        "any_false_networks": 15,
+        "null_networks_falsely_accused": 1
+      },
+      "shuffled_feedback": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 574,
+        "fp": 21,
+        "fn": 460,
+        "abstained": 12005,
+        "recall": 0.555126,
+        "fp_rate": 0.001816,
+        "utility": 0.1358333,
+        "exact_networks": 337,
+        "any_false_networks": 19,
+        "null_networks_falsely_accused": 3
+      },
+      "static_e129": {
+        "n_pairs": 12600,
+        "true_links": 1034,
+        "tp": 828,
+        "fp": 19,
+        "fn": 206,
+        "abstained": 11753,
+        "recall": 0.800774,
+        "fp_rate": 0.001643,
+        "utility": 0.1544683,
+        "exact_networks": 448,
+        "any_false_networks": 16,
+        "null_networks_falsely_accused": 3
+      }
+    },
+    "paired_bootstrap_neural_vs_static": {
+      "method": "feedback_neural",
+      "comparator": "static_e129",
+      "mean_utility_difference": -0.0009286,
+      "network_bootstrap_95pct": [
+        -0.0023889,
+        0.0003492
+      ],
+      "networks": 630,
+      "bootstraps": 1000,
+      "note": "conditional on saved three parent lineages, local synthetic simulator and dev-selected thresholds; not independent study"
+    },
+    "paired_bootstrap_neural_vs_logistic": {
+      "method": "feedback_neural",
+      "comparator": "feedback_logistic",
+      "mean_utility_difference": 0.0018333,
+      "network_bootstrap_95pct": [
+        -0.0006111,
+        0.0039764
+      ],
+      "networks": 630,
+      "bootstraps": 1000,
+      "note": "conditional on saved three parent lineages, local synthetic simulator and dev-selected thresholds; not independent study"
+    },
+    "paired_bootstrap_neural_vs_shuffled": {
+      "method": "feedback_neural",
+      "comparator": "shuffled_feedback",
+      "mean_utility_difference": 0.0177063,
+      "network_bootstrap_95pct": [
+        0.0140556,
+        0.0211831
+      ],
+      "networks": 630,
+      "bootstraps": 1000,
+      "note": "conditional on saved three parent lineages, local synthetic simulator and dev-selected thresholds; not independent study"
+    }
+  },
+  "retention_e129_family": {
+    "n_networks": 480,
+    "n_pairs": 9600,
+    "methods": {
+      "e129_fixed_threshold": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 510,
+        "fp": 39,
+        "fn": 147,
+        "abstained": 9051,
+        "recall": 0.776256,
+        "fp_rate": 0.004361,
+        "utility": 0.1352187,
+        "exact_networks": 349,
+        "any_false_networks": 27,
+        "null_networks_falsely_accused": 11
+      },
+      "exact_binomial": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 316,
+        "fp": 11,
+        "fn": 341,
+        "abstained": 9273,
+        "recall": 0.480974,
+        "fp_rate": 0.00123,
+        "utility": 0.1260729,
+        "exact_networks": 273,
+        "any_false_networks": 10,
+        "null_networks_falsely_accused": 1
+      },
+      "feedback_fixed_threshold": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 392,
+        "fp": 19,
+        "fn": 265,
+        "abstained": 9189,
+        "recall": 0.596651,
+        "fp_rate": 0.002125,
+        "utility": 0.1306146,
+        "exact_networks": 302,
+        "any_false_networks": 14,
+        "null_networks_falsely_accused": 7
+      },
+      "feedback_logistic": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 572,
+        "fp": 51,
+        "fn": 85,
+        "abstained": 8977,
+        "recall": 0.870624,
+        "fp_rate": 0.005703,
+        "utility": 0.1371563,
+        "exact_networks": 375,
+        "any_false_networks": 41,
+        "null_networks_falsely_accused": 16
+      },
+      "feedback_neural": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 542,
+        "fp": 57,
+        "fn": 115,
+        "abstained": 9001,
+        "recall": 0.824962,
+        "fp_rate": 0.006374,
+        "utility": 0.1324063,
+        "exact_networks": 357,
+        "any_false_networks": 36,
+        "null_networks_falsely_accused": 20
+      },
+      "feedback_strict": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 305,
+        "fp": 6,
+        "fn": 352,
+        "abstained": 9289,
+        "recall": 0.464231,
+        "fp_rate": 0.000671,
+        "utility": 0.1266562,
+        "exact_networks": 272,
+        "any_false_networks": 6,
+        "null_networks_falsely_accused": 1
+      },
+      "frozen_e129_strict": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 308,
+        "fp": 5,
+        "fn": 349,
+        "abstained": 9287,
+        "recall": 0.468798,
+        "fp_rate": 0.000559,
+        "utility": 0.1272604,
+        "exact_networks": 275,
+        "any_false_networks": 5,
+        "null_networks_falsely_accused": 1
+      },
+      "original_logistic": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 573,
+        "fp": 53,
+        "fn": 84,
+        "abstained": 8974,
+        "recall": 0.872146,
+        "fp_rate": 0.005926,
+        "utility": 0.1366042,
+        "exact_networks": 374,
+        "any_false_networks": 43,
+        "null_networks_falsely_accused": 18
+      },
+      "shuffled_feedback": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 410,
+        "fp": 164,
+        "fn": 247,
+        "abstained": 9026,
+        "recall": 0.624049,
+        "fp_rate": 0.018338,
+        "utility": 0.0854792,
+        "exact_networks": 253,
+        "any_false_networks": 85,
+        "null_networks_falsely_accused": 50
+      },
+      "static_e129": {
+        "n_pairs": 9600,
+        "true_links": 657,
+        "tp": 542,
+        "fp": 41,
+        "fn": 115,
+        "abstained": 9017,
+        "recall": 0.824962,
+        "fp_rate": 0.004585,
+        "utility": 0.1375729,
+        "exact_networks": 364,
+        "any_false_networks": 28,
+        "null_networks_falsely_accused": 13
+      }
+    }
+  }
+}
+ELAPSED_SECONDS 26.8

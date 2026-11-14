@@ -1,0 +1,96 @@
+{
+  "experiment": "E113_CONFIRMATION_AFTER_RETROSPECTIVE_THRESHOLD",
+  "study": "zero training, frozen skill composition",
+  "threshold": 0.75,
+  "memory_proposal_threshold": 0.9,
+  "limitations": [
+    "0.75 threshold selected after observing first-pass historical/dev false corrections",
+    "fresh word types, but outcomes still inspected by developing agent",
+    "no E105 or accepted native Academy checkpoints"
+  ],
+  "fresh_sha256": "5d8007e9d5c0334f2e26c38234837b2cd214fee74699de6241525de398c6c16e",
+  "fresh_word_types": 270,
+  "results": [
+    {
+      "seed": 1301,
+      "old": {
+        "correct": 269,
+        "total": 270
+      },
+      "combined": {
+        "correct": 269,
+        "total": 270
+      },
+      "lexicon": {
+        "correct": 269,
+        "total": 270
+      },
+      "shuffled_memory_ids": {
+        "correct": 269,
+        "total": 270
+      },
+      "num_masks_considered": 89,
+      "changes": [],
+      "false_corrections": 0,
+      "true_repairs": 0,
+      "parents_unchanged": true
+    },
+    {
+      "seed": 1302,
+      "old": {
+        "correct": 270,
+        "total": 270
+      },
+      "combined": {
+        "correct": 270,
+        "total": 270
+      },
+      "lexicon": {
+        "correct": 270,
+        "total": 270
+      },
+      "shuffled_memory_ids": {
+        "correct": 270,
+        "total": 270
+      },
+      "num_masks_considered": 144,
+      "changes": [],
+      "false_corrections": 0,
+      "true_repairs": 0,
+      "parents_unchanged": true
+    },
+    {
+      "seed": 1303,
+      "old": {
+        "correct": 270,
+        "total": 270
+      },
+      "combined": {
+        "correct": 270,
+        "total": 270
+      },
+      "lexicon": {
+        "correct": 270,
+        "total": 270
+      },
+      "shuffled_memory_ids": {
+        "correct": 270,
+        "total": 270
+      },
+      "num_masks_considered": 94,
+      "changes": [],
+      "false_corrections": 0,
+      "true_repairs": 0,
+      "parents_unchanged": true
+    }
+  ],
+  "summary": {
+    "old": 809,
+    "combined": 809,
+    "lexicon": 809,
+    "shuffled_memory_ids": 809,
+    "total": 810,
+    "false_corrections": 0,
+    "true_repairs": 0
+  }
+}

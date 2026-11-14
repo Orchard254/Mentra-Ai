@@ -1,0 +1,415 @@
+{
+  "seeds": [
+    {
+      "seed": 1301,
+      "steps": 650,
+      "new_params": 15042,
+      "old_e119_fingerprints": {
+        "memory": "31a99ae2a7d95882ab32b7e726110317b7c848197acedc580f7578862ccd3ee7",
+        "type": "9efea074398d98baad7c3733eae3c1bf0053a503e3f1949b68549a9d1e498d7e"
+      },
+      "frozen_provenance": {
+        "e119": {
+          "mentra_e119/results/seed_1301/relationship_memory.pt": "d71bafe2418a1694713f8fe7611d5cfafae14ae4988e765889dcf8a2965d75fb",
+          "mentra_e119/results/seed_1301/type_links.pt": "ea5487a2e9b3287111cdcc5a8d4dd401676afa9b0b376a855e02e3366c9a6d0d"
+        },
+        "e120": "297f9114a008c80a0c47c6eb4fdc0ab8b026118154bc76f54e21ebc944ba2875",
+        "e120_fingerprint": "51d6b4c92f2e7607be78a9894d9121d02272180b47989d823bd819653403dd6f"
+      },
+      "new_fingerprint": "ddcd2d33d07153f95d0ebe9fff79ae39c38cc2a4eacf3f5c31123fbcb36637b8",
+      "checkpoint_step": 100,
+      "development_score": 1.0,
+      "curve": [
+        [
+          50,
+          2.1603,
+          0.4688
+        ],
+        [
+          100,
+          0.0029,
+          1.0
+        ],
+        [
+          150,
+          0.0015,
+          1.0
+        ],
+        [
+          200,
+          0.0009,
+          1.0
+        ],
+        [
+          250,
+          0.0007,
+          1.0
+        ],
+        [
+          300,
+          0.0004,
+          1.0
+        ],
+        [
+          350,
+          0.0004,
+          1.0
+        ],
+        [
+          400,
+          0.0003,
+          1.0
+        ],
+        [
+          450,
+          0.0002,
+          1.0
+        ],
+        [
+          500,
+          0.0002,
+          1.0
+        ],
+        [
+          550,
+          0.0002,
+          1.0
+        ],
+        [
+          600,
+          0.0002,
+          1.0
+        ],
+        [
+          650,
+          0.0001,
+          1.0
+        ]
+      ],
+      "results": {
+        "seen_family_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth5": {
+          "correct": 384,
+          "total": 384
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "steps": 650,
+      "new_params": 15042,
+      "old_e119_fingerprints": {
+        "memory": "56f72bcac6f77c177c967a5e2aa072cd4dca0a0abf199bf9a45730d1965835fc",
+        "type": "8ad3c8b89f2e103b396960fb08508be36df0ee39af0ca12722e74ad36f676fb7"
+      },
+      "frozen_provenance": {
+        "e119": {
+          "mentra_e119/results/seed_1302/relationship_memory.pt": "e1dc547b017d66cf9bfbec86f8d94e1818341e40cbcdaf8563bd37848d4b9fe7",
+          "mentra_e119/results/seed_1302/type_links.pt": "ca255378e30d7227e2dca7e477889eee4e9594189322aac9e3eab8e931585d8b"
+        },
+        "e120": "6bf737521b171f3074b56393a741ce542b66f06f0c3ba773312b7237d557804b",
+        "e120_fingerprint": "d9a193c22076b40dc82fc2cf7439e33c332b1a74a3e59f08e829edb86f459da3"
+      },
+      "new_fingerprint": "3ec2ebd615bd6340df906fef92c8aebfcfd1f147e2af72c67468acc5dc234b6e",
+      "checkpoint_step": 100,
+      "development_score": 1.0,
+      "curve": [
+        [
+          50,
+          1.6099,
+          0.4635
+        ],
+        [
+          100,
+          0.0029,
+          1.0
+        ],
+        [
+          150,
+          0.0011,
+          1.0
+        ],
+        [
+          200,
+          0.0007,
+          1.0
+        ],
+        [
+          250,
+          0.0004,
+          1.0
+        ],
+        [
+          300,
+          0.0003,
+          1.0
+        ],
+        [
+          350,
+          0.0003,
+          1.0
+        ],
+        [
+          400,
+          0.0002,
+          1.0
+        ],
+        [
+          450,
+          0.0002,
+          1.0
+        ],
+        [
+          500,
+          0.0001,
+          1.0
+        ],
+        [
+          550,
+          0.0001,
+          1.0
+        ],
+        [
+          600,
+          0.0001,
+          1.0
+        ],
+        [
+          650,
+          0.0001,
+          1.0
+        ]
+      ],
+      "results": {
+        "seen_family_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth5": {
+          "correct": 384,
+          "total": 384
+        }
+      }
+    },
+    {
+      "seed": 1303,
+      "steps": 650,
+      "new_params": 15042,
+      "old_e119_fingerprints": {
+        "memory": "187f131f58fc67e6dfa38b9b98d3fe9f3402a64a4b7a89e9d83b81a5adfae8e3",
+        "type": "4142e6a94ea9554f1a887b6e549a81fed3330696d00b7e1887f66a2218625c66"
+      },
+      "frozen_provenance": {
+        "e119": {
+          "mentra_e119/results/seed_1303/relationship_memory.pt": "2201d328784217e08cb538c44239bbdfe30786c1594133322744126085711c6f",
+          "mentra_e119/results/seed_1303/type_links.pt": "af7ab9ae592fa2dce8d0a7653e27676ef94cef6384e3d431a2a95b2a844261c7"
+        },
+        "e120": "1b358a2b1ea0a0c9c71142f7461b9822dc9e46aee0479153bba3cca9c7cb7bcb",
+        "e120_fingerprint": "8e53a867d06350fa18b1b5ecd8a8645dabe189685763683fbdf87d7abe2eaa55"
+      },
+      "new_fingerprint": "ce31dd0075ac877331e7c187a3744c475ac94f3e580b57d35e84472244072f0f",
+      "checkpoint_step": 100,
+      "development_score": 1.0,
+      "curve": [
+        [
+          50,
+          1.8941,
+          0.3906
+        ],
+        [
+          100,
+          0.0021,
+          1.0
+        ],
+        [
+          150,
+          0.0008,
+          1.0
+        ],
+        [
+          200,
+          0.0006,
+          1.0
+        ],
+        [
+          250,
+          0.0004,
+          1.0
+        ],
+        [
+          300,
+          0.0003,
+          1.0
+        ],
+        [
+          350,
+          0.0003,
+          1.0
+        ],
+        [
+          400,
+          0.0002,
+          1.0
+        ],
+        [
+          450,
+          0.0001,
+          1.0
+        ],
+        [
+          500,
+          0.0001,
+          1.0
+        ],
+        [
+          550,
+          0.0001,
+          1.0
+        ],
+        [
+          600,
+          0.0001,
+          1.0
+        ],
+        [
+          650,
+          0.0001,
+          1.0
+        ]
+      ],
+      "results": {
+        "seen_family_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "seen_family_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_alias_depth5": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth2": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth3": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth4": {
+          "correct": 384,
+          "total": 384
+        },
+        "unseen_parent_depth5": {
+          "correct": 384,
+          "total": 384
+        }
+      }
+    }
+  ]
+}

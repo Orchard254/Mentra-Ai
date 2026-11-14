@@ -1,0 +1,12 @@
+{
+  "all_reproduced": true,
+  "count": 6,
+  "shas": {
+    "SUMMARY.json": "4e640cecd90e0c96a57ba48e2b6c7695d2e7b6e68b40d7bef47b997098782aff",
+    "RESULTS.json": "719ee64111627c2f7775ee472d5c20e171c2024bcbf32eec3e59970b7b1025ac",
+    "POSTHOC_RESULTS.json": "cb4c55896898afc88a62cc49f0ed25131db801d9690e0685661b681650fbd043",
+    "POSTHOC_SUMMARY.json": "6b2c7e514fc6c0d6c4bc0237c21266e46deba6d227b4cb6b860fc2a5250b2133",
+    "STYLE_STRESS_RESULTS.json": "851b81e54dc247d8c9eff81b9ea50bcab0644333a0ae0c49c4e81d1a5eb1c917",
+    "STYLE_STRESS_SUMMARY.json": "3eb0624755a384deb60fd3202f2982009a38a6697a61f70bfd36e253b02997a6"
+  }
+}

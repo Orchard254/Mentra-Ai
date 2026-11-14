@@ -1,0 +1,552 @@
+{
+  "name": "E116_TRUE_GREEDY_FAILURE_LEARNING",
+  "scope": "E106/E108/E109/E110/E111/E112 research surrogate, not official Mentra Academy",
+  "protocol": "SHA256 first four character word-family groups, 60/20/20 train/dev/test. Last test untouched by tuning.",
+  "strict_freeze": true,
+  "parent_fingerprints": {
+    "1301": {
+      "source": "a9af83c89327947fda683d9028edbe77b4943a94b043024fb087917e7351500f",
+      "recognizer": "8ff3ab648845c6deeae865c7939324517635f8bbdeac27eb08a53960523a4f47",
+      "pos": "0265b148eef86100fa837ecc722640d2d3455ebc04b15d181698d947254d8593",
+      "reverse": "70eafe1e85a3b59d3f16dbc9122053f9794c58408c65f02b579598bc718f2e1e",
+      "router": "cc2d805a283fa337ef5db7c06e9a7033effdc48caa8576b59e175fa4758619dc",
+      "cloze": "d867aa68c3b782eac0ad16102e8a507bdeb8c9665c2d2703a23ee2871dd240c4",
+      "memory": "25a9f925284520e65df4fe155aceec9a02e75672cee209f065447a500a3eb325"
+    },
+    "1302": {
+      "source": "c795c9df3eabf7ba935198dac58dbe30137102a43bd94a39459e98d6cadb7c9b",
+      "recognizer": "a829489acd848a92730aeb2b2ef54031c0b628ad647f89708815fd4c9165af98",
+      "pos": "eb3aa9da8ff267397ae09585a4f224bf0a1e3318c7aec4d3e9f2ed54f5c9ac37",
+      "reverse": "3145fe75ff84eaaf3a1025711fa885dc86b05dd8a503e362b7d6df359fe630fe",
+      "router": "ffaa3a1205dfba16369e6e2044a5f0be1a7e982dde822a794fbd7d4203231420",
+      "cloze": "f430a1c162ea409076b01867d66500b51f82469479a2b1440489fa7a9386e29b",
+      "memory": "239ee895154cb7f2fe8f7dc51d8c4bc7c2f2909d57c9d0f95cd92f7fda7369f4"
+    },
+    "1303": {
+      "source": "1c559bb5b3b7cc73fdb7ffd79abd4233041e50ff617571cf310a2311cc7c7287",
+      "recognizer": "3305a72782ba37ef5c9bb5bd666d404d1fa71d78ad1eb66476273b0b1d88d8ce",
+      "pos": "ef5f3fff29b1379e9e6a2e070708c064da2cf94be56ae2993476c35b0e38d64d",
+      "reverse": "997bfb39bc7e725c1e8a7b47be8ad451456d4810e883f2354ff895eb35c7b068",
+      "router": "fa20208b02420f8cda6b74147af82ee45050a5f7b5d081104df64ccbd36e39bb",
+      "cloze": "724af90b06f0f05881d735318f1cb28b82aec2b727f72b1ffd404ffdde823480",
+      "memory": "f653e4a8480425068884291ca00125d2f29fa32b8d94671ad88a13d47cfc9ec0"
+    }
+  },
+  "caveats": [
+    "No gold lexical targets passed to detector at inference; E109 outputs and probabilities only.",
+    "Real greedy E109 mistakes only; zero induced mistakes in training or tests.",
+    "Training test split chosen after initial full dictionary error scan, so not an independently protected exam.",
+    "New E116 detector learns whether a response is wrong, not a general method to recover arbitrary correct answers.",
+    "E112 memory bank only 114 known words, so correction opportunities are rare beyond two historical errors.",
+    "Always compare to direct deterministic reversal (perfect); all old ancestor drafts remain unmerged."
+  ],
+  "input_dictionary_count": 112796,
+  "evaluated_unique_words": 108804,
+  "excluded_prior_word_types": 4786,
+  "cache_sha256": {
+    "1301": {
+      "true_errors": 122,
+      "data_sha256": "ff2fd496bbcfc60c847af0c07bcc29a365e87278a76e451166ea82c704a84152"
+    },
+    "1302": {
+      "true_errors": 74,
+      "data_sha256": "c399c2e7b40d894ad37079e05cebc34cd5a726428cc4785c7caff8cc311cd02d"
+    },
+    "1303": {
+      "true_errors": 178,
+      "data_sha256": "56302cb7c74432256aeae20594c281faae8fe2cce95aff6c3014d92e99869c6b"
+    }
+  },
+  "split_counts": {
+    "train": {
+      "n": 193740,
+      "natural_failures": 197
+    },
+    "dev": {
+      "n": 66792,
+      "natural_failures": 92
+    },
+    "test": {
+      "n": 65880,
+      "natural_failures": 85
+    }
+  },
+  "trainable_params_per_gate": 2177,
+  "dev_selection": {
+    "1301": {
+      "threshold": 0.7985972166061402,
+      "dev": {
+        "positive": 92,
+        "count": 66792,
+        "TP": 79,
+        "FP": 66,
+        "FN": 13,
+        "TN": 66634,
+        "recall": 0.8587,
+        "precision": 0.54483,
+        "false_alarm_rate": 0.00099,
+        "alarms": 145
+      },
+      "train": {
+        "positives": 197,
+        "sampled_negatives": 6895,
+        "steps": 250,
+        "loss": 0.031103534623980522
+      },
+      "sha": "3814c309fcb7830a86dade8ef3a6e51e6fda05f421cd12e71c04fa567a62a179"
+    },
+    "1302": {
+      "threshold": 0.8003855943679811,
+      "dev": {
+        "positive": 92,
+        "count": 66792,
+        "TP": 79,
+        "FP": 66,
+        "FN": 13,
+        "TN": 66634,
+        "recall": 0.8587,
+        "precision": 0.54483,
+        "false_alarm_rate": 0.00099,
+        "alarms": 145
+      },
+      "train": {
+        "positives": 197,
+        "sampled_negatives": 6895,
+        "steps": 250,
+        "loss": 0.03626915067434311
+      },
+      "sha": "74634b798ba20f152fbdb00987687156938b5169a8753bc5cb6ec1636507f1b3"
+    },
+    "1303": {
+      "threshold": 0.8027095794677735,
+      "dev": {
+        "positive": 92,
+        "count": 66792,
+        "TP": 79,
+        "FP": 66,
+        "FN": 13,
+        "TN": 66634,
+        "recall": 0.8587,
+        "precision": 0.54483,
+        "false_alarm_rate": 0.00099,
+        "alarms": 145
+      },
+      "train": {
+        "positives": 197,
+        "sampled_negatives": 6895,
+        "steps": 250,
+        "loss": 0.031164536252617836
+      },
+      "sha": "e68174386d19297d38b84de22cc717abb0678eef21a422c0790821737f53272f"
+    }
+  },
+  "baseline_min_confidence": {
+    "threshold": 0.5547173321247102,
+    "dev": {
+      "positive": 92,
+      "count": 66792,
+      "TP": 23,
+      "FP": 65,
+      "FN": 69,
+      "TN": 66635,
+      "recall": 0.25,
+      "precision": 0.26136,
+      "false_alarm_rate": 0.000975,
+      "alarms": 88
+    },
+    "test": {
+      "positive": 85,
+      "count": 65880,
+      "TP": 26,
+      "FP": 131,
+      "FN": 59,
+      "TN": 65664,
+      "recall": 0.30588,
+      "precision": 0.16561,
+      "false_alarm_rate": 0.001991,
+      "alarms": 157
+    }
+  },
+  "test": {
+    "1301": {
+      "error_detection": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 81,
+        "FP": 105,
+        "FN": 4,
+        "TN": 65690,
+        "recall": 0.95294,
+        "precision": 0.43548,
+        "false_alarm_rate": 0.001596,
+        "alarms": 186
+      },
+      "min_conf_baseline": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 26,
+        "FP": 131,
+        "FN": 59,
+        "TN": 65664,
+        "recall": 0.30588,
+        "precision": 0.16561,
+        "false_alarm_rate": 0.001991,
+        "alarms": 157
+      },
+      "head_sha": "3814c309fcb7830a86dade8ef3a6e51e6fda05f421cd12e71c04fa567a62a179"
+    },
+    "1302": {
+      "error_detection": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 81,
+        "FP": 99,
+        "FN": 4,
+        "TN": 65696,
+        "recall": 0.95294,
+        "precision": 0.45,
+        "false_alarm_rate": 0.001505,
+        "alarms": 180
+      },
+      "min_conf_baseline": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 26,
+        "FP": 131,
+        "FN": 59,
+        "TN": 65664,
+        "recall": 0.30588,
+        "precision": 0.16561,
+        "false_alarm_rate": 0.001991,
+        "alarms": 157
+      },
+      "head_sha": "74634b798ba20f152fbdb00987687156938b5169a8753bc5cb6ec1636507f1b3"
+    },
+    "1303": {
+      "error_detection": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 80,
+        "FP": 107,
+        "FN": 5,
+        "TN": 65688,
+        "recall": 0.94118,
+        "precision": 0.42781,
+        "false_alarm_rate": 0.001626,
+        "alarms": 187
+      },
+      "min_conf_baseline": {
+        "positive": 85,
+        "count": 65880,
+        "TP": 26,
+        "FP": 131,
+        "FN": 59,
+        "TN": 65664,
+        "recall": 0.30588,
+        "precision": 0.16561,
+        "false_alarm_rate": 0.001991,
+        "alarms": 157
+      },
+      "head_sha": "e68174386d19297d38b84de22cc717abb0678eef21a422c0790821737f53272f"
+    }
+  },
+  "historical_probes": [
+    {
+      "source_seed": 1301,
+      "word": "exasperation",
+      "observed": "exasperation",
+      "error": false,
+      "proposed": null,
+      "e113_fixed_gate": "exasperation",
+      "e116_1301": {
+        "error_risk": 0.221883,
+        "flagged": false,
+        "output": "exasperation"
+      },
+      "e116_1302": {
+        "error_risk": 0.225893,
+        "flagged": false,
+        "output": "exasperation"
+      },
+      "e116_1303": {
+        "error_risk": 0.218862,
+        "flagged": false,
+        "output": "exasperation"
+      }
+    },
+    {
+      "source_seed": 1301,
+      "word": "expensively",
+      "observed": "expensively",
+      "error": false,
+      "proposed": null,
+      "e113_fixed_gate": "expensively",
+      "e116_1301": {
+        "error_risk": 0.084783,
+        "flagged": false,
+        "output": "expensively"
+      },
+      "e116_1302": {
+        "error_risk": 0.126497,
+        "flagged": false,
+        "output": "expensively"
+      },
+      "e116_1303": {
+        "error_risk": 0.084822,
+        "flagged": false,
+        "output": "expensively"
+      }
+    },
+    {
+      "source_seed": 1302,
+      "word": "exasperation",
+      "observed": "eaasperation",
+      "error": true,
+      "proposed": "exasperation",
+      "e113_fixed_gate": "exasperation",
+      "e116_1301": {
+        "error_risk": 0.9652,
+        "flagged": true,
+        "output": "exasperation"
+      },
+      "e116_1302": {
+        "error_risk": 0.95895,
+        "flagged": true,
+        "output": "exasperation"
+      },
+      "e116_1303": {
+        "error_risk": 0.961419,
+        "flagged": true,
+        "output": "exasperation"
+      }
+    },
+    {
+      "source_seed": 1302,
+      "word": "expensively",
+      "observed": "expensively",
+      "error": false,
+      "proposed": null,
+      "e113_fixed_gate": "expensively",
+      "e116_1301": {
+        "error_risk": 0.313371,
+        "flagged": false,
+        "output": "expensively"
+      },
+      "e116_1302": {
+        "error_risk": 0.37324,
+        "flagged": false,
+        "output": "expensively"
+      },
+      "e116_1303": {
+        "error_risk": 0.298626,
+        "flagged": false,
+        "output": "expensively"
+      }
+    },
+    {
+      "source_seed": 1303,
+      "word": "exasperation",
+      "observed": "exasperation",
+      "error": false,
+      "proposed": null,
+      "e113_fixed_gate": "exasperation",
+      "e116_1301": {
+        "error_risk": 0.634214,
+        "flagged": false,
+        "output": "exasperation"
+      },
+      "e116_1302": {
+        "error_risk": 0.593363,
+        "flagged": false,
+        "output": "exasperation"
+      },
+      "e116_1303": {
+        "error_risk": 0.632086,
+        "flagged": false,
+        "output": "exasperation"
+      }
+    },
+    {
+      "source_seed": 1303,
+      "word": "expensively",
+      "observed": "eepensively",
+      "error": true,
+      "proposed": "expensively",
+      "e113_fixed_gate": "expensively",
+      "e116_1301": {
+        "error_risk": 0.924329,
+        "flagged": true,
+        "output": "expensively"
+      },
+      "e116_1302": {
+        "error_risk": 0.921808,
+        "flagged": true,
+        "output": "expensively"
+      },
+      "e116_1303": {
+        "error_risk": 0.929458,
+        "flagged": true,
+        "output": "expensively"
+      }
+    }
+  ],
+  "fresh_nonce": {
+    "1301": {
+      "1301": {
+        "positive": 25,
+        "count": 1200,
+        "TP": 18,
+        "FP": 12,
+        "FN": 7,
+        "TN": 1163,
+        "recall": 0.72,
+        "precision": 0.6,
+        "false_alarm_rate": 0.010213,
+        "alarms": 30
+      },
+      "1302": {
+        "positive": 25,
+        "count": 1200,
+        "TP": 17,
+        "FP": 11,
+        "FN": 8,
+        "TN": 1164,
+        "recall": 0.68,
+        "precision": 0.60714,
+        "false_alarm_rate": 0.009362,
+        "alarms": 28
+      },
+      "1303": {
+        "positive": 25,
+        "count": 1200,
+        "TP": 18,
+        "FP": 11,
+        "FN": 7,
+        "TN": 1164,
+        "recall": 0.72,
+        "precision": 0.62069,
+        "false_alarm_rate": 0.009362,
+        "alarms": 29
+      },
+      "min_confidence": {
+        "positive": 25,
+        "count": 1200,
+        "TP": 2,
+        "FP": 8,
+        "FN": 23,
+        "TN": 1167,
+        "recall": 0.08,
+        "precision": 0.2,
+        "false_alarm_rate": 0.006809,
+        "alarms": 10
+      }
+    },
+    "1302": {
+      "1301": {
+        "positive": 17,
+        "count": 1200,
+        "TP": 10,
+        "FP": 12,
+        "FN": 7,
+        "TN": 1171,
+        "recall": 0.58824,
+        "precision": 0.45455,
+        "false_alarm_rate": 0.010144,
+        "alarms": 22
+      },
+      "1302": {
+        "positive": 17,
+        "count": 1200,
+        "TP": 11,
+        "FP": 11,
+        "FN": 6,
+        "TN": 1172,
+        "recall": 0.64706,
+        "precision": 0.5,
+        "false_alarm_rate": 0.009298,
+        "alarms": 22
+      },
+      "1303": {
+        "positive": 17,
+        "count": 1200,
+        "TP": 10,
+        "FP": 13,
+        "FN": 7,
+        "TN": 1170,
+        "recall": 0.58824,
+        "precision": 0.43478,
+        "false_alarm_rate": 0.010989,
+        "alarms": 23
+      },
+      "min_confidence": {
+        "positive": 17,
+        "count": 1200,
+        "TP": 4,
+        "FP": 13,
+        "FN": 13,
+        "TN": 1170,
+        "recall": 0.23529,
+        "precision": 0.23529,
+        "false_alarm_rate": 0.010989,
+        "alarms": 17
+      }
+    },
+    "1303": {
+      "1301": {
+        "positive": 36,
+        "count": 1200,
+        "TP": 29,
+        "FP": 16,
+        "FN": 7,
+        "TN": 1148,
+        "recall": 0.80556,
+        "precision": 0.64444,
+        "false_alarm_rate": 0.013746,
+        "alarms": 45
+      },
+      "1302": {
+        "positive": 36,
+        "count": 1200,
+        "TP": 28,
+        "FP": 15,
+        "FN": 8,
+        "TN": 1149,
+        "recall": 0.77778,
+        "precision": 0.65116,
+        "false_alarm_rate": 0.012887,
+        "alarms": 43
+      },
+      "1303": {
+        "positive": 36,
+        "count": 1200,
+        "TP": 27,
+        "FP": 17,
+        "FN": 9,
+        "TN": 1147,
+        "recall": 0.75,
+        "precision": 0.61364,
+        "false_alarm_rate": 0.014605,
+        "alarms": 44
+      },
+      "min_confidence": {
+        "positive": 36,
+        "count": 1200,
+        "TP": 8,
+        "FP": 10,
+        "FN": 28,
+        "TN": 1154,
+        "recall": 0.22222,
+        "precision": 0.44444,
+        "false_alarm_rate": 0.008591,
+        "alarms": 18
+      }
+    }
+  },
+  "parent_checks_passed": true,
+  "raw_original_scan": {
+    "1301": 129,
+    "1302": 79,
+    "1303": 189
+  },
+  "test_errors_viewed_only_after_train": true
+}

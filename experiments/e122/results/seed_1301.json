@@ -1,0 +1,355 @@
+{
+  "seed": 1301,
+  "params": 2980,
+  "fingerprint": "c2cf3801801a249150ba1dfd8e1a030492da881d5179abfef090c3e06b3bc84a",
+  "parent": {
+    "E119": {
+      "mentra_e119/results/seed_1301/relationship_memory.pt": "d71bafe2418a1694713f8fe7611d5cfafae14ae4988e765889dcf8a2965d75fb",
+      "mentra_e119/results/seed_1301/type_links.pt": "ea5487a2e9b3287111cdcc5a8d4dd401676afa9b0b376a855e02e3366c9a6d0d"
+    },
+    "E120": "297f9114a008c80a0c47c6eb4fdc0ab8b026118154bc76f54e21ebc944ba2875",
+    "E121_sha256": "5b8e0ef3f3577439956313bf17ed195759e2eed7c8b6e8803040f4248bde8140",
+    "E121_fingerprint": "ddcd2d33d07153f95d0ebe9fff79ae39c38cc2a4eacf3f5c31123fbcb36637b8",
+    "E119_memory_fingerprint": "31a99ae2a7d95882ab32b7e726110317b7c848197acedc580f7578862ccd3ee7",
+    "E119_type_fingerprint": "9efea074398d98baad7c3733eae3c1bf0053a503e3f1949b68549a9d1e498d7e"
+  },
+  "train_episodes": 900,
+  "train_step_labels": {
+    "CONTINUE": 1800,
+    "ANSWER": 300,
+    "MISSING": 300,
+    "AMBIGUOUS": 300
+  },
+  "checkpoint_step": 50,
+  "dev_macro": 0.9958333333333333,
+  "curve": [
+    {
+      "step": 25,
+      "loss": 0.2359,
+      "dev_accuracy": 0.9889,
+      "macro_recall": 0.975
+    },
+    {
+      "step": 50,
+      "loss": 0.0016,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 75,
+      "loss": 0.0007,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 100,
+      "loss": 0.0005,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 125,
+      "loss": 0.0003,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 150,
+      "loss": 0.0002,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 175,
+      "loss": 0.0002,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 200,
+      "loss": 0.0003,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 225,
+      "loss": 0.0002,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 250,
+      "loss": 0.0004,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 275,
+      "loss": 0.0012,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 300,
+      "loss": 0.0002,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 325,
+      "loss": 0.0001,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 350,
+      "loss": 0.0005,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 375,
+      "loss": 0.0002,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    },
+    {
+      "step": 400,
+      "loss": 0.0003,
+      "dev_accuracy": 0.9981,
+      "macro_recall": 0.9958
+    }
+  ],
+  "heldout": {
+    "unseen_alias_1to3": {
+      "answer": {
+        "correct": 120,
+        "total": 120,
+        "status_correct": 120,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      },
+      "missing": {
+        "correct": 119,
+        "total": 120,
+        "status_correct": 119,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      },
+      "ambiguous": {
+        "correct": 120,
+        "total": 120,
+        "status_correct": 120,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      }
+    },
+    "unseen_parent_4to6": {
+      "answer": {
+        "correct": 120,
+        "total": 120,
+        "status_correct": 120,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      },
+      "missing": {
+        "correct": 120,
+        "total": 120,
+        "status_correct": 120,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      },
+      "ambiguous": {
+        "correct": 120,
+        "total": 120,
+        "status_correct": 120,
+        "answer_compatible": 120,
+        "heuristic_correct": 120,
+        "symbolic_correct": 120
+      }
+    },
+    "unseen_parent_7to9": {
+      "answer": {
+        "correct": 90,
+        "total": 90,
+        "status_correct": 90,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      },
+      "missing": {
+        "correct": 89,
+        "total": 90,
+        "status_correct": 89,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      },
+      "ambiguous": {
+        "correct": 90,
+        "total": 90,
+        "status_correct": 90,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      }
+    },
+    "unseen_parent_48nodes_4to8": {
+      "answer": {
+        "correct": 90,
+        "total": 90,
+        "status_correct": 90,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      },
+      "missing": {
+        "correct": 90,
+        "total": 90,
+        "status_correct": 90,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      },
+      "ambiguous": {
+        "correct": 90,
+        "total": 90,
+        "status_correct": 90,
+        "answer_compatible": 90,
+        "heuristic_correct": 90,
+        "symbolic_correct": 90
+      }
+    }
+  },
+  "failures": {
+    "unseen_alias_1to3": [
+      {
+        "mode": "missing",
+        "depth": 1,
+        "alias": "roadbike",
+        "expected_status": "MISSING",
+        "got_status": "AMBIGUOUS",
+        "expected_node": null,
+        "got_node": null,
+        "trace": [
+          {
+            "node": 0,
+            "action": "CONTINUE",
+            "selected_row": 14,
+            "probs": [
+              0.9996,
+              0.0,
+              0.0004,
+              0.0
+            ],
+            "top_sim": 1.0,
+            "second_sim": 1.0,
+            "top_rel": 3,
+            "first": 25.777132034301758,
+            "second": 17.5983829498291
+          },
+          {
+            "node": 7,
+            "action": "AMBIGUOUS",
+            "selected_row": 3,
+            "probs": [
+              0.0065,
+              0.0028,
+              0.001,
+              0.9897
+            ],
+            "top_sim": 0.2962035536766052,
+            "second_sim": 0.2023216187953949,
+            "top_rel": 3,
+            "first": -13.844507217407227,
+            "second": -14.09397029876709
+          }
+        ]
+      }
+    ],
+    "unseen_parent_4to6": [],
+    "unseen_parent_7to9": [
+      {
+        "mode": "missing",
+        "depth": 9,
+        "alias": "scalpel",
+        "expected_status": "MISSING",
+        "got_status": "AMBIGUOUS",
+        "expected_node": null,
+        "got_node": null,
+        "trace": [
+          {
+            "node": 0,
+            "action": "CONTINUE",
+            "selected_row": 47,
+            "probs": [
+              0.9996,
+              0.0,
+              0.0004,
+              0.0
+            ],
+            "top_sim": 1.0,
+            "second_sim": 1.0,
+            "top_rel": 1,
+            "first": 36.79389953613281,
+            "second": 30.535022735595703
+          },
+          {
+            "node": 17,
+            "action": "CONTINUE",
+            "selected_row": 38,
+            "probs": [
+              0.9995,
+              0.0,
+              0.0004,
+              0.0
+            ],
+            "top_sim": 1.0,
+            "second_sim": 1.0,
+            "top_rel": 3,
+            "first": 24.458765029907227,
+            "second": 18.316234588623047
+          },
+          {
+            "node": 19,
+            "action": "CONTINUE",
+            "selected_row": 20,
+            "probs": [
+              0.9995,
+              0.0,
+              0.0004,
+              0.0
+            ],
+            "top_sim": 1.0,
+            "second_sim": 1.0,
+            "top_rel": 2,
+            "first": 40.02251434326172,
+            "second": 34.123531341552734
+          },
+          {
+            "node": 22,
+            "action": "CONTINUE",
+            "selected_row": 43,
+            "probs": [
+              0.9996,
+              0.0,
+              0.0004,
+              0.0
+            ],
+            "top_sim": 0.9999997615814209,
+            "second_sim": 0.9999997615814209,
+            "top_rel": 1,
+            "first": 35.85179138183594,
+            "second": 29.68232536315918
+          }
+        ]
+      }
+    ],
+    "unseen_parent_48nodes_4to8": []
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "caveat": "posthoc matched-control; shared-hop architecture hardcodes recurrence",
+  "runs": [
+    {
+      "seed": 1301,
+      "params": 15042,
+      "training_depths": [
+        1
+      ],
+      "steps": 650,
+      "beststep": 50,
+      "dev_accuracy": 1.0,
+      "heldout": {
+        "1": {
+          "correct": 512,
+          "total": 512
+        },
+        "2": {
+          "correct": 466,
+          "total": 512
+        },
+        "3": {
+          "correct": 418,
+          "total": 512
+        },
+        "4": {
+          "correct": 363,
+          "total": 512
+        },
+        "5": {
+          "correct": 341,
+          "total": 512
+        },
+        "8": {
+          "correct": 253,
+          "total": 512
+        },
+        "10": {
+          "correct": 219,
+          "total": 512
+        }
+      },
+      "saved_fingerprint": "b910a12cf49c68baa741ea73aefcc4096e61b2dd9f39941d34bac55b74174aff",
+      "frozen_parents": true
+    },
+    {
+      "seed": 1302,
+      "params": 15042,
+      "training_depths": [
+        1
+      ],
+      "steps": 650,
+      "beststep": 100,
+      "dev_accuracy": 1.0,
+      "heldout": {
+        "1": {
+          "correct": 512,
+          "total": 512
+        },
+        "2": {
+          "correct": 512,
+          "total": 512
+        },
+        "3": {
+          "correct": 512,
+          "total": 512
+        },
+        "4": {
+          "correct": 512,
+          "total": 512
+        },
+        "5": {
+          "correct": 512,
+          "total": 512
+        },
+        "8": {
+          "correct": 512,
+          "total": 512
+        },
+        "10": {
+          "correct": 512,
+          "total": 512
+        }
+      },
+      "saved_fingerprint": "aef5d71a56754676222dc8d021ffe2321c98eb4f0fed4623b4e87bd2ea6f06ce",
+      "frozen_parents": true
+    },
+    {
+      "seed": 1303,
+      "params": 15042,
+      "training_depths": [
+        1
+      ],
+      "steps": 650,
+      "beststep": 100,
+      "dev_accuracy": 1.0,
+      "heldout": {
+        "1": {
+          "correct": 512,
+          "total": 512
+        },
+        "2": {
+          "correct": 512,
+          "total": 512
+        },
+        "3": {
+          "correct": 512,
+          "total": 512
+        },
+        "4": {
+          "correct": 512,
+          "total": 512
+        },
+        "5": {
+          "correct": 512,
+          "total": 512
+        },
+        "8": {
+          "correct": 512,
+          "total": 512
+        },
+        "10": {
+          "correct": 512,
+          "total": 512
+        }
+      },
+      "saved_fingerprint": "53b746f4c36ff4e79ef114be09e31356024e775590c99d6e949cf3fdb8dd5d92",
+      "frozen_parents": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+ablation seed 1301 [('normal', 0.98093), ('shuffled_verified_history_truth', 0.93224), ('remove_conditional_shared_error_features', 0.0)]
+ablation seed 1302 [('normal', 0.97717), ('shuffled_verified_history_truth', 0.90814), ('remove_conditional_shared_error_features', 0.0)]
+ablation seed 1303 [('normal', 0.97006), ('shuffled_verified_history_truth', 0.89966), ('remove_conditional_shared_error_features', 0.0)]
+paired main {'neural_minus_residual': (0.005259, -0.001333, 0.013341), 'neural_minus_agreement': (0.006, -0.007852, 0.020409), 'neural_minus_naive': (0.06237, 0.018406, 0.109454), 'neural_minus_oracle': (-0.009333, -0.022815, 0.004519)}
+paired weak_copies {'neural_minus_residual': (-0.004, -0.020952, 0.013333), 'neural_minus_agreement': (-0.012286, -0.039669, 0.018571), 'neural_minus_naive': (0.039524, -0.007067, 0.085052), 'neural_minus_oracle': (-0.013143, -0.039574, 0.012531)}
+paired confounded {'neural_minus_residual': (0.002476, -0.006476, 0.012667), 'neural_minus_agreement': (0.002762, -0.013714, 0.020571), 'neural_minus_naive': (0.010857, -0.034431, 0.061048), 'neural_minus_oracle': (0.015714, -0.014812, 0.047429)}
+paired short_history {'neural_minus_residual': (0.02219, 0.005714, 0.039524), 'neural_minus_agreement': (0.005238, -0.016476, 0.026336), 'neural_minus_naive': (0.057714, 0.00799, 0.107207), 'neural_minus_oracle': (0.018286, -0.007819, 0.042581)}

@@ -1,0 +1,373 @@
+{
+  "experiment": "E115 verified-feedback cross-skill training",
+  "status": "negative on naturally occurring repairs; selective abstention works",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "parents": "E106 surrogate research lineage E108-E114, not accepted Academy",
+  "old_parameters_per_seed": 149039,
+  "two_gate_parameters": 1922,
+  "direct_parameters": 401,
+  "data_counts": {
+    "train_samples_by_seed": [
+      1544,
+      1544,
+      1544
+    ],
+    "train_helpful_by_seed": [
+      314,
+      315,
+      318
+    ],
+    "train_harmful_by_seed": [
+      139,
+      140,
+      140
+    ]
+  },
+  "metrics": {
+    "test_known": {
+      "old": {
+        "correct": 79,
+        "total": 468,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.1688
+      },
+      "E113_fixed": {
+        "correct": 457,
+        "total": 468,
+        "repaired": 378,
+        "broken": 0,
+        "changed": 378,
+        "queries": 0,
+        "accuracy": 0.9765
+      },
+      "E114_learned": {
+        "correct": 382,
+        "total": 468,
+        "repaired": 303,
+        "broken": 0,
+        "changed": 303,
+        "queries": 309,
+        "accuracy": 0.81624
+      },
+      "E115_two_stage": {
+        "correct": 367,
+        "total": 468,
+        "repaired": 288,
+        "broken": 0,
+        "changed": 288,
+        "queries": 294,
+        "accuracy": 0.78419
+      },
+      "E115_direct": {
+        "correct": 446,
+        "total": 468,
+        "repaired": 367,
+        "broken": 0,
+        "changed": 367,
+        "queries": 378,
+        "accuracy": 0.95299
+      }
+    },
+    "test_oov": {
+      "old": {
+        "correct": 380,
+        "total": 1524,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.24934
+      },
+      "E113_fixed": {
+        "correct": 380,
+        "total": 1524,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 91,
+        "queries": 0,
+        "accuracy": 0.24934
+      },
+      "E114_learned": {
+        "correct": 380,
+        "total": 1524,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 667,
+        "accuracy": 0.24934
+      },
+      "E115_two_stage": {
+        "correct": 380,
+        "total": 1524,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 587,
+        "accuracy": 0.24934
+      },
+      "E115_direct": {
+        "correct": 380,
+        "total": 1524,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 261,
+        "accuracy": 0.24934
+      }
+    },
+    "confirmation_known": {
+      "old": {
+        "correct": 78,
+        "total": 312,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.25
+      },
+      "E113_fixed": {
+        "correct": 306,
+        "total": 312,
+        "repaired": 228,
+        "broken": 0,
+        "changed": 228,
+        "queries": 0,
+        "accuracy": 0.98077
+      },
+      "E114_learned": {
+        "correct": 259,
+        "total": 312,
+        "repaired": 181,
+        "broken": 0,
+        "changed": 181,
+        "queries": 183,
+        "accuracy": 0.83013
+      },
+      "E115_two_stage": {
+        "correct": 248,
+        "total": 312,
+        "repaired": 170,
+        "broken": 0,
+        "changed": 170,
+        "queries": 173,
+        "accuracy": 0.79487
+      },
+      "E115_direct": {
+        "correct": 297,
+        "total": 312,
+        "repaired": 219,
+        "broken": 0,
+        "changed": 219,
+        "queries": 228,
+        "accuracy": 0.95192
+      }
+    },
+    "confirmation_oov": {
+      "old": {
+        "correct": 965,
+        "total": 3864,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.24974
+      },
+      "E113_fixed": {
+        "correct": 960,
+        "total": 3864,
+        "repaired": 0,
+        "broken": 5,
+        "changed": 92,
+        "queries": 0,
+        "accuracy": 0.24845
+      },
+      "E114_learned": {
+        "correct": 965,
+        "total": 3864,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 1622,
+        "accuracy": 0.24974
+      },
+      "E115_two_stage": {
+        "correct": 965,
+        "total": 3864,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 1519,
+        "accuracy": 0.24974
+      },
+      "E115_direct": {
+        "correct": 965,
+        "total": 3864,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 246,
+        "accuracy": 0.24974
+      }
+    },
+    "historical_greedy": {
+      "old": {
+        "correct": 796,
+        "total": 810,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.98272
+      },
+      "E113_fixed": {
+        "correct": 798,
+        "total": 810,
+        "repaired": 2,
+        "broken": 0,
+        "changed": 2,
+        "queries": 0,
+        "accuracy": 0.98519
+      },
+      "E114_learned": {
+        "correct": 796,
+        "total": 810,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.98272
+      },
+      "E115_two_stage": {
+        "correct": 796,
+        "total": 810,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.98272
+      },
+      "E115_direct": {
+        "correct": 796,
+        "total": 810,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 3,
+        "accuracy": 0.98272
+      }
+    }
+  },
+  "new_confirmation_metrics": {
+    "new_real": {
+      "old": {
+        "correct": 811,
+        "total": 3240,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.25031
+      },
+      "E113_fixed": {
+        "correct": 811,
+        "total": 3240,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 3,
+        "queries": 0,
+        "accuracy": 0.25031
+      },
+      "E114_learned": {
+        "correct": 811,
+        "total": 3240,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 1263,
+        "accuracy": 0.25031
+      },
+      "E115_two_stage": {
+        "correct": 811,
+        "total": 3240,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 1221,
+        "accuracy": 0.25031
+      },
+      "E115_direct": {
+        "correct": 811,
+        "total": 3240,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 11,
+        "accuracy": 0.25031
+      }
+    },
+    "new_one_edit_near_bank": {
+      "old": {
+        "correct": 240,
+        "total": 960,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 0,
+        "accuracy": 0.25
+      },
+      "E113_fixed": {
+        "correct": 240,
+        "total": 960,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 115,
+        "queries": 0,
+        "accuracy": 0.25
+      },
+      "E114_learned": {
+        "correct": 240,
+        "total": 960,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 659,
+        "accuracy": 0.25
+      },
+      "E115_two_stage": {
+        "correct": 240,
+        "total": 960,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 657,
+        "accuracy": 0.25
+      },
+      "E115_direct": {
+        "correct": 240,
+        "total": 960,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "queries": 357,
+        "accuracy": 0.25
+      }
+    }
+  },
+  "new_confirmation_word_splits": {
+    "new_real": {
+      "count": 270,
+      "sha256": "79ebe3fc02d81fb54c52dc683d1b3fd0941f483c5afd70bc579ee588daf47695"
+    },
+    "new_one_edit_near_bank": {
+      "count": 80,
+      "sha256": "1af3bf08db74f28c3827799f05fcc9cb9fad9e25c84eea99a1f03279c309f2ab"
+    }
+  }
+}

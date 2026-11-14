@@ -1,0 +1,367 @@
+{
+  "seed": 1301,
+  "example_correct_contexts": [
+    {
+      "prompt": "Which behavior is associated with ship? [MASK].",
+      "entity": "ship",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "sails",
+      "predicted": "sails",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "When active, the ship performs this activity: [MASK].",
+      "entity": "ship",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "sails",
+      "predicted": "sails",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "A structural feature of ship is [MASK].",
+      "entity": "ship",
+      "selected_relation": "part",
+      "expected_relation": "part",
+      "expected": "deck",
+      "predicted": "deck",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "Which behavior is associated with bicycle? [MASK].",
+      "entity": "bicycle",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "pedals",
+      "predicted": "pedals",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "When active, the bicycle performs this activity: [MASK].",
+      "entity": "bicycle",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "pedals",
+      "predicted": "pedals",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "A structural feature of bicycle is [MASK].",
+      "entity": "bicycle",
+      "selected_relation": "part",
+      "expected_relation": "part",
+      "expected": "wheels",
+      "predicted": "wheels",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "Which behavior is associated with lamp? [MASK].",
+      "entity": "lamp",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "shines",
+      "predicted": "shines",
+      "correct": true,
+      "relation_correct": true
+    },
+    {
+      "prompt": "When active, the lamp performs this activity: [MASK].",
+      "entity": "lamp",
+      "selected_relation": "action",
+      "expected_relation": "action",
+      "expected": "shines",
+      "predicted": "shines",
+      "correct": true,
+      "relation_correct": true
+    }
+  ],
+  "example_failed_contexts": [
+    {
+      "prompt": "Describe how a ship moves or operates: [MASK].",
+      "entity": "ship",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "sails",
+      "predicted": "deck",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the ship; it includes [MASK].",
+      "entity": "ship",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "deck",
+      "predicted": "sails",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Describe how a bicycle moves or operates: [MASK].",
+      "entity": "bicycle",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "pedals",
+      "predicted": "wheels",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the bicycle; it includes [MASK].",
+      "entity": "bicycle",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "wheels",
+      "predicted": "pedals",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Describe how a lamp moves or operates: [MASK].",
+      "entity": "lamp",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "shines",
+      "predicted": "bulb",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the lamp; it includes [MASK].",
+      "entity": "lamp",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "bulb",
+      "predicted": "shines",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Describe how a snake moves or operates: [MASK].",
+      "entity": "snake",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "slithers",
+      "predicted": "scales",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the snake; it includes [MASK].",
+      "entity": "snake",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "scales",
+      "predicted": "slithers",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Describe how a elephant moves or operates: [MASK].",
+      "entity": "elephant",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "trumpets",
+      "predicted": "trunk",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the elephant; it includes [MASK].",
+      "entity": "elephant",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "trunk",
+      "predicted": "trumpets",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Describe how a rake moves or operates: [MASK].",
+      "entity": "rake",
+      "selected_relation": "part",
+      "expected_relation": "action",
+      "expected": "gathers",
+      "predicted": "tines",
+      "correct": false,
+      "relation_correct": false
+    },
+    {
+      "prompt": "Inspect the rake; it includes [MASK].",
+      "entity": "rake",
+      "selected_relation": "action",
+      "expected_relation": "part",
+      "expected": "tines",
+      "predicted": "gathers",
+      "correct": false,
+      "relation_correct": false
+    }
+  ],
+  "example_inferred_relations": [
+    {
+      "alias": "sparrow",
+      "learned_parent": "bird",
+      "expected_parent": "bird",
+      "derived_part": "wings",
+      "expected_part": "wings",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "pigeon",
+      "learned_parent": "bird",
+      "expected_parent": "bird",
+      "derived_part": "wings",
+      "expected_part": "wings",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "parrot",
+      "learned_parent": "bird",
+      "expected_parent": "bird",
+      "derived_part": "wings",
+      "expected_part": "wings",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "salmon",
+      "learned_parent": "fish",
+      "expected_parent": "fish",
+      "derived_part": "fins",
+      "expected_part": "fins",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "trout",
+      "learned_parent": "fish",
+      "expected_parent": "fish",
+      "derived_part": "fins",
+      "expected_part": "fins",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "tuna",
+      "learned_parent": "fish",
+      "expected_parent": "fish",
+      "derived_part": "fins",
+      "expected_part": "fins",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "scalpel",
+      "learned_parent": "knife",
+      "expected_parent": "knife",
+      "derived_part": "blade",
+      "expected_part": "blade",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "machete",
+      "learned_parent": "knife",
+      "expected_parent": "knife",
+      "derived_part": "blade",
+      "expected_part": "blade",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "dagger",
+      "learned_parent": "knife",
+      "expected_parent": "knife",
+      "derived_part": "blade",
+      "expected_part": "blade",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "sedan",
+      "learned_parent": "car",
+      "expected_parent": "car",
+      "derived_part": "wheels",
+      "expected_part": "wheels",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "taxi",
+      "learned_parent": "car",
+      "expected_parent": "car",
+      "derived_part": "wheels",
+      "expected_part": "wheels",
+      "parent_correct": true,
+      "part_correct": true
+    },
+    {
+      "alias": "minivan",
+      "learned_parent": "car",
+      "expected_parent": "car",
+      "derived_part": "wheels",
+      "expected_part": "wheels",
+      "parent_correct": true,
+      "part_correct": true
+    }
+  ],
+  "withheld_relation_errors": [
+    {
+      "entity": "drum",
+      "relation": "part",
+      "expected": "sticks",
+      "predicted": "wings"
+    },
+    {
+      "entity": "eraser",
+      "relation": "part",
+      "expected": "rubber",
+      "predicted": "rubs"
+    },
+    {
+      "entity": "fork",
+      "relation": "part",
+      "expected": "prongs",
+      "predicted": "pierces"
+    },
+    {
+      "entity": "lock",
+      "relation": "part",
+      "expected": "bolt",
+      "predicted": "wheels"
+    },
+    {
+      "entity": "owl",
+      "relation": "part",
+      "expected": "feathers",
+      "predicted": "wings"
+    },
+    {
+      "entity": "rabbit",
+      "relation": "part",
+      "expected": "ears",
+      "predicted": "horns"
+    },
+    {
+      "entity": "rocket",
+      "relation": "part",
+      "expected": "engine",
+      "predicted": "tail"
+    },
+    {
+      "entity": "whale",
+      "relation": "part",
+      "expected": "flippers",
+      "predicted": "wings"
+    }
+  ]
+}

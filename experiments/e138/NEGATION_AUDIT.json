@@ -1,0 +1,149 @@
+{
+  "17": {
+    "balanced_negation_true_over_false": 0.9608333333333333,
+    "unprefixed_over_neutral": 0.9608333333333333,
+    "n": 1200,
+    "examples": [
+      {
+        "query": "entb stays away from enta",
+        "true": 0.565,
+        "not_true": 0.529,
+        "plain": 0.749,
+        "neutral": 0.575
+      },
+      {
+        "query": "entb stays away from enta",
+        "true": 0.574,
+        "not_true": 0.555,
+        "plain": 0.719,
+        "neutral": 0.614
+      },
+      {
+        "query": "enta owns entb",
+        "true": 0.169,
+        "not_true": 0.088,
+        "plain": 0.695,
+        "neutral": 0.182
+      },
+      {
+        "query": "entb keeps enta safe",
+        "true": 0.236,
+        "not_true": 0.165,
+        "plain": 0.813,
+        "neutral": 0.153
+      },
+      {
+        "query": "entb leads enta",
+        "true": 0.17,
+        "not_true": 0.118,
+        "plain": 0.618,
+        "neutral": 0.182
+      },
+      {
+        "query": "entb is admired by enta",
+        "true": -0.107,
+        "not_true": -0.155,
+        "plain": 0.659,
+        "neutral": 0.025
+      }
+    ]
+  },
+  "29": {
+    "balanced_negation_true_over_false": 0.9458333333333333,
+    "unprefixed_over_neutral": 0.9458333333333333,
+    "n": 1200,
+    "examples": [
+      {
+        "query": "entb stays away from enta",
+        "true": 0.588,
+        "not_true": 0.518,
+        "plain": 0.735,
+        "neutral": 0.558
+      },
+      {
+        "query": "entb stays away from enta",
+        "true": 0.635,
+        "not_true": 0.585,
+        "plain": 0.745,
+        "neutral": 0.623
+      },
+      {
+        "query": "enta owns entb",
+        "true": 0.71,
+        "not_true": 0.72,
+        "plain": 0.606,
+        "neutral": 0.669
+      },
+      {
+        "query": "entb keeps enta safe",
+        "true": 0.393,
+        "not_true": 0.368,
+        "plain": 0.714,
+        "neutral": 0.368
+      },
+      {
+        "query": "entb leads enta",
+        "true": 0.339,
+        "not_true": 0.273,
+        "plain": 0.636,
+        "neutral": 0.311
+      },
+      {
+        "query": "entb is admired by enta",
+        "true": 0.484,
+        "not_true": 0.458,
+        "plain": 0.698,
+        "neutral": 0.53
+      }
+    ]
+  },
+  "41": {
+    "balanced_negation_true_over_false": 0.905,
+    "unprefixed_over_neutral": 0.97,
+    "n": 1200,
+    "examples": [
+      {
+        "query": "entb stays away from enta",
+        "true": 0.521,
+        "not_true": 0.513,
+        "plain": 0.527,
+        "neutral": 0.572
+      },
+      {
+        "query": "entb stays away from enta",
+        "true": 0.575,
+        "not_true": 0.583,
+        "plain": 0.618,
+        "neutral": 0.619
+      },
+      {
+        "query": "enta owns entb",
+        "true": 0.49,
+        "not_true": 0.444,
+        "plain": 0.806,
+        "neutral": 0.339
+      },
+      {
+        "query": "entb keeps enta safe",
+        "true": 0.293,
+        "not_true": 0.22,
+        "plain": 0.746,
+        "neutral": 0.247
+      },
+      {
+        "query": "entb leads enta",
+        "true": 0.326,
+        "not_true": 0.29,
+        "plain": 0.65,
+        "neutral": 0.37
+      },
+      {
+        "query": "entb is admired by enta",
+        "true": 0.219,
+        "not_true": 0.128,
+        "plain": 0.683,
+        "neutral": 0.201
+      }
+    ]
+  }
+}

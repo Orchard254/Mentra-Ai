@@ -1,0 +1,8 @@
+........                                                                 [100%]
+============================= slowest 5 durations ==============================
+0.08s call     test_e113_cross_skill.py::test_repair_abstains_on_known_wrong_corrections
+0.07s call     test_e113_cross_skill.py::test_parent_weights_predictions_and_new_memory_unchanged
+0.06s call     test_e113_cross_skill.py::test_copy_route_preserved_and_reversal_operational
+0.05s call     test_e113_cross_skill.py::test_two_actual_historical_reversal_failures_recovered
+0.04s call     test_e113_cross_skill.py::test_stage_one_memory_ids_are_necessary_for_two_repairs
+8 passed in 2.36s

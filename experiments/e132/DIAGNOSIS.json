@@ -1,0 +1,596 @@
+{
+  "description": "Frozen-checkpoint training fit and entity influence diagnostics. Training probe answers seen in observed sentences, unlike the heldout transfer tests.",
+  "summaries": [
+    {
+      "seed": 1301,
+      "train_mask_exact": 225,
+      "train_mask_total": 300,
+      "model_unchanged": true,
+      "category_context_probe": {
+        "the {entity} is a type of {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.2933,
+              "vehicle": 0.3012,
+              "plant": 0.3777
+            },
+            "tractor": {
+              "animal": 0.2919,
+              "vehicle": 0.2975,
+              "plant": 0.3852
+            },
+            "cactus": {
+              "animal": 0.295,
+              "vehicle": 0.2984,
+              "plant": 0.3822
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.5172
+              ],
+              [
+                "of",
+                0.2195
+              ],
+              [
+                "type",
+                0.1056
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.5299
+              ],
+              [
+                "of",
+                0.2249
+              ],
+              [
+                "type",
+                0.1082
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.5364
+              ],
+              [
+                "of",
+                0.2277
+              ],
+              [
+                "type",
+                0.1095
+              ]
+            ]
+          }
+        },
+        "the classification for the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.3214,
+              "vehicle": 0.2407,
+              "plant": 0.4151
+            },
+            "tractor": {
+              "animal": 0.3221,
+              "vehicle": 0.2402,
+              "plant": 0.4127
+            },
+            "cactus": {
+              "animal": 0.3235,
+              "vehicle": 0.2412,
+              "plant": 0.4108
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.7404
+              ],
+              [
+                "for",
+                0.0863
+              ],
+              [
+                "classification",
+                0.0638
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.7571
+              ],
+              [
+                "for",
+                0.0882
+              ],
+              [
+                "classification",
+                0.0653
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.7658
+              ],
+              [
+                "for",
+                0.0892
+              ],
+              [
+                "classification",
+                0.066
+              ]
+            ]
+          }
+        },
+        "the category of the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.2874,
+              "vehicle": 0.2447,
+              "plant": 0.4475
+            },
+            "tractor": {
+              "animal": 0.2853,
+              "vehicle": 0.244,
+              "plant": 0.4502
+            },
+            "cactus": {
+              "animal": 0.2863,
+              "vehicle": 0.2451,
+              "plant": 0.4482
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.6433
+              ],
+              [
+                "category",
+                0.1993
+              ],
+              [
+                "of",
+                0.0623
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.6558
+              ],
+              [
+                "category",
+                0.2032
+              ],
+              [
+                "of",
+                0.0635
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.6623
+              ],
+              [
+                "category",
+                0.2052
+              ],
+              [
+                "of",
+                0.0642
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "train_mask_exact": 231,
+      "train_mask_total": 300,
+      "model_unchanged": true,
+      "category_context_probe": {
+        "the {entity} is a type of {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.1278,
+              "vehicle": 0.4563,
+              "plant": 0.3887
+            },
+            "tractor": {
+              "animal": 0.1277,
+              "vehicle": 0.4553,
+              "plant": 0.3897
+            },
+            "cactus": {
+              "animal": 0.1275,
+              "vehicle": 0.4554,
+              "plant": 0.3903
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "of",
+                0.8062
+              ],
+              [
+                "type",
+                0.1304
+              ],
+              [
+                "the",
+                0.03
+              ]
+            ],
+            "tractor": [
+              [
+                "of",
+                0.8074
+              ],
+              [
+                "type",
+                0.1306
+              ],
+              [
+                "the",
+                0.03
+              ]
+            ],
+            "cactus": [
+              [
+                "of",
+                0.8058
+              ],
+              [
+                "type",
+                0.1304
+              ],
+              [
+                "the",
+                0.0299
+              ]
+            ]
+          }
+        },
+        "the classification for the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.1326,
+              "vehicle": 0.3827,
+              "plant": 0.4636
+            },
+            "tractor": {
+              "animal": 0.1311,
+              "vehicle": 0.3904,
+              "plant": 0.4586
+            },
+            "cactus": {
+              "animal": 0.1336,
+              "vehicle": 0.393,
+              "plant": 0.4521
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.7799
+              ],
+              [
+                "goat",
+                0.098
+              ],
+              [
+                "the",
+                0.0642
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.8096
+              ],
+              [
+                "the",
+                0.0666
+              ],
+              [
+                "tractor",
+                0.0636
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.7704
+              ],
+              [
+                "cactus",
+                0.109
+              ],
+              [
+                "the",
+                0.0634
+              ]
+            ]
+          }
+        },
+        "the category of the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.1376,
+              "vehicle": 0.3699,
+              "plant": 0.4707
+            },
+            "tractor": {
+              "animal": 0.1342,
+              "vehicle": 0.3754,
+              "plant": 0.4693
+            },
+            "cactus": {
+              "animal": 0.1385,
+              "vehicle": 0.3765,
+              "plant": 0.4618
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.7333
+              ],
+              [
+                "goat",
+                0.0922
+              ],
+              [
+                "the",
+                0.0603
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.7596
+              ],
+              [
+                "the",
+                0.0625
+              ],
+              [
+                "of",
+                0.0603
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.725
+              ],
+              [
+                "cactus",
+                0.1025
+              ],
+              [
+                "the",
+                0.0596
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 1303,
+      "train_mask_exact": 251,
+      "train_mask_total": 300,
+      "model_unchanged": true,
+      "category_context_probe": {
+        "the {entity} is a type of {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.4484,
+              "vehicle": 0.0617,
+              "plant": 0.4626
+            },
+            "tractor": {
+              "animal": 0.4903,
+              "vehicle": 0.0468,
+              "plant": 0.4446
+            },
+            "cactus": {
+              "animal": 0.4527,
+              "vehicle": 0.0573,
+              "plant": 0.468
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "of",
+                0.6446
+              ],
+              [
+                "goat",
+                0.1088
+              ],
+              [
+                "is",
+                0.089
+              ]
+            ],
+            "tractor": [
+              [
+                "of",
+                0.6841
+              ],
+              [
+                "is",
+                0.0945
+              ],
+              [
+                "type",
+                0.0861
+              ]
+            ],
+            "cactus": [
+              [
+                "of",
+                0.6663
+              ],
+              [
+                "is",
+                0.092
+              ],
+              [
+                "type",
+                0.0839
+              ]
+            ]
+          }
+        },
+        "the classification for the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.5393,
+              "vehicle": 0.0286,
+              "plant": 0.4124
+            },
+            "tractor": {
+              "animal": 0.5917,
+              "vehicle": 0.0239,
+              "plant": 0.3646
+            },
+            "cactus": {
+              "animal": 0.5474,
+              "vehicle": 0.0254,
+              "plant": 0.4127
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.674
+              ],
+              [
+                "goat",
+                0.1612
+              ],
+              [
+                "classification",
+                0.0875
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.7371
+              ],
+              [
+                "classification",
+                0.0957
+              ],
+              [
+                "tractor",
+                0.0827
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.7082
+              ],
+              [
+                "cactus",
+                0.1187
+              ],
+              [
+                "classification",
+                0.0919
+              ]
+            ]
+          }
+        },
+        "the category of the {entity} is {kind}": {
+          "category_probability_by_entity": {
+            "goat": {
+              "animal": 0.5141,
+              "vehicle": 0.026,
+              "plant": 0.4404
+            },
+            "tractor": {
+              "animal": 0.5576,
+              "vehicle": 0.0232,
+              "plant": 0.3991
+            },
+            "cactus": {
+              "animal": 0.5234,
+              "vehicle": 0.0244,
+              "plant": 0.4367
+            }
+          },
+          "top_attention": {
+            "goat": [
+              [
+                "is",
+                0.6647
+              ],
+              [
+                "goat",
+                0.159
+              ],
+              [
+                "category",
+                0.0939
+              ]
+            ],
+            "tractor": [
+              [
+                "is",
+                0.7259
+              ],
+              [
+                "category",
+                0.1025
+              ],
+              [
+                "tractor",
+                0.0815
+              ]
+            ],
+            "cactus": [
+              [
+                "is",
+                0.6978
+              ],
+              [
+                "cactus",
+                0.117
+              ],
+              [
+                "category",
+                0.0985
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

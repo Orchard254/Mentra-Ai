@@ -1,0 +1,474 @@
+{
+  "experiment": "E130_FROZEN_VS_FEEDBACK_STANDALONE",
+  "provenance": "standalone reimplementation, NO E129 checkpoint available, no official Mentra lineage",
+  "splits": {
+    "train_feedback_dev": "E130 local simulator",
+    "test": "E130 shifted simulator same codebase, no independent author"
+  },
+  "decision": "assert direct-copy relationship only if calibrated posterior threshold met; otherwise abstain",
+  "verification": "feedback labels sampled by 30% random audits plus predictions >=0.90, revealed only AFTER inference",
+  "seeds": [
+    {
+      "seed": 1301,
+      "counts": {
+        "warm": 168,
+        "feedback": 168,
+        "dev": 126,
+        "test": 144,
+        "feedback_audited": 1034,
+        "feedback_true": 126,
+        "feedback_other": 908
+      },
+      "initial_weight_hash": "ac4c2a76bc21f0668dd27c50ab028a08af1d95ac2c884b775a89473d48701210",
+      "post_feedback_weight_hash": "a2574a92eb216222f9fc5e3f2f4dc451cdbd45d94a2bda14c584647e998dc15f",
+      "results": {
+        "neural_before": {
+          "threshold": 0.8909000158309937,
+          "dev": {
+            "tp": 110,
+            "fp": 8,
+            "fn": 110,
+            "tn": 2292,
+            "precision": 0.9322,
+            "recall": 0.5,
+            "utility": 0.129444,
+            "null_networks_with_fp": 1
+          },
+          "test": {
+            "tp": 65,
+            "fp": 16,
+            "fn": 116,
+            "tn": 2683,
+            "precision": 0.80247,
+            "recall": 0.35912,
+            "utility": 0.10309,
+            "null_networks_with_fp": 8
+          }
+        },
+        "neural_after": {
+          "threshold": 0.806109243697479,
+          "dev": {
+            "tp": 121,
+            "fp": 7,
+            "fn": 99,
+            "tn": 2293,
+            "precision": 0.94531,
+            "recall": 0.55,
+            "utility": 0.134603,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 81,
+            "fp": 16,
+            "fn": 100,
+            "tn": 2683,
+            "precision": 0.83505,
+            "recall": 0.44751,
+            "utility": 0.10809,
+            "null_networks_with_fp": 5
+          }
+        },
+        "shuffled_feedback": {
+          "threshold": 0.05909999832510948,
+          "dev": {
+            "tp": 46,
+            "fp": 4,
+            "fn": 174,
+            "tn": 2296,
+            "precision": 0.92,
+            "recall": 0.20909,
+            "utility": 0.111508,
+            "null_networks_with_fp": 1
+          },
+          "test": {
+            "tp": 28,
+            "fp": 5,
+            "fn": 153,
+            "tn": 2694,
+            "precision": 0.84848,
+            "recall": 0.1547,
+            "utility": 0.103368,
+            "null_networks_with_fp": 2
+          }
+        },
+        "logistic_before": {
+          "threshold": 0.6970840336134454,
+          "dev": {
+            "tp": 117,
+            "fp": 5,
+            "fn": 103,
+            "tn": 2295,
+            "precision": 0.95902,
+            "recall": 0.53182,
+            "utility": 0.135635,
+            "null_networks_with_fp": 1
+          },
+          "test": {
+            "tp": 74,
+            "fp": 8,
+            "fn": 107,
+            "tn": 2691,
+            "precision": 0.90244,
+            "recall": 0.40884,
+            "utility": 0.114514,
+            "null_networks_with_fp": 2
+          }
+        },
+        "logistic_after": {
+          "threshold": 0.5628991596638655,
+          "dev": {
+            "tp": 129,
+            "fp": 6,
+            "fn": 91,
+            "tn": 2294,
+            "precision": 0.95556,
+            "recall": 0.58636,
+            "utility": 0.13869,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 84,
+            "fp": 14,
+            "fn": 97,
+            "tn": 2685,
+            "precision": 0.85714,
+            "recall": 0.46409,
+            "utility": 0.111181,
+            "null_networks_with_fp": 6
+          }
+        },
+        "exact_bonferroni": {
+          "threshold": 0.95,
+          "dev": {
+            "tp": 64,
+            "fp": 1,
+            "fn": 156,
+            "tn": 2299,
+            "precision": 0.98462,
+            "recall": 0.29091,
+            "utility": 0.121627,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 21,
+            "fp": 2,
+            "fn": 160,
+            "tn": 2697,
+            "precision": 0.91304,
+            "recall": 0.11602,
+            "utility": 0.10441,
+            "null_networks_with_fp": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "counts": {
+        "warm": 168,
+        "feedback": 168,
+        "dev": 126,
+        "test": 144,
+        "feedback_audited": 1097,
+        "feedback_true": 131,
+        "feedback_other": 966
+      },
+      "initial_weight_hash": "401ddca08003cc0ce62cd204457d21128beb787810aa93286c9e65aad2415c2c",
+      "post_feedback_weight_hash": "31d9f37b8a309e4383b1fe12600a81bdb2dd13e6aff0c3cc1d843fe43a89ec9e",
+      "results": {
+        "neural_before": {
+          "threshold": 0.8773949579831932,
+          "dev": {
+            "tp": 100,
+            "fp": 4,
+            "fn": 97,
+            "tn": 2319,
+            "precision": 0.96154,
+            "recall": 0.50761,
+            "utility": 0.130794,
+            "null_networks_with_fp": 3
+          },
+          "test": {
+            "tp": 70,
+            "fp": 36,
+            "fn": 115,
+            "tn": 2659,
+            "precision": 0.66038,
+            "recall": 0.37838,
+            "utility": 0.083125,
+            "null_networks_with_fp": 12
+          }
+        },
+        "neural_after": {
+          "threshold": 0.6417999863624573,
+          "dev": {
+            "tp": 119,
+            "fp": 4,
+            "fn": 78,
+            "tn": 2319,
+            "precision": 0.96748,
+            "recall": 0.60406,
+            "utility": 0.137579,
+            "null_networks_with_fp": 2
+          },
+          "test": {
+            "tp": 87,
+            "fp": 29,
+            "fn": 98,
+            "tn": 2666,
+            "precision": 0.75,
+            "recall": 0.47027,
+            "utility": 0.095972,
+            "null_networks_with_fp": 7
+          }
+        },
+        "shuffled_feedback": {
+          "threshold": 0.08579999953508377,
+          "dev": {
+            "tp": 64,
+            "fp": 2,
+            "fn": 133,
+            "tn": 2321,
+            "precision": 0.9697,
+            "recall": 0.32487,
+            "utility": 0.120397,
+            "null_networks_with_fp": 2
+          },
+          "test": {
+            "tp": 42,
+            "fp": 16,
+            "fn": 143,
+            "tn": 2679,
+            "precision": 0.72414,
+            "recall": 0.22703,
+            "utility": 0.095903,
+            "null_networks_with_fp": 6
+          }
+        },
+        "logistic_before": {
+          "threshold": 0.36820000410079956,
+          "dev": {
+            "tp": 124,
+            "fp": 0,
+            "fn": 73,
+            "tn": 2323,
+            "precision": 1.0,
+            "recall": 0.62944,
+            "utility": 0.144286,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 98,
+            "fp": 16,
+            "fn": 87,
+            "tn": 2679,
+            "precision": 0.85965,
+            "recall": 0.52973,
+            "utility": 0.113403,
+            "null_networks_with_fp": 6
+          }
+        },
+        "logistic_after": {
+          "threshold": 0.3409000039100647,
+          "dev": {
+            "tp": 126,
+            "fp": 1,
+            "fn": 71,
+            "tn": 2322,
+            "precision": 0.99213,
+            "recall": 0.63959,
+            "utility": 0.14377,
+            "null_networks_with_fp": 1
+          },
+          "test": {
+            "tp": 108,
+            "fp": 21,
+            "fn": 77,
+            "tn": 2674,
+            "precision": 0.83721,
+            "recall": 0.58378,
+            "utility": 0.111146,
+            "null_networks_with_fp": 7
+          }
+        },
+        "exact_bonferroni": {
+          "threshold": 0.95,
+          "dev": {
+            "tp": 55,
+            "fp": 0,
+            "fn": 142,
+            "tn": 2323,
+            "precision": 1.0,
+            "recall": 0.27919,
+            "utility": 0.119643,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 24,
+            "fp": 0,
+            "fn": 161,
+            "tn": 2695,
+            "precision": 1.0,
+            "recall": 0.12973,
+            "utility": 0.1075,
+            "null_networks_with_fp": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 1303,
+      "counts": {
+        "warm": 168,
+        "feedback": 168,
+        "dev": 126,
+        "test": 144,
+        "feedback_audited": 1041,
+        "feedback_true": 130,
+        "feedback_other": 911
+      },
+      "initial_weight_hash": "efad6e99e53f771b226f55394599c568c7058668201dac9b25ed0e8f98372f6d",
+      "post_feedback_weight_hash": "5f6b4606ec81900fffd0f25a6b0021f777a655aef64f1ad1052b60e8f7ca1d2f",
+      "results": {
+        "neural_before": {
+          "threshold": 0.8569999933242798,
+          "dev": {
+            "tp": 71,
+            "fp": 3,
+            "fn": 132,
+            "tn": 2314,
+            "precision": 0.95946,
+            "recall": 0.34975,
+            "utility": 0.121667,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 45,
+            "fp": 17,
+            "fn": 141,
+            "tn": 2677,
+            "precision": 0.72581,
+            "recall": 0.24194,
+            "utility": 0.095764,
+            "null_networks_with_fp": 6
+          }
+        },
+        "neural_after": {
+          "threshold": 0.7851428571428571,
+          "dev": {
+            "tp": 91,
+            "fp": 5,
+            "fn": 112,
+            "tn": 2312,
+            "precision": 0.94792,
+            "recall": 0.44828,
+            "utility": 0.126349,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 62,
+            "fp": 17,
+            "fn": 124,
+            "tn": 2677,
+            "precision": 0.78481,
+            "recall": 0.33333,
+            "utility": 0.101076,
+            "null_networks_with_fp": 6
+          }
+        },
+        "shuffled_feedback": {
+          "threshold": 0.06689999997615814,
+          "dev": {
+            "tp": 62,
+            "fp": 3,
+            "fn": 141,
+            "tn": 2314,
+            "precision": 0.95385,
+            "recall": 0.30542,
+            "utility": 0.118452,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 37,
+            "fp": 15,
+            "fn": 149,
+            "tn": 2679,
+            "precision": 0.71154,
+            "recall": 0.19892,
+            "utility": 0.095417,
+            "null_networks_with_fp": 4
+          }
+        },
+        "logistic_before": {
+          "threshold": 0.1234000027179718,
+          "dev": {
+            "tp": 148,
+            "fp": 12,
+            "fn": 55,
+            "tn": 2305,
+            "precision": 0.925,
+            "recall": 0.72906,
+            "utility": 0.138095,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 126,
+            "fp": 46,
+            "fn": 60,
+            "tn": 2648,
+            "precision": 0.73256,
+            "recall": 0.67742,
+            "utility": 0.089861,
+            "null_networks_with_fp": 16
+          }
+        },
+        "logistic_after": {
+          "threshold": 0.30730000138282776,
+          "dev": {
+            "tp": 128,
+            "fp": 6,
+            "fn": 75,
+            "tn": 2311,
+            "precision": 0.95522,
+            "recall": 0.63054,
+            "utility": 0.138333,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 93,
+            "fp": 21,
+            "fn": 93,
+            "tn": 2673,
+            "precision": 0.81579,
+            "recall": 0.5,
+            "utility": 0.106458,
+            "null_networks_with_fp": 7
+          }
+        },
+        "exact_bonferroni": {
+          "threshold": 0.95,
+          "dev": {
+            "tp": 58,
+            "fp": 2,
+            "fn": 145,
+            "tn": 2315,
+            "precision": 0.96667,
+            "recall": 0.28571,
+            "utility": 0.118254,
+            "null_networks_with_fp": 0
+          },
+          "test": {
+            "tp": 24,
+            "fp": 1,
+            "fn": 162,
+            "tn": 2693,
+            "precision": 0.96,
+            "recall": 0.12903,
+            "utility": 0.106424,
+            "null_networks_with_fp": 0
+          }
+        }
+      }
+    }
+  ]
+}

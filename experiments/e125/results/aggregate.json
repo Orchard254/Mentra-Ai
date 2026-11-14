@@ -1,0 +1,475 @@
+{
+  "experiment": "E125",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "new_params_per_run": 1233,
+  "tests": {
+    "main": {
+      "networks": 2250,
+      "per_graph_number_of_sources": 5,
+      "neural": {
+        "exact_groupings": 2150,
+        "pct_exact": 95.56,
+        "pooled_cluster_pair_f1": 0.9816,
+        "average_utility": 0.24454,
+        "answered": 988,
+        "right": 847,
+        "wrong": 141,
+        "abstained": 1262
+      },
+      "residual": {
+        "exact_groupings": 2157,
+        "pct_exact": 95.87,
+        "pooled_cluster_pair_f1": 0.9838,
+        "average_utility": 0.2412,
+        "answered": 993,
+        "right": 849,
+        "wrong": 144,
+        "abstained": 1257
+      },
+      "agreement": {
+        "exact_groupings": 2039,
+        "pct_exact": 90.62,
+        "pooled_cluster_pair_f1": 0.96272,
+        "average_utility": 0.23338,
+        "answered": 969,
+        "right": 826,
+        "wrong": 143,
+        "abstained": 1281
+      },
+      "oracle": {
+        "exact_groupings": 2250,
+        "pct_exact": 100.0,
+        "pooled_cluster_pair_f1": 1.0,
+        "average_utility": 0.25293,
+        "answered": 1009,
+        "right": 868,
+        "wrong": 141,
+        "abstained": 1241
+      },
+      "naive": {
+        "exact_groupings": 192,
+        "pct_exact": 8.53,
+        "pooled_cluster_pair_f1": 0.0,
+        "average_utility": 0.18796,
+        "answered": 1091,
+        "right": 895,
+        "wrong": 196,
+        "abstained": 1159
+      }
+    },
+    "short_history": {
+      "networks": 1050,
+      "per_graph_number_of_sources": 5,
+      "neural": {
+        "exact_groupings": 772,
+        "pct_exact": 73.52,
+        "pooled_cluster_pair_f1": 0.88515,
+        "average_utility": 0.286,
+        "answered": 457,
+        "right": 403,
+        "wrong": 54,
+        "abstained": 593
+      },
+      "residual": {
+        "exact_groupings": 733,
+        "pct_exact": 69.81,
+        "pooled_cluster_pair_f1": 0.86436,
+        "average_utility": 0.26381,
+        "answered": 440,
+        "right": 384,
+        "wrong": 56,
+        "abstained": 610
+      },
+      "agreement": {
+        "exact_groupings": 754,
+        "pct_exact": 71.81,
+        "pooled_cluster_pair_f1": 0.87171,
+        "average_utility": 0.28076,
+        "answered": 442,
+        "right": 390,
+        "wrong": 52,
+        "abstained": 608
+      },
+      "oracle": {
+        "exact_groupings": 1050,
+        "pct_exact": 100.0,
+        "pooled_cluster_pair_f1": 1.0,
+        "average_utility": 0.26772,
+        "answered": 489,
+        "right": 423,
+        "wrong": 66,
+        "abstained": 561
+      },
+      "naive": {
+        "exact_groupings": 86,
+        "pct_exact": 8.19,
+        "pooled_cluster_pair_f1": 0.0,
+        "average_utility": 0.22828,
+        "answered": 523,
+        "right": 439,
+        "wrong": 84,
+        "abstained": 527
+      }
+    },
+    "weak_copies": {
+      "networks": 1050,
+      "per_graph_number_of_sources": 5,
+      "neural": {
+        "exact_groupings": 659,
+        "pct_exact": 62.76,
+        "pooled_cluster_pair_f1": 0.83071,
+        "average_utility": 0.24429,
+        "answered": 435,
+        "right": 375,
+        "wrong": 60,
+        "abstained": 615
+      },
+      "residual": {
+        "exact_groupings": 578,
+        "pct_exact": 55.05,
+        "pooled_cluster_pair_f1": 0.77373,
+        "average_utility": 0.24829,
+        "answered": 453,
+        "right": 390,
+        "wrong": 63,
+        "abstained": 597
+      },
+      "agreement": {
+        "exact_groupings": 365,
+        "pct_exact": 34.76,
+        "pooled_cluster_pair_f1": 0.60256,
+        "average_utility": 0.25657,
+        "answered": 476,
+        "right": 410,
+        "wrong": 66,
+        "abstained": 574
+      },
+      "oracle": {
+        "exact_groupings": 1050,
+        "pct_exact": 100.0,
+        "pooled_cluster_pair_f1": 1.0,
+        "average_utility": 0.25743,
+        "answered": 397,
+        "right": 349,
+        "wrong": 48,
+        "abstained": 653
+      },
+      "naive": {
+        "exact_groupings": 88,
+        "pct_exact": 8.38,
+        "pooled_cluster_pair_f1": 0.0,
+        "average_utility": 0.20476,
+        "answered": 380,
+        "right": 322,
+        "wrong": 58,
+        "abstained": 670
+      }
+    },
+    "confounded": {
+      "networks": 1050,
+      "per_graph_number_of_sources": 5,
+      "neural": {
+        "exact_groupings": 548,
+        "pct_exact": 52.19,
+        "pooled_cluster_pair_f1": 0.73049,
+        "average_utility": 0.096,
+        "answered": 102,
+        "right": 78,
+        "wrong": 24,
+        "abstained": 948
+      },
+      "residual": {
+        "exact_groupings": 602,
+        "pct_exact": 57.33,
+        "pooled_cluster_pair_f1": 0.75751,
+        "average_utility": 0.09352,
+        "answered": 108,
+        "right": 82,
+        "wrong": 26,
+        "abstained": 942
+      },
+      "agreement": {
+        "exact_groupings": 812,
+        "pct_exact": 77.33,
+        "pooled_cluster_pair_f1": 0.88953,
+        "average_utility": 0.09324,
+        "answered": 121,
+        "right": 92,
+        "wrong": 29,
+        "abstained": 929
+      },
+      "oracle": {
+        "exact_groupings": 1050,
+        "pct_exact": 100.0,
+        "pooled_cluster_pair_f1": 1.0,
+        "average_utility": 0.08029,
+        "answered": 177,
+        "right": 132,
+        "wrong": 45,
+        "abstained": 873
+      },
+      "naive": {
+        "exact_groupings": 104,
+        "pct_exact": 9.9,
+        "pooled_cluster_pair_f1": 0.0,
+        "average_utility": 0.08514,
+        "answered": 196,
+        "right": 148,
+        "wrong": 48,
+        "abstained": 854
+      }
+    },
+    "stress7": {
+      "networks": 1050,
+      "per_graph_number_of_sources": 7,
+      "neural": {
+        "exact_groupings": 948,
+        "pct_exact": 90.29,
+        "pooled_cluster_pair_f1": 0.97064
+      },
+      "residual": {
+        "exact_groupings": 954,
+        "pct_exact": 90.86,
+        "pooled_cluster_pair_f1": 0.96959
+      },
+      "agreement": {
+        "exact_groupings": 860,
+        "pct_exact": 81.9,
+        "pooled_cluster_pair_f1": 0.93513
+      },
+      "oracle": {
+        "exact_groupings": 1050,
+        "pct_exact": 100.0,
+        "pooled_cluster_pair_f1": 1.0
+      },
+      "naive": {
+        "exact_groupings": 35,
+        "pct_exact": 3.33,
+        "pooled_cluster_pair_f1": 0.0
+      }
+    }
+  },
+  "utility_differences_conditional_bootstrap": {
+    "main": {
+      "neural_minus_residual": {
+        "mean": 0.005259,
+        "p025": -0.001333,
+        "p975": 0.013341,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_agreement": {
+        "mean": 0.006,
+        "p025": -0.007852,
+        "p975": 0.020409,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_naive": {
+        "mean": 0.06237,
+        "p025": 0.018406,
+        "p975": 0.109454,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_oracle": {
+        "mean": -0.009333,
+        "p025": -0.022815,
+        "p975": 0.004519,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      }
+    },
+    "weak_copies": {
+      "neural_minus_residual": {
+        "mean": -0.004,
+        "p025": -0.020952,
+        "p975": 0.013333,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_agreement": {
+        "mean": -0.012286,
+        "p025": -0.039669,
+        "p975": 0.018571,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_naive": {
+        "mean": 0.039524,
+        "p025": -0.007067,
+        "p975": 0.085052,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_oracle": {
+        "mean": -0.013143,
+        "p025": -0.039574,
+        "p975": 0.012531,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      }
+    },
+    "confounded": {
+      "neural_minus_residual": {
+        "mean": 0.002476,
+        "p025": -0.006476,
+        "p975": 0.012667,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_agreement": {
+        "mean": 0.002762,
+        "p025": -0.013714,
+        "p975": 0.020571,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_naive": {
+        "mean": 0.010857,
+        "p025": -0.034431,
+        "p975": 0.061048,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_oracle": {
+        "mean": 0.015714,
+        "p025": -0.014812,
+        "p975": 0.047429,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      }
+    },
+    "short_history": {
+      "neural_minus_residual": {
+        "mean": 0.02219,
+        "p025": 0.005714,
+        "p975": 0.039524,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_agreement": {
+        "mean": 0.005238,
+        "p025": -0.016476,
+        "p975": 0.026336,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_naive": {
+        "mean": 0.057714,
+        "p025": 0.00799,
+        "p975": 0.107207,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      },
+      "neural_minus_oracle": {
+        "mean": 0.018286,
+        "p025": -0.007819,
+        "p975": 0.042581,
+        "qualifier": "Conditional on 3 chosen seeds, synthetic generator, test sets; post-hoc, not independent confirmation"
+      }
+    }
+  },
+  "history_ablation": [
+    {
+      "seed": 1301,
+      "normal": {
+        "n": 4000,
+        "tp": 1183,
+        "fp": 24,
+        "fn": 22,
+        "tn": 2771,
+        "precision": 0.98012,
+        "recall": 0.98174,
+        "f1": 0.98093,
+        "accuracy": 0.9885
+      },
+      "shuffled_verified_history_truth": {
+        "n": 4000,
+        "tp": 1197,
+        "fp": 166,
+        "fn": 8,
+        "tn": 2629,
+        "precision": 0.87821,
+        "recall": 0.99336,
+        "f1": 0.93224,
+        "accuracy": 0.9565
+      },
+      "remove_conditional_shared_error_features": {
+        "n": 4000,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1205,
+        "tn": 2795,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.69875
+      },
+      "note": "Post-hoc feature interventions on the learned detector; not new training"
+    },
+    {
+      "seed": 1302,
+      "normal": {
+        "n": 4000,
+        "tp": 1113,
+        "fp": 30,
+        "fn": 22,
+        "tn": 2835,
+        "precision": 0.97375,
+        "recall": 0.98062,
+        "f1": 0.97717,
+        "accuracy": 0.987
+      },
+      "shuffled_verified_history_truth": {
+        "n": 4000,
+        "tp": 1127,
+        "fp": 220,
+        "fn": 8,
+        "tn": 2645,
+        "precision": 0.83667,
+        "recall": 0.99295,
+        "f1": 0.90814,
+        "accuracy": 0.943
+      },
+      "remove_conditional_shared_error_features": {
+        "n": 4000,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1135,
+        "tn": 2865,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.71625
+      },
+      "note": "Post-hoc feature interventions on the learned detector; not new training"
+    },
+    {
+      "seed": 1303,
+      "normal": {
+        "n": 4000,
+        "tp": 1053,
+        "fp": 46,
+        "fn": 19,
+        "tn": 2882,
+        "precision": 0.95814,
+        "recall": 0.98228,
+        "f1": 0.97006,
+        "accuracy": 0.98375
+      },
+      "shuffled_verified_history_truth": {
+        "n": 4000,
+        "tp": 1067,
+        "fp": 233,
+        "fn": 5,
+        "tn": 2695,
+        "precision": 0.82077,
+        "recall": 0.99534,
+        "f1": 0.89966,
+        "accuracy": 0.9405
+      },
+      "remove_conditional_shared_error_features": {
+        "n": 4000,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1072,
+        "tn": 2928,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "accuracy": 0.732
+      },
+      "note": "Post-hoc feature interventions on the learned detector; not new training"
+    }
+  ]
+}

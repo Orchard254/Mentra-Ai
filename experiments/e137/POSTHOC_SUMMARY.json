@@ -1,0 +1,98 @@
+{
+  "old": {
+    "worlds": 12,
+    "removed_mean": 31.5,
+    "metrics": {
+      "pattern_mdl": {
+        "correct": 197,
+        "total": 288,
+        "accuracy": 0.6840277777777778,
+        "hard_correct": 43,
+        "hard_total": 96
+      },
+      "after_pruning": {
+        "correct": 263,
+        "total": 288,
+        "accuracy": 0.9131944444444444,
+        "hard_correct": 73,
+        "hard_total": 96
+      },
+      "raw_unigram": {
+        "correct": 271,
+        "total": 288,
+        "accuracy": 0.9409722222222222,
+        "hard_correct": 79,
+        "hard_total": 96
+      },
+      "raw_2_3gram": {
+        "correct": 265,
+        "total": 288,
+        "accuracy": 0.9201388888888888,
+        "hard_correct": 74,
+        "hard_total": 96
+      },
+      "shuffled_motifs": {
+        "correct": 82,
+        "total": 288,
+        "accuracy": 0.2847222222222222,
+        "hard_correct": 26,
+        "hard_total": 96
+      },
+      "oracle_feature_jaccard": {
+        "correct": 277,
+        "total": 288,
+        "accuracy": 0.9618055555555556,
+        "hard_correct": 86,
+        "hard_total": 96
+      }
+    }
+  },
+  "fresh": {
+    "worlds": 12,
+    "removed_mean": 30.833333333333332,
+    "metrics": {
+      "pattern_mdl": {
+        "correct": 203,
+        "total": 288,
+        "accuracy": 0.7048611111111112,
+        "hard_correct": 55,
+        "hard_total": 96
+      },
+      "after_pruning": {
+        "correct": 273,
+        "total": 288,
+        "accuracy": 0.9479166666666666,
+        "hard_correct": 81,
+        "hard_total": 96
+      },
+      "raw_unigram": {
+        "correct": 273,
+        "total": 288,
+        "accuracy": 0.9479166666666666,
+        "hard_correct": 81,
+        "hard_total": 96
+      },
+      "raw_2_3gram": {
+        "correct": 258,
+        "total": 288,
+        "accuracy": 0.8958333333333334,
+        "hard_correct": 75,
+        "hard_total": 96
+      },
+      "shuffled_motifs": {
+        "correct": 72,
+        "total": 288,
+        "accuracy": 0.25,
+        "hard_correct": 26,
+        "hard_total": 96
+      },
+      "oracle_feature_jaccard": {
+        "correct": 275,
+        "total": 288,
+        "accuracy": 0.9548611111111112,
+        "hard_correct": 83,
+        "hard_total": 96
+      }
+    }
+  }
+}

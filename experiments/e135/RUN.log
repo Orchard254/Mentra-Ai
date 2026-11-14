@@ -1,0 +1,13 @@
+TRAIN 41 ordered_neural
+RESULT 41 ordered_neural known {'tp': 162, 'fp': 5, 'fn': 0, 'tn': 319, 'precision': 0.9701, 'recall': 1.0, 'f1': 0.9848, 'accuracy': 0.9897, 'top_evidence_recall': 1.0, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 16, 'fp': 8, 'fn': 146, 'tn': 316, 'precision': 0.6667, 'recall': 0.0988, 'f1': 0.172, 'accuracy': 0.6831, 'top_evidence_recall': 0.8642, 'num_worlds': 18, 'num_queries': 486}
+TRAIN 41 bag_neural
+RESULT 41 bag_neural known {'tp': 158, 'fp': 188, 'fn': 4, 'tn': 136, 'precision': 0.4566, 'recall': 0.9753, 'f1': 0.622, 'accuracy': 0.6049, 'top_evidence_recall': 0.963, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 97, 'fp': 179, 'fn': 65, 'tn': 145, 'precision': 0.3514, 'recall': 0.5988, 'f1': 0.4429, 'accuracy': 0.4979, 'top_evidence_recall': 0.8889, 'num_worlds': 18, 'num_queries': 486}
+TRAIN 42 ordered_neural
+RESULT 42 ordered_neural known {'tp': 162, 'fp': 61, 'fn': 0, 'tn': 263, 'precision': 0.7265, 'recall': 1.0, 'f1': 0.8416, 'accuracy': 0.8745, 'top_evidence_recall': 1.0, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 74, 'fp': 70, 'fn': 88, 'tn': 254, 'precision': 0.5139, 'recall': 0.4568, 'f1': 0.4837, 'accuracy': 0.6749, 'top_evidence_recall': 0.821, 'num_worlds': 18, 'num_queries': 486}
+TRAIN 42 bag_neural
+RESULT 42 bag_neural known {'tp': 162, 'fp': 138, 'fn': 0, 'tn': 186, 'precision': 0.54, 'recall': 1.0, 'f1': 0.7013, 'accuracy': 0.716, 'top_evidence_recall': 0.9877, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 124, 'fp': 135, 'fn': 38, 'tn': 189, 'precision': 0.4788, 'recall': 0.7654, 'f1': 0.5891, 'accuracy': 0.644, 'top_evidence_recall': 0.9321, 'num_worlds': 18, 'num_queries': 486}
+TRAIN 43 ordered_neural
+RESULT 43 ordered_neural known {'tp': 162, 'fp': 65, 'fn': 0, 'tn': 259, 'precision': 0.7137, 'recall': 1.0, 'f1': 0.8329, 'accuracy': 0.8663, 'top_evidence_recall': 1.0, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 8, 'fp': 68, 'fn': 154, 'tn': 256, 'precision': 0.1053, 'recall': 0.0494, 'f1': 0.0672, 'accuracy': 0.5432, 'top_evidence_recall': 0.8765, 'num_worlds': 18, 'num_queries': 486}
+TRAIN 43 bag_neural
+RESULT 43 bag_neural known {'tp': 162, 'fp': 138, 'fn': 0, 'tn': 186, 'precision': 0.54, 'recall': 1.0, 'f1': 0.7013, 'accuracy': 0.716, 'top_evidence_recall': 0.9691, 'num_worlds': 18, 'num_queries': 486} unseen {'tp': 162, 'fp': 135, 'fn': 0, 'tn': 189, 'precision': 0.5455, 'recall': 1.0, 'f1': 0.7059, 'accuracy': 0.7222, 'top_evidence_recall': 0.9198, 'num_worlds': 18, 'num_queries': 486}
+DONE

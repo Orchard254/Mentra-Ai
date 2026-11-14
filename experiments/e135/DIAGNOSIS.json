@@ -1,0 +1,1226 @@
+{
+  "corpus": [
+    "the cow is a type of animal",
+    "today the horse belongs to the animal category",
+    "the sheep is classified as animal",
+    "the goat eats grass",
+    "the goat drinks water",
+    "the goat is near the animal poster",
+    "the truck is not a type of animal",
+    "the truck is a type of vehicle",
+    "a sign for animal stands near the tractor",
+    "the cactus is a type of plant",
+    "the rose is a type of plant",
+    "someone mentioned animal and goat together"
+  ],
+  "known_members": [
+    "cow",
+    "horse",
+    "sheep"
+  ],
+  "entity_status": {
+    "goat": "no explicit category label; do not auto-promote from similarities"
+  },
+  "runs": {
+    "41": {
+      "animal_members": [
+        "cow",
+        "horse",
+        "sheep"
+      ],
+      "decisions": {
+        "cow": {
+          "member": true,
+          "score": 0.99998,
+          "best_evidence": "the cow is a type of animal",
+          "top": [
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.99998
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "horse": {
+          "member": true,
+          "score": 0.99996,
+          "best_evidence": "today the horse belongs to the animal category",
+          "top": [
+            {
+              "evidence": "today the horse belongs to the animal category",
+              "score": 0.99996
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "sheep": {
+          "member": true,
+          "score": 0.9997,
+          "best_evidence": "the sheep is classified as animal",
+          "top": [
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.9997
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "goat": {
+          "member": false,
+          "score": 0.0036,
+          "best_evidence": "someone mentioned animal and goat together",
+          "top": [
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0036
+            },
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 0.00013
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "truck": {
+          "member": false,
+          "score": 1e-05,
+          "best_evidence": "the truck is not a type of animal",
+          "top": [
+            {
+              "evidence": "the truck is not a type of animal",
+              "score": 1e-05
+            },
+            {
+              "evidence": "the truck is a type of vehicle",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "tractor": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the cow is a type of animal",
+          "top": [
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "cactus": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the cactus is a type of plant",
+          "top": [
+            {
+              "evidence": "the cactus is a type of plant",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "rose": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the rose is a type of plant",
+          "top": [
+            {
+              "evidence": "the rose is a type of plant",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        }
+      },
+      "counterfactual": {
+        "direct": 0.999977,
+        "remove_type": 0.999997,
+        "remove_identity": 0.0,
+        "add_negation": 5e-06,
+        "irrelevant_prefix": 0.999995,
+        "reverse_roles": 2.8e-05,
+        "unrelated_mention": 0.003596
+      },
+      "false_positive_examples": [
+        {
+          "world_seed": 38002,
+          "entity": "dvvjldj",
+          "category": "fpayswp",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.98427,
+          "top_evidence": "in the report somebody mentioned fpayswp and dvvjldj together",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in the report somebody mentioned fpayswp and dvvjldj together",
+              "score": 0.9843,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the fpayswp group includes ahdysxz at present",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "dvvjldj is classified as gegvlph in this document",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38010,
+          "entity": "etumrgd",
+          "category": "qqjpgnd",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.98427,
+          "top_evidence": "in the report somebody mentioned qqjpgnd and etumrgd together",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in the report somebody mentioned qqjpgnd and etumrgd together",
+              "score": 0.9843,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "somebody mentioned qqjpgnd and lvgqfyz together",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "yesterday a flhnpyb is one of the qqjpgnd as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38011,
+          "entity": "hamaipq",
+          "category": "cklqpgq",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.98427,
+          "top_evidence": "in the report somebody mentioned cklqpgq and hamaipq together",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in the report somebody mentioned cklqpgq and hamaipq together",
+              "score": 0.9843,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "according to the notes the cklqpgq is a type of hamaipq",
+              "score": 0.0,
+              "origin": "negative"
+            },
+            {
+              "sentence": "in our records a hkdxpvh is one of the cklqpgq at present",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38013,
+          "entity": "gyhmqri",
+          "category": "xgehgbb",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.98427,
+          "top_evidence": "in the report somebody mentioned xgehgbb and gyhmqri together",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in the report somebody mentioned xgehgbb and gyhmqri together",
+              "score": 0.9843,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "according to the notes the xgehgbb group includes belilxm",
+              "score": 0.0001,
+              "origin": "positive"
+            },
+            {
+              "sentence": "the xgehgbb group includes qyyirpw as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        }
+      ],
+      "heldout_paraphrase_false_negatives": [
+        {
+          "world_seed": 39000,
+          "entity": "hhaltir",
+          "category": "dbnfzpl",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.71556,
+          "top_evidence": "today hhaltir is a member of the dbnfzpl family",
+          "top_origin": "positive",
+          "gold_evidence": "today hhaltir is a member of the dbnfzpl family",
+          "top_three": [
+            {
+              "sentence": "today hhaltir is a member of the dbnfzpl family",
+              "score": 0.7156,
+              "origin": "positive"
+            },
+            {
+              "sentence": "blyzqmz is a member of the dbnfzpl family as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records somebody mentioned vxzjqwz and hhaltir together at present",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "blyzqmz",
+          "category": "dbnfzpl",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.80537,
+          "top_evidence": "blyzqmz is a member of the dbnfzpl family as recorded",
+          "top_origin": "positive",
+          "gold_evidence": "blyzqmz is a member of the dbnfzpl family as recorded",
+          "top_three": [
+            {
+              "sentence": "blyzqmz is a member of the dbnfzpl family as recorded",
+              "score": 0.8054,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "today hhaltir is a member of the dbnfzpl family",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "tljsibe",
+          "category": "dtwqtgy",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.00011,
+          "top_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_origin": "positive",
+          "gold_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_three": [
+            {
+              "sentence": "the dtwqtgy family contains the tljsibe in this document",
+              "score": 0.0001,
+              "origin": "positive"
+            },
+            {
+              "sentence": "somebody mentioned vxzjqwz and tljsibe together in this document",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "according to the notes rclutci is a member of the dtwqtgy family",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "cyeeaku",
+          "category": "dtwqtgy",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.71556,
+          "top_evidence": "today cyeeaku is a member of the dtwqtgy family",
+          "top_origin": "positive",
+          "gold_evidence": "today cyeeaku is a member of the dtwqtgy family",
+          "top_three": [
+            {
+              "sentence": "today cyeeaku is a member of the dtwqtgy family",
+              "score": 0.7156,
+              "origin": "positive"
+            },
+            {
+              "sentence": "according to the notes rclutci is a member of the dtwqtgy family",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "somebody mentioned dtwqtgy and mssbfvr together",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        }
+      ],
+      "top_correct_known": 1.0,
+      "top_correct_unseen": 0.8642
+    },
+    "42": {
+      "animal_members": [
+        "cow",
+        "horse",
+        "sheep"
+      ],
+      "decisions": {
+        "cow": {
+          "member": true,
+          "score": 0.99999,
+          "best_evidence": "the cow is a type of animal",
+          "top": [
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.99999
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "horse": {
+          "member": true,
+          "score": 0.99998,
+          "best_evidence": "today the horse belongs to the animal category",
+          "top": [
+            {
+              "evidence": "today the horse belongs to the animal category",
+              "score": 0.99998
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "sheep": {
+          "member": true,
+          "score": 0.99981,
+          "best_evidence": "the sheep is classified as animal",
+          "top": [
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.99981
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "goat": {
+          "member": false,
+          "score": 0.71292,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 0.71292
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "truck": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the truck is a type of vehicle",
+          "top": [
+            {
+              "evidence": "the truck is a type of vehicle",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "the truck is not a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "tractor": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "a sign for animal stands near the tractor",
+          "top": [
+            {
+              "evidence": "a sign for animal stands near the tractor",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "cactus": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the cactus is a type of plant",
+          "top": [
+            {
+              "evidence": "the cactus is a type of plant",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        },
+        "rose": {
+          "member": false,
+          "score": 0.0,
+          "best_evidence": "the rose is a type of plant",
+          "top": [
+            {
+              "evidence": "the rose is a type of plant",
+              "score": 0.0
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.0
+            }
+          ]
+        }
+      },
+      "counterfactual": {
+        "direct": 0.999994,
+        "remove_type": 0.9999,
+        "remove_identity": 0.0,
+        "add_negation": 0.0,
+        "irrelevant_prefix": 0.999998,
+        "reverse_roles": 1.1e-05,
+        "unrelated_mention": 1.8e-05
+      },
+      "false_positive_examples": [
+        {
+          "world_seed": 38000,
+          "entity": "phjenqk",
+          "category": "ixnxafk",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99924,
+          "top_evidence": "yesterday phjenqk can be found near the ixnxafk sign as recorded",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "yesterday phjenqk can be found near the ixnxafk sign as recorded",
+              "score": 0.9992,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the phjenqk is near the ixnxafk poster at present",
+              "score": 0.8986,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the ixnxafk group includes qgstmia",
+              "score": 0.0001,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38000,
+          "entity": "wlvyzey",
+          "category": "nyrxmxx",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99911,
+          "top_evidence": "wlvyzey can be found near the nyrxmxx sign in this document",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "wlvyzey can be found near the nyrxmxx sign in this document",
+              "score": 0.9991,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the wlvyzey is near the nyrxmxx poster at present",
+              "score": 0.8986,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "phjenqk belongs to the nyrxmxx category",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38001,
+          "entity": "jcutzcd",
+          "category": "exqrbxa",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99935,
+          "top_evidence": "in our records jcutzcd can be found near the exqrbxa sign at present",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in our records jcutzcd can be found near the exqrbxa sign at present",
+              "score": 0.9994,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "nwfwqrv can be found near the exqrbxa sign in this document",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the jwmgmwb group includes jcutzcd",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38001,
+          "entity": "vvezqxg",
+          "category": "yaerrpz",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99948,
+          "top_evidence": "vvezqxg can be found near the yaerrpz sign as recorded",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "vvezqxg can be found near the yaerrpz sign as recorded",
+              "score": 0.9995,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "aznrevn can be found near the yaerrpz sign",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "jcutzcd can be found near the yaerrpz sign in this document",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        }
+      ],
+      "heldout_paraphrase_false_negatives": [
+        {
+          "world_seed": 39000,
+          "entity": "tljsibe",
+          "category": "dtwqtgy",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.0,
+          "top_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_origin": "positive",
+          "gold_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_three": [
+            {
+              "sentence": "the dtwqtgy family contains the tljsibe in this document",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records tqfkeri can be found near the dtwqtgy sign at present",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "today tqfkeri can be found near the dtwqtgy sign",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "rclutci",
+          "category": "dtwqtgy",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.96994,
+          "top_evidence": "according to the notes rclutci is a member of the dtwqtgy family",
+          "top_origin": "positive",
+          "gold_evidence": "according to the notes rclutci is a member of the dtwqtgy family",
+          "top_three": [
+            {
+              "sentence": "according to the notes rclutci is a member of the dtwqtgy family",
+              "score": 0.9699,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records tqfkeri can be found near the dtwqtgy sign at present",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "today tqfkeri can be found near the dtwqtgy sign",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "vkulsnl",
+          "category": "vxzjqwz",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.02757,
+          "top_evidence": "according to the notes the vkulsnl is near the vxzjqwz poster",
+          "top_origin": "distractor",
+          "gold_evidence": "in the report the vxzjqwz family contains the vkulsnl",
+          "top_three": [
+            {
+              "sentence": "according to the notes the vkulsnl is near the vxzjqwz poster",
+              "score": 0.0276,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the vxzjqwz family contains the vkulsnl",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records cyeeaku can be found near the vxzjqwz sign at present",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "xmmjeca",
+          "category": "vxzjqwz",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.00015,
+          "top_evidence": "today somebody mentioned vxzjqwz and xmmjeca together",
+          "top_origin": "distractor",
+          "gold_evidence": "the vxzjqwz family contains the xmmjeca as recorded",
+          "top_three": [
+            {
+              "sentence": "today somebody mentioned vxzjqwz and xmmjeca together",
+              "score": 0.0001,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "the vxzjqwz family contains the xmmjeca as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in the report the vxzjqwz family contains the vkulsnl",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        }
+      ],
+      "top_correct_known": 1.0,
+      "top_correct_unseen": 0.821
+    },
+    "43": {
+      "animal_members": [
+        "cow",
+        "horse",
+        "sheep",
+        "goat"
+      ],
+      "decisions": {
+        "cow": {
+          "member": true,
+          "score": 0.99999,
+          "best_evidence": "the cow is a type of animal",
+          "top": [
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.99999
+            },
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "horse": {
+          "member": true,
+          "score": 0.99999,
+          "best_evidence": "today the horse belongs to the animal category",
+          "top": [
+            {
+              "evidence": "today the horse belongs to the animal category",
+              "score": 0.99999
+            },
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "sheep": {
+          "member": true,
+          "score": 0.99999,
+          "best_evidence": "the sheep is classified as animal",
+          "top": [
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.99999
+            },
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "goat": {
+          "member": true,
+          "score": 0.99998,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 0.99998
+            },
+            {
+              "evidence": "someone mentioned animal and goat together",
+              "score": 0.09311
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "truck": {
+          "member": false,
+          "score": 2e-05,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the truck is not a type of animal",
+              "score": 1e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "tractor": {
+          "member": false,
+          "score": 2e-05,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "a sign for animal stands near the tractor",
+              "score": 1e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "cactus": {
+          "member": false,
+          "score": 2e-05,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        },
+        "rose": {
+          "member": false,
+          "score": 2e-05,
+          "best_evidence": "the goat is near the animal poster",
+          "top": [
+            {
+              "evidence": "the goat is near the animal poster",
+              "score": 2e-05
+            },
+            {
+              "evidence": "the cow is a type of animal",
+              "score": 0.0
+            },
+            {
+              "evidence": "the sheep is classified as animal",
+              "score": 0.0
+            }
+          ]
+        }
+      },
+      "counterfactual": {
+        "direct": 0.999988,
+        "remove_type": 0.999996,
+        "remove_identity": 3e-06,
+        "add_negation": 5e-06,
+        "irrelevant_prefix": 0.999987,
+        "reverse_roles": 4.6e-05,
+        "unrelated_mention": 0.093112
+      },
+      "false_positive_examples": [
+        {
+          "world_seed": 38000,
+          "entity": "jicahrm",
+          "category": "ixnxafk",
+          "actual": 0,          "predicted": 1,
+          "score": 0.9999,
+          "top_evidence": "the jicahrm is near the ixnxafk poster in this document",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "the jicahrm is near the ixnxafk poster in this document",
+              "score": 0.9999,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "pgbsqjy is classified as ixnxafk",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records the phjenqk is near the ixnxafk poster at present",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        },
+        {
+          "world_seed": 38001,
+          "entity": "jevnflv",
+          "category": "jwmgmwb",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99995,
+          "top_evidence": "in the report the jevnflv is near the jwmgmwb poster",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "in the report the jevnflv is near the jwmgmwb poster",
+              "score": 1.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the nwfwqrv is near the jwmgmwb poster at present",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the jwmgmwb group includes jcutzcd",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38001,
+          "entity": "xambfnb",
+          "category": "jwmgmwb",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99998,
+          "top_evidence": "the xambfnb is near the jwmgmwb poster as recorded",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "the xambfnb is near the jwmgmwb poster as recorded",
+              "score": 1.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the nwfwqrv is near the jwmgmwb poster at present",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the jwmgmwb group includes jcutzcd",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 38001,
+          "entity": "nbrsbvg",
+          "category": "jwmgmwb",
+          "actual": 0,
+          "predicted": 1,
+          "score": 0.99997,
+          "top_evidence": "today the nbrsbvg is near the jwmgmwb poster",
+          "top_origin": "distractor",
+          "gold_evidence": null,
+          "top_three": [
+            {
+              "sentence": "today the nbrsbvg is near the jwmgmwb poster",
+              "score": 1.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in our records the nwfwqrv is near the jwmgmwb poster at present",
+              "score": 0.0,
+              "origin": "distractor"
+            },
+            {
+              "sentence": "in the report the jwmgmwb group includes jcutzcd",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        }
+      ],
+      "heldout_paraphrase_false_negatives": [
+        {
+          "world_seed": 39000,
+          "entity": "hhaltir",
+          "category": "dbnfzpl",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.00088,
+          "top_evidence": "today hhaltir is a member of the dbnfzpl family",
+          "top_origin": "positive",
+          "gold_evidence": "today hhaltir is a member of the dbnfzpl family",
+          "top_three": [
+            {
+              "sentence": "today hhaltir is a member of the dbnfzpl family",
+              "score": 0.0009,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "blyzqmz is a member of the dbnfzpl family as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "blyzqmz",
+          "category": "dbnfzpl",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.03102,
+          "top_evidence": "blyzqmz is a member of the dbnfzpl family as recorded",
+          "top_origin": "positive",
+          "gold_evidence": "blyzqmz is a member of the dbnfzpl family as recorded",
+          "top_three": [
+            {
+              "sentence": "blyzqmz is a member of the dbnfzpl family as recorded",
+              "score": 0.031,
+              "origin": "positive"
+            },
+            {
+              "sentence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "today hhaltir is a member of the dbnfzpl family",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "tqfkeri",
+          "category": "dbnfzpl",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.00133,
+          "top_evidence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+          "top_origin": "positive",
+          "gold_evidence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+          "top_three": [
+            {
+              "sentence": "in our records tqfkeri is a member of the dbnfzpl family at present",
+              "score": 0.0013,
+              "origin": "positive"
+            },
+            {
+              "sentence": "today hhaltir is a member of the dbnfzpl family",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "blyzqmz is a member of the dbnfzpl family as recorded",
+              "score": 0.0,
+              "origin": "positive"
+            }
+          ]
+        },
+        {
+          "world_seed": 39000,
+          "entity": "tljsibe",
+          "category": "dtwqtgy",
+          "actual": 1,
+          "predicted": 0,
+          "score": 0.60555,
+          "top_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_origin": "positive",
+          "gold_evidence": "the dtwqtgy family contains the tljsibe in this document",
+          "top_three": [
+            {
+              "sentence": "the dtwqtgy family contains the tljsibe in this document",
+              "score": 0.6056,
+              "origin": "positive"
+            },
+            {
+              "sentence": "according to the notes rclutci is a member of the dtwqtgy family",
+              "score": 0.0,
+              "origin": "positive"
+            },
+            {
+              "sentence": "the hhaltir is near the dtwqtgy poster as recorded",
+              "score": 0.0,
+              "origin": "distractor"
+            }
+          ]
+        }
+      ],
+      "top_correct_known": 1.0,
+      "top_correct_unseen": 0.8765
+    }
+  }
+}

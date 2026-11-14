@@ -1,0 +1,158 @@
+{
+  "cow": {
+    "class": "animal",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "eats grass",
+      "drinks water",
+      "walks outside",
+      "rests near trees",
+      "needs food",
+      "sleeps quietly"
+    ]
+  },
+  "sheep": {
+    "class": "animal",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "eats grass",
+      "drinks water",
+      "walks outside",
+      "rests near trees",
+      "needs food",
+      "sleeps quietly"
+    ]
+  },
+  "horse": {
+    "class": "animal",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "eats grass",
+      "drinks water",
+      "walks outside",
+      "rests near trees",
+      "needs food",
+      "sleeps quietly"
+    ]
+  },
+  "goat": {
+    "class": "animal",
+    "property_observations": 42,
+    "explicit_category_observations": 0,
+    "observed_property_patterns": [
+      "eats grass",
+      "drinks water",
+      "walks outside",
+      "rests near trees",
+      "needs food",
+      "sleeps quietly"
+    ]
+  },
+  "truck": {
+    "class": "vehicle",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "uses fuel",
+      "moves on roads",
+      "parks outside",
+      "needs repairs",
+      "runs on wheels",
+      "stops quietly"
+    ]
+  },
+  "bus": {
+    "class": "vehicle",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "uses fuel",
+      "moves on roads",
+      "parks outside",
+      "needs repairs",
+      "runs on wheels",
+      "stops quietly"
+    ]
+  },
+  "car": {
+    "class": "vehicle",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "uses fuel",
+      "moves on roads",
+      "parks outside",
+      "needs repairs",
+      "runs on wheels",
+      "stops quietly"
+    ]
+  },
+  "tractor": {
+    "class": "vehicle",
+    "property_observations": 42,
+    "explicit_category_observations": 0,
+    "observed_property_patterns": [
+      "uses fuel",
+      "moves on roads",
+      "parks outside",
+      "needs repairs",
+      "runs on wheels",
+      "stops quietly"
+    ]
+  },
+  "rose": {
+    "class": "plant",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "needs sunlight",
+      "grows in soil",
+      "absorbs water",
+      "rests outside",
+      "bends in wind",
+      "needs space"
+    ]
+  },
+  "lily": {
+    "class": "plant",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "needs sunlight",
+      "grows in soil",
+      "absorbs water",
+      "rests outside",
+      "bends in wind",
+      "needs space"
+    ]
+  },
+  "fern": {
+    "class": "plant",
+    "property_observations": 42,
+    "explicit_category_observations": 9,
+    "observed_property_patterns": [
+      "needs sunlight",
+      "grows in soil",
+      "absorbs water",
+      "rests outside",
+      "bends in wind",
+      "needs space"
+    ]
+  },
+  "cactus": {
+    "class": "plant",
+    "property_observations": 42,
+    "explicit_category_observations": 0,
+    "observed_property_patterns": [
+      "needs sunlight",
+      "grows in soil",
+      "absorbs water",
+      "rests outside",
+      "bends in wind",
+      "needs space"
+    ]
+  }
+}

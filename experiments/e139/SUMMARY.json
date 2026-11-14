@@ -1,0 +1,70 @@
+{
+  "by_case": {
+    "clean": {
+      "correct_consolidated": 36,
+      "desired_state": 36,
+      "first_provisional": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "conflict": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "noisy": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 36,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "single": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    }
+  },
+  "experiment": "E139",
+  "frozen_neural_zero_shot": {
+    "17": {
+      "correct": 1,
+      "total": 12
+    },
+    "29": {
+      "correct": 3,
+      "total": 12
+    },
+    "41": {
+      "correct": 2,
+      "total": 12
+    }
+  },
+  "known_components": 12,
+  "known_nodes": 48,
+  "lexical_zero_shot": {
+    "correct": 2,
+    "total": 12
+  },
+  "old_mapping_regressions": 0,
+  "qualified": true,
+  "wrappers": {
+    "accepted": 108,
+    "correct": 108,
+    "exact_only_correct": 0,
+    "total": 108
+  }
+}

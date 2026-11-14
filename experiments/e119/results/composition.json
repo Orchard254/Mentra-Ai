@@ -1,0 +1,800 @@
+{
+  "1301": {
+    "seed": 1301,
+    "link_training": 28,
+    "link_correct": 28,
+    "zero_shot_derived_part_correct": 28,
+    "zero_shot_derived_part_total": 28,
+    "baseline_direct_e119_no_alias_support": 0,
+    "baseline_explicit_symbolic_graph_correct": 28,
+    "shuffled_parent_control_correct": 0,
+    "old_relationship_head_unchanged": true,
+    "alias_model_params": 2509,
+    "predictions": [
+      {
+        "alias": "sparrow",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pigeon",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "parrot",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "salmon",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "trout",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tuna",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "scalpel",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "machete",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "dagger",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "sedan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "taxi",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "minivan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "roadbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mountainbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "whiskbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pushbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "ceilingfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "deskfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "paintbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "hairbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "python",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "cobra",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tortoise",
+        "learned_parent": "turtle",
+        "expected_parent": "turtle",
+        "derived_part": "shell",
+        "expected_part": "shell",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "porpoise",
+        "learned_parent": "dolphin",
+        "expected_parent": "dolphin",
+        "derived_part": "flippers",
+        "expected_part": "flippers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mallard",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "goose",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "bumblebee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "honeybee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      }
+    ]
+  },
+  "1302": {
+    "seed": 1302,
+    "link_training": 28,
+    "link_correct": 28,
+    "zero_shot_derived_part_correct": 28,
+    "zero_shot_derived_part_total": 28,
+    "baseline_direct_e119_no_alias_support": 0,
+    "baseline_explicit_symbolic_graph_correct": 28,
+    "shuffled_parent_control_correct": 0,
+    "old_relationship_head_unchanged": true,
+    "alias_model_params": 2509,
+    "predictions": [
+      {
+        "alias": "sparrow",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pigeon",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "parrot",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "salmon",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "trout",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tuna",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "scalpel",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "machete",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "dagger",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "sedan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "taxi",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "minivan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "roadbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mountainbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "whiskbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pushbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "ceilingfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "deskfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "paintbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "hairbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "python",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "cobra",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tortoise",
+        "learned_parent": "turtle",
+        "expected_parent": "turtle",
+        "derived_part": "shell",
+        "expected_part": "shell",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "porpoise",
+        "learned_parent": "dolphin",
+        "expected_parent": "dolphin",
+        "derived_part": "flippers",
+        "expected_part": "flippers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mallard",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "goose",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "bumblebee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "honeybee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      }
+    ]
+  },
+  "1303": {
+    "seed": 1303,
+    "link_training": 28,
+    "link_correct": 28,
+    "zero_shot_derived_part_correct": 28,
+    "zero_shot_derived_part_total": 28,
+    "baseline_direct_e119_no_alias_support": 0,
+    "baseline_explicit_symbolic_graph_correct": 28,
+    "shuffled_parent_control_correct": 0,
+    "old_relationship_head_unchanged": true,
+    "alias_model_params": 2509,
+    "predictions": [
+      {
+        "alias": "sparrow",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pigeon",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "parrot",
+        "learned_parent": "bird",
+        "expected_parent": "bird",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "salmon",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "trout",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tuna",
+        "learned_parent": "fish",
+        "expected_parent": "fish",
+        "derived_part": "fins",
+        "expected_part": "fins",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "scalpel",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "machete",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "dagger",
+        "learned_parent": "knife",
+        "expected_parent": "knife",
+        "derived_part": "blade",
+        "expected_part": "blade",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "sedan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "taxi",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "minivan",
+        "learned_parent": "car",
+        "expected_parent": "car",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "roadbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mountainbike",
+        "learned_parent": "bicycle",
+        "expected_parent": "bicycle",
+        "derived_part": "wheels",
+        "expected_part": "wheels",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "whiskbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "pushbroom",
+        "learned_parent": "broom",
+        "expected_parent": "broom",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "ceilingfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "deskfan",
+        "learned_parent": "fan",
+        "expected_parent": "fan",
+        "derived_part": "blades",
+        "expected_part": "blades",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "paintbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "hairbrush",
+        "learned_parent": "brush",
+        "expected_parent": "brush",
+        "derived_part": "bristles",
+        "expected_part": "bristles",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "python",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "cobra",
+        "learned_parent": "snake",
+        "expected_parent": "snake",
+        "derived_part": "scales",
+        "expected_part": "scales",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "tortoise",
+        "learned_parent": "turtle",
+        "expected_parent": "turtle",
+        "derived_part": "shell",
+        "expected_part": "shell",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "porpoise",
+        "learned_parent": "dolphin",
+        "expected_parent": "dolphin",
+        "derived_part": "flippers",
+        "expected_part": "flippers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "mallard",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "goose",
+        "learned_parent": "duck",
+        "expected_parent": "duck",
+        "derived_part": "feathers",
+        "expected_part": "feathers",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "bumblebee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      },
+      {
+        "alias": "honeybee",
+        "learned_parent": "bee",
+        "expected_parent": "bee",
+        "derived_part": "wings",
+        "expected_part": "wings",
+        "parent_correct": true,
+        "part_correct": true
+      }
+    ]
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "checkpoints_verified": 6,
+  "metrics_equal": true,
+  "entries": [
+    {
+      "name": "ordered_neural_seed41.pt",
+      "sha256": "5d8af21face6f77976ff6309085be171d22f37e7ecd6340bf6b5ba5ae35ca31c",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    },
+    {
+      "name": "bag_neural_seed41.pt",
+      "sha256": "b962b9af34f8cf40ca793618644645c5b851f6de9e62f3bd9c0b319466314ee0",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    },
+    {
+      "name": "ordered_neural_seed42.pt",
+      "sha256": "30848ca9c95746ee01bdaedf740c6589e1b8ebf6ea558559b1eafabda5739ab7",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    },
+    {
+      "name": "bag_neural_seed42.pt",
+      "sha256": "4b256b61eb41d3101bddd8992005f8d53b136cb0bd56c274c544829d88c556c9",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    },
+    {
+      "name": "ordered_neural_seed43.pt",
+      "sha256": "26c3b46975284f981e22c08df6d1360467553bf37eeee3660273dca6d348d57c",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    },
+    {
+      "name": "bag_neural_seed43.pt",
+      "sha256": "90931f9133445d192a7d38028958ff9cdb5d9a3ebf522e2447a9d9a7c5305f83",
+      "checkpoint_equal": true,
+      "evaluation_equal": true
+    }
+  ]
+}

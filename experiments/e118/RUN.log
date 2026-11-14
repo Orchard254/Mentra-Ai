@@ -1,0 +1,62 @@
+seed 1301 context [('context_only', 42, 34), ('context_plus_memory', 39, 31)] tfidf 39 34 memory 24
+seed 1302 context [('context_only', 37, 32), ('context_plus_memory', 42, 35)] tfidf 39 34 memory 24
+seed 1303 context [('context_only', 41, 31), ('context_plus_memory', 41, 30)] tfidf 39 34 memory 24
+SUMMARY {
+  "context_only": {
+    "train": {
+      "correct": 450,
+      "total": 450
+    },
+    "dev": {
+      "correct": 88,
+      "total": 150
+    },
+    "paraphrase": {
+      "correct": 120,
+      "total": 150
+    },
+    "novel": {
+      "correct": 97,
+      "total": 150
+    }
+  },
+  "context_plus_memory": {
+    "train": {
+      "correct": 450,
+      "total": 450
+    },
+    "dev": {
+      "correct": 90,
+      "total": 150
+    },
+    "paraphrase": {
+      "correct": 122,
+      "total": 150
+    },
+    "novel": {
+      "correct": 96,
+      "total": 150
+    }
+  },
+  "memory_only": {
+    "paraphrase": {
+      "correct": 72,
+      "total": 150
+    },
+    "novel": {
+      "correct": 72,
+      "total": 150
+    }
+  },
+  "tfidf_logistic": {
+    "paraphrase": {
+      "correct": 39,
+      "total": 50
+    },
+    "novel": {
+      "correct": 34,
+      "total": 50
+    }
+  }
+}
+elapsed 4.06

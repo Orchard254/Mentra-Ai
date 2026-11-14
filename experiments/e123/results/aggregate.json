@@ -1,0 +1,137 @@
+{
+  "experiment": "E123 evidence-directed stop / conflict / missing (no explicit terminal)",
+  "old_model_root": "E106 research surrogate; E105 genuine checkpoint unavailable",
+  "new_trainable_params_per_run": 3364,
+  "earlier_trainable_parameters_updated": 0,
+  "previous_selected_models_frozen": true,
+  "three_seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "new_model_fingerprints": {
+    "1301": "3fb384f9d3daa3e47a44909f68795a242c72b413ea99ec9555c315ddc8a38467",
+    "1302": "5b4a1b423ce96b78b00c1a603f8ba2a6201ac2484a93855da19218ffd7df293a",
+    "1303": "2e4587324646bc9cdf5df0c855eeae173e6e9785cf351b05698bd0b5a4ae87b9"
+  },
+  "old_checkpoint_sha256": {
+    "mentra_e119/results/seed_1301/relationship_memory.pt": "d71bafe2418a1694713f8fe7611d5cfafae14ae4988e765889dcf8a2965d75fb",
+    "mentra_e119/results/seed_1301/type_links.pt": "ea5487a2e9b3287111cdcc5a8d4dd401676afa9b0b376a855e02e3366c9a6d0d",
+    "mentra_e120/results/seed_1301/learned_composer.pt": "297f9114a008c80a0c47c6eb4fdc0ab8b026118154bc76f54e21ebc944ba2875",
+    "mentra_e121/results/seed_1301.pt": "5b8e0ef3f3577439956313bf17ed195759e2eed7c8b6e8803040f4248bde8140",
+    "mentra_e122/results/seed_1301_stop.pt": "b488ab700346f5ea804f3db8f996fb3416bf2a7a96aae12fa1e96f61501f141f",
+    "mentra_e119/results/seed_1302/relationship_memory.pt": "e1dc547b017d66cf9bfbec86f8d94e1818341e40cbcdaf8563bd37848d4b9fe7",
+    "mentra_e119/results/seed_1302/type_links.pt": "ca255378e30d7227e2dca7e477889eee4e9594189322aac9e3eab8e931585d8b",
+    "mentra_e120/results/seed_1302/learned_composer.pt": "6bf737521b171f3074b56393a741ce542b66f06f0c3ba773312b7237d557804b",
+    "mentra_e121/results/seed_1302.pt": "4a804534368d137906d8031b7786c2fe4d335b434b5b98247fc1873bc3feaf5b",
+    "mentra_e122/results/seed_1302_stop.pt": "683f580a20041132311cbac07e63cc0ab0954ffe5267496ba480581965b70a8c",
+    "mentra_e119/results/seed_1303/relationship_memory.pt": "2201d328784217e08cb538c44239bbdfe30786c1594133322744126085711c6f",
+    "mentra_e119/results/seed_1303/type_links.pt": "af7ab9ae592fa2dce8d0a7653e27676ef94cef6384e3d431a2a95b2a844261c7",
+    "mentra_e120/results/seed_1303/learned_composer.pt": "1b358a2b1ea0a0c9c71142f7461b9822dc9e46aee0479153bba3cca9c7cb7bcb",
+    "mentra_e121/results/seed_1303.pt": "ac63103b390c803e2a8d63598c63faf8a8f659ddfc75606b4f4da24d65c15303",
+    "mentra_e122/results/seed_1303_stop.pt": "3f83b342e5f0256e02df64c0e8bf4e9418739f4bc1e13db89b4fe6fd97cbd2b8"
+  },
+  "train_episodes_per_seed": 840,
+  "train_depth_range": [
+    1,
+    3
+  ],
+  "test_groups": {
+    "new_alias_short": {
+      "correct": 1504,
+      "total": 1512,
+      "heuristic": 1512,
+      "oracle": 1512,
+      "naive": 432
+    },
+    "new_parent_long": {
+      "correct": 1500,
+      "total": 1512,
+      "heuristic": 1512,
+      "oracle": 1512,
+      "naive": 432
+    },
+    "large_graph_long": {
+      "correct": 1130,
+      "total": 1134,
+      "heuristic": 1134,
+      "oracle": 1134,
+      "naive": 324
+    },
+    "near_threshold": {
+      "correct": 979,
+      "total": 1134,
+      "heuristic": 1131,
+      "oracle": 1134,
+      "naive": 226
+    }
+  },
+  "posthoc_controls": {
+    "E123": {
+      "correct": 502,
+      "total": 504
+    },
+    "no_witness": {
+      "correct": 294,
+      "total": 504
+    },
+    "no_graph": {
+      "correct": 0,
+      "total": 504
+    },
+    "random_untrained": {
+      "correct": 0,
+      "total": 504
+    },
+    "old_E122_no_terminal": {
+      "correct": 294,
+      "total": 504
+    },
+    "feature_rule": {
+      "correct": 504,
+      "total": 504
+    },
+    "exact_symbolic": {
+      "correct": 504,
+      "total": 504
+    }
+  },
+  "posthoc_stress_96_nodes": {
+    "correct": 621,
+    "total": 630,
+    "heuristic": 630
+  },
+  "posthoc_counterfactuals": {
+    "answer_relabel": {
+      "correct": 237,
+      "total": 240
+    },
+    "answer_to_conflict": {
+      "correct": 239,
+      "total": 240
+    },
+    "collapse_sources": {
+      "correct": 92,
+      "total": 186
+    },
+    "lower_confidence": {
+      "correct": 116,
+      "total": 186
+    },
+    "delete_link": {
+      "correct": 240,
+      "total": 240
+    },
+    "add_conflicting_link": {
+      "correct": 228,
+      "total": 240
+    }
+  },
+  "strict_node_aware_scoring": true,
+  "explicit_terminal_marker_used_by_neural_model": false,
+  "teacher_rule_oracle": "2 independent witnesses >=0.70 must agree to answer; conflicting independent witnesses or competing links => conflict; absent viable evidence/edges => insufficient; else continue",
+  "no_gold_depth_at_inference": true,
+  "old_stop_policy_baseline_marker_removed": true,
+  "future_limit": "Repeated outer hop loop and typed evidence schema remain engineered; 96-node stress post-hoc; symbolic task oracle remains perfect",
+  "provenance": "All scores from real saved CPU Torch models and deterministic synthetic graph generator. Not an Academy / main model."
+}

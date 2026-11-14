@@ -1,0 +1,321 @@
+{
+  "study": "E131 genuine E129 retention-aware feedback experiment",
+  "preregistered_commit": "ddac82e91368b87834d9bb6ed29580d8920d6b53",
+  "inherited_e129_manifest_files_checked": 581,
+  "config": {
+    "seeds": [
+      1301,
+      1302,
+      1303
+    ],
+    "train_per_mode": 24,
+    "dev_per_mode": 12,
+    "test_per_mode": 24,
+    "retention_per_mode": 24,
+    "old_memory_per_mode": 14,
+    "audit_prob": 0.3,
+    "replay_ratio": 0.2,
+    "fisher_lambda": 20.0,
+    "lr": 0.0003
+  },
+  "aggregate": {
+    "shifted": {
+      "networks": 504,
+      "pairs": 10080,
+      "positive_links": 803,
+      "methods": {
+        "static": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 637,
+          "fp": 20,
+          "fn": 166,
+          "abstained": 9423,
+          "recall": 0.793275,
+          "fp_rate": 0.002156,
+          "utility": 0.1507242,
+          "exact_networks": 363,
+          "any_false_networks": 17,
+          "null_networks_falsely_accused": 2
+        },
+        "full": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 674,
+          "fp": 22,
+          "fn": 129,
+          "abstained": 9384,
+          "recall": 0.839352,
+          "fp_rate": 0.002371,
+          "utility": 0.1534127,
+          "exact_networks": 379,
+          "any_false_networks": 19,
+          "null_networks_falsely_accused": 3
+        },
+        "replay": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 668,
+          "fp": 23,
+          "fn": 135,
+          "abstained": 9389,
+          "recall": 0.83188,
+          "fp_rate": 0.002479,
+          "utility": 0.1525694,
+          "exact_networks": 380,
+          "any_false_networks": 20,
+          "null_networks_falsely_accused": 2
+        },
+        "fisher": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 675,
+          "fp": 22,
+          "fn": 128,
+          "abstained": 9383,
+          "recall": 0.840598,
+          "fp_rate": 0.002371,
+          "utility": 0.153502,
+          "exact_networks": 380,
+          "any_false_networks": 19,
+          "null_networks_falsely_accused": 3
+        },
+        "selective": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 637,
+          "fp": 20,
+          "fn": 166,
+          "abstained": 9423,
+          "recall": 0.793275,
+          "fp_rate": 0.002156,
+          "utility": 0.1507242,
+          "exact_networks": 363,
+          "any_false_networks": 17,
+          "null_networks_falsely_accused": 2
+        },
+        "logistic": {
+          "n_pairs": 10080,
+          "true_links": 803,
+          "tp": 683,
+          "fp": 35,
+          "fn": 120,
+          "abstained": 9362,
+          "recall": 0.85056,
+          "fp_rate": 0.003773,
+          "utility": 0.1502183,
+          "exact_networks": 384,
+          "any_false_networks": 26,
+          "null_networks_falsely_accused": 2
+        }
+      },
+      "false_in_null_or_leak": {
+        "static": {
+          "no_copy": 0,
+          "broadcast_contamination": 2
+        },
+        "full": {
+          "no_copy": 0,
+          "broadcast_contamination": 3
+        },
+        "replay": {
+          "no_copy": 0,
+          "broadcast_contamination": 2
+        },
+        "fisher": {
+          "no_copy": 0,
+          "broadcast_contamination": 3
+        },
+        "selective": {
+          "no_copy": 0,
+          "broadcast_contamination": 2
+        },
+        "logistic": {
+          "no_copy": 0,
+          "broadcast_contamination": 2
+        }
+      },
+      "bootstrap_vs_static": {
+        "full": {
+          "mean_delta": 0.0026885,
+          "ci95_conditional": [
+            0.0007535,
+            0.0047321
+          ]
+        },
+        "replay": {
+          "mean_delta": 0.0018452,
+          "ci95_conditional": [
+            0.0002676,
+            0.0032143
+          ]
+        },
+        "fisher": {
+          "mean_delta": 0.0027778,
+          "ci95_conditional": [
+            0.0007537,
+            0.004871
+          ]
+        },
+        "selective": {
+          "mean_delta": 0.0,
+          "ci95_conditional": [
+            0.0,
+            0.0
+          ]
+        },
+        "logistic": {
+          "mean_delta": -0.000506,
+          "ci95_conditional": [
+            -0.00385,
+            0.0023614
+          ]
+        }
+      }
+    },
+    "retention": {
+      "networks": 576,
+      "pairs": 11520,
+      "positive_links": 826,
+      "methods": {
+        "static": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 663,
+          "fp": 31,
+          "fn": 163,
+          "abstained": 10826,
+          "recall": 0.802663,
+          "fp_rate": 0.002899,
+          "utility": 0.1434549,
+          "exact_networks": 436,
+          "any_false_networks": 26,
+          "null_networks_falsely_accused": 7
+        },
+        "full": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 697,
+          "fp": 64,
+          "fn": 129,
+          "abstained": 10759,
+          "recall": 0.843826,
+          "fp_rate": 0.005985,
+          "utility": 0.1372309,
+          "exact_networks": 430,
+          "any_false_networks": 52,
+          "null_networks_falsely_accused": 30
+        },
+        "replay": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 687,
+          "fp": 37,
+          "fn": 139,
+          "abstained": 10796,
+          "recall": 0.831719,
+          "fp_rate": 0.00346,
+          "utility": 0.1437153,
+          "exact_networks": 443,
+          "any_false_networks": 32,
+          "null_networks_falsely_accused": 14
+        },
+        "fisher": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 697,
+          "fp": 65,
+          "fn": 129,
+          "abstained": 10758,
+          "recall": 0.843826,
+          "fp_rate": 0.006078,
+          "utility": 0.1369618,
+          "exact_networks": 430,
+          "any_false_networks": 52,
+          "null_networks_falsely_accused": 30
+        },
+        "selective": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 663,
+          "fp": 32,
+          "fn": 163,
+          "abstained": 10825,
+          "recall": 0.802663,
+          "fp_rate": 0.002992,
+          "utility": 0.1431858,
+          "exact_networks": 435,
+          "any_false_networks": 27,
+          "null_networks_falsely_accused": 8
+        },
+        "logistic": {
+          "n_pairs": 11520,
+          "true_links": 826,
+          "tp": 754,
+          "fp": 89,
+          "fn": 72,
+          "abstained": 10677,
+          "recall": 0.912833,
+          "fp_rate": 0.008322,
+          "utility": 0.1349566,
+          "exact_networks": 460,
+          "any_false_networks": 59,
+          "null_networks_falsely_accused": 18
+        }
+      },
+      "false_in_null_or_leak": {
+        "static": {
+          "no_copy": 1
+        },
+        "full": {
+          "no_copy": 3
+        },
+        "replay": {
+          "no_copy": 1
+        },
+        "fisher": {
+          "no_copy": 3
+        },
+        "selective": {
+          "no_copy": 1
+        },
+        "logistic": {
+          "no_copy": 4
+        }
+      }
+    }
+  },
+  "acceptance_gates": {
+    "full": {
+      "delta_shifted": 0.0026885,
+      "delta_retention": -0.006224,
+      "delta_retention_fp": 33,
+      "passed": false
+    },
+    "replay": {
+      "delta_shifted": 0.0018452,
+      "delta_retention": 0.0002604,
+      "delta_retention_fp": 6,
+      "passed": false
+    },
+    "fisher": {
+      "delta_shifted": 0.0027778,
+      "delta_retention": -0.0064931,
+      "delta_retention_fp": 34,
+      "passed": false
+    },
+    "selective": {
+      "delta_shifted": 0.0,
+      "delta_retention": -0.0002691,
+      "delta_retention_fp": 1,
+      "passed": false
+    }
+  },
+  "caveats": [
+    "Research E106 surrogate, NOT official Academy F1",
+    "Earlier synthetic world families reused with fresh RNG, not blind external simulation",
+    "Oracle direct copy edge feedback supervised",
+    "DEV threshold recalibration influences retention, fixed parent threshold can be scored per seed",
+    "No hosted CI or full repository tests"
+  ]
+}

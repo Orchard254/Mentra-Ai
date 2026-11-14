@@ -1,0 +1,7 @@
+VERIFIED_SHA256 579 ZIP_MEMBERS 580
+TARGETED_REGRESSION ........................................................................ [ 51%]
+....................................................................     [100%]
+140 passed in 7.58s
+RETRAIN_1301 TRAIN 1301 new_params 1793 dev 667 steps 350 thresholds [('e129_neural', 0.9628), ('logistic_control', 0.967), ('e128_original', 0.5), ('exact_binomial', 0.95), ('neural_plus_exact', 0.9628)]
+IDENTICAL_TRAINED_E129_BINARY c08897a111eca9e57de3dee5d03a9785616df5cc7c835424e5d9b1d2c4c1cf3b
+FROZEN_PARENT_CHECKPOINT_BYTES_VERIFIED 36

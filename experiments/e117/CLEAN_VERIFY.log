@@ -1,0 +1,7 @@
+Clean-extracted E117 archive verification, independent directory:
+sha256_entries 228; all matched
+pytest 12 passed in 27.31s
+Re-trained first 1301 candidate with 325 Adam updates from extracted ancestral checkpoints.
+Exact retrained candidate SHA256 fingerprint 2d01d074039756ef2d4c04bcb00740e47acde9a301e234b094874c25d9ee5437 (equals saved checkpoint).
+Original E109/E112/E116 prior weights unchanged.
+No hosted Actions/full-repo CI run; research surrogate not official Academy.

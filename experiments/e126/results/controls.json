@@ -1,0 +1,1423 @@
+{
+  "ablation": [
+    {
+      "ordinary": {
+        "exact": 231,
+        "pair": {
+          "n": 2500,
+          "tp": 720,
+          "fp": 45,
+          "fn": 0,
+          "tn": 1735,
+          "precision": 0.94118,
+          "recall": 1.0,
+          "f1": 0.9697,
+          "accuracy": 0.982
+        }
+      },
+      "shuffled_historic_verified_outcomes": {
+        "exact": 185,
+        "pair": {
+          "n": 2500,
+          "tp": 720,
+          "fp": 180,
+          "fn": 0,
+          "tn": 1600,
+          "precision": 0.8,
+          "recall": 1.0,
+          "f1": 0.88889,
+          "accuracy": 0.928
+        }
+      },
+      "remove_correlated_error_features": {
+        "exact": 25,
+        "pair": {
+          "n": 2500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 720,
+          "tn": 1780,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.712
+        }
+      },
+      "untrained_random": {
+        "exact": 17,
+        "pair": {
+          "n": 2500,
+          "tp": 720,
+          "fp": 1780,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.288,
+          "recall": 1.0,
+          "f1": 0.4472,
+          "accuracy": 0.288
+        }
+      },
+      "nonneural_label_free_likelihood": {
+        "exact": 227,
+        "pair": {
+          "n": 2500,
+          "tp": 720,
+          "fp": 56,
+          "fn": 0,
+          "tn": 1724,
+          "precision": 0.92784,
+          "recall": 1.0,
+          "f1": 0.96257,
+          "accuracy": 0.9776
+        }
+      },
+      "seed": 1301,
+      "n": 250,
+      "disclosure": "Post-hoc interventions, same synthetic family; dependence can be driven by shared shocks"
+    },
+    {
+      "ordinary": {
+        "exact": 233,
+        "pair": {
+          "n": 2500,
+          "tp": 763,
+          "fp": 31,
+          "fn": 6,
+          "tn": 1700,
+          "precision": 0.96096,
+          "recall": 0.9922,
+          "f1": 0.97633,
+          "accuracy": 0.9852
+        }
+      },
+      "shuffled_historic_verified_outcomes": {
+        "exact": 206,
+        "pair": {
+          "n": 2500,
+          "tp": 769,
+          "fp": 115,
+          "fn": 0,
+          "tn": 1616,
+          "precision": 0.86991,
+          "recall": 1.0,
+          "f1": 0.93043,
+          "accuracy": 0.954
+        }
+      },
+      "remove_correlated_error_features": {
+        "exact": 19,
+        "pair": {
+          "n": 2500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 769,
+          "tn": 1731,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.6924
+        }
+      },
+      "untrained_random": {
+        "exact": 29,
+        "pair": {
+          "n": 2500,
+          "tp": 769,
+          "fp": 1473,
+          "fn": 0,
+          "tn": 258,
+          "precision": 0.343,
+          "recall": 1.0,
+          "f1": 0.51079,
+          "accuracy": 0.4108
+        }
+      },
+      "nonneural_label_free_likelihood": {
+        "exact": 230,
+        "pair": {
+          "n": 2500,
+          "tp": 763,
+          "fp": 41,
+          "fn": 6,
+          "tn": 1690,
+          "precision": 0.949,
+          "recall": 0.9922,
+          "f1": 0.97012,
+          "accuracy": 0.9812
+        }
+      },
+      "seed": 1302,
+      "n": 250,
+      "disclosure": "Post-hoc interventions, same synthetic family; dependence can be driven by shared shocks"
+    },
+    {
+      "ordinary": {
+        "exact": 235,
+        "pair": {
+          "n": 2500,
+          "tp": 706,
+          "fp": 37,
+          "fn": 1,
+          "tn": 1756,
+          "precision": 0.9502,
+          "recall": 0.99859,
+          "f1": 0.97379,
+          "accuracy": 0.9848
+        }
+      },
+      "shuffled_historic_verified_outcomes": {
+        "exact": 192,
+        "pair": {
+          "n": 2500,
+          "tp": 707,
+          "fp": 185,
+          "fn": 0,
+          "tn": 1608,
+          "precision": 0.7926,
+          "recall": 1.0,
+          "f1": 0.8843,
+          "accuracy": 0.926
+        }
+      },
+      "remove_correlated_error_features": {
+        "exact": 14,
+        "pair": {
+          "n": 2500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 707,
+          "tn": 1793,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.7172
+        }
+      },
+      "untrained_random": {
+        "exact": 8,
+        "pair": {
+          "n": 2500,
+          "tp": 707,
+          "fp": 1793,
+          "fn": 0,
+          "tn": 0,
+          "precision": 0.2828,
+          "recall": 1.0,
+          "f1": 0.44091,
+          "accuracy": 0.2828
+        }
+      },
+      "nonneural_label_free_likelihood": {
+        "exact": 223,
+        "pair": {
+          "n": 2500,
+          "tp": 706,
+          "fp": 72,
+          "fn": 1,
+          "tn": 1721,
+          "precision": 0.90746,
+          "recall": 0.99859,
+          "f1": 0.95084,
+          "accuracy": 0.9708
+        }
+      },
+      "seed": 1303,
+      "n": 250,
+      "disclosure": "Post-hoc interventions, same synthetic family; dependence can be driven by shared shocks"
+    }
+  ],
+  "comparison": [
+    {
+      "seed": 1301,
+      "tests": {
+        "main": {
+          "unsupervised": {
+            "complete_groups": 279,
+            "decision": {
+              "n": 300,
+              "answered": 148,
+              "correct": 130,
+              "wrong": 18,
+              "abstained": 152,
+              "selective_accuracy": 0.87838,
+              "coverage": 0.49333,
+              "utility": 0.304,
+              "brier": 0.164157,
+              "ece": 0.06096,
+              "threshold": 0.75
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 236,
+            "decision": {
+              "n": 300,
+              "answered": 145,
+              "correct": 125,
+              "wrong": 20,
+              "abstained": 155,
+              "selective_accuracy": 0.86207,
+              "coverage": 0.48333,
+              "utility": 0.26833,
+              "brier": 0.171622,
+              "ece": 0.09187,
+              "threshold": 0.75
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 288,
+            "decision": {
+              "n": 300,
+              "answered": 149,
+              "correct": 131,
+              "wrong": 18,
+              "abstained": 151,
+              "selective_accuracy": 0.87919,
+              "coverage": 0.49667,
+              "utility": 0.307,
+              "brier": 0.162808,
+              "ece": 0.06443,
+              "threshold": 0.75
+            }
+          },
+          "naive": {
+            "complete_groups": 31,
+            "decision": {
+              "n": 300,
+              "answered": 187,
+              "correct": 151,
+              "wrong": 36,
+              "abstained": 113,
+              "selective_accuracy": 0.80749,
+              "coverage": 0.62333,
+              "utility": 0.181,
+              "brier": 0.180761,
+              "ece": 0.0938,
+              "threshold": 0.8
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 153,
+              "correct": 135,
+              "wrong": 18,
+              "abstained": 147,
+              "selective_accuracy": 0.88235,
+              "coverage": 0.51,
+              "utility": 0.319,
+              "brier": 0.159465,
+              "ece": 0.06585,
+              "threshold": 0.75
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 274,
+            "decision": {
+              "n": 300,
+              "answered": 150,
+              "correct": 132,
+              "wrong": 18,
+              "abstained": 150,
+              "selective_accuracy": 0.88,
+              "coverage": 0.5,
+              "utility": 0.31,
+              "brier": 0.164687,
+              "ece": 0.05944,
+              "threshold": 0.75
+            }
+          }
+        },
+        "short": {
+          "unsupervised": {
+            "complete_groups": 223,
+            "decision": {
+              "n": 300,
+              "answered": 164,
+              "correct": 137,
+              "wrong": 27,
+              "abstained": 136,
+              "selective_accuracy": 0.83537,
+              "coverage": 0.54667,
+              "utility": 0.232,
+              "brier": 0.186312,
+              "ece": 0.05969,
+              "threshold": 0.75
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 231,
+            "decision": {
+              "n": 300,
+              "answered": 174,
+              "correct": 144,
+              "wrong": 30,
+              "abstained": 126,
+              "selective_accuracy": 0.82759,
+              "coverage": 0.58,
+              "utility": 0.222,
+              "brier": 0.187774,
+              "ece": 0.07333,
+              "threshold": 0.75
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 228,
+            "decision": {
+              "n": 300,
+              "answered": 172,
+              "correct": 143,
+              "wrong": 29,
+              "abstained": 128,
+              "selective_accuracy": 0.8314,
+              "coverage": 0.57333,
+              "utility": 0.22933,
+              "brier": 0.189136,
+              "ece": 0.06828,
+              "threshold": 0.75
+            }
+          },
+          "naive": {
+            "complete_groups": 19,
+            "decision": {
+              "n": 300,
+              "answered": 213,
+              "correct": 162,
+              "wrong": 51,
+              "abstained": 87,
+              "selective_accuracy": 0.76056,
+              "coverage": 0.71,
+              "utility": 0.059,
+              "brier": 0.212299,
+              "ece": 0.14874,
+              "threshold": 0.8
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 171,
+              "correct": 143,
+              "wrong": 28,
+              "abstained": 129,
+              "selective_accuracy": 0.83626,
+              "coverage": 0.57,
+              "utility": 0.23967,
+              "brier": 0.180946,
+              "ece": 0.0737,
+              "threshold": 0.75
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 197,
+            "decision": {
+              "n": 300,
+              "answered": 161,
+              "correct": 134,
+              "wrong": 27,
+              "abstained": 139,
+              "selective_accuracy": 0.8323,
+              "coverage": 0.53667,
+              "utility": 0.223,
+              "brier": 0.186727,
+              "ece": 0.0536,
+              "threshold": 0.75
+            }
+          }
+        },
+        "weak": {
+          "unsupervised": {
+            "complete_groups": 182,
+            "decision": {
+              "n": 300,
+              "answered": 147,
+              "correct": 127,
+              "wrong": 20,
+              "abstained": 153,
+              "selective_accuracy": 0.86395,
+              "coverage": 0.49,
+              "utility": 0.27433,
+              "brier": 0.173727,
+              "ece": 0.06652,
+              "threshold": 0.75
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 201,
+            "decision": {
+              "n": 300,
+              "answered": 130,
+              "correct": 112,
+              "wrong": 18,
+              "abstained": 170,
+              "selective_accuracy": 0.86154,
+              "coverage": 0.43333,
+              "utility": 0.25,
+              "brier": 0.174816,
+              "ece": 0.05593,
+              "threshold": 0.75
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 173,
+            "decision": {
+              "n": 300,
+              "answered": 151,
+              "correct": 131,
+              "wrong": 20,
+              "abstained": 149,
+              "selective_accuracy": 0.86755,
+              "coverage": 0.50333,
+              "utility": 0.28633,
+              "brier": 0.169452,
+              "ece": 0.04888,
+              "threshold": 0.75
+            }
+          },
+          "naive": {
+            "complete_groups": 20,
+            "decision": {
+              "n": 300,
+              "answered": 162,
+              "correct": 141,
+              "wrong": 21,
+              "abstained": 138,
+              "selective_accuracy": 0.87037,
+              "coverage": 0.54,
+              "utility": 0.306,
+              "brier": 0.169136,
+              "ece": 0.06987,
+              "threshold": 0.8
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 149,
+              "correct": 129,
+              "wrong": 20,
+              "abstained": 151,
+              "selective_accuracy": 0.86577,
+              "coverage": 0.49667,
+              "utility": 0.28033,
+              "brier": 0.171014,
+              "ece": 0.05539,
+              "threshold": 0.75
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 198,
+            "decision": {
+              "n": 300,
+              "answered": 144,
+              "correct": 125,
+              "wrong": 19,
+              "abstained": 156,
+              "selective_accuracy": 0.86806,
+              "coverage": 0.48,
+              "utility": 0.27867,
+              "brier": 0.172789,
+              "ece": 0.06052,
+              "threshold": 0.75
+            }
+          }
+        },
+        "confounded": {
+          "unsupervised": {
+            "complete_groups": 168,
+            "decision": {
+              "n": 300,
+              "answered": 41,
+              "correct": 29,
+              "wrong": 12,
+              "abstained": 259,
+              "selective_accuracy": 0.70732,
+              "coverage": 0.13667,
+              "utility": 0.063,
+              "brier": 0.232473,
+              "ece": 0.0841,
+              "threshold": 0.75
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 76,
+            "decision": {
+              "n": 300,
+              "answered": 25,
+              "correct": 19,
+              "wrong": 6,
+              "abstained": 275,
+              "selective_accuracy": 0.76,
+              "coverage": 0.08333,
+              "utility": 0.095,
+              "brier": 0.239997,
+              "ece": 0.10197,
+              "threshold": 0.75
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 181,
+            "decision": {
+              "n": 300,
+              "answered": 43,
+              "correct": 31,
+              "wrong": 12,
+              "abstained": 257,
+              "selective_accuracy": 0.72093,
+              "coverage": 0.14333,
+              "utility": 0.069,
+              "brier": 0.231381,
+              "ece": 0.08937,
+              "threshold": 0.75
+            }
+          },
+          "naive": {
+            "complete_groups": 32,
+            "decision": {
+              "n": 300,
+              "answered": 100,
+              "correct": 73,
+              "wrong": 27,
+              "abstained": 200,
+              "selective_accuracy": 0.73,
+              "coverage": 0.33333,
+              "utility": 0.04,
+              "brier": 0.244449,
+              "ece": 0.13441,
+              "threshold": 0.8
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 61,
+              "correct": 46,
+              "wrong": 15,
+              "abstained": 239,
+              "selective_accuracy": 0.7541,
+              "coverage": 0.20333,
+              "utility": 0.083,
+              "brier": 0.232022,
+              "ece": 0.08007,
+              "threshold": 0.75
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 138,
+            "decision": {
+              "n": 300,
+              "answered": 36,
+              "correct": 27,
+              "wrong": 9,
+              "abstained": 264,
+              "selective_accuracy": 0.75,
+              "coverage": 0.12,
+              "utility": 0.088,
+              "brier": 0.233121,
+              "ece": 0.08353,
+              "threshold": 0.75
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 1302,
+      "tests": {
+        "main": {
+          "unsupervised": {
+            "complete_groups": 279,
+            "decision": {
+              "n": 300,
+              "answered": 100,
+              "correct": 86,
+              "wrong": 14,
+              "abstained": 200,
+              "selective_accuracy": 0.86,
+              "coverage": 0.33333,
+              "utility": 0.21333,
+              "brier": 0.173435,
+              "ece": 0.08885,
+              "threshold": 0.85
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 246,
+            "decision": {
+              "n": 300,
+              "answered": 93,
+              "correct": 82,
+              "wrong": 11,
+              "abstained": 207,
+              "selective_accuracy": 0.88172,
+              "coverage": 0.31,
+              "utility": 0.23233,
+              "brier": 0.173642,
+              "ece": 0.06936,
+              "threshold": 0.85
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 281,
+            "decision": {
+              "n": 300,
+              "answered": 101,
+              "correct": 87,
+              "wrong": 14,
+              "abstained": 199,
+              "selective_accuracy": 0.86139,
+              "coverage": 0.33667,
+              "utility": 0.21633,
+              "brier": 0.172517,
+              "ece": 0.09102,
+              "threshold": 0.85
+            }
+          },
+          "naive": {
+            "complete_groups": 24,
+            "decision": {
+              "n": 300,
+              "answered": 142,
+              "correct": 121,
+              "wrong": 21,
+              "abstained": 158,
+              "selective_accuracy": 0.85211,
+              "coverage": 0.47333,
+              "utility": 0.246,
+              "brier": 0.179657,
+              "ece": 0.0932,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 105,
+              "correct": 91,
+              "wrong": 14,
+              "abstained": 195,
+              "selective_accuracy": 0.86667,
+              "coverage": 0.35,
+              "utility": 0.22833,
+              "brier": 0.170544,
+              "ece": 0.08709,
+              "threshold": 0.85
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 275,
+            "decision": {
+              "n": 300,
+              "answered": 102,
+              "correct": 88,
+              "wrong": 14,
+              "abstained": 198,
+              "selective_accuracy": 0.86275,
+              "coverage": 0.34,
+              "utility": 0.21933,
+              "brier": 0.173044,
+              "ece": 0.08992,
+              "threshold": 0.85
+            }
+          }
+        },
+        "short": {
+          "unsupervised": {
+            "complete_groups": 241,
+            "decision": {
+              "n": 300,
+              "answered": 107,
+              "correct": 94,
+              "wrong": 13,
+              "abstained": 193,
+              "selective_accuracy": 0.8785,
+              "coverage": 0.35667,
+              "utility": 0.24767,
+              "brier": 0.181017,
+              "ece": 0.05945,
+              "threshold": 0.85
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 241,
+            "decision": {
+              "n": 300,
+              "answered": 114,
+              "correct": 99,
+              "wrong": 15,
+              "abstained": 186,
+              "selective_accuracy": 0.86842,
+              "coverage": 0.38,
+              "utility": 0.242,
+              "brier": 0.181578,
+              "ece": 0.07208,
+              "threshold": 0.85
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 236,
+            "decision": {
+              "n": 300,
+              "answered": 108,
+              "correct": 96,
+              "wrong": 12,
+              "abstained": 192,
+              "selective_accuracy": 0.88889,
+              "coverage": 0.36,
+              "utility": 0.264,
+              "brier": 0.178388,
+              "ece": 0.05323,
+              "threshold": 0.85
+            }
+          },
+          "naive": {
+            "complete_groups": 25,
+            "decision": {
+              "n": 300,
+              "answered": 137,
+              "correct": 114,
+              "wrong": 23,
+              "abstained": 163,
+              "selective_accuracy": 0.83212,
+              "coverage": 0.45667,
+              "utility": 0.20433,
+              "brier": 0.196596,
+              "ece": 0.12246,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 112,
+              "correct": 98,
+              "wrong": 14,
+              "abstained": 188,
+              "selective_accuracy": 0.875,
+              "coverage": 0.37333,
+              "utility": 0.24933,
+              "brier": 0.179344,
+              "ece": 0.0545,
+              "threshold": 0.85
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 217,
+            "decision": {
+              "n": 300,
+              "answered": 94,
+              "correct": 84,
+              "wrong": 10,
+              "abstained": 206,
+              "selective_accuracy": 0.89362,
+              "coverage": 0.31333,
+              "utility": 0.24867,
+              "brier": 0.176816,
+              "ece": 0.03823,
+              "threshold": 0.85
+            }
+          }
+        },
+        "weak": {
+          "unsupervised": {
+            "complete_groups": 170,
+            "decision": {
+              "n": 300,
+              "answered": 101,
+              "correct": 89,
+              "wrong": 12,
+              "abstained": 199,
+              "selective_accuracy": 0.88119,
+              "coverage": 0.33667,
+              "utility": 0.243,
+              "brier": 0.169978,
+              "ece": 0.07861,
+              "threshold": 0.85
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 209,
+            "decision": {
+              "n": 300,
+              "answered": 76,
+              "correct": 69,
+              "wrong": 7,
+              "abstained": 224,
+              "selective_accuracy": 0.90789,
+              "coverage": 0.25333,
+              "utility": 0.23467,
+              "brier": 0.169738,
+              "ece": 0.07038,
+              "threshold": 0.85
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 197,
+            "decision": {
+              "n": 300,
+              "answered": 98,
+              "correct": 88,
+              "wrong": 10,
+              "abstained": 202,
+              "selective_accuracy": 0.89796,
+              "coverage": 0.32667,
+              "utility": 0.26067,
+              "brier": 0.168981,
+              "ece": 0.07806,
+              "threshold": 0.85
+            }
+          },
+          "naive": {
+            "complete_groups": 26,
+            "decision": {
+              "n": 300,
+              "answered": 115,
+              "correct": 98,
+              "wrong": 17,
+              "abstained": 185,
+              "selective_accuracy": 0.85217,
+              "coverage": 0.38333,
+              "utility": 0.21833,
+              "brier": 0.163462,
+              "ece": 0.10132,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 84,
+              "correct": 76,
+              "wrong": 8,
+              "abstained": 216,
+              "selective_accuracy": 0.90476,
+              "coverage": 0.28,
+              "utility": 0.24533,
+              "brier": 0.16109,
+              "ece": 0.0626,
+              "threshold": 0.85
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 208,
+            "decision": {
+              "n": 300,
+              "answered": 89,
+              "correct": 80,
+              "wrong": 9,
+              "abstained": 211,
+              "selective_accuracy": 0.89888,
+              "coverage": 0.29667,
+              "utility": 0.247,
+              "brier": 0.168821,
+              "ece": 0.07405,
+              "threshold": 0.85
+            }
+          }
+        },
+        "confounded": {
+          "unsupervised": {
+            "complete_groups": 167,
+            "decision": {
+              "n": 300,
+              "answered": 23,
+              "correct": 21,
+              "wrong": 2,
+              "abstained": 277,
+              "selective_accuracy": 0.91304,
+              "coverage": 0.07667,
+              "utility": 0.14233,
+              "brier": 0.230997,
+              "ece": 0.09689,
+              "threshold": 0.85
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 78,
+            "decision": {
+              "n": 300,
+              "answered": 9,
+              "correct": 9,
+              "wrong": 0,
+              "abstained": 291,
+              "selective_accuracy": 1.0,
+              "coverage": 0.03,
+              "utility": 0.127,
+              "brier": 0.23398,
+              "ece": 0.06264,
+              "threshold": 0.85
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 140,
+            "decision": {
+              "n": 300,
+              "answered": 19,
+              "correct": 17,
+              "wrong": 2,
+              "abstained": 281,
+              "selective_accuracy": 0.89474,
+              "coverage": 0.06333,
+              "utility": 0.13033,
+              "brier": 0.231371,
+              "ece": 0.08499,
+              "threshold": 0.85
+            }
+          },
+          "naive": {
+            "complete_groups": 28,
+            "decision": {
+              "n": 300,
+              "answered": 73,
+              "correct": 53,
+              "wrong": 20,
+              "abstained": 227,
+              "selective_accuracy": 0.72603,
+              "coverage": 0.24333,
+              "utility": 0.05233,
+              "brier": 0.261124,
+              "ece": 0.17039,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 46,
+              "correct": 36,
+              "wrong": 10,
+              "abstained": 254,
+              "selective_accuracy": 0.78261,
+              "coverage": 0.15333,
+              "utility": 0.10467,
+              "brier": 0.237554,
+              "ece": 0.09863,
+              "threshold": 0.85
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 121,
+            "decision": {
+              "n": 300,
+              "answered": 16,
+              "correct": 15,
+              "wrong": 1,
+              "abstained": 284,
+              "selective_accuracy": 0.9375,
+              "coverage": 0.05333,
+              "utility": 0.13467,
+              "brier": 0.230953,
+              "ece": 0.08409,
+              "threshold": 0.85
+            }
+          }
+        }
+      }
+    },
+    {
+      "seed": 1303,
+      "tests": {
+        "main": {
+          "unsupervised": {
+            "complete_groups": 283,
+            "decision": {
+              "n": 300,
+              "answered": 192,
+              "correct": 170,
+              "wrong": 22,
+              "abstained": 108,
+              "selective_accuracy": 0.88542,
+              "coverage": 0.64,
+              "utility": 0.38267,
+              "brier": 0.151427,
+              "ece": 0.05725,
+              "threshold": 0.7
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 230,
+            "decision": {
+              "n": 300,
+              "answered": 187,
+              "correct": 166,
+              "wrong": 21,
+              "abstained": 113,
+              "selective_accuracy": 0.8877,
+              "coverage": 0.62333,
+              "utility": 0.381,
+              "brier": 0.154425,
+              "ece": 0.06143,
+              "threshold": 0.7
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 287,
+            "decision": {
+              "n": 300,
+              "answered": 193,
+              "correct": 171,
+              "wrong": 22,
+              "abstained": 107,
+              "selective_accuracy": 0.88601,
+              "coverage": 0.64333,
+              "utility": 0.38567,
+              "brier": 0.150271,
+              "ece": 0.05568,
+              "threshold": 0.7
+            }
+          },
+          "naive": {
+            "complete_groups": 18,
+            "decision": {
+              "n": 300,
+              "answered": 144,
+              "correct": 131,
+              "wrong": 13,
+              "abstained": 156,
+              "selective_accuracy": 0.90972,
+              "coverage": 0.48,
+              "utility": 0.35867,
+              "brier": 0.158394,
+              "ece": 0.08156,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 194,
+              "correct": 173,
+              "wrong": 21,
+              "abstained": 106,
+              "selective_accuracy": 0.89175,
+              "coverage": 0.64667,
+              "utility": 0.402,
+              "brier": 0.14736,
+              "ece": 0.05923,
+              "threshold": 0.7
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 270,
+            "decision": {
+              "n": 300,
+              "answered": 189,
+              "correct": 167,
+              "wrong": 22,
+              "abstained": 111,
+              "selective_accuracy": 0.8836,
+              "coverage": 0.63,
+              "utility": 0.37367,
+              "brier": 0.153133,
+              "ece": 0.06063,
+              "threshold": 0.7
+            }
+          }
+        },
+        "short": {
+          "unsupervised": {
+            "complete_groups": 205,
+            "decision": {
+              "n": 300,
+              "answered": 208,
+              "correct": 177,
+              "wrong": 31,
+              "abstained": 92,
+              "selective_accuracy": 0.85096,
+              "coverage": 0.69333,
+              "utility": 0.31067,
+              "brier": 0.162266,
+              "ece": 0.06635,
+              "threshold": 0.7
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 213,
+            "decision": {
+              "n": 300,
+              "answered": 216,
+              "correct": 182,
+              "wrong": 34,
+              "abstained": 84,
+              "selective_accuracy": 0.84259,
+              "coverage": 0.72,
+              "utility": 0.29467,
+              "brier": 0.160043,
+              "ece": 0.06694,
+              "threshold": 0.7
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 209,
+            "decision": {
+              "n": 300,
+              "answered": 211,
+              "correct": 179,
+              "wrong": 32,
+              "abstained": 89,
+              "selective_accuracy": 0.84834,
+              "coverage": 0.70333,
+              "utility": 0.30633,
+              "brier": 0.161504,
+              "ece": 0.06694,
+              "threshold": 0.7
+            }
+          },
+          "naive": {
+            "complete_groups": 35,
+            "decision": {
+              "n": 300,
+              "answered": 152,
+              "correct": 130,
+              "wrong": 22,
+              "abstained": 148,
+              "selective_accuracy": 0.85526,
+              "coverage": 0.50667,
+              "utility": 0.26267,
+              "brier": 0.173758,
+              "ece": 0.11463,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 216,
+              "correct": 188,
+              "wrong": 28,
+              "abstained": 84,
+              "selective_accuracy": 0.87037,
+              "coverage": 0.72,
+              "utility": 0.37467,
+              "brier": 0.15006,
+              "ece": 0.069,
+              "threshold": 0.7
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 193,
+            "decision": {
+              "n": 300,
+              "answered": 207,
+              "correct": 175,
+              "wrong": 32,
+              "abstained": 93,
+              "selective_accuracy": 0.84541,
+              "coverage": 0.69,
+              "utility": 0.29433,
+              "brier": 0.165579,
+              "ece": 0.07208,
+              "threshold": 0.7
+            }
+          }
+        },
+        "weak": {
+          "unsupervised": {
+            "complete_groups": 181,
+            "decision": {
+              "n": 300,
+              "answered": 204,
+              "correct": 161,
+              "wrong": 43,
+              "abstained": 96,
+              "selective_accuracy": 0.78922,
+              "coverage": 0.68,
+              "utility": 0.13867,
+              "brier": 0.190406,
+              "ece": 0.10218,
+              "threshold": 0.7
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 217,
+            "decision": {
+              "n": 300,
+              "answered": 202,
+              "correct": 157,
+              "wrong": 45,
+              "abstained": 98,
+              "selective_accuracy": 0.77723,
+              "coverage": 0.67333,
+              "utility": 0.106,
+              "brier": 0.188455,
+              "ece": 0.09347,
+              "threshold": 0.7
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 191,
+            "decision": {
+              "n": 300,
+              "answered": 204,
+              "correct": 162,
+              "wrong": 42,
+              "abstained": 96,
+              "selective_accuracy": 0.79412,
+              "coverage": 0.68,
+              "utility": 0.152,
+              "brier": 0.188915,
+              "ece": 0.1042,
+              "threshold": 0.7
+            }
+          },
+          "naive": {
+            "complete_groups": 30,
+            "decision": {
+              "n": 300,
+              "answered": 121,
+              "correct": 102,
+              "wrong": 19,
+              "abstained": 179,
+              "selective_accuracy": 0.84298,
+              "coverage": 0.40333,
+              "utility": 0.20967,
+              "brier": 0.195887,
+              "ece": 0.11434,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 199,
+              "correct": 157,
+              "wrong": 42,
+              "abstained": 101,
+              "selective_accuracy": 0.78894,
+              "coverage": 0.66333,
+              "utility": 0.137,
+              "brier": 0.189947,
+              "ece": 0.10829,
+              "threshold": 0.7
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 205,
+            "decision": {
+              "n": 300,
+              "answered": 206,
+              "correct": 162,
+              "wrong": 44,
+              "abstained": 94,
+              "selective_accuracy": 0.78641,
+              "coverage": 0.68667,
+              "utility": 0.13133,
+              "brier": 0.188381,
+              "ece": 0.09531,
+              "threshold": 0.7
+            }
+          }
+        },
+        "confounded": {
+          "unsupervised": {
+            "complete_groups": 147,
+            "decision": {
+              "n": 300,
+              "answered": 81,
+              "correct": 62,
+              "wrong": 19,
+              "abstained": 219,
+              "selective_accuracy": 0.76543,
+              "coverage": 0.27,
+              "utility": 0.08967,
+              "brier": 0.22321,
+              "ece": 0.06184,
+              "threshold": 0.7
+            }
+          },
+          "label_free_residual": {
+            "complete_groups": 72,
+            "decision": {
+              "n": 300,
+              "answered": 55,
+              "correct": 42,
+              "wrong": 13,
+              "abstained": 245,
+              "selective_accuracy": 0.76364,
+              "coverage": 0.18333,
+              "utility": 0.09167,
+              "brier": 0.229881,
+              "ece": 0.03763,
+              "threshold": 0.7
+            }
+          },
+          "e125_supervised": {
+            "complete_groups": 140,
+            "decision": {
+              "n": 300,
+              "answered": 79,
+              "correct": 61,
+              "wrong": 18,
+              "abstained": 221,
+              "selective_accuracy": 0.77215,
+              "coverage": 0.26333,
+              "utility": 0.097,
+              "brier": 0.222859,
+              "ece": 0.05934,
+              "threshold": 0.7
+            }
+          },
+          "naive": {
+            "complete_groups": 27,
+            "decision": {
+              "n": 300,
+              "answered": 52,
+              "correct": 40,
+              "wrong": 12,
+              "abstained": 248,
+              "selective_accuracy": 0.76923,
+              "coverage": 0.17333,
+              "utility": 0.096,
+              "brier": 0.234194,
+              "ece": 0.10805,
+              "threshold": 0.9
+            }
+          },
+          "gold_oracle": {
+            "complete_groups": 300,
+            "decision": {
+              "n": 300,
+              "answered": 119,
+              "correct": 87,
+              "wrong": 32,
+              "abstained": 181,
+              "selective_accuracy": 0.73109,
+              "coverage": 0.39667,
+              "utility": 0.03033,
+              "brier": 0.223161,
+              "ece": 0.08693,
+              "threshold": 0.7
+            }
+          },
+          "nonneural_label_free_likelihood": {
+            "complete_groups": 119,
+            "decision": {
+              "n": 300,
+              "answered": 78,
+              "correct": 59,
+              "wrong": 19,
+              "abstained": 222,
+              "selective_accuracy": 0.75641,
+              "coverage": 0.26,
+              "utility": 0.08067,
+              "brier": 0.222177,
+              "ece": 0.05282,
+              "threshold": 0.7
+            }
+          }
+        }
+      }
+    }
+  ],
+  "disclaimer": "Tests and fixed likelihood control were chosen post-hoc after training E126, not preregistered."
+}

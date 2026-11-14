@@ -1,0 +1,26 @@
+# E136: Does a second comparison phase turn observations into reusable relationships?
+
+## Fixed before training — 2026-11-14
+
+**Question.** After a learner individually encodes observations, does revisiting those observations to model **which facts recur together** improve transfer to new entities, without direct category labels for those entities? This tests the user's proposed second learning phase, not full language understanding.
+
+**Synthetic observations.** Each of 12 independent generated worlds contains 4 categories, each with 8 unfamiliar entity names, 6 category-linked relation/object features, 8 cross-category and 12 incidental features. Every entity receives four category features, two shared/confounding features and one incidental feature (seven observed facts); a hard-ambiguity subgroup receives only two category features plus four distractors. Each feature is rendered as a grammatical sentence in varied templates. Names are invented; 'category' is given for exactly two anchors per class and withheld for six other entities per class. The class label is never used to train embeddings. Multiple sentence templates may describe each relation; **for this first isolated mechanism, an explicitly programmed canonicalizer extracts `(entity, relation, object)` from the original generated observation metadata**, not a neural language parser. This is an important scope limit: the experiment tests relational consolidation, NOT discovering word meaning or parsing new grammar. Evaluation categories come from hidden synthetic world generation, not human truth.
+
+**Core comparison.** All branches begin from identical trained 'observation-only' feature identity vectors: learn to recognize each observed fact feature individually using a cross-entropy feature-reconstruction head. Then separately:
+
+1. `observation_only`: no second training phase.
+2. `extra_observation_training`: same number of additional optimizer steps, but only more single-feature reconstruction (tests whether extra exposure alone helps).
+3. `cross_observation_consolidation`: a neural feature-embedding learner receives **self-supervised positive pairs** of distinct features recorded for the same entity, and negative pairs that never co-occurred on any entity. It adjusts feature representations to predict recurring co-observation, with NO category labels and NO heldout category targets.
+4. `shuffled_pair_control`: same co-observation training budget but randomly permuted positive feature-pairs, removing true entity-level co-occurrence structure; negative pairs as in #3.
+5. `jaccard_retrieval`: non-neural direct overlap with the two known anchors per category, no training.
+6. `weighted_overlap`: non-neural inverse-frequency-weighted overlap (stronger statistical comparator).
+
+**Probe.** For each withheld entity, average its learned feature embeddings and classify by cosine similarity to the mean feature-vector of the two labeled anchors per category. Category identities are not accessible to the neural training objective and are used only to label anchor prototypes at evaluation. Evaluate 24 withheld entities/world, 12 independent worlds x 3 optimization seeds = 864 class decisions/arm; also split standard/hard subgroup and report per-world and per-seed. All models see the same observations and facts. Do not use evaluation results to tune architecture/thresholds.
+
+**Planned architecture & fixed budgets.** Feature embeddings 24-dimensional, tied identity head linear from 24 to vocabulary size. The identity stage trains 120 minibatches at size 96 and Adam learning rate 0.01. All intervention stages use 180 minibatches of size 128 and learning rate 0.006, with 50% positive and 50% negative pairs for the pair arms and matched stochastic schedules. Pair score is scaled feature-vector dot product, optimized with sigmoid binary cross entropy. All embeddings are normalized to unit length in the pair loss and during inference. No permanent changes to E132–E135 or official Academy.
+
+**Primary measure.** Mean hidden-class classification accuracy and difference consolidated vs additional observation, across 36 paired world/seed repeats. Report per-sample behavior, qualitative failures, the baseline comparators, and retention of feature reconstruction after consolidation. If consolidation improves transfer but harms identity stability or loses to overlap, say so. The test is a research pilot, not a claim of genuine understanding.
+
+**Acceptance gate** (do not change after results): consolidation improves category inference vs BOTH observation-only and equal-budget extra observation by >= 5 absolute percentage points, across the pooled 864 trials; improves over shuffled-pair training by >= 5 points; decreases feature-recognition accuracy by < 5 points; does not underperform Jaccard by more than 5 points. Require at least two independent seed averages to improve over extra observation. Any failure = not qualified. Bootstrap paired worlds as exploratory uncertainty, no claims of independent entity-level p-values.
+
+**Integrity**: save per-seed/world raw predictions and exact observation facts, baseline evidence, source, tests, weights and SHA256s. Run focused tests and re-run one deterministic world/seed checkpoint for reproducibility. GitHub PR draft only; leave main unchanged.

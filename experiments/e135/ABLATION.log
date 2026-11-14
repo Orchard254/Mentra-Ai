@@ -1,0 +1,7 @@
+<PARSED TEXT FOR SHEET: 1 / 1 TABS
+TAB NAME: ABLATION.log>index,41 known {'count': 162, 'gold_top_rate': 1.0, 'full_accept_rate': 1.0, 'removed_support_flip_rate': 0.9815, 'removed_irrelevant_flip_rate': 0.0}
+0,41 unseen {'count': 162, 'gold_top_rate': 0.8642, 'full_accept_rate': 0.0988, 'removed_support_flip_rate': 0.0741, 'removed_irrelevant_flip_rate': 0.0}
+1,42 known {'count': 162, 'gold_top_rate': 1.0, 'full_accept_rate': 1.0, 'removed_support_flip_rate': 0.9383, 'removed_irrelevant_flip_rate': 0.0}
+2,42 unseen {'count': 162, 'gold_top_rate': 0.821, 'full_accept_rate': 0.4568, 'removed_support_flip_rate': 0.4136, 'removed_irrelevant_flip_rate': 0.0062}
+3,43 known {'count': 162, 'gold_top_rate': 1.0, 'full_accept_rate': 1.0, 'removed_support_flip_rate': 0.963, 'removed_irrelevant_flip_rate': 0.0}
+4,43 unseen {'count': 162, 'gold_top_rate': 0.8765, 'full_accept_rate': 0.0494, 'removed_support_flip_rate': 0.0, 'removed_irrelevant_flip_rate': 0.0}

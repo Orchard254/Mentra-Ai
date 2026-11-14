@@ -1,0 +1,101 @@
+{
+  "title": "E132 corrected-language results",
+  "qualified": false,
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "training": {
+    "sentences": 585,
+    "unique_sentences": 531,
+    "registered_words": 63,
+    "alphabet_fixed": "abcdefghijklmnopqrstuvwxyz",
+    "word_boundaries_supplied": true,
+    "real_dynamic_neuron_growth": false
+  },
+  "tests": {
+    "fact": {
+      "total": 648,
+      "per_seed": 216,
+      "neural": {
+        "correct": 90,
+        "fraction": 0.138889
+      },
+      "ngram": {
+        "correct": 312,
+        "fraction": 0.481481
+      },
+      "retrieval": {
+        "correct": 543,
+        "fraction": 0.837963
+      },
+      "fused": {
+        "correct": 99,
+        "fraction": 0.152778
+      },
+      "learned_memory": {
+        "correct": 71,
+        "fraction": 0.109568
+      },
+      "fusion": {
+        "correct": 88,
+        "fraction": 0.135802
+      }
+    },
+    "category": {
+      "total": 27,
+      "per_seed": 9,
+      "neural": {
+        "correct": 9,
+        "fraction": 0.333333
+      },
+      "ngram": {
+        "correct": 9,
+        "fraction": 0.333333
+      },
+      "retrieval": {
+        "correct": 15,
+        "fraction": 0.555556
+      },
+      "fused": {
+        "correct": 10,
+        "fraction": 0.37037
+      },
+      "learned_memory": {
+        "correct": 11,
+        "fraction": 0.407407
+      },
+      "fusion": {
+        "correct": 9,
+        "fraction": 0.333333
+      }
+    },
+    "training_seen_masks": {
+      "1301": {
+        "correct": 225,
+        "total": 300
+      },
+      "1302": {
+        "correct": 231,
+        "total": 300
+      },
+      "1303": {
+        "correct": 251,
+        "total": 300
+      }
+    },
+    "programmed_property_overlap": {
+      "correct": 3,
+      "total": 3,
+      "note": "fixed rule and candidate entity list, exemplar labels parsed from observed text"
+    },
+    "all_neural_category_predictions_provisional": true
+  },
+  "checkpoints": {
+    "seed_1301_neural.pt": "9a2553326bb363e5fe559b8370ce95b6859a5cfaf18bb5e3b598bb625fdb207c",
+    "seed_1302_neural.pt": "d2ba0f3e9e61db1619d3d40eefb8cba2129a5a5c3324bec86a6b554fc0fb8560",
+    "seed_1303_neural.pt": "fbcc597df6af1ade77c3c28cdd38d431f9c8b3e28c4228b3647a48c452cdc5fd"
+  },
+  "official_mentra_student_modified": false
+}

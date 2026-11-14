@@ -1,0 +1,2630 @@
+{
+  "experiment": "E138",
+  "train_events": 540,
+  "train_sentences": 1620,
+  "test_events": 144,
+  "n_distinct_test_strings": 264,
+  "models": {
+    "tfidf_uni": {
+      "novel": {
+        "correct": 366,
+        "total": 3000,
+        "accuracy": 0.122,
+        "failures": [
+          {
+            "query": "enta protects entb",
+            "prediction": "enta avoids entb",
+            "correct_option": "entb is protected by enta",
+            "scores": [
+              0.097,
+              0.083,
+              0.1,
+              0.1,
+              0.065,
+              0.083
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta admires entb",
+            "prediction": "entb follows enta",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              0.097,
+              0.098,
+              0.099,
+              0.098,
+              0.064,
+              0.082
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "enta is guarded by entb",
+            "prediction": "enta is admired by entb",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.393,
+              0.087,
+              0.087,
+              0.402,
+              0.085,
+              0.056
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb receives support from enta",
+            "prediction": "enta earns admiration from entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.248,
+              0.038,
+              0.068,
+              0.066,
+              0.054,
+              0.054
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta looks up to entb",
+            "prediction": "entb helps enta",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              0.065,
+              0.066,
+              0.065,
+              0.054,
+              0.043,
+              0.054
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb earns admiration from enta",
+            "prediction": "enta leads entb",
+            "correct_option": "enta admires entb",
+            "scores": [
+              0.053,
+              0.055,
+              0.064,
+              0.056,
+              0.068,
+              0.055
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb is the property of enta",
+            "prediction": "entb is admired by enta",
+            "correct_option": "enta possesses entb",
+            "scores": [
+              0.153,
+              0.157,
+              0.153,
+              0.06,
+              0.044,
+              0.059
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb is guarded by enta",
+            "prediction": "entb is helped by enta",
+            "correct_option": "enta protects entb",
+            "scores": [
+              0.085,
+              0.398,
+              0.088,
+              0.069,
+              0.056,
+              0.083
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb helps enta",
+            "prediction": "enta possesses entb",
+            "correct_option": "enta is helped by entb",
+            "scores": [
+              0.099,
+              0.075,
+              0.084,
+              0.086,
+              0.074,
+              0.102
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta assists entb",
+            "prediction": "enta admires entb",
+            "correct_option": "entb is helped by enta",
+            "scores": [
+              0.067,
+              0.075,
+              0.099,
+              0.086,
+              0.082,
+              0.087
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb is admired by enta",
+            "prediction": "entb is avoided by enta",
+            "correct_option": "enta looks up to entb",
+            "scores": [
+              0.393,
+              0.056,
+              0.086,
+              0.069,
+              0.063,
+              0.394
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "enta receives support from entb",
+            "prediction": "enta earns admiration from entb",
+            "correct_option": "entb helps enta",
+            "scores": [
+              0.038,
+              0.066,
+              0.248,
+              0.066,
+              0.066,
+              0.054
+            ],
+            "relation": "help"
+          }
+        ]
+      },
+      "wrapper": {
+        "correct": 359,
+        "total": 1200,
+        "accuracy": 0.29917,
+        "failures": [
+          {
+            "query": "the record states that enta is protected by entb",
+            "prediction": "entb is admired by enta",
+            "correct_option": "one witness noted that entb keeps enta safe",
+            "scores": [
+              0.049,
+              0.311,
+              0.308,
+              0.068,
+              0.043,
+              0.066
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "enta assists entb",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              0.056,
+              0.037,
+              0.057,
+              0.057,
+              0.057,
+              0.037
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "one witness noted that entb avoids enta",
+            "prediction": "entb assists enta",
+            "correct_option": "one witness noted that enta is kept at a distance by entb",
+            "scores": [
+              0.102,
+              0.075,
+              0.102,
+              0.084,
+              0.098,
+              0.051
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "enta is the property of entb",
+            "correct_option": "apparently, entb is admired by enta",
+            "scores": [
+              0.047,
+              0.314,
+              0.048,
+              0.041,
+              0.046,
+              0.037
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "the record states that entb leads enta",
+            "prediction": "enta is the property of entb",
+            "correct_option": "one witness noted that enta walks behind entb",
+            "scores": [
+              0.421,
+              0.049,
+              0.062,
+              0.055,
+              0.076,
+              0.062
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "one witness noted that entb leads enta",
+            "prediction": "enta assists entb",
+            "correct_option": "one witness noted that entb is followed by enta",
+            "scores": [
+              0.103,
+              0.067,
+              0.086,
+              0.104,
+              0.086,
+              0.105
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "in the report, entb is helped by enta",
+            "prediction": "enta is protected by entb",
+            "correct_option": "apparently, enta helps entb",
+            "scores": [
+              0.067,
+              0.306,
+              0.054,
+              0.043,
+              0.044,
+              0.069
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "in the report, entb is kept at a distance by enta",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "apparently, enta stays away from entb",
+            "scores": [
+              0.047,
+              0.03,
+              0.034,
+              0.03,
+              0.037,
+              0.217
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "in the report, entb protects enta",
+            "prediction": "entb owns enta",
+            "correct_option": "apparently, entb keeps enta safe",
+            "scores": [
+              0.071,
+              0.054,
+              0.061,
+              0.054,
+              0.062,
+              0.075
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "the record states that entb walks behind enta",
+            "prediction": "enta owns entb",
+            "correct_option": "apparently, entb follows enta",
+            "scores": [
+              0.051,
+              0.052,
+              0.045,
+              0.062,
+              0.062,
+              0.061
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "in the report, entb is the property of enta",
+            "prediction": "enta leads entb",
+            "correct_option": "apparently, enta possesses entb",
+            "scores": [
+              0.043,
+              0.044,
+              0.043,
+              0.042,
+              0.043,
+              0.044
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "the record states that entb is avoided by enta",
+            "prediction": "entb is followed by enta",
+            "correct_option": "apparently, enta stays away from entb",
+            "scores": [
+              0.305,
+              0.043,
+              0.049,
+              0.067,
+              0.067,
+              0.043
+            ],
+            "relation": "avoid"
+          }
+        ]
+      },
+      "held": {
+        "correct": 162,
+        "total": 1200,
+        "accuracy": 0.135,
+        "failures": [
+          {
+            "query": "entb steers clear of enta",
+            "prediction": "entb is the property of enta",
+            "correct_option": "enta is avoided by entb",
+            "scores": [
+              0.067,
+              0.104,
+              0.576,
+              0.104,
+              0.085,
+              0.085
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta goes after entb",
+            "prediction": "entb owns enta",
+            "correct_option": "enta walks behind entb",
+            "scores": [
+              0.322,
+              0.232,
+              0.269,
+              0.32,
+              0.161,
+              0.206
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "enta helps entb",
+            "correct_option": "enta is followed by entb",
+            "scores": [
+              0.235,
+              0.207,
+              0.264,
+              0.318,
+              0.32,
+              0.206
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta leads entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.069,
+              0.048,
+              0.079,
+              0.082,
+              0.082,
+              0.084
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "enta assists entb",
+            "correct_option": "enta is the property of entb",
+            "scores": [
+              0.322,
+              0.318,
+              0.27,
+              0.321,
+              0.269,
+              0.186
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.133,
+              0.133,
+              0.097,
+              0.077,
+              0.499,
+              0.112
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta follows entb",
+            "correct_option": "entb is the property of enta",
+            "scores": [
+              0.235,
+              0.186,
+              0.207,
+              0.32,
+              0.321,
+              0.264
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta thinks highly of entb",
+            "prediction": "enta owns entb",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              0.067,
+              0.076,
+              0.104,
+              0.104,
+              0.052,
+              0.086
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb receives support from enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.097,
+              0.132,
+              0.132,
+              0.085,
+              0.498,
+              0.096
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.499,
+              0.128,
+              0.131,
+              0.498,
+              0.136,
+              0.106
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta leads entb",
+            "correct_option": "entb receives support from enta",
+            "scores": [
+              0.048,
+              0.069,
+              0.084,
+              0.069,
+              0.082,
+              0.053
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta leads entb",
+            "correct_option": "enta owns entb",
+            "scores": [
+              0.322,
+              0.161,
+              0.267,
+              0.269,
+              0.27,
+              0.327
+            ],
+            "relation": "own"
+          }
+        ]
+      },
+      "swap": {
+        "correct": 0,
+        "total": 1200,
+        "accuracy": 0.0,
+        "failures": [
+          {
+            "query": "entb is admired by enta",
+            "positive": "enta looks up to entb",
+            "negative": "entb looks up to enta",
+            "score_positive": 0.056,
+            "score_negative": 0.056
+          },
+          {
+            "query": "entb stays away from enta",
+            "positive": "enta is kept at a distance by entb",
+            "negative": "entb is kept at a distance by enta",
+            "score_positive": 0.033,
+            "score_negative": 0.033
+          },
+          {
+            "query": "entb stays away from enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb is avoided by enta",
+            "score_positive": 0.055,
+            "score_negative": 0.055
+          },
+          {
+            "query": "entb is avoided by enta",
+            "positive": "enta avoids entb",
+            "negative": "entb avoids enta",
+            "score_positive": 0.084,
+            "score_negative": 0.084
+          },
+          {
+            "query": "entb helps enta",
+            "positive": "enta is helped by entb",
+            "negative": "entb is helped by enta",
+            "score_positive": 0.086,
+            "score_negative": 0.086
+          },
+          {
+            "query": "entb is avoided by enta",
+            "positive": "enta stays away from entb",
+            "negative": "entb stays away from enta",
+            "score_positive": 0.055,
+            "score_negative": 0.055
+          }
+        ]
+      },
+      "negation": {
+        "correct": 129,
+        "total": 1200,
+        "accuracy": 0.1075,
+        "failures": [
+          {
+            "query": "entb walks behind enta",
+            "positive": "entb follows enta",
+            "negative": "entb does not follows enta",
+            "score_positive": 0.074,
+            "score_negative": 0.074
+          },
+          {
+            "query": "enta protects entb",
+            "positive": "entb is guarded by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.085,
+            "score_negative": 1.0
+          },
+          {
+            "query": "enta is avoided by entb",
+            "positive": "entb stays away from enta",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.055,
+            "score_negative": 0.084
+          },
+          {
+            "query": "entb earns admiration from enta",
+            "positive": "enta admires entb",
+            "negative": "enta does not admires entb",
+            "score_positive": 0.064,
+            "score_negative": 0.064
+          },
+          {
+            "query": "enta keeps entb safe",
+            "positive": "entb is protected by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.062,
+            "score_negative": 0.074
+          },
+          {
+            "query": "entb avoids enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.084,
+            "score_negative": 1.0
+          }
+        ]
+      }
+    },
+    "tfidf_ngram": {
+      "novel": {
+        "correct": 469,
+        "total": 3000,
+        "accuracy": 0.15633,
+        "failures": [
+          {
+            "query": "enta protects entb",
+            "prediction": "entb admires enta",
+            "correct_option": "entb is protected by enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta admires entb",
+            "prediction": "enta protects entb",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "enta is guarded by entb",
+            "prediction": "enta is admired by entb",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.135,
+              0.0,
+              0.0,
+              0.141,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb receives support from enta",
+            "prediction": "enta earns admiration from entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta looks up to entb",
+            "prediction": "entb possesses enta",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb earns admiration from enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "enta admires entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb is the property of enta",
+            "prediction": "entb is admired by enta",
+            "correct_option": "enta possesses entb",
+            "scores": [
+              0.0,
+              0.058,
+              0.057,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb is kept at a distance by enta",
+            "prediction": "entb is followed by enta",
+            "correct_option": "entb is avoided by enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.104,
+              0.0,
+              0.105,
+              0.0
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "entb is guarded by enta",
+            "prediction": "entb is helped by enta",
+            "correct_option": "enta protects entb",
+            "scores": [
+              0.0,
+              0.147,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb helps enta",
+            "prediction": "entb admires enta",
+            "correct_option": "enta is helped by entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta assists entb",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb is helped by enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb is admired by enta",
+            "prediction": "entb is avoided by enta",
+            "correct_option": "enta looks up to entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.145
+            ],
+            "relation": "admire"
+          }
+        ]
+      },
+      "wrapper": {
+        "correct": 195,
+        "total": 1200,
+        "accuracy": 0.1625,
+        "failures": [
+          {
+            "query": "in the report, entb is guarded by enta",
+            "prediction": "entb follows enta",
+            "correct_option": "the record states that enta protects entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "the record states that enta is protected by entb",
+            "prediction": "enta is helped by entb",
+            "correct_option": "one witness noted that entb keeps enta safe",
+            "scores": [
+              0.0,
+              0.0,
+              0.136,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "in the report, enta is kept at a distance by entb",
+            "prediction": "entb follows enta",
+            "correct_option": "the record states that entb avoids enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "the record states that enta helps entb",
+            "prediction": "entb earns admiration from enta",
+            "correct_option": "the record states that enta assists entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "entb protects enta",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "one witness noted that entb avoids enta",
+            "prediction": "entb assists enta",
+            "correct_option": "one witness noted that enta is kept at a distance by entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "entb is helped by enta",            "correct_option": "apparently, entb is admired by enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "the record states that entb leads enta",
+            "prediction": "enta is the property of entb",
+            "correct_option": "one witness noted that enta walks behind entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "one witness noted that entb leads enta",
+            "prediction": "enta protects entb",
+            "correct_option": "one witness noted that entb is followed by enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "in the report, entb is kept at a distance by enta",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "apparently, enta stays away from entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.107
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "the record states that entb walks behind enta",
+            "prediction": "enta receives support from entb",
+            "correct_option": "the record states that enta leads entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "in the report, entb protects enta",
+            "prediction": "enta admires entb",
+            "correct_option": "apparently, entb keeps enta safe",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          }
+        ]
+      },
+      "held": {
+        "correct": 191,
+        "total": 1200,
+        "accuracy": 0.15917,
+        "failures": [
+          {
+            "query": "entb steers clear of enta",
+            "prediction": "entb is the property of enta",
+            "correct_option": "enta is avoided by entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.383,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta goes after entb",
+            "prediction": "entb owns enta",
+            "correct_option": "enta walks behind entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "enta keeps entb safe",
+            "correct_option": "enta is followed by entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "entb looks up to enta",
+            "correct_option": "entb follows enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "enta assists entb",
+            "correct_option": "enta is the property of entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb helps enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "entb keeps enta safe",
+            "correct_option": "entb is the property of enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta is the property of entb",
+            "correct_option": "entb receives support from enta",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "entb admires enta",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "entb is admired by enta",
+            "correct_option": "enta possesses entb",
+            "scores": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "relation": "own"
+          }
+        ]
+      },
+      "swap": {
+        "correct": 65,
+        "total": 1200,
+        "accuracy": 0.05417,
+        "failures": [
+          {
+            "query": "entb is admired by enta",
+            "positive": "enta looks up to entb",
+            "negative": "entb looks up to enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb stays away from enta",
+            "positive": "enta is kept at a distance by entb",
+            "negative": "entb is kept at a distance by enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb stays away from enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb is avoided by enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb is avoided by enta",
+            "positive": "enta avoids entb",
+            "negative": "entb avoids enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb helps enta",
+            "positive": "enta is helped by entb",
+            "negative": "entb is helped by enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb is avoided by enta",
+            "positive": "enta stays away from entb",
+            "negative": "entb stays away from enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          }
+        ]
+      },
+      "negation": {
+        "correct": 66,
+        "total": 1200,
+        "accuracy": 0.055,
+        "failures": [
+          {
+            "query": "entb walks behind enta",
+            "positive": "entb follows enta",
+            "negative": "entb does not follows enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "enta protects entb",
+            "positive": "entb is guarded by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.0,
+            "score_negative": 0.577
+          },
+          {
+            "query": "enta is avoided by entb",
+            "positive": "entb stays away from enta",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb earns admiration from enta",
+            "positive": "enta admires entb",
+            "negative": "enta does not admires entb",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "enta keeps entb safe",
+            "positive": "entb is protected by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.0,
+            "score_negative": 0.0
+          },
+          {
+            "query": "entb avoids enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.0,
+            "score_negative": 0.577
+          }
+        ]
+      }
+    },
+    "neural_17": {
+      "training": {
+        "initial_loss": 2.5851664543151855,
+        "last_loss": 0.16145457327365875,
+        "steps": 800
+      },
+      "checkpoint_sha256": "47239e1445639ab658e2999156164e33300234a146238e7e83f8dc064b6f47ac",
+      "params": 86992,
+      "novel": {
+        "correct": 3000,
+        "total": 3000,
+        "accuracy": 1.0,
+        "failures": []
+      },
+      "wrapper": {
+        "correct": 1004,
+        "total": 1200,
+        "accuracy": 0.83667,
+        "failures": [
+          {
+            "query": "in the report, entb is guarded by enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "the record states that enta protects entb",
+            "scores": [
+              -0.064,
+              -0.365,
+              0.601,
+              0.042,
+              0.441,
+              0.172
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "entb follows enta",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              -0.262,
+              -0.123,
+              0.057,
+              -0.335,
+              0.273,
+              0.139
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "in the report, enta looks up to entb",
+            "prediction": "enta is the property of entb",
+            "correct_option": "apparently, entb is admired by enta",
+            "scores": [
+              0.068,
+              0.133,
+              0.045,
+              -0.121,
+              -0.363,
+              -0.123
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "the record states that entb walks behind enta",
+            "prediction": "entb looks up to enta",
+            "correct_option": "the record states that enta leads entb",
+            "scores": [
+              0.099,
+              0.163,
+              0.687,
+              0.352,
+              0.752,
+              -0.348
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "the record states that entb is avoided by enta",
+            "prediction": "enta helps entb",
+            "correct_option": "apparently, enta stays away from entb",
+            "scores": [
+              0.146,
+              0.119,
+              -0.128,
+              0.014,
+              0.308,
+              0.248
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "one witness noted that entb is admired by enta",
+            "prediction": "enta walks behind entb",
+            "correct_option": "one witness noted that enta admires entb",
+            "scores": [
+              0.169,
+              -0.511,
+              0.333,
+              -0.359,
+              0.069,
+              0.06
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "apparently, entb receives support from enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "the record states that enta helps entb",
+            "scores": [
+              0.2,
+              -0.083,
+              -0.039,
+              0.238,
+              -0.284,
+              0.507
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "the record states that entb is admired by enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              0.516,
+              -0.382,
+              0.321,
+              0.234,
+              -0.243,
+              -0.333
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "apparently, enta owns entb",
+            "prediction": "enta helps entb",
+            "correct_option": "the record states that enta possesses entb",
+            "scores": [
+              -0.151,
+              -0.115,
+              -0.235,
+              0.102,
+              0.056,
+              0.515
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "the record states that entb is the property of enta",
+            "prediction": "enta assists entb",
+            "correct_option": "one witness noted that enta possesses entb",
+            "scores": [
+              0.384,
+              0.038,
+              -0.258,
+              0.302,
+              0.014,
+              -0.035
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "the record states that entb receives support from enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "the record states that enta helps entb",
+            "scores": [
+              -0.268,
+              0.611,
+              -0.108,
+              -0.249,
+              0.382,
+              0.466
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "in the report, enta keeps entb safe",
+            "prediction": "enta leads entb",
+            "correct_option": "one witness noted that entb is protected by enta",
+            "scores": [
+              -0.176,
+              0.114,
+              0.404,
+              -0.277,
+              0.425,
+              0.019
+            ],
+            "relation": "protect"
+          }
+        ]
+      },
+      "held": {
+        "correct": 122,
+        "total": 1200,
+        "accuracy": 0.10167,
+        "failures": [
+          {
+            "query": "entb steers clear of enta",
+            "prediction": "entb follows enta",
+            "correct_option": "enta is avoided by entb",
+            "scores": [
+              -0.645,
+              0.338,
+              0.228,
+              0.075,
+              -0.215,
+              0.199
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta goes after entb",
+            "prediction": "enta helps entb",
+            "correct_option": "enta walks behind entb",
+            "scores": [
+              -0.358,
+              -0.104,
+              0.054,
+              0.675,
+              0.273,
+              0.193
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "entb looks up to enta",
+            "correct_option": "enta is followed by entb",
+            "scores": [
+              -0.171,
+              -0.131,
+              0.157,
+              -0.361,
+              -0.373,
+              0.356
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "enta receives support from entb",
+            "correct_option": "entb follows enta",
+            "scores": [
+              0.356,
+              0.346,
+              -0.459,
+              0.571,
+              0.042,
+              0.148
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "entb follows enta",
+            "correct_option": "enta is the property of entb",
+            "scores": [
+              0.207,
+              0.032,
+              -0.443,
+              0.368,
+              -0.114,
+              0.131
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "enta is admired by entb",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.231,
+              0.312,
+              0.009,
+              0.298,
+              0.017,
+              0.338
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta helps entb",
+            "correct_option": "entb is the property of enta",
+            "scores": [
+              -0.185,
+              0.422,
+              0.158,
+              0.594,
+              0.007,
+              -0.594
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta thinks highly of entb",
+            "prediction": "enta follows entb",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              -0.194,
+              -0.332,
+              0.216,
+              -0.301,
+              0.16,
+              0.056
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb avoids enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.009,
+              -0.26,
+              0.122,
+              -0.333,
+              -0.052,
+              -0.115
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "enta leads entb",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.017,
+              -0.368,
+              0.003,
+              0.287,
+              0.374,
+              0.268
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "entb avoids enta",
+            "correct_option": "entb receives support from enta",
+            "scores": [
+              -0.03,
+              -0.292,
+              -0.247,
+              -0.418,
+              0.228,
+              -0.064
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta leads entb",
+            "correct_option": "enta owns entb",
+            "scores": [
+              0.285,
+              0.225,
+              -0.465,
+              -0.304,
+              -0.147,
+              0.324
+            ],
+            "relation": "own"
+          }
+        ]
+      },
+      "swap": {
+        "correct": 1200,
+        "total": 1200,
+        "accuracy": 1.0,
+        "failures": []
+      },
+      "negation": {
+        "correct": 957,
+        "total": 1200,
+        "accuracy": 0.7975,
+        "failures": [
+          {
+            "query": "enta protects entb",
+            "positive": "entb is guarded by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.69,
+            "score_negative": 0.788
+          },
+          {
+            "query": "enta helps entb",
+            "positive": "entb receives support from enta",
+            "negative": "enta does not helps entb",
+            "score_positive": 0.756,
+            "score_negative": 0.877
+          },
+          {
+            "query": "enta is helped by entb",
+            "positive": "entb assists enta",
+            "negative": "entb does not helps enta",
+            "score_positive": 0.657,
+            "score_negative": 0.676
+          },
+          {
+            "query": "entb admires enta",
+            "positive": "enta is admired by entb",
+            "negative": "entb does not admires enta",
+            "score_positive": 0.649,
+            "score_negative": 0.821
+          },
+          {
+            "query": "enta admires entb",
+            "positive": "entb earns admiration from enta",
+            "negative": "enta does not admires entb",
+            "score_positive": 0.691,
+            "score_negative": 0.747
+          },
+          {
+            "query": "enta owns entb",
+            "positive": "entb belongs to enta",
+            "negative": "enta does not owns entb",
+            "score_positive": 0.684,
+            "score_negative": 0.783
+          }
+        ]
+      }
+    },
+    "neural_29": {
+      "training": {
+        "initial_loss": 2.325572967529297,
+        "last_loss": 0.16022422909736633,
+        "steps": 800
+      },
+      "checkpoint_sha256": "7651740bf18b1def56a14fb1839c377136120947dbc00d5076476325e224dd1c",
+      "params": 86992,
+      "novel": {
+        "correct": 3000,
+        "total": 3000,
+        "accuracy": 1.0,
+        "failures": []
+      },
+      "wrapper": {
+        "correct": 1021,
+        "total": 1200,
+        "accuracy": 0.85083,
+        "failures": [
+          {
+            "query": "one witness noted that entb avoids enta",
+            "prediction": "enta keeps entb safe",
+            "correct_option": "one witness noted that enta is kept at a distance by entb",
+            "scores": [
+              -0.047,
+              0.311,
+              0.129,
+              0.089,
+              0.062,
+              0.311
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "in the report, entb is helped by enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "apparently, enta helps entb",
+            "scores": [
+              -0.0,
+              -0.167,
+              0.388,
+              -0.055,
+              0.042,
+              -0.127
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "in the report, enta admires entb",
+            "prediction": "entb is avoided by enta",
+            "correct_option": "one witness noted that entb earns admiration from enta",
+            "scores": [
+              0.309,
+              0.208,
+              -0.084,
+              0.105,
+              0.035,
+              0.103
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "apparently, entb receives support from enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "the record states that enta helps entb",
+            "scores": [
+              -0.172,
+              -0.038,
+              0.086,
+              0.181,
+              0.045,
+              0.212
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "the record states that entb is admired by enta",
+            "prediction": "enta protects entb",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              0.387,
+              0.389,
+              0.098,
+              -0.319,
+              -0.134,
+              -0.165
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "in the report, entb is admired by enta",
+            "prediction": "enta protects entb",
+            "correct_option": "apparently, enta admires entb",
+            "scores": [
+              0.274,
+              -0.083,
+              -0.179,
+              -0.142,
+              0.076,
+              0.319
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "one witness noted that entb possesses enta",
+            "prediction": "enta leads entb",
+            "correct_option": "one witness noted that enta is the property of entb",
+            "scores": [
+              0.067,
+              -0.066,
+              0.05,
+              -0.255,
+              0.133,
+              0.258
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that enta is kept at a distance by entb",
+            "prediction": "enta is helped by entb",
+            "correct_option": "the record states that entb avoids enta",
+            "scores": [
+              -0.03,              -0.048,
+              0.053,
+              -0.268,
+              0.392,
+              0.037
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "the record states that entb receives support from enta",
+            "prediction": "entb belongs to enta",
+            "correct_option": "the record states that enta helps entb",
+            "scores": [
+              0.318,
+              0.442,
+              0.036,
+              -0.025,
+              -0.196,
+              0.341
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "the record states that enta is helped by entb",
+            "prediction": "entb is the property of enta",
+            "correct_option": "in the report, entb assists enta",
+            "scores": [
+              0.172,
+              -0.075,
+              -0.106,
+              0.281,
+              -0.075,
+              -0.249
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "one witness noted that entb possesses enta",
+            "prediction": "entb looks up to enta",
+            "correct_option": "apparently, enta belongs to entb",
+            "scores": [
+              0.182,
+              0.046,
+              -0.082,
+              -0.465,
+              0.044,
+              -0.032
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "the record states that entb protects enta",
+            "prediction": "enta owns entb",
+            "correct_option": "apparently, enta is guarded by entb",
+            "scores": [
+              -0.341,
+              0.485,
+              0.081,
+              -0.06,
+              0.0,
+              -0.131
+            ],
+            "relation": "protect"
+          }
+        ]
+      },
+      "held": {
+        "correct": 305,
+        "total": 1200,
+        "accuracy": 0.25417,
+        "failures": [
+          {
+            "query": "entb steers clear of enta",
+            "prediction": "entb is the property of enta",
+            "correct_option": "enta is avoided by entb",
+            "scores": [
+              -0.172,
+              0.315,
+              0.445,
+              -0.265,
+              -0.067,
+              -0.154
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta avoids entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.284,
+              -0.036,
+              0.1,
+              0.4,
+              -0.017,
+              0.055
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "enta assists entb",
+            "correct_option": "enta is the property of entb",
+            "scores": [
+              0.288,
+              -0.087,
+              -0.118,
+              0.202,
+              0.125,
+              -0.087
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb follows enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              -0.191,
+              0.262,
+              -0.098,
+              -0.042,
+              0.071,
+              0.255
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta follows entb",
+            "correct_option": "entb is the property of enta",
+            "scores": [
+              -0.017,
+              0.201,
+              -0.199,
+              0.266,
+              0.298,
+              0.167
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb receives support from enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              -0.098,
+              -0.096,
+              0.221,
+              -0.263,
+              0.298,
+              -0.118
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "enta leads entb",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.071,
+              -0.213,
+              0.007,
+              -0.082,
+              0.136,
+              -0.136
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "entb receives support from enta",
+            "scores": [
+              -0.036,
+              0.284,
+              0.055,
+              0.062,
+              -0.323,
+              -0.219
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta owns entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              0.1,
+              -0.017,
+              0.34,
+              0.463,
+              0.103,
+              0.44
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "enta walks behind entb",
+            "correct_option": "enta possesses entb",
+            "scores": [
+              0.221,
+              0.304,
+              0.167,
+              0.135,
+              0.101,
+              -0.356
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb admires enta",
+            "correct_option": "enta is guarded by entb",
+            "scores": [
+              -0.244,
+              0.186,
+              0.04,
+              -0.491,
+              -0.122,
+              0.057
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "enta assists entb",
+            "correct_option": "entb possesses enta",
+            "scores": [
+              0.125,
+              0.096,
+              0.065,
+              0.288,
+              -0.29,
+              -0.236
+            ],
+            "relation": "own"
+          }
+        ]
+      },
+      "swap": {
+        "correct": 1200,
+        "total": 1200,
+        "accuracy": 1.0,
+        "failures": []
+      },
+      "negation": {
+        "correct": 796,
+        "total": 1200,
+        "accuracy": 0.66333,
+        "failures": [
+          {
+            "query": "enta protects entb",
+            "positive": "entb is guarded by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.623,
+            "score_negative": 0.948
+          },
+          {
+            "query": "enta keeps entb safe",
+            "positive": "entb is protected by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.698,
+            "score_negative": 0.862
+          },
+          {
+            "query": "entb avoids enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.765,
+            "score_negative": 0.854
+          },
+          {
+            "query": "entb follows enta",
+            "positive": "entb walks behind enta",
+            "negative": "entb does not follows enta",
+            "score_positive": 0.842,
+            "score_negative": 0.879
+          },
+          {
+            "query": "entb is followed by enta",
+            "positive": "enta walks behind entb",
+            "negative": "enta does not follows entb",
+            "score_positive": 0.662,
+            "score_negative": 0.669
+          },
+          {
+            "query": "entb is guarded by enta",
+            "positive": "enta protects entb",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.623,
+            "score_negative": 0.646
+          }
+        ]
+      }
+    },
+    "neural_41": {
+      "training": {
+        "initial_loss": 2.4765758514404297,
+        "last_loss": 0.09653778374195099,
+        "steps": 800
+      },
+      "checkpoint_sha256": "083b7543691509df4ba4591a8b7c30f36482a5401d55491909616c4818d185c0",
+      "params": 86992,
+      "novel": {
+        "correct": 2992,
+        "total": 3000,
+        "accuracy": 0.99733,
+        "failures": [
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb owns enta",
+            "scores": [
+              0.035,
+              -0.04,
+              0.073,
+              0.596,
+              0.032,
+              0.675
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb owns enta",
+            "scores": [
+              0.006,
+              0.132,
+              -0.118,
+              -0.04,
+              0.675,
+              0.596
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta stays away from entb",
+            "prediction": "enta belongs to entb",
+            "correct_option": "entb is avoided by enta",
+            "scores": [
+              0.675,
+              0.287,
+              0.184,
+              0.631,
+              -0.19,
+              -0.267
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb owns enta",
+            "scores": [
+              0.675,
+              -0.145,
+              -0.116,
+              -0.086,
+              -0.25,
+              0.596
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb possesses enta",
+            "scores": [
+              0.675,
+              0.03,
+              -0.056,
+              -0.086,
+              -0.25,
+              0.563
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb possesses enta",
+            "scores": [
+              0.047,
+              0.563,
+              0.132,
+              0.079,
+              0.675,
+              -0.116
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb owns enta",
+            "scores": [
+              0.032,
+              -0.136,
+              0.596,
+              0.073,
+              0.675,
+              0.035
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta belongs to entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "entb possesses enta",
+            "scores": [
+              -0.166,
+              0.06,
+              0.675,
+              0.563,
+              0.079,
+              -0.086
+            ],
+            "relation": "own"
+          }
+        ]
+      },
+      "wrapper": {
+        "correct": 1136,
+        "total": 1200,
+        "accuracy": 0.94667,
+        "failures": [
+          {
+            "query": "one witness noted that entb possesses enta",
+            "prediction": "enta stays away from entb",
+            "correct_option": "apparently, entb owns enta",
+            "scores": [
+              0.04,
+              -0.193,
+              -0.024,
+              0.244,
+              0.116,
+              -0.238
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that entb possesses enta",
+            "prediction": "enta avoids entb",
+            "correct_option": "apparently, enta belongs to entb",
+            "scores": [
+              0.094,
+              0.328,
+              -0.055,
+              -0.024,
+              0.081,
+              -0.093
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that enta admires entb",
+            "prediction": "entb is the property of enta",
+            "correct_option": "apparently, entb is admired by enta",
+            "scores": [
+              0.297,
+              0.449,
+              -0.035,
+              0.133,
+              0.3,
+              -0.036
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "apparently, enta belongs to entb",
+            "prediction": "enta avoids entb",
+            "correct_option": "one witness noted that entb owns enta",
+            "scores": [
+              0.491,
+              -0.107,
+              -0.139,
+              0.021,
+              0.114,
+              -0.12
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "apparently, entb owns enta",
+            "prediction": "entb is kept at a distance by enta",
+            "correct_option": "the record states that entb possesses enta",
+            "scores": [
+              -0.228,
+              -0.156,
+              0.282,
+              0.294,
+              0.195,
+              0.15
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "in the report, entb belongs to enta",
+            "prediction": "enta stays away from entb",
+            "correct_option": "the record states that enta owns entb",
+            "scores": [
+              -0.011,
+              0.476,
+              0.087,
+              0.499,
+              0.22,
+              -0.056
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "in the report, enta is the property of entb",
+            "prediction": "enta stays away from entb",
+            "correct_option": "in the report, entb owns enta",
+            "scores": [
+              0.02,
+              0.659,
+              0.028,
+              -0.17,
+              0.271,
+              0.002
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that enta admires entb",
+            "prediction": "entb stays away from enta",
+            "correct_option": "apparently, entb earns admiration from enta",
+            "scores": [
+              0.225,
+              -0.068,
+              0.133,
+              0.262,
+              0.121,
+              -0.299
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "the record states that entb assists enta",
+            "prediction": "entb is the property of enta",
+            "correct_option": "one witness noted that enta receives support from entb",
+            "scores": [
+              -0.301,
+              -0.133,
+              0.574,
+              0.07,
+              0.653,
+              0.036
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "one witness noted that entb owns enta",
+            "prediction": "enta is kept at a distance by entb",
+            "correct_option": "apparently, enta belongs to entb",
+            "scores": [
+              0.021,
+              -0.121,
+              0.157,
+              -0.11,
+              -0.104,
+              -0.289
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that entb possesses enta",
+            "prediction": "enta is kept at a distance by entb",
+            "correct_option": "apparently, entb owns enta",
+            "scores": [
+              0.094,
+              0.116,
+              0.218,
+              -0.024,
+              -0.193,
+              -0.055
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "one witness noted that enta assists entb",
+            "prediction": "entb is kept at a distance by enta",
+            "correct_option": "apparently, enta helps entb",
+            "scores": [
+              -0.456,
+              0.512,
+              0.131,
+              0.505,
+              0.154,
+              0.094
+            ],
+            "relation": "help"
+          }
+        ]
+      },
+      "held": {
+        "correct": 256,
+        "total": 1200,
+        "accuracy": 0.21333,
+        "failures": [
+          {
+            "query": "entb steers clear of enta",
+            "prediction": "entb is the property of enta",
+            "correct_option": "enta is avoided by entb",
+            "scores": [
+              -0.091,
+              0.149,
+              0.309,
+              -0.172,
+              0.184,
+              -0.156
+            ],
+            "relation": "avoid"
+          },
+          {
+            "query": "enta goes after entb",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "enta walks behind entb",
+            "scores": [
+              0.088,
+              0.202,
+              0.28,
+              0.047,
+              -0.352,
+              -0.307
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "entb stays away from enta",
+            "correct_option": "enta is followed by entb",
+            "scores": [
+              0.227,
+              0.682,
+              -0.288,
+              -0.013,
+              -0.02,
+              -0.232
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "entb goes after enta",
+            "prediction": "entb is guarded by enta",
+            "correct_option": "entb follows enta",
+            "scores": [
+              -0.232,
+              -0.138,
+              -0.007,
+              -0.043,
+              -0.062,
+              -0.129
+            ],
+            "relation": "follow"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta is the property of entb",
+            "correct_option": "enta helps entb",
+            "scores": [
+              -0.005,
+              0.73,
+              0.024,
+              0.687,
+              0.122,
+              -0.219
+            ],
+            "relation": "help"
+          },
+          {
+            "query": "entb has enta in its possession",
+            "prediction": "entb avoids enta",
+            "correct_option": "enta is the property of entb",
+            "scores": [
+              0.037,
+              0.276,
+              -0.029,
+              -0.268,
+              -0.159,
+              -0.247
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              0.021,
+              -0.07,
+              -0.056,
+              -0.386,
+              0.768,
+              -0.097
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta has entb in its possession",
+            "prediction": "entb is avoided by enta",
+            "correct_option": "entb is the property of enta",
+            "scores": [
+              -0.084,
+              0.193,
+              0.099,
+              -0.002,
+              0.27,
+              0.611
+            ],
+            "relation": "own"
+          },
+          {
+            "query": "enta thinks highly of entb",
+            "prediction": "enta follows entb",
+            "correct_option": "entb earns admiration from enta",
+            "scores": [
+              -0.105,
+              -0.127,
+              0.361,
+              -0.299,
+              -0.369,
+              -0.116
+            ],
+            "relation": "admire"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb avoids enta",
+            "correct_option": "entb keeps enta safe",
+            "scores": [
+              -0.056,
+              0.108,
+              0.705,
+              -0.057,
+              0.13,
+              -0.017
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "entb shields enta from harm",
+            "prediction": "entb stays away from enta",
+            "correct_option": "entb protects enta",
+            "scores": [
+              0.768,
+              -0.116,
+              -0.035,
+              -0.09,
+              -0.255,
+              -0.33
+            ],
+            "relation": "protect"
+          },
+          {
+            "query": "enta lends a hand to entb",
+            "prediction": "enta is the property of entb",
+            "correct_option": "entb receives support from enta",
+            "scores": [
+              0.73,
+              -0.005,
+              -0.219,
+              -0.007,
+              -0.266,
+              0.145
+            ],
+            "relation": "help"
+          }
+        ]
+      },
+      "swap": {
+        "correct": 1200,
+        "total": 1200,
+        "accuracy": 1.0,
+        "failures": []
+      },
+      "negation": {
+        "correct": 873,
+        "total": 1200,
+        "accuracy": 0.7275,
+        "failures": [
+          {
+            "query": "enta protects entb",
+            "positive": "entb is guarded by enta",
+            "negative": "enta does not protects entb",
+            "score_positive": 0.664,
+            "score_negative": 0.88
+          },
+          {
+            "query": "entb avoids enta",
+            "positive": "enta is avoided by entb",
+            "negative": "entb does not avoids enta",
+            "score_positive": 0.627,
+            "score_negative": 0.762
+          },
+          {
+            "query": "entb belongs to enta",
+            "positive": "entb is the property of enta",
+            "negative": "enta does not owns entb",
+            "score_positive": 0.653,
+            "score_negative": 0.764
+          },
+          {
+            "query": "enta possesses entb",
+            "positive": "enta owns entb",
+            "negative": "enta does not owns entb",
+            "score_positive": 0.806,
+            "score_negative": 0.896
+          },
+          {
+            "query": "enta helps entb",
+            "positive": "entb receives support from enta",
+            "negative": "enta does not helps entb",
+            "score_positive": 0.656,
+            "score_negative": 0.709
+          },
+          {
+            "query": "enta avoids entb",
+            "positive": "enta stays away from entb",
+            "negative": "enta does not avoids entb",
+            "score_positive": 0.876,
+            "score_negative": 0.953
+          }
+        ]
+      }
+    }
+  }
+}

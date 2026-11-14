@@ -1,0 +1,21 @@
+trained 1301 step 350 dev nll 0.5582529306411743 params 1756
+test 1301 clean_new [('E127_new', 115), ('E126_frozen', 158), ('E125_supervised', 166), ('pearson_fixed', 137), ('independent', 16), ('gold_privileged', 180)]
+test 1301 delayed [('E127_new', 106), ('E126_frozen', 15), ('E125_supervised', 16), ('pearson_fixed', 14), ('independent', 21), ('gold_privileged', 180)]
+test 1301 drifting [('E127_new', 146), ('E126_frozen', 38), ('E125_supervised', 41), ('pearson_fixed', 32), ('independent', 19), ('gold_privileged', 180)]
+test 1301 common_shock [('E127_new', 52), ('E126_frozen', 1), ('E125_supervised', 2), ('pearson_fixed', 1), ('independent', 19), ('gold_privileged', 180)]
+test 1301 combined [('E127_new', 108), ('E126_frozen', 12), ('E125_supervised', 14), ('pearson_fixed', 3), ('independent', 18), ('gold_privileged', 180)]
+test 1301 counterfactual_no_copy [('E127_new', 93), ('E126_frozen', 1), ('E125_supervised', 5), ('pearson_fixed', 1), ('independent', 180), ('gold_privileged', 180)]
+trained 1302 step 350 dev nll 0.5497086644172668 params 1756
+test 1302 clean_new [('E127_new', 120), ('E126_frozen', 164), ('E125_supervised', 159), ('pearson_fixed', 136), ('independent', 20), ('gold_privileged', 180)]
+test 1302 delayed [('E127_new', 122), ('E126_frozen', 17), ('E125_supervised', 17), ('pearson_fixed', 11), ('independent', 22), ('gold_privileged', 180)]
+test 1302 drifting [('E127_new', 147), ('E126_frozen', 38), ('E125_supervised', 33), ('pearson_fixed', 28), ('independent', 17), ('gold_privileged', 180)]
+test 1302 common_shock [('E127_new', 37), ('E126_frozen', 4), ('E125_supervised', 0), ('pearson_fixed', 1), ('independent', 27), ('gold_privileged', 180)]
+test 1302 combined [('E127_new', 73), ('E126_frozen', 7), ('E125_supervised', 5), ('pearson_fixed', 5), ('independent', 19), ('gold_privileged', 180)]
+test 1302 counterfactual_no_copy [('E127_new', 59), ('E126_frozen', 4), ('E125_supervised', 1), ('pearson_fixed', 0), ('independent', 180), ('gold_privileged', 180)]
+trained 1303 step 350 dev nll 0.5457133650779724 params 1756
+test 1303 clean_new [('E127_new', 120), ('E126_frozen', 165), ('E125_supervised', 167), ('pearson_fixed', 145), ('independent', 19), ('gold_privileged', 180)]
+test 1303 delayed [('E127_new', 124), ('E126_frozen', 17), ('E125_supervised', 17), ('pearson_fixed', 15), ('independent', 18), ('gold_privileged', 180)]
+test 1303 drifting [('E127_new', 149), ('E126_frozen', 37), ('E125_supervised', 36), ('pearson_fixed', 27), ('independent', 18), ('gold_privileged', 180)]
+test 1303 common_shock [('E127_new', 39), ('E126_frozen', 3), ('E125_supervised', 2), ('pearson_fixed', 1), ('independent', 27), ('gold_privileged', 180)]
+test 1303 combined [('E127_new', 94), ('E126_frozen', 9), ('E125_supervised', 4), ('pearson_fixed', 4), ('independent', 14), ('gold_privileged', 180)]
+test 1303 counterfactual_no_copy [('E127_new', 122), ('E126_frozen', 0), ('E125_supervised', 0), ('pearson_fixed', 0), ('independent', 180), ('gold_privileged', 180)]

@@ -1,0 +1,27 @@
+{
+  "worlds": 12,
+  "mean_slot_recall": 1.0,
+  "mean_slot_precision": 1.0,
+  "metrics": {
+    "pattern_mdl": {
+      "correct": 152,
+      "total": 288,
+      "accuracy": 0.5277777777777778
+    },
+    "pattern_pruned": {
+      "correct": 194,
+      "total": 288,
+      "accuracy": 0.6736111111111112
+    },
+    "raw_unigram": {
+      "correct": 266,
+      "total": 288,
+      "accuracy": 0.9236111111111112
+    },
+    "oracle": {
+      "correct": 278,
+      "total": 288,
+      "accuracy": 0.9652777777777778
+    }
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "experiment": "E119_RELATIONSHIP_TRANSFER_RESEARCH_ONLY",
+  "data_sha256": "920431b940089067f18257f2aae54af8b3c2bbacf4ed106a45c097195c07dff0",
+  "dataset_counts": {
+    "train": 240,
+    "dev": 32,
+    "paraphrase": 56,
+    "novel_cue": 56
+  },
+  "training_facts": 112,
+  "unlearned_edges": 8,
+  "unique_test_sentences": 112,
+  "aggregate": {
+    "learned_transfer": {
+      "train": {
+        "correct": 720,
+        "total": 720
+      },
+      "dev": {
+        "correct": 96,
+        "total": 96
+      },
+      "paraphrase": {
+        "correct": 84,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 126,
+        "total": 168
+      },
+      "relation_shuffled_paraphrase": {
+        "correct": 0,
+        "total": 168
+      }
+    },
+    "tfidf_baseline": {
+      "paraphrase": {
+        "correct": 84,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 126,
+        "total": 168
+      }
+    },
+    "context_only_baseline": {
+      "paraphrase": {
+        "correct": 6,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 6,
+        "total": 168
+      }
+    }
+  },
+  "stageA": {
+    "1301": {
+      "train_correct": 112,
+      "train_total": 112,
+      "unseen_relation_edges_correct": 0,
+      "unseen_relation_edges_total": 8,
+      "unseen_relation_predictions": [
+        {
+          "entity": "drum",
+          "relation": "part",
+          "expected": "sticks",
+          "predicted": "wings"
+        },
+        {
+          "entity": "eraser",
+          "relation": "part",
+          "expected": "rubber",
+          "predicted": "rubs"
+        },
+        {
+          "entity": "fork",
+          "relation": "part",
+          "expected": "prongs",
+          "predicted": "pierces"
+        },
+        {
+          "entity": "lock",
+          "relation": "part",
+          "expected": "bolt",
+          "predicted": "wheels"
+        },
+        {
+          "entity": "owl",
+          "relation": "part",
+          "expected": "feathers",
+          "predicted": "wings"
+        },
+        {
+          "entity": "rabbit",
+          "relation": "part",
+          "expected": "ears",
+          "predicted": "horns"
+        },
+        {
+          "entity": "rocket",
+          "relation": "part",
+          "expected": "engine",
+          "predicted": "tail"
+        },
+        {
+          "entity": "whale",
+          "relation": "part",
+          "expected": "flippers",
+          "predicted": "wings"
+        }
+      ],
+      "best_step": 25,
+      "trainable_parameters": 22971
+    },
+    "1302": {
+      "train_correct": 112,
+      "train_total": 112,
+      "unseen_relation_edges_correct": 0,
+      "unseen_relation_edges_total": 8,
+      "unseen_relation_predictions": [
+        {
+          "entity": "drum",
+          "relation": "part",
+          "expected": "sticks",
+          "predicted": "beats"
+        },
+        {
+          "entity": "eraser",
+          "relation": "part",
+          "expected": "rubber",
+          "predicted": "legs"
+        },
+        {
+          "entity": "fork",
+          "relation": "part",
+          "expected": "prongs",
+          "predicted": "wings"
+        },
+        {
+          "entity": "lock",
+          "relation": "part",
+          "expected": "bolt",
+          "predicted": "ink"
+        },
+        {
+          "entity": "owl",
+          "relation": "part",
+          "expected": "feathers",
+          "predicted": "wings"
+        },
+        {
+          "entity": "rabbit",
+          "relation": "part",
+          "expected": "ears",
+          "predicted": "wings"
+        },
+        {
+          "entity": "rocket",
+          "relation": "part",
+          "expected": "engine",
+          "predicted": "launches"
+        },
+        {
+          "entity": "whale",
+          "relation": "part",
+          "expected": "flippers",
+          "predicted": "wheels"
+        }
+      ],
+      "best_step": 25,
+      "trainable_parameters": 22971
+    },
+    "1303": {
+      "train_correct": 112,
+      "train_total": 112,
+      "unseen_relation_edges_correct": 0,
+      "unseen_relation_edges_total": 8,
+      "unseen_relation_predictions": [
+        {
+          "entity": "drum",
+          "relation": "part",
+          "expected": "sticks",
+          "predicted": "blade"
+        },
+        {
+          "entity": "eraser",
+          "relation": "part",
+          "expected": "rubber",
+          "predicted": "rubs"
+        },
+        {
+          "entity": "fork",
+          "relation": "part",
+          "expected": "prongs",
+          "predicted": "pierces"
+        },
+        {
+          "entity": "lock",
+          "relation": "part",
+          "expected": "bolt",
+          "predicted": "secures"
+        },
+        {
+          "entity": "owl",
+          "relation": "part",
+          "expected": "feathers",
+          "predicted": "wheels"
+        },
+        {
+          "entity": "rabbit",
+          "relation": "part",
+          "expected": "ears",
+          "predicted": "hops"
+        },
+        {
+          "entity": "rocket",
+          "relation": "part",
+          "expected": "engine",
+          "predicted": "legs"
+        },
+        {
+          "entity": "whale",
+          "relation": "part",
+          "expected": "flippers",
+          "predicted": "legs"
+        }
+      ],
+      "best_step": 25,
+      "trainable_parameters": 22971
+    }
+  },
+  "stageB": {
+    "1301": {
+      "best_dev": 32,
+      "selected_step": 40,
+      "trainable_parameters": 2306
+    },
+    "1302": {
+      "best_dev": 32,
+      "selected_step": 20,
+      "trainable_parameters": 2306
+    },
+    "1303": {
+      "best_dev": 32,
+      "selected_step": 20,
+      "trainable_parameters": 2306
+    }
+  },
+  "old_parameters": {
+    "1301": 241621,
+    "1302": 241621,
+    "1303": 241621
+  },
+  "duration_seconds": 2.85,
+  "limitations": "All downstream test relation facts were explicitly taught to memory in stage A; no novel facts or real-world understanding demonstrated. Manual prompts and controls. Repeated same 56 test sentences across three seeds, not 168 independent items."
+}

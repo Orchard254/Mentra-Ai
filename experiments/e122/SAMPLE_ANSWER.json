@@ -1,0 +1,109 @@
+{
+  "requested_alias": "machete",
+  "synthetic": true,
+  "hidden_graph_hops": 5,
+  "expected_status": "ANSWER",
+  "predicted_status": "ANSWER",
+  "expected_node": 6,
+  "predicted_node": 6,
+  "correct": true,
+  "symbolic_correct": true,
+  "neural_trace": [
+    {
+      "node": 0,
+      "action": "CONTINUE",
+      "selected_row": 71,
+      "probs": [
+        0.9995,
+        0.0,
+        0.0004,
+        0.0
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 3,
+      "first": 21.3167781829834,
+      "second": 15.619011878967285
+    },
+    {
+      "node": 20,
+      "action": "CONTINUE",
+      "selected_row": 59,
+      "probs": [
+        0.9996,
+        0.0,
+        0.0004,
+        0.0
+      ],
+      "top_sim": 0.9999998807907104,
+      "second_sim": 0.9999998807907104,
+      "top_rel": 3,
+      "first": 22.936695098876953,
+      "second": 16.413986206054688
+    },
+    {
+      "node": 3,
+      "action": "CONTINUE",
+      "selected_row": 73,
+      "probs": [
+        0.9996,
+        0.0,
+        0.0004,
+        0.0
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 0,
+      "first": 34.60649871826172,
+      "second": 28.20043182373047
+    },
+    {
+      "node": 9,
+      "action": "CONTINUE",
+      "selected_row": 49,
+      "probs": [
+        0.9995,
+        0.0,
+        0.0004,
+        0.0
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 2,
+      "first": 42.83269119262695,
+      "second": 36.884979248046875
+    },
+    {
+      "node": 10,
+      "action": "CONTINUE",
+      "selected_row": 68,
+      "probs": [
+        0.9996,
+        0.0,
+        0.0004,
+        0.0
+      ],
+      "top_sim": 1.0000001192092896,
+      "second_sim": 1.0000001192092896,
+      "top_rel": 3,
+      "first": 27.758190155029297,
+      "second": 19.141874313354492
+    },
+    {
+      "node": 6,
+      "action": "ANSWER",
+      "selected_row": 37,
+      "probs": [
+        0.0004,
+        0.9995,
+        0.0,
+        0.0
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 2,
+      "first": 47.09624099731445,
+      "second": 41.17922592163086
+    }
+  ]
+}

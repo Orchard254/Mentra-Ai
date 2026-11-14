@@ -1,0 +1,111 @@
+{
+  "experiment": "E120_LEARNED_ASSOCIATIVE_COMPOSITION_RESEARCH_ONLY",
+  "parents_train": [
+    "bee",
+    "bicycle",
+    "bird",
+    "broom",
+    "brush",
+    "car",
+    "dolphin",
+    "duck"
+  ],
+  "parents_dev": [
+    "fan",
+    "fish"
+  ],
+  "parents_test": [
+    "knife",
+    "snake",
+    "turtle"
+  ],
+  "heldout_aliases": [
+    "bumblebee",
+    "roadbike",
+    "sparrow",
+    "whiskbroom",
+    "paintbrush",
+    "sedan",
+    "porpoise",
+    "mallard"
+  ],
+  "head_params": 18385,
+  "aggregate": {
+    "train_families_original": {
+      "correct": 648,
+      "total": 648,
+      "row_correct": 648,
+      "row_total": 648,
+      "nearest": 325,
+      "symbolic": 648
+    },
+    "train_families_rewired": {
+      "correct": 648,
+      "total": 648,
+      "row_correct": 648,
+      "row_total": 648,
+      "nearest": 334,
+      "symbolic": 648
+    },
+    "heldout_alias_rewired": {
+      "correct": 960,
+      "total": 960,
+      "row_correct": 960,
+      "row_total": 960,
+      "nearest": 501,
+      "symbolic": 960
+    },
+    "heldout_parent_original": {
+      "correct": 720,
+      "total": 720,
+      "row_correct": 720,
+      "row_total": 720,
+      "nearest": 358,
+      "symbolic": 720
+    },
+    "heldout_parent_rewired": {
+      "correct": 720,
+      "total": 720,
+      "row_correct": 720,
+      "row_total": 720,
+      "nearest": 377,
+      "symbolic": 720
+    }
+  },
+  "seeds": {
+    "1301": {
+      "head_fingerprint": "51d6b4c92f2e7607be78a9894d9121d02272180b47989d823bd819653403dd6f",
+      "selected_step": 650,
+      "group_scores": {
+        "train_families_original": 216,
+        "train_families_rewired": 216,
+        "heldout_alias_rewired": 320,
+        "heldout_parent_original": 240,
+        "heldout_parent_rewired": 240
+      }
+    },
+    "1302": {
+      "head_fingerprint": "d9a193c22076b40dc82fc2cf7439e33c332b1a74a3e59f08e829edb86f459da3",
+      "selected_step": 650,
+      "group_scores": {
+        "train_families_original": 216,
+        "train_families_rewired": 216,
+        "heldout_alias_rewired": 320,
+        "heldout_parent_original": 240,
+        "heldout_parent_rewired": 240
+      }
+    },
+    "1303": {
+      "head_fingerprint": "8e53a867d06350fa18b1b5ecd8a8645dabe189685763683fbdf87d7abe2eaa55",
+      "selected_step": 650,
+      "group_scores": {
+        "train_families_original": 216,
+        "train_families_rewired": 216,
+        "heldout_alias_rewired": 320,
+        "heldout_parent_original": 240,
+        "heldout_parent_rewired": 240
+      }
+    }
+  },
+  "limitations": "Supervised synthetic table rewiring; two relationship types are structured inputs; paired/difference matching features provided. Fixed E119 parent and value vocab. A symbolic join is exact. Aliases heldout from composer, not from predecessor E119. Unblinded locally authored tests. Original E105 checkpoint absent."
+}

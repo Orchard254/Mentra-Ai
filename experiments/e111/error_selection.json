@@ -1,0 +1,976 @@
+{
+  "experiment": "E111 failure-guided cloze",
+  "metric": "count of wrong NOUN/VERB predictions in original E107 heldout categories and E108 Stage-A (PRE adaptation) evaluations across 12 trial reports",
+  "scope_excluded": "E109/E110 command or reversal errors not used for selecting semantic cloze words",
+  "sources": [
+    {
+      "experiment": "E107",
+      "trial": "source_1301_split_17",
+      "file_sha256": "a2a32fd877700885ef2280ef5d5ac2d1f019c7c56c2d9e762851e1a005eeafa7"
+    },
+    {
+      "experiment": "E107",
+      "trial": "source_1301_split_29",
+      "file_sha256": "685d66b25c668ea9340a16536fcaa23b88d10df1887fbcabfeb51eebe291a2d5"
+    },
+    {
+      "experiment": "E107",
+      "trial": "source_1302_split_17",
+      "file_sha256": "666fcb277b0bd800212446354fc143f31bc1a69894c225000edd3787376cf87e"
+    },
+    {
+      "experiment": "E107",
+      "trial": "source_1302_split_29",
+      "file_sha256": "dda1a00ea39ef728e1788d385fc69fdc4d17a96c25c65424b764f3bc25c5f8f0"
+    },
+    {
+      "experiment": "E107",
+      "trial": "source_1303_split_17",
+      "file_sha256": "5c4cddc5e81b726646fbe0f1ee3fd06630b6490dae8b62d4cfc00c8cf2e72c46"
+    },
+    {
+      "experiment": "E107",
+      "trial": "source_1303_split_29",
+      "file_sha256": "ab0b3440145d7a50ce83a50c3e08ebc2ddf57082a40b4a2b10d9e36dd0297386"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1301_split_17",
+      "file_sha256": "461a12d4c9d57447ce86d58aff1d794b10a335adf05c413cfb57720d58c45ec9"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1301_split_29",
+      "file_sha256": "01c6e435723a2805173fd3f33c0e8bdcb5cad2afae7d72b786259ed2852e5df4"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1302_split_17",
+      "file_sha256": "1252bef0658f6e3a6b416f2c0cf65e8d17903942fc28ee67431ad0f32c2d12f9"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1302_split_29",
+      "file_sha256": "53658b2c0da79a396acb64f1d2083898785b1947437b22eba35422481c0086d1"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1303_split_17",
+      "file_sha256": "64ea5b2618ed2583123a81d1b10cd561075aed042a1fa09fb043ad507fbc8ba5"
+    },
+    {
+      "experiment": "E108",
+      "trial": "source_1303_split_29",
+      "file_sha256": "092e50828235b2b6ac83260c714478f5bac3d7bc804814dd470bdd3a8316485c"
+    }
+  ],
+  "chosen_words": [
+    {
+      "word": "blanket",
+      "previous_errors": 9,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 29,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 29,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "kettle",
+      "previous_errors": 7,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "crystal",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 29,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "brother",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "feather",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_inductive",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "bridge",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "NOUN",
+          "prediction": "VERB"
+        }
+      ]
+    },
+    {
+      "word": "capture",
+      "previous_errors": 8,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    },
+    {
+      "word": "combine",
+      "previous_errors": 7,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 17,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    },
+    {
+      "word": "calculate",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 17,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 17,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 17,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    },
+    {
+      "word": "escape",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 17,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 17,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1303,
+          "split": 29,
+          "test": "genuine_e106_oov",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "novel_exam",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    },
+    {
+      "word": "monitor",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E107",
+          "seed": 1301,
+          "split": 29,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E107",
+          "seed": 1302,
+          "split": 29,
+          "test": "word_type_holdout",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_inductive",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_inductive",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_inductive",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    },
+    {
+      "word": "compare",
+      "previous_errors": 6,
+      "original_errors": [
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1301,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1302,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 17,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        },
+        {
+          "source": "E108 Stage A",
+          "seed": 1303,
+          "split": 29,
+          "test": "familiar_unlabeled_pool",
+          "gold": "VERB",
+          "prediction": "NOUN"
+        }
+      ]
+    }
+  ],
+  "all_word_failure_counts": [
+    {
+      "word": "blanket",
+      "failures": 9
+    },
+    {
+      "word": "capture",
+      "failures": 8
+    },
+    {
+      "word": "combine",
+      "failures": 7
+    },
+    {
+      "word": "kettle",
+      "failures": 7
+    },
+    {
+      "word": "beach",
+      "failures": 6
+    },
+    {
+      "word": "bridge",
+      "failures": 6
+    },
+    {
+      "word": "brother",
+      "failures": 6
+    },
+    {
+      "word": "calculate",
+      "failures": 6
+    },
+    {
+      "word": "compare",
+      "failures": 6
+    },
+    {
+      "word": "crystal",
+      "failures": 6
+    },
+    {
+      "word": "escape",
+      "failures": 6
+    },
+    {
+      "word": "feather",
+      "failures": 6
+    },
+    {
+      "word": "monitor",
+      "failures": 6
+    },
+    {
+      "word": "guitar",
+      "failures": 5
+    },
+    {
+      "word": "camera",
+      "failures": 4
+    },
+    {
+      "word": "discover",
+      "failures": 4
+    },
+    {
+      "word": "dragon",
+      "failures": 4
+    },
+    {
+      "word": "hospital",
+      "failures": 4
+    },
+    {
+      "word": "kitchen",
+      "failures": 4
+    },
+    {
+      "word": "recognize",
+      "failures": 4
+    },
+    {
+      "word": "validate",
+      "failures": 4
+    },
+    {
+      "word": "apple",
+      "failures": 3
+    },
+    {
+      "word": "banana",
+      "failures": 3
+    },
+    {
+      "word": "computer",
+      "failures": 3
+    },
+    {
+      "word": "cousin",
+      "failures": 3
+    },
+    {
+      "word": "daughter",
+      "failures": 3
+    },
+    {
+      "word": "house",
+      "failures": 3
+    },
+    {
+      "word": "install",
+      "failures": 3
+    },
+    {
+      "word": "preserve",
+      "failures": 3
+    },
+    {
+      "word": "recover",
+      "failures": 3
+    },
+    {
+      "word": "remember",
+      "failures": 3
+    },
+    {
+      "word": "search",
+      "failures": 3
+    },
+    {
+      "word": "understand",
+      "failures": 3
+    },
+    {
+      "word": "button",
+      "failures": 2
+    },
+    {
+      "word": "castle",
+      "failures": 2
+    },
+    {
+      "word": "citizen",
+      "failures": 2
+    },
+    {
+      "word": "correct",
+      "failures": 2
+    },
+    {
+      "word": "father",
+      "failures": 2
+    },
+    {
+      "word": "improve",
+      "failures": 2
+    },
+    {
+      "word": "jacket",
+      "failures": 2
+    },
+    {
+      "word": "ladder",
+      "failures": 2
+    },
+    {
+      "word": "mirror",
+      "failures": 2
+    },
+    {
+      "word": "pillow",
+      "failures": 2
+    },
+    {
+      "word": "predict",
+      "failures": 2
+    },
+    {
+      "word": "support",
+      "failures": 2
+    },
+    {
+      "word": "travel",
+      "failures": 2
+    },
+    {
+      "word": "basket",
+      "failures": 1
+    },
+    {
+      "word": "develop",
+      "failures": 1
+    },
+    {
+      "word": "inspect",
+      "failures": 1
+    },
+    {
+      "word": "monkey",
+      "failures": 1
+    }
+  ],
+  "selection_note": "Six highly error-prone nouns and six highly error-prone verbs chosen for a reasonably clear one-word cloze answer; not claimed to be unique top-12 most frequent across both categories. Historical gold labels describe a selected use, not every possible POS use."
+}

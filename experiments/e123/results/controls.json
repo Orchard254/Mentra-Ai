@@ -1,0 +1,389 @@
+{
+  "1301": {
+    "matched": {
+      "E123": {
+        "correct": 168,
+        "total": 168
+      },
+      "no_witness": {
+        "correct": 96,
+        "total": 168
+      },
+      "no_graph": {
+        "correct": 0,
+        "total": 168
+      },
+      "random_untrained": {
+        "correct": 0,
+        "total": 168
+      },
+      "old_E122_no_terminal": {
+        "correct": 96,
+        "total": 168
+      },
+      "feature_rule": {
+        "correct": 168,
+        "total": 168
+      },
+      "exact_symbolic": {
+        "correct": 168,
+        "total": 168
+      }
+    },
+    "sample": [
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "CONFLICT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "machete",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "CONFLICT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "cobra",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "cobra",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "scalpel",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "machete",
+        "expected": "ANSWER",
+        "old_E122": "CONFLICT",
+        "learned": "ANSWER"
+      }
+    ],
+    "stress_96_nodes": {
+      "correct": 207,
+      "total": 210,
+      "heuristic": 210,
+      "errors": [
+        {
+          "mode": "answer",
+          "depth": 7,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 13,
+          "got_node": 13
+        },
+        {
+          "mode": "answer",
+          "depth": 9,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 8,
+          "got_node": 8
+        },
+        {
+          "mode": "missing",
+          "depth": 9,
+          "expected": "INSUFFICIENT",
+          "got": "CONFLICT",
+          "expected_node": 34,
+          "got_node": 34
+        }
+      ]
+    }
+  },
+  "1302": {
+    "matched": {
+      "E123": {
+        "correct": 167,
+        "total": 168
+      },
+      "no_witness": {
+        "correct": 98,
+        "total": 168
+      },
+      "no_graph": {
+        "correct": 0,
+        "total": 168
+      },
+      "random_untrained": {
+        "correct": 0,
+        "total": 168
+      },
+      "old_E122_no_terminal": {
+        "correct": 98,
+        "total": 168
+      },
+      "feature_rule": {
+        "correct": 168,
+        "total": 168
+      },
+      "exact_symbolic": {
+        "correct": 168,
+        "total": 168
+      }
+    },
+    "sample": [
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "old_E122": "LIMIT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "cobra",
+        "expected": "ANSWER",
+        "old_E122": "LIMIT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "machete",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "python",
+        "expected": "ANSWER",
+        "old_E122": "LIMIT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "scalpel",
+        "expected": "ANSWER",
+        "old_E122": "LIMIT",
+        "learned": "ANSWER"
+      }
+    ],
+    "stress_96_nodes": {
+      "correct": 207,
+      "total": 210,
+      "heuristic": 210,
+      "errors": [
+        {
+          "mode": "answer",
+          "depth": 7,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 61,
+          "got_node": 61
+        },
+        {
+          "mode": "answer",
+          "depth": 10,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 38,
+          "got_node": 38
+        },
+        {
+          "mode": "answer",
+          "depth": 10,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 53,
+          "got_node": 53
+        }
+      ]
+    }
+  },
+  "1303": {
+    "matched": {
+      "E123": {
+        "correct": 167,
+        "total": 168
+      },
+      "no_witness": {
+        "correct": 100,
+        "total": 168
+      },
+      "no_graph": {
+        "correct": 0,
+        "total": 168
+      },
+      "random_untrained": {
+        "correct": 0,
+        "total": 168
+      },
+      "old_E122_no_terminal": {
+        "correct": 100,
+        "total": 168
+      },
+      "feature_rule": {
+        "correct": 168,
+        "total": 168
+      },
+      "exact_symbolic": {
+        "correct": 168,
+        "total": 168
+      }
+    },
+    "sample": [
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "scalpel",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "python",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "python",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      },
+      {
+        "mode": "answer",
+        "depth": 5,
+        "alias": "scalpel",
+        "expected": "ANSWER",
+        "old_E122": "INSUFFICIENT",
+        "learned": "ANSWER"
+      }
+    ],
+    "stress_96_nodes": {
+      "correct": 207,
+      "total": 210,
+      "heuristic": 210,
+      "errors": [
+        {
+          "mode": "missing",
+          "depth": 10,
+          "expected": "INSUFFICIENT",
+          "got": "INSUFFICIENT",
+          "expected_node": 92,
+          "got_node": 68
+        },
+        {
+          "mode": "weak",
+          "depth": 10,
+          "expected": "INSUFFICIENT",
+          "got": "CONFLICT",
+          "expected_node": 38,
+          "got_node": 48
+        },
+        {
+          "mode": "early_answer",
+          "depth": 10,
+          "expected": "ANSWER",
+          "got": "INSUFFICIENT",
+          "expected_node": 50,
+          "got_node": 75
+        }
+      ]
+    }
+  }
+}

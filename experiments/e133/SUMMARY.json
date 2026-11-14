@@ -1,0 +1,26 @@
+{
+  "PARENT": {
+    "known": 39,
+    "held": 9,
+    "fact": 90,
+    "familiar": 242
+  },
+  "A": {
+    "known": 75,
+    "held": 14,
+    "fact": 156,
+    "familiar": 217
+  },
+  "B": {
+    "known": 55,
+    "held": 10,
+    "fact": 214,
+    "familiar": 189
+  },
+  "denominators": {
+    "known": 81,
+    "held": 27,
+    "fact": 648,
+    "familiar": 300
+  }
+}

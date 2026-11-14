@@ -1,0 +1,13 @@
+trained 1301 {'genuine_error_train_types': 176, 'genuine_error_dev_types': 87, 'train_all_types': 1186, 'dev_all_types': 267} {'checkpoint_step': 300, 'dev_correct': 267, 'dev_total': 267} sec 8.9
+trained 1302 {'genuine_error_train_types': 176, 'genuine_error_dev_types': 87, 'train_all_types': 1186, 'dev_all_types': 267} {'checkpoint_step': 250, 'dev_correct': 267, 'dev_total': 267} sec 10.1
+trained 1303 {'genuine_error_train_types': 176, 'genuine_error_dev_types': 87, 'train_all_types': 1186, 'dev_all_types': 267} {'checkpoint_step': 250, 'dev_correct': 267, 'dev_total': 267} sec 11.2
+native errors, candidate 1301 30 / 30
+native errors, candidate 1302 17 / 17
+native errors, candidate 1303 38 / 38
+gate 1301 {'heldout_model_word_cases': 65880, 'natural_errors': 85, 'E116_requests': 186, 'new_head_candidates_exact': 186, 'source_verified': 186, 'real_errors_repaired': 81, 'correct_outputs_damaged': 0, 'after_correct': 65876, 'before_correct': 65795}
+gate 1302 {'heldout_model_word_cases': 65880, 'natural_errors': 85, 'E116_requests': 180, 'new_head_candidates_exact': 180, 'source_verified': 180, 'real_errors_repaired': 81, 'correct_outputs_damaged': 0, 'after_correct': 65876, 'before_correct': 65795}
+gate 1303 {'heldout_model_word_cases': 65880, 'natural_errors': 85, 'E116_requests': 187, 'new_head_candidates_exact': 187, 'source_verified': 187, 'real_errors_repaired': 80, 'correct_outputs_damaged': 0, 'after_correct': 65875, 'before_correct': 65795}
+nonce 1301 889 900
+nonce 1302 882 897
+nonce 1303 881 899
+total_secs 11.6

@@ -1,7 +1,7 @@
 """Measure actual category-conditioning of original E132/E133 cloze heads, no training."""
 import sys,json,torch,numpy as np
 from pathlib import Path
-sys.path.insert(0,'/mnt/data/mentra_e134_animal_list_probe')
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import run_probe as P
 E=P.E
 obs=E.build_observations();lex=E.Lexicon(obs)
@@ -29,7 +29,7 @@ summary={'open_instruction':generating,'unknown_words_in_open_instruction':oov,
          'entity_category_mask_query':'the [MASK] is a type of animal',
          'notes':'Top-k is NOT a generated list. It is a diagnostic sorting 63 vocabulary probabilities for a single cloze position. No category-word filtering at inference.',
          'per_model':results}
-Path('/mnt/data/mentra_e134_animal_list_probe/SUMMARY.json').write_text(json.dumps(summary,indent=2)+'\n')
+(Path(__file__).resolve().parent/'SUMMARY.json').write_text(json.dumps(summary,indent=2)+'\n')
 print('OOV instruction words:',oov)
 for z in results:
  print(z['seed'],z['arm'],'top1 by category',z['top1_by_category'],'top5 animal',z['animal_words_top5'],'TV',round(z['TV_animal_vs_vehicle'],4),round(z['TV_animal_vs_plant'],4))

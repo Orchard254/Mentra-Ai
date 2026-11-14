@@ -1,0 +1,346 @@
+{
+  "experiment": "E114 FROZEN PARENTS + LEARNED HELP GATE",
+  "parent": "E113 research-only, E106 surrogate lineage",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "old_frozen_parameters": 149039,
+  "new_gate_parameters": 1250,
+  "new_gate_checkpoint_size_bytes": [
+    10483,
+    10483,
+    10483
+  ],
+  "word_splits": {
+    "train": {
+      "known": 64,
+      "oov": 290
+    },
+    "dev": {
+      "known": 24,
+      "oov": 105
+    },
+    "test": {
+      "known": 26,
+      "oov": 127
+    },
+    "confirmation": {
+      "known": 26,
+      "oov": 322
+    }
+  },
+  "categories": {
+    "test_known": {
+      "model": {
+        "correct": 382,
+        "total": 468,
+        "original_correct": 79,
+        "repaired": 303,
+        "broken": 0,
+        "changed": 303,
+        "accuracy": 0.816239,
+        "queries": 309,
+        "accepted": 303
+      },
+      "do_nothing": {
+        "correct": 79,
+        "total": 468,
+        "original_correct": 79,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.168803
+      },
+      "always_accept": {
+        "correct": 457,
+        "total": 468,
+        "original_correct": 79,
+        "repaired": 378,
+        "broken": 0,
+        "changed": 378,
+        "accuracy": 0.976496
+      },
+      "e113_fixed_gate": {
+        "correct": 457,
+        "total": 468,
+        "original_correct": 79,
+        "repaired": 378,
+        "broken": 0,
+        "changed": 378,
+        "accuracy": 0.976496
+      },
+      "prefer_e109_probability": {
+        "correct": 455,
+        "total": 468,
+        "original_correct": 79,
+        "repaired": 376,
+        "broken": 0,
+        "changed": 376,
+        "accuracy": 0.972222
+      }
+    },
+    "test_oov": {
+      "model": {
+        "correct": 380,
+        "total": 1524,
+        "original_correct": 380,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249344,
+        "queries": 667,
+        "accepted": 0
+      },
+      "do_nothing": {
+        "correct": 380,
+        "total": 1524,
+        "original_correct": 380,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249344
+      },
+      "always_accept": {
+        "correct": 210,
+        "total": 1524,
+        "original_correct": 380,
+        "repaired": 0,
+        "broken": 170,
+        "changed": 261,
+        "accuracy": 0.137795
+      },
+      "e113_fixed_gate": {
+        "correct": 380,
+        "total": 1524,
+        "original_correct": 380,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 91,
+        "accuracy": 0.249344
+      },
+      "prefer_e109_probability": {
+        "correct": 380,
+        "total": 1524,
+        "original_correct": 380,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249344
+      }
+    },
+    "confirmation_known": {
+      "model": {
+        "correct": 259,
+        "total": 312,
+        "original_correct": 78,
+        "repaired": 181,
+        "broken": 0,
+        "changed": 181,
+        "accuracy": 0.830128,
+        "queries": 183,
+        "accepted": 181
+      },
+      "do_nothing": {
+        "correct": 78,
+        "total": 312,
+        "original_correct": 78,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.25
+      },
+      "always_accept": {
+        "correct": 306,
+        "total": 312,
+        "original_correct": 78,
+        "repaired": 228,
+        "broken": 0,
+        "changed": 228,
+        "accuracy": 0.980769
+      },
+      "e113_fixed_gate": {
+        "correct": 306,
+        "total": 312,
+        "original_correct": 78,
+        "repaired": 228,
+        "broken": 0,
+        "changed": 228,
+        "accuracy": 0.980769
+      },
+      "prefer_e109_probability": {
+        "correct": 304,
+        "total": 312,
+        "original_correct": 78,
+        "repaired": 226,
+        "broken": 0,
+        "changed": 226,
+        "accuracy": 0.974359
+      }
+    },
+    "confirmation_oov": {
+      "model": {
+        "correct": 965,
+        "total": 3864,
+        "original_correct": 965,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249741,
+        "queries": 1622,
+        "accepted": 0
+      },
+      "do_nothing": {
+        "correct": 965,
+        "total": 3864,
+        "original_correct": 965,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249741
+      },
+      "always_accept": {
+        "correct": 809,
+        "total": 3864,
+        "original_correct": 965,
+        "repaired": 0,
+        "broken": 156,
+        "changed": 246,
+        "accuracy": 0.209369
+      },
+      "e113_fixed_gate": {
+        "correct": 960,
+        "total": 3864,
+        "original_correct": 965,
+        "repaired": 0,
+        "broken": 5,
+        "changed": 92,
+        "accuracy": 0.248447
+      },
+      "prefer_e109_probability": {
+        "correct": 965,
+        "total": 3864,
+        "original_correct": 965,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.249741
+      }
+    },
+    "historical_greedy": {
+      "model": {
+        "correct": 796,
+        "total": 810,
+        "original_correct": 796,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.982716,
+        "queries": 0,
+        "accepted": 0
+      },
+      "do_nothing": {
+        "correct": 796,
+        "total": 810,
+        "original_correct": 796,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.982716
+      },
+      "always_accept": {
+        "correct": 797,
+        "total": 810,
+        "original_correct": 796,
+        "repaired": 2,
+        "broken": 1,
+        "changed": 3,
+        "accuracy": 0.983951
+      },
+      "e113_fixed_gate": {
+        "correct": 798,
+        "total": 810,
+        "original_correct": 796,
+        "repaired": 2,
+        "broken": 0,
+        "changed": 2,
+        "accuracy": 0.985185
+      },
+      "prefer_e109_probability": {
+        "correct": 796,
+        "total": 810,
+        "original_correct": 796,
+        "repaired": 0,
+        "broken": 0,
+        "changed": 0,
+        "accuracy": 0.982716
+      }
+    }
+  },
+  "thresholds": {
+    "1301": {
+      "ask_threshold": 0.4,
+      "accept_threshold": 0.9,
+      "development_metrics": {
+        "correct": 247,
+        "total": 564,
+        "original_correct": 128,
+        "repaired": 119,
+        "broken": 0,
+        "changed": 119,
+        "queries": 375,
+        "accepted": 119,
+        "accuracy": 0.43794
+      }
+    },
+    "1302": {
+      "ask_threshold": 0.4,
+      "accept_threshold": 0.9,
+      "development_metrics": {
+        "correct": 248,
+        "total": 564,
+        "original_correct": 129,
+        "repaired": 119,
+        "broken": 0,
+        "changed": 119,
+        "queries": 347,
+        "accepted": 119,
+        "accuracy": 0.43972
+      }
+    },
+    "1303": {
+      "ask_threshold": 0.3,
+      "accept_threshold": 0.9,
+      "development_metrics": {
+        "correct": 248,
+        "total": 564,
+        "original_correct": 129,
+        "repaired": 119,
+        "broken": 0,
+        "changed": 119,
+        "queries": 377,
+        "accepted": 119,
+        "accuracy": 0.43972
+      }
+    }
+  },
+  "all_parents_unchanged": true,
+  "scientific_limits": [
+    "Artificially generated one-token E109 errors form the majority of positive training and test cases.",
+    "Previously learned E112 memory has seen all familiar test word identities.",
+    "Test-bank word identities were excluded from E114 gate training and dev; confirmation reuses known test identities with new perturbations.",
+    "Confirmation OOV word identities were held out; includes 52 invented near-bank decoys.",
+    "E114 fails both historic natural reversal repairs that E113 fixes.",
+    "A deterministic string reversal still outperforms all neural alternatives.",
+    "This is NOT evidence of Mentra Academy stage completion or solved catastrophic forgetting."
+  ],
+  "headline": {
+    "historical_natural_errors_fixed_by_e114": 0,
+    "historical_natural_errors_fixed_by_e113": 2,
+    "induced_heldout_known_fixed_by_e114": 303,
+    "induced_heldout_known_fixed_by_e113": 378,
+    "confirmation_oov_correct_answers_broken_by_e114": 0,
+    "confirmation_oov_correct_answers_broken_by_e113": 5
+  }
+}

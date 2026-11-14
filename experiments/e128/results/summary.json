@@ -1,0 +1,1178 @@
+{
+  "boundaries": [
+    "No source-copy labels used for E128 training; randomized probes and verified historical truths are supplied.",
+    "The original synthetic world uses 90% probe opportunities; the different generator uses only 45%.",
+    "The comparison and challenge generator were authored AFTER initial primary results; not independently sealed.",
+    "E128 loses most complete no-copy cases under sparse interventions, making its confident graph attribution unsafe.",
+    "E128 trained with one-hop copying and cannot reliably handle transitive edges or unobserved shared probe leakage.",
+    "Exact randomization p-values are more conservative and substantially safer under sparse no-copy tests.",
+    "The true causal graph is only an evaluation oracle; graph direction is not causally identifiable if probe isolation fails.",
+    "Prior models are E106 surrogate research lineage, not official Academy; parent weights kept frozen.",
+    "The data, interventions, verification truth and source reports are synthetic, not real-world sources."
+  ],
+  "checkpoints": [
+    {
+      "best_step": 300,
+      "dev_nll": 0.6635630130767822,
+      "file_sha256": "f77767f4f99bdc8370dd4942b2a318ce36cd7f7a2e6f3d30dec9fe5b58aa0da5",
+      "fingerprint": "a3878d4463206488a7a1ca0896ada4fd716d5f9609d215d1ae44444da774a755",
+      "seed": 1301,
+      "trainable": 1844
+    },
+    {
+      "best_step": 300,
+      "dev_nll": 0.6651667952537537,
+      "file_sha256": "5a793d076922f09f9d3f74acd085f3e9db4b1ed79af16b6369c0a4eecf43781d",
+      "fingerprint": "d1e3357ad4951aa1b72d0888b2ff9c24081cd3533b23c1a2152aa60cb5dd8409",
+      "seed": 1302,
+      "trainable": 1844
+    },
+    {
+      "best_step": 300,
+      "dev_nll": 0.6640655398368835,
+      "file_sha256": "00b8212f4e42a9cb2be94003ebf5f3b3922af2a70023e253d1774795d60bc496",
+      "fingerprint": "e10e1f7bc283cea018d043c70dd2afef41c1b910eec65313e32cd21c89b75742",
+      "seed": 1303,
+      "trainable": 1844
+    }
+  ],
+  "different_posthoc_challenge_generator": {
+    "broadcast_contamination": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 20,
+          "fn": 0,
+          "fp": 820,
+          "pred_edges": 820,
+          "tn": 4580,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 263,
+          "fn": 0,
+          "fp": 7,
+          "pred_edges": 7,
+          "tn": 5393,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 177,
+          "fn": 0,
+          "fp": 118,
+          "pred_edges": 118,
+          "tn": 5282,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 270
+    },
+    "long_common_shocks": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 569,
+          "detected_true_edges_for_lag": 574,
+          "exact_directed_network": 67,
+          "fn": 34,
+          "fp": 491,
+          "pred_edges": 1065,
+          "tn": 4301,
+          "tp": 574,
+          "true_edges": 608
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 112,
+          "detected_true_edges_for_lag": 112,
+          "exact_directed_network": 20,
+          "fn": 496,
+          "fp": 3,
+          "pred_edges": 115,
+          "tn": 4789,
+          "tp": 112,
+          "true_edges": 608
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 324,
+          "detected_true_edges_for_lag": 326,
+          "exact_directed_network": 78,
+          "fn": 282,
+          "fp": 55,
+          "pred_edges": 381,
+          "tn": 4737,
+          "tp": 326,
+          "true_edges": 608
+        }
+      },
+      "n": 270
+    },
+    "mixed_lags": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 595,
+          "detected_true_edges_for_lag": 602,
+          "exact_directed_network": 52,
+          "fn": 21,
+          "fp": 562,
+          "pred_edges": 1164,
+          "tn": 4215,
+          "tp": 602,
+          "true_edges": 623
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 127,
+          "detected_true_edges_for_lag": 127,
+          "exact_directed_network": 21,
+          "fn": 496,
+          "fp": 0,
+          "pred_edges": 127,
+          "tn": 4777,
+          "tp": 127,
+          "true_edges": 623
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 344,
+          "detected_true_edges_for_lag": 350,
+          "exact_directed_network": 78,
+          "fn": 273,
+          "fp": 45,
+          "pred_edges": 395,
+          "tn": 4732,
+          "tp": 350,
+          "true_edges": 623
+        }
+      },
+      "n": 270
+    },
+    "no_copy": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 44,
+          "fn": 0,
+          "fp": 633,
+          "pred_edges": 633,
+          "tn": 4767,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 270,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 5400,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 224,
+          "fn": 0,
+          "fp": 48,
+          "pred_edges": 48,
+          "tn": 5352,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 270
+    },
+    "smooth_drift": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 582,
+          "detected_true_edges_for_lag": 591,
+          "exact_directed_network": 51,
+          "fn": 30,
+          "fp": 548,
+          "pred_edges": 1139,
+          "tn": 4231,
+          "tp": 591,
+          "true_edges": 621
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 121,
+          "detected_true_edges_for_lag": 121,
+          "exact_directed_network": 15,
+          "fn": 500,
+          "fp": 2,
+          "pred_edges": 123,
+          "tn": 4777,
+          "tp": 121,
+          "true_edges": 621
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 340,
+          "detected_true_edges_for_lag": 346,
+          "exact_directed_network": 75,
+          "fn": 275,
+          "fp": 38,
+          "pred_edges": 384,
+          "tn": 4741,
+          "tp": 346,
+          "true_edges": 621
+        }
+      },
+      "n": 270
+    },
+    "sparse_probes": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 570,
+          "detected_true_edges_for_lag": 573,
+          "exact_directed_network": 59,
+          "fn": 25,
+          "fp": 529,
+          "pred_edges": 1102,
+          "tn": 4273,
+          "tp": 573,
+          "true_edges": 598
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 141,
+          "detected_true_edges_for_lag": 141,
+          "exact_directed_network": 24,
+          "fn": 457,
+          "fp": 1,
+          "pred_edges": 142,
+          "tn": 4801,
+          "tp": 141,
+          "true_edges": 598
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 350,
+          "detected_true_edges_for_lag": 352,
+          "exact_directed_network": 98,
+          "fn": 246,
+          "fp": 47,
+          "pred_edges": 399,
+          "tn": 4755,
+          "tp": 352,
+          "true_edges": 598
+        }
+      },
+      "n": 270
+    },
+    "two_hop": {
+      "methods": {
+        "E128_neural": {
+          "correct_lag_given_detected_true_edge": 599,
+          "detected_true_edges_for_lag": 607,
+          "exact_directed_network": 44,
+          "fn": 24,
+          "fp": 591,
+          "pred_edges": 1198,
+          "tn": 4178,
+          "tp": 607,
+          "true_edges": 631
+        },
+        "binomial_randomization": {
+          "correct_lag_given_detected_true_edge": 132,
+          "detected_true_edges_for_lag": 133,
+          "exact_directed_network": 20,
+          "fn": 498,
+          "fp": 9,
+          "pred_edges": 142,
+          "tn": 4760,
+          "tp": 133,
+          "true_edges": 631
+        },
+        "posthoc_bayes": {
+          "correct_lag_given_detected_true_edge": 385,
+          "detected_true_edges_for_lag": 392,
+          "exact_directed_network": 71,
+          "fn": 239,
+          "fp": 82,
+          "pred_edges": 474,
+          "tn": 4687,
+          "tp": 392,
+          "true_edges": 631
+        }
+      },
+      "n": 270
+    }
+  },
+  "frozen_parent_hashes": {
+    "mentra_e124/results/seed_1301_trust.pt": "37115487f7778d5742c2c834d04cafaaa87b8d1e44de4c7abef0d072202b8da0",
+    "mentra_e124/results/seed_1302_trust.pt": "11095446a6a8d78fa7f2d0295b03a49282178eb0d2a26261b4134a5b9f358003",
+    "mentra_e124/results/seed_1303_trust.pt": "06c8af6c11f67f3a2104182b2835b6a5e76eda7a1cba51dce4575d01aa235b20",
+    "mentra_e125/results/seed_1301_copy.pt": "cafe606d25def07e8bd4f90bb07afc53f0b036623431f56f380102e1ae2bf91c",
+    "mentra_e125/results/seed_1302_copy.pt": "6a0045218a8e6fe512112898d4e602f6f5a6f5e0337b3619889e5cc143957528",
+    "mentra_e125/results/seed_1303_copy.pt": "138d7097f0138014e1fe673b940c3248f31e6b5ba9e9b9e765d384040f395767",
+    "mentra_e126/results/seed_1301_unsupervised.pt": "7ee56df252a62adbf49aaa635149243a042347b4bc2b422a525fa2e4ee59a8ae",
+    "mentra_e126/results/seed_1302_unsupervised.pt": "0fa5bd713648bb43e7662a75b10035c9ef63a6f1fa1e037e237feda30b93dde5",
+    "mentra_e126/results/seed_1303_unsupervised.pt": "10d83d01731e2f869c47053096784df9dc614483a20af35c6cb36bd2add49243",
+    "mentra_e127/results/seed_1301_temporal.pt": "acfdc7560dcef9d946d285d9c50e54a1c0ea04720f742601978567c3a7a37915",
+    "mentra_e127/results/seed_1302_temporal.pt": "18610c72ef07aec49adba48fb04a7bb854bd2d056ed4fcc8dabdba137ee02e85",
+    "mentra_e127/results/seed_1303_temporal.pt": "0e76adee5a92f0277b26718d37c2592cbb64c98458feec1dc35052c8b684d6a0",
+    "mentra_e128/results/seed_1301_intervention.pt": "f77767f4f99bdc8370dd4942b2a318ce36cd7f7a2e6f3d30dec9fe5b58aa0da5",
+    "mentra_e128/results/seed_1302_intervention.pt": "5a793d076922f09f9d3f74acd085f3e9db4b1ed79af16b6369c0a4eecf43781d",
+    "mentra_e128/results/seed_1303_intervention.pt": "00b8212f4e42a9cb2be94003ebf5f3b3922af2a70023e253d1774795d60bc496"
+  },
+  "post_training_confirmation_same_generator": {
+    "combined": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 487,
+          "detected_true_edges_for_lag": 487,
+          "exact_directed_network": 180,
+          "fn": 88,
+          "fp": 15,
+          "pred_edges": 502,
+          "tn": 4810,
+          "tp": 487,
+          "true_edges": 575
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 517,
+          "detected_true_edges_for_lag": 517,
+          "exact_directed_network": 165,
+          "fn": 58,
+          "fp": 85,
+          "pred_edges": 602,
+          "tn": 4740,
+          "tp": 517,
+          "true_edges": 575
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 347,
+          "detected_true_edges_for_lag": 347,
+          "exact_directed_network": 96,
+          "fn": 228,
+          "fp": 6,
+          "pred_edges": 353,
+          "tn": 4819,
+          "tp": 347,
+          "true_edges": 575
+        }
+      },
+      "n": 270
+    },
+    "delayed": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 603,
+          "detected_true_edges_for_lag": 603,
+          "exact_directed_network": 244,
+          "fn": 1,
+          "fp": 31,
+          "pred_edges": 634,
+          "tn": 4765,
+          "tp": 603,
+          "true_edges": 604
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 600,
+          "detected_true_edges_for_lag": 600,
+          "exact_directed_network": 198,
+          "fn": 4,
+          "fp": 87,
+          "pred_edges": 687,
+          "tn": 4709,
+          "tp": 600,
+          "true_edges": 604
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 536,
+          "detected_true_edges_for_lag": 536,
+          "exact_directed_network": 203,
+          "fn": 68,
+          "fp": 8,
+          "pred_edges": 544,
+          "tn": 4788,
+          "tp": 536,
+          "true_edges": 604
+        }
+      },
+      "n": 270
+    },
+    "drift": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 576,
+          "detected_true_edges_for_lag": 576,
+          "exact_directed_network": 251,
+          "fn": 1,
+          "fp": 20,
+          "pred_edges": 596,
+          "tn": 4803,
+          "tp": 576,
+          "true_edges": 577
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 570,
+          "detected_true_edges_for_lag": 570,
+          "exact_directed_network": 198,
+          "fn": 7,
+          "fp": 86,
+          "pred_edges": 656,
+          "tn": 4737,
+          "tp": 570,
+          "true_edges": 577
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 523,
+          "detected_true_edges_for_lag": 523,
+          "exact_directed_network": 217,
+          "fn": 54,
+          "fp": 3,
+          "pred_edges": 526,
+          "tn": 4820,
+          "tp": 523,
+          "true_edges": 577
+        }
+      },
+      "n": 270
+    },
+    "instant": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 581,
+          "detected_true_edges_for_lag": 581,
+          "exact_directed_network": 247,
+          "fn": 2,
+          "fp": 25,
+          "pred_edges": 606,
+          "tn": 4792,
+          "tp": 581,
+          "true_edges": 583
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 583,
+          "detected_true_edges_for_lag": 583,
+          "exact_directed_network": 195,
+          "fn": 0,
+          "fp": 97,
+          "pred_edges": 680,
+          "tn": 4720,
+          "tp": 583,
+          "true_edges": 583
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 576,
+          "detected_true_edges_for_lag": 576,
+          "exact_directed_network": 256,
+          "fn": 7,
+          "fp": 7,
+          "pred_edges": 583,
+          "tn": 4810,
+          "tp": 576,
+          "true_edges": 583
+        }
+      },
+      "n": 270
+    },
+    "leak": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 235,
+          "fn": 0,
+          "fp": 38,
+          "pred_edges": 38,
+          "tn": 5362,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 119,
+          "fn": 0,
+          "fp": 233,
+          "pred_edges": 233,
+          "tn": 5167,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 244,
+          "fn": 0,
+          "fp": 29,
+          "pred_edges": 29,
+          "tn": 5371,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 270
+    },
+    "no_copy": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 262,
+          "fn": 0,
+          "fp": 9,
+          "pred_edges": 9,
+          "tn": 5391,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 212,
+          "fn": 0,
+          "fp": 77,
+          "pred_edges": 77,
+          "tn": 5323,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 264,
+          "fn": 0,
+          "fp": 6,
+          "pred_edges": 6,
+          "tn": 5394,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 270
+    },
+    "shared_shock": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 575,
+          "detected_true_edges_for_lag": 576,
+          "exact_directed_network": 242,
+          "fn": 15,
+          "fp": 18,
+          "pred_edges": 594,
+          "tn": 4791,
+          "tp": 576,
+          "true_edges": 591
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 576,
+          "detected_true_edges_for_lag": 578,
+          "exact_directed_network": 183,
+          "fn": 13,
+          "fp": 96,
+          "pred_edges": 674,
+          "tn": 4713,
+          "tp": 578,
+          "true_edges": 591
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 499,
+          "detected_true_edges_for_lag": 499,
+          "exact_directed_network": 181,
+          "fn": 92,
+          "fp": 8,
+          "pred_edges": 507,
+          "tn": 4801,
+          "tp": 499,
+          "true_edges": 591
+        }
+      },
+      "n": 270
+    }
+  },
+  "posthoc_strong_bayes_comparison": {
+    "combined": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 546,
+          "detected_true_edges_for_lag": 546,
+          "exact_directed_network": 189,
+          "fn": 109,
+          "fp": 18,
+          "pred_edges": 564,
+          "tn": 5327,
+          "tp": 546,
+          "true_edges": 655
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 580,
+          "detected_true_edges_for_lag": 583,
+          "exact_directed_network": 178,
+          "fn": 72,
+          "fp": 92,
+          "pred_edges": 675,
+          "tn": 5253,
+          "tp": 583,
+          "true_edges": 655
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 388,
+          "detected_true_edges_for_lag": 389,
+          "exact_directed_network": 96,
+          "fn": 266,
+          "fp": 6,
+          "pred_edges": 395,
+          "tn": 5339,
+          "tp": 389,
+          "true_edges": 655
+        }
+      },
+      "n": 300
+    },
+    "delayed": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 656,
+          "detected_true_edges_for_lag": 656,
+          "exact_directed_network": 272,
+          "fn": 1,
+          "fp": 28,
+          "pred_edges": 684,
+          "tn": 5315,
+          "tp": 656,
+          "true_edges": 657
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 647,
+          "detected_true_edges_for_lag": 647,
+          "exact_directed_network": 221,
+          "fn": 10,
+          "fp": 89,
+          "pred_edges": 736,
+          "tn": 5254,
+          "tp": 647,
+          "true_edges": 657
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 584,
+          "detected_true_edges_for_lag": 584,
+          "exact_directed_network": 231,
+          "fn": 73,
+          "fp": 6,
+          "pred_edges": 590,
+          "tn": 5337,
+          "tp": 584,
+          "true_edges": 657
+        }
+      },
+      "n": 300
+    },
+    "drift": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 656,
+          "detected_true_edges_for_lag": 656,
+          "exact_directed_network": 268,
+          "fn": 6,
+          "fp": 32,
+          "pred_edges": 688,
+          "tn": 5306,
+          "tp": 656,
+          "true_edges": 662
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 650,
+          "detected_true_edges_for_lag": 652,
+          "exact_directed_network": 211,
+          "fn": 10,
+          "fp": 105,
+          "pred_edges": 757,
+          "tn": 5233,
+          "tp": 652,
+          "true_edges": 662
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 590,
+          "detected_true_edges_for_lag": 590,
+          "exact_directed_network": 231,
+          "fn": 72,
+          "fp": 6,
+          "pred_edges": 596,
+          "tn": 5332,
+          "tp": 590,
+          "true_edges": 662
+        }
+      },
+      "n": 300
+    },
+    "instant": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 645,
+          "detected_true_edges_for_lag": 645,
+          "exact_directed_network": 272,
+          "fn": 1,
+          "fp": 32,
+          "pred_edges": 677,
+          "tn": 5322,
+          "tp": 645,
+          "true_edges": 646
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 646,
+          "detected_true_edges_for_lag": 646,
+          "exact_directed_network": 228,
+          "fn": 0,
+          "fp": 109,
+          "pred_edges": 755,
+          "tn": 5245,
+          "tp": 646,
+          "true_edges": 646
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 638,
+          "detected_true_edges_for_lag": 638,
+          "exact_directed_network": 287,
+          "fn": 8,
+          "fp": 6,
+          "pred_edges": 644,
+          "tn": 5348,
+          "tp": 638,
+          "true_edges": 646
+        }
+      },
+      "n": 300
+    },
+    "leak": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 271,
+          "fn": 0,
+          "fp": 33,
+          "pred_edges": 33,
+          "tn": 5967,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 138,
+          "fn": 0,
+          "fp": 234,
+          "pred_edges": 234,
+          "tn": 5766,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 282,
+          "fn": 0,
+          "fp": 19,
+          "pred_edges": 19,
+          "tn": 5981,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 300
+    },
+    "no_copy": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 284,
+          "fn": 0,
+          "fp": 20,
+          "pred_edges": 20,
+          "tn": 5980,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 205,
+          "fn": 0,
+          "fp": 125,
+          "pred_edges": 125,
+          "tn": 5875,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 292,
+          "fn": 0,
+          "fp": 10,
+          "pred_edges": 10,
+          "tn": 5990,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 300
+    },
+    "shared_shock": {
+      "methods": {
+        "E128_learned": {
+          "correct_lag_given_detected_true_edge": 643,
+          "detected_true_edges_for_lag": 643,
+          "exact_directed_network": 265,
+          "fn": 21,
+          "fp": 20,
+          "pred_edges": 663,
+          "tn": 5316,
+          "tp": 643,
+          "true_edges": 664
+        },
+        "posthoc_parametric_bayes": {
+          "correct_lag_given_detected_true_edge": 646,
+          "detected_true_edges_for_lag": 647,
+          "exact_directed_network": 212,
+          "fn": 17,
+          "fp": 100,
+          "pred_edges": 747,
+          "tn": 5236,
+          "tp": 647,
+          "true_edges": 664
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 539,
+          "detected_true_edges_for_lag": 540,
+          "exact_directed_network": 194,
+          "fn": 124,
+          "fp": 3,
+          "pred_edges": 543,
+          "tn": 5333,
+          "tp": 540,
+          "true_edges": 664
+        }
+      },
+      "n": 300
+    }
+  },
+  "primary": {
+    "combined": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 817,
+          "tn": 6683,
+          "tp": 817,
+          "true_edges": 817
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 694,
+          "detected_true_edges_for_lag": 694,
+          "exact_directed_network": 252,
+          "fn": 123,
+          "fp": 20,
+          "pred_edges": 714,
+          "tn": 6663,
+          "tp": 694,
+          "true_edges": 817
+        },
+        "no_edges": {
+          "exact_directed_network": 4,
+          "fn": 817,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 6683,
+          "tp": 0,
+          "true_edges": 817
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 495,
+          "detected_true_edges_for_lag": 495,
+          "exact_directed_network": 131,
+          "fn": 322,
+          "fp": 11,
+          "pred_edges": 506,
+          "tn": 6672,
+          "tp": 495,
+          "true_edges": 817
+        }
+      },
+      "n": 375
+    },
+    "delayed": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 817,
+          "tn": 6683,
+          "tp": 817,
+          "true_edges": 817
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 814,
+          "detected_true_edges_for_lag": 814,
+          "exact_directed_network": 343,
+          "fn": 3,
+          "fp": 31,
+          "pred_edges": 845,
+          "tn": 6652,
+          "tp": 814,
+          "true_edges": 817
+        },
+        "no_edges": {
+          "exact_directed_network": 2,
+          "fn": 817,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 6683,
+          "tp": 0,
+          "true_edges": 817
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 724,
+          "detected_true_edges_for_lag": 724,
+          "exact_directed_network": 285,
+          "fn": 93,
+          "fp": 9,
+          "pred_edges": 733,
+          "tn": 6674,
+          "tp": 724,
+          "true_edges": 817
+        }
+      },
+      "n": 375
+    },
+    "drift": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 815,
+          "tn": 6685,
+          "tp": 815,
+          "true_edges": 815
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 806,
+          "detected_true_edges_for_lag": 806,
+          "exact_directed_network": 336,
+          "fn": 9,
+          "fp": 38,
+          "pred_edges": 844,
+          "tn": 6647,
+          "tp": 806,
+          "true_edges": 815
+        },
+        "no_edges": {
+          "exact_directed_network": 4,
+          "fn": 815,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 6685,
+          "tp": 0,
+          "true_edges": 815
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 731,
+          "detected_true_edges_for_lag": 731,
+          "exact_directed_network": 291,
+          "fn": 84,
+          "fp": 7,
+          "pred_edges": 738,
+          "tn": 6678,
+          "tp": 731,
+          "true_edges": 815
+        }
+      },
+      "n": 375
+    },
+    "instant": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 800,
+          "tn": 6700,
+          "tp": 800,
+          "true_edges": 800
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 799,
+          "detected_true_edges_for_lag": 799,
+          "exact_directed_network": 340,
+          "fn": 1,
+          "fp": 38,
+          "pred_edges": 837,
+          "tn": 6662,
+          "tp": 799,
+          "true_edges": 800
+        },
+        "no_edges": {
+          "exact_directed_network": 6,
+          "fn": 800,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 6700,
+          "tp": 0,
+          "true_edges": 800
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 794,
+          "detected_true_edges_for_lag": 794,
+          "exact_directed_network": 365,
+          "fn": 6,
+          "fp": 5,
+          "pred_edges": 799,
+          "tn": 6695,
+          "tp": 794,
+          "true_edges": 800
+        }
+      },
+      "n": 375
+    },
+    "leak": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 7500,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 334,
+          "fn": 0,
+          "fp": 47,
+          "pred_edges": 47,
+          "tn": 7453,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "no_edges": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 7500,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 346,
+          "fn": 0,
+          "fp": 30,
+          "pred_edges": 30,
+          "tn": 7470,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 375
+    },
+    "no_copy": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 7500,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 354,
+          "fn": 0,
+          "fp": 29,
+          "pred_edges": 29,
+          "tn": 7471,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "no_edges": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 7500,
+          "tp": 0,
+          "true_edges": 0
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "exact_directed_network": 366,
+          "fn": 0,
+          "fp": 12,
+          "pred_edges": 12,
+          "tn": 7488,
+          "tp": 0,
+          "true_edges": 0
+        }
+      },
+      "n": 375
+    },
+    "shared_shock": {
+      "methods": {
+        "gold": {
+          "exact_directed_network": 375,
+          "fn": 0,
+          "fp": 0,
+          "pred_edges": 821,
+          "tn": 6679,
+          "tp": 821,
+          "true_edges": 821
+        },
+        "neural": {
+          "correct_lag_given_detected_true_edge": 791,
+          "detected_true_edges_for_lag": 791,
+          "exact_directed_network": 331,
+          "fn": 30,
+          "fp": 18,
+          "pred_edges": 809,
+          "tn": 6661,
+          "tp": 791,
+          "true_edges": 821
+        },
+        "no_edges": {
+          "exact_directed_network": 4,
+          "fn": 821,
+          "fp": 0,
+          "pred_edges": 0,
+          "tn": 6679,
+          "tp": 0,
+          "true_edges": 821
+        },
+        "randomized_binomial": {
+          "correct_lag_given_detected_true_edge": 681,
+          "detected_true_edges_for_lag": 681,
+          "exact_directed_network": 249,
+          "fn": 140,
+          "fp": 4,
+          "pred_edges": 685,
+          "tn": 6675,
+          "tp": 681,
+          "true_edges": 821
+        }
+      },
+      "n": 375
+    }
+  },
+  "title": "E128 randomized canary intervention; learned directional copying inference"
+}

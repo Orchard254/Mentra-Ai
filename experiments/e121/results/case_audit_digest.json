@@ -1,0 +1,404 @@
+{
+  "sample_count": 180,
+  "all_correct": true,
+  "complete_tables_in_owner_zip": true,
+  "full_case_audit_sha256": "608224dbca9151a7e42c12b41998df0d2f52c60585a102f995b78b2eaf34fa90",
+  "samples": [
+    {
+      "seed": 1301,
+      "alias": "dagger",
+      "graph_nodes": 12,
+      "relation_names": [
+        "action",
+        "located_in",
+        "uses",
+        "part"
+      ],
+      "path_node_indices": [
+        0,
+        5,
+        9,
+        8,
+        0
+      ],
+      "expected": 0,
+      "predicted": 0,
+      "correct": true,
+      "confidence": 0.9960144758224487
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "action",
+        "action",
+        "uses"
+      ],
+      "path_node_indices": [
+        0,
+        6,
+        10,
+        1,
+        3
+      ],
+      "expected": 3,
+      "predicted": 3,
+      "correct": true,
+      "confidence": 0.9953057169914246
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "located_in",
+        "action",
+        "part"
+      ],
+      "path_node_indices": [
+        0,
+        8,
+        3,
+        0,
+        8
+      ],
+      "expected": 8,
+      "predicted": 8,
+      "correct": true,
+      "confidence": 0.9977006316184998
+    },
+    {
+      "seed": 1301,
+      "alias": "tortoise",
+      "graph_nodes": 12,
+      "relation_names": [
+        "action",
+        "located_in",
+        "action",
+        "part"
+      ],
+      "path_node_indices": [
+        0,
+        0,
+        6,
+        10,
+        6
+      ],
+      "expected": 6,
+      "predicted": 6,
+      "correct": true,
+      "confidence": 0.9978797435760498
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "located_in",
+        "uses",
+        "uses"
+      ],
+      "path_node_indices": [
+        0,
+        5,
+        5,
+        11,
+        4
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "correct": true,
+      "confidence": 0.9940897226333618
+    },
+    {
+      "seed": 1301,
+      "alias": "dagger",
+      "graph_nodes": 12,
+      "relation_names": [
+        "action",
+        "uses",
+        "action",
+        "action"
+      ],
+      "path_node_indices": [
+        0,
+        7,
+        4,
+        2,
+        4
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "correct": true,
+      "confidence": 0.9953719973564148
+    },
+    {
+      "seed": 1301,
+      "alias": "cobra",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "part",
+        "located_in",
+        "located_in"
+      ],
+      "path_node_indices": [
+        0,
+        6,
+        1,
+        7,
+        4
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "correct": true,
+      "confidence": 0.9984044432640076
+    },
+    {
+      "seed": 1301,
+      "alias": "tortoise",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "action",
+        "part",
+        "action"
+      ],
+      "path_node_indices": [
+        0,
+        3,
+        4,
+        5,
+        9
+      ],
+      "expected": 9,
+      "predicted": 9,
+      "correct": true,
+      "confidence": 0.9972690939903259
+    },
+    {
+      "seed": 1301,
+      "alias": "python",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "action",
+        "action",
+        "action"
+      ],
+      "path_node_indices": [
+        0,
+        9,
+        7,
+        8,
+        1
+      ],
+      "expected": 1,
+      "predicted": 1,
+      "correct": true,
+      "confidence": 0.9982420206069946
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "located_in",
+        "action",
+        "part"
+      ],
+      "path_node_indices": [
+        0,
+        3,
+        3,
+        7,
+        4
+      ],
+      "expected": 4,
+      "predicted": 4,
+      "correct": true,
+      "confidence": 0.9965354204177856
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "part",
+        "part",
+        "action"
+      ],
+      "path_node_indices": [
+        0,
+        6,
+        2,
+        6,
+        7
+      ],
+      "expected": 7,
+      "predicted": 7,
+      "correct": true,
+      "confidence": 0.9977335929870605
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "located_in",
+        "uses",
+        "uses",
+        "located_in"
+      ],
+      "path_node_indices": [
+        0,
+        9,
+        4,
+        9,
+        11
+      ],
+      "expected": 11,
+      "predicted": 11,
+      "correct": true,
+      "confidence": 0.9986134767532349
+    },
+    {
+      "seed": 1301,
+      "alias": "tortoise",
+      "graph_nodes": 12,
+      "relation_names": [
+        "action",
+        "part",
+        "located_in",
+        "uses"
+      ],
+      "path_node_indices": [
+        0,
+        11,
+        11,
+        5,
+        2
+      ],
+      "expected": 2,
+      "predicted": 2,
+      "correct": true,
+      "confidence": 0.995827853679657
+    },
+    {
+      "seed": 1301,
+      "alias": "machete",
+      "graph_nodes": 12,
+      "relation_names": [
+        "action",
+        "part",
+        "located_in",
+        "uses"
+      ],
+      "path_node_indices": [
+        0,
+        2,
+        5,
+        6,
+        11
+      ],
+      "expected": 11,
+      "predicted": 11,
+      "correct": true,
+      "confidence": 0.998001754283905
+    },
+    {
+      "seed": 1301,
+      "alias": "cobra",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "located_in",
+        "located_in",
+        "located_in"
+      ],
+      "path_node_indices": [
+        0,
+        4,
+        11,
+        8,
+        7
+      ],
+      "expected": 7,
+      "predicted": 7,
+      "correct": true,
+      "confidence": 0.9975457787513733
+    },
+    {
+      "seed": 1301,
+      "alias": "scalpel",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "action",
+        "uses",
+        "part"
+      ],
+      "path_node_indices": [
+        0,
+        8,
+        10,
+        10,
+        9
+      ],
+      "expected": 9,
+      "predicted": 9,
+      "correct": true,
+      "confidence": 0.998009979724884
+    },
+    {
+      "seed": 1301,
+      "alias": "scalpel",
+      "graph_nodes": 12,
+      "relation_names": [
+        "part",
+        "action",
+        "located_in",
+        "located_in"
+      ],
+      "path_node_indices": [
+        0,
+        5,
+        11,
+        10,
+        1
+      ],
+      "expected": 1,
+      "predicted": 1,
+      "correct": true,
+      "confidence": 0.9991629123687744
+    },
+    {
+      "seed": 1301,
+      "alias": "python",
+      "graph_nodes": 12,
+      "relation_names": [
+        "uses",
+        "part",
+        "part",
+        "located_in"
+      ],
+      "path_node_indices": [
+        0,
+        10,
+        8,
+        5,
+        0
+      ],
+      "expected": 0,
+      "predicted": 0,
+      "correct": true,
+      "confidence": 0.9957963228225708
+    }
+  ]
+}

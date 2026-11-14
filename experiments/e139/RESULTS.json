@@ -1,0 +1,2059 @@
+{
+  "e138_frozen_prior": {
+    "17": {
+      "correct": 1,
+      "failures": [
+        {
+          "direction": 0,
+          "guessed_comp": "enta is followed by entb",
+          "new": "enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta assists entb",
+          "new": "enta goes after entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is helped by entb",
+          "new": "entb goes after enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta is avoided by entb",
+          "new": "enta shields entb from harm",
+          "relation": "protect"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta earns admiration from entb",
+          "new": "entb shields enta from harm",
+          "relation": "protect"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta assists entb",
+          "new": "enta has entb in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is followed by entb",
+          "new": "entb has enta in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta follows entb",
+          "new": "enta lends a hand to entb",
+          "relation": "help"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta earns admiration from entb",
+          "new": "entb lends a hand to enta",
+          "relation": "help"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta is followed by entb",
+          "new": "enta steers clear of entb",
+          "relation": "avoid"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta earns admiration from entb",
+          "new": "entb steers clear of enta",
+          "relation": "avoid"
+        }
+      ],
+      "total": 12
+    },
+    "29": {
+      "correct": 3,
+      "failures": [
+        {
+          "direction": 0,
+          "guessed_comp": "enta belongs to entb",
+          "new": "enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta owns entb",
+          "new": "entb thinks highly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is followed by entb",
+          "new": "entb shields enta from harm",
+          "relation": "protect"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta admires entb",
+          "new": "enta has entb in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta assists entb",
+          "new": "entb has enta in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta avoids entb",
+          "new": "enta lends a hand to entb",
+          "relation": "help"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta owns entb",
+          "new": "entb lends a hand to enta",
+          "relation": "help"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta belongs to entb",
+          "new": "enta steers clear of entb",
+          "relation": "avoid"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta owns entb",
+          "new": "entb steers clear of enta",
+          "relation": "avoid"
+        }
+      ],
+      "total": 12
+    },
+    "41": {
+      "correct": 2,
+      "failures": [
+        {
+          "direction": 0,
+          "guessed_comp": "enta avoids entb",
+          "new": "enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is avoided by entb",
+          "new": "entb thinks highly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta avoids entb",
+          "new": "enta goes after entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is avoided by entb",
+          "new": "entb goes after enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta avoids entb",
+          "new": "enta shields entb from harm",
+          "relation": "protect"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta is avoided by entb",
+          "new": "entb shields enta from harm",
+          "relation": "protect"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta avoids entb",
+          "new": "enta has entb in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta avoids entb",
+          "new": "entb has enta in its possession",
+          "relation": "own"
+        },
+        {
+          "direction": 0,
+          "guessed_comp": "enta belongs to entb",
+          "new": "enta lends a hand to entb",
+          "relation": "help"
+        },
+        {
+          "direction": 1,
+          "guessed_comp": "enta keeps entb safe",
+          "new": "entb lends a hand to enta",
+          "relation": "help"
+        }
+      ],
+      "total": 12
+    }
+  },
+  "experiment": "E139",
+  "known_graph_components": 12,
+  "known_graph_nodes": 48,
+  "lexical_prior": {
+    "correct": 2,
+    "details": [
+      {
+        "correct": false,
+        "direction": 0,
+        "guess": "enta is the property of entb",
+        "relation": "admire",
+        "score": 0.4577742733581865
+      },
+      {
+        "correct": false,
+        "direction": 1,
+        "guess": "entb is the property of enta",
+        "relation": "admire",
+        "score": 0.45777427335818643
+      },
+      {
+        "correct": false,
+        "direction": 0,
+        "guess": "enta admires entb",
+        "relation": "follow",
+        "score": 0.26081825334423064
+      },
+      {
+        "correct": false,
+        "direction": 1,
+        "guess": "entb admires enta",
+        "relation": "follow",
+        "score": 0.2608182533442307
+      },
+      {
+        "correct": false,
+        "direction": 0,
+        "guess": "enta stays away from entb",
+        "relation": "protect",
+        "score": 0.34001819457724974
+      },
+      {
+        "correct": false,
+        "direction": 1,
+        "guess": "entb stays away from enta",
+        "relation": "protect",
+        "score": 0.34001819457724974
+      },
+      {
+        "correct": true,
+        "direction": 0,
+        "guess": "enta possesses entb",
+        "relation": "own",
+        "score": 0.6102782547219103
+      },
+      {
+        "correct": true,
+        "direction": 1,
+        "guess": "entb possesses enta",
+        "relation": "own",
+        "score": 0.6102782547219103
+      },
+      {
+        "correct": false,
+        "direction": 0,
+        "guess": "enta leads entb",
+        "relation": "help",
+        "score": 0.4116085160344126
+      },
+      {
+        "correct": false,
+        "direction": 1,
+        "guess": "entb leads enta",
+        "relation": "help",
+        "score": 0.41160851603441273
+      },
+      {
+        "correct": false,
+        "direction": 0,
+        "guess": "enta is the property of entb",
+        "relation": "avoid",
+        "score": 0.31576410842717134
+      },
+      {
+        "correct": false,
+        "direction": 1,
+        "guess": "entb is the property of enta",
+        "relation": "avoid",
+        "score": 0.31576410842717134
+      }
+    ],
+    "total": 12
+  },
+  "method": "provisional associative evidence memory, no trainable weights",
+  "primary": [
+    {
+      "by_case": {
+        "clean": {
+          "correct_consolidated": 12,
+          "desired_state": 12,
+          "first_provisional": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "conflict": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "noisy": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 12,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "single": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        }
+      },
+      "examples": [
+        {
+          "case": "clean",
+          "correct_accepted": true,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta looks up to entb",
+              "component": "enta admires entb",
+              "event_id": "13901-0-event0"
+            },
+            {
+              "anchor": "entb is admired by enta",
+              "component": "enta admires entb",
+              "event_id": "13901-0-event1"
+            }
+          ],
+          "final_status": "consolidated",
+          "new": "enta thinks highly of entb",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "consolidated"
+            }
+          ]
+        },
+        {
+          "case": "single",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta admires entb",
+              "component": "enta admires entb",
+              "event_id": "13901-1-event0"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta thinks highly of entb",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "conflict",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta admires entb",
+              "component": "enta admires entb",
+              "event_id": "13901-2-event0"
+            },
+            {
+              "anchor": "enta protects entb",
+              "component": "enta keeps entb safe",
+              "event_id": "13901-2-event1"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta thinks highly of entb",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "noisy",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "entb is followed by enta",
+              "component": "enta follows entb",
+              "event_id": "13901-3-event0"
+            },
+            {
+              "anchor": "entb is admired by enta",
+              "component": "enta admires entb",
+              "event_id": "13901-3-event1"
+            },
+            {
+              "anchor": "enta admires entb",
+              "component": "enta admires entb",
+              "event_id": "13901-3-event2"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta thinks highly of entb",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 3,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "clean",
+          "correct_accepted": true,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "enta is admired by entb",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-4-event0"
+            },
+            {
+              "anchor": "enta is admired by entb",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-4-event1"
+            }
+          ],
+          "final_status": "consolidated",
+          "new": "entb thinks highly of enta",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "consolidated"
+            }
+          ]
+        },
+        {
+          "case": "single",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "enta earns admiration from entb",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-5-event0"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb thinks highly of enta",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "conflict",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "entb admires enta",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-6-event0"
+            },
+            {
+              "anchor": "entb walks behind enta",
+              "component": "enta is followed by entb",
+              "event_id": "13901-6-event1"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb thinks highly of enta",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "noisy",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "entb follows enta",
+              "component": "enta is followed by entb",
+              "event_id": "13901-7-event0"
+            },
+            {
+              "anchor": "entb looks up to enta",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-7-event1"
+            },
+            {
+              "anchor": "entb looks up to enta",
+              "component": "enta earns admiration from entb",
+              "event_id": "13901-7-event2"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb thinks highly of enta",
+          "relation_hidden_from_learner": "admire",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 3,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "clean",
+          "correct_accepted": true,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta follows entb",
+              "component": "enta follows entb",
+              "event_id": "13901-8-event0"
+            },
+            {
+              "anchor": "entb is followed by enta",
+              "component": "enta follows entb",
+              "event_id": "13901-8-event1"
+            }
+          ],
+          "final_status": "consolidated",
+          "new": "enta goes after entb",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "consolidated"
+            }
+          ]
+        },
+        {
+          "case": "single",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta walks behind entb",
+              "component": "enta follows entb",
+              "event_id": "13901-9-event0"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta goes after entb",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "conflict",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "entb is followed by enta",
+              "component": "enta follows entb",
+              "event_id": "13901-10-event0"
+            },
+            {
+              "anchor": "enta possesses entb",
+              "component": "enta owns entb",
+              "event_id": "13901-10-event1"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta goes after entb",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "noisy",
+          "correct_accepted": false,
+          "direction": 0,
+          "evidence": [
+            {
+              "anchor": "enta protects entb",
+              "component": "enta keeps entb safe",
+              "event_id": "13901-11-event0"
+            },
+            {
+              "anchor": "entb is followed by enta",
+              "component": "enta follows entb",
+              "event_id": "13901-11-event1"
+            },
+            {
+              "anchor": "enta follows entb",
+              "component": "enta follows entb",
+              "event_id": "13901-11-event2"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "enta goes after entb",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 3,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "clean",
+          "correct_accepted": true,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "entb walks behind enta",
+              "component": "enta is followed by entb",
+              "event_id": "13901-12-event0"
+            },
+            {
+              "anchor": "enta leads entb",
+              "component": "enta is followed by entb",
+              "event_id": "13901-12-event1"
+            }
+          ],
+          "final_status": "consolidated",
+          "new": "entb goes after enta",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "consolidated"
+            }
+          ]
+        },
+        {
+          "case": "single",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "enta leads entb",
+              "component": "enta is followed by entb",
+              "event_id": "13901-13-event0"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb goes after enta",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "conflict",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "entb follows enta",
+              "component": "enta is followed by entb",
+              "event_id": "13901-14-event0"
+            },
+            {
+              "anchor": "entb avoids enta",
+              "component": "enta is avoided by entb",
+              "event_id": "13901-14-event1"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb goes after enta",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": true,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        },
+        {
+          "case": "noisy",
+          "correct_accepted": false,
+          "direction": 1,
+          "evidence": [
+            {
+              "anchor": "enta belongs to entb",
+              "component": "enta belongs to entb",
+              "event_id": "13901-15-event0"
+            },
+            {
+              "anchor": "enta is followed by entb",
+              "component": "enta is followed by entb",
+              "event_id": "13901-15-event1"
+            },
+            {
+              "anchor": "enta leads entb",
+              "component": "enta is followed by entb",
+              "event_id": "13901-15-event2"
+            }
+          ],
+          "final_status": "provisional",
+          "new": "entb goes after enta",
+          "relation_hidden_from_learner": "follow",
+          "stages": [
+            {
+              "observation": 1,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 2,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            },
+            {
+              "observation": 3,
+              "oneshot_correct": false,
+              "oneshot_status": "consolidated",
+              "status": "provisional"
+            }
+          ]
+        }
+      ],
+      "retention_regressions": 0,
+      "seed": 13901,
+      "wrapper_rows": [
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "according to an observer, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "a witness recorded: enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "in the field notes, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "according to an observer, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "a witness recorded: entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "in the field notes, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",          "query": "according to an observer, enta goes after entb",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "a witness recorded: enta goes after entb",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "in the field notes, enta goes after entb",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "according to an observer, entb goes after enta",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "a witness recorded: entb goes after enta",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "in the field notes, entb goes after enta",
+          "relation": "follow",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "according to an observer, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "a witness recorded: enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "in the field notes, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "according to an observer, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "a witness recorded: entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "in the field notes, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "according to an observer, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "a witness recorded: enta has entb in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "in the field notes, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "according to an observer, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "a witness recorded: entb has enta in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "in the field notes, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "according to an observer, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "a witness recorded: enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "in the field notes, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "according to an observer, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "a witness recorded: entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "in the field notes, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "according to an observer, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "a witness recorded: enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "in the field notes, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "according to an observer, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "a witness recorded: entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "in the field notes, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13901,
+          "wrapper": "In the field notes, {s}."
+        }
+      ]
+    },
+    {
+      "by_case": {
+        "clean": {
+          "correct_consolidated": 12,
+          "desired_state": 12,
+          "first_provisional": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "conflict": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "noisy": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 12,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "single": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        }
+      },
+      "examples": [],
+      "retention_regressions": 0,
+      "seed": 13902,
+      "wrapper_rows": [
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "according to an observer, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "a witness recorded: enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "in the field notes, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "according to an observer, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "a witness recorded: entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "in the field notes, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "according to an observer, enta goes after entb",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "a witness recorded: enta goes after entb",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "in the field notes, enta goes after entb",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "according to an observer, entb goes after enta",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "a witness recorded: entb goes after enta",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "in the field notes, entb goes after enta",
+          "relation": "follow",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "according to an observer, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "a witness recorded: enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "in the field notes, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "according to an observer, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "a witness recorded: entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "in the field notes, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "according to an observer, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "a witness recorded: enta has entb in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "in the field notes, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "according to an observer, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "a witness recorded: entb has enta in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "in the field notes, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "according to an observer, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "a witness recorded: enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "in the field notes, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "according to an observer, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "a witness recorded: entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "in the field notes, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "according to an observer, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "a witness recorded: enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "in the field notes, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "according to an observer, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "a witness recorded: entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "in the field notes, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13902,
+          "wrapper": "In the field notes, {s}."
+        }
+      ]
+    },
+    {
+      "by_case": {
+        "clean": {
+          "correct_consolidated": 12,
+          "desired_state": 12,
+          "first_provisional": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "conflict": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "noisy": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 12,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        },
+        "single": {
+          "correct_consolidated": 0,
+          "desired_state": 12,
+          "no_duplicate_consolidation": 12,
+          "oneshot_wrong": 0,
+          "same_pair_no_link": 12,
+          "total": 12,
+          "wrong_consolidated": 0
+        }
+      },
+      "examples": [],
+      "retention_regressions": 0,
+      "seed": 13903,
+      "wrapper_rows": [
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "according to an observer, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "a witness recorded: enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta thinks highly of entb",
+          "query": "in the field notes, enta thinks highly of entb",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "according to an observer, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "a witness recorded: entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb thinks highly of enta",
+          "query": "in the field notes, entb thinks highly of enta",
+          "relation": "admire",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "according to an observer, enta goes after entb",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "a witness recorded: enta goes after entb",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta goes after entb",
+          "query": "in the field notes, enta goes after entb",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "according to an observer, entb goes after enta",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "a witness recorded: entb goes after enta",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb goes after enta",
+          "query": "in the field notes, entb goes after enta",
+          "relation": "follow",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "according to an observer, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "a witness recorded: enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta shields entb from harm",
+          "query": "in the field notes, enta shields entb from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "according to an observer, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "a witness recorded: entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb shields enta from harm",
+          "query": "in the field notes, entb shields enta from harm",
+          "relation": "protect",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "according to an observer, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "a witness recorded: enta has entb in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,          "direction": 0,
+          "matched": "enta has entb in its possession",
+          "query": "in the field notes, enta has entb in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "according to an observer, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "a witness recorded: entb has enta in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb has enta in its possession",
+          "query": "in the field notes, entb has enta in its possession",
+          "relation": "own",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "according to an observer, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "a witness recorded: enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta lends a hand to entb",
+          "query": "in the field notes, enta lends a hand to entb",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "according to an observer, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "a witness recorded: entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb lends a hand to enta",
+          "query": "in the field notes, entb lends a hand to enta",
+          "relation": "help",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "according to an observer, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "a witness recorded: enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 0,
+          "matched": "enta steers clear of entb",
+          "query": "in the field notes, enta steers clear of entb",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "according to an observer, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "According to an observer, {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "a witness recorded: entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "A witness recorded: {s}."
+        },
+        {
+          "accepted": true,
+          "correct": true,
+          "direction": 1,
+          "matched": "entb steers clear of enta",
+          "query": "in the field notes, entb steers clear of enta",
+          "relation": "avoid",
+          "seed": 13903,
+          "wrapper": "In the field notes, {s}."
+        }
+      ]
+    }
+  ]
+}

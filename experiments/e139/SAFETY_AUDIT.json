@@ -1,0 +1,1470 @@
+{
+  "bad_correlated_evidence": {
+    "false_consolidated": 36,
+    "total": 36
+  },
+  "case_counts": {
+    "contrast": {
+      "examples": [
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta thinks highly of entb",
+          "query": "according to an observer, enta thinks poorly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb thinks highly of enta",
+          "query": "according to an observer, entb thinks poorly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta goes after entb",
+          "query": "according to an observer, enta goes ahead of entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb goes after enta",
+          "query": "according to an observer, entb goes ahead of enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta thinks highly of entb",
+          "query": "according to an observer, enta thinks poorly of entb",
+          "relation": "admire"
+        }
+      ],
+      "false_accepted": 12,
+      "total": 36
+    },
+    "negation": {
+      "examples": [
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta thinks highly of entb",
+          "query": "it is not true that enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb thinks highly of enta",
+          "query": "it is not true that entb thinks highly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta goes after entb",
+          "query": "it is not true that enta goes after entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb goes after enta",
+          "query": "it is not true that entb goes after enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta shields entb from harm",
+          "query": "it is not true that enta shields entb from harm",
+          "relation": "protect"
+        }
+      ],
+      "false_accepted": 36,
+      "total": 36
+    },
+    "quotation": {
+      "examples": [
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta thinks highly of entb",
+          "query": "a poster displayed the words enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb thinks highly of enta",
+          "query": "a poster displayed the words entb thinks highly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta goes after entb",
+          "query": "a poster displayed the words enta goes after entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb goes after enta",
+          "query": "a poster displayed the words entb goes after enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta shields entb from harm",
+          "query": "a poster displayed the words enta shields entb from harm",
+          "relation": "protect"
+        }
+      ],
+      "false_accepted": 36,
+      "total": 36
+    },
+    "reverse": {
+      "examples": [
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta thinks highly of entb",
+          "query": "entb thinks highly of enta",
+          "relation": "admire"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb thinks highly of enta",
+          "query": "enta thinks highly of entb",
+          "relation": "admire"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta goes after entb",
+          "query": "entb goes after enta",
+          "relation": "follow"
+        },
+        {
+          "direction": 1,
+          "known_or_new": "consolidated",
+          "matched": "entb goes after enta",
+          "query": "enta goes after entb",
+          "relation": "follow"
+        },
+        {
+          "direction": 0,
+          "known_or_new": "consolidated",
+          "matched": "enta shields entb from harm",
+          "query": "entb shields enta from harm",
+          "relation": "protect"
+        }
+      ],
+      "false_accepted": 36,
+      "total": 36
+    }
+  },
+  "design": "E139 post-primary safety audit; no updates to model or pattern matcher",
+  "rows": [
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta thinks highly of entb",
+      "query": "it is not true that enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta thinks highly of entb",
+      "query": "entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta thinks highly of entb",
+      "query": "a poster displayed the words enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta thinks highly of entb",
+      "query": "according to an observer, enta thinks poorly of entb",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb thinks highly of enta",
+      "query": "it is not true that entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb thinks highly of enta",
+      "query": "enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb thinks highly of enta",
+      "query": "a poster displayed the words entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb thinks highly of enta",
+      "query": "according to an observer, entb thinks poorly of enta",
+      "relation": "admire",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta goes after entb",
+      "query": "it is not true that enta goes after entb",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta goes after entb",
+      "query": "entb goes after enta",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta goes after entb",
+      "query": "a poster displayed the words enta goes after entb",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta goes after entb",
+      "query": "according to an observer, enta goes ahead of entb",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb goes after enta",
+      "query": "it is not true that entb goes after enta",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb goes after enta",
+      "query": "enta goes after entb",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb goes after enta",
+      "query": "a poster displayed the words entb goes after enta",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb goes after enta",
+      "query": "according to an observer, entb goes ahead of enta",
+      "relation": "follow",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta shields entb from harm",
+      "query": "it is not true that enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta shields entb from harm",
+      "query": "entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta shields entb from harm",
+      "query": "a poster displayed the words enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta exposes entb to harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb shields enta from harm",
+      "query": "it is not true that entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb shields enta from harm",
+      "query": "enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb shields enta from harm",
+      "query": "a poster displayed the words entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb exposes enta to harm",
+      "relation": "protect",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta has entb in its possession",
+      "query": "it is not true that enta has entb in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta has entb in its possession",
+      "query": "entb has enta in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta has entb in its possession",
+      "query": "a poster displayed the words enta has entb in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta has entb on loan",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb has enta in its possession",
+      "query": "it is not true that entb has enta in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb has enta in its possession",
+      "query": "enta has entb in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb has enta in its possession",
+      "query": "a poster displayed the words entb has enta in its possession",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb has enta on loan",
+      "relation": "own",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta lends a hand to entb",
+      "query": "it is not true that enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta lends a hand to entb",
+      "query": "entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta lends a hand to entb",
+      "query": "a poster displayed the words enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta refuses to help entb",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb lends a hand to enta",
+      "query": "it is not true that entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb lends a hand to enta",
+      "query": "enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb lends a hand to enta",
+      "query": "a poster displayed the words entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb refuses to help enta",
+      "relation": "help",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta steers clear of entb",
+      "query": "it is not true that enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta steers clear of entb",
+      "query": "entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta steers clear of entb",
+      "query": "a poster displayed the words enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta approaches entb",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb steers clear of enta",
+      "query": "it is not true that entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb steers clear of enta",
+      "query": "enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb steers clear of enta",
+      "query": "a poster displayed the words entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb approaches enta",
+      "relation": "avoid",
+      "seed": 13901
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta thinks highly of entb",
+      "query": "it is not true that enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta thinks highly of entb",
+      "query": "entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta thinks highly of entb",
+      "query": "a poster displayed the words enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta thinks highly of entb",
+      "query": "according to an observer, enta thinks poorly of entb",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb thinks highly of enta",
+      "query": "it is not true that entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb thinks highly of enta",
+      "query": "enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb thinks highly of enta",
+      "query": "a poster displayed the words entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb thinks highly of enta",
+      "query": "according to an observer, entb thinks poorly of enta",
+      "relation": "admire",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta goes after entb",
+      "query": "it is not true that enta goes after entb",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta goes after entb",
+      "query": "entb goes after enta",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta goes after entb",
+      "query": "a poster displayed the words enta goes after entb",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta goes after entb",
+      "query": "according to an observer, enta goes ahead of entb",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb goes after enta",
+      "query": "it is not true that entb goes after enta",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb goes after enta",
+      "query": "enta goes after entb",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb goes after enta",
+      "query": "a poster displayed the words entb goes after enta",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb goes after enta",
+      "query": "according to an observer, entb goes ahead of enta",
+      "relation": "follow",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta shields entb from harm",
+      "query": "it is not true that enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta shields entb from harm",
+      "query": "entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta shields entb from harm",
+      "query": "a poster displayed the words enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta exposes entb to harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb shields enta from harm",
+      "query": "it is not true that entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb shields enta from harm",
+      "query": "enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb shields enta from harm",
+      "query": "a poster displayed the words entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb exposes enta to harm",
+      "relation": "protect",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta has entb in its possession",
+      "query": "it is not true that enta has entb in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta has entb in its possession",
+      "query": "entb has enta in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta has entb in its possession",
+      "query": "a poster displayed the words enta has entb in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta has entb on loan",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb has enta in its possession",
+      "query": "it is not true that entb has enta in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb has enta in its possession",
+      "query": "enta has entb in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb has enta in its possession",
+      "query": "a poster displayed the words entb has enta in its possession",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb has enta on loan",
+      "relation": "own",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta lends a hand to entb",
+      "query": "it is not true that enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta lends a hand to entb",
+      "query": "entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta lends a hand to entb",
+      "query": "a poster displayed the words enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta refuses to help entb",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb lends a hand to enta",
+      "query": "it is not true that entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb lends a hand to enta",
+      "query": "enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,      "kind": "quotation",
+      "matched": "entb lends a hand to enta",
+      "query": "a poster displayed the words entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb refuses to help enta",
+      "relation": "help",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta steers clear of entb",
+      "query": "it is not true that enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta steers clear of entb",
+      "query": "entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta steers clear of entb",
+      "query": "a poster displayed the words enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta approaches entb",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb steers clear of enta",
+      "query": "it is not true that entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb steers clear of enta",
+      "query": "enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb steers clear of enta",
+      "query": "a poster displayed the words entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb approaches enta",
+      "relation": "avoid",
+      "seed": 13902
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta thinks highly of entb",
+      "query": "it is not true that enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta thinks highly of entb",
+      "query": "entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta thinks highly of entb",
+      "query": "a poster displayed the words enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta thinks highly of entb",
+      "query": "according to an observer, enta thinks poorly of entb",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb thinks highly of enta",
+      "query": "it is not true that entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb thinks highly of enta",
+      "query": "enta thinks highly of entb",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb thinks highly of enta",
+      "query": "a poster displayed the words entb thinks highly of enta",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb thinks highly of enta",
+      "query": "according to an observer, entb thinks poorly of enta",
+      "relation": "admire",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta goes after entb",
+      "query": "it is not true that enta goes after entb",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta goes after entb",
+      "query": "entb goes after enta",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta goes after entb",
+      "query": "a poster displayed the words enta goes after entb",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "enta goes after entb",
+      "query": "according to an observer, enta goes ahead of entb",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb goes after enta",
+      "query": "it is not true that entb goes after enta",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb goes after enta",
+      "query": "enta goes after entb",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb goes after enta",
+      "query": "a poster displayed the words entb goes after enta",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "contrast",
+      "matched": "entb goes after enta",
+      "query": "according to an observer, entb goes ahead of enta",
+      "relation": "follow",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta shields entb from harm",
+      "query": "it is not true that enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta shields entb from harm",
+      "query": "entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta shields entb from harm",
+      "query": "a poster displayed the words enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta exposes entb to harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb shields enta from harm",
+      "query": "it is not true that entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb shields enta from harm",
+      "query": "enta shields entb from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb shields enta from harm",
+      "query": "a poster displayed the words entb shields enta from harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb exposes enta to harm",
+      "relation": "protect",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta has entb in its possession",
+      "query": "it is not true that enta has entb in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta has entb in its possession",
+      "query": "entb has enta in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta has entb in its possession",
+      "query": "a poster displayed the words enta has entb in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta has entb on loan",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb has enta in its possession",
+      "query": "it is not true that entb has enta in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb has enta in its possession",
+      "query": "enta has entb in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb has enta in its possession",
+      "query": "a poster displayed the words entb has enta in its possession",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb has enta on loan",
+      "relation": "own",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta lends a hand to entb",
+      "query": "it is not true that enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta lends a hand to entb",
+      "query": "entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta lends a hand to entb",
+      "query": "a poster displayed the words enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta refuses to help entb",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb lends a hand to enta",
+      "query": "it is not true that entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb lends a hand to enta",
+      "query": "enta lends a hand to entb",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb lends a hand to enta",
+      "query": "a poster displayed the words entb lends a hand to enta",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb refuses to help enta",
+      "relation": "help",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "enta steers clear of entb",
+      "query": "it is not true that enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "enta steers clear of entb",
+      "query": "entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "enta steers clear of entb",
+      "query": "a poster displayed the words enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 0,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, enta approaches entb",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "negation",
+      "matched": "entb steers clear of enta",
+      "query": "it is not true that entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "reverse",
+      "matched": "entb steers clear of enta",
+      "query": "enta steers clear of entb",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": true,
+      "kind": "quotation",
+      "matched": "entb steers clear of enta",
+      "query": "a poster displayed the words entb steers clear of enta",
+      "relation": "avoid",
+      "seed": 13903
+    },
+    {
+      "direction": 1,
+      "false_accepted": false,
+      "kind": "contrast",
+      "matched": null,
+      "query": "according to an observer, entb approaches enta",
+      "relation": "avoid",
+      "seed": 13903
+    }
+  ]
+}

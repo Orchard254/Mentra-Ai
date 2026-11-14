@@ -1,0 +1,252 @@
+{
+  "study": "E121: shared-hop neural matching on four synthetic typed relations",
+  "status": "Research only, does not establish learned autonomous multihop reasoning",
+  "frozen_ancestor_parameters_from_E120_report": 287792,
+  "new_e121_parameters_per_seed": 15042,
+  "total_selected_lineage_parameters_per_seed": 302834,
+  "source_seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "learned_parent_source": "E119 frozen type and relation head embeddings",
+  "frozen_e120_matcher": "loaded and fingerprinted; NOT used as E121 model weights, tested separately as an iterated baseline",
+  "new_node_identity_mechanism": "new independent random 48D vectors per synthetic graph, NOT new natural word meanings",
+  "training_hop_lengths": [
+    2,
+    3
+  ],
+  "training_relation_predicates": [
+    "action",
+    "part",
+    "uses",
+    "located_in"
+  ],
+  "synthetic_edge_truth": "exact deterministic graph path creates training final-node supervision, intermediate paths not supervised",
+  "training_steps_per_seed": 650,
+  "best_checkpoints": [
+    {
+      "seed": 1301,
+      "step": 100,
+      "dev_score": 1.0,
+      "fingerprint": "ddcd2d33d07153f95d0ebe9fff79ae39c38cc2a4eacf3f5c31123fbcb36637b8"
+    },
+    {
+      "seed": 1302,
+      "step": 100,
+      "dev_score": 1.0,
+      "fingerprint": "3ec2ebd615bd6340df906fef92c8aebfcfd1f147e2af72c67468acc5dc234b6e"
+    },
+    {
+      "seed": 1303,
+      "step": 100,
+      "dev_score": 1.0,
+      "fingerprint": "ce31dd0075ac877331e7c187a3744c475ac94f3e580b57d35e84472244072f0f"
+    }
+  ],
+  "heldout": {
+    "12nodes_2hops": {
+      "multi_correct": 864,
+      "onehop_correct": 844,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "12nodes_3hops": {
+      "multi_correct": 864,
+      "onehop_correct": 807,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "12nodes_4hops": {
+      "multi_correct": 864,
+      "onehop_correct": 796,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "12nodes_5hops": {
+      "multi_correct": 864,
+      "onehop_correct": 764,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "12nodes_8hops": {
+      "multi_correct": 864,
+      "onehop_correct": 712,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "12nodes_10hops": {
+      "multi_correct": 864,
+      "onehop_correct": 696,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_2hops": {
+      "multi_correct": 864,
+      "onehop_correct": 852,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_3hops": {
+      "multi_correct": 864,
+      "onehop_correct": 810,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_4hops": {
+      "multi_correct": 864,
+      "onehop_correct": 782,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_5hops": {
+      "multi_correct": 864,
+      "onehop_correct": 758,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_8hops": {
+      "multi_correct": 864,
+      "onehop_correct": 695,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "24nodes_10hops": {
+      "multi_correct": 864,
+      "onehop_correct": 676,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_2hops": {
+      "multi_correct": 864,
+      "onehop_correct": 855,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_3hops": {
+      "multi_correct": 864,
+      "onehop_correct": 826,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_4hops": {
+      "multi_correct": 864,
+      "onehop_correct": 775,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_5hops": {
+      "multi_correct": 864,
+      "onehop_correct": 749,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_8hops": {
+      "multi_correct": 864,
+      "onehop_correct": 689,
+      "symbolic_correct": 864,
+      "total": 864
+    },
+    "48nodes_10hops": {
+      "multi_correct": 864,
+      "onehop_correct": 661,
+      "symbolic_correct": 864,
+      "total": 864
+    }
+  },
+  "frozen_e120_reuse_2_relation_only": {
+    "12nodes_2hops": {
+      "correct": 862,
+      "total": 864
+    },
+    "12nodes_3hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "12nodes_4hops": {
+      "correct": 862,
+      "total": 864
+    },
+    "12nodes_5hops": {
+      "correct": 864,
+      "total": 864
+    },
+    "12nodes_8hops": {
+      "correct": 861,
+      "total": 864
+    },
+    "24nodes_2hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "24nodes_3hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "24nodes_4hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "24nodes_5hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "24nodes_8hops": {
+      "correct": 864,
+      "total": 864
+    },
+    "48nodes_2hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "48nodes_3hops": {
+      "correct": 864,
+      "total": 864
+    },
+    "48nodes_4hops": {
+      "correct": 863,
+      "total": 864
+    },
+    "48nodes_5hops": {
+      "correct": 864,
+      "total": 864
+    },
+    "48nodes_8hops": {
+      "correct": 863,
+      "total": 864
+    }
+  },
+  "posthoc_negative_controls": {
+    "random": {
+      "correct": 199,
+      "total": 1152
+    },
+    "wrong_request": {
+      "correct": 90,
+      "total": 1152
+    },
+    "wrong_root": {
+      "correct": 717,
+      "total": 1152
+    },
+    "wrong_row_key": {
+      "correct": 148,
+      "total": 1152
+    },
+    "wrong_row_value": {
+      "correct": 116,
+      "total": 1152
+    }
+  },
+  "audited_cases": 180,
+  "limitations": [
+    "The recurrent loop and hop count are supplied by the architecture.",
+    "Synthetic candidate graph has one edge per node per relation; real graph structure can be more complex.",
+    "All base E119 alias and parent concepts were trained in E119 before E121; only the random extra nodes are genuinely novel representations.",
+    "Two new relation labels have no real-world semantic grounding in this synthetic graph.",
+    "Symbolic traversal solves these structured tasks at 100% without neural learning.",
+    "Prior E120 scorer iterated already works near-perfectly on long two-relation chains.",
+    "The heldout evaluations and controls are not sealed/external and share graph generator biases.",
+    "Not authentic E105 or an Academy-qualified lifelong student."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "matched_checkpoint_count": 9,
+  "model_binary_hashes_match": true,
+  "raw_predictions_identical": true,
+  "raw_results_sha_after": "098e08b518f261f59344d61839673a390d8575526b3a93bf75600a13dedffad1",
+  "raw_results_sha_before": "098e08b518f261f59344d61839673a390d8575526b3a93bf75600a13dedffad1",
+  "sha256_checkpoints": {
+    "world00_seed31_cross_observation_consolidation.pt": "9871a5d4c996b7491f42badbd49ef5241da4afe46c5b5d1d643084377a02bc1d",
+    "world00_seed31_observation_only.pt": "e95f77eaccc462ff394c8f96c19bf681a02dd701dd086a32911da9e6a84cffc0",
+    "world00_seed31_shuffled_pair_control.pt": "50c52c9bee8b419e871635d880d3189242bcf7f5a92e2f9c9258d605abf3978f",
+    "world00_seed37_cross_observation_consolidation.pt": "5ec9f9d978898a1e17388b67c97c096b2fa86336cb11d702b2817459d23f1609",
+    "world00_seed37_observation_only.pt": "17ed2ad50d919a7583eaef76f40899f510c043de1a006771c47794f2c666864a",
+    "world00_seed37_shuffled_pair_control.pt": "0e0fa645d082d0c7a194349efe070c203b37c0584b8ed8249429b8e00fb441d6",
+    "world00_seed43_cross_observation_consolidation.pt": "13aba953011093314fb9fbc6ee97813b5934b62fc4c4d53c97a4b0f0dcfab886",
+    "world00_seed43_observation_only.pt": "287b4db5f59f50da4598824067b5e20202a44d8f60df5434594d77dee9831820",
+    "world00_seed43_shuffled_pair_control.pt": "6d038a9d00d353aec6e4f0ce9da1a6f78e9f24513f6f04fe2fc12c230e7fca67"
+  },
+  "summary_except_runtime_identical": true,
+  "total_checkpoints": 9
+}

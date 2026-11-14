@@ -1,0 +1,822 @@
+{
+  "purpose": "E115 independent-of-training fresh author confirmation for new word types",
+  "note": "Not sealed blind: words chosen by current researcher. Models and thresholds were trained/saved before confirmation.",
+  "splits": {
+    "new_real": {
+      "count": 270,
+      "sha256": "79ebe3fc02d81fb54c52dc683d1b3fd0941f483c5afd70bc579ee588daf47695"
+    },
+    "new_one_edit_near_bank": {
+      "count": 80,
+      "sha256": "1af3bf08db74f28c3827799f05fcc9cb9fad9e25c84eea99a1f03279c309f2ab"
+    }
+  },
+  "seeds": {
+    "1301": {
+      "new_real": {
+        "words": 270,
+        "rows": 1080,
+        "sha256": "79ebe3fc02d81fb54c52dc683d1b3fd0941f483c5afd70bc579ee588daf47695",
+        "scores": {
+          "two_gate": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 432,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "direct": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 5,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "E114": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 441,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "unchanged": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "always_accept": {
+            "correct": 268,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 2,
+            "changed": 5,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.24815
+          },
+          "e113_fixed_gate": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 1,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "prefer_e109_probability": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 270,
+              "total": 270,
+              "original_correct": 270,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "two_gate": {
+              "correct": 270,
+              "total": 270,
+              "original_correct": 270,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "direct": {
+              "correct": 270,
+              "total": 270,
+              "original_correct": 270,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "naturally_wrong_examples": []
+      },
+      "new_one_edit_near_bank": {
+        "words": 80,
+        "rows": 320,
+        "sha256": "1af3bf08db74f28c3827799f05fcc9cb9fad9e25c84eea99a1f03279c309f2ab",
+        "scores": {
+          "two_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 216,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "direct": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 121,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "E114": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 225,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "unchanged": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "always_accept": {
+            "correct": 0,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 80,
+            "changed": 121,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.0
+          },
+          "e113_fixed_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 39,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "prefer_e109_probability": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "two_gate": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "direct": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "naturally_wrong_examples": []
+      }
+    },
+    "1302": {
+      "new_real": {
+        "words": 270,
+        "rows": 1080,
+        "sha256": "79ebe3fc02d81fb54c52dc683d1b3fd0941f483c5afd70bc579ee588daf47695",
+        "scores": {
+          "two_gate": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 383,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "direct": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 3,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "E114": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 352,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "unchanged": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "always_accept": {
+            "correct": 268,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 2,
+            "changed": 3,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.24815
+          },
+          "e113_fixed_gate": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 1,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "prefer_e109_probability": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 270,
+            "total": 1080,
+            "original_correct": 270,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            },
+            "two_gate": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            },
+            "direct": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            }
+          }
+        },
+        "naturally_wrong_examples": [
+          {
+            "gold": "exemplifying",
+            "old": "eeemplifying",
+            "two_gate": "eeemplifying",
+            "direct": "eeemplifying"
+          }
+        ]
+      },
+      "new_one_edit_near_bank": {
+        "words": 80,
+        "rows": 320,
+        "sha256": "1af3bf08db74f28c3827799f05fcc9cb9fad9e25c84eea99a1f03279c309f2ab",
+        "scores": {
+          "two_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 220,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "direct": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 108,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "E114": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 195,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "unchanged": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "always_accept": {
+            "correct": 0,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 80,
+            "changed": 108,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.0
+          },
+          "e113_fixed_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 28,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "prefer_e109_probability": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "two_gate": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "direct": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "naturally_wrong_examples": []
+      }
+    },
+    "1303": {
+      "new_real": {
+        "words": 270,
+        "rows": 1080,
+        "sha256": "79ebe3fc02d81fb54c52dc683d1b3fd0941f483c5afd70bc579ee588daf47695",
+        "scores": {
+          "two_gate": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 406,
+            "accepted": 0,
+            "accuracy": 0.25093
+          },
+          "direct": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 3,
+            "accepted": 0,
+            "accuracy": 0.25093
+          },
+          "E114": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 470,
+            "accepted": 0,
+            "accuracy": 0.25093
+          },
+          "unchanged": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25093
+          },
+          "always_accept": {
+            "correct": 269,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 2,
+            "changed": 3,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.24907
+          },
+          "e113_fixed_gate": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 1,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25093
+          },
+          "prefer_e109_probability": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25093
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 271,
+            "total": 1080,
+            "original_correct": 271,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25093
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            },
+            "two_gate": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            },
+            "direct": {
+              "correct": 269,
+              "total": 270,
+              "original_correct": 269,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 0.9963
+            }
+          }
+        },
+        "naturally_wrong_examples": [
+          {
+            "gold": "unanimously",
+            "old": "unnnimously",
+            "two_gate": "unnnimously",
+            "direct": "unnnimously"
+          }
+        ]
+      },
+      "new_one_edit_near_bank": {
+        "words": 80,
+        "rows": 320,
+        "sha256": "1af3bf08db74f28c3827799f05fcc9cb9fad9e25c84eea99a1f03279c309f2ab",
+        "scores": {
+          "two_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 221,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "direct": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 128,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "E114": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": 239,
+            "accepted": 0,
+            "accuracy": 0.25
+          },
+          "unchanged": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "always_accept": {
+            "correct": 0,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 80,
+            "changed": 128,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.0
+          },
+          "e113_fixed_gate": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 48,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "prefer_e109_probability": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "ideal_oracle_NOT_DEPLOYABLE": {
+            "correct": 80,
+            "total": 320,
+            "original_correct": 80,
+            "repaired": 0,
+            "broken": 0,
+            "changed": 0,
+            "queries": null,
+            "accepted": null,
+            "accuracy": 0.25
+          },
+          "greedy_breakdown": {
+            "unchanged": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "two_gate": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            },
+            "direct": {
+              "correct": 80,
+              "total": 80,
+              "original_correct": 80,
+              "repaired": 0,
+              "broken": 0,
+              "changed": 0,
+              "queries": null,
+              "accepted": null,
+              "accuracy": 1.0
+            }
+          }
+        },
+        "naturally_wrong_examples": []
+      }
+    }
+  }
+}

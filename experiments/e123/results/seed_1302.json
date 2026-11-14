@@ -1,0 +1,1623 @@
+{
+  "seed": 1302,
+  "params": 3364,
+  "new_fingerprint": "5b4a1b423ce96b78b00c1a603f8ba2a6201ac2484a93855da19218ffd7df293a",
+  "frozen_parent": {
+    "E119": {
+      "mentra_e119/results/seed_1302/relationship_memory.pt": "e1dc547b017d66cf9bfbec86f8d94e1818341e40cbcdaf8563bd37848d4b9fe7",
+      "mentra_e119/results/seed_1302/type_links.pt": "ca255378e30d7227e2dca7e477889eee4e9594189322aac9e3eab8e931585d8b"
+    },
+    "E120": "6bf737521b171f3074b56393a741ce542b66f06f0c3ba773312b7237d557804b",
+    "E121_sha256": "4a804534368d137906d8031b7786c2fe4d335b434b5b98247fc1873bc3feaf5b",
+    "E121_fingerprint": "3ec2ebd615bd6340df906fef92c8aebfcfd1f147e2af72c67468acc5dc234b6e",
+    "E119_memory_fingerprint": "56f72bcac6f77c177c967a5e2aa072cd4dca0a0abf199bf9a45730d1965835fc",
+    "E119_type_fingerprint": "8ad3c8b89f2e103b396960fb08508be36df0ee39af0ca12722e74ad36f676fb7"
+  },
+  "frozen_verified": true,
+  "test": {
+    "new_alias_short": {
+      "answer": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 72
+      },
+      "missing": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "edge_conflict": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "witness_conflict": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "duplicate": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "weak": {
+        "correct": 71,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "early_answer": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 72
+      }
+    },
+    "new_parent_long": {
+      "answer": {
+        "correct": 71,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 72
+      },
+      "missing": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "edge_conflict": {
+        "correct": 71,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "witness_conflict": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "duplicate": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "weak": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 0
+      },
+      "early_answer": {
+        "correct": 72,
+        "total": 72,
+        "heuristic": 72,
+        "oracle": 72,
+        "naive": 72
+      }
+    },
+    "large_graph_long": {
+      "answer": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 54
+      },
+      "missing": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "edge_conflict": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "witness_conflict": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "duplicate": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "weak": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "early_answer": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 54
+      }
+    },
+    "near_threshold": {
+      "answer": {
+        "correct": 33,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 36
+      },
+      "missing": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "edge_conflict": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "witness_conflict": {
+        "correct": 37,
+        "total": 54,
+        "heuristic": 53,
+        "oracle": 54,
+        "naive": 1
+      },
+      "duplicate": {
+        "correct": 52,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "weak": {
+        "correct": 54,
+        "total": 54,
+        "heuristic": 54,
+        "oracle": 54,
+        "naive": 0
+      },
+      "early_answer": {
+        "correct": 35,
+        "total": 54,
+        "heuristic": 53,
+        "oracle": 54,
+        "naive": 35
+      }
+    }
+  },
+  "failures": {
+    "new_alias_short": [
+      {
+        "mode": "weak",
+        "depth": 2,
+        "alias": "sparrow",
+        "expected": "INSUFFICIENT",
+        "got": "ANSWER",
+        "expected_node": 5,
+        "got_node": 5,
+        "expected_answer": null,
+        "got_answer": 491,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9993,
+              0.0,
+              0.0002,
+              0.0005
+            ],
+            "best_row": 17,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.10510046780109406,
+            "best_rel": 1.0,
+            "second_rel": 1.0
+          },
+          {
+            "node": 4,
+            "decision": "CONTINUE",
+            "p": [
+              0.9994,
+              0.0,
+              0.0,
+              0.0006
+            ],
+            "best_row": 13,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "ANSWER",
+            "p": [
+              0.0,
+              0.9952,
+              0.0002,
+              0.0046
+            ],
+            "best_row": 10,
+            "top_cos": 0.0960981473326683,
+            "second_cos": 0.03971632570028305,
+            "best_rel": 1.0,
+            "second_rel": 1.0
+          }
+        ]
+      }
+    ],
+    "new_parent_long": [
+      {
+        "mode": "answer",
+        "depth": 6,
+        "alias": "machete",
+        "expected": "ANSWER",
+        "got": "INSUFFICIENT",
+        "expected_node": 13,
+        "got_node": 13,
+        "expected_answer": 51,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9929,
+              0.0,
+              0.0,
+              0.007
+            ],
+            "best_row": 59,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 8,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 33,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 18,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 22,
+            "decision": "CONTINUE",
+            "p": [
+              0.9982,
+              0.0,
+              0.0,
+              0.0018
+            ],
+            "best_row": 37,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 10,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 31,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 6,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 41,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 13,
+            "decision": "INSUFFICIENT",
+            "p": [
+              0.0,
+              0.4914,
+              0.5075,
+              0.001
+            ],
+            "best_row": 48,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 0.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "edge_conflict",
+        "depth": 6,
+        "alias": "tortoise",
+        "expected": "CONFLICT",
+        "got": "CONFLICT",
+        "expected_node": 23,
+        "got_node": 2,
+        "expected_answer": null,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9993,
+              0.0,
+              0.0,
+              0.0007
+            ],
+            "best_row": 11,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 47,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 18,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 37,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 9,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 3,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 17,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 61,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 2,
+            "decision": "CONFLICT",
+            "p": [
+              0.3471,
+              0.0007,
+              0.0004,
+              0.6518
+            ],
+            "best_row": 43,
+            "top_cos": 1.0,
+            "second_cos": 0.23976454138755798,
+            "best_rel": 1.0,
+            "second_rel": 1.0
+          }
+        ]
+      }
+    ],
+    "large_graph_long": [],
+    "near_threshold": [
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "tortoise",
+        "expected": "INSUFFICIENT",
+        "got": "ANSWER",
+        "expected_node": 39,
+        "got_node": 15,
+        "expected_answer": null,
+        "got_answer": 8,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 121,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 8,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 116,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 87,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 2,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 52,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 15,
+            "decision": "ANSWER",
+            "p": [
+              0.0039,
+              0.9942,
+              0.0001,
+              0.0019
+            ],
+            "best_row": 98,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "machete",
+        "expected": "ANSWER",
+        "got": "INSUFFICIENT",
+        "expected_node": 14,
+        "got_node": 14,
+        "expected_answer": 697,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9988,
+              0.0,
+              0.0,
+              0.0012
+            ],
+            "best_row": 5,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              0.9998,
+              0.0,
+              0.0,
+              0.0002
+            ],
+            "best_row": 52,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 36,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 122,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 31,
+            "decision": "CONTINUE",
+            "p": [
+              0.9997,
+              0.0,
+              0.0,
+              0.0003
+            ],
+            "best_row": 29,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 14,
+            "decision": "INSUFFICIENT",
+            "p": [
+              0.0,
+              0.2536,
+              0.7462,
+              0.0002
+            ],
+            "best_row": 123,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 0.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "tortoise",
+        "expected": "INSUFFICIENT",
+        "got": "ANSWER",
+        "expected_node": 31,
+        "got_node": 32,
+        "expected_answer": null,
+        "got_answer": 755,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 73,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 19,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 51,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 1,
+            "decision": "CONTINUE",
+            "p": [
+              0.9989,
+              0.0,
+              0.0,
+              0.0011
+            ],
+            "best_row": 118,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              0.9996,
+              0.0,
+              0.0,
+              0.0004
+            ],
+            "best_row": 62,
+            "top_cos": 0.9999998211860657,
+            "second_cos": 0.9999998211860657,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 32,
+            "decision": "ANSWER",
+            "p": [
+              0.0137,
+              0.9847,
+              0.0002,
+              0.0014
+            ],
+            "best_row": 16,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "python",
+        "expected": "INSUFFICIENT",
+        "got": "ANSWER",
+        "expected_node": 32,
+        "got_node": 43,
+        "expected_answer": null,
+        "got_answer": 925,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 30,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 41,
+            "decision": "CONTINUE",
+            "p": [
+              0.9997,
+              0.0,
+              0.0,
+              0.0003
+            ],
+            "best_row": 93,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 16,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 46,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 9,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 42,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 43,
+            "decision": "ANSWER",
+            "p": [
+              0.0121,
+              0.9862,
+              0.0002,
+              0.0016
+            ],
+            "best_row": 70,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "tortoise",
+        "expected": "ANSWER",
+        "got": "INSUFFICIENT",
+        "expected_node": 45,
+        "got_node": 45,
+        "expected_answer": 260,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 11,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 26,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 118,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 47,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 39,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 18,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 78,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 45,
+            "decision": "INSUFFICIENT",
+            "p": [
+              0.0,
+              0.2084,
+              0.7914,
+              0.0002
+            ],
+            "best_row": 120,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 0.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 4,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "got": "INSUFFICIENT",
+        "expected_node": 17,
+        "got_node": 17,
+        "expected_answer": 440,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 40,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 11,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 108,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 40,
+            "decision": "CONTINUE",
+            "p": [
+              0.999,
+              0.0,
+              0.0,
+              0.001
+            ],
+            "best_row": 59,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 5,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 119,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 17,
+            "decision": "INSUFFICIENT",
+            "p": [
+              0.0,
+              0.1967,
+              0.8031,
+              0.0002
+            ],
+            "best_row": 74,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 0.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 6,
+        "alias": "scalpel",
+        "expected": "LIMIT",
+        "got": "ANSWER",
+        "expected_node": 15,
+        "got_node": 15,
+        "expected_answer": null,
+        "got_answer": 291,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 38,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 35,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 11,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 40,
+            "decision": "CONTINUE",
+            "p": [
+              0.9995,
+              0.0,
+              0.0,
+              0.0004
+            ],
+            "best_row": 59,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 10,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 62,
+            "top_cos": 0.9999998211860657,
+            "second_cos": 0.9999998211860657,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 36,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 83,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 13,
+            "decision": "CONTINUE",
+            "p": [
+              0.9998,
+              0.0,
+              0.0,
+              0.0002
+            ],
+            "best_row": 95,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 15,
+            "decision": "ANSWER",
+            "p": [
+              0.0333,
+              0.9652,
+              0.0003,
+              0.0011
+            ],
+            "best_row": 28,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 6,
+        "alias": "python",
+        "expected": "CONFLICT",
+        "got": "ANSWER",
+        "expected_node": 38,
+        "got_node": 38,
+        "expected_answer": null,
+        "got_answer": 811,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 65,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 37,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 127,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 40,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 19,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 32,
+            "decision": "CONTINUE",
+            "p": [
+              0.9989,
+              0.0,
+              0.0011,
+              0.0
+            ],
+            "best_row": 68,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 1,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 108,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 8,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 120,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 38,
+            "decision": "ANSWER",
+            "p": [
+              0.0,
+              0.9834,
+              0.0,
+              0.0166
+            ],
+            "best_row": 85,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 1.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 6,
+        "alias": "dagger",
+        "expected": "ANSWER",
+        "got": "INSUFFICIENT",
+        "expected_node": 17,
+        "got_node": 17,
+        "expected_answer": 709,
+        "got_answer": null,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 136,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 23,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 69,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 2,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 45,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 30,
+            "decision": "CONTINUE",
+            "p": [
+              0.9999,
+              0.0,
+              0.0,
+              0.0001
+            ],
+            "best_row": 8,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 39,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 97,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 43,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 138,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 17,
+            "decision": "INSUFFICIENT",
+            "p": [
+              0.0,
+              0.4002,
+              0.5992,
+              0.0006
+            ],
+            "best_row": 95,
+            "top_cos": 0.9999998211860657,
+            "second_cos": 0.9999998211860657,
+            "best_rel": 0.0,
+            "second_rel": 0.0
+          }
+        ]
+      },
+      {
+        "mode": "answer",
+        "depth": 6,
+        "alias": "python",
+        "expected": "INSUFFICIENT",
+        "got": "ANSWER",
+        "expected_node": 31,
+        "got_node": 17,
+        "expected_answer": null,
+        "got_answer": 684,
+        "trace": [
+          {
+            "node": 0,
+            "decision": "CONTINUE",
+            "p": [
+              0.9935,
+              0.0,
+              0.0063,
+              0.0002
+            ],
+            "best_row": 20,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 4,
+            "decision": "CONTINUE",
+            "p": [
+              0.9986,
+              0.0,
+              0.0,
+              0.0013
+            ],
+            "best_row": 113,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 13,
+            "decision": "CONTINUE",
+            "p": [
+              0.9935,
+              0.0,
+              0.0,
+              0.0064
+            ],
+            "best_row": 33,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 18,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 72,
+            "top_cos": 0.9999998807907104,
+            "second_cos": 0.9999998807907104,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 45,
+            "decision": "CONTINUE",
+            "p": [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "best_row": 107,
+            "top_cos": 0.9999999403953552,
+            "second_cos": 0.9999999403953552,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 15,
+            "decision": "CONTINUE",
+            "p": [
+              0.9997,
+              0.0,
+              0.0,
+              0.0003
+            ],
+            "best_row": 136,
+            "top_cos": 1.0,
+            "second_cos": 1.0,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          },
+          {
+            "node": 17,
+            "decision": "ANSWER",
+            "p": [
+              0.0109,
+              0.9873,
+              0.0002,
+              0.0015
+            ],
+            "best_row": 94,
+            "top_cos": 1.0000001192092896,
+            "second_cos": 1.0000001192092896,
+            "best_rel": 1.0,
+            "second_rel": 0.0
+          }
+        ]
+      }
+    ]
+  },
+  "counterfactual": {
+    "answer_relabel": {
+      "correct": 79,
+      "total": 80
+    },
+    "answer_to_conflict": {
+      "correct": 79,
+      "total": 80
+    },
+    "collapse_sources": {
+      "correct": 31,
+      "total": 62
+    },
+    "lower_confidence": {
+      "correct": 55,
+      "total": 62
+    },
+    "delete_link": {
+      "correct": 80,
+      "total": 80
+    },
+    "add_conflicting_link": {
+      "correct": 78,
+      "total": 80
+    }
+  },
+  "counterfactual_examples": [
+    {
+      "name": "answer_relabel",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "expected_answer": 209,
+      "got_answer": 209
+    },
+    {
+      "name": "answer_to_conflict",
+      "expected": "CONFLICT",
+      "got": "CONFLICT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "delete_link",
+      "expected": "INSUFFICIENT",
+      "got": "INSUFFICIENT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "add_conflicting_link",
+      "expected": "CONFLICT",
+      "got": "CONFLICT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "answer_relabel",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "expected_answer": 829,
+      "got_answer": 829
+    },
+    {
+      "name": "answer_to_conflict",
+      "expected": "CONFLICT",
+      "got": "CONFLICT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "collapse_sources",
+      "expected": "INSUFFICIENT",
+      "got": "ANSWER",
+      "expected_answer": null,
+      "got_answer": 412
+    },
+    {
+      "name": "lower_confidence",
+      "expected": "INSUFFICIENT",
+      "got": "INSUFFICIENT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "delete_link",
+      "expected": "INSUFFICIENT",
+      "got": "INSUFFICIENT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "add_conflicting_link",
+      "expected": "CONFLICT",
+      "got": "CONFLICT",
+      "expected_answer": null,
+      "got_answer": null
+    },
+    {
+      "name": "answer_relabel",
+      "expected": "ANSWER",
+      "got": "ANSWER",
+      "expected_answer": 405,
+      "got_answer": 405
+    },
+    {
+      "name": "answer_to_conflict",
+      "expected": "CONFLICT",
+      "got": "CONFLICT",
+      "expected_answer": null,
+      "got_answer": null
+    }
+  ]
+}

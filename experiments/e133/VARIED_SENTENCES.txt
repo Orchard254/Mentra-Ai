@@ -1,0 +1,324 @@
+The cow eats grass. The cow is a type of animal.
+The classification for the cow is animal. Today the cow eats grass.
+The cow drinks water. The cow is a type of animal.
+The classification for the cow is animal. Today the cow drinks water.
+The cow walks outside. The cow is a type of animal.
+The classification for the cow is animal. Today the cow walks outside.
+The cow rests near trees. The cow is a type of animal.
+The classification for the cow is animal. Today the cow rests near trees.
+The cow needs food. The cow is a type of animal.
+The classification for the cow is animal. Today the cow needs food.
+The cow sleeps quietly. The cow is a type of animal.
+The classification for the cow is animal. Today the cow sleeps quietly.
+The sheep eats grass. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep eats grass.
+The sheep drinks water. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep drinks water.
+The sheep walks outside. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep walks outside.
+The sheep rests near trees. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep rests near trees.
+The sheep needs food. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep needs food.
+The sheep sleeps quietly. The sheep is a type of animal.
+The classification for the sheep is animal. Today the sheep sleeps quietly.
+The horse eats grass. The horse is a type of animal.
+The classification for the horse is animal. Today the horse eats grass.
+The horse drinks water. The horse is a type of animal.
+The classification for the horse is animal. Today the horse drinks water.
+The horse walks outside. The horse is a type of animal.
+The classification for the horse is animal. Today the horse walks outside.
+The horse rests near trees. The horse is a type of animal.
+The classification for the horse is animal. Today the horse rests near trees.
+The horse needs food. The horse is a type of animal.
+The classification for the horse is animal. Today the horse needs food.
+The horse sleeps quietly. The horse is a type of animal.
+The classification for the horse is animal. Today the horse sleeps quietly.
+The truck uses fuel. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck uses fuel.
+The truck moves on roads. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck moves on roads.
+The truck parks outside. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck parks outside.
+The truck needs repairs. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck needs repairs.
+The truck runs on wheels. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck runs on wheels.
+The truck stops quietly. The truck is a type of vehicle.
+The classification for the truck is vehicle. Today the truck stops quietly.
+The bus uses fuel. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus uses fuel.
+The bus moves on roads. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus moves on roads.
+The bus parks outside. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus parks outside.
+The bus needs repairs. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus needs repairs.
+The bus runs on wheels. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus runs on wheels.
+The bus stops quietly. The bus is a type of vehicle.
+The classification for the bus is vehicle. Today the bus stops quietly.
+The car uses fuel. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car uses fuel.
+The car moves on roads. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car moves on roads.
+The car parks outside. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car parks outside.
+The car needs repairs. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car needs repairs.
+The car runs on wheels. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car runs on wheels.
+The car stops quietly. The car is a type of vehicle.
+The classification for the car is vehicle. Today the car stops quietly.
+The rose needs sunlight. The rose is a type of plant.
+The classification for the rose is plant. Today the rose needs sunlight.
+The rose grows in soil. The rose is a type of plant.
+The classification for the rose is plant. Today the rose grows in soil.
+The rose absorbs water. The rose is a type of plant.
+The classification for the rose is plant. Today the rose absorbs water.
+The rose rests outside. The rose is a type of plant.
+The classification for the rose is plant. Today the rose rests outside.
+The rose bends in wind. The rose is a type of plant.
+The classification for the rose is plant. Today the rose bends in wind.
+The rose needs space. The rose is a type of plant.
+The classification for the rose is plant. Today the rose needs space.
+The lily needs sunlight. The lily is a type of plant.
+The classification for the lily is plant. Today the lily needs sunlight.
+The lily grows in soil. The lily is a type of plant.
+The classification for the lily is plant. Today the lily grows in soil.
+The lily absorbs water. The lily is a type of plant.
+The classification for the lily is plant. Today the lily absorbs water.
+The lily rests outside. The lily is a type of plant.
+The classification for the lily is plant. Today the lily rests outside.
+The lily bends in wind. The lily is a type of plant.
+The classification for the lily is plant. Today the lily bends in wind.
+The lily needs space. The lily is a type of plant.
+The classification for the lily is plant. Today the lily needs space.
+The fern needs sunlight. The fern is a type of plant.
+The classification for the fern is plant. Today the fern needs sunlight.
+The fern grows in soil. The fern is a type of plant.
+The classification for the fern is plant. Today the fern grows in soil.
+The fern absorbs water. The fern is a type of plant.
+The classification for the fern is plant. Today the fern absorbs water.
+The fern rests outside. The fern is a type of plant.
+The classification for the fern is plant. Today the fern rests outside.
+The fern bends in wind. The fern is a type of plant.
+The classification for the fern is plant. Today the fern bends in wind.
+The fern needs space. The fern is a type of plant.
+The classification for the fern is plant. Today the fern needs space.
+Today at home the cow eats grass.
+The cow usually eats grass outside.
+Outside the cow often eats grass.
+Today at home the cow drinks water.
+The cow usually drinks water outside.
+Outside the cow often drinks water.
+Today at home the cow walks outside.
+The cow usually walks outside outside.
+Outside the cow often walks outside.
+Today at home the cow rests near trees.
+The cow usually rests near trees outside.
+Outside the cow often rests near trees.
+Today at home the cow needs food.
+The cow usually needs food outside.
+Outside the cow often needs food.
+Today at home the cow sleeps quietly.
+The cow usually sleeps quietly outside.
+Outside the cow often sleeps quietly.
+Today at home the sheep eats grass.
+The sheep usually eats grass outside.
+Outside the sheep often eats grass.
+Today at home the sheep drinks water.
+The sheep usually drinks water outside.
+Outside the sheep often drinks water.
+Today at home the sheep walks outside.
+The sheep usually walks outside outside.
+Outside the sheep often walks outside.
+Today at home the sheep rests near trees.
+The sheep usually rests near trees outside.
+Outside the sheep often rests near trees.
+Today at home the sheep needs food.
+The sheep usually needs food outside.
+Outside the sheep often needs food.
+Today at home the sheep sleeps quietly.
+The sheep usually sleeps quietly outside.
+Outside the sheep often sleeps quietly.
+Today at home the horse eats grass.
+The horse usually eats grass outside.
+Outside the horse often eats grass.
+Today at home the horse drinks water.
+The horse usually drinks water outside.
+Outside the horse often drinks water.
+Today at home the horse walks outside.
+The horse usually walks outside outside.
+Outside the horse often walks outside.
+Today at home the horse rests near trees.
+The horse usually rests near trees outside.
+Outside the horse often rests near trees.
+Today at home the horse needs food.
+The horse usually needs food outside.
+Outside the horse often needs food.
+Today at home the horse sleeps quietly.
+The horse usually sleeps quietly outside.
+Outside the horse often sleeps quietly.
+Today at home the goat eats grass.
+The goat usually eats grass outside.
+Outside the goat often eats grass.
+Today at home the goat drinks water.
+The goat usually drinks water outside.
+Outside the goat often drinks water.
+Today at home the goat walks outside.
+The goat usually walks outside outside.
+Outside the goat often walks outside.
+Today at home the goat rests near trees.
+The goat usually rests near trees outside.
+Outside the goat often rests near trees.
+Today at home the goat needs food.
+The goat usually needs food outside.
+Outside the goat often needs food.
+Today at home the goat sleeps quietly.
+The goat usually sleeps quietly outside.
+Outside the goat often sleeps quietly.
+Today at home the truck uses fuel.
+The truck usually uses fuel outside.
+Outside the truck often uses fuel.
+Today at home the truck moves on roads.
+The truck usually moves on roads outside.
+Outside the truck often moves on roads.
+Today at home the truck parks outside.
+The truck usually parks outside outside.
+Outside the truck often parks outside.
+Today at home the truck needs repairs.
+The truck usually needs repairs outside.
+Outside the truck often needs repairs.
+Today at home the truck runs on wheels.
+The truck usually runs on wheels outside.
+Outside the truck often runs on wheels.
+Today at home the truck stops quietly.
+The truck usually stops quietly outside.
+Outside the truck often stops quietly.
+Today at home the bus uses fuel.
+The bus usually uses fuel outside.
+Outside the bus often uses fuel.
+Today at home the bus moves on roads.
+The bus usually moves on roads outside.
+Outside the bus often moves on roads.
+Today at home the bus parks outside.
+The bus usually parks outside outside.
+Outside the bus often parks outside.
+Today at home the bus needs repairs.
+The bus usually needs repairs outside.
+Outside the bus often needs repairs.
+Today at home the bus runs on wheels.
+The bus usually runs on wheels outside.
+Outside the bus often runs on wheels.
+Today at home the bus stops quietly.
+The bus usually stops quietly outside.
+Outside the bus often stops quietly.
+Today at home the car uses fuel.
+The car usually uses fuel outside.
+Outside the car often uses fuel.
+Today at home the car moves on roads.
+The car usually moves on roads outside.
+Outside the car often moves on roads.
+Today at home the car parks outside.
+The car usually parks outside outside.
+Outside the car often parks outside.
+Today at home the car needs repairs.
+The car usually needs repairs outside.
+Outside the car often needs repairs.
+Today at home the car runs on wheels.
+The car usually runs on wheels outside.
+Outside the car often runs on wheels.
+Today at home the car stops quietly.
+The car usually stops quietly outside.
+Outside the car often stops quietly.
+Today at home the tractor uses fuel.
+The tractor usually uses fuel outside.
+Outside the tractor often uses fuel.
+Today at home the tractor moves on roads.
+The tractor usually moves on roads outside.
+Outside the tractor often moves on roads.
+Today at home the tractor parks outside.
+The tractor usually parks outside outside.
+Outside the tractor often parks outside.
+Today at home the tractor needs repairs.
+The tractor usually needs repairs outside.
+Outside the tractor often needs repairs.
+Today at home the tractor runs on wheels.
+The tractor usually runs on wheels outside.
+Outside the tractor often runs on wheels.
+Today at home the tractor stops quietly.
+The tractor usually stops quietly outside.
+Outside the tractor often stops quietly.
+Today at home the rose needs sunlight.
+The rose usually needs sunlight outside.
+Outside the rose often needs sunlight.
+Today at home the rose grows in soil.
+The rose usually grows in soil outside.
+Outside the rose often grows in soil.
+Today at home the rose absorbs water.
+The rose usually absorbs water outside.
+Outside the rose often absorbs water.
+Today at home the rose rests outside.
+The rose usually rests outside outside.
+Outside the rose often rests outside.
+Today at home the rose bends in wind.
+The rose usually bends in wind outside.
+Outside the rose often bends in wind.
+Today at home the rose needs space.
+The rose usually needs space outside.
+Outside the rose often needs space.
+Today at home the lily needs sunlight.
+The lily usually needs sunlight outside.
+Outside the lily often needs sunlight.
+Today at home the lily grows in soil.
+The lily usually grows in soil outside.
+Outside the lily often grows in soil.
+Today at home the lily absorbs water.
+The lily usually absorbs water outside.
+Outside the lily often absorbs water.
+Today at home the lily rests outside.
+The lily usually rests outside outside.
+Outside the lily often rests outside.
+Today at home the lily bends in wind.
+The lily usually bends in wind outside.
+Outside the lily often bends in wind.
+Today at home the lily needs space.
+The lily usually needs space outside.
+Outside the lily often needs space.
+Today at home the fern needs sunlight.
+The fern usually needs sunlight outside.
+Outside the fern often needs sunlight.
+Today at home the fern grows in soil.
+The fern usually grows in soil outside.
+Outside the fern often grows in soil.
+Today at home the fern absorbs water.
+The fern usually absorbs water outside.
+Outside the fern often absorbs water.
+Today at home the fern rests outside.
+The fern usually rests outside outside.
+Outside the fern often rests outside.
+Today at home the fern bends in wind.
+The fern usually bends in wind outside.
+Outside the fern often bends in wind.
+Today at home the fern needs space.
+The fern usually needs space outside.
+Outside the fern often needs space.
+Today at home the cactus needs sunlight.
+The cactus usually needs sunlight outside.
+Outside the cactus often needs sunlight.
+Today at home the cactus grows in soil.
+The cactus usually grows in soil outside.
+Outside the cactus often grows in soil.
+Today at home the cactus absorbs water.
+The cactus usually absorbs water outside.
+Outside the cactus often absorbs water.
+Today at home the cactus rests outside.
+The cactus usually rests outside outside.
+Outside the cactus often rests outside.
+Today at home the cactus bends in wind.
+The cactus usually bends in wind outside.
+Outside the cactus often bends in wind.
+Today at home the cactus needs space.
+The cactus usually needs space outside.
+Outside the cactus often needs space.

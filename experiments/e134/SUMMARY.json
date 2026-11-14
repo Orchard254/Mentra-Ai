@@ -1,0 +1,246 @@
+{
+  "open_instruction": "give me a list of animals",
+  "unknown_words_in_open_instruction": [
+    "animals",
+    "give",
+    "list",
+    "me"
+  ],
+  "category_taught_in_observations": [
+    "cow",
+    "horse",
+    "sheep"
+  ],
+  "entity_category_mask_query": "the [MASK] is a type of animal",
+  "notes": "Top-k is NOT a generated list. It is a diagnostic sorting 63 vocabulary probabilities for a single cloze position. No category-word filtering at inference.",
+  "per_model": [
+    {
+      "seed": 1301,
+      "arm": "PARENT",
+      "top1_by_category": {
+        "animal": "car",
+        "vehicle": "car",
+        "plant": "car"
+      },
+      "animal_top5": [
+        "car",
+        "rose",
+        "bus",
+        "truck",
+        "lily"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.003633093787357211,
+      "TV_animal_vs_plant": 0.00146091275382787
+    },
+    {
+      "seed": 1301,
+      "arm": "A",
+      "top1_by_category": {
+        "animal": "car",
+        "vehicle": "car",
+        "plant": "car"
+      },
+      "animal_top5": [
+        "car",
+        "rose",
+        "bus",
+        "truck",
+        "lily"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.006414368748664856,
+      "TV_animal_vs_plant": 0.007549459580332041
+    },
+    {
+      "seed": 1301,
+      "arm": "B",
+      "top1_by_category": {
+        "animal": "category",
+        "vehicle": "category",
+        "plant": "category"
+      },
+      "animal_top5": [
+        "category",
+        "animal",
+        "sheep",
+        "vehicle",
+        "horse"
+      ],
+      "animal_words_top5": 2,
+      "TV_animal_vs_vehicle": 0.006813326850533485,
+      "TV_animal_vs_plant": 0.002544074086472392
+    },
+    {
+      "seed": 1301,
+      "arm": "C",
+      "top1_by_category": {
+        "animal": "category",
+        "vehicle": "category",
+        "plant": "category"
+      },
+      "animal_top5": [
+        "category",
+        "sheep",
+        "animal",
+        "horse",
+        "lily"
+      ],
+      "animal_words_top5": 2,
+      "TV_animal_vs_vehicle": 0.007178020663559437,
+      "TV_animal_vs_plant": 0.0020060103852301836
+    },
+    {
+      "seed": 1302,
+      "arm": "PARENT",
+      "top1_by_category": {
+        "animal": "truck",
+        "vehicle": "truck",
+        "plant": "truck"
+      },
+      "animal_top5": [
+        "truck",
+        "bus",
+        "horse",
+        "rose",
+        "car"
+      ],
+      "animal_words_top5": 1,
+      "TV_animal_vs_vehicle": 0.03177129477262497,
+      "TV_animal_vs_plant": 0.014153550378978252
+    },
+    {
+      "seed": 1302,
+      "arm": "A",
+      "top1_by_category": {
+        "animal": "category",
+        "vehicle": "category",
+        "plant": "category"
+      },
+      "animal_top5": [
+        "category",
+        "classification",
+        "animal",
+        "truck",
+        "rose"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.018604079261422157,
+      "TV_animal_vs_plant": 0.0478222630918026
+    },
+    {
+      "seed": 1302,
+      "arm": "B",
+      "top1_by_category": {
+        "animal": "animal",
+        "vehicle": "animal",
+        "plant": "animal"
+      },
+      "animal_top5": [
+        "animal",
+        "category",
+        "plant",
+        "classification",
+        "moves"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.018637176603078842,
+      "TV_animal_vs_plant": 0.02053600735962391
+    },
+    {
+      "seed": 1302,
+      "arm": "C",
+      "top1_by_category": {
+        "animal": "animal",
+        "vehicle": "animal",
+        "plant": "animal"
+      },
+      "animal_top5": [
+        "animal",
+        "plant",
+        "classification",
+        "category",
+        "moves"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.03437570482492447,
+      "TV_animal_vs_plant": 0.016809865832328796
+    },
+    {
+      "seed": 1303,
+      "arm": "PARENT",
+      "top1_by_category": {
+        "animal": "bus",
+        "vehicle": "bus",
+        "plant": "bus"
+      },
+      "animal_top5": [
+        "bus",
+        "truck",
+        "car",
+        "sheep",
+        "lily"
+      ],
+      "animal_words_top5": 1,
+      "TV_animal_vs_vehicle": 0.009047485888004303,
+      "TV_animal_vs_plant": 0.017673790454864502
+    },
+    {
+      "seed": 1303,
+      "arm": "A",
+      "top1_by_category": {
+        "animal": "rose",
+        "vehicle": "rose",
+        "plant": "rose"
+      },
+      "animal_top5": [
+        "rose",
+        "lily",
+        "fern",
+        "bus",
+        "truck"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.010662654414772987,
+      "TV_animal_vs_plant": 0.028115078806877136
+    },
+    {
+      "seed": 1303,
+      "arm": "B",
+      "top1_by_category": {
+        "animal": "bus",
+        "vehicle": "bus",
+        "plant": "bus"
+      },
+      "animal_top5": [
+        "bus",
+        "truck",
+        "car",
+        "cow",
+        "lily"
+      ],
+      "animal_words_top5": 1,
+      "TV_animal_vs_vehicle": 0.016175923869013786,
+      "TV_animal_vs_plant": 0.035440266132354736
+    },
+    {
+      "seed": 1303,
+      "arm": "C",
+      "top1_by_category": {
+        "animal": "bus",
+        "vehicle": "bus",
+        "plant": "bus"
+      },
+      "animal_top5": [
+        "bus",
+        "truck",
+        "car",
+        "lily",
+        "rose"
+      ],
+      "animal_words_top5": 0,
+      "TV_animal_vs_vehicle": 0.015825001522898674,
+      "TV_animal_vs_plant": 0.046168290078639984
+    }
+  ]
+}

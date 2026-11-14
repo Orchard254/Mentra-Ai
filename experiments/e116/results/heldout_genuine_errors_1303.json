@@ -1,0 +1,512 @@
+[
+  {
+    "source_seed": 1301,
+    "word": "abercrombie",
+    "score": 0.994779,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "aberrations",
+    "score": 0.993107,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "abomination",
+    "score": 0.991888,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "adjournment",
+    "score": 0.995706,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "aforethought",
+    "score": 0.960265,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "africanists",
+    "score": 0.841571,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "africanized",
+    "score": 0.863139,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "afrikanerdom",
+    "score": 0.826307,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "agamemnon",
+    "score": 0.997775,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "agribusiness",
+    "score": 0.96005,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "agricultural",
+    "score": 0.943378,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "agriculture",
+    "score": 0.993771,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "agrigenetics",
+    "score": 0.948707,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "amaryllises",
+    "score": 0.999454,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "egregiously",
+    "score": 0.995381,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "exercisable",
+    "score": 0.998874,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "ikner",
+    "score": 0.915631,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "objectively",
+    "score": 0.997606,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "objectivity",
+    "score": 0.99759,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obligations",
+    "score": 0.995231,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obliterated",
+    "score": 0.995363,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obliterates",
+    "score": 0.995351,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obstetrical",
+    "score": 0.995808,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obstructing",
+    "score": 0.995372,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obstruction",
+    "score": 0.995885,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "obstructive",
+    "score": 0.995798,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "officialdom",
+    "score": 0.83312,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "officiating",
+    "score": 0.830476,
+    "flag": true
+  },
+  {
+    "source_seed": 1301,
+    "word": "offshorable",
+    "score": 0.797376,
+    "flag": false
+  },
+  {
+    "source_seed": 1301,
+    "word": "vaillancourt",
+    "score": 0.524093,
+    "flag": false
+  },
+  {
+    "source_seed": 1302,
+    "word": "academia",
+    "score": 0.997531,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "academic",
+    "score": 0.997146,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "academics",
+    "score": 0.996504,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "academies",
+    "score": 0.996725,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amabelle",
+    "score": 0.997996,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amarante",
+    "score": 0.996457,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amaranth",
+    "score": 0.995806,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amaretto",
+    "score": 0.997673,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amargosa",
+    "score": 0.99736,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amarilla",
+    "score": 0.998068,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amarillo",
+    "score": 0.997979,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amaryllises",
+    "score": 0.998653,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "amateurs",
+    "score": 0.996693,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "bellflowers",
+    "score": 0.42305,
+    "flag": false
+  },
+  {
+    "source_seed": 1302,
+    "word": "exasperated",
+    "score": 0.964984,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "exasperating",
+    "score": 0.951776,
+    "flag": true
+  },
+  {
+    "source_seed": 1302,
+    "word": "exercisable",
+    "score": 0.996965,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "abominations",
+    "score": 0.957198,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "academician",
+    "score": 0.999475,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "awkwardness",
+    "score": 0.996296,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "drzewiecki",
+    "score": 0.926744,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "dzhirkvelov",
+    "score": 0.973324,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "eckenfelder",
+    "score": 0.995881,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "epinephrine",
+    "score": 0.997883,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "exasperated",
+    "score": 0.998485,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "exceedingly",
+    "score": 0.912288,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "excellently",
+    "score": 0.953705,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "exceptional",
+    "score": 0.968212,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "exercisable",
+    "score": 0.997764,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "expatriates",
+    "score": 0.920017,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "expressions",
+    "score": 0.973055,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "expropriate",
+    "score": 0.961203,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "objections",
+    "score": 0.966829,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "objectives",
+    "score": 0.961258,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obligating",
+    "score": 0.987671,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obligation",
+    "score": 0.989602,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obligatory",
+    "score": 0.987687,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obligingly",
+    "score": 0.983702,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obliterate",
+    "score": 0.989804,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obstetrics",
+    "score": 0.969754,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obstructed",
+    "score": 0.958213,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "obtainable",
+    "score": 0.974545,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "scopolamine",
+    "score": 0.992031,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "swaminathan",
+    "score": 0.992533,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "swampbuster",
+    "score": 0.990138,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "swartzbaugh",
+    "score": 0.988932,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "swartzlander",
+    "score": 0.978722,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "swartzwelder",
+    "score": 0.975301,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "sweatshirts",
+    "score": 0.831682,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "sweepstakes",
+    "score": 0.770281,
+    "flag": false
+  },
+  {
+    "source_seed": 1303,
+    "word": "sweethearts",
+    "score": 0.769196,
+    "flag": false
+  },
+  {
+    "source_seed": 1303,
+    "word": "unencumber",
+    "score": 0.963474,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "unenforced",
+    "score": 0.963147,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "unenviable",
+    "score": 0.968895,
+    "flag": true
+  },
+  {
+    "source_seed": 1303,
+    "word": "wrzesinski",
+    "score": 0.906178,
+    "flag": true
+  }
+]

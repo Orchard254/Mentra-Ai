@@ -1,0 +1,892 @@
+[
+  {
+    "word": "abandoning",
+    "predicted": "aaandoning",
+    "split": "dev"
+  },
+  {
+    "word": "abandonment",
+    "predicted": "aaandonment",
+    "split": "dev"
+  },
+  {
+    "word": "abatements",
+    "predicted": "aaatements",
+    "split": "train"
+  },
+  {
+    "word": "abolitionism",
+    "predicted": "aoolitionism",
+    "split": "dev"
+  },
+  {
+    "word": "abolitionist",
+    "predicted": "aoolitionist",
+    "split": "dev"
+  },
+  {
+    "word": "abominations",
+    "predicted": "aoominations",
+    "split": "test"
+  },
+  {
+    "word": "academician",
+    "predicted": "aaademician",
+    "split": "test"
+  },
+  {
+    "word": "adaptaplex",
+    "predicted": "aaaptaplex",
+    "split": "train"
+  },
+  {
+    "word": "adaptation",
+    "predicted": "aaaptation",
+    "split": "train"
+  },
+  {
+    "word": "anonymized",
+    "predicted": "annnymized",
+    "split": "dev"
+  },
+  {
+    "word": "apartheid",
+    "predicted": "aaartheid",
+    "split": "train"
+  },
+  {
+    "word": "apartment",
+    "predicted": "aaartment",
+    "split": "train"
+  },
+  {
+    "word": "apartments",
+    "predicted": "aaartments",
+    "split": "train"
+  },
+  {
+    "word": "apathetic",
+    "predicted": "aaathetic",
+    "split": "train"
+  },
+  {
+    "word": "apocalyptic",
+    "predicted": "aoocalyptic",
+    "split": "train"
+  },
+  {
+    "word": "apologising",
+    "predicted": "aoologising",
+    "split": "train"
+  },
+  {
+    "word": "apologizing",
+    "predicted": "aoologizing",
+    "split": "train"
+  },
+  {
+    "word": "apoplectic",
+    "predicted": "appplectic",
+    "split": "dev"
+  },
+  {
+    "word": "apostrophes",
+    "predicted": "aoostrophes",
+    "split": "dev"
+  },
+  {
+    "word": "awesomeness",
+    "predicted": "aeesomeness",
+    "split": "train"
+  },
+  {
+    "word": "awkwardness",
+    "predicted": "aakwardness",
+    "split": "test"
+  },
+  {
+    "word": "azerbaijani",
+    "predicted": "aeerbaijani",
+    "split": "train"
+  },
+  {
+    "word": "azerbaijanis",
+    "predicted": "aeerbaijanis",
+    "split": "train"
+  },
+  {
+    "word": "bewilderment",
+    "predicted": "beiilderment",
+    "split": "dev"
+  },
+  {
+    "word": "brzezinski",
+    "predicted": "brrezinski",
+    "split": "train"
+  },
+  {
+    "word": "brzozowski",
+    "predicted": "brrozowski",
+    "split": "train"
+  },
+  {
+    "word": "czartoryski",
+    "predicted": "caartoryski",
+    "split": "train"
+  },
+  {
+    "word": "czechoslovak",
+    "predicted": "ceechoslovak",
+    "split": "train"
+  },
+  {
+    "word": "czekajewski",
+    "predicted": "ceekajewski",
+    "split": "train"
+  },
+  {
+    "word": "downgradings",
+    "predicted": "donngradings",
+    "split": "train"
+  },
+  {
+    "word": "downpayments",
+    "predicted": "donnpayments",
+    "split": "train"
+  },
+  {
+    "word": "drzewiecki",
+    "predicted": "drrewiecki",
+    "split": "test"
+  },
+  {
+    "word": "dzhirkvelov",
+    "predicted": "dhhirkvelov",
+    "split": "test"
+  },
+  {
+    "word": "eckenfelder",
+    "predicted": "eekenfelder",
+    "split": "test"
+  },
+  {
+    "word": "econometric",
+    "predicted": "eeonometric",
+    "split": "dev"
+  },
+  {
+    "word": "economizing",
+    "predicted": "eeonomizing",
+    "split": "dev"
+  },
+  {
+    "word": "ejaculation",
+    "predicted": "eeaculation",
+    "split": "train"
+  },
+  {
+    "word": "emergencies",
+    "predicted": "eeergencies",
+    "split": "dev"
+  },
+  {
+    "word": "epinephrine",
+    "predicted": "eeinephrine",
+    "split": "test"
+  },
+  {
+    "word": "equiangular",
+    "predicted": "eeuiangular",
+    "split": "train"
+  },
+  {
+    "word": "equilibrium",
+    "predicted": "eeuilibrium",
+    "split": "train"
+  },
+  {
+    "word": "equivalency",
+    "predicted": "eeuivalency",
+    "split": "train"
+  },
+  {
+    "word": "equivalents",
+    "predicted": "eeuivalents",
+    "split": "train"
+  },
+  {
+    "word": "exacerbated",
+    "predicted": "eeacerbated",
+    "split": "train"
+  },
+  {
+    "word": "exacerbates",
+    "predicted": "eeacerbates",
+    "split": "train"
+  },
+  {
+    "word": "exaggerated",
+    "predicted": "eeaggerated",
+    "split": "train"
+  },
+  {
+    "word": "exaggerates",
+    "predicted": "eeaggerates",
+    "split": "train"
+  },
+  {
+    "word": "examination",
+    "predicted": "eeamination",
+    "split": "train"
+  },
+  {
+    "word": "exasperated",
+    "predicted": "eeasperated",
+    "split": "test"
+  },
+  {
+    "word": "exboyfriend",
+    "predicted": "eeboyfriend",
+    "split": "train"
+  },
+  {
+    "word": "excavations",
+    "predicted": "eecavations",
+    "split": "dev"
+  },
+  {
+    "word": "exceedingly",
+    "predicted": "eeceedingly",
+    "split": "test"
+  },
+  {
+    "word": "excellently",
+    "predicted": "eecellently",
+    "split": "test"
+  },
+  {
+    "word": "exceptional",
+    "predicted": "eeceptional",
+    "split": "test"
+  },
+  {
+    "word": "exclamation",
+    "predicted": "eeclamation",
+    "split": "train"
+  },
+  {
+    "word": "exclusively",
+    "predicted": "eeclusively",
+    "split": "train"
+  },
+  {
+    "word": "exclusivity",
+    "predicted": "eeclusivity",
+    "split": "train"
+  },
+  {
+    "word": "excoriating",
+    "predicted": "eecoriating",
+    "split": "train"
+  },
+  {
+    "word": "excoriation",
+    "predicted": "eecoriation",
+    "split": "train"
+  },
+  {
+    "word": "executioner",
+    "predicted": "eeecutioner",
+    "split": "train"
+  },
+  {
+    "word": "exemplified",
+    "predicted": "eeemplified",
+    "split": "train"
+  },
+  {
+    "word": "exemplifies",
+    "predicted": "eeemplifies",
+    "split": "train"
+  },
+  {
+    "word": "exercisable",
+    "predicted": "eeercisable",
+    "split": "test"
+  },
+  {
+    "word": "exfoliation",
+    "predicted": "eefoliation",
+    "split": "train"
+  },
+  {
+    "word": "exhibitions",
+    "predicted": "eehibitions",
+    "split": "train"
+  },
+  {
+    "word": "exhilarated",
+    "predicted": "eehilarated",
+    "split": "train"
+  },
+  {
+    "word": "exhortation",
+    "predicted": "eehortation",
+    "split": "train"
+  },
+  {
+    "word": "existential",
+    "predicted": "eeistential",
+    "split": "train"
+  },
+  {
+    "word": "exonerating",
+    "predicted": "eeonerating",
+    "split": "train"
+  },
+  {
+    "word": "exoneration",
+    "predicted": "eeoneration",
+    "split": "train"
+  },
+  {
+    "word": "exoskeleton",
+    "predicted": "eeoskeleton",
+    "split": "dev"
+  },
+  {
+    "word": "expatriates",
+    "predicted": "eepatriates",
+    "split": "test"
+  },
+  {
+    "word": "expectation",
+    "predicted": "eepectation",
+    "split": "train"
+  },
+  {
+    "word": "expectorant",
+    "predicted": "eepectorant",
+    "split": "train"
+  },
+  {
+    "word": "expeditions",
+    "predicted": "eepeditions",
+    "split": "train"
+  },
+  {
+    "word": "expeditious",
+    "predicted": "eepeditious",
+    "split": "train"
+  },
+  {
+    "word": "expenditure",
+    "predicted": "eependiture",
+    "split": "train"
+  },
+  {
+    "word": "experienced",
+    "predicted": "eeperienced",
+    "split": "train"
+  },
+  {
+    "word": "experiences",
+    "predicted": "eeperiences",
+    "split": "train"
+  },
+  {
+    "word": "experiments",
+    "predicted": "eeperiments",
+    "split": "train"
+  },
+  {
+    "word": "expirations",
+    "predicted": "eepirations",
+    "split": "dev"
+  },
+  {
+    "word": "explainable",
+    "predicted": "eeplainable",
+    "split": "dev"
+  },
+  {
+    "word": "explanatory",
+    "predicted": "eeplanatory",
+    "split": "dev"
+  },
+  {
+    "word": "explication",
+    "predicted": "eeplication",
+    "split": "dev"
+  },
+  {
+    "word": "exploration",
+    "predicted": "eeploration",
+    "split": "dev"
+  },
+  {
+    "word": "exploratory",
+    "predicted": "eeploratory",
+    "split": "dev"
+  },
+  {
+    "word": "explosively",
+    "predicted": "eeplosively",
+    "split": "dev"
+  },
+  {
+    "word": "exponential",
+    "predicted": "eeponential",
+    "split": "dev"
+  },
+  {
+    "word": "expositions",
+    "predicted": "eepositions",
+    "split": "dev"
+  },
+  {
+    "word": "expressions",
+    "predicted": "eepressions",
+    "split": "test"
+  },
+  {
+    "word": "expropriate",
+    "predicted": "eepropriate",
+    "split": "test"
+  },
+  {
+    "word": "exquisitely",
+    "predicted": "eequisitely",
+    "split": "train"
+  },
+  {
+    "word": "extensively",
+    "predicted": "eetensively",
+    "split": "train"
+  },
+  {
+    "word": "extenuating",
+    "predicted": "eetenuating",
+    "split": "train"
+  },
+  {
+    "word": "exterminate",
+    "predicted": "eeterminate",
+    "split": "train"
+  },
+  {
+    "word": "extinctions",
+    "predicted": "eetinctions",
+    "split": "train"
+  },
+  {
+    "word": "extirpating",
+    "predicted": "eetirpating",
+    "split": "train"
+  },
+  {
+    "word": "extractions",
+    "predicted": "eetractions",
+    "split": "dev"
+  },
+  {
+    "word": "extraditing",
+    "predicted": "eetraditing",
+    "split": "dev"
+  },
+  {
+    "word": "extradition",
+    "predicted": "eetradition",
+    "split": "dev"
+  },
+  {
+    "word": "extrapolate",
+    "predicted": "eetrapolate",
+    "split": "dev"
+  },
+  {
+    "word": "extravagant",
+    "predicted": "eetravagant",
+    "split": "dev"
+  },
+  {
+    "word": "extremities",
+    "predicted": "eetremities",
+    "split": "dev"
+  },
+  {
+    "word": "extricating",
+    "predicted": "eetricating",
+    "split": "dev"
+  },
+  {
+    "word": "extrication",
+    "predicted": "eetrication",
+    "split": "dev"
+  },
+  {
+    "word": "extroverted",
+    "predicted": "eetroverted",
+    "split": "dev"
+  },
+  {
+    "word": "grzybowski",
+    "predicted": "grrybowski",
+    "split": "train"
+  },
+  {
+    "word": "grzywinski",
+    "predicted": "grrywinski",
+    "split": "train"
+  },
+  {
+    "word": "iconography",
+    "predicted": "ioonography",
+    "split": "train"
+  },
+  {
+    "word": "itineraries",
+    "predicted": "iiineraries",
+    "split": "dev"
+  },
+  {
+    "word": "izetbegovic",
+    "predicted": "ieetbegovic",
+    "split": "train"
+  },
+  {
+    "word": "krzeminski",
+    "predicted": "krreminski",
+    "split": "dev"
+  },
+  {
+    "word": "kwasniewski",
+    "predicted": "kaasniewski",
+    "split": "train"
+  },
+  {
+    "word": "kwiatkowski",
+    "predicted": "kiiatkowski",
+    "split": "train"
+  },
+  {
+    "word": "lawrenceburg",
+    "predicted": "larrenceburg",
+    "split": "dev"
+  },
+  {
+    "word": "newsmagazine",
+    "predicted": "nessmagazine",
+    "split": "train"
+  },
+  {
+    "word": "newspaperman",
+    "predicted": "nesspaperman",
+    "split": "train"
+  },
+  {
+    "word": "newspapermen",
+    "predicted": "nesspapermen",
+    "split": "train"
+  },
+  {
+    "word": "oberhelman",
+    "predicted": "ooerhelman",
+    "split": "train"
+  },
+  {
+    "word": "oberlander",
+    "predicted": "ooerlander",
+    "split": "train"
+  },
+  {
+    "word": "obermiller",
+    "predicted": "ooermiller",
+    "split": "train"
+  },
+  {
+    "word": "obituaries",
+    "predicted": "ooituaries",
+    "split": "dev"
+  },
+  {
+    "word": "objections",
+    "predicted": "oojections",
+    "split": "test"
+  },
+  {
+    "word": "objectives",
+    "predicted": "oojectives",
+    "split": "test"
+  },
+  {
+    "word": "obligating",
+    "predicted": "ooligating",
+    "split": "test"
+  },
+  {
+    "word": "obligation",
+    "predicted": "ooligation",
+    "split": "test"
+  },
+  {
+    "word": "obligatory",
+    "predicted": "ooligatory",
+    "split": "test"
+  },
+  {
+    "word": "obligingly",
+    "predicted": "ooligingly",
+    "split": "test"
+  },
+  {
+    "word": "obliterate",
+    "predicted": "ooliterate",
+    "split": "test"
+  },
+  {
+    "word": "obradovich",
+    "predicted": "ooradovich",
+    "split": "dev"
+  },
+  {
+    "word": "obrenovich",
+    "predicted": "oorenovich",
+    "split": "train"
+  },
+  {
+    "word": "obsequious",
+    "predicted": "oosequious",
+    "split": "train"
+  },
+  {
+    "word": "observable",
+    "predicted": "ooservable",
+    "split": "train"
+  },
+  {
+    "word": "observance",
+    "predicted": "ooservance",
+    "split": "train"
+  },
+  {
+    "word": "obstetrics",
+    "predicted": "oostetrics",
+    "split": "test"
+  },
+  {
+    "word": "obstructed",
+    "predicted": "oostructed",
+    "split": "test"
+  },
+  {
+    "word": "obtainable",
+    "predicted": "ootainable",
+    "split": "test"
+  },
+  {
+    "word": "obuchowski",
+    "predicted": "oouchowski",
+    "split": "dev"
+  },
+  {
+    "word": "przybylski",
+    "predicted": "prrybylski",
+    "split": "dev"
+  },
+  {
+    "word": "scopolamine",
+    "predicted": "soopolamine",
+    "split": "test"
+  },
+  {
+    "word": "scorekeeper",
+    "predicted": "soorekeeper",
+    "split": "dev"
+  },
+  {
+    "word": "scottsbluff",
+    "predicted": "soottsbluff",
+    "split": "train"
+  },
+  {
+    "word": "sczepanski",
+    "predicted": "sccepanski",
+    "split": "train"
+  },
+  {
+    "word": "spokeswoman",
+    "predicted": "sookeswoman",
+    "split": "train"
+  },
+  {
+    "word": "spokeswomen",
+    "predicted": "sookeswomen",
+    "split": "train"
+  },
+  {
+    "word": "sponsorship",
+    "predicted": "soonsorship",
+    "split": "train"
+  },
+  {
+    "word": "spontaneity",
+    "predicted": "soontaneity",
+    "split": "train"
+  },
+  {
+    "word": "spontaneous",
+    "predicted": "soontaneous",
+    "split": "train"
+  },
+  {
+    "word": "sporophytes",
+    "predicted": "soorophytes",
+    "split": "train"
+  },
+  {
+    "word": "spotlighted",
+    "predicted": "sootlighted",
+    "split": "dev"
+  },
+  {
+    "word": "statehouses",
+    "predicted": "stttehouses",
+    "split": "dev"
+  },
+  {
+    "word": "statistical",
+    "predicted": "stttistical",
+    "split": "dev"
+  },
+  {
+    "word": "statutorily",
+    "predicted": "stttutorily",
+    "split": "dev"
+  },
+  {
+    "word": "swaminathan",
+    "predicted": "saaminathan",
+    "split": "test"
+  },
+  {
+    "word": "swampbuster",
+    "predicted": "saampbuster",
+    "split": "test"
+  },
+  {
+    "word": "swartzbaugh",
+    "predicted": "saartzbaugh",
+    "split": "test"
+  },
+  {
+    "word": "swartzlander",
+    "predicted": "saartzlander",
+    "split": "test"
+  },
+  {
+    "word": "swartzwelder",
+    "predicted": "saartzwelder",
+    "split": "test"
+  },
+  {
+    "word": "sweatshirts",
+    "predicted": "seeatshirts",
+    "split": "test"
+  },
+  {
+    "word": "sweepstakes",
+    "predicted": "seeepstakes",
+    "split": "test"
+  },
+  {
+    "word": "sweethearts",
+    "predicted": "seeethearts",
+    "split": "test"
+  },
+  {
+    "word": "swiatkowski",
+    "predicted": "siiatkowski",
+    "split": "train"
+  },
+  {
+    "word": "swindlehurst",
+    "predicted": "siindlehurst",
+    "split": "dev"
+  },
+  {
+    "word": "switchblade",
+    "predicted": "siitchblade",
+    "split": "train"
+  },
+  {
+    "word": "switchblades",
+    "predicted": "siitchblades",
+    "split": "train"
+  },
+  {
+    "word": "switchboard",
+    "predicted": "siitchboard",
+    "split": "train"
+  },
+  {
+    "word": "switchboards",
+    "predicted": "siitchboards",
+    "split": "train"
+  },
+  {
+    "word": "switzerland",
+    "predicted": "siitzerland",
+    "split": "train"
+  },
+  {
+    "word": "unanimously",
+    "predicted": "unnnimously",
+    "split": "train"
+  },
+  {
+    "word": "unannounced",
+    "predicted": "unnnnounced",
+    "split": "train"
+  },
+  {
+    "word": "unanswered",
+    "predicted": "unnnswered",
+    "split": "train"
+  },
+  {
+    "word": "unencumber",
+    "predicted": "unnncumber",
+    "split": "test"
+  },
+  {
+    "word": "unenforced",
+    "predicted": "unnnforced",
+    "split": "test"
+  },
+  {
+    "word": "unenviable",
+    "predicted": "unnnviable",
+    "split": "test"
+  },
+  {
+    "word": "unexercised",
+    "predicted": "uneeercised",
+    "split": "train"
+  },
+  {
+    "word": "upholstered",
+    "predicted": "ppholstered",
+    "split": "dev"
+  },
+  {
+    "word": "wrzesinski",
+    "predicted": "wrresinski",
+    "split": "test"
+  },
+  {
+    "word": "zwiefelhofer",
+    "predicted": "ziiefelhofer",
+    "split": "train"
+  }
+]

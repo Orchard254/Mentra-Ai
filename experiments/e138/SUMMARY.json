@@ -1,0 +1,38 @@
+{
+  "tfidf_uni": {
+    "novel": 0.122,
+    "wrapper": 0.29917,
+    "held": 0.135,
+    "swap": 0.0,
+    "negation": 0.1075
+  },
+  "tfidf_ngram": {
+    "novel": 0.15633,
+    "wrapper": 0.1625,
+    "held": 0.15917,
+    "swap": 0.05417,
+    "negation": 0.055
+  },
+  "neural_17": {
+    "novel": 1.0,
+    "wrapper": 0.83667,
+    "held": 0.10167,
+    "swap": 1.0,
+    "negation": 0.7975
+  },
+  "neural_29": {
+    "novel": 1.0,
+    "wrapper": 0.85083,
+    "held": 0.25417,
+    "swap": 1.0,
+    "negation": 0.66333
+  },
+  "neural_41": {
+    "novel": 0.99733,
+    "wrapper": 0.94667,
+    "held": 0.21333,
+    "swap": 1.0,
+    "negation": 0.7275
+  },
+  "qualifies": false
+}

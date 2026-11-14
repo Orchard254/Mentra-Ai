@@ -1,0 +1,109 @@
+{
+  "design": "E117 identical-size learning without any E109 naturally wrong training word",
+  "heldout_native_errors_by_source": {},
+  "hard_word_types_removed": 176,
+  "ablations": {
+    "1301": {
+      "train_word_count": 1186,
+      "dev": {
+        "checkpoint_step": 325,
+        "dev_correct": 253,
+        "dev_total": 267
+      },
+      "native_error_correct": 17,
+      "native_error_total": 30,
+      "sha": "5cefdebcac6d7040790bf0a7a78a2e2e0788db294486d0e9f7f8c5e7fcc58889",
+      "native_failures": [
+        {
+          "input": "noitanimoba",
+          "target": "abomination",
+          "candidate": "aoomination"
+        },
+        {
+          "input": "nonmemaga",
+          "target": "agamemnon",
+          "candidate": "aaamemnon"
+        },
+        {
+          "input": "elbasicrexe",
+          "target": "exercisable",
+          "candidate": "eeercisable"
+        },
+        {
+          "input": "renki",
+          "target": "ikner",
+          "candidate": "kkner"
+        },
+        {
+          "input": "ylevitcejbo",
+          "target": "objectively",
+          "candidate": "bbbectively"
+        },
+        {
+          "input": "ytivitcejbo",
+          "target": "objectivity",
+          "candidate": "bbbectivity"
+        },
+        {
+          "input": "snoitagilbo",
+          "target": "obligations",
+          "candidate": "bbligations"
+        },
+        {
+          "input": "detaretilbo",
+          "target": "obliterated",
+          "candidate": "bbliterated"
+        },
+        {
+          "input": "setaretilbo",
+          "target": "obliterates",
+          "candidate": "bbliterates"
+        },
+        {
+          "input": "lacirtetsbo",
+          "target": "obstetrical",
+          "candidate": "bbstetrical"
+        },
+        {
+          "input": "gnitcurtsbo",
+          "target": "obstructing",
+          "candidate": "bbstructing"
+        },
+        {
+          "input": "noitcurtsbo",
+          "target": "obstruction",
+          "candidate": "bbstruction"
+        },
+        {
+          "input": "evitcurtsbo",
+          "target": "obstructive",
+          "candidate": "bbstructive"
+        }
+      ]
+    },
+    "1302": {
+      "train_word_count": 1186,
+      "dev": {
+        "checkpoint_step": 325,
+        "dev_correct": 267,
+        "dev_total": 267
+      },
+      "native_error_correct": 17,
+      "native_error_total": 17,
+      "sha": "c31ff4d4ca2f4b4d63d2373458309c156fea313742fe35318d6060021c2ef059",
+      "native_failures": []
+    },
+    "1303": {
+      "train_word_count": 1186,
+      "dev": {
+        "checkpoint_step": 300,
+        "dev_correct": 267,
+        "dev_total": 267
+      },
+      "native_error_correct": 38,
+      "native_error_total": 38,
+      "sha": "b5d0871e90075fe0e5b2fb126bee1323815ebf064f5e1469e6184f5592c5a3fd",
+      "native_failures": []
+    }
+  }
+}

@@ -1,0 +1,4 @@
+E123_retrained_exact_new_fingerprint True 3fb384f9d3daa3e47a44909f68795a242c72b413ea99ec9555c315ddc8a38467
+E123_E121_FROZEN True
+E123_checkpoint_sha_same True
+E123_best_step 250

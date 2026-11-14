@@ -1,0 +1,2434 @@
+{
+  "1301": [
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29497,
+        "vehicle": 0.2947,
+        "plant": 0.38234
+      },
+      "entity_attention": 0.0531,
+      "top_attended": [
+        [
+          "is",
+          0.516
+        ],
+        [
+          "of",
+          0.219
+        ],
+        [
+          "type",
+          0.105
+        ],
+        [
+          "the",
+          0.059
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32929,
+        "vehicle": 0.232,
+        "plant": 0.41605
+      },
+      "entity_attention": 0.0491,
+      "top_attended": [
+        [
+          "is",
+          0.738
+        ],
+        [
+          "for",
+          0.086
+        ],
+        [
+          "classification",
+          0.064
+        ],
+        [
+          "cow",
+          0.049
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29243,
+        "vehicle": 0.23837,
+        "plant": 0.44904
+      },
+      "entity_attention": 0.0427,
+      "top_attended": [
+        [
+          "is",
+          0.642
+        ],
+        [
+          "category",
+          0.199
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "cow",
+          0.043
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29332,
+        "vehicle": 0.3012,
+        "plant": 0.37773
+      },
+      "entity_attention": 0.0502,
+      "top_attended": [
+        [
+          "is",
+          0.517
+        ],
+        [
+          "of",
+          0.22
+        ],
+        [
+          "type",
+          0.106
+        ],
+        [
+          "the",
+          0.06
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32143,
+        "vehicle": 0.24073,
+        "plant": 0.41508
+      },
+      "entity_attention": 0.0463,
+      "top_attended": [
+        [
+          "is",
+          0.74
+        ],
+        [
+          "for",
+          0.086
+        ],
+        [
+          "classification",
+          0.064
+        ],
+        [
+          "goat",
+          0.046
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.2874,
+        "vehicle": 0.24474,
+        "plant": 0.44753
+      },
+      "entity_attention": 0.0403,
+      "top_attended": [
+        [
+          "is",
+          0.643
+        ],
+        [
+          "category",
+          0.199
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "goat",
+          0.04
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29596,
+        "vehicle": 0.29127,
+        "plant": 0.38702
+      },
+      "entity_attention": 0.0285,
+      "top_attended": [
+        [
+          "is",
+          0.529
+        ],
+        [
+          "of",
+          0.225
+        ],
+        [
+          "type",
+          0.108
+        ],
+        [
+          "the",
+          0.061
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32875,
+        "vehicle": 0.23215,
+        "plant": 0.41443
+      },
+      "entity_attention": 0.0263,
+      "top_attended": [
+        [
+          "is",
+          0.756
+        ],
+        [
+          "for",
+          0.088
+        ],
+        [
+          "classification",
+          0.065
+        ],
+        [
+          "the",
+          0.042
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29059,
+        "vehicle": 0.23789,
+        "plant": 0.45081
+      },
+      "entity_attention": 0.0228,
+      "top_attended": [
+        [
+          "is",
+          0.655
+        ],
+        [
+          "category",
+          0.203
+        ],
+        [
+          "of",
+          0.063
+        ],
+        [
+          "the",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29457,
+        "vehicle": 0.29331,
+        "plant": 0.38419
+      },
+      "entity_attention": 0.0543,
+      "top_attended": [
+        [
+          "is",
+          0.515
+        ],
+        [
+          "of",
+          0.219
+        ],
+        [
+          "type",
+          0.105
+        ],
+        [
+          "the",
+          0.059
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32582,
+        "vehicle": 0.23498,
+        "plant": 0.41452
+      },
+      "entity_attention": 0.0502,
+      "top_attended": [
+        [
+          "is",
+          0.737
+        ],
+        [
+          "for",
+          0.086
+        ],
+        [
+          "classification",
+          0.064
+        ],
+        [
+          "horse",
+          0.05
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28875,
+        "vehicle": 0.24046,
+        "plant": 0.44992
+      },
+      "entity_attention": 0.0436,
+      "top_attended": [
+        [
+          "is",
+          0.641
+        ],
+        [
+          "category",
+          0.199
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "horse",
+          0.044
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29496,
+        "vehicle": 0.29684,
+        "plant": 0.38214
+      },
+      "entity_attention": 0.0324,
+      "top_attended": [
+        [
+          "is",
+          0.527
+        ],
+        [
+          "of",
+          0.224
+        ],
+        [
+          "type",
+          0.108
+        ],
+        [
+          "the",
+          0.061
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32334,
+        "vehicle": 0.23796,
+        "plant": 0.41574
+      },
+      "entity_attention": 0.0299,
+      "top_attended": [
+        [
+          "is",
+          0.753
+        ],
+        [
+          "for",
+          0.088
+        ],
+        [
+          "classification",
+          0.065
+        ],
+        [
+          "the",
+          0.041
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28804,
+        "vehicle": 0.24224,
+        "plant": 0.44967
+      },
+      "entity_attention": 0.0259,
+      "top_attended": [
+        [
+          "is",
+          0.653
+        ],
+        [
+          "category",
+          0.202
+        ],
+        [
+          "of",
+          0.063
+        ],
+        [
+          "the",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29189,
+        "vehicle": 0.29748,
+        "plant": 0.38516
+      },
+      "entity_attention": 0.0269,
+      "top_attended": [
+        [
+          "is",
+          0.53
+        ],
+        [
+          "of",
+          0.225
+        ],
+        [
+          "type",
+          0.108
+        ],
+        [
+          "the",
+          0.061
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.3221,
+        "vehicle": 0.24022,
+        "plant": 0.41271
+      },
+      "entity_attention": 0.0248,
+      "top_attended": [
+        [
+          "is",
+          0.757
+        ],
+        [
+          "for",
+          0.088
+        ],
+        [
+          "classification",
+          0.065
+        ],
+        [
+          "the",
+          0.042
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28528,
+        "vehicle": 0.24399,
+        "plant": 0.45017
+      },
+      "entity_attention": 0.0215,
+      "top_attended": [
+        [
+          "is",
+          0.656
+        ],
+        [
+          "category",
+          0.203
+        ],
+        [
+          "of",
+          0.064
+        ],
+        [
+          "the",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29225,
+        "vehicle": 0.30149,
+        "plant": 0.38048
+      },
+      "entity_attention": 0.0216,
+      "top_attended": [
+        [
+          "is",
+          0.533
+        ],
+        [
+          "of",
+          0.226
+        ],
+        [
+          "type",
+          0.109
+        ],
+        [
+          "the",
+          0.061
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32102,
+        "vehicle": 0.23977,
+        "plant": 0.41578
+      },
+      "entity_attention": 0.0199,
+      "top_attended": [
+        [
+          "is",
+          0.761
+        ],
+        [
+          "for",
+          0.089
+        ],
+        [
+          "classification",
+          0.066
+        ],
+        [
+          "the",
+          0.042
+        ]      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28534,
+        "vehicle": 0.2436,
+        "plant": 0.4505
+      },
+      "entity_attention": 0.0173,
+      "top_attended": [
+        [
+          "is",
+          0.659
+        ],
+        [
+          "category",
+          0.204
+        ],
+        [
+          "of",
+          0.064
+        ],
+        [
+          "the",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28898,
+        "vehicle": 0.28878,
+        "plant": 0.39423
+      },
+      "entity_attention": 0.049,
+      "top_attended": [
+        [
+          "is",
+          0.518
+        ],
+        [
+          "of",
+          0.22
+        ],
+        [
+          "type",
+          0.106
+        ],
+        [
+          "the",
+          0.06
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.3223,
+        "vehicle": 0.23341,
+        "plant": 0.41932
+      },
+      "entity_attention": 0.0453,
+      "top_attended": [
+        [
+          "is",
+          0.741
+        ],
+        [
+          "for",
+          0.086
+        ],
+        [
+          "classification",
+          0.064
+        ],
+        [
+          "rose",
+          0.045
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28488,
+        "vehicle": 0.23877,
+        "plant": 0.45599
+      },
+      "entity_attention": 0.0393,
+      "top_attended": [
+        [
+          "is",
+          0.644
+        ],
+        [
+          "category",
+          0.199
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "rose",
+          0.039
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.29499,
+        "vehicle": 0.29843,
+        "plant": 0.38224
+      },
+      "entity_attention": 0.0148,
+      "top_attended": [
+        [
+          "is",
+          0.536
+        ],
+        [
+          "of",
+          0.228
+        ],
+        [
+          "type",
+          0.11
+        ],
+        [
+          "the",
+          0.062
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.32345,
+        "vehicle": 0.24116,
+        "plant": 0.41083
+      },
+      "entity_attention": 0.0137,
+      "top_attended": [
+        [
+          "is",
+          0.766
+        ],
+        [
+          "for",
+          0.089
+        ],
+        [
+          "classification",
+          0.066
+        ],
+        [
+          "the",
+          0.042
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.28627,
+        "vehicle": 0.24513,
+        "plant": 0.44822
+      },
+      "entity_attention": 0.0118,
+      "top_attended": [
+        [
+          "is",
+          0.662
+        ],
+        [
+          "category",
+          0.205
+        ],
+        [
+          "of",
+          0.064
+        ],
+        [
+          "the",
+          0.036
+        ]
+      ]
+    }
+  ],
+  "1302": [
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12782,
+        "vehicle": 0.45528,
+        "plant": 0.38975
+      },
+      "entity_attention": 0.0015,
+      "top_attended": [
+        [
+          "of",
+          0.808
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14295,
+        "vehicle": 0.37442,
+        "plant": 0.46415
+      },
+      "entity_attention": 0.0412,
+      "top_attended": [
+        [
+          "is",
+          0.829
+        ],
+        [
+          "the",
+          0.068
+        ],
+        [
+          "cow",
+          0.041
+        ],
+        [
+          "for",
+          0.039
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14504,
+        "vehicle": 0.36273,
+        "plant": 0.47319
+      },
+      "entity_attention": 0.0386,
+      "top_attended": [
+        [
+          "is",
+          0.777
+        ],
+        [
+          "the",
+          0.064
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "category",
+          0.046
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12782,
+        "vehicle": 0.45635,
+        "plant": 0.38867
+      },
+      "entity_attention": 0.0038,
+      "top_attended": [
+        [
+          "of",
+          0.806
+        ],
+        [
+          "type",
+          0.13
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13265,
+        "vehicle": 0.38266,
+        "plant": 0.46361
+      },
+      "entity_attention": 0.098,
+      "top_attended": [
+        [
+          "is",
+          0.78
+        ],
+        [
+          "goat",
+          0.098
+        ],
+        [
+          "the",
+          0.064
+        ],
+        [
+          "for",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13757,
+        "vehicle": 0.36993,
+        "plant": 0.47067
+      },
+      "entity_attention": 0.0922,
+      "top_attended": [
+        [
+          "is",
+          0.733
+        ],
+        [
+          "goat",
+          0.092
+        ],
+        [
+          "the",
+          0.06
+        ],
+        [
+          "of",
+          0.058
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12776,
+        "vehicle": 0.45547,
+        "plant": 0.38961
+      },
+      "entity_attention": 0.0014,
+      "top_attended": [
+        [
+          "of",
+          0.808
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14401,
+        "vehicle": 0.36761,
+        "plant": 0.46947
+      },
+      "entity_attention": 0.0378,
+      "top_attended": [
+        [
+          "is",
+          0.832
+        ],
+        [
+          "the",
+          0.068
+        ],
+        [
+          "for",
+          0.039
+        ],
+        [
+          "sheep",
+          0.038
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14625,
+        "vehicle": 0.35634,
+        "plant": 0.47841
+      },
+      "entity_attention": 0.0354,
+      "top_attended": [
+        [
+          "is",
+          0.779
+        ],
+        [
+          "the",
+          0.064
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "category",
+          0.046
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12783,
+        "vehicle": 0.45521,
+        "plant": 0.38982
+      },
+      "entity_attention": 0.0011,
+      "top_attended": [
+        [
+          "of",
+          0.808
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14311,
+        "vehicle": 0.37294,
+        "plant": 0.46533
+      },
+      "entity_attention": 0.0317,
+      "top_attended": [
+        [
+          "is",
+          0.837
+        ],
+        [
+          "the",
+          0.069
+        ],
+        [
+          "for",
+          0.039
+        ],
+        [
+          "horse",
+          0.032
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14487,
+        "vehicle": 0.36099,
+        "plant": 0.47495
+      },
+      "entity_attention": 0.0297,
+      "top_attended": [
+        [
+          "is",
+          0.784
+        ],
+        [
+          "the",
+          0.064
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "category",
+          0.047
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12772,
+        "vehicle": 0.45507,
+        "plant": 0.39022
+      },
+      "entity_attention": 0.0028,
+      "top_attended": [
+        [
+          "of",
+          0.807
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.1346,
+        "vehicle": 0.38393,
+        "plant": 0.46018
+      },
+      "entity_attention": 0.0735,
+      "top_attended": [
+        [
+          "is",
+          0.801
+        ],
+        [
+          "truck",
+          0.073
+        ],
+        [
+          "the",
+          0.066
+        ],
+        [
+          "for",
+          0.037
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13835,
+        "vehicle": 0.37005,
+        "plant": 0.46887
+      },
+      "entity_attention": 0.069,
+      "top_attended": [
+        [
+          "is",
+          0.752
+        ],
+        [
+          "truck",
+          0.069
+        ],
+        [
+          "the",
+          0.062
+        ],
+        [
+          "of",
+          0.06
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.1277,
+        "vehicle": 0.45534,
+        "plant": 0.38973
+      },
+      "entity_attention": 0.0024,
+      "top_attended": [
+        [
+          "of",
+          0.807
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13113,
+        "vehicle": 0.39036,
+        "plant": 0.4586
+      },
+      "entity_attention": 0.0636,
+      "top_attended": [
+        [
+          "is",
+          0.81
+        ],
+        [
+          "the",
+          0.067
+        ],
+        [
+          "tractor",
+          0.064
+        ],
+        [
+          "for",
+          0.038
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13421,
+        "vehicle": 0.37539,
+        "plant": 0.46932
+      },
+      "entity_attention": 0.0596,
+      "top_attended": [
+        [
+          "is",
+          0.76
+        ],
+        [
+          "the",
+          0.062
+        ],
+        [
+          "of",
+          0.06
+        ],
+        [
+          "tractor",
+          0.06
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12757,
+        "vehicle": 0.4555,
+        "plant": 0.38984
+      },
+      "entity_attention": 0.0042,
+      "top_attended": [
+        [
+          "of",
+          0.806
+        ],
+        [
+          "type",
+          0.13
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.12621,
+        "vehicle": 0.40656,
+        "plant": 0.44733
+      },
+      "entity_attention": 0.1066,
+      "top_attended": [
+        [
+          "is",
+          0.772
+        ],
+        [
+          "bus",
+          0.107
+        ],
+        [
+          "the",
+          0.064
+        ],
+        [
+          "for",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13047,
+        "vehicle": 0.39181,
+        "plant": 0.45617
+      },
+      "entity_attention": 0.1003,
+      "top_attended": [
+        [
+          "is",
+          0.727
+        ],
+        [
+          "bus",
+          0.1
+        ],
+        [
+          "the",
+          0.06
+        ],
+        [
+          "of",
+          0.058
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12778,
+        "vehicle": 0.45524,
+        "plant": 0.38983
+      },
+      "entity_attention": 0.0011,
+      "top_attended": [
+        [
+          "of",
+          0.808
+        ],
+        [
+          "type",
+          0.131
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.14274,
+        "vehicle": 0.3704,
+        "plant": 0.46813
+      },
+      "entity_attention": 0.0308,
+      "top_attended": [
+        [
+          "is",
+          0.838
+        ],
+        [
+          "the",
+          0.069
+        ],
+        [
+          "for",
+          0.039
+        ],
+        [
+          "rose",
+          0.031
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.1446,
+        "vehicle": 0.35859,
+        "plant": 0.47743
+      },
+      "entity_attention": 0.0288,
+      "top_attended": [
+        [
+          "is",
+          0.785
+        ],
+        [
+          "the",
+          0.065
+        ],
+        [
+          "of",
+          0.062
+        ],
+        [
+          "category",
+          0.047
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.12752,
+        "vehicle": 0.45538,
+        "plant": 0.39029
+      },
+      "entity_attention": 0.0043,
+      "top_attended": [
+        [
+          "of",
+          0.806
+        ],
+        [
+          "type",
+          0.13
+        ],
+        [
+          "the",
+          0.03
+        ],
+        [
+          "a",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13363,
+        "vehicle": 0.39299,
+        "plant": 0.45213
+      },
+      "entity_attention": 0.109,
+      "top_attended": [
+        [
+          "is",
+          0.77
+        ],
+        [
+          "cactus",
+          0.109
+        ],
+        [
+          "the",
+          0.063
+        ],
+        [
+          "for",
+          0.036
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.13846,
+        "vehicle": 0.37647,
+        "plant": 0.46182
+      },
+      "entity_attention": 0.1025,
+      "top_attended": [
+        [
+          "is",
+          0.725
+        ],
+        [
+          "cactus",
+          0.103
+        ],
+        [
+          "the",
+          0.06
+        ],
+        [
+          "of",
+          0.058
+        ]
+      ]
+    }
+  ],
+  "1303": [
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.4949,
+        "vehicle": 0.03677,
+        "plant": 0.44827
+      },
+      "entity_attention": 0.0647,
+      "top_attended": [
+        [
+          "of",
+          0.677
+        ],
+        [
+          "is",
+          0.093
+        ],
+        [
+          "type",
+          0.085
+        ],
+        [
+          "cow",
+          0.065
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.61811,
+        "vehicle": 0.01548,
+        "plant": 0.35041
+      },
+      "entity_attention": 0.0981,
+      "top_attended": [
+        [
+          "is",
+          0.725
+        ],
+        [
+          "cow",
+          0.098
+        ],
+        [
+          "classification",
+          0.094
+        ],
+        [
+          "the",
+          0.031
+        ]
+      ]
+    },
+    {
+      "entity": "cow",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.58917,
+        "vehicle": 0.01511,
+        "plant": 0.37939
+      },
+      "entity_attention": 0.0967,
+      "top_attended": [
+        [
+          "is",
+          0.714
+        ],
+        [
+          "category",
+          0.101
+        ],
+        [
+          "cow",
+          0.097
+        ],
+        [
+          "of",
+          0.035
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.44839,
+        "vehicle": 0.06167,
+        "plant": 0.46256
+      },
+      "entity_attention": 0.1088,
+      "top_attended": [
+        [
+          "of",
+          0.645
+        ],
+        [
+          "goat",
+          0.109
+        ],
+        [
+          "is",
+          0.089
+        ],
+        [
+          "type",
+          0.081
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.53932,
+        "vehicle": 0.02858,
+        "plant": 0.41239
+      },
+      "entity_attention": 0.1612,
+      "top_attended": [
+        [
+          "is",
+          0.674
+        ],
+        [
+          "goat",
+          0.161
+        ],
+        [
+          "classification",
+          0.087
+        ],
+        [
+          "the",
+          0.029
+        ]
+      ]
+    },
+    {
+      "entity": "goat",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.51406,
+        "vehicle": 0.026,
+        "plant": 0.44041
+      },
+      "entity_attention": 0.159,
+      "top_attended": [
+        [
+          "is",
+          0.665
+        ],
+        [
+          "goat",
+          0.159
+        ],
+        [
+          "category",
+          0.094
+        ],        [
+          "of",
+          0.032
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.49429,
+        "vehicle": 0.03929,
+        "plant": 0.44678
+      },
+      "entity_attention": 0.0627,
+      "top_attended": [
+        [
+          "of",
+          0.678
+        ],
+        [
+          "is",
+          0.094
+        ],
+        [
+          "type",
+          0.085
+        ],
+        [
+          "sheep",
+          0.063
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.60109,
+        "vehicle": 0.01707,
+        "plant": 0.36483
+      },
+      "entity_attention": 0.0953,
+      "top_attended": [
+        [
+          "is",
+          0.727
+        ],
+        [
+          "sheep",
+          0.095
+        ],
+        [
+          "classification",
+          0.094
+        ],
+        [
+          "the",
+          0.031
+        ]
+      ]
+    },
+    {
+      "entity": "sheep",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.56878,
+        "vehicle": 0.01688,
+        "plant": 0.39684
+      },
+      "entity_attention": 0.0938,
+      "top_attended": [
+        [
+          "is",
+          0.716
+        ],
+        [
+          "category",
+          0.101
+        ],
+        [
+          "sheep",
+          0.094
+        ],
+        [
+          "of",
+          0.035
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.48503,
+        "vehicle": 0.04901,
+        "plant": 0.44443
+      },
+      "entity_attention": 0.0781,
+      "top_attended": [
+        [
+          "of",
+          0.667
+        ],
+        [
+          "is",
+          0.092
+        ],
+        [
+          "type",
+          0.084
+        ],
+        [
+          "horse",
+          0.078
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.61336,
+        "vehicle": 0.02271,
+        "plant": 0.34821
+      },
+      "entity_attention": 0.1176,
+      "top_attended": [
+        [
+          "is",
+          0.709
+        ],
+        [
+          "horse",
+          0.118
+        ],
+        [
+          "classification",
+          0.092
+        ],
+        [
+          "the",
+          0.03
+        ]
+      ]
+    },
+    {
+      "entity": "horse",
+      "truth": "animal",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.58698,
+        "vehicle": 0.02113,
+        "plant": 0.37637
+      },
+      "entity_attention": 0.1159,
+      "top_attended": [
+        [
+          "is",
+          0.699
+        ],
+        [
+          "horse",
+          0.116
+        ],
+        [
+          "category",
+          0.099
+        ],
+        [
+          "of",
+          0.034
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.01119,
+        "vehicle": 0.93657,
+        "plant": 0.01896
+      },
+      "entity_attention": 0.3563,
+      "top_attended": [
+        [
+          "of",
+          0.466
+        ],
+        [
+          "truck",
+          0.356
+        ],
+        [
+          "is",
+          0.064
+        ],
+        [
+          "type",
+          0.059
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.0093,
+        "vehicle": 0.95377,
+        "plant": 0.01177
+      },
+      "entity_attention": 0.4655,
+      "top_attended": [
+        [
+          "truck",
+          0.466
+        ],
+        [
+          "is",
+          0.429
+        ],
+        [
+          "classification",
+          0.056
+        ],
+        [
+          "the",
+          0.018
+        ]
+      ]
+    },
+    {
+      "entity": "truck",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.01085,
+        "vehicle": 0.95367,
+        "plant": 0.01424
+      },
+      "entity_attention": 0.4614,
+      "top_attended": [
+        [
+          "truck",
+          0.461
+        ],
+        [
+          "is",
+          0.426
+        ],
+        [
+          "category",
+          0.06
+        ],
+        [
+          "of",
+          0.021
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.49027,
+        "vehicle": 0.04677,
+        "plant": 0.44456
+      },
+      "entity_attention": 0.0542,
+      "top_attended": [
+        [
+          "of",
+          0.684
+        ],
+        [
+          "is",
+          0.094
+        ],
+        [
+          "type",
+          0.086
+        ],
+        [
+          "tractor",
+          0.054
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.59167,
+        "vehicle": 0.02387,
+        "plant": 0.36462
+      },
+      "entity_attention": 0.0827,
+      "top_attended": [
+        [
+          "is",
+          0.737
+        ],
+        [
+          "classification",
+          0.096
+        ],
+        [
+          "tractor",
+          0.083
+        ],
+        [
+          "the",
+          0.031
+        ]
+      ]
+    },
+    {
+      "entity": "tractor",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.55757,
+        "vehicle": 0.02315,
+        "plant": 0.39911
+      },
+      "entity_attention": 0.0815,
+      "top_attended": [
+        [
+          "is",
+          0.726
+        ],
+        [
+          "category",
+          0.103
+        ],
+        [
+          "tractor",
+          0.081
+        ],
+        [
+          "of",
+          0.035
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.00685,
+        "vehicle": 0.907,
+        "plant": 0.00895
+      },
+      "entity_attention": 0.3817,
+      "top_attended": [
+        [
+          "of",
+          0.447
+        ],
+        [
+          "bus",
+          0.382
+        ],
+        [
+          "is",
+          0.062
+        ],
+        [
+          "type",
+          0.056
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.00439,
+        "vehicle": 0.93664,
+        "plant": 0.00494
+      },
+      "entity_attention": 0.4928,
+      "top_attended": [
+        [
+          "bus",
+          0.493
+        ],
+        [
+          "is",
+          0.408
+        ],
+        [
+          "classification",
+          0.053
+        ],
+        [
+          "the",
+          0.017
+        ]
+      ]
+    },
+    {
+      "entity": "bus",
+      "truth": "vehicle",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "vehicle",
+      "probabilities": {
+        "animal": 0.00495,
+        "vehicle": 0.94199,
+        "plant": 0.00557
+      },
+      "entity_attention": 0.4886,
+      "top_attended": [
+        [
+          "bus",
+          0.489
+        ],
+        [
+          "is",
+          0.404
+        ],
+        [
+          "category",
+          0.057
+        ],
+        [
+          "of",
+          0.02
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.45143,
+        "vehicle": 0.04543,
+        "plant": 0.481
+      },
+      "entity_attention": 0.0726,
+      "top_attended": [
+        [
+          "of",
+          0.671
+        ],
+        [
+          "is",
+          0.093
+        ],
+        [
+          "type",
+          0.084
+        ],
+        [
+          "rose",
+          0.073
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.55303,
+        "vehicle": 0.01966,
+        "plant": 0.41199
+      },
+      "entity_attention": 0.1097,
+      "top_attended": [
+        [
+          "is",
+          0.715
+        ],
+        [
+          "rose",
+          0.11
+        ],
+        [
+          "classification",
+          0.093
+        ],
+        [
+          "the",
+          0.03
+        ]
+      ]
+    },
+    {
+      "entity": "rose",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.52751,
+        "vehicle": 0.01899,
+        "plant": 0.43716
+      },
+      "entity_attention": 0.1081,
+      "top_attended": [
+        [
+          "is",
+          0.705
+        ],
+        [
+          "rose",
+          0.108
+        ],
+        [
+          "category",
+          0.1
+        ],
+        [
+          "of",
+          0.034
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the {entity} is a type of {kind}",
+      "pred": "plant",
+      "probabilities": {
+        "animal": 0.45268,
+        "vehicle": 0.05732,
+        "plant": 0.46798
+      },
+      "entity_attention": 0.0789,
+      "top_attended": [
+        [
+          "of",
+          0.666
+        ],
+        [
+          "is",
+          0.092
+        ],
+        [
+          "type",
+          0.084
+        ],
+        [
+          "cactus",
+          0.079
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the classification for the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.54743,
+        "vehicle": 0.02543,
+        "plant": 0.41271
+      },
+      "entity_attention": 0.1187,
+      "top_attended": [
+        [
+          "is",
+          0.708
+        ],
+        [
+          "cactus",
+          0.119
+        ],
+        [
+          "classification",
+          0.092
+        ],        [
+          "the",
+          0.03
+        ]
+      ]
+    },
+    {
+      "entity": "cactus",
+      "truth": "plant",
+      "template": "the category of the {entity} is {kind}",
+      "pred": "animal",
+      "probabilities": {
+        "animal": 0.52345,
+        "vehicle": 0.02444,
+        "plant": 0.43674
+      },
+      "entity_attention": 0.117,
+      "top_attended": [
+        [
+          "is",
+          0.698
+        ],
+        [
+          "cactus",
+          0.117
+        ],
+        [
+          "category",
+          0.099
+        ],
+        [
+          "of",
+          0.034
+        ]
+      ]
+    }
+  ]
+}

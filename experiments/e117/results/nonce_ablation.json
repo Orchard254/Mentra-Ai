@@ -1,0 +1,23 @@
+{
+  "1301": {
+    "total": 900,
+    "old": 889,
+    "failure_focused": 900,
+    "no_hard_error_ablation": 875,
+    "baseline_direct_reverse": 900
+  },
+  "1302": {
+    "total": 900,
+    "old": 882,
+    "failure_focused": 897,
+    "no_hard_error_ablation": 900,
+    "baseline_direct_reverse": 900
+  },
+  "1303": {
+    "total": 900,
+    "old": 881,
+    "failure_focused": 899,
+    "no_hard_error_ablation": 897,
+    "baseline_direct_reverse": 900
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "requested_alias": "machete",
+  "synthetic": true,
+  "hidden_graph_hops": 8,
+  "expected_status": "AMBIGUOUS",
+  "predicted_status": "AMBIGUOUS",
+  "expected_node": null,
+  "predicted_node": null,
+  "correct": true,
+  "symbolic_correct": true,
+  "neural_trace": [
+    {
+      "node": 0,
+      "action": "CONTINUE",
+      "selected_row": 3,
+      "probs": [
+        0.8935,
+        0.073,
+        0.0234,
+        0.0101
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 3,
+      "first": 13.991557121276855,
+      "second": 5.619977951049805
+    },
+    {
+      "node": 19,
+      "action": "CONTINUE",
+      "selected_row": 96,
+      "probs": [
+        0.8911,
+        0.0741,
+        0.024,
+        0.0108
+      ],
+      "top_sim": 0.9999999403953552,
+      "second_sim": 0.9999999403953552,
+      "top_rel": 2,
+      "first": 13.122932434082031,
+      "second": 6.470220565795898
+    },
+    {
+      "node": 34,
+      "action": "CONTINUE",
+      "selected_row": 97,
+      "probs": [
+        0.8932,
+        0.0731,
+        0.0235,
+        0.0102
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 3,
+      "first": 13.929451942443848,
+      "second": 5.944974422454834
+    },
+    {
+      "node": 38,
+      "action": "CONTINUE",
+      "selected_row": 7,
+      "probs": [
+        0.8943,
+        0.0699,
+        0.0238,
+        0.0119
+      ],
+      "top_sim": 0.9999999403953552,
+      "second_sim": 0.9999999403953552,
+      "top_rel": 0,
+      "first": 20.620113372802734,
+      "second": 15.730104446411133
+    },
+    {
+      "node": 27,
+      "action": "CONTINUE",
+      "selected_row": 9,
+      "probs": [
+        0.9117,
+        0.0586,
+        0.0199,
+        0.0098
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 1,
+      "first": 35.0588493347168,
+      "second": 26.565414428710938
+    },
+    {
+      "node": 16,
+      "action": "CONTINUE",
+      "selected_row": 118,
+      "probs": [
+        0.8945,
+        0.0721,
+        0.0232,
+        0.0102
+      ],
+      "top_sim": 1.0000001192092896,
+      "second_sim": 1.0000001192092896,
+      "top_rel": 3,
+      "first": 15.365558624267578,
+      "second": 7.44585657119751
+    },
+    {
+      "node": 24,
+      "action": "CONTINUE",
+      "selected_row": 125,
+      "probs": [
+        0.8961,
+        0.0695,
+        0.0232,
+        0.0111
+      ],
+      "top_sim": 1.0000001192092896,
+      "second_sim": 1.0000001192092896,
+      "top_rel": 0,
+      "first": 19.956907272338867,
+      "second": 14.279295921325684
+    },
+    {
+      "node": 44,
+      "action": "CONTINUE",
+      "selected_row": 69,
+      "probs": [
+        0.8944,
+        0.072,
+        0.0233,
+        0.0104
+      ],
+      "top_sim": 1.0000001192092896,
+      "second_sim": 1.0000001192092896,
+      "top_rel": 2,
+      "first": 15.566069602966309,
+      "second": 8.0106840133667
+    },
+    {
+      "node": 29,
+      "action": "AMBIGUOUS",
+      "selected_row": 91,
+      "probs": [
+        0.0231,
+        0.0295,
+        0.0092,
+        0.9383
+      ],
+      "top_sim": 1.0,
+      "second_sim": 1.0,
+      "top_rel": 2,
+      "first": 21.417421340942383,
+      "second": 21.417421340942383
+    }
+  ]
+}

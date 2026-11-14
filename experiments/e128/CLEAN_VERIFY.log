@@ -1,0 +1,10 @@
+E128 CLEAN ARCHIVE AUDIT
+ARCHIVE_VERIFIED 550 OLD_AND_NEW_CHECKPOINT_HASHES 15 SIZE 37894429
+........................................................................ [ 57%]
+......................................................                   [100%]
+126 passed in 6.93s
+OLD_E128_SHA256 f77767f4f99bdc8370dd4942b2a318ce36cd7f7a2e6f3d30dec9fe5b58aa0da5
+RETRAINED_SHA256 f77767f4f99bdc8370dd4942b2a318ce36cd7f7a2e6f3d30dec9fe5b58aa0da5
+NEW_HEAD_FINGERPRINT a3878d4463206488a7a1ca0896ada4fd716d5f9609d215d1ae44444da774a755
+BIT_EXACT True
+ALL_15_ORIGINAL_CHECKPOINT_SHA256_UNCHANGED True

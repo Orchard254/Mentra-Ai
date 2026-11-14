@@ -1,0 +1,451 @@
+{
+  "experiment": "E118_NONINVERTIBLE_CONTEXTUAL_MISSING_LETTER_DISAMBIGUATION",
+  "data_counts": {
+    "train": 150,
+    "dev": 50,
+    "paraphrase": 50,
+    "novel": 50
+  },
+  "answer_words": [
+    "bottle",
+    "garden",
+    "golden",
+    "jacket",
+    "kettle",
+    "leader",
+    "letter",
+    "paper",
+    "people",
+    "pocket",
+    "purple",
+    "reason",
+    "science",
+    "season",
+    "sentence",
+    "sequence",
+    "silence",
+    "water",
+    "winner",
+    "wonder",
+    "worker"
+  ],
+  "ambiguous_patterns": {
+    "__ttle": [
+      "bottle",
+      "kettle"
+    ],
+    "g__den": [
+      "garden",
+      "golden"
+    ],
+    "__cket": [
+      "jacket",
+      "pocket"
+    ],
+    "le__er": [
+      "leader",
+      "letter"
+    ],
+    "_a_er": [
+      "paper",
+      "water"
+    ],
+    "p__ple": [
+      "people",
+      "purple"
+    ],
+    "_eason": [
+      "reason",
+      "season"
+    ],
+    "s__ence": [
+      "science",
+      "silence"
+    ],
+    "se__ence": [
+      "sentence",
+      "sequence"
+    ],
+    "w_n_er": [
+      "winner",
+      "wonder"
+    ],
+    "wo__er": [
+      "wonder",
+      "worker"
+    ],
+    "w___er": [
+      "winner",
+      "wonder",
+      "worker"
+    ]
+  },
+  "dataset_sha256": "235a7d8eea7ef608ba805ef91bcf3e6e9c6a1976d463100eb0e0d8397f475d8c",
+  "aggregate": {
+    "context_only": {
+      "train": {
+        "correct": 450,
+        "total": 450
+      },
+      "dev": {
+        "correct": 88,
+        "total": 150
+      },
+      "paraphrase": {
+        "correct": 120,
+        "total": 150
+      },
+      "novel": {
+        "correct": 97,
+        "total": 150
+      }
+    },
+    "context_plus_memory": {
+      "train": {
+        "correct": 450,
+        "total": 450
+      },
+      "dev": {
+        "correct": 90,
+        "total": 150
+      },
+      "paraphrase": {
+        "correct": 122,
+        "total": 150
+      },
+      "novel": {
+        "correct": 96,
+        "total": 150
+      }
+    },
+    "memory_only": {
+      "paraphrase": {
+        "correct": 72,
+        "total": 150
+      },
+      "novel": {
+        "correct": 72,
+        "total": 150
+      }
+    },
+    "tfidf_logistic": {
+      "paraphrase": {
+        "correct": 39,
+        "total": 50
+      },
+      "novel": {
+        "correct": 34,
+        "total": 50
+      }
+    }
+  },
+  "study_limitation": "All candidate words familiar to E112. Test sentence templates/cues were manually authored by the same researcher, not independently blind. Fixed small bank and synthetic setup.",
+  "seed_summaries": {
+    "1301": {
+      "parent_parameters_frozen": 153952,
+      "old_outputs_unchanged": true,
+      "arms": {
+        "context_only": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 25,
+            "dev_correct": 27,
+            "trainable_parameters": 87669,
+            "memory_prior_scale": null
+          },
+          "new_weight_sha256": "f8600b7187a0e0c822fcc967698b8fff63198b416cdf00b2a0d10cd585532451",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 27,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 42,
+              "total": 50
+            },
+            "novel": {
+              "correct": 34,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 17,
+              "total": 50
+            }
+          }
+        },
+        "context_plus_memory": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 50,
+            "dev_correct": 28,
+            "trainable_parameters": 87670,
+            "memory_prior_scale": 0.0072044203989207745
+          },
+          "new_weight_sha256": "cbd328fd59b3f5f3fe51b0161aaa09bea0b230ff24ef51e06c8bbba6ea3e989d",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 28,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 39,
+              "total": 50
+            },
+            "novel": {
+              "correct": 31,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 18,
+              "total": 50
+            }
+          }
+        }
+      },
+      "frozen_memory": {
+        "train": {
+          "correct": 72,
+          "total": 150
+        },
+        "dev": {
+          "correct": 24,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 24,
+          "total": 50
+        },
+        "novel": {
+          "correct": 24,
+          "total": 50
+        }
+      },
+      "tfidf": {
+        "dev": {
+          "correct": 33,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 39,
+          "total": 50
+        },
+        "novel": {
+          "correct": 34,
+          "total": 50
+        }
+      }
+    },
+    "1302": {
+      "parent_parameters_frozen": 153952,
+      "old_outputs_unchanged": true,
+      "arms": {
+        "context_only": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 200,
+            "dev_correct": 32,
+            "trainable_parameters": 87669,
+            "memory_prior_scale": null
+          },
+          "new_weight_sha256": "cc670d24ed3d0eb4909004ed7a8352d2f7f0bb6cff3ff6e49003204b66c1a4ea",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 32,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 37,
+              "total": 50
+            },
+            "novel": {
+              "correct": 32,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 26,
+              "total": 50
+            }
+          }
+        },
+        "context_plus_memory": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 25,
+            "dev_correct": 32,
+            "trainable_parameters": 87670,
+            "memory_prior_scale": -0.02159205824136734
+          },
+          "new_weight_sha256": "7899236951b7a50a3a6173a54f159d8d20050f5337fa1eb2bf66b41e095f83da",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 32,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 42,
+              "total": 50
+            },
+            "novel": {
+              "correct": 35,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 23,
+              "total": 50
+            }
+          }
+        }
+      },
+      "frozen_memory": {
+        "train": {
+          "correct": 72,
+          "total": 150
+        },
+        "dev": {
+          "correct": 24,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 24,
+          "total": 50
+        },
+        "novel": {
+          "correct": 24,
+          "total": 50
+        }
+      },
+      "tfidf": {
+        "dev": {
+          "correct": 33,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 39,
+          "total": 50
+        },
+        "novel": {
+          "correct": 34,
+          "total": 50
+        }
+      }
+    },
+    "1303": {
+      "parent_parameters_frozen": 153952,
+      "old_outputs_unchanged": true,
+      "arms": {
+        "context_only": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 50,
+            "dev_correct": 29,
+            "trainable_parameters": 87669,
+            "memory_prior_scale": null
+          },
+          "new_weight_sha256": "655110acae4de53377bfcc6fb83b5ff369a624b43527bdad74732ef88ba6e324",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 29,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 41,
+              "total": 50
+            },
+            "novel": {
+              "correct": 31,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 22,
+              "total": 50
+            }
+          }
+        },
+        "context_plus_memory": {
+          "selected": {
+            "steps": 450,
+            "selected_step": 50,
+            "dev_correct": 30,
+            "trainable_parameters": 87670,
+            "memory_prior_scale": 0.01949537731707096
+          },
+          "new_weight_sha256": "dda620f948a77acc5a972cecc028ff1e14f9feb454fd7f5d7e239909f49e0bdc",
+          "scores": {
+            "train": {
+              "correct": 150,
+              "total": 150
+            },
+            "dev": {
+              "correct": 30,
+              "total": 50
+            },
+            "paraphrase": {
+              "correct": 41,
+              "total": 50
+            },
+            "novel": {
+              "correct": 30,
+              "total": 50
+            },
+            "context_swapped_paraphrase": {
+              "correct": 24,
+              "total": 50
+            }
+          }
+        }
+      },
+      "frozen_memory": {
+        "train": {
+          "correct": 72,
+          "total": 150
+        },
+        "dev": {
+          "correct": 24,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 24,
+          "total": 50
+        },
+        "novel": {
+          "correct": 24,
+          "total": 50
+        }
+      },
+      "tfidf": {
+        "dev": {
+          "correct": 33,
+          "total": 50
+        },
+        "paraphrase": {
+          "correct": 39,
+          "total": 50
+        },
+        "novel": {
+          "correct": 34,
+          "total": 50
+        }
+      }
+    }
+  }
+}

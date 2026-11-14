@@ -1,0 +1,111 @@
+{
+  "classical_logistic": {
+    "dev": {
+      "positive": 92,
+      "count": 66792,
+      "TP": 91,
+      "FP": 66,
+      "FN": 1,
+      "TN": 66634,
+      "recall": 0.98913,
+      "precision": 0.57962,
+      "false_alarm_rate": 0.00099,
+      "alarms": 157
+    },
+    "test": {
+      "positive": 85,
+      "count": 65880,
+      "TP": 85,
+      "FP": 81,
+      "FN": 0,
+      "TN": 65714,
+      "recall": 1.0,
+      "precision": 0.51205,
+      "false_alarm_rate": 0.001231,
+      "alarms": 166
+    },
+    "threshold": 0.749189937118709
+  },
+  "post_hoc_comparator": true,
+  "prob_at_second_position": {
+    "dev": {
+      "positive": 92,
+      "count": 66792,
+      "TP": 24,
+      "FP": 66,
+      "FN": 68,
+      "TN": 66634,
+      "recall": 0.26087,
+      "precision": 0.26667,
+      "false_alarm_rate": 0.00099,
+      "alarms": 90
+    },
+    "test": {
+      "positive": 85,
+      "count": 65880,
+      "TP": 24,
+      "FP": 161,
+      "FN": 61,
+      "TN": 65634,
+      "recall": 0.28235,
+      "precision": 0.12973,
+      "false_alarm_rate": 0.002447,
+      "alarms": 185
+    },
+    "threshold": 0.5345095396041871
+  },
+  "first_two_same": {
+    "dev": {
+      "positive": 92,
+      "count": 66792,
+      "TP": 51,
+      "FP": 30,
+      "FN": 41,
+      "TN": 66670,
+      "recall": 0.55435,
+      "precision": 0.62963,
+      "false_alarm_rate": 0.00045,
+      "alarms": 81
+    },
+    "test": {
+      "positive": 85,
+      "count": 65880,
+      "TP": 52,
+      "FP": 75,
+      "FN": 33,
+      "TN": 65720,
+      "recall": 0.61176,
+      "precision": 0.40945,
+      "false_alarm_rate": 0.00114,
+      "alarms": 127
+    },
+    "threshold": 5e-324
+  },
+  "min_confidence": {
+    "dev": {
+      "positive": 92,
+      "count": 66792,
+      "TP": 23,
+      "FP": 65,
+      "FN": 69,
+      "TN": 66635,
+      "recall": 0.25,
+      "precision": 0.26136,
+      "false_alarm_rate": 0.000975,
+      "alarms": 88
+    },
+    "test": {
+      "positive": 85,
+      "count": 65880,
+      "TP": 26,
+      "FP": 131,
+      "FN": 59,
+      "TN": 65664,
+      "recall": 0.30588,
+      "precision": 0.16561,
+      "false_alarm_rate": 0.001991,
+      "alarms": 157
+    },
+    "threshold": 0.5547173321247102
+  }
+}

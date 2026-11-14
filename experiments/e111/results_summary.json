@@ -1,0 +1,107 @@
+{
+  "name": "E111_failure_focused_missing_word",
+  "parent": "E110 surrogate (not E105 original or accepted Academy)",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "distinct_training_sentences": 96,
+  "distinct_dev_sentences": 24,
+  "distinct_heldout_sentence_templates": 48,
+  "target_words": [
+    "blanket",
+    "bridge",
+    "brother",
+    "calculate",
+    "capture",
+    "combine",
+    "compare",
+    "crystal",
+    "escape",
+    "feather",
+    "kettle",
+    "monitor"
+  ],
+  "metrics": {
+    "rnn": {
+      "train": {
+        "correct": 288,
+        "total": 288,
+        "accuracy": 1.0
+      },
+      "dev": {
+        "correct": 19,
+        "total": 72,
+        "accuracy": 0.26389
+      },
+      "test": {
+        "correct": 23,
+        "total": 144,
+        "accuracy": 0.15972
+      }
+    },
+    "lexical_only": {
+      "train": {
+        "correct": 288,
+        "total": 288,
+        "accuracy": 1.0
+      },
+      "dev": {
+        "correct": 24,
+        "total": 72,
+        "accuracy": 0.33333
+      },
+      "test": {
+        "correct": 74,
+        "total": 144,
+        "accuracy": 0.51389
+      }
+    },
+    "lexical_plus_frozen_e106": {
+      "train": {
+        "correct": 288,
+        "total": 288,
+        "accuracy": 1.0
+      },
+      "dev": {
+        "correct": 23,
+        "total": 72,
+        "accuracy": 0.31944
+      },
+      "test": {
+        "correct": 71,
+        "total": 144,
+        "accuracy": 0.49306
+      }
+    }
+  },
+  "controls": {
+    "word_unigram_bigram_tfidf_logistic_regression": {
+      "correct": 29,
+      "total": 48,
+      "accuracy": 0.60417
+    },
+    "constant_12_way_guess": {
+      "correct": 4,
+      "total": 48,
+      "accuracy": 0.08333
+    }
+  },
+  "parent_frozen_parameters_per_run": 76705,
+  "new_parameters": {
+    "rnn": 41868,
+    "lexical_only": 8688,
+    "lexical_plus_frozen_e106": 9456
+  },
+  "all_old_weights_and_outputs_unchanged": true,
+  "selection_criterion": "maximum development correct; reports from three checkpoint lineages; all 48 test examples repeated across seeds",
+  "independence_warning": "Data were human-authored and heldout templates are distinct, but original test inspected during model comparison and control development; this is not a sealed independent confirmation. Only 48 unique test examples.",
+  "test_leakage_notes": "Every target word is in training vocabulary. The model chooses exactly 1 of 12 outputs. Heldout context words and syntactic forms are partly shared.",
+  "scientific_verdict": "FAILED GENERALIZATION TO NEW SENTENCE CONTEXTS; no Academy promotion. Simple TFIDF baseline outperforms neural heads.",
+  "software": {
+    "python": "3.13.5",
+    "torch": "2.10.0+cpu"
+  },
+  "dataset_sha256": "ca626fcb52344a9ce714acf0efc586e2b34b1417ff904de3cb42041908b3f501"
+}

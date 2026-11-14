@@ -1,0 +1,21 @@
+# E132 protocol — learning reusable patterns from observations (pre-training)
+
+Date: 2026-11-14. This is a NEW independent foundation experiment based on the user's Mentra learning hypothesis, not the E106–E131 surrogate source-trust sequence or the officially accepted Academy F1 student. **Research DRAFT, no merge/promotion.**
+
+## Question
+Can a small neural learner discover reusable word-context patterns through *unlabelled sentences*, use temporary context/working-memory retrieval for missing-WORD prediction, and infer withheld category words for similarly described entities, without those entity-category sentences in training? Can it do better than frequency, local n-gram and direct memory-retrieval baselines?
+
+## Observation and representation
+All raw training sentences are fully observed. Letters A–Z and word-boundary spaces are fixed input conventions. Learned word identities are initially provisional: a word candidate is promoted to a reusable ID once it occurs in >=3 observations; the tokenizer is explicitly given spaces, so learned word segmentation and neuron birth from arbitrary text are NOT demonstrated. Words are mapped to embedding vectors which receive gradient updates during self-supervised masked-token prediction. No gold masks or missing-word labels are given by an external teacher; withheld observed tokens provide training targets automatically.
+
+## Data and holdouts
+Synthetic controlled English micro-world. Entity kinds: animal, vehicle, plant. Cow/sheep/horse are labeled animal in observations; truck/bus/car are labeled vehicle; rose/lily/fern are labeled plant. Goat, tractor, cactus are the **three transfer targets**; their class labels are NEVER seen in their raw training sentences. Instead, their observed action/property clauses overlap group peers; also include generic features such as water that cross types. Sentence-order and voice variants are used; test on direct fact completions from **unseen templates**, and category transfer from unseen entity-category pairs. Hidden category answers exist only in evaluator. Dataset generation and all rules fixed before any model optimization, but simulator and tests are authored by this investigator, not independently audited.
+
+## Models and tests
+- Self-supervised neural model: shared learned word embeddings, position-aware attention over non-masked context tokens and output softmax. Train on random word masking from raw sentences, 3 independent seeds, fixed optimization budget; no fine-tuning on heldout masks. No human-supplied category learning labels beyond natural text statements.
+- A *read-only working memory*: previously seen complete sentences and their learned embeddings. For each query, retrieve evidence, generate a candidate shortlist from neural predictions, rerank by evidence. Memory does not alter original weights. Record low-margin candidate predictions in a **provisional log**; no promotions based on a single answer.
+- Controls: unigram most-common, 2-sided local n-gram lookup, word-preserving lexical TF-IDF retrieval, and neural without working-memory rerank.
+- Pre-fixed tests: (1) novel-template fact-mask completions; (2) withheld category-word transfer for goat, tractor, cactus across three different phrasings; (3) specifically misleading category prompts and sparse/ambiguous blanks; (4) no-train leakage checks; (5) attention/evidence analysis. Include samples and per-seed exact counts.
+
+## Success criteria and boundaries
+Main gate: >=80% exact top-1 on new-template fact masks, >=6/9 correct inferred category masks (across all 3 withheld targets), higher total top-1 than lexical memory and n-gram baselines, and no promotion of uncertain hypotheses. Report confidence, abstention, and misleading cases. Any worse-than-baseline finding is negative. This tests *toy neural representation + retrieval*, NOT semantics, real-world animal taxonomy, autonomous questions, continuous-learning integration, or neuron-count growth. Category inference from shared patterns is **inductive analogy**, not verified fact. Do not use test labels to adjust model/thresholds after seeing first results; preserve failures.

@@ -1,0 +1,7 @@
+correct negation 17 0.97833
+correct negation 29 0.95083
+correct negation 41 0.9925
+/mnt/data/mentra_e138_multisignal/posthoc_audit.py:72: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  if step==0:first=float(loss)
+graph {'correct': 3000, 'total': 3000, 'accuracy': 1.0, 'unknown_queries': 0, 'ambiguous': 0, 'connected_components': 12, 'template_nodes': 48} shuffled 0.0 overlap 3000 / 3000

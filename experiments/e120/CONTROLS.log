@@ -1,0 +1,28 @@
+{
+  "heldout_alias": {
+    "seed": 3906,
+    "examples": 1920,
+    "normal": 1920,
+    "symbolic": 1920,
+    "nearest_without_relation": 966,
+    "untrained_neural": 226,
+    "no_query": 280,
+    "wrong_relation_request": 33,
+    "wrong_parent_keys": 159,
+    "wrong_relation_labels": 33,
+    "no_table_copy_prior": 105
+  },
+  "heldout_parent": {
+    "seed": 3906,
+    "examples": 1440,
+    "normal": 1440,
+    "symbolic": 1440,
+    "nearest_without_relation": 716,
+    "untrained_neural": 156,
+    "no_query": 46,
+    "wrong_relation_request": 23,
+    "wrong_parent_keys": 127,
+    "wrong_relation_labels": 23,
+    "no_table_copy_prior": 51
+  }
+}

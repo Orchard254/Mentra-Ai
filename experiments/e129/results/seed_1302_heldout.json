@@ -1,0 +1,2335 @@
+{
+  "seed": 1302,
+  "per_mode": 90,
+  "sealed_sha256": "2337785cf5b7796b1fc41339e6fcd7059e20561c25f55c6cb940d79859da36fa",
+  "saved_model_fingerprint": "a823415ed19ffc62e78f3f50df5f0c039b5a83d1ffc1c7eb34a469e922c498c9",
+  "fixed_thresholds": {
+    "e129_neural": {
+      "threshold": 0.9533440470695496,
+      "dev_tp": 382,
+      "dev_fp": 4,
+      "dev_null_fp": 0,
+      "dev_positives": 643,
+      "method": "E129 trained neural",
+      "rule": "zero false edges across dev null+leak, <=0.15% negatives"
+    },
+    "logistic_control": {
+      "threshold": 0.9743848447350714,
+      "dev_tp": 421,
+      "dev_fp": 7,
+      "dev_null_fp": 0,
+      "dev_positives": 643,
+      "method": "supervised logistic control",
+      "rule": "zero false edges across dev null+leak, <=0.15% negatives"
+    },
+    "e128_original": {
+      "threshold": 0.5,
+      "method": "unaltered E128 decision"
+    },
+    "exact_binomial": {
+      "threshold": 0.95,
+      "method": "Bonferroni familywise exact randomization"
+    },
+    "neural_plus_exact": {
+      "threshold": 0.9533440470695496,
+      "dev_tp": 382,
+      "dev_fp": 4,
+      "dev_null_fp": 0,
+      "dev_positives": 643,
+      "method": "E129 neural + exact gate",
+      "rule": "zero false edges across dev null+leak, <=0.15% negatives"
+    }
+  },
+  "modalities": {
+    "clear": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 81,
+        "true_direct_edges": 220,
+        "asserted_true_edges": 213,
+        "asserted_false_edges": 3,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1584,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 7,
+        "copy_networks_all_correct": 81
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 82,
+        "true_direct_edges": 220,
+        "asserted_true_edges": 212,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1588,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 8,
+        "copy_networks_all_correct": 82
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 83,
+        "true_direct_edges": 220,
+        "asserted_true_edges": 213,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 1,
+        "abstained_pairs": 1586,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 7,
+        "copy_networks_all_correct": 83
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 69,
+        "true_direct_edges": 220,
+        "asserted_true_edges": 201,
+        "asserted_false_edges": 4,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 4,
+        "abstained_pairs": 1595,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 19,
+        "copy_networks_all_correct": 69
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 69,
+        "true_direct_edges": 220,
+        "asserted_true_edges": 197,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1603,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 23,
+        "copy_networks_all_correct": 69
+      }
+    },
+    "sparse": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 6,
+        "true_direct_edges": 213,
+        "asserted_true_edges": 208,
+        "asserted_false_edges": 292,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 83,
+        "abstained_pairs": 1300,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 5,
+        "copy_networks_all_correct": 6
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 24,
+        "true_direct_edges": 213,
+        "asserted_true_edges": 113,
+        "asserted_false_edges": 2,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1685,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 100,
+        "copy_networks_all_correct": 24
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 35,
+        "true_direct_edges": 213,
+        "asserted_true_edges": 145,
+        "asserted_false_edges": 7,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 6,
+        "abstained_pairs": 1648,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 68,
+        "copy_networks_all_correct": 35
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 6,
+        "true_direct_edges": 213,
+        "asserted_true_edges": 46,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1754,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 167,
+        "copy_networks_all_correct": 6
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 5,
+        "true_direct_edges": 213,
+        "asserted_true_edges": 44,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1756,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 169,
+        "copy_networks_all_correct": 5
+      }
+    },
+    "drifting": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 23,
+        "true_direct_edges": 202,
+        "asserted_true_edges": 197,
+        "asserted_false_edges": 157,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 65,
+        "abstained_pairs": 1446,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 5,
+        "copy_networks_all_correct": 23
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 50,
+        "true_direct_edges": 202,
+        "asserted_true_edges": 151,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 1,
+        "abstained_pairs": 1648,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 51,
+        "copy_networks_all_correct": 50
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 58,
+        "true_direct_edges": 202,
+        "asserted_true_edges": 168,
+        "asserted_false_edges": 3,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1629,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 34,
+        "copy_networks_all_correct": 58
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 19,
+        "true_direct_edges": 202,
+        "asserted_true_edges": 87,
+        "asserted_false_edges": 8,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 5,
+        "abstained_pairs": 1705,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 115,
+        "copy_networks_all_correct": 19
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 19,
+        "true_direct_edges": 202,
+        "asserted_true_edges": 83,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 1,
+        "abstained_pairs": 1716,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 119,
+        "copy_networks_all_correct": 19
+      }
+    },
+    "shocks": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 14,
+        "true_direct_edges": 201,
+        "asserted_true_edges": 187,
+        "asserted_false_edges": 190,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 74,
+        "abstained_pairs": 1423,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 14,
+        "copy_networks_all_correct": 14
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 35,
+        "true_direct_edges": 201,
+        "asserted_true_edges": 123,
+        "asserted_false_edges": 2,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1675,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 78,
+        "copy_networks_all_correct": 35
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 50,
+        "true_direct_edges": 201,
+        "asserted_true_edges": 159,
+        "asserted_false_edges": 6,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 6,
+        "abstained_pairs": 1635,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 42,
+        "copy_networks_all_correct": 50
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 11,
+        "true_direct_edges": 201,
+        "asserted_true_edges": 63,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1737,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 138,
+        "copy_networks_all_correct": 11
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 11,
+        "true_direct_edges": 201,
+        "asserted_true_edges": 60,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1740,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 141,
+        "copy_networks_all_correct": 11
+      }
+    },
+    "twohop": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 11,
+        "true_direct_edges": 198,
+        "asserted_true_edges": 194,
+        "asserted_false_edges": 218,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 76,
+        "abstained_pairs": 1388,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 4,
+        "copy_networks_all_correct": 11
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 46,
+        "true_direct_edges": 198,
+        "asserted_true_edges": 145,
+        "asserted_false_edges": 10,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 10,
+        "abstained_pairs": 1645,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 53,
+        "copy_networks_all_correct": 46
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 52,
+        "true_direct_edges": 198,
+        "asserted_true_edges": 157,
+        "asserted_false_edges": 11,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 10,
+        "abstained_pairs": 1632,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 41,
+        "copy_networks_all_correct": 52
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 20,
+        "true_direct_edges": 198,
+        "asserted_true_edges": 87,
+        "asserted_false_edges": 2,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1711,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 111,
+        "copy_networks_all_correct": 20
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 19,
+        "true_direct_edges": 198,
+        "asserted_true_edges": 84,
+        "asserted_false_edges": 2,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 2,
+        "abstained_pairs": 1714,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 114,
+        "copy_networks_all_correct": 19
+      }
+    },
+    "no_copy": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 12,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 265,
+        "no_copy_networks_with_false_assertion": 78,
+        "any_false_networks": 78,
+        "abstained_pairs": 1535,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1799,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 2,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1798,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1799,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1799,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      }
+    },
+    "leak": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 5,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 324,
+        "no_copy_networks_with_false_assertion": 85,
+        "any_false_networks": 85,
+        "abstained_pairs": 1476,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1799,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 87,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 3,
+        "no_copy_networks_with_false_assertion": 3,
+        "any_false_networks": 3,
+        "abstained_pairs": 1797,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 90,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1800,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 90,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1800,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      }
+    },
+    "near_unobservable": {
+      "old_e128": {
+        "networks": 90,
+        "exact_whole_graph": 1,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 805,
+        "no_copy_networks_with_false_assertion": 89,
+        "any_false_networks": 89,
+        "abstained_pairs": 995,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "e129_neural": {
+        "networks": 90,
+        "exact_whole_graph": 89,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 1,
+        "no_copy_networks_with_false_assertion": 1,
+        "any_false_networks": 1,
+        "abstained_pairs": 1799,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "logistic_control": {
+        "networks": 90,
+        "exact_whole_graph": 87,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 3,
+        "no_copy_networks_with_false_assertion": 3,
+        "any_false_networks": 3,
+        "abstained_pairs": 1797,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "exact_binomial": {
+        "networks": 90,
+        "exact_whole_graph": 90,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1800,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      },
+      "neural_plus_exact": {
+        "networks": 90,
+        "exact_whole_graph": 90,
+        "true_direct_edges": 0,
+        "asserted_true_edges": 0,
+        "asserted_false_edges": 0,
+        "no_copy_networks_with_false_assertion": 0,
+        "any_false_networks": 0,
+        "abstained_pairs": 1800,
+        "total_pairs": 1800,
+        "total_true_links_not_asserted": 0,
+        "copy_networks_all_correct": 0
+      }
+    }
+  },
+  "failure_samples": {
+    "clear": {
+      "old_e128": [
+        {
+          "episode": 13,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.746,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 15,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.723,
+          "asserted": [
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "episode": 27,
+          "true": 3,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.746,
+          "asserted": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              0
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 15,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.723,
+          "asserted": [
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "episode": 34,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.712,
+          "asserted": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 37,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.696,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 27,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.746,
+          "asserted": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 34,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.712,
+          "asserted": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 37,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.696,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 10,
+          "true": 3,
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.769,
+          "asserted": [
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 15,
+          "true": 3,
+          "tp": 3,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.723,
+          "asserted": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 17,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.727,
+          "asserted": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 15,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.723,
+          "asserted": [
+            [
+              1,
+              3
+            ],
+            [
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "episode": 17,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.727,
+          "asserted": [
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 19,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.65,
+          "asserted": [
+            [
+              1,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "sparse": {
+      "old_e128": [
+        {
+          "episode": 0,
+          "true": 1,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.323,
+          "asserted": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 1,
+          "true": 1,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.265,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.281,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 1,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.265,
+          "asserted": []
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.296,
+          "asserted": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.277,
+          "asserted": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 1,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.265,
+          "asserted": []
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.296,
+          "asserted": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.277,
+          "asserted": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 0,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.323,
+          "asserted": []
+        },
+        {
+          "episode": 1,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.265,
+          "asserted": []
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.296,
+          "asserted": []
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 0,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.323,
+          "asserted": []
+        },
+        {
+          "episode": 1,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.265,
+          "asserted": []
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.296,
+          "asserted": []
+        }
+      ]
+    },
+    "drifting": {
+      "old_e128": [
+        {
+          "episode": 0,
+          "true": 1,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.3,
+          "asserted": [
+            [
+              2,
+              3
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 1,
+          "tp": 1,
+          "fp": 6,
+          "fn": 0,
+          "probe_rate": 0.362,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 1,
+          "tp": 1,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.323,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 1,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.373,
+          "asserted": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.323,
+          "asserted": []
+        },
+        {
+          "episode": 5,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.35,
+          "asserted": [
+            [
+              2,
+              4
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 4,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.323,
+          "asserted": []
+        },
+        {
+          "episode": 5,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.35,
+          "asserted": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 7,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.292,
+          "asserted": [
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 1,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.373,
+          "asserted": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 1,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.362,
+          "asserted": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.358,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 1,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.373,
+          "asserted": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.358,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.323,
+          "asserted": []
+        }
+      ]
+    },
+    "shocks": {
+      "old_e128": [
+        {
+          "episode": 1,
+          "true": 2,
+          "tp": 2,
+          "fp": 3,
+          "fn": 0,
+          "probe_rate": 0.269,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 2,
+          "fp": 2,
+          "fn": 1,
+          "probe_rate": 0.335,
+          "asserted": [
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 2,
+          "tp": 2,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.327,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.335,
+          "asserted": [
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.327,
+          "asserted": [
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.258,
+          "asserted": []
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.335,
+          "asserted": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.258,
+          "asserted": []
+        },
+        {
+          "episode": 7,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.292,
+          "asserted": [
+            [
+              4,
+              2
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 0,
+          "true": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.3,
+          "asserted": []
+        },
+        {
+          "episode": 1,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.269,
+          "asserted": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.335,
+          "asserted": []
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 0,
+          "true": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.3,
+          "asserted": []
+        },
+        {
+          "episode": 1,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.269,
+          "asserted": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.335,
+          "asserted": []
+        }
+      ]
+    },
+    "twohop": {
+      "old_e128": [
+        {
+          "episode": 1,
+          "true": 2,
+          "tp": 2,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.35,
+          "asserted": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 1,
+          "tp": 1,
+          "fp": 3,
+          "fn": 0,
+          "probe_rate": 0.308,
+          "asserted": [
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 3,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.312,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.312,
+          "asserted": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 5,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.304,
+          "asserted": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 7,
+          "true": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.358,
+          "asserted": []
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.312,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 5,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.304,
+          "asserted": [
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 7,
+          "true": 2,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.358,
+          "asserted": []
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 0,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.304,
+          "asserted": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 1,
+          "fp": 0,
+          "fn": 2,
+          "probe_rate": 0.312,
+          "asserted": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 4,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.315,
+          "asserted": [
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 0,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.304,
+          "asserted": [
+            [
+              0,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 3,
+          "true": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "probe_rate": 0.312,
+          "asserted": []
+        },
+        {
+          "episode": 4,
+          "true": 2,
+          "tp": 1,
+          "fp": 0,
+          "fn": 1,
+          "probe_rate": 0.315,
+          "asserted": [
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ]
+    },
+    "no_copy": {
+      "old_e128": [
+        {
+          "episode": 0,
+          "true": 0,
+          "tp": 0,
+          "fp": 3,
+          "fn": 0,
+          "probe_rate": 0.246,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ]
+        },
+        {
+          "episode": 1,
+          "true": 0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "probe_rate": 0.238,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.231,
+          "asserted": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 60,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 60,
+          "true": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [
+        {
+          "episode": 60,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ],
+      "neural_plus_exact": [
+        {
+          "episode": 60,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              3,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "leak": {
+      "old_e128": [
+        {
+          "episode": 0,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.265,
+          "asserted": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 1,
+          "true": 0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "probe_rate": 0.308,
+          "asserted": [
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 0,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "probe_rate": 0.304,
+          "asserted": [
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 19,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              1,
+              3
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 19,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.285,
+          "asserted": [
+            [
+              1,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 36,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.281,
+          "asserted": [
+            [
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "episode": 88,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.273,
+          "asserted": [
+            [
+              3,
+              1
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [],
+      "neural_plus_exact": []
+    },
+    "near_unobservable": {
+      "old_e128": [
+        {
+          "episode": 0,
+          "true": 0,
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "probe_rate": 0.073,
+          "asserted": [
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 1,
+          "true": 0,
+          "tp": 0,
+          "fp": 10,
+          "fn": 0,
+          "probe_rate": 0.065,
+          "asserted": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "episode": 2,
+          "true": 0,
+          "tp": 0,
+          "fp": 13,
+          "fn": 0,
+          "probe_rate": 0.077,
+          "asserted": [
+            [
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              4,
+              2
+            ],
+            [
+              4,
+              3
+            ]
+          ]
+        }
+      ],
+      "e129_neural": [
+        {
+          "episode": 74,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.108,
+          "asserted": [
+            [
+              2,
+              3
+            ]
+          ]
+        }
+      ],
+      "logistic_control": [
+        {
+          "episode": 57,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.062,
+          "asserted": [
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "episode": 74,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.108,
+          "asserted": [
+            [
+              2,
+              3
+            ]
+          ]
+        },
+        {
+          "episode": 84,
+          "true": 0,
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "probe_rate": 0.085,
+          "asserted": [
+            [
+              0,
+              4
+            ]
+          ]
+        }
+      ],
+      "exact_binomial": [],
+      "neural_plus_exact": []
+    }
+  }
+}

@@ -1,0 +1,57 @@
+A/B return code 0
+BASELINE 1301 known {'correct': 9, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 16, 'total': 216}
+TRAINED 1301 A known {'correct': 27, 'total': 27} held {'correct': 5, 'total': 9} facts {'correct': 52, 'total': 216} old {'correct': 69, 'total': 100} loss [180, 0.22423]
+TRAINED 1301 B known {'correct': 9, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 79, 'total': 216} old {'correct': 61, 'total': 100} loss [180, 0.56634]
+BASELINE 1302 known {'correct': 9, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 38, 'total': 216}
+TRAINED 1302 A known {'correct': 21, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 36, 'total': 216} old {'correct': 74, 'total': 100} loss [180, 0.13586]
+TRAINED 1302 B known {'correct': 21, 'total': 27} held {'correct': 4, 'total': 9} facts {'correct': 55, 'total': 216} old {'correct': 67, 'total': 100} loss [180, 0.18408]
+BASELINE 1303 known {'correct': 21, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 36, 'total': 216}
+TRAINED 1303 A known {'correct': 27, 'total': 27} held {'correct': 6, 'total': 9} facts {'correct': 68, 'total': 216} old {'correct': 74, 'total': 100} loss [180, 0.05779]
+TRAINED 1303 B known {'correct': 25, 'total': 27} held {'correct': 3, 'total': 9} facts {'correct': 80, 'total': 216} old {'correct': 61, 'total': 100} loss [180, 0.09669]
+FINAL {
+  "PARENT": {
+    "known": 39,
+    "held": 9,
+    "fact": 90,
+    "familiar": 242
+  },
+  "A": {
+    "known": 75,
+    "held": 14,
+    "fact": 156,
+    "familiar": 217
+  },
+  "B": {
+    "known": 55,
+    "held": 10,
+    "fact": 214,
+    "familiar": 189
+  },
+  "denominators": {
+    "known": 81,
+    "held": 27,
+    "fact": 648,
+    "familiar": 300
+  }
+}
+
+
+C return code 0
+C 1301 known {'correct': 9, 'total': 27} held_taught {'correct': 3, 'total': 9} facts {'correct': 78, 'total': 216} old {'correct': 63, 'total': 100}
+C 1302 known {'correct': 21, 'total': 27} held_taught {'correct': 7, 'total': 9} facts {'correct': 50, 'total': 216} old {'correct': 67, 'total': 100}
+C 1303 known {'correct': 27, 'total': 27} held_taught {'correct': 9, 'total': 9} facts {'correct': 76, 'total': 216} old {'correct': 62, 'total': 100}
+
+
+SUMMARY.json byte match True
+RESULTS.json byte match True
+DIRECT_LABEL_CONTROL.json byte match True
+seed_1301_arm_A.pt same checkpoint bytes True
+seed_1301_arm_B.pt same checkpoint bytes True
+seed_1301_arm_C.pt same checkpoint bytes True
+seed_1302_arm_A.pt same checkpoint bytes True
+seed_1302_arm_B.pt same checkpoint bytes True
+seed_1302_arm_C.pt same checkpoint bytes True
+seed_1303_arm_A.pt same checkpoint bytes True
+seed_1303_arm_B.pt same checkpoint bytes True
+seed_1303_arm_C.pt same checkpoint bytes True
+All parent checkpoint files unchanged

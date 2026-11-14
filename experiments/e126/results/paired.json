@@ -1,0 +1,409 @@
+{
+  "protocol": "Post-hoc conditional bootstrap, synthetic tests; not sealed; three model seed uncertainty not covered",
+  "tests": {
+    "main": {
+      "n": 1050,
+      "methods": {
+        "unsupervised": {
+          "exact": 0.93714,
+          "utility": 0.28105
+        },
+        "label_free_residual": {
+          "exact": 0.78762,
+          "utility": 0.27238
+        },
+        "e125_supervised": {
+          "exact": 0.95143,
+          "utility": 0.28743
+        },
+        "naive": {
+          "exact": 0.08476,
+          "utility": 0.25562
+        },
+        "gold_oracle": {
+          "exact": 1.0,
+          "utility": 0.29305
+        },
+        "likelihood": {
+          "exact": 0.91238,
+          "utility": 0.2819
+        }
+      },
+      "contrasts": {
+        "e126_minus_label_free_residual": {
+          "exact": {
+            "mean": 0.14952,
+            "lower95": 0.12857,
+            "upper95": 0.17238,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.00867,
+            "lower95": -0.01191,
+            "upper95": 0.02886,
+            "n": 1050
+          }
+        },
+        "e126_minus_likelihood": {
+          "exact": {
+            "mean": 0.02476,
+            "lower95": 0.01524,
+            "upper95": 0.03619,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00086,
+            "lower95": -0.006,
+            "upper95": 0.00429,
+            "n": 1050
+          }
+        },
+        "e126_minus_e125_supervised": {
+          "exact": {
+            "mean": -0.01429,
+            "lower95": -0.02381,
+            "upper95": -0.00571,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00638,
+            "lower95": -0.01486,
+            "upper95": 0.0,
+            "n": 1050
+          }
+        },
+        "e126_minus_naive": {
+          "exact": {
+            "mean": 0.85238,
+            "lower95": 0.82857,
+            "upper95": 0.87524,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.02543,
+            "lower95": -0.02187,
+            "upper95": 0.07395,
+            "n": 1050
+          }
+        },
+        "e126_minus_gold_oracle": {
+          "exact": {
+            "mean": -0.06286,
+            "lower95": -0.0781,
+            "upper95": -0.04857,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.012,
+            "lower95": -0.02343,
+            "upper95": -0.00181,
+            "n": 1050
+          }
+        }
+      }
+    },
+    "short": {
+      "n": 1050,
+      "methods": {
+        "unsupervised": {
+          "exact": 0.74,
+          "utility": 0.23076
+        },
+        "label_free_residual": {
+          "exact": 0.76381,
+          "utility": 0.22514
+        },
+        "e125_supervised": {
+          "exact": 0.74381,
+          "utility": 0.24019
+        },
+        "naive": {
+          "exact": 0.08476,
+          "utility": 0.16124
+        },
+        "gold_oracle": {
+          "exact": 1.0,
+          "utility": 0.2581
+        },
+        "likelihood": {
+          "exact": 0.67619,
+          "utility": 0.22886
+        }
+      },
+      "contrasts": {
+        "e126_minus_label_free_residual": {
+          "exact": {
+            "mean": -0.02381,
+            "lower95": -0.04762,
+            "upper95": 0.00145,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.00562,
+            "lower95": -0.01719,
+            "upper95": 0.02971,
+            "n": 1050
+          }
+        },
+        "e126_minus_likelihood": {
+          "exact": {
+            "mean": 0.06381,
+            "lower95": 0.04381,
+            "upper95": 0.08476,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.0019,
+            "lower95": -0.02095,
+            "upper95": 0.02343,
+            "n": 1050
+          }
+        },
+        "e126_minus_e125_supervised": {
+          "exact": {
+            "mean": -0.00381,
+            "lower95": -0.0181,
+            "upper95": 0.01048,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00943,
+            "lower95": -0.02676,
+            "upper95": 0.00934,
+            "n": 1050
+          }
+        },
+        "e126_minus_naive": {
+          "exact": {
+            "mean": 0.65524,
+            "lower95": 0.62381,
+            "upper95": 0.68762,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.06952,
+            "lower95": 0.01462,
+            "upper95": 0.12119,
+            "n": 1050
+          }
+        },
+        "e126_minus_gold_oracle": {
+          "exact": {
+            "mean": -0.26,
+            "lower95": -0.28762,
+            "upper95": -0.23429,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.02733,
+            "lower95": -0.05438,
+            "upper95": 0.0,
+            "n": 1050
+          }
+        }
+      }
+    },
+    "weak": {
+      "n": 1050,
+      "methods": {
+        "unsupervised": {
+          "exact": 0.58667,
+          "utility": 0.21571
+        },
+        "label_free_residual": {
+          "exact": 0.69714,
+          "utility": 0.19143
+        },
+        "e125_supervised": {
+          "exact": 0.6181,
+          "utility": 0.22124
+        },
+        "naive": {
+          "exact": 0.08762,
+          "utility": 0.24038
+        },
+        "gold_oracle": {
+          "exact": 1.0,
+          "utility": 0.21924
+        },
+        "likelihood": {
+          "exact": 0.67714,
+          "utility": 0.21724
+        }
+      },
+      "contrasts": {
+        "e126_minus_label_free_residual": {
+          "exact": {
+            "mean": -0.11048,
+            "lower95": -0.1419,
+            "upper95": -0.07905,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.02429,
+            "lower95": -0.00238,
+            "upper95": 0.05215,
+            "n": 1050
+          }
+        },
+        "e126_minus_likelihood": {
+          "exact": {
+            "mean": -0.09048,
+            "lower95": -0.11333,
+            "upper95": -0.06857,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00152,
+            "lower95": -0.01886,
+            "upper95": 0.01419,
+            "n": 1050
+          }
+        },
+        "e126_minus_e125_supervised": {
+          "exact": {
+            "mean": -0.03143,
+            "lower95": -0.04952,
+            "upper95": -0.01524,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00552,
+            "lower95": -0.02162,
+            "upper95": 0.00891,
+            "n": 1050
+          }
+        },
+        "e126_minus_naive": {
+          "exact": {
+            "mean": 0.49905,
+            "lower95": 0.46762,
+            "upper95": 0.53002,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.02467,
+            "lower95": -0.07177,
+            "upper95": 0.02576,
+            "n": 1050
+          }
+        },
+        "e126_minus_gold_oracle": {
+          "exact": {
+            "mean": -0.41333,
+            "lower95": -0.44571,
+            "upper95": -0.38476,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00352,
+            "lower95": -0.03043,
+            "upper95": 0.02329,
+            "n": 1050
+          }
+        }
+      }
+    },
+    "confounded": {
+      "n": 1050,
+      "methods": {
+        "unsupervised": {
+          "exact": 0.53238,
+          "utility": 0.10429
+        },
+        "label_free_residual": {
+          "exact": 0.24762,
+          "utility": 0.10105
+        },
+        "e125_supervised": {
+          "exact": 0.51143,
+          "utility": 0.10257
+        },
+        "naive": {
+          "exact": 0.09714,
+          "utility": 0.06381
+        },
+        "gold_oracle": {
+          "exact": 1.0,
+          "utility": 0.08667
+        },
+        "likelihood": {
+          "exact": 0.42095,
+          "utility": 0.10876
+        }
+      },
+      "contrasts": {
+        "e126_minus_label_free_residual": {
+          "exact": {
+            "mean": 0.28476,
+            "lower95": 0.2581,
+            "upper95": 0.31383,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.00324,
+            "lower95": -0.02981,
+            "upper95": 0.03448,
+            "n": 1050
+          }
+        },
+        "e126_minus_likelihood": {
+          "exact": {
+            "mean": 0.11143,
+            "lower95": 0.09143,
+            "upper95": 0.13048,
+            "n": 1050
+          },
+          "utility": {
+            "mean": -0.00448,
+            "lower95": -0.02272,
+            "upper95": 0.01248,
+            "n": 1050
+          }
+        },
+        "e126_minus_e125_supervised": {
+          "exact": {
+            "mean": 0.02095,
+            "lower95": 0.00571,
+            "upper95": 0.03619,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.00171,
+            "lower95": -0.00886,
+            "upper95": 0.01281,
+            "n": 1050
+          }
+        },
+        "e126_minus_naive": {
+          "exact": {
+            "mean": 0.43524,
+            "lower95": 0.39524,
+            "upper95": 0.47238,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.04048,
+            "lower95": -0.01767,
+            "upper95": 0.09657,
+            "n": 1050
+          }
+        },
+        "e126_minus_gold_oracle": {
+          "exact": {
+            "mean": -0.46762,
+            "lower95": -0.49905,
+            "upper95": -0.4376,
+            "n": 1050
+          },
+          "utility": {
+            "mean": 0.01762,
+            "lower95": -0.01721,
+            "upper95": 0.05693,
+            "n": 1050
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,626 @@
+{
+  "note": "Post-run diagnostic implementing the protocol-described learned embedding read-only retrieval. The original failure summary is preserved separately. Fusion 0.60/0.40 is exploratory, not qualified.",
+  "outputs": [
+    {
+      "seed": 1301,
+      "summary": {
+        "fact": {
+          "neural": 16,
+          "learned_memory": 11,
+          "fusion": 14,
+          "total": 216
+        },
+        "category": {
+          "neural": 3,
+          "learned_memory": 3,
+          "fusion": 3,
+          "total": 9
+        }
+      },
+      "category_samples": [
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "plant",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "plant",
+              10.998695254325867
+            ],
+            [
+              "animal",
+              8.937515079975128
+            ],
+            [
+              "vehicle",
+              8.921478867530823
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.644271492958069
+            ],
+            [
+              "plant",
+              10.733417570590973
+            ],
+            [
+              "vehicle",
+              8.965007722377777
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              13.362486183643341
+            ],
+            [
+              "animal",
+              8.973662674427032
+            ],
+            [
+              "plant",
+              8.961669445037842
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "plant",
+          "learned_memory": "plant",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "plant",
+              11.079249322414398
+            ],
+            [
+              "vehicle",
+              8.94868665933609
+            ],
+            [
+              "animal",
+              8.943946480751038
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.622365355491638
+            ],
+            [
+              "plant",
+              10.725427150726318
+            ],
+            [
+              "vehicle",
+              8.969982862472534
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              13.392079770565033
+            ],
+            [
+              "animal",
+              8.975601196289062
+            ],
+            [
+              "plant",
+              8.96715760231018
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "plant",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "plant",
+              11.058562964200974
+            ],
+            [
+              "vehicle",
+              8.94286161661148
+            ],
+            [
+              "animal",
+              8.919974863529205
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.615652859210968
+            ],
+            [
+              "plant",
+              10.71253764629364
+            ],
+            [
+              "vehicle",
+              8.970817744731903
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              13.396055400371552
+            ],
+            [
+              "animal",
+              8.972875893115997
+            ],
+            [
+              "plant",
+              8.960096955299377
+            ]
+          ]
+        }
+      ],
+      "memory_entries": 3515,
+      "frozen_model_fingerprint": "bfb0f5c495a366299fb2c0af99aec05c39585d67ba031db22735c59f3e6524dd"
+    },
+    {
+      "seed": 1302,
+      "summary": {
+        "fact": {
+          "neural": 38,
+          "learned_memory": 33,
+          "fusion": 38,
+          "total": 216
+        },
+        "category": {
+          "neural": 3,
+          "learned_memory": 3,
+          "fusion": 2,
+          "total": 9
+        }
+      },
+      "category_samples": [
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "vehicle",
+          "learned_memory": "vehicle",
+          "fusion": "vehicle",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              8.999077498912811
+            ],
+            [
+              "animal",
+              8.998907446861267
+            ],
+            [
+              "plant",
+              8.998861134052277
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.49994683265686
+            ],
+            [
+              "vehicle",
+              10.4834303855896
+            ],
+            [
+              "plant",
+              8.643932461738586
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              11.431364893913269
+            ],
+            [
+              "animal",
+              10.531714856624603
+            ],
+            [
+              "plant",
+              8.649217128753662
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "vehicle",
+          "learned_memory": "animal",
+          "fusion": "vehicle",
+          "candidate_evidence": [
+            [
+              "animal",
+              8.999724805355072
+            ],
+            [
+              "vehicle",
+              8.999633431434631
+            ],
+            [
+              "plant",
+              8.99948501586914
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              11.750760018825531
+            ],
+            [
+              "animal",
+              10.803435206413269
+            ],
+            [
+              "plant",
+              8.8131303191185
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              11.77885365486145
+            ],
+            [
+              "animal",
+              10.82217162847519
+            ],
+            [
+              "plant",
+              8.83683854341507
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "vehicle",
+          "learned_memory": "vehicle",
+          "fusion": "vehicle",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              8.999317288398743
+            ],
+            [
+              "plant",
+              8.999066591262817
+            ],
+            [
+              "animal",
+              8.998812854290009
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "vehicle",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              14.596692681312561
+            ],
+            [
+              "plant",
+              8.764627039432526
+            ],
+            [
+              "animal",
+              7.760150074958801
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "vehicle",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "vehicle",
+              11.620292365550995
+            ],
+            [
+              "plant",
+              10.60108333826065
+            ],
+            [
+              "animal",
+              8.74235451221466
+            ]
+          ]
+        }
+      ],
+      "memory_entries": 3515,
+      "frozen_model_fingerprint": "1bdc3f8c8d1ab1a1d25e78c8d88d41c1b7a04d4aa367ee1b38c30bb629f5c57c"
+    },
+    {
+      "seed": 1303,
+      "summary": {
+        "fact": {
+          "neural": 36,
+          "learned_memory": 27,
+          "fusion": 36,
+          "total": 216
+        },
+        "category": {
+          "neural": 3,
+          "learned_memory": 5,
+          "fusion": 4,
+          "total": 9
+        }
+      },
+      "category_samples": [
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.709317535161972
+            ],
+            [
+              "plant",
+              9.361604779958725
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "animal",
+          "learned_memory": "animal",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "animal",
+              16.361486971378326
+            ],
+            [
+              "plant",
+              12.621093034744263
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "animal",
+          "entity": "goat",
+          "neural": "animal",
+          "learned_memory": "animal",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "animal",
+              15.518790006637573
+            ],
+            [
+              "plant",
+              13.603888034820557
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "animal",
+          "learned_memory": "animal",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.717974752187729
+            ],
+            [
+              "plant",
+              10.420366615056992
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "animal",
+          "learned_memory": "animal",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "animal",
+              17.185041904449463
+            ],
+            [
+              "plant",
+              13.381190061569214
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "vehicle",
+          "entity": "tractor",
+          "neural": "animal",
+          "learned_memory": "plant",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "plant",
+              17.140308737754822
+            ],
+            [
+              "animal",
+              13.41393119096756
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "plant",
+          "learned_memory": "animal",
+          "fusion": "plant",
+          "candidate_evidence": [
+            [
+              "animal",
+              11.00453132390976
+            ],
+            [
+              "plant",
+              10.536614835262299
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "animal",
+          "learned_memory": "plant",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "plant",
+              16.3351189494133
+            ],
+            [
+              "animal",
+              14.337307333946228
+            ]
+          ]
+        },
+        {
+          "type": "category",
+          "answer": "plant",
+          "entity": "cactus",
+          "neural": "animal",
+          "learned_memory": "plant",
+          "fusion": "animal",
+          "candidate_evidence": [
+            [
+              "plant",
+              17.007038354873657
+            ],
+            [
+              "animal",
+              13.197053372859955
+            ]
+          ]
+        }
+      ],
+      "memory_entries": 3515,
+      "frozen_model_fingerprint": "5e773de6f9ded1d600d1a01cd3f9f425c7a2a1d37a423be01f75a632458e5593"
+    }
+  ]
+}

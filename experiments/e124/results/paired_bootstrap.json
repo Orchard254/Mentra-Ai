@@ -1,0 +1,42 @@
+{
+  "main": {
+    "n": 9600,
+    "mean_delta": -0.00089,
+    "paired_bootstrap_95pct": [
+      -0.01113,
+      0.00964
+    ],
+    "bootstrap_seeds": 2000,
+    "conditioning": "fixed trained three seeds; episodes treated as independent; same generated cases evaluated by both methods"
+  },
+  "heavy_duplicate": {
+    "n": 6600,
+    "mean_delta": 0.02908,
+    "paired_bootstrap_95pct": [
+      0.01759,
+      0.0404
+    ],
+    "bootstrap_seeds": 2000,
+    "conditioning": "fixed trained three seeds; episodes treated as independent; same generated cases evaluated by both methods"
+  },
+  "five_independent_origins": {
+    "n": 6000,
+    "mean_delta": 0.00158,
+    "paired_bootstrap_95pct": [
+      -0.01147,
+      0.01453
+    ],
+    "bootstrap_seeds": 2000,
+    "conditioning": "fixed trained three seeds; episodes treated as independent; same generated cases evaluated by both methods"
+  },
+  "short_history": {
+    "n": 6600,
+    "mean_delta": 0.03124,
+    "paired_bootstrap_95pct": [
+      0.01335,
+      0.04985
+    ],
+    "bootstrap_seeds": 2000,
+    "conditioning": "fixed trained three seeds; episodes treated as independent; same generated cases evaluated by both methods"
+  }
+}

@@ -1,0 +1,18 @@
+seed 1301 params 1233 train {'n': 5000, 'tp': 1335, 'fp': 31, 'fn': 31, 'tn': 3603, 'precision': 0.97731, 'recall': 0.97731, 'f1': 0.97731, 'accuracy': 0.9876}
+  main neural:f1=0.97697 grp=718/750 decision 0.22627 oracle 0.24653
+  short_history neural:f1=0.89297 grp=257/350 decision 0.35971 oracle 0.37143
+  weak_copies neural:f1=0.68408 grp=201/350 decision 0.19429 oracle 0.198
+  confounded neural:f1=0.82393 grp=193/350 decision 0.10314 oracle 0.086
+  stress7 neural:f1=0.96827 grp=317/350 decision n/a oracle n/a
+seed 1302 params 1233 train {'n': 5000, 'tp': 1281, 'fp': 38, 'fn': 38, 'tn': 3643, 'precision': 0.97119, 'recall': 0.97119, 'f1': 0.97119, 'accuracy': 0.9848}
+  main neural:f1=0.98227 grp=714/750 decision 0.26347 oracle 0.26533
+  short_history neural:f1=0.89303 grp=255/350 decision 0.15943 oracle 0.12429
+  weak_copies neural:f1=0.74702 grp=228/350 decision 0.26486 oracle 0.27429
+  confounded neural:f1=0.76596 grp=169/350 decision 0.07229 oracle 0.04286
+  stress7 neural:f1=0.96333 grp=311/350 decision n/a oracle n/a
+seed 1303 params 1233 train {'n': 5000, 'tp': 1463, 'fp': 29, 'fn': 24, 'tn': 3484, 'precision': 0.98056, 'recall': 0.98386, 'f1': 0.98221, 'accuracy': 0.9894}
+  main neural:f1=0.97863 grp=718/750 decision 0.24387 oracle 0.24693
+  short_history neural:f1=0.89635 grp=260/350 decision 0.33886 oracle 0.30743
+  weak_copies neural:f1=0.72044 grp=230/350 decision 0.27371 oracle 0.3
+  confounded neural:f1=0.81343 grp=186/350 decision 0.11257 oracle 0.112
+  stress7 neural:f1=0.9689 grp=320/350 decision n/a oracle n/a

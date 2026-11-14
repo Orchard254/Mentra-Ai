@@ -1,0 +1,91 @@
+E129 test 1301 clear new_tp_fp 199 0 old_fp 0 exact_tp_fp 191 2
+E129 test 1301 sparse new_tp_fp 147 4 old_fp 177 exact_tp_fp 60 0
+E129 test 1301 drifting new_tp_fp 168 5 old_fp 70 exact_tp_fp 87 1
+E129 test 1301 shocks new_tp_fp 156 3 old_fp 92 exact_tp_fp 61 1
+E129 test 1301 twohop new_tp_fp 147 11 old_fp 104 exact_tp_fp 74 4
+E129 test 1301 no_copy new_tp_fp 0 0 old_fp 210 exact_tp_fp 0 3
+E129 test 1301 leak new_tp_fp 0 2 old_fp 201 exact_tp_fp 0 1
+E129 test 1301 near_unobservable new_tp_fp 0 12 old_fp 709 exact_tp_fp 0 0
+E129 test 1302 clear new_tp_fp 212 0 old_fp 3 exact_tp_fp 201 4
+E129 test 1302 sparse new_tp_fp 113 2 old_fp 292 exact_tp_fp 46 0
+E129 test 1302 drifting new_tp_fp 151 1 old_fp 157 exact_tp_fp 87 8
+E129 test 1302 shocks new_tp_fp 123 2 old_fp 190 exact_tp_fp 63 0
+E129 test 1302 twohop new_tp_fp 145 10 old_fp 218 exact_tp_fp 87 2
+E129 test 1302 no_copy new_tp_fp 0 1 old_fp 265 exact_tp_fp 0 1
+E129 test 1302 leak new_tp_fp 0 1 old_fp 324 exact_tp_fp 0 0
+E129 test 1302 near_unobservable new_tp_fp 0 1 old_fp 805 exact_tp_fp 0 0
+E129 test 1303 clear new_tp_fp 215 3 old_fp 6 exact_tp_fp 208 5
+E129 test 1303 sparse new_tp_fp 130 0 old_fp 273 exact_tp_fp 37 0
+E129 test 1303 drifting new_tp_fp 178 6 old_fp 131 exact_tp_fp 89 0
+E129 test 1303 shocks new_tp_fp 150 7 old_fp 173 exact_tp_fp 57 1
+E129 test 1303 twohop new_tp_fp 161 10 old_fp 175 exact_tp_fp 82 6
+E129 test 1303 no_copy new_tp_fp 0 0 old_fp 359 exact_tp_fp 0 2
+E129 test 1303 leak new_tp_fp 0 3 old_fp 351 exact_tp_fp 0 2
+E129 test 1303 near_unobservable new_tp_fp 0 18 old_fp 860 exact_tp_fp 0 0
+OVERALL {
+  "old_e128": {
+    "networks": 2160,
+    "exact_whole_graph": 549,
+    "true_direct_edges": 3071,
+    "asserted_true_edges": 2962,
+    "asserted_false_edges": 6145,
+    "no_copy_networks_with_false_assertion": 751,
+    "any_false_networks": 1555,
+    "abstained_pairs": 34093,
+    "total_pairs": 43200,
+    "total_true_links_not_asserted": 109,
+    "copy_networks_all_correct": 490
+  },
+  "e129_neural": {
+    "networks": 2160,
+    "exact_whole_graph": 1583,
+    "true_direct_edges": 3071,
+    "asserted_true_edges": 2395,
+    "asserted_false_edges": 102,
+    "no_copy_networks_with_false_assertion": 26,
+    "any_false_networks": 86,
+    "abstained_pairs": 40703,
+    "total_pairs": 43200,
+    "total_true_links_not_asserted": 676,
+    "copy_networks_all_correct": 799
+  },
+  "logistic_control": {
+    "networks": 2160,
+    "exact_whole_graph": 1638,
+    "true_direct_edges": 3071,
+    "asserted_true_edges": 2523,
+    "asserted_false_edges": 113,
+    "no_copy_networks_with_false_assertion": 27,
+    "any_false_networks": 99,
+    "abstained_pairs": 40564,
+    "total_pairs": 43200,
+    "total_true_links_not_asserted": 548,
+    "copy_networks_all_correct": 855
+  },
+  "exact_binomial": {
+    "networks": 2160,
+    "exact_whole_graph": 1177,
+    "true_direct_edges": 3071,
+    "asserted_true_edges": 1430,
+    "asserted_false_edges": 43,
+    "no_copy_networks_with_false_assertion": 8,
+    "any_false_networks": 38,
+    "abstained_pairs": 41727,
+    "total_pairs": 43200,
+    "total_true_links_not_asserted": 1641,
+    "copy_networks_all_correct": 375
+  },
+  "neural_plus_exact": {
+    "networks": 2160,
+    "exact_whole_graph": 1177,
+    "true_direct_edges": 3071,
+    "asserted_true_edges": 1401,
+    "asserted_false_edges": 16,
+    "no_copy_networks_with_false_assertion": 2,
+    "any_false_networks": 16,
+    "abstained_pairs": 41783,
+    "total_pairs": 43200,
+    "total_true_links_not_asserted": 1670,
+    "copy_networks_all_correct": 369
+  }
+}

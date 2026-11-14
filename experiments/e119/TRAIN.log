@@ -1,0 +1,50 @@
+seed 1301 facts 112 withheld facts 0 new templates 28 new cues 42 tfidf 42
+seed 1302 facts 112 withheld facts 0 new templates 28 new cues 42 tfidf 42
+seed 1303 facts 112 withheld facts 0 new templates 28 new cues 42 tfidf 42
+{
+  "aggregate": {
+    "learned_transfer": {
+      "train": {
+        "correct": 720,
+        "total": 720
+      },
+      "dev": {
+        "correct": 96,
+        "total": 96
+      },
+      "paraphrase": {
+        "correct": 84,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 126,
+        "total": 168
+      },
+      "relation_shuffled_paraphrase": {
+        "correct": 0,
+        "total": 168
+      }
+    },
+    "tfidf_baseline": {
+      "paraphrase": {
+        "correct": 84,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 126,
+        "total": 168
+      }
+    },
+    "context_only_baseline": {
+      "paraphrase": {
+        "correct": 6,
+        "total": 168
+      },
+      "novel_cue": {
+        "correct": 6,
+        "total": 168
+      }
+    }
+  },
+  "seconds": 2.85
+}

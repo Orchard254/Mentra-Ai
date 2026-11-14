@@ -1,0 +1,1268 @@
+{
+  "seed": 1301,
+  "posthoc_parametric_bayes": {
+    "match_prob": 0.78,
+    "prior_any_edge": 0.1
+  },
+  "conditions": {
+    "instant": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 224,
+          "fp": 13,
+          "fn": 0,
+          "tn": 1763,
+          "exact_directed_network": 88,
+          "true_edges": 224,
+          "pred_edges": 237,
+          "correct_lag_given_detected_true_edge": 224,
+          "detected_true_edges_for_lag": 224
+        },
+        "randomized_binomial": {
+          "tp": 222,
+          "fp": 2,
+          "fn": 2,
+          "tn": 1774,
+          "exact_directed_network": 97,
+          "true_edges": 224,
+          "pred_edges": 224,
+          "correct_lag_given_detected_true_edge": 222,
+          "detected_true_edges_for_lag": 222
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 224,
+          "fp": 46,
+          "fn": 0,
+          "tn": 1730,
+          "exact_directed_network": 72,
+          "true_edges": 224,
+          "pred_edges": 270,
+          "correct_lag_given_detected_true_edge": 224,
+          "detected_true_edges_for_lag": 224
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 72,
+        "recovered_true_edges_before": 72,
+        "recovered_true_edges_after_shuffled": 0,
+        "mean_link_confidence_before": 0.13912929679666247,
+        "mean_link_confidence_after": 0.04058496398585183
+      },
+      "error_examples": [
+        {
+          "example": 0,
+          "gold_edges": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 15,
+          "gold_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 32,
+          "gold_edges": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "delayed": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 236,
+          "fp": 9,
+          "fn": 0,
+          "tn": 1755,
+          "exact_directed_network": 92,
+          "true_edges": 236,
+          "pred_edges": 245,
+          "correct_lag_given_detected_true_edge": 236,
+          "detected_true_edges_for_lag": 236
+        },
+        "randomized_binomial": {
+          "tp": 212,
+          "fp": 2,
+          "fn": 24,
+          "tn": 1762,
+          "exact_directed_network": 76,
+          "true_edges": 236,
+          "pred_edges": 214,
+          "correct_lag_given_detected_true_edge": 212,
+          "detected_true_edges_for_lag": 212
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 231,
+          "fp": 26,
+          "fn": 5,
+          "tn": 1738,
+          "exact_directed_network": 73,
+          "true_edges": 236,
+          "pred_edges": 257,
+          "correct_lag_given_detected_true_edge": 231,
+          "detected_true_edges_for_lag": 231
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 83,
+        "recovered_true_edges_before": 83,
+        "recovered_true_edges_after_shuffled": 2,
+        "mean_link_confidence_before": 0.14622850716114044,
+        "mean_link_confidence_after": 0.04425151167171342
+      },
+      "error_examples": [
+        {
+          "example": 11,
+          "gold_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              0,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "example": 22,
+          "gold_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ]
+          ],
+          "E128_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              4,
+              1,
+              1
+            ]
+          ],
+          "bayes_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "example": 44,
+          "gold_edges": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              3,
+              1
+            ],
+            [
+              1,
+              4,
+              2
+            ],
+            [
+              4,
+              0,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "drift": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 216,
+          "fp": 12,
+          "fn": 3,
+          "tn": 1769,
+          "exact_directed_network": 87,
+          "true_edges": 219,
+          "pred_edges": 228,
+          "correct_lag_given_detected_true_edge": 216,
+          "detected_true_edges_for_lag": 216
+        },
+        "randomized_binomial": {
+          "tp": 201,
+          "fp": 2,
+          "fn": 18,
+          "tn": 1779,
+          "exact_directed_network": 83,
+          "true_edges": 219,
+          "pred_edges": 203,
+          "correct_lag_given_detected_true_edge": 201,
+          "detected_true_edges_for_lag": 201
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 215,
+          "fp": 33,
+          "fn": 4,
+          "tn": 1748,
+          "exact_directed_network": 71,
+          "true_edges": 219,
+          "pred_edges": 248,
+          "correct_lag_given_detected_true_edge": 215,
+          "detected_true_edges_for_lag": 215
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 78,
+        "recovered_true_edges_before": 75,
+        "recovered_true_edges_after_shuffled": 1,
+        "mean_link_confidence_before": 0.1350008087498801,
+        "mean_link_confidence_after": 0.040870896194662366
+      },
+      "error_examples": [
+        {
+          "example": 0,
+          "gold_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              1
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              1,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 13,
+          "gold_edges": [
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              2
+            ]
+          ]
+        },
+        {
+          "example": 15,
+          "gold_edges": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "shared_shock": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 215,
+          "fp": 5,
+          "fn": 7,
+          "tn": 1773,
+          "exact_directed_network": 89,
+          "true_edges": 222,
+          "pred_edges": 220,
+          "correct_lag_given_detected_true_edge": 215,
+          "detected_true_edges_for_lag": 215
+        },
+        "randomized_binomial": {
+          "tp": 182,
+          "fp": 1,
+          "fn": 40,
+          "tn": 1777,
+          "exact_directed_network": 66,
+          "true_edges": 222,
+          "pred_edges": 183,
+          "correct_lag_given_detected_true_edge": 182,
+          "detected_true_edges_for_lag": 182
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 216,
+          "fp": 41,
+          "fn": 6,
+          "tn": 1737,
+          "exact_directed_network": 66,
+          "true_edges": 222,
+          "pred_edges": 257,
+          "correct_lag_given_detected_true_edge": 216,
+          "detected_true_edges_for_lag": 216
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 71,
+        "recovered_true_edges_before": 69,
+        "recovered_true_edges_after_shuffled": 2,
+        "mean_link_confidence_before": 0.11464510240725108,
+        "mean_link_confidence_after": 0.03502689977841718
+      },
+      "error_examples": [
+        {
+          "example": 0,
+          "gold_edges": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              1
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "bayes_edges": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "example": 2,
+          "gold_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              1,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              2,
+              1,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              2,
+              1,
+              2
+            ],
+            [
+              4,
+              3,
+              1
+            ]
+          ]
+        },
+        {
+          "example": 35,
+          "gold_edges": [
+            [
+              4,
+              2,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              2,
+              2
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 175,
+          "fp": 5,
+          "fn": 40,
+          "tn": 1780,
+          "exact_directed_network": 59,
+          "true_edges": 215,
+          "pred_edges": 180,
+          "correct_lag_given_detected_true_edge": 175,
+          "detected_true_edges_for_lag": 175
+        },
+        "randomized_binomial": {
+          "tp": 128,
+          "fp": 2,
+          "fn": 87,
+          "tn": 1783,
+          "exact_directed_network": 33,
+          "true_edges": 215,
+          "pred_edges": 130,
+          "correct_lag_given_detected_true_edge": 128,
+          "detected_true_edges_for_lag": 128
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 194,
+          "fp": 29,
+          "fn": 21,
+          "tn": 1756,
+          "exact_directed_network": 63,
+          "true_edges": 215,
+          "pred_edges": 223,
+          "correct_lag_given_detected_true_edge": 194,
+          "detected_true_edges_for_lag": 194
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 78,
+        "recovered_true_edges_before": 64,
+        "recovered_true_edges_after_shuffled": 0,
+        "mean_link_confidence_before": 0.11913174667528698,
+        "mean_link_confidence_after": 0.031765779666602614
+      },
+      "error_examples": [
+        {
+          "example": 1,
+          "gold_edges": [
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 2,
+          "gold_edges": [
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              4,
+              1,
+              0
+            ]
+          ],
+          "E128_edges": [
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              4,
+              0,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              2,
+              3,
+              0
+            ],
+            [
+              4,
+              0,
+              2
+            ]
+          ]
+        },
+        {
+          "example": 4,
+          "gold_edges": [
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ],
+          "E128_edges": [
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              4,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "no_copy": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "tn": 1991,
+          "exact_directed_network": 95,
+          "true_edges": 0,
+          "pred_edges": 9,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        },
+        "randomized_binomial": {
+          "tp": 0,
+          "fp": 6,
+          "fn": 0,
+          "tn": 1994,
+          "exact_directed_network": 96,
+          "true_edges": 0,
+          "pred_edges": 6,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 0,
+          "fp": 39,
+          "fn": 0,
+          "tn": 1961,
+          "exact_directed_network": 73,
+          "true_edges": 0,
+          "pred_edges": 39,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 0,
+        "recovered_true_edges_before": 0,
+        "recovered_true_edges_after_shuffled": 0,
+        "mean_link_confidence_before": 0.032300567839826856,
+        "mean_link_confidence_after": 0.03038980561707701
+      },
+      "error_examples": [
+        {
+          "example": 1,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              4,
+              3,
+              2
+            ]
+          ],
+          "bayes_edges": [
+            [
+              4,
+              1,
+              2
+            ],
+            [
+              4,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "example": 30,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 43,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "leak": {
+      "networks": 100,
+      "metrics": {
+        "E128_learned": {
+          "tp": 0,
+          "fp": 14,
+          "fn": 0,
+          "tn": 1986,
+          "exact_directed_network": 88,
+          "true_edges": 0,
+          "pred_edges": 14,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        },
+        "randomized_binomial": {
+          "tp": 0,
+          "fp": 9,
+          "fn": 0,
+          "tn": 1991,
+          "exact_directed_network": 92,
+          "true_edges": 0,
+          "pred_edges": 9,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        },
+        "posthoc_parametric_bayes": {
+          "tp": 0,
+          "fp": 86,
+          "fn": 0,
+          "tn": 1914,
+          "exact_directed_network": 45,
+          "true_edges": 0,
+          "pred_edges": 86,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0
+        }
+      },
+      "canary_permutation": {
+        "n": 35,
+        "true_edges": 0,
+        "recovered_true_edges_before": 0,
+        "recovered_true_edges_after_shuffled": 0,
+        "mean_link_confidence_before": 0.050442033101405416,
+        "mean_link_confidence_after": 0.02995630877890757
+      },
+      "error_examples": [
+        {
+          "example": 0,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              1,
+              4,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              1,
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "example": 11,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              1,
+              2,
+              0
+            ]
+          ],
+          "bayes_edges": [
+            [
+              1,
+              2,
+              2
+            ]
+          ]
+        },
+        {
+          "example": 17,
+          "gold_edges": [],
+          "E128_edges": [
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "bayes_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              1
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

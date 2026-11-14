@@ -1,0 +1,121 @@
+{
+  "historical": [
+    {
+      "seed": 1301,
+      "word": "exasperation",
+      "old_answer": "exasperation",
+      "candidate": null,
+      "risk": 0.0066664992408799785,
+      "flagged": false,
+      "answer": "exasperation"
+    },
+    {
+      "seed": 1301,
+      "word": "expensively",
+      "old_answer": "expensively",
+      "candidate": null,
+      "risk": 8.263908086371615e-05,
+      "flagged": false,
+      "answer": "expensively"
+    },
+    {
+      "seed": 1302,
+      "word": "exasperation",
+      "old_answer": "eaasperation",
+      "candidate": "exasperation",
+      "risk": 0.9997952128657512,
+      "flagged": true,
+      "answer": "exasperation"
+    },
+    {
+      "seed": 1302,
+      "word": "expensively",
+      "old_answer": "expensively",
+      "candidate": null,
+      "risk": 0.37912069781727864,
+      "flagged": false,
+      "answer": "expensively"
+    },
+    {
+      "seed": 1303,
+      "word": "exasperation",
+      "old_answer": "exasperation",
+      "candidate": null,
+      "risk": 0.4293038934892294,
+      "flagged": false,
+      "answer": "exasperation"
+    },
+    {
+      "seed": 1303,
+      "word": "expensively",
+      "old_answer": "eepensively",
+      "candidate": "expensively",
+      "risk": 0.99852199808786,
+      "flagged": true,
+      "answer": "expensively"
+    }
+  ],
+  "nonce": {
+    "1301": {
+      "positive": 25,
+      "count": 1200,
+      "TP": 15,
+      "FP": 20,
+      "FN": 10,
+      "TN": 1155,
+      "recall": 0.6,
+      "precision": 0.42857,
+      "false_alarm_rate": 0.017021,
+      "alarms": 35
+    },
+    "1302": {
+      "positive": 17,
+      "count": 1200,
+      "TP": 11,
+      "FP": 23,
+      "FN": 6,
+      "TN": 1160,
+      "recall": 0.64706,
+      "precision": 0.32353,
+      "false_alarm_rate": 0.019442,
+      "alarms": 34
+    },
+    "1303": {
+      "positive": 36,
+      "count": 1200,
+      "TP": 31,
+      "FP": 26,
+      "FN": 5,
+      "TN": 1138,
+      "recall": 0.86111,
+      "precision": 0.54386,
+      "false_alarm_rate": 0.022337,
+      "alarms": 57
+    }
+  },
+  "threshold": 0.749189937118709,
+  "dev": {
+    "positive": 92,
+    "count": 66792,
+    "TP": 91,
+    "FP": 66,
+    "FN": 1,
+    "TN": 66634,
+    "recall": 0.98913,
+    "precision": 0.57962,
+    "false_alarm_rate": 0.00099,
+    "alarms": 157
+  },
+  "test": {
+    "positive": 85,
+    "count": 65880,
+    "TP": 85,
+    "FP": 81,
+    "FN": 0,
+    "TN": 65714,
+    "recall": 1.0,
+    "precision": 0.51205,
+    "false_alarm_rate": 0.001231,
+    "alarms": 166
+  }
+}

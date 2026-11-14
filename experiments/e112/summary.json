@@ -1,0 +1,289 @@
+{
+  "experiment": "E112_frozen_parent_missing_letters",
+  "status": "FAMILIAR RECALL SUCCESS; UNKNOWN-WORD GENERALIZATION NOT ESTABLISHED",
+  "parent_lineage": "E111 on E106 surrogate (E105 original checkpoints unavailable)",
+  "seeds": [
+    1301,
+    1302,
+    1303
+  ],
+  "dataset_seed": 112031,
+  "unique_heldout_new_words": 270,
+  "same_word_types_reused_across_seeds": true,
+  "hard_words": [
+    "blanket",
+    "bridge",
+    "brother",
+    "calculate",
+    "capture",
+    "combine",
+    "compare",
+    "crystal",
+    "escape",
+    "exasperation",
+    "expensively",
+    "feather",
+    "kettle",
+    "monitor"
+  ],
+  "historical_sources": {
+    "POS/cloze": [
+      "blanket",
+      "kettle",
+      "crystal",
+      "brother",
+      "feather",
+      "bridge",
+      "capture",
+      "combine",
+      "calculate",
+      "escape",
+      "monitor",
+      "compare"
+    ],
+    "E109 reversal": [
+      "exasperation",
+      "expensively"
+    ]
+  },
+  "comparison": {
+    "character_familiar_reserved": {
+      "correct": 351,
+      "total": 1026,
+      "accuracy": 0.342105
+    },
+    "character_failed_words_reserved": {
+      "correct": 65,
+      "total": 126,
+      "accuracy": 0.515873
+    },
+    "character_new_word_types": {
+      "correct": 208,
+      "total": 2430,
+      "accuracy": 0.085597
+    },
+    "character_nonce_strings": {
+      "correct": 37,
+      "total": 2430,
+      "accuracy": 0.015226
+    },
+    "character_development": {
+      "correct": 125,
+      "total": 1134,
+      "accuracy": 0.110229
+    },
+    "memory_familiar_reserved": {
+      "correct": 974,
+      "total": 1026,
+      "accuracy": 0.949318
+    },
+    "unique_pattern_dictionary_familiar_reserved": {
+      "correct": 978,
+      "total": 1026,
+      "accuracy": 0.953216
+    },
+    "memory_hardword_reserved": {
+      "correct": 126,
+      "total": 126,
+      "accuracy": 1.0
+    },
+    "unique_pattern_dictionary_hardword_reserved": {
+      "correct": 126,
+      "total": 126,
+      "accuracy": 1.0
+    },
+    "random_frozen_chars_new_word_types": {
+      "correct": 200,
+      "total": 2430,
+      "accuracy": 0.082305
+    },
+    "random_frozen_chars_nonce": {
+      "correct": 34,
+      "total": 2430,
+      "accuracy": 0.013992
+    }
+  },
+  "per_missing_letter_count": {
+    "familiar_memory": {
+      "1": {
+        "correct": 342,
+        "total": 342,
+        "accuracy": 1.0
+      },
+      "2": {
+        "correct": 324,
+        "total": 342,
+        "accuracy": 0.947368
+      },
+      "3": {
+        "correct": 308,
+        "total": 342,
+        "accuracy": 0.900585
+      }
+    },
+    "known_failures_memory": {
+      "1": {
+        "correct": 42,
+        "total": 42,
+        "accuracy": 1.0
+      },
+      "2": {
+        "correct": 42,
+        "total": 42,
+        "accuracy": 1.0
+      },
+      "3": {
+        "correct": 42,
+        "total": 42,
+        "accuracy": 1.0
+      }
+    },
+    "unknown_chars": {
+      "1": {
+        "correct": 185,
+        "total": 810,
+        "accuracy": 0.228395
+      },
+      "2": {
+        "correct": 20,
+        "total": 810,
+        "accuracy": 0.024691
+      },
+      "3": {
+        "correct": 3,
+        "total": 810,
+        "accuracy": 0.003704
+      }
+    },
+    "nonce_chars": {
+      "1": {
+        "correct": 35,
+        "total": 810,
+        "accuracy": 0.04321
+      },
+      "2": {
+        "correct": 2,
+        "total": 810,
+        "accuracy": 0.002469
+      },
+      "3": {
+        "correct": 0,
+        "total": 810,
+        "accuracy": 0.0
+      }
+    },
+    "familiar_chars": {
+      "1": {
+        "correct": 226,
+        "total": 342,
+        "accuracy": 0.660819
+      },
+      "2": {
+        "correct": 104,
+        "total": 342,
+        "accuracy": 0.304094
+      },
+      "3": {
+        "correct": 21,
+        "total": 342,
+        "accuracy": 0.061404
+      }
+    }
+  },
+  "E106_prior_110_known_word_recognizer_deleted_underscores": {
+    "1": {
+      "correct": 321,
+      "total": 330,
+      "accuracy": 0.972727
+    },
+    "2": {
+      "correct": 75,
+      "total": 330,
+      "accuracy": 0.227273
+    },
+    "3": {
+      "correct": 66,
+      "total": 330,
+      "accuracy": 0.2
+    }
+  },
+  "new_trainable_parameters": {
+    "character": 27306,
+    "memory": 30466
+  },
+  "frozen_params": 118573,
+  "word_type_counts": {
+    "familiar": 114,
+    "hard": 14,
+    "new_train": 900,
+    "new_dev": 126,
+    "new_test": 270,
+    "new_nonce": 270
+  },
+  "training_examples": {
+    "character_per_run": 4264,
+    "memory_per_run": 5400
+  },
+  "optimizer_steps": {
+    "character": 700,
+    "memory": 500
+  },
+  "times_seconds": {
+    "character": [
+      15.436,
+      15.071,
+      15.017
+    ],
+    "memory": [
+      13.118,
+      13.334,
+      12.972
+    ]
+  },
+  "saved_weight_files": {
+    "1301": {
+      "masked_letter_head.pt": {
+        "bytes": 116453,
+        "sha256": "8a3e482608254e3d0dcffa3cfd022f8ee291aa5de976c04dbac7e04817729bf2"
+      },
+      "familiar_memory_head.pt": {
+        "bytes": 130173,
+        "sha256": "57d8e86dec31bcda0eb50e57f18cb123de60e7c55a2f08f401d47a06555d20a8"
+      }
+    },
+    "1302": {
+      "masked_letter_head.pt": {
+        "bytes": 116453,
+        "sha256": "bf8abc7346060f959b5f26cf09515d7ec7f8e86c394e041e688fbb571080e9e6"
+      },
+      "familiar_memory_head.pt": {
+        "bytes": 130173,
+        "sha256": "295d9ba9d302af677887473b8bbbc546416bddededcf1cf14f9f889def3e7bce"
+      }
+    },
+    "1303": {
+      "masked_letter_head.pt": {
+        "bytes": 116453,
+        "sha256": "8c9ad1ec27372bdc1bff927b40ef37ae1bcb3707558663be3c54bf69f7950c00"
+      },
+      "familiar_memory_head.pt": {
+        "bytes": 130173,
+        "sha256": "b3b70dc999ac4780ef529173ac9dfac92f865040ebb00c909bb5f7f3fe4a5b20"
+      }
+    }
+  },
+  "sources_of_evidence": {
+    "reports": "results/seed_*/report.json + memory_report.json",
+    "prior_failure_counts": "mentra_e111/error_selection.json",
+    "prior_reversal_mistakes": "mentra_e109/results/seed_*/report.json"
+  },
+  "caveats": [
+    "Previously seen hard word failures were from category/cloze/reversal tasks, not missing-letter tasks",
+    "Character model predicts only at known underscore positions and preserves all other letters",
+    "A masked unknown spelling can have many valid completions and no unique answer",
+    "No prospective independent sealed examination; development was iterative",
+    "Model does not beat a simple familiar-word pattern matching baseline",
+    "Random frozen embeddings perform similarly to trained E106 embeddings on novel word types",
+    "No broad-language understanding, no E105 original weights, no accepted Academy promotion"
+  ]
+}

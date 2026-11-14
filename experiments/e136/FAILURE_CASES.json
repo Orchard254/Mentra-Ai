@@ -1,0 +1,418 @@
+[
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.22360384464263916,
+      "appliance": -0.034978270530700684,
+      "plant": -0.015995308756828308,
+      "vehicle": 0.48200690746307373
+    },
+    "entity": "gvdcdr",
+    "facts": [
+      "is seen outside",
+      "is next to a fence",
+      "is near water",
+      "appears in a report",
+      "parks indoors",
+      "is noted by observer j",
+      "carries goods"
+    ],
+    "hard": true,
+    "jaccard_pred": "vehicle",
+    "observation_pred": "animal",
+    "seed": 31,
+    "shuffled_pred": "vehicle",
+    "true_class": "vehicle",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "plant",
+    "consolidated_scores": {
+      "animal": 0.22411805391311646,
+      "appliance": 0.2860402464866638,
+      "plant": 0.3620770573616028,
+      "vehicle": 0.022099852561950684
+    },
+    "entity": "kcfplq",
+    "facts": [
+      "is noted by observer h",
+      "is near water",
+      "has roots",
+      "absorbs water",
+      "is observed in town",
+      "is painted green",
+      "appears in a report"
+    ],
+    "hard": true,
+    "jaccard_pred": "vehicle",
+    "observation_pred": "appliance",
+    "seed": 31,
+    "shuffled_pred": "plant",
+    "true_class": "plant",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.227006196975708,
+      "appliance": 0.18875528872013092,
+      "plant": 0.22830024361610413,
+      "vehicle": 0.3240149915218353
+    },
+    "entity": "kcfplq",
+    "facts": [
+      "is noted by observer h",
+      "is near water",
+      "has roots",
+      "absorbs water",
+      "is observed in town",
+      "is painted green",
+      "appears in a report"
+    ],
+    "hard": true,
+    "jaccard_pred": "vehicle",
+    "observation_pred": "vehicle",
+    "seed": 37,
+    "shuffled_pred": "vehicle",
+    "true_class": "plant",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "appliance",
+    "consolidated_scores": {
+      "animal": 0.2091583013534546,
+      "appliance": 0.5131121873855591,
+      "plant": 0.114591583609581,
+      "vehicle": 0.2952665090560913
+    },
+    "entity": "pmggmp",
+    "facts": [
+      "appears in a report",
+      "has switches",
+      "is painted green",
+      "is noted by observer f",
+      "is seen in a photograph",
+      "stays indoors",
+      "is near water"
+    ],
+    "hard": true,
+    "jaccard_pred": "appliance",
+    "observation_pred": "animal",
+    "seed": 37,
+    "shuffled_pred": "appliance",
+    "true_class": "appliance",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "appliance",
+    "consolidated_scores": {
+      "animal": 0.520385205745697,
+      "appliance": 0.5294047594070435,
+      "plant": 0.05795569717884064,
+      "vehicle": 0.10402808338403702
+    },
+    "entity": "lktgqv",
+    "facts": [
+      "uses electricity",
+      "is found on a farm",
+      "is near water",
+      "is painted green",
+      "has switches",
+      "is observed in town",
+      "is noted by observer b"
+    ],
+    "hard": true,
+    "jaccard_pred": "appliance",
+    "observation_pred": "appliance",
+    "seed": 37,
+    "shuffled_pred": "animal",
+    "true_class": "appliance",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "animal",
+    "consolidated_scores": {
+      "animal": 0.5946176052093506,
+      "appliance": 0.004509434103965759,
+      "plant": 0.019293801859021187,
+      "vehicle": -0.02102155238389969
+    },
+    "entity": "pvdyyx",
+    "facts": [
+      "produces milk",
+      "makes sounds",
+      "drinks water",
+      "is observed in town",
+      "eats grass",
+      "is noted by observer d",
+      "is found on a farm"
+    ],
+    "hard": false,
+    "jaccard_pred": "animal",
+    "observation_pred": "vehicle",
+    "seed": 43,
+    "shuffled_pred": "animal",
+    "true_class": "animal",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "animal",
+    "consolidated_scores": {
+      "animal": 0.6200853586196899,
+      "appliance": -0.010622695088386536,
+      "plant": 0.02038087695837021,
+      "vehicle": -0.08170394599437714
+    },
+    "entity": "vbmpbx",
+    "facts": [
+      "is observed in town",
+      "is noted by observer i",
+      "is found on a farm",
+      "drinks water",
+      "makes sounds",
+      "produces milk",
+      "sleeps in a barn"
+    ],
+    "hard": false,
+    "jaccard_pred": "animal",
+    "observation_pred": "appliance",
+    "seed": 43,
+    "shuffled_pred": "animal",
+    "true_class": "animal",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "animal",
+    "consolidated_scores": {
+      "animal": 0.5318893790245056,
+      "appliance": 0.10279973596334457,
+      "plant": 0.2099316567182541,
+      "vehicle": 0.056730762124061584
+    },
+    "entity": "fsmqnk",
+    "facts": [
+      "is found on a farm",
+      "is near water",
+      "is painted green",
+      "eats grass",
+      "sleeps in a barn",
+      "is noted by observer i",
+      "is observed in town"
+    ],
+    "hard": true,
+    "jaccard_pred": "animal",
+    "observation_pred": "plant",
+    "seed": 43,
+    "shuffled_pred": "animal",
+    "true_class": "animal",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "appliance",
+    "consolidated_scores": {
+      "animal": 0.15666411817073822,
+      "appliance": 0.5327751636505127,
+      "plant": 0.14261506497859955,
+      "vehicle": 0.30102530121803284
+    },
+    "entity": "nsbynq",
+    "facts": [
+      "is noted by observer d",
+      "makes sounds",
+      "is observed in town",
+      "is next to a fence",
+      "is seen in a photograph",
+      "is seen outside",
+      "drinks water"
+    ],
+    "hard": true,
+    "jaccard_pred": "animal",
+    "observation_pred": "appliance",
+    "seed": 43,
+    "shuffled_pred": "appliance",
+    "true_class": "animal",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.05977136269211769,
+      "appliance": 0.44728049635887146,
+      "plant": 0.443832665681839,
+      "vehicle": 0.5157722234725952
+    },
+    "entity": "kcfplq",
+    "facts": [
+      "is noted by observer h",
+      "is near water",
+      "has roots",
+      "absorbs water",
+      "is observed in town",
+      "is painted green",
+      "appears in a report"
+    ],
+    "hard": true,
+    "jaccard_pred": "vehicle",
+    "observation_pred": "vehicle",
+    "seed": 43,
+    "shuffled_pred": "vehicle",
+    "true_class": "plant",
+    "world": 0
+  },
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.4328348934650421,
+      "appliance": 0.2343912124633789,
+      "plant": 0.24400803446769714,
+      "vehicle": 0.44625362753868103
+    },
+    "entity": "dkhqrx",
+    "facts": [
+      "is near water",
+      "makes sounds",
+      "appears in a report",
+      "produces milk",
+      "is observed in town",
+      "is noted by observer j",
+      "is next to a fence"
+    ],
+    "hard": true,
+    "jaccard_pred": "animal",
+    "observation_pred": "vehicle",
+    "seed": 31,
+    "shuffled_pred": "vehicle",
+    "true_class": "animal",
+    "world": 1
+  },
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.30864155292510986,
+      "appliance": 0.3761497735977173,
+      "plant": 0.29204225540161133,
+      "vehicle": 0.5160109996795654
+    },
+    "entity": "tjfdnq",
+    "facts": [
+      "has wheels",
+      "needs servicing",
+      "is seen outside",
+      "is seen in a photograph",
+      "is painted green",
+      "is noted by observer k",
+      "appears in a report"
+    ],
+    "hard": true,
+    "jaccard_pred": "vehicle",
+    "observation_pred": "appliance",
+    "seed": 31,
+    "shuffled_pred": "vehicle",
+    "true_class": "vehicle",
+    "world": 1
+  },
+  {
+    "consolidated_pred": "vehicle",
+    "consolidated_scores": {
+      "animal": 0.27308326959609985,
+      "appliance": 0.34432175755500793,
+      "plant": 0.25843197107315063,
+      "vehicle": 0.5293609499931335
+    },
+    "entity": "ygrygk",
+    "facts": [
+      "is observed in town",
+      "is seen outside",
+      "carries goods",
+      "travels on roads",
+      "is near water",
+      "is next to a fence",
+      "is noted by observer g"
+    ],
+    "hard": true,
+    "jaccard_pred": "animal",
+    "observation_pred": "plant",
+    "seed": 31,
+    "shuffled_pred": "animal",
+    "true_class": "vehicle",
+    "world": 1
+  },
+  {
+    "consolidated_pred": "appliance",
+    "consolidated_scores": {
+      "animal": -0.049476779997348785,
+      "appliance": 0.5084735155105591,
+      "plant": 0.22793427109718323,
+      "vehicle": 0.02509755641222
+    },
+    "entity": "dwndbl",
+    "facts": [
+      "is near water",
+      "is next to a fence",
+      "produces heat",
+      "uses electricity",
+      "is noted by observer f",
+      "processes signals",
+      "stays indoors"
+    ],
+    "hard": false,
+    "jaccard_pred": "appliance",
+    "observation_pred": "plant",
+    "seed": 37,
+    "shuffled_pred": "appliance",
+    "true_class": "appliance",
+    "world": 1
+  },
+  {
+    "consolidated_pred": "animal",
+    "consolidated_scores": {
+      "animal": 0.5182889699935913,
+      "appliance": 0.37460651993751526,
+      "plant": 0.24377217888832092,
+      "vehicle": 0.35505664348602295
+    },
+    "entity": "fvkzky",
+    "facts": [
+      "is seen in a photograph",
+      "uses electricity",
+      "is found on a farm",
+      "is noted by observer j",
+      "has switches",
+      "appears in a report",
+      "is near water"
+    ],
+    "hard": true,
+    "jaccard_pred": "appliance",
+    "observation_pred": "animal",
+    "seed": 37,
+    "shuffled_pred": "animal",
+    "true_class": "appliance",
+    "world": 1
+  },
+  {
+    "consolidated_pred": "appliance",
+    "consolidated_scores": {
+      "animal": 0.40297839045524597,
+      "appliance": 0.5436820983886719,
+      "plant": 0.5011404156684875,
+      "vehicle": 0.46715423464775085
+    },
+    "entity": "zskjjc",
+    "facts": [
+      "is found on a farm",
+      "is observed in town",
+      "is noted by observer c",
+      "is next to a fence",
+      "is seen in a photograph",
+      "needs cleaning",
+      "processes signals"
+    ],
+    "hard": true,
+    "jaccard_pred": "appliance",
+    "observation_pred": "plant",
+    "seed": 37,
+    "shuffled_pred": "plant",
+    "true_class": "appliance",
+    "world": 1
+  }
+]

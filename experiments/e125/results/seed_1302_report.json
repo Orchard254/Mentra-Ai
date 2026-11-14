@@ -1,0 +1,868 @@
+{
+  "seed": 1302,
+  "params": 1233,
+  "parent_e124_sha256": "11095446a6a8d78fa7f2d0295b03a49282178eb0d2a26261b4134a5b9f358003",
+  "parent_e124_fingerprint": "a1c152232d4d9b2bd10986cb5907de28e2930ace2f42cb8066a4d1b0c89aee02",
+  "new_net_fingerprint": "af45c279f31593caa61d36232103efc84f4fbcf91991c9d6f276927913dcb671",
+  "train": {
+    "dev": {
+      "n": 5000,
+      "tp": 1281,
+      "fp": 38,
+      "fn": 38,
+      "tn": 3643,
+      "precision": 0.97119,
+      "recall": 0.97119,
+      "f1": 0.97119,
+      "accuracy": 0.9848
+    },
+    "params": 1233,
+    "beststep": 275,
+    "threshold": 0.375,
+    "baseline_thresholds": {
+      "agreement": 0.8000000000000003,
+      "residual": 0.4999999999999999
+    }
+  },
+  "tests": {
+    "main": {
+      "kind": "main",
+      "n_networks": 750,
+      "n_sources": 5,
+      "history_length": 48,
+      "pair": {
+        "neural": {
+          "n": 7500,
+          "tp": 2022,
+          "fp": 44,
+          "fn": 29,
+          "tn": 5405,
+          "precision": 0.9787,
+          "recall": 0.98586,
+          "f1": 0.98227,
+          "accuracy": 0.99027
+        },
+        "agreement": {
+          "n": 7500,
+          "tp": 1990,
+          "fp": 113,
+          "fn": 61,
+          "tn": 5336,
+          "precision": 0.94627,
+          "recall": 0.97026,
+          "f1": 0.95811,
+          "accuracy": 0.9768
+        },
+        "residual": {
+          "n": 7500,
+          "tp": 2014,
+          "fp": 48,
+          "fn": 37,
+          "tn": 5401,
+          "precision": 0.97672,
+          "recall": 0.98196,
+          "f1": 0.97933,
+          "accuracy": 0.98867
+        }
+      },
+      "neural": {
+        "after_clustering": {
+          "n": 7500,
+          "tp": 2048,
+          "fp": 76,
+          "fn": 3,
+          "tn": 5373,
+          "precision": 0.96422,
+          "recall": 0.99854,
+          "f1": 0.98108,
+          "accuracy": 0.98947
+        },
+        "exact_groups": 714,
+        "decision": {
+          "n": 750,
+          "answered": 354,
+          "correct": 305,
+          "wrong": 49,
+          "abstained": 396,
+          "selective_accuracy": 0.86158,
+          "coverage": 0.472,
+          "utility": 0.26347,
+          "brier": 0.167298,
+          "ece": 0.03928,
+          "threshold": 0.8,
+          "mean_p1": 0.4944
+        }
+      },
+      "agreement": {
+        "after_clustering": {
+          "n": 7500,
+          "tp": 2041,
+          "fp": 167,
+          "fn": 10,
+          "tn": 5282,
+          "precision": 0.92437,
+          "recall": 0.99512,
+          "f1": 0.95844,
+          "accuracy": 0.9764
+        },
+        "exact_groups": 668,
+        "decision": {
+          "n": 750,
+          "answered": 344,
+          "correct": 295,
+          "wrong": 49,
+          "abstained": 406,
+          "selective_accuracy": 0.85756,
+          "coverage": 0.45867,
+          "utility": 0.25147,
+          "brier": 0.168208,
+          "ece": 0.04767,
+          "threshold": 0.8,
+          "mean_p1": 0.4933
+        }
+      },
+      "residual": {
+        "after_clustering": {
+          "n": 7500,
+          "tp": 2047,
+          "fp": 73,
+          "fn": 4,
+          "tn": 5376,
+          "precision": 0.96557,
+          "recall": 0.99805,
+          "f1": 0.98154,
+          "accuracy": 0.98973
+        },
+        "exact_groups": 711,
+        "decision": {
+          "n": 750,
+          "answered": 354,
+          "correct": 303,
+          "wrong": 51,
+          "abstained": 396,
+          "selective_accuracy": 0.85593,
+          "coverage": 0.472,
+          "utility": 0.2528,
+          "brier": 0.167553,
+          "ece": 0.04402,
+          "threshold": 0.8,
+          "mean_p1": 0.4936
+        }
+      },
+      "oracle": {
+        "after_clustering": {
+          "n": 7500,
+          "tp": 2051,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5449,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "exact_groups": 750,
+        "decision": {
+          "n": 750,
+          "answered": 360,
+          "correct": 310,
+          "wrong": 50,
+          "abstained": 390,
+          "selective_accuracy": 0.86111,
+          "coverage": 0.48,
+          "utility": 0.26533,
+          "brier": 0.166015,
+          "ece": 0.03673,
+          "threshold": 0.8,
+          "mean_p1": 0.4922
+        }
+      },
+      "naive": {
+        "after_clustering": {
+          "n": 7500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2051,
+          "tn": 5449,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.72653
+        },
+        "exact_groups": 64,
+        "decision": {
+          "n": 750,
+          "answered": 250,
+          "correct": 213,
+          "wrong": 37,
+          "abstained": 500,
+          "selective_accuracy": 0.852,
+          "coverage": 0.33333,
+          "utility": 0.20267,
+          "brier": 0.18078,
+          "ece": 0.09845,
+          "threshold": 0.95,
+          "mean_p1": 0.4907
+        }
+      },
+      "frozen_e124_fingerprint": "a1c152232d4d9b2bd10986cb5907de28e2930ace2f42cb8066a4d1b0c89aee02"
+    },
+    "short_history": {
+      "kind": "short_history",
+      "n_networks": 350,
+      "n_sources": 5,
+      "history_length": 16,
+      "pair": {
+        "neural": {
+          "n": 3500,
+          "tp": 839,
+          "fp": 145,
+          "fn": 56,
+          "tn": 2460,
+          "precision": 0.85264,
+          "recall": 0.93743,
+          "f1": 0.89303,
+          "accuracy": 0.94257
+        },
+        "agreement": {
+          "n": 3500,
+          "tp": 851,
+          "fp": 236,
+          "fn": 44,
+          "tn": 2369,
+          "precision": 0.78289,
+          "recall": 0.95084,
+          "f1": 0.85873,
+          "accuracy": 0.92
+        },
+        "residual": {
+          "n": 3500,
+          "tp": 844,
+          "fp": 189,
+          "fn": 51,
+          "tn": 2416,
+          "precision": 0.81704,
+          "recall": 0.94302,
+          "f1": 0.87552,
+          "accuracy": 0.93143
+        }
+      },
+      "neural": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 864,
+          "fp": 220,
+          "fn": 31,
+          "tn": 2385,
+          "precision": 0.79705,
+          "recall": 0.96536,
+          "f1": 0.87317,
+          "accuracy": 0.92829
+        },
+        "exact_groups": 255,
+        "decision": {
+          "n": 350,
+          "answered": 152,
+          "correct": 123,
+          "wrong": 29,
+          "abstained": 198,
+          "selective_accuracy": 0.80921,
+          "coverage": 0.43429,
+          "utility": 0.15943,
+          "brier": 0.198847,
+          "ece": 0.0669,
+          "threshold": 0.8,
+          "mean_p1": 0.4903
+        }
+      },
+      "agreement": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 880,
+          "fp": 308,
+          "fn": 15,
+          "tn": 2297,
+          "precision": 0.74074,
+          "recall": 0.98324,
+          "f1": 0.84494,
+          "accuracy": 0.90771
+        },
+        "exact_groups": 242,
+        "decision": {
+          "n": 350,
+          "answered": 141,
+          "correct": 116,
+          "wrong": 25,
+          "abstained": 209,
+          "selective_accuracy": 0.8227,
+          "coverage": 0.40286,
+          "utility": 0.17686,
+          "brier": 0.199988,
+          "ece": 0.05412,
+          "threshold": 0.8,
+          "mean_p1": 0.4969
+        }
+      },
+      "residual": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 865,
+          "fp": 278,
+          "fn": 30,
+          "tn": 2327,
+          "precision": 0.75678,
+          "recall": 0.96648,
+          "f1": 0.84887,
+          "accuracy": 0.912
+        },
+        "exact_groups": 242,
+        "decision": {
+          "n": 350,
+          "answered": 146,
+          "correct": 119,
+          "wrong": 27,
+          "abstained": 204,
+          "selective_accuracy": 0.81507,
+          "coverage": 0.41714,
+          "utility": 0.16686,
+          "brier": 0.20129,
+          "ece": 0.07165,
+          "threshold": 0.8,
+          "mean_p1": 0.4919
+        }
+      },
+      "oracle": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 895,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2605,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "exact_groups": 350,
+        "decision": {
+          "n": 350,
+          "answered": 165,
+          "correct": 130,
+          "wrong": 35,
+          "abstained": 185,
+          "selective_accuracy": 0.78788,
+          "coverage": 0.47143,
+          "utility": 0.12429,
+          "brier": 0.20249,
+          "ece": 0.06855,
+          "threshold": 0.8,
+          "mean_p1": 0.4862
+        }
+      },
+      "naive": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 895,
+          "tn": 2605,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.74429
+        },
+        "exact_groups": 35,
+        "decision": {
+          "n": 350,
+          "answered": 118,
+          "correct": 88,
+          "wrong": 30,
+          "abstained": 232,
+          "selective_accuracy": 0.74576,
+          "coverage": 0.33714,
+          "utility": 0.06057,
+          "brier": 0.219106,
+          "ece": 0.13087,
+          "threshold": 0.95,
+          "mean_p1": 0.4765
+        }
+      },
+      "frozen_e124_fingerprint": "a1c152232d4d9b2bd10986cb5907de28e2930ace2f42cb8066a4d1b0c89aee02"
+    },
+    "weak_copies": {
+      "kind": "weak_copies",
+      "n_networks": 350,
+      "n_sources": 5,
+      "history_length": 48,
+      "pair": {
+        "neural": {
+          "n": 3500,
+          "tp": 626,
+          "fp": 23,
+          "fn": 401,
+          "tn": 2450,
+          "precision": 0.96456,
+          "recall": 0.60954,
+          "f1": 0.74702,
+          "accuracy": 0.87886
+        },
+        "agreement": {
+          "n": 3500,
+          "tp": 414,
+          "fp": 44,
+          "fn": 613,
+          "tn": 2429,
+          "precision": 0.90393,
+          "recall": 0.40312,
+          "f1": 0.55758,
+          "accuracy": 0.81229
+        },
+        "residual": {
+          "n": 3500,
+          "tp": 575,
+          "fp": 23,
+          "fn": 452,
+          "tn": 2450,
+          "precision": 0.96154,
+          "recall": 0.55988,
+          "f1": 0.70769,
+          "accuracy": 0.86429
+        }
+      },
+      "neural": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 804,
+          "fp": 43,
+          "fn": 223,
+          "tn": 2430,
+          "precision": 0.94923,
+          "recall": 0.78286,
+          "f1": 0.85806,
+          "accuracy": 0.924
+        },
+        "exact_groups": 228,
+        "decision": {
+          "n": 350,
+          "answered": 153,
+          "correct": 133,
+          "wrong": 20,
+          "abstained": 197,
+          "selective_accuracy": 0.86928,
+          "coverage": 0.43714,
+          "utility": 0.26486,
+          "brier": 0.183181,
+          "ece": 0.06589,
+          "threshold": 0.8,
+          "mean_p1": 0.5172
+        }
+      },
+      "agreement": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 510,
+          "fp": 68,
+          "fn": 517,
+          "tn": 2405,
+          "precision": 0.88235,
+          "recall": 0.49659,
+          "f1": 0.63551,
+          "accuracy": 0.83286
+        },
+        "exact_groups": 120,
+        "decision": {
+          "n": 350,
+          "answered": 164,
+          "correct": 142,
+          "wrong": 22,
+          "abstained": 186,
+          "selective_accuracy": 0.86585,
+          "coverage": 0.46857,
+          "utility": 0.27029,
+          "brier": 0.183877,
+          "ece": 0.06075,
+          "threshold": 0.8,
+          "mean_p1": 0.5284
+        }
+      },
+      "residual": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 745,
+          "fp": 40,
+          "fn": 282,
+          "tn": 2433,
+          "precision": 0.94904,
+          "recall": 0.72541,
+          "f1": 0.8223,
+          "accuracy": 0.908
+        },
+        "exact_groups": 204,
+        "decision": {
+          "n": 350,
+          "answered": 155,
+          "correct": 135,
+          "wrong": 20,
+          "abstained": 195,
+          "selective_accuracy": 0.87097,
+          "coverage": 0.44286,
+          "utility": 0.27,
+          "brier": 0.18179,
+          "ece": 0.06901,
+          "threshold": 0.8,
+          "mean_p1": 0.5195
+        }
+      },
+      "oracle": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 1027,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2473,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "exact_groups": 350,
+        "decision": {
+          "n": 350,
+          "answered": 130,
+          "correct": 116,
+          "wrong": 14,
+          "abstained": 220,
+          "selective_accuracy": 0.89231,
+          "coverage": 0.37143,
+          "utility": 0.27429,
+          "brier": 0.182139,
+          "ece": 0.04935,
+          "threshold": 0.8,
+          "mean_p1": 0.5237
+        }
+      },
+      "naive": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1027,
+          "tn": 2473,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.70657
+        },
+        "exact_groups": 25,
+        "decision": {
+          "n": 350,
+          "answered": 76,
+          "correct": 67,
+          "wrong": 9,
+          "abstained": 274,
+          "selective_accuracy": 0.88158,
+          "coverage": 0.21714,
+          "utility": 0.19257,
+          "brier": 0.19403,
+          "ece": 0.11114,
+          "threshold": 0.95,
+          "mean_p1": 0.5178
+        }
+      },
+      "frozen_e124_fingerprint": "a1c152232d4d9b2bd10986cb5907de28e2930ace2f42cb8066a4d1b0c89aee02"
+    },
+    "confounded": {
+      "kind": "confounded",
+      "n_networks": 350,
+      "n_sources": 5,
+      "history_length": 48,
+      "pair": {
+        "neural": {
+          "n": 3500,
+          "tp": 882,
+          "fp": 534,
+          "fn": 5,
+          "tn": 2079,
+          "precision": 0.62288,
+          "recall": 0.99436,
+          "f1": 0.76596,
+          "accuracy": 0.846
+        },
+        "agreement": {
+          "n": 3500,
+          "tp": 864,
+          "fp": 213,
+          "fn": 23,
+          "tn": 2400,
+          "precision": 0.80223,
+          "recall": 0.97407,
+          "f1": 0.87984,
+          "accuracy": 0.93257
+        },
+        "residual": {
+          "n": 3500,
+          "tp": 876,
+          "fp": 473,
+          "fn": 11,
+          "tn": 2140,
+          "precision": 0.64937,
+          "recall": 0.9876,
+          "f1": 0.78354,
+          "accuracy": 0.86171
+        }
+      },
+      "neural": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 887,
+          "fp": 799,
+          "fn": 0,
+          "tn": 1814,
+          "precision": 0.5261,
+          "recall": 1.0,
+          "f1": 0.68947,
+          "accuracy": 0.77171
+        },
+        "exact_groups": 169,
+        "decision": {
+          "n": 350,
+          "answered": 47,
+          "correct": 34,
+          "wrong": 13,
+          "abstained": 303,
+          "selective_accuracy": 0.7234,
+          "coverage": 0.13429,
+          "utility": 0.07229,
+          "brier": 0.229199,
+          "ece": 0.03307,
+          "threshold": 0.8,
+          "mean_p1": 0.4842
+        }
+      },
+      "agreement": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 887,
+          "fp": 318,
+          "fn": 0,
+          "tn": 2295,
+          "precision": 0.7361,
+          "recall": 1.0,
+          "f1": 0.84799,
+          "accuracy": 0.90914
+        },
+        "exact_groups": 252,
+        "decision": {
+          "n": 350,
+          "answered": 54,
+          "correct": 39,
+          "wrong": 15,
+          "abstained": 296,
+          "selective_accuracy": 0.72222,
+          "coverage": 0.15429,
+          "utility": 0.06743,
+          "brier": 0.229458,
+          "ece": 0.06019,
+          "threshold": 0.8,
+          "mean_p1": 0.4781
+        }
+      },
+      "residual": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 887,
+          "fp": 707,
+          "fn": 0,
+          "tn": 1906,
+          "precision": 0.55646,
+          "recall": 1.0,
+          "f1": 0.71503,
+          "accuracy": 0.798
+        },
+        "exact_groups": 184,
+        "decision": {
+          "n": 350,
+          "answered": 46,
+          "correct": 33,
+          "wrong": 13,
+          "abstained": 304,
+          "selective_accuracy": 0.71739,
+          "coverage": 0.13143,
+          "utility": 0.06971,
+          "brier": 0.230738,
+          "ece": 0.03851,
+          "threshold": 0.8,
+          "mean_p1": 0.4855
+        }
+      },
+      "oracle": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 887,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2613,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "exact_groups": 350,
+        "decision": {
+          "n": 350,
+          "answered": 80,
+          "correct": 57,
+          "wrong": 23,
+          "abstained": 270,
+          "selective_accuracy": 0.7125,
+          "coverage": 0.22857,
+          "utility": 0.04286,
+          "brier": 0.236014,
+          "ece": 0.05912,
+          "threshold": 0.8,
+          "mean_p1": 0.4763
+        }
+      },
+      "naive": {
+        "after_clustering": {
+          "n": 3500,
+          "tp": 0,
+          "fp": 0,
+          "fn": 887,
+          "tn": 2613,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.74657
+        },
+        "exact_groups": 31,
+        "decision": {
+          "n": 350,
+          "answered": 33,
+          "correct": 25,
+          "wrong": 8,
+          "abstained": 317,
+          "selective_accuracy": 0.75758,
+          "coverage": 0.09429,
+          "utility": 0.09343,
+          "brier": 0.253465,
+          "ece": 0.14865,
+          "threshold": 0.95,
+          "mean_p1": 0.4753
+        }
+      },
+      "frozen_e124_fingerprint": "a1c152232d4d9b2bd10986cb5907de28e2930ace2f42cb8066a4d1b0c89aee02"
+    },
+    "stress7": {
+      "kind": "stress7",
+      "n_networks": 350,
+      "n_sources": 7,
+      "history_length": 48,
+      "pair": {
+        "neural": {
+          "n": 7350,
+          "tp": 1458,
+          "fp": 55,
+          "fn": 56,
+          "tn": 5781,
+          "precision": 0.96365,
+          "recall": 0.96301,
+          "f1": 0.96333,
+          "accuracy": 0.9849
+        },
+        "agreement": {
+          "n": 7350,
+          "tp": 1439,
+          "fp": 148,
+          "fn": 75,
+          "tn": 5688,
+          "precision": 0.90674,
+          "recall": 0.95046,
+          "f1": 0.92809,
+          "accuracy": 0.96966
+        },
+        "residual": {
+          "n": 7350,
+          "tp": 1458,
+          "fp": 55,
+          "fn": 56,
+          "tn": 5781,
+          "precision": 0.96365,
+          "recall": 0.96301,
+          "f1": 0.96333,
+          "accuracy": 0.9849
+        }
+      },
+      "neural": {
+        "after_clustering": {
+          "n": 7350,
+          "tp": 1503,
+          "fp": 104,
+          "fn": 11,
+          "tn": 5732,
+          "precision": 0.93528,
+          "recall": 0.99273,
+          "f1": 0.96315,
+          "accuracy": 0.98435
+        },
+        "exact_groups": 311
+      },
+      "agreement": {
+        "after_clustering": {
+          "n": 7350,
+          "tp": 1504,
+          "fp": 270,
+          "fn": 10,
+          "tn": 5566,
+          "precision": 0.8478,
+          "recall": 0.99339,
+          "f1": 0.91484,
+          "accuracy": 0.9619
+        },
+        "exact_groups": 273
+      },
+      "residual": {
+        "after_clustering": {
+          "n": 7350,
+          "tp": 1503,
+          "fp": 113,
+          "fn": 11,
+          "tn": 5723,
+          "precision": 0.93007,
+          "recall": 0.99273,
+          "f1": 0.96038,
+          "accuracy": 0.98313
+        },
+        "exact_groups": 311
+      },
+      "oracle": {
+        "after_clustering": {
+          "n": 7350,
+          "tp": 1514,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5836,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "exact_groups": 350
+      },
+      "naive": {
+        "after_clustering": {
+          "n": 7350,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1514,
+          "tn": 5836,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "accuracy": 0.79401
+        },
+        "exact_groups": 12
+      }
+    }
+  }
+}

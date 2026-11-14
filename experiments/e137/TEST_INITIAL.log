@@ -1,0 +1,27 @@
+...F..F...                                                               [100%]
+=================================== FAILURES ===================================
+______________ test_extracted_patterns_are_observed_not_hardcoded ______________
+
+    def test_extracted_patterns_are_observed_not_hardcoded():
+     w=make_world(100003)
+     m=PatternMemory().fit(w['sentences'])
+>    assert ('has','hooves') in m.motifs
+E    AssertionError: assert ('has', 'hooves') in {('absorbs', 'water'), ('appears', 'in'), ('appears', 'in', 'a'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ...}
+E     +  where {('absorbs', 'water'), ('appears', 'in'), ('appears', 'in', 'a'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ...} = <e137.PatternMemory object at 0x7fe81c914e10>.motifs
+
+test_e137.py:26: AssertionError
+__________________ test_pruning_keeps_class_specific_evidence __________________
+
+    def test_pruning_keeps_class_specific_evidence():
+     w=make_world(100003);b,_=make_pruned_copy(PatternMemory().fit(w['sentences']))
+>    assert ('has','hooves') in b.motifs and ('has','wheels') in b.motifs
+E    AssertionError: assert (('has', 'hooves') in {('absorbs', 'water'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ('eats', 'grass'), ('found', 'on', 'a', 'farm'), ...})
+E     +  where {('absorbs', 'water'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ('eats', 'grass'), ('found', 'on', 'a', 'farm'), ...} = <e137.PatternMemory object at 0x7fe81c8b6c30>.motifs
+
+test_e137.py:42: AssertionError
+=========================== short test summary info ============================
+FAILED test_e137.py::test_extracted_patterns_are_observed_not_hardcoded - AssertionError: assert ('has', 'hooves') in {('absorbs', 'water'), ('appears', 'in'), ('appears', 'in', 'a'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ...}
+ +  where {('absorbs', 'water'), ('appears', 'in'), ('appears', 'in', 'a'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ...} = <e137.PatternMemory object at 0x7fe81c914e10>.motifs
+FAILED test_e137.py::test_pruning_keeps_class_specific_evidence - AssertionError: assert (('has', 'hooves') in {('absorbs', 'water'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ('eats', 'grass'), ('found', 'on', 'a', 'farm'), ...})
+ +  where {('absorbs', 'water'), ('appears', 'in', 'a', 'report'), ('carries', 'goods'), ('drinks', 'water'), ('eats', 'grass'), ('found', 'on', 'a', 'farm'), ...} = <e137.PatternMemory object at 0x7fe81c8b6c30>.motifs
+2 failed, 8 passed in 0.12s

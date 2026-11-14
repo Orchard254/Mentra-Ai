@@ -1,0 +1,36 @@
+The goat eats grass. A goat is a type of animal.
+The classification for a goat is animal. Today the goat eats grass.
+The goat drinks water. A goat is a type of animal.
+The classification for a goat is animal. Today the goat drinks water.
+The goat walks outside. A goat is a type of animal.
+The classification for a goat is animal. Today the goat walks outside.
+The goat rests near trees. A goat is a type of animal.
+The classification for a goat is animal. Today the goat rests near trees.
+The goat needs food. A goat is a type of animal.
+The classification for a goat is animal. Today the goat needs food.
+The goat sleeps quietly. A goat is a type of animal.
+The classification for a goat is animal. Today the goat sleeps quietly.
+The tractor uses fuel. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor uses fuel.
+The tractor moves on roads. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor moves on roads.
+The tractor parks outside. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor parks outside.
+The tractor needs repairs. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor needs repairs.
+The tractor runs on wheels. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor runs on wheels.
+The tractor stops quietly. A tractor is a type of vehicle.
+The classification for a tractor is vehicle. Today the tractor stops quietly.
+The cactus needs sunlight. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus needs sunlight.
+The cactus grows in soil. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus grows in soil.
+The cactus absorbs water. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus absorbs water.
+The cactus rests outside. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus rests outside.
+The cactus bends in wind. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus bends in wind.
+The cactus needs space. A cactus is a type of plant.
+The classification for a cactus is plant. Today the cactus needs space.

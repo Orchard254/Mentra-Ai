@@ -1,0 +1,1320 @@
+{
+  "seed": 1303,
+  "frozen_parent_fingerprints": [
+    "5c23a6f8a28aa16bce0fe381a6244bb5d07955cfa3d03dfd1744108f5baf1087",
+    "b54f685dcf3548edde290a8730bb9355fa06b99604398a4d19a0ad6ae2d1c838",
+    "0647330788049246f65d669d47e5724ca3f2232f02b26cc8ee079fd89efae06b",
+    "ac1110a17a798d478d4c7f462af4b6c3602a5eee1a817b296da852ada417f3c7"
+  ],
+  "modes": {
+    "instant": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 264,
+          "fp": 12,
+          "fn": 0,
+          "tn": 2224,
+          "exact_directed_network": 114,
+          "correct_lag_given_detected_true_edge": 264,
+          "detected_true_edges_for_lag": 264,
+          "true_edges": 264,
+          "pred_edges": 276
+        },
+        "randomized_binomial": {
+          "tp": 264,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2236,
+          "exact_directed_network": 125,
+          "correct_lag_given_detected_true_edge": 264,
+          "detected_true_edges_for_lag": 264,
+          "true_edges": 264,
+          "pred_edges": 264
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 264,
+          "tn": 2236,
+          "exact_directed_network": 2,
+          "true_edges": 264,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 264,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2236,
+          "exact_directed_network": 125,
+          "true_edges": 264,
+          "pred_edges": 264
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 4,
+          "true_edges": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              4,
+              2
+            ],
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 7,
+          "true_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              2,
+              3,
+              2
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 9,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              2,
+              0,
+              2
+            ]
+          ],
+          "classical_edges": []
+        },
+        {
+          "case": 20,
+          "true_edges": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "delayed": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 273,
+          "fp": 11,
+          "fn": 1,
+          "tn": 2215,
+          "exact_directed_network": 114,
+          "correct_lag_given_detected_true_edge": 273,
+          "detected_true_edges_for_lag": 273,
+          "true_edges": 274,
+          "pred_edges": 284
+        },
+        "randomized_binomial": {
+          "tp": 248,
+          "fp": 4,
+          "fn": 26,
+          "tn": 2222,
+          "exact_directed_network": 100,
+          "correct_lag_given_detected_true_edge": 248,
+          "detected_true_edges_for_lag": 248,
+          "true_edges": 274,
+          "pred_edges": 252
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 274,
+          "tn": 2226,
+          "exact_directed_network": 0,
+          "true_edges": 274,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 274,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2226,
+          "exact_directed_network": 125,
+          "true_edges": 274,
+          "pred_edges": 274
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 1,
+          "true_edges": [
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              4,
+              1,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              3,
+              2,
+              1
+            ],
+            [
+              4,
+              1,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              3,
+              2
+            ],
+            [
+              4,
+              1,
+              1
+            ]
+          ]
+        },
+        {
+          "case": 2,
+          "true_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ],
+            [
+              4,
+              2,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "case": 12,
+          "true_edges": [
+            [
+              1,
+              0,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              0,
+              1
+            ]
+          ]
+        },
+        {
+          "case": 15,
+          "true_edges": [
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              0,
+              4,
+              0
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              2,
+              2
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              3,
+              2
+            ],
+            [
+              4,
+              2,
+              2
+            ]
+          ]
+        }
+      ]
+    },
+    "drift": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 263,
+          "fp": 10,
+          "fn": 1,
+          "tn": 2226,
+          "exact_directed_network": 114,
+          "correct_lag_given_detected_true_edge": 263,
+          "detected_true_edges_for_lag": 263,
+          "true_edges": 264,
+          "pred_edges": 273
+        },
+        "randomized_binomial": {
+          "tp": 230,
+          "fp": 1,
+          "fn": 34,
+          "tn": 2235,
+          "exact_directed_network": 93,
+          "correct_lag_given_detected_true_edge": 230,
+          "detected_true_edges_for_lag": 230,
+          "true_edges": 264,
+          "pred_edges": 231
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 264,
+          "tn": 2236,
+          "exact_directed_network": 3,
+          "true_edges": 264,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 264,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2236,
+          "exact_directed_network": 125,
+          "true_edges": 264,
+          "pred_edges": 264
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 21,
+          "true_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              4,
+              1
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 24,
+          "true_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              4,
+              3,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ],
+            [
+              4,
+              3,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              4,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 29,
+          "true_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 36,
+          "true_edges": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              1,
+              0
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              2,
+              2
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "shared_shock": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 276,
+          "fp": 12,
+          "fn": 9,
+          "tn": 2203,
+          "exact_directed_network": 108,
+          "correct_lag_given_detected_true_edge": 276,
+          "detected_true_edges_for_lag": 276,
+          "true_edges": 285,
+          "pred_edges": 288
+        },
+        "randomized_binomial": {
+          "tp": 241,
+          "fp": 2,
+          "fn": 44,
+          "tn": 2213,
+          "exact_directed_network": 83,
+          "correct_lag_given_detected_true_edge": 241,
+          "detected_true_edges_for_lag": 241,
+          "true_edges": 285,
+          "pred_edges": 243
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 285,
+          "tn": 2215,
+          "exact_directed_network": 0,
+          "true_edges": 285,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 285,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2215,
+          "exact_directed_network": 125,
+          "true_edges": 285,
+          "pred_edges": 285
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 0,
+          "true_edges": [
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              4,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              3,
+              4,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              3,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "case": 4,
+          "true_edges": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              2
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              2,
+              4,
+              2
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              3,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 10,
+          "true_edges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              2,
+              4,
+              0
+            ],
+            [
+              4,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              2
+            ]
+          ],
+          "classical_edges": [
+            [
+              1,
+              3,
+              1
+            ],
+            [
+              2,
+              4,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 12,
+          "true_edges": [
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "pred_edges": [
+            [
+              3,
+              4,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              3,
+              4,
+              0
+            ]
+          ]
+        }
+      ]
+    },
+    "combined": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 228,
+          "fp": 11,
+          "fn": 41,
+          "tn": 2220,
+          "exact_directed_network": 82,
+          "correct_lag_given_detected_true_edge": 228,
+          "detected_true_edges_for_lag": 228,
+          "true_edges": 269,
+          "pred_edges": 239
+        },
+        "randomized_binomial": {
+          "tp": 163,
+          "fp": 7,
+          "fn": 106,
+          "tn": 2224,
+          "exact_directed_network": 44,
+          "correct_lag_given_detected_true_edge": 163,
+          "detected_true_edges_for_lag": 163,
+          "true_edges": 269,
+          "pred_edges": 170
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 269,
+          "tn": 2231,
+          "exact_directed_network": 1,
+          "true_edges": 269,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 269,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2231,
+          "exact_directed_network": 125,
+          "true_edges": 269,
+          "pred_edges": 269
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 7,
+          "true_edges": [
+            [
+              3,
+              4,
+              1
+            ]
+          ],
+          "pred_edges": [],
+          "classical_edges": []
+        },
+        {
+          "case": 11,
+          "true_edges": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              2
+            ]
+          ],
+          "pred_edges": [
+            [
+              4,
+              3,
+              2
+            ]
+          ],
+          "classical_edges": [
+            [
+              2,
+              1,
+              1
+            ],
+            [
+              4,
+              3,
+              2
+            ]
+          ]
+        },
+        {
+          "case": 12,
+          "true_edges": [
+            [
+              2,
+              4,
+              2
+            ],
+            [
+              3,
+              1,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              2,
+              4,
+              2
+            ]
+          ],
+          "classical_edges": []
+        },
+        {
+          "case": 16,
+          "true_edges": [
+            [
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              4,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "pred_edges": [
+            [
+              0,
+              4,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              4,
+              1
+            ],
+            [
+              1,
+              2,
+              1
+            ]
+          ]
+        }
+      ]
+    },
+    "no_copy": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 0,
+          "fp": 10,
+          "fn": 0,
+          "tn": 2490,
+          "exact_directed_network": 118,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "true_edges": 0,
+          "pred_edges": 10
+        },
+        "randomized_binomial": {
+          "tp": 0,
+          "fp": 5,
+          "fn": 0,
+          "tn": 2495,
+          "exact_directed_network": 121,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "true_edges": 0,
+          "pred_edges": 5
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2500,
+          "exact_directed_network": 125,
+          "true_edges": 0,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2500,
+          "exact_directed_network": 125,
+          "true_edges": 0,
+          "pred_edges": 0
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 23,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              3,
+              1,
+              0
+            ],
+            [
+              3,
+              2,
+              0
+            ]
+          ],
+          "classical_edges": []
+        },
+        {
+          "case": 57,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 63,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              0,
+              4,
+              0
+            ]
+          ],
+          "classical_edges": []
+        },
+        {
+          "case": 64,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              3,
+              1,
+              0
+            ]
+          ],
+          "classical_edges": []
+        }
+      ]
+    },
+    "leak": {
+      "n": 125,
+      "stats": {
+        "neural": {
+          "tp": 0,
+          "fp": 16,
+          "fn": 0,
+          "tn": 2484,
+          "exact_directed_network": 111,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "true_edges": 0,
+          "pred_edges": 16
+        },
+        "randomized_binomial": {
+          "tp": 0,
+          "fp": 10,
+          "fn": 0,
+          "tn": 2490,
+          "exact_directed_network": 115,
+          "correct_lag_given_detected_true_edge": 0,
+          "detected_true_edges_for_lag": 0,
+          "true_edges": 0,
+          "pred_edges": 10
+        },
+        "no_edges": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2500,
+          "exact_directed_network": 125,
+          "true_edges": 0,
+          "pred_edges": 0
+        },
+        "gold": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2500,
+          "exact_directed_network": 125,
+          "true_edges": 0,
+          "pred_edges": 0
+        }
+      },
+      "sample_failures": [
+        {
+          "case": 0,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              2,
+              4,
+              1
+            ]
+          ],
+          "classical_edges": [
+            [
+              2,
+              4,
+              1
+            ]
+          ]
+        },
+        {
+          "case": 5,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              4,
+              1,
+              0
+            ],
+            [
+              4,
+              2,
+              0
+            ]
+          ],
+          "classical_edges": []
+        },
+        {
+          "case": 6,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              0,
+              2,
+              0
+            ],
+            [
+              0,
+              3,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        },
+        {
+          "case": 10,
+          "true_edges": [],
+          "pred_edges": [
+            [
+              0,
+              2,
+              0
+            ]
+          ],
+          "classical_edges": [
+            [
+              0,
+              2,
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  }
+}

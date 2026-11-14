@@ -1,0 +1,5914 @@
+{
+  "description": "Frozen E132/E133 next-token masked-slot probe. The models cannot respond to open-ended list instructions; no new training, no candidate filtering.",
+  "prompts": [
+    "the [MASK] is a type of animal",
+    "the classification for the [MASK] is animal",
+    "the category of the [MASK] is animal",
+    "the [MASK] is a type of vehicle",
+    "the [MASK] is a type of plant"
+  ],
+  "explicitly_category_taught_animals": [
+    "cow",
+    "horse",
+    "sheep"
+  ],
+  "vocabulary_size": 63,
+  "predictions": [
+    {
+      "seed": 1301,
+      "arm": "PARENT",
+      "checkpoint_sha256": "9a2553326bb363e5fe559b8370ce95b6859a5cfaf18bb5e3b598bb625fdb207c",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.18141
+            },
+            {
+              "word": "rose",
+              "probability": 0.13867
+            },
+            {
+              "word": "bus",
+              "probability": 0.11862
+            },
+            {
+              "word": "truck",
+              "probability": 0.10784
+            },
+            {
+              "word": "lily",
+              "probability": 0.09576
+            },
+            {
+              "word": "fern",
+              "probability": 0.09279
+            },
+            {
+              "word": "horse",
+              "probability": 0.06945
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05779
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04478
+            },
+            {
+              "word": "cow",
+              "probability": 0.03822
+            },
+            {
+              "word": "cactus",
+              "probability": 0.0297
+            },
+            {
+              "word": "goat",
+              "probability": 0.01034
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4026
+            ],
+            [
+              "of",
+              0.384
+            ],
+            [
+              "is",
+              0.109
+            ],
+            [
+              "type",
+              0.0597
+            ],
+            [
+              "a",
+              0.0408
+            ],
+            [
+              "animal",
+              0.0039
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.03822
+            ],
+            [
+              "goat",
+              0.01034
+            ],
+            [
+              "horse",
+              0.06945
+            ],
+            [
+              "sheep",
+              0.05779
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "horse",
+              "probability": 0.18916
+            },
+            {
+              "word": "car",
+              "probability": 0.14544
+            },
+            {
+              "word": "sheep",
+              "probability": 0.13976
+            },
+            {
+              "word": "bus",
+              "probability": 0.12645
+            },
+            {
+              "word": "cow",
+              "probability": 0.10588
+            },
+            {
+              "word": "truck",
+              "probability": 0.10281
+            },
+            {
+              "word": "rose",
+              "probability": 0.05335
+            },
+            {
+              "word": "lily",
+              "probability": 0.04162
+            },
+            {
+              "word": "fern",
+              "probability": 0.03404
+            },
+            {
+              "word": "tractor",
+              "probability": 0.01618
+            },
+            {
+              "word": "goat",
+              "probability": 0.01388
+            },
+            {
+              "word": "cactus",
+              "probability": 0.00816
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.4922
+            ],
+            [
+              "animal",
+              0.3221
+            ],
+            [
+              "the",
+              0.1178
+            ],
+            [
+              "the",
+              0.0494
+            ],
+            [
+              "classification",
+              0.0183
+            ],
+            [
+              "for",
+              0.0002
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.10588
+            ],
+            [
+              "goat",
+              0.01388
+            ],
+            [
+              "horse",
+              0.18916
+            ],
+            [
+              "sheep",
+              0.13976
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "horse",
+              "probability": 0.18926
+            },
+            {
+              "word": "car",
+              "probability": 0.14784
+            },
+            {
+              "word": "sheep",
+              "probability": 0.13849
+            },
+            {
+              "word": "bus",
+              "probability": 0.12678
+            },
+            {
+              "word": "cow",
+              "probability": 0.10405
+            },
+            {
+              "word": "truck",
+              "probability": 0.10239
+            },
+            {
+              "word": "rose",
+              "probability": 0.05401
+            },
+            {
+              "word": "lily",
+              "probability": 0.04135
+            },
+            {
+              "word": "fern",
+              "probability": 0.03478
+            },
+            {
+              "word": "tractor",
+              "probability": 0.01586
+            },
+            {
+              "word": "goat",
+              "probability": 0.01367
+            },
+            {
+              "word": "cactus",
+              "probability": 0.00827
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.4879
+            ],
+            [
+              "animal",
+              0.3193
+            ],
+            [
+              "the",
+              0.1167
+            ],
+            [
+              "the",
+              0.049
+            ],
+            [
+              "category",
+              0.0237
+            ],
+            [
+              "of",
+              0.0035
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.10405
+            ],
+            [
+              "goat",
+              0.01367
+            ],
+            [
+              "horse",
+              0.18926
+            ],
+            [
+              "sheep",
+              0.13849
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.18091
+            },
+            {
+              "word": "rose",
+              "probability": 0.13981
+            },
+            {
+              "word": "bus",
+              "probability": 0.11824
+            },
+            {
+              "word": "truck",
+              "probability": 0.10691
+            },
+            {
+              "word": "lily",
+              "probability": 0.09673
+            },
+            {
+              "word": "fern",
+              "probability": 0.09376
+            },
+            {
+              "word": "horse",
+              "probability": 0.06859
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05728
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04474
+            },
+            {
+              "word": "cow",
+              "probability": 0.03786
+            },
+            {
+              "word": "cactus",
+              "probability": 0.03007
+            },
+            {
+              "word": "goat",
+              "probability": 0.01034
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.3985
+            ],
+            [
+              "of",
+              0.38
+            ],
+            [
+              "is",
+              0.1079
+            ],
+            [
+              "type",
+              0.0591
+            ],
+            [
+              "a",
+              0.0404
+            ],
+            [
+              "vehicle",
+              0.0142
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.03786
+            ],
+            [
+              "goat",
+              0.01034
+            ],
+            [
+              "horse",
+              0.06859
+            ],
+            [
+              "sheep",
+              0.05728
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.18109
+            },
+            {
+              "word": "rose",
+              "probability": 0.13892
+            },
+            {
+              "word": "bus",
+              "probability": 0.11877
+            },
+            {
+              "word": "truck",
+              "probability": 0.10763
+            },
+            {
+              "word": "lily",
+              "probability": 0.09612
+            },
+            {
+              "word": "fern",
+              "probability": 0.09309
+            },
+            {
+              "word": "horse",
+              "probability": 0.06891
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05762
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04476
+            },
+            {
+              "word": "cow",
+              "probability": 0.03805
+            },
+            {
+              "word": "cactus",
+              "probability": 0.02987
+            },
+            {
+              "word": "goat",
+              "probability": 0.01036
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4002
+            ],
+            [
+              "of",
+              0.3816
+            ],
+            [
+              "is",
+              0.1084
+            ],
+            [
+              "type",
+              0.0593
+            ],
+            [
+              "a",
+              0.0406
+            ],
+            [
+              "plant",
+              0.0099
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.03805
+            ],
+            [
+              "goat",
+              0.01036
+            ],
+            [
+              "horse",
+              0.06891
+            ],
+            [
+              "sheep",
+              0.05762
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1301,
+      "arm": "A",
+      "checkpoint_sha256": "1e973aab913d0bdb2589a71acb405fc8c8eb3c9ad43e57c0e38d9ce53d8a0994",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.15346
+            },
+            {
+              "word": "rose",
+              "probability": 0.13073
+            },
+            {
+              "word": "bus",
+              "probability": 0.12997
+            },
+            {
+              "word": "truck",
+              "probability": 0.1189
+            },
+            {
+              "word": "lily",
+              "probability": 0.1183
+            },
+            {
+              "word": "fern",
+              "probability": 0.08208
+            },
+            {
+              "word": "tractor",
+              "probability": 0.0798
+            },
+            {
+              "word": "cactus",
+              "probability": 0.04133
+            },
+            {
+              "word": "horse",
+              "probability": 0.03648
+            },
+            {
+              "word": "sheep",
+              "probability": 0.02533
+            },
+            {
+              "word": "quietly",
+              "probability": 0.01802
+            },
+            {
+              "word": "cow",
+              "probability": 0.01567
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.5066
+            ],
+            [
+              "of",
+              0.3078
+            ],
+            [
+              "type",
+              0.074
+            ],
+            [
+              "is",
+              0.0638
+            ],
+            [
+              "a",
+              0.0421
+            ],
+            [
+              "animal",
+              0.0057
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01567
+            ],
+            [
+              "goat",
+              0.00807
+            ],
+            [
+              "horse",
+              0.03648
+            ],
+            [
+              "sheep",
+              0.02533
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "vehicle",
+              "probability": 0.89901
+            },
+            {
+              "word": "animal",
+              "probability": 0.03869
+            },
+            {
+              "word": "sheep",
+              "probability": 0.00918
+            },
+            {
+              "word": "of",
+              "probability": 0.00705
+            },
+            {
+              "word": "horse",
+              "probability": 0.00541
+            },
+            {
+              "word": "lily",
+              "probability": 0.00423
+            },
+            {
+              "word": "the",
+              "probability": 0.00389
+            },
+            {
+              "word": "rose",
+              "probability": 0.00369
+            },
+            {
+              "word": "cow",
+              "probability": 0.00357
+            },
+            {
+              "word": "plant",
+              "probability": 0.00356
+            },
+            {
+              "word": "category",
+              "probability": 0.00324
+            },
+            {
+              "word": "fern",
+              "probability": 0.00276
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5992
+            ],
+            [
+              "animal",
+              0.2729
+            ],
+            [
+              "the",
+              0.0973
+            ],
+            [
+              "the",
+              0.0228
+            ],
+            [
+              "classification",
+              0.0076
+            ],
+            [
+              "for",
+              0.0001
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00357
+            ],
+            [
+              "goat",
+              0.0017
+            ],
+            [
+              "horse",
+              0.00541            ],
+            [
+              "sheep",
+              0.00918
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "vehicle",
+              "probability": 0.90379
+            },
+            {
+              "word": "animal",
+              "probability": 0.03797
+            },
+            {
+              "word": "sheep",
+              "probability": 0.00825
+            },
+            {
+              "word": "of",
+              "probability": 0.00717
+            },
+            {
+              "word": "horse",
+              "probability": 0.00493
+            },
+            {
+              "word": "lily",
+              "probability": 0.00386
+            },
+            {
+              "word": "the",
+              "probability": 0.00372
+            },
+            {
+              "word": "plant",
+              "probability": 0.00359
+            },
+            {
+              "word": "rose",
+              "probability": 0.00338
+            },
+            {
+              "word": "cow",
+              "probability": 0.00328
+            },
+            {
+              "word": "category",
+              "probability": 0.00298
+            },
+            {
+              "word": "fern",
+              "probability": 0.00253
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5928
+            ],
+            [
+              "animal",
+              0.27
+            ],
+            [
+              "the",
+              0.0962
+            ],
+            [
+              "the",
+              0.0226
+            ],
+            [
+              "category",
+              0.0148
+            ],
+            [
+              "of",
+              0.0037
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00328
+            ],
+            [
+              "goat",
+              0.00156
+            ],
+            [
+              "horse",
+              0.00493
+            ],
+            [
+              "sheep",
+              0.00825
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.15126
+            },
+            {
+              "word": "rose",
+              "probability": 0.13243
+            },
+            {
+              "word": "bus",
+              "probability": 0.12913
+            },
+            {
+              "word": "lily",
+              "probability": 0.12031
+            },
+            {
+              "word": "truck",
+              "probability": 0.11755
+            },
+            {
+              "word": "fern",
+              "probability": 0.08328
+            },
+            {
+              "word": "tractor",
+              "probability": 0.07882
+            },
+            {
+              "word": "cactus",
+              "probability": 0.04203
+            },
+            {
+              "word": "horse",
+              "probability": 0.03623
+            },
+            {
+              "word": "sheep",
+              "probability": 0.02531
+            },
+            {
+              "word": "quietly",
+              "probability": 0.01787
+            },
+            {
+              "word": "cow",
+              "probability": 0.01563
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.5017
+            ],
+            [
+              "of",
+              0.3048
+            ],
+            [
+              "type",
+              0.0733
+            ],
+            [
+              "is",
+              0.0632
+            ],
+            [
+              "a",
+              0.0417
+            ],
+            [
+              "vehicle",
+              0.0154
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01563
+            ],
+            [
+              "goat",
+              0.00813
+            ],
+            [
+              "horse",
+              0.03623
+            ],
+            [
+              "sheep",
+              0.02531
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "car",
+              "probability": 0.15008
+            },
+            {
+              "word": "rose",
+              "probability": 0.13256
+            },
+            {
+              "word": "bus",
+              "probability": 0.12934
+            },
+            {
+              "word": "lily",
+              "probability": 0.12048
+            },
+            {
+              "word": "truck",
+              "probability": 0.11793
+            },
+            {
+              "word": "fern",
+              "probability": 0.08328
+            },
+            {
+              "word": "tractor",
+              "probability": 0.07828
+            },
+            {
+              "word": "cactus",
+              "probability": 0.04205
+            },
+            {
+              "word": "horse",
+              "probability": 0.03645
+            },
+            {
+              "word": "sheep",
+              "probability": 0.0256
+            },
+            {
+              "word": "quietly",
+              "probability": 0.01751
+            },
+            {
+              "word": "cow",
+              "probability": 0.01575
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.5013
+            ],
+            [
+              "of",
+              0.3046
+            ],
+            [
+              "type",
+              0.0732
+            ],
+            [
+              "is",
+              0.0631
+            ],
+            [
+              "a",
+              0.0416
+            ],
+            [
+              "plant",
+              0.0162
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01575
+            ],
+            [
+              "goat",
+              0.00821
+            ],
+            [
+              "horse",
+              0.03645
+            ],
+            [
+              "sheep",
+              0.0256
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1301,
+      "arm": "B",
+      "checkpoint_sha256": "7f1b3ded764df2669a82bebac7430fdd0d8a2b94c9b3307025d1ae35d7259f2e",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.16696
+            },
+            {
+              "word": "animal",
+              "probability": 0.13169
+            },
+            {
+              "word": "sheep",
+              "probability": 0.09597
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.0838
+            },
+            {
+              "word": "horse",
+              "probability": 0.069
+            },
+            {
+              "word": "plant",
+              "probability": 0.06438
+            },
+            {
+              "word": "lily",
+              "probability": 0.05532
+            },
+            {
+              "word": "fern",
+              "probability": 0.05257
+            },
+            {
+              "word": "rose",
+              "probability": 0.05076
+            },
+            {
+              "word": "bus",
+              "probability": 0.04131
+            },
+            {
+              "word": "cow",
+              "probability": 0.04112
+            },
+            {
+              "word": "car",
+              "probability": 0.03958
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4372
+            ],
+            [
+              "is",
+              0.248
+            ],
+            [
+              "the",
+              0.2302
+            ],
+            [
+              "type",
+              0.059
+            ],
+            [
+              "a",
+              0.0198
+            ],
+            [
+              "animal",
+              0.0059
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04112
+            ],
+            [
+              "goat",
+              0.01305
+            ],
+            [
+              "horse",
+              0.069
+            ],
+            [
+              "sheep",
+              0.09597
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.36736
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.181
+            },
+            {
+              "word": "plant",
+              "probability": 0.16346
+            },
+            {
+              "word": "water",
+              "probability": 0.08141
+            },
+            {
+              "word": "type",
+              "probability": 0.0412
+            },
+            {
+              "word": "bus",
+              "probability": 0.03541
+            },
+            {
+              "word": "quietly",
+              "probability": 0.02843
+            },
+            {
+              "word": "car",
+              "probability": 0.01548
+            },
+            {
+              "word": "truck",
+              "probability": 0.01409
+            },
+            {
+              "word": "outside",
+              "probability": 0.00762
+            },
+            {
+              "word": "sheep",
+              "probability": 0.00661
+            },
+            {
+              "word": "fern",
+              "probability": 0.00605
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3979
+            ],
+            [
+              "animal",
+              0.3291
+            ],
+            [
+              "the",
+              0.2324
+            ],
+            [
+              "the",
+              0.028
+            ],
+            [
+              "classification",
+              0.0125
+            ],
+            [
+              "for",
+              0.0001
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00351
+            ],
+            [
+              "goat",
+              0.00114
+            ],
+            [
+              "horse",
+              0.00362
+            ],
+            [
+              "sheep",
+              0.00661
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.37456
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.20193
+            },
+            {
+              "word": "plant",
+              "probability": 0.16934
+            },
+            {
+              "word": "water",
+              "probability": 0.08297
+            },
+            {
+              "word": "type",
+              "probability": 0.03801
+            },
+            {
+              "word": "quietly",
+              "probability": 0.0288
+            },
+            {
+              "word": "bus",
+              "probability": 0.02476
+            },
+            {
+              "word": "car",
+              "probability": 0.0105
+            },
+            {
+              "word": "truck",
+              "probability": 0.01001
+            },
+            {
+              "word": "outside",
+              "probability": 0.00586
+            },
+            {
+              "word": "sheep",
+              "probability": 0.00456
+            },
+            {
+              "word": "grass",
+              "probability": 0.00435
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3762
+            ],
+            [
+              "animal",
+              0.3112
+            ],
+            [
+              "the",
+              0.2197
+            ],
+            [
+              "category",
+              0.0613
+            ],
+            [
+              "the",
+              0.0264
+            ],
+            [
+              "of",
+              0.0052
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00245
+            ],
+            [
+              "goat",
+              0.0008
+            ],
+            [
+              "horse",
+              0.00254
+            ],
+            [
+              "sheep",
+              0.00456
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.16766
+            },
+            {
+              "word": "animal",
+              "probability": 0.12832
+            },
+            {
+              "word": "sheep",
+              "probability": 0.09571
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.08203
+            },
+            {
+              "word": "horse",
+              "probability": 0.06963
+            },
+            {
+              "word": "plant",
+              "probability": 0.06362
+            },
+            {
+              "word": "lily",
+              "probability": 0.0563
+            },
+            {
+              "word": "fern",
+              "probability": 0.05426
+            },
+            {
+              "word": "rose",
+              "probability": 0.05214
+            },
+            {
+              "word": "bus",
+              "probability": 0.0413
+            },
+            {
+              "word": "cow",
+              "probability": 0.04114
+            },
+            {
+              "word": "car",
+              "probability": 0.04009
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4312
+            ],
+            [
+              "is",
+              0.2446
+            ],
+            [
+              "the",
+              0.2271
+            ],
+            [
+              "type",
+              0.0582
+            ],
+            [
+              "a",
+              0.0195
+            ],
+            [
+              "vehicle",
+              0.0194
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04114
+            ],
+            [
+              "goat",
+              0.01321
+            ],
+            [
+              "horse",
+              0.06963
+            ],
+            [
+              "sheep",
+              0.09571
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.16773
+            },            {
+              "word": "animal",
+              "probability": 0.13218
+            },
+            {
+              "word": "sheep",
+              "probability": 0.0955
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.08405
+            },
+            {
+              "word": "horse",
+              "probability": 0.06838
+            },
+            {
+              "word": "plant",
+              "probability": 0.06481
+            },
+            {
+              "word": "lily",
+              "probability": 0.05509
+            },
+            {
+              "word": "fern",
+              "probability": 0.05281
+            },
+            {
+              "word": "rose",
+              "probability": 0.05081
+            },
+            {
+              "word": "bus",
+              "probability": 0.04108
+            },
+            {
+              "word": "cow",
+              "probability": 0.04086
+            },
+            {
+              "word": "car",
+              "probability": 0.0395
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4334
+            ],
+            [
+              "is",
+              0.2459
+            ],
+            [
+              "the",
+              0.2282
+            ],
+            [
+              "type",
+              0.0585
+            ],
+            [
+              "a",
+              0.0196
+            ],
+            [
+              "plant",
+              0.0145
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04086
+            ],
+            [
+              "goat",
+              0.01305
+            ],
+            [
+              "horse",
+              0.06838
+            ],
+            [
+              "sheep",
+              0.0955
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1301,
+      "arm": "C",
+      "checkpoint_sha256": "c6af476488c64dd3fbe08ea54c3b46c6cb2d163bb0879da988292768da5f752a",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.13464
+            },
+            {
+              "word": "sheep",
+              "probability": 0.10842
+            },
+            {
+              "word": "animal",
+              "probability": 0.09603
+            },
+            {
+              "word": "horse",
+              "probability": 0.08647
+            },
+            {
+              "word": "lily",
+              "probability": 0.06434
+            },
+            {
+              "word": "fern",
+              "probability": 0.06303
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.06231
+            },
+            {
+              "word": "rose",
+              "probability": 0.06013
+            },
+            {
+              "word": "car",
+              "probability": 0.05238
+            },
+            {
+              "word": "bus",
+              "probability": 0.0504
+            },
+            {
+              "word": "plant",
+              "probability": 0.04789
+            },
+            {
+              "word": "cow",
+              "probability": 0.04726
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4387
+            ],
+            [
+              "is",
+              0.2433
+            ],
+            [
+              "the",
+              0.2337
+            ],
+            [
+              "type",
+              0.0595
+            ],
+            [
+              "a",
+              0.0186
+            ],
+            [
+              "animal",
+              0.0062
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04726
+            ],
+            [
+              "goat",
+              0.0156
+            ],
+            [
+              "horse",
+              0.08647
+            ],
+            [
+              "sheep",
+              0.10842
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.30038
+            },
+            {
+              "word": "water",
+              "probability": 0.15373
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.12372
+            },
+            {
+              "word": "plant",
+              "probability": 0.10736
+            },
+            {
+              "word": "type",
+              "probability": 0.08138
+            },
+            {
+              "word": "quietly",
+              "probability": 0.05448
+            },
+            {
+              "word": "bus",
+              "probability": 0.05064
+            },
+            {
+              "word": "car",
+              "probability": 0.0222
+            },
+            {
+              "word": "truck",
+              "probability": 0.02123
+            },
+            {
+              "word": "tractor",
+              "probability": 0.00894
+            },
+            {
+              "word": "outside",
+              "probability": 0.00754
+            },
+            {
+              "word": "sheep",
+              "probability": 0.00712
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3904
+            ],
+            [
+              "animal",
+              0.3172
+            ],
+            [
+              "the",
+              0.2496
+            ],
+            [
+              "the",
+              0.03
+            ],
+            [
+              "classification",
+              0.0127
+            ],
+            [
+              "for",
+              0.0001
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00405
+            ],
+            [
+              "goat",
+              0.00137
+            ],
+            [
+              "horse",
+              0.00409
+            ],
+            [
+              "sheep",
+              0.00712
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.31908
+            },
+            {
+              "word": "water",
+              "probability": 0.16027
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.14351
+            },
+            {
+              "word": "plant",
+              "probability": 0.11405
+            },
+            {
+              "word": "type",
+              "probability": 0.07587
+            },
+            {
+              "word": "quietly",
+              "probability": 0.05526
+            },
+            {
+              "word": "bus",
+              "probability": 0.03443
+            },
+            {
+              "word": "truck",
+              "probability": 0.01444
+            },
+            {
+              "word": "car",
+              "probability": 0.01436
+            },
+            {
+              "word": "grass",
+              "probability": 0.00586
+            },
+            {
+              "word": "tractor",
+              "probability": 0.00575
+            },
+            {
+              "word": "outside",
+              "probability": 0.00568
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3678
+            ],
+            [
+              "animal",
+              0.2989
+            ],
+            [
+              "the",
+              0.2351
+            ],
+            [
+              "category",
+              0.0652
+            ],
+            [
+              "the",
+              0.0283
+            ],
+            [
+              "of",
+              0.0048
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00274
+            ],
+            [
+              "goat",
+              0.00093
+            ],
+            [
+              "horse",
+              0.00276
+            ],
+            [
+              "sheep",
+              0.00475
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.13499
+            },
+            {
+              "word": "sheep",
+              "probability": 0.10824
+            },
+            {
+              "word": "animal",
+              "probability": 0.09276
+            },
+            {
+              "word": "horse",
+              "probability": 0.0874
+            },
+            {
+              "word": "lily",
+              "probability": 0.06535
+            },
+            {
+              "word": "fern",
+              "probability": 0.06488
+            },
+            {
+              "word": "rose",
+              "probability": 0.06162
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.06047
+            },
+            {
+              "word": "car",
+              "probability": 0.05297
+            },
+            {
+              "word": "bus",
+              "probability": 0.05025
+            },
+            {
+              "word": "cow",
+              "probability": 0.04728
+            },
+            {
+              "word": "plant",
+              "probability": 0.04695
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4327
+            ],
+            [
+              "is",
+              0.24
+            ],
+            [
+              "the",
+              0.2305
+            ],
+            [
+              "type",
+              0.0587
+            ],
+            [
+              "vehicle",
+              0.0197
+            ],
+            [
+              "a",
+              0.0183
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04728
+            ],
+            [
+              "goat",
+              0.01583
+            ],
+            [
+              "horse",
+              0.0874
+            ],
+            [
+              "sheep",
+              0.10824
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.13543
+            },
+            {
+              "word": "sheep",
+              "probability": 0.10824
+            },
+            {
+              "word": "animal",
+              "probability": 0.09618
+            },
+            {
+              "word": "horse",
+              "probability": 0.08595
+            },
+            {
+              "word": "lily",
+              "probability": 0.06415
+            },
+            {
+              "word": "fern",
+              "probability": 0.06335
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.06228
+            },
+            {
+              "word": "rose",
+              "probability": 0.06023
+            },
+            {
+              "word": "car",
+              "probability": 0.05236
+            },
+            {
+              "word": "bus",
+              "probability": 0.0502
+            },
+            {
+              "word": "plant",
+              "probability": 0.04809
+            },
+            {
+              "word": "cow",
+              "probability": 0.04708
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.4349
+            ],
+            [
+              "is",
+              0.2412
+            ],
+            [
+              "the",
+              0.2317
+            ],
+            [
+              "type",
+              0.059
+            ],
+            [
+              "a",
+              0.0184
+            ],
+            [
+              "plant",
+              0.0149
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04708
+            ],
+            [
+              "goat",
+              0.01566
+            ],
+            [
+              "horse",
+              0.08595
+            ],
+            [
+              "sheep",
+              0.10824
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1302,
+      "arm": "PARENT",
+      "checkpoint_sha256": "d2ba0f3e9e61db1619d3d40eefb8cba2129a5a5c3324bec86a6b554fc0fb8560",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "truck",
+              "probability": 0.14507
+            },
+            {
+              "word": "bus",
+              "probability": 0.11696
+            },
+            {
+              "word": "horse",
+              "probability": 0.11018
+            },
+            {
+              "word": "rose",
+              "probability": 0.10154
+            },
+            {
+              "word": "car",
+              "probability": 0.0924
+            },
+            {
+              "word": "sheep",
+              "probability": 0.08034
+            },
+            {
+              "word": "cow",
+              "probability": 0.06822
+            },
+            {
+              "word": "lily",
+              "probability": 0.05627
+            },
+            {
+              "word": "fern",
+              "probability": 0.05011
+            },
+            {
+              "word": "tractor",
+              "probability": 0.03955
+            },
+            {
+              "word": "category",
+              "probability": 0.03215
+            },
+            {
+              "word": "cactus",
+              "probability": 0.0264
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3904
+            ],
+            [
+              "a",
+              0.3207
+            ],
+            [
+              "the",
+              0.1671
+            ],
+            [
+              "of",
+              0.0649
+            ],
+            [
+              "animal",
+              0.0351
+            ],
+            [
+              "type",
+              0.0218
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06822
+            ],
+            [
+              "goat",
+              0.02325
+            ],
+            [
+              "horse",
+              0.11018
+            ],
+            [
+              "sheep",
+              0.08034
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "sheep",
+              "probability": 0.23688
+            },
+            {
+              "word": "horse",
+              "probability": 0.14548
+            },
+            {
+              "word": "rose",
+              "probability": 0.10618            },
+            {
+              "word": "lily",
+              "probability": 0.1036
+            },
+            {
+              "word": "cow",
+              "probability": 0.06435
+            },
+            {
+              "word": "fern",
+              "probability": 0.05804
+            },
+            {
+              "word": "car",
+              "probability": 0.05761
+            },
+            {
+              "word": "bus",
+              "probability": 0.05626
+            },
+            {
+              "word": "truck",
+              "probability": 0.04216
+            },
+            {
+              "word": "tractor",
+              "probability": 0.03958
+            },
+            {
+              "word": "goat",
+              "probability": 0.03212
+            },
+            {
+              "word": "cactus",
+              "probability": 0.03197
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.7663
+            ],
+            [
+              "is",
+              0.0912
+            ],
+            [
+              "for",
+              0.0662
+            ],
+            [
+              "the",
+              0.0515
+            ],
+            [
+              "animal",
+              0.0244
+            ],
+            [
+              "classification",
+              0.0004
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06435
+            ],
+            [
+              "goat",
+              0.03212
+            ],
+            [
+              "horse",
+              0.14548
+            ],
+            [
+              "sheep",
+              0.23688
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "sheep",
+              "probability": 0.2342
+            },
+            {
+              "word": "horse",
+              "probability": 0.14255
+            },
+            {
+              "word": "rose",
+              "probability": 0.11887
+            },
+            {
+              "word": "lily",
+              "probability": 0.11574
+            },
+            {
+              "word": "cow",
+              "probability": 0.06516
+            },
+            {
+              "word": "fern",
+              "probability": 0.06012
+            },
+            {
+              "word": "car",
+              "probability": 0.04978
+            },
+            {
+              "word": "bus",
+              "probability": 0.04827
+            },
+            {
+              "word": "cactus",
+              "probability": 0.03758
+            },
+            {
+              "word": "truck",
+              "probability": 0.0362
+            },
+            {
+              "word": "goat",
+              "probability": 0.0355
+            },
+            {
+              "word": "tractor",
+              "probability": 0.03193
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.7189
+            ],
+            [
+              "of",
+              0.1241
+            ],
+            [
+              "is",
+              0.0855
+            ],
+            [
+              "the",
+              0.0483
+            ],
+            [
+              "animal",
+              0.0229
+            ],
+            [
+              "category",
+              0.0003
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06516
+            ],
+            [
+              "goat",
+              0.0355
+            ],
+            [
+              "horse",
+              0.14255
+            ],
+            [
+              "sheep",
+              0.2342
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "truck",
+              "probability": 0.15554
+            },
+            {
+              "word": "bus",
+              "probability": 0.12785
+            },
+            {
+              "word": "horse",
+              "probability": 0.10625
+            },
+            {
+              "word": "car",
+              "probability": 0.09878
+            },
+            {
+              "word": "rose",
+              "probability": 0.09337
+            },
+            {
+              "word": "sheep",
+              "probability": 0.07831
+            },
+            {
+              "word": "cow",
+              "probability": 0.06724
+            },
+            {
+              "word": "lily",
+              "probability": 0.05429
+            },
+            {
+              "word": "fern",
+              "probability": 0.04764
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04268
+            },
+            {
+              "word": "category",
+              "probability": 0.02831
+            },
+            {
+              "word": "cactus",
+              "probability": 0.02472
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.4013
+            ],
+            [
+              "a",
+              0.3296
+            ],
+            [
+              "the",
+              0.1718
+            ],
+            [
+              "of",
+              0.0667
+            ],
+            [
+              "type",
+              0.0224
+            ],
+            [
+              "vehicle",
+              0.0081
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06724
+            ],
+            [
+              "goat",
+              0.02171
+            ],
+            [
+              "horse",
+              0.10625
+            ],
+            [
+              "sheep",
+              0.07831
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "truck",
+              "probability": 0.14371
+            },
+            {
+              "word": "bus",
+              "probability": 0.1172
+            },
+            {
+              "word": "rose",
+              "probability": 0.10649
+            },
+            {
+              "word": "horse",
+              "probability": 0.10625
+            },
+            {
+              "word": "car",
+              "probability": 0.0926
+            },
+            {
+              "word": "sheep",
+              "probability": 0.07566
+            },
+            {
+              "word": "cow",
+              "probability": 0.06512
+            },
+            {
+              "word": "lily",
+              "probability": 0.05562
+            },
+            {
+              "word": "fern",
+              "probability": 0.05055
+            },
+            {
+              "word": "tractor",
+              "probability": 0.0412
+            },
+            {
+              "word": "category",
+              "probability": 0.03511
+            },
+            {
+              "word": "cactus",
+              "probability": 0.02723
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.3836
+            ],
+            [
+              "a",
+              0.3151
+            ],
+            [
+              "the",
+              0.1642
+            ],
+            [
+              "of",
+              0.0638
+            ],
+            [
+              "plant",
+              0.052
+            ],
+            [
+              "type",
+              0.0214
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06512
+            ],
+            [
+              "goat",
+              0.02294
+            ],
+            [
+              "horse",
+              0.10625
+            ],
+            [
+              "sheep",
+              0.07566
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1302,
+      "arm": "A",
+      "checkpoint_sha256": "24a206b0ce30bfc089888abe179efe33e780031023308a3453bf7376446f3175",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.28274
+            },
+            {
+              "word": "classification",
+              "probability": 0.19242
+            },
+            {
+              "word": "animal",
+              "probability": 0.07228
+            },
+            {
+              "word": "truck",
+              "probability": 0.0428
+            },
+            {
+              "word": "rose",
+              "probability": 0.03747
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.03643
+            },
+            {
+              "word": "moves",
+              "probability": 0.03496
+            },
+            {
+              "word": "bus",
+              "probability": 0.03472
+            },
+            {
+              "word": "car",
+              "probability": 0.02878
+            },
+            {
+              "word": "fern",
+              "probability": 0.02616
+            },
+            {
+              "word": "for",
+              "probability": 0.02073
+            },
+            {
+              "word": "home",
+              "probability": 0.01824
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5422
+            ],
+            [
+              "a",
+              0.2285
+            ],
+            [
+              "the",
+              0.0995
+            ],
+            [
+              "of",
+              0.0743
+            ],
+            [
+              "animal",
+              0.0339
+            ],
+            [
+              "type",
+              0.0216
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00736
+            ],
+            [
+              "goat",
+              0.00359
+            ],
+            [
+              "horse",
+              0.01584
+            ],
+            [
+              "sheep",
+              0.00607
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.19081
+            },
+            {
+              "word": "of",
+              "probability": 0.06641
+            },
+            {
+              "word": "rose",
+              "probability": 0.06181
+            },
+            {
+              "word": "home",
+              "probability": 0.05573
+            },
+            {
+              "word": "plant",
+              "probability": 0.05443
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.04926
+            },
+            {
+              "word": "water",
+              "probability": 0.04883
+            },
+            {
+              "word": "fuel",
+              "probability": 0.03497
+            },
+            {
+              "word": "type",
+              "probability": 0.0349
+            },
+            {
+              "word": "fern",
+              "probability": 0.03482
+            },
+            {
+              "word": "cactus",
+              "probability": 0.0328
+            },
+            {
+              "word": "horse",
+              "probability": 0.02571
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4857
+            ],
+            [
+              "for",
+              0.4196
+            ],
+            [
+              "is",
+              0.0476
+            ],
+            [
+              "the",
+              0.0315
+            ],
+            [
+              "animal",
+              0.0146
+            ],
+            [
+              "classification",
+              0.001
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01066
+            ],
+            [
+              "goat",
+              0.00897
+            ],
+            [
+              "horse",
+              0.02571
+            ],
+            [
+              "sheep",
+              0.02339
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "space",
+              "probability": 0.15229
+            },
+            {
+              "word": "food",
+              "probability": 0.10266
+            },
+            {
+              "word": "animal",
+              "probability": 0.09162
+            },
+            {
+              "word": "water",
+              "probability": 0.08208
+            },
+            {
+              "word": "repairs",
+              "probability": 0.07496
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.05384
+            },
+            {
+              "word": "sunlight",
+              "probability": 0.04765
+            },
+            {
+              "word": "rose",
+              "probability": 0.0386
+            },
+            {
+              "word": "cactus",
+              "probability": 0.03423
+            },
+            {
+              "word": "fern",
+              "probability": 0.03164
+            },
+            {
+              "word": "type",
+              "probability": 0.02977
+            },
+            {
+              "word": "plant",
+              "probability": 0.02817
+            }
+          ],
+          "attention_top6": [
+            [
+              "of",
+              0.5484
+            ],
+            [
+              "the",
+              0.3785
+            ],
+            [
+              "is",
+              0.0371
+            ],
+            [
+              "the",
+              0.0245
+            ],
+            [
+              "animal",
+              0.0114
+            ],
+            [
+              "category",
+              0.0002
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00739
+            ],
+            [
+              "goat",
+              0.00677
+            ],
+            [
+              "horse",
+              0.01799
+            ],
+            [
+              "sheep",
+              0.01809
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.2744
+            },
+            {
+              "word": "classification",
+              "probability": 0.18588
+            },
+            {
+              "word": "animal",
+              "probability": 0.0702
+            },
+            {
+              "word": "truck",
+              "probability": 0.04609
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.03812
+            },
+            {
+              "word": "rose",
+              "probability": 0.03804
+            },
+            {              "word": "bus",
+              "probability": 0.03754
+            },
+            {
+              "word": "moves",
+              "probability": 0.03523
+            },
+            {
+              "word": "car",
+              "probability": 0.03113
+            },
+            {
+              "word": "fern",
+              "probability": 0.02666
+            },
+            {
+              "word": "for",
+              "probability": 0.02128
+            },
+            {
+              "word": "plant",
+              "probability": 0.01869
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5549
+            ],
+            [
+              "a",
+              0.2338
+            ],
+            [
+              "the",
+              0.1018
+            ],
+            [
+              "of",
+              0.0761
+            ],
+            [
+              "type",
+              0.0221
+            ],
+            [
+              "vehicle",
+              0.0114
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00753
+            ],
+            [
+              "goat",
+              0.00347
+            ],
+            [
+              "horse",
+              0.01582
+            ],
+            [
+              "sheep",
+              0.0062
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "category",
+              "probability": 0.29291
+            },
+            {
+              "word": "classification",
+              "probability": 0.20171
+            },
+            {
+              "word": "animal",
+              "probability": 0.05625
+            },
+            {
+              "word": "truck",
+              "probability": 0.04452
+            },
+            {
+              "word": "rose",
+              "probability": 0.04301
+            },
+            {
+              "word": "bus",
+              "probability": 0.03748
+            },
+            {
+              "word": "moves",
+              "probability": 0.03723
+            },
+            {
+              "word": "car",
+              "probability": 0.03138
+            },
+            {
+              "word": "fern",
+              "probability": 0.02619
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.02372
+            },
+            {
+              "word": "horse",
+              "probability": 0.01936
+            },
+            {
+              "word": "lily",
+              "probability": 0.01812
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5162
+            ],
+            [
+              "a",
+              0.2175
+            ],
+            [
+              "the",
+              0.0947
+            ],
+            [
+              "plant",
+              0.0803
+            ],
+            [
+              "of",
+              0.0708
+            ],
+            [
+              "type",
+              0.0205
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00886
+            ],
+            [
+              "goat",
+              0.00446
+            ],
+            [
+              "horse",
+              0.01936
+            ],
+            [
+              "sheep",
+              0.00734
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1302,
+      "arm": "B",
+      "checkpoint_sha256": "372e955226b515e471d89fdeb4af122a081056af9c3cff49d3f860a140192821",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.73709
+            },
+            {
+              "word": "category",
+              "probability": 0.05643
+            },
+            {
+              "word": "plant",
+              "probability": 0.05515
+            },
+            {
+              "word": "classification",
+              "probability": 0.05407
+            },
+            {
+              "word": "moves",
+              "probability": 0.00819
+            },
+            {
+              "word": "for",
+              "probability": 0.007
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.00673
+            },
+            {
+              "word": "home",
+              "probability": 0.00483
+            },
+            {
+              "word": "of",
+              "probability": 0.00453
+            },
+            {
+              "word": "rose",
+              "probability": 0.00434
+            },
+            {
+              "word": "is",
+              "probability": 0.00421
+            },
+            {
+              "word": "horse",
+              "probability": 0.00402
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5521
+            ],
+            [
+              "a",
+              0.1644
+            ],
+            [
+              "the",
+              0.1355
+            ],
+            [
+              "of",
+              0.0823
+            ],
+            [
+              "animal",
+              0.0549
+            ],
+            [
+              "type",
+              0.0109
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.0025
+            ],
+            [
+              "goat",
+              0.00146
+            ],
+            [
+              "horse",
+              0.00402
+            ],
+            [
+              "sheep",
+              0.0022
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.54492
+            },
+            {
+              "word": "of",
+              "probability": 0.10596
+            },
+            {
+              "word": "is",
+              "probability": 0.0625
+            },
+            {
+              "word": "sheep",
+              "probability": 0.03234
+            },
+            {
+              "word": "water",
+              "probability": 0.02807
+            },
+            {
+              "word": "that",
+              "probability": 0.02381
+            },
+            {
+              "word": "horse",
+              "probability": 0.01927
+            },
+            {
+              "word": "cow",
+              "probability": 0.01849
+            },
+            {
+              "word": "trees",
+              "probability": 0.01631
+            },
+            {
+              "word": "lily",
+              "probability": 0.01546
+            },
+            {
+              "word": "rose",
+              "probability": 0.01539
+            },
+            {
+              "word": "grass",
+              "probability": 0.01481
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.8693
+            ],
+            [
+              "the",
+              0.0567
+            ],
+            [
+              "for",
+              0.0273
+            ],
+            [
+              "is",
+              0.0256
+            ],
+            [
+              "animal",
+              0.0208
+            ],
+            [
+              "classification",
+              0.0002
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01849
+            ],
+            [
+              "goat",
+              0.00926
+            ],
+            [
+              "horse",
+              0.01927
+            ],
+            [
+              "sheep",
+              0.03234
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.6167
+            },
+            {
+              "word": "of",
+              "probability": 0.05758
+            },
+            {
+              "word": "is",
+              "probability": 0.048
+            },
+            {
+              "word": "water",
+              "probability": 0.03922
+            },
+            {
+              "word": "sheep",
+              "probability": 0.02823
+            },
+            {
+              "word": "grass",
+              "probability": 0.01888
+            },
+            {
+              "word": "horse",
+              "probability": 0.01844
+            },
+            {
+              "word": "cow",
+              "probability": 0.01556
+            },
+            {
+              "word": "wheels",
+              "probability": 0.01547
+            },
+            {
+              "word": "plant",
+              "probability": 0.01258
+            },
+            {
+              "word": "lily",
+              "probability": 0.01221
+            },
+            {
+              "word": "rose",
+              "probability": 0.01191
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.7882
+            ],
+            [
+              "of",
+              0.118
+            ],
+            [
+              "the",
+              0.0514
+            ],
+            [
+              "is",
+              0.0233
+            ],
+            [
+              "animal",
+              0.0189
+            ],
+            [
+              "category",
+              0.0002
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.01556
+            ],
+            [
+              "goat",
+              0.00824
+            ],
+            [
+              "horse",
+              0.01844
+            ],
+            [
+              "sheep",
+              0.02823
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.72155
+            },
+            {
+              "word": "plant",
+              "probability": 0.05994
+            },
+            {
+              "word": "category",
+              "probability": 0.05736
+            },
+            {
+              "word": "classification",
+              "probability": 0.05428
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.00955
+            },
+            {
+              "word": "moves",
+              "probability": 0.00942
+            },
+            {
+              "word": "for",
+              "probability": 0.00826
+            },
+            {
+              "word": "the",
+              "probability": 0.00615
+            },
+            {
+              "word": "grass",
+              "probability": 0.00452
+            },
+            {
+              "word": "of",
+              "probability": 0.00436
+            },
+            {
+              "word": "space",
+              "probability": 0.00429
+            },
+            {
+              "word": "rose",
+              "probability": 0.00417
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5762
+            ],
+            [
+              "a",
+              0.1715
+            ],
+            [
+              "the",
+              0.1414
+            ],
+            [
+              "of",
+              0.0859
+            ],
+            [
+              "vehicle",
+              0.0137
+            ],
+            [
+              "type",
+              0.0114
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00262
+            ],
+            [
+              "goat",
+              0.00139
+            ],
+            [
+              "horse",
+              0.00401
+            ],
+            [
+              "sheep",
+              0.00218
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.74608
+            },
+            {
+              "word": "category",
+              "probability": 0.0561
+            },
+            {
+              "word": "classification",
+              "probability": 0.0533
+            },
+            {
+              "word": "plant",
+              "probability": 0.04904
+            },
+            {
+              "word": "is",
+              "probability": 0.00948
+            },
+            {
+              "word": "moves",
+              "probability": 0.00852
+            },
+            {
+              "word": "home",
+              "probability": 0.00674
+            },
+            {
+              "word": "rose",
+              "probability": 0.00562
+            },
+            {
+              "word": "of",
+              "probability": 0.00481
+            },
+            {
+              "word": "horse",
+              "probability": 0.0044
+            },
+            {
+              "word": "for",
+              "probability": 0.00439
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.00425
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5085
+            ],
+            [
+              "a",
+              0.1514
+            ],
+            [
+              "plant",
+              0.1295
+            ],
+            [
+              "the",
+              0.1248
+            ],
+            [
+              "of",
+              0.0758
+            ],
+            [
+              "type",
+              0.01
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00256
+            ],
+            [
+              "goat",
+              0.00169
+            ],
+            [
+              "horse",
+              0.0044
+            ],
+            [
+              "sheep",
+              0.00238
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1302,
+      "arm": "C",
+      "checkpoint_sha256": "35c9afe83ca422555c7a62fc1f5ca362c6fcbdff89a74b00266d3a4cc4839960",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.73147
+            },
+            {
+              "word": "plant",
+              "probability": 0.08693
+            },
+            {
+              "word": "classification",
+              "probability": 0.04393
+            },
+            {
+              "word": "category",
+              "probability": 0.03719
+            },
+            {
+              "word": "moves",
+              "probability": 0.01598
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.0063
+            },
+            {
+              "word": "for",
+              "probability": 0.00479
+            },
+            {
+              "word": "space",
+              "probability": 0.00468
+            },            {
+              "word": "grass",
+              "probability": 0.00457
+            },
+            {
+              "word": "rose",
+              "probability": 0.00451
+            },
+            {
+              "word": "car",
+              "probability": 0.0043
+            },
+            {
+              "word": "roads",
+              "probability": 0.00423
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5813
+            ],
+            [
+              "a",
+              0.1636
+            ],
+            [
+              "the",
+              0.1102
+            ],
+            [
+              "of",
+              0.0791
+            ],
+            [
+              "animal",
+              0.0554
+            ],
+            [
+              "type",
+              0.0105
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00175
+            ],
+            [
+              "goat",
+              0.00103
+            ],
+            [
+              "horse",
+              0.0028
+            ],
+            [
+              "sheep",
+              0.00138
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.12938
+            },
+            {
+              "word": "of",
+              "probability": 0.1231
+            },
+            {
+              "word": "sheep",
+              "probability": 0.08328
+            },
+            {
+              "word": "rose",
+              "probability": 0.0589
+            },
+            {
+              "word": "lily",
+              "probability": 0.05656
+            },
+            {
+              "word": "cow",
+              "probability": 0.05179
+            },
+            {
+              "word": "horse",
+              "probability": 0.05123
+            },
+            {
+              "word": "that",
+              "probability": 0.05069
+            },
+            {
+              "word": "is",
+              "probability": 0.04477
+            },
+            {
+              "word": "water",
+              "probability": 0.04279
+            },
+            {
+              "word": "fern",
+              "probability": 0.04201
+            },
+            {
+              "word": "trees",
+              "probability": 0.03131
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.8509
+            ],
+            [
+              "the",
+              0.0634
+            ],
+            [
+              "for",
+              0.0287
+            ],
+            [
+              "is",
+              0.0285
+            ],
+            [
+              "animal",
+              0.0283
+            ],
+            [
+              "classification",
+              0.0002
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05179
+            ],
+            [
+              "goat",
+              0.02861
+            ],
+            [
+              "horse",
+              0.05123
+            ],
+            [
+              "sheep",
+              0.08328
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.15672
+            },
+            {
+              "word": "of",
+              "probability": 0.09383
+            },
+            {
+              "word": "sheep",
+              "probability": 0.0821
+            },
+            {
+              "word": "water",
+              "probability": 0.07372
+            },
+            {
+              "word": "lily",
+              "probability": 0.05527
+            },
+            {
+              "word": "rose",
+              "probability": 0.05439
+            },
+            {
+              "word": "horse",
+              "probability": 0.0518
+            },
+            {
+              "word": "is",
+              "probability": 0.05136
+            },
+            {
+              "word": "cow",
+              "probability": 0.04797
+            },
+            {
+              "word": "fern",
+              "probability": 0.03599
+            },
+            {
+              "word": "wheels",
+              "probability": 0.03183
+            },
+            {
+              "word": "goat",
+              "probability": 0.02925
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.764
+            ],
+            [
+              "of",
+              0.1278
+            ],
+            [
+              "the",
+              0.0569
+            ],
+            [
+              "is",
+              0.0256
+            ],
+            [
+              "animal",
+              0.0254
+            ],
+            [
+              "category",
+              0.0003
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04797
+            ],
+            [
+              "goat",
+              0.02925
+            ],
+            [
+              "horse",
+              0.0518
+            ],
+            [
+              "sheep",
+              0.0821
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.699
+            },
+            {
+              "word": "plant",
+              "probability": 0.09922
+            },
+            {
+              "word": "classification",
+              "probability": 0.04536
+            },
+            {
+              "word": "category",
+              "probability": 0.04
+            },
+            {
+              "word": "moves",
+              "probability": 0.01883
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.00921
+            },
+            {
+              "word": "for",
+              "probability": 0.0055
+            },
+            {
+              "word": "space",
+              "probability": 0.00546
+            },
+            {
+              "word": "grass",
+              "probability": 0.00537
+            },
+            {
+              "word": "car",
+              "probability": 0.00526
+            },
+            {
+              "word": "roads",
+              "probability": 0.00484
+            },
+            {
+              "word": "sunlight",
+              "probability": 0.00467
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.6081
+            ],
+            [
+              "a",
+              0.1711
+            ],
+            [
+              "the",
+              0.1152
+            ],
+            [
+              "of",
+              0.0827
+            ],
+            [
+              "vehicle",
+              0.0119
+            ],
+            [
+              "type",
+              0.0109
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00191
+            ],
+            [
+              "goat",
+              0.00101
+            ],
+            [
+              "horse",
+              0.0029
+            ],
+            [
+              "sheep",
+              0.00143
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "animal",
+              "probability": 0.73613
+            },
+            {
+              "word": "plant",
+              "probability": 0.07964
+            },
+            {
+              "word": "classification",
+              "probability": 0.04536
+            },
+            {
+              "word": "category",
+              "probability": 0.03822
+            },
+            {
+              "word": "moves",
+              "probability": 0.01757
+            },
+            {
+              "word": "is",
+              "probability": 0.0069
+            },
+            {
+              "word": "rose",
+              "probability": 0.00557
+            },
+            {
+              "word": "roads",
+              "probability": 0.00506
+            },
+            {
+              "word": "vehicle",
+              "probability": 0.00442
+            },
+            {
+              "word": "space",
+              "probability": 0.00434
+            },
+            {
+              "word": "car",
+              "probability": 0.00382
+            },
+            {
+              "word": "of",
+              "probability": 0.00364
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.5386
+            ],
+            [
+              "a",
+              0.1516
+            ],
+            [
+              "plant",
+              0.1248
+            ],
+            [
+              "the",
+              0.1021
+            ],
+            [
+              "of",
+              0.0733
+            ],
+            [
+              "type",
+              0.0097
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00178
+            ],
+            [
+              "goat",
+              0.00121
+            ],
+            [
+              "horse",
+              0.003
+            ],
+            [
+              "sheep",
+              0.00147
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1303,
+      "arm": "PARENT",
+      "checkpoint_sha256": "fbcc597df6af1ade77c3c28cdd38d431f9c8b3e28c4228b3647a48c452cdc5fd",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.25084
+            },
+            {
+              "word": "truck",
+              "probability": 0.16686
+            },
+            {
+              "word": "car",
+              "probability": 0.1376
+            },
+            {
+              "word": "sheep",
+              "probability": 0.07498
+            },
+            {
+              "word": "lily",
+              "probability": 0.06028
+            },
+            {
+              "word": "horse",
+              "probability": 0.05849
+            },
+            {
+              "word": "cow",
+              "probability": 0.05802
+            },
+            {
+              "word": "rose",
+              "probability": 0.05345
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04665
+            },
+            {
+              "word": "fern",
+              "probability": 0.04326
+            },
+            {
+              "word": "goat",
+              "probability": 0.0296
+            },
+            {
+              "word": "cactus",
+              "probability": 0.01012
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4814
+            ],
+            [
+              "is",
+              0.2122
+            ],
+            [
+              "a",
+              0.1334
+            ],
+            [
+              "of",
+              0.1253
+            ],
+            [
+              "type",
+              0.0326
+            ],
+            [
+              "animal",
+              0.0151
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05802
+            ],
+            [
+              "goat",
+              0.0296
+            ],
+            [
+              "horse",
+              0.05849
+            ],
+            [
+              "sheep",
+              0.07498
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "lily",
+              "probability": 0.15639
+            },
+            {
+              "word": "rose",
+              "probability": 0.12435
+            },
+            {
+              "word": "car",
+              "probability": 0.12114
+            },
+            {
+              "word": "bus",
+              "probability": 0.11015
+            },
+            {
+              "word": "truck",
+              "probability": 0.09233
+            },
+            {
+              "word": "cow",
+              "probability": 0.07127
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05774
+            },
+            {
+              "word": "fern",
+              "probability": 0.05687
+            },
+            {
+              "word": "horse",
+              "probability": 0.05648
+            },
+            {
+              "word": "of",
+              "probability": 0.02964
+            },
+            {
+              "word": "tractor",
+              "probability": 0.02319
+            },
+            {
+              "word": "type",
+              "probability": 0.01487
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.7428
+            ],
+            [
+              "the",
+              0.1299
+            ],
+            [
+              "animal",
+              0.0725
+            ],
+            [
+              "for",
+              0.0477
+            ],
+            [
+              "the",
+              0.0056
+            ],
+            [
+              "classification",
+              0.0015
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.07127
+            ],
+            [
+              "goat",
+              0.0117
+            ],
+            [
+              "horse",
+              0.05648
+            ],
+            [
+              "sheep",
+              0.05774
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "lily",
+              "probability": 0.18448
+            },
+            {
+              "word": "rose",
+              "probability": 0.14497
+            },
+            {
+              "word": "car",
+              "probability": 0.10314
+            },
+            {
+              "word": "bus",
+              "probability": 0.10031
+            },
+            {
+              "word": "truck",
+              "probability": 0.07952
+            },
+            {
+              "word": "fern",
+              "probability": 0.06851
+            },
+            {
+              "word": "cow",
+              "probability": 0.06781
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05764
+            },
+            {
+              "word": "horse",
+              "probability": 0.05567
+            },
+            {
+              "word": "of",
+              "probability": 0.02256
+            },
+            {
+              "word": "tractor",
+              "probability": 0.01908
+            },
+            {
+              "word": "type",              "probability": 0.0147
+            }
+          ],
+          "attention_top6": [
+            [
+              "is",
+              0.7425
+            ],
+            [
+              "the",
+              0.1298
+            ],
+            [
+              "animal",
+              0.0724
+            ],
+            [
+              "of",
+              0.0392
+            ],
+            [
+              "category",
+              0.0103
+            ],
+            [
+              "the",
+              0.0056
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06781
+            ],
+            [
+              "goat",
+              0.01121
+            ],
+            [
+              "horse",
+              0.05567
+            ],
+            [
+              "sheep",
+              0.05764
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.2529
+            },
+            {
+              "word": "truck",
+              "probability": 0.16946
+            },
+            {
+              "word": "car",
+              "probability": 0.13838
+            },
+            {
+              "word": "sheep",
+              "probability": 0.07616
+            },
+            {
+              "word": "horse",
+              "probability": 0.0591
+            },
+            {
+              "word": "cow",
+              "probability": 0.0584
+            },
+            {
+              "word": "lily",
+              "probability": 0.05749
+            },
+            {
+              "word": "rose",
+              "probability": 0.05017
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04747
+            },
+            {
+              "word": "fern",
+              "probability": 0.04095
+            },
+            {
+              "word": "goat",
+              "probability": 0.03012
+            },
+            {
+              "word": "cactus",
+              "probability": 0.00963
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4806
+            ],
+            [
+              "is",
+              0.2118
+            ],
+            [
+              "a",
+              0.1332
+            ],
+            [
+              "of",
+              0.1251
+            ],
+            [
+              "type",
+              0.0325
+            ],
+            [
+              "vehicle",
+              0.0168
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.0584
+            ],
+            [
+              "goat",
+              0.03012
+            ],
+            [
+              "horse",
+              0.0591
+            ],
+            [
+              "sheep",
+              0.07616
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.2436
+            },
+            {
+              "word": "truck",
+              "probability": 0.16215
+            },
+            {
+              "word": "car",
+              "probability": 0.1331
+            },
+            {
+              "word": "sheep",
+              "probability": 0.07597
+            },
+            {
+              "word": "lily",
+              "probability": 0.06551
+            },
+            {
+              "word": "rose",
+              "probability": 0.0591
+            },
+            {
+              "word": "horse",
+              "probability": 0.05869
+            },
+            {
+              "word": "cow",
+              "probability": 0.05854
+            },
+            {
+              "word": "fern",
+              "probability": 0.04661
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04546
+            },
+            {
+              "word": "goat",
+              "probability": 0.02997
+            },
+            {
+              "word": "cactus",
+              "probability": 0.01104
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4786
+            ],
+            [
+              "is",
+              0.2109
+            ],
+            [
+              "a",
+              0.1327
+            ],
+            [
+              "of",
+              0.1246
+            ],
+            [
+              "type",
+              0.0324
+            ],
+            [
+              "plant",
+              0.0209
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05854
+            ],
+            [
+              "goat",
+              0.02997
+            ],
+            [
+              "horse",
+              0.05869
+            ],
+            [
+              "sheep",
+              0.07597
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1303,
+      "arm": "A",
+      "checkpoint_sha256": "f8c2b0ffbeab145418a35b00eae80b061bec93e3b0ca85ee5b571750abb2afc7",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "rose",
+              "probability": 0.18483
+            },
+            {
+              "word": "lily",
+              "probability": 0.14487
+            },
+            {
+              "word": "fern",
+              "probability": 0.09996
+            },
+            {
+              "word": "bus",
+              "probability": 0.08782
+            },
+            {
+              "word": "truck",
+              "probability": 0.05712
+            },
+            {
+              "word": "car",
+              "probability": 0.05619
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05061
+            },
+            {
+              "word": "cactus",
+              "probability": 0.04963
+            },
+            {
+              "word": "animal",
+              "probability": 0.04939
+            },
+            {
+              "word": "horse",
+              "probability": 0.04828
+            },
+            {
+              "word": "cow",
+              "probability": 0.04781
+            },
+            {
+              "word": "tractor",
+              "probability": 0.03964
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4456
+            ],
+            [
+              "is",
+              0.2845
+            ],
+            [
+              "of",
+              0.1328
+            ],
+            [
+              "a",
+              0.0839
+            ],
+            [
+              "type",
+              0.0335
+            ],
+            [
+              "animal",
+              0.0198
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04781
+            ],
+            [
+              "goat",
+              0.03723
+            ],
+            [
+              "horse",
+              0.04828
+            ],
+            [
+              "sheep",
+              0.05061
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "type",
+              "probability": 0.3792
+            },
+            {
+              "word": "needs",
+              "probability": 0.12339
+            },
+            {
+              "word": "fuel",
+              "probability": 0.08922
+            },
+            {
+              "word": "plant",
+              "probability": 0.04604
+            },
+            {
+              "word": "sleeps",
+              "probability": 0.03688
+            },
+            {
+              "word": "animal",
+              "probability": 0.03617
+            },
+            {
+              "word": "of",
+              "probability": 0.03017
+            },
+            {
+              "word": "rests",
+              "probability": 0.02612
+            },
+            {
+              "word": "parks",
+              "probability": 0.02582
+            },
+            {
+              "word": "stops",
+              "probability": 0.02486
+            },
+            {
+              "word": "grass",
+              "probability": 0.01884
+            },
+            {
+              "word": "drinks",
+              "probability": 0.01596
+            }
+          ],
+          "attention_top6": [
+            [
+              "for",
+              0.3938
+            ],
+            [
+              "is",
+              0.2395
+            ],
+            [
+              "the",
+              0.2334
+            ],
+            [
+              "animal",
+              0.0812
+            ],
+            [
+              "classification",
+              0.0463
+            ],
+            [
+              "the",
+              0.0058
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00156
+            ],
+            [
+              "goat",
+              0.00108
+            ],
+            [
+              "horse",
+              0.00183
+            ],
+            [
+              "sheep",
+              0.00112
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "rose",
+              "probability": 0.19453
+            },
+            {
+              "word": "lily",
+              "probability": 0.15304
+            },
+            {
+              "word": "cactus",
+              "probability": 0.09497
+            },
+            {
+              "word": "fern",
+              "probability": 0.08471
+            },
+            {
+              "word": "car",
+              "probability": 0.03973
+            },
+            {
+              "word": "bus",
+              "probability": 0.03698
+            },
+            {
+              "word": "plant",
+              "probability": 0.03526
+            },
+            {
+              "word": "horse",
+              "probability": 0.03404
+            },
+            {
+              "word": "truck",
+              "probability": 0.03155
+            },
+            {
+              "word": "cow",
+              "probability": 0.028
+            },
+            {
+              "word": "in",
+              "probability": 0.02282
+            },
+            {
+              "word": "tractor",
+              "probability": 0.02225
+            }
+          ],
+          "attention_top6": [
+            [
+              "category",
+              0.353
+            ],
+            [
+              "is",
+              0.2414
+            ],
+            [
+              "the",
+              0.2353
+            ],
+            [
+              "of",
+              0.0826
+            ],
+            [
+              "animal",
+              0.0819
+            ],
+            [
+              "the",
+              0.0058
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.028
+            ],
+            [
+              "goat",
+              0.01801
+            ],
+            [
+              "horse",
+              0.03404
+            ],
+            [
+              "sheep",
+              0.01966
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "rose",
+              "probability": 0.17914
+            },
+            {
+              "word": "lily",
+              "probability": 0.14406
+            },
+            {
+              "word": "fern",
+              "probability": 0.09832
+            },
+            {
+              "word": "bus",
+              "probability": 0.08969
+            },
+            {
+              "word": "truck",
+              "probability": 0.05828
+            },
+            {
+              "word": "car",
+              "probability": 0.05689
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05204
+            },
+            {
+              "word": "horse",
+              "probability": 0.04952
+            },
+            {
+              "word": "cow",
+              "probability": 0.04901
+            },
+            {
+              "word": "cactus",
+              "probability": 0.04891
+            },
+            {
+              "word": "animal",
+              "probability": 0.04802
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04074
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4444
+            ],
+            [
+              "is",
+              0.2837
+            ],
+            [
+              "of",
+              0.1324
+            ],
+            [
+              "a",
+              0.0837
+            ],
+            [
+              "type",
+              0.0334
+            ],
+            [
+              "vehicle",
+              0.0224
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04901
+            ],
+            [
+              "goat",
+              0.03824
+            ],
+            [
+              "horse",
+              0.04952
+            ],
+            [
+              "sheep",
+              0.05204
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "rose",
+              "probability": 0.19878
+            },
+            {
+              "word": "lily",
+              "probability": 0.14953
+            },
+            {
+              "word": "fern",
+              "probability": 0.10345
+            },
+            {
+              "word": "bus",
+              "probability": 0.07936
+            },
+            {
+              "word": "car",
+              "probability": 0.05314
+            },
+            {
+              "word": "truck",
+              "probability": 0.05297
+            },
+            {
+              "word": "cactus",
+              "probability": 0.05207
+            },
+            {
+              "word": "animal",
+              "probability": 0.05127
+            },
+            {
+              "word": "sheep",
+              "probability": 0.04832
+            },
+            {
+              "word": "cow",
+              "probability": 0.04522
+            },
+            {
+              "word": "horse",
+              "probability": 0.04502
+            },
+            {
+              "word": "tractor",
+              "probability": 0.03874
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4357
+            ],
+            [
+              "is",
+              0.2782
+            ],
+            [
+              "of",              0.1298
+            ],
+            [
+              "a",
+              0.082
+            ],
+            [
+              "plant",
+              0.0415
+            ],
+            [
+              "type",
+              0.0327
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.04522
+            ],
+            [
+              "goat",
+              0.03593
+            ],
+            [
+              "horse",
+              0.04502
+            ],
+            [
+              "sheep",
+              0.04832
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1303,
+      "arm": "B",
+      "checkpoint_sha256": "71568e05698498c6373e670758906c05943ce7c9026400badaa86efb1bb38c51",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.2335
+            },
+            {
+              "word": "truck",
+              "probability": 0.19028
+            },
+            {
+              "word": "car",
+              "probability": 0.1292
+            },
+            {
+              "word": "cow",
+              "probability": 0.05855
+            },
+            {
+              "word": "lily",
+              "probability": 0.05798
+            },
+            {
+              "word": "tractor",
+              "probability": 0.05687
+            },
+            {
+              "word": "rose",
+              "probability": 0.05414
+            },
+            {
+              "word": "horse",
+              "probability": 0.05023
+            },
+            {
+              "word": "sheep",
+              "probability": 0.0486
+            },
+            {
+              "word": "fern",
+              "probability": 0.04109
+            },
+            {
+              "word": "goat",
+              "probability": 0.02539
+            },
+            {
+              "word": "animal",
+              "probability": 0.02235
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4564
+            ],
+            [
+              "of",
+              0.3342
+            ],
+            [
+              "is",
+              0.0965
+            ],
+            [
+              "animal",
+              0.0496
+            ],
+            [
+              "a",
+              0.0447
+            ],
+            [
+              "type",
+              0.0186
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05855
+            ],
+            [
+              "goat",
+              0.02539
+            ],
+            [
+              "horse",
+              0.05023
+            ],
+            [
+              "sheep",
+              0.0486
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "vehicle",
+              "probability": 0.37016
+            },
+            {
+              "word": "fuel",
+              "probability": 0.29125
+            },
+            {
+              "word": "type",
+              "probability": 0.10332
+            },
+            {
+              "word": "quietly",
+              "probability": 0.05991
+            },
+            {
+              "word": "trees",
+              "probability": 0.02129
+            },
+            {
+              "word": "grass",
+              "probability": 0.02001
+            },
+            {
+              "word": "plant",
+              "probability": 0.01691
+            },
+            {
+              "word": "needs",
+              "probability": 0.01274
+            },
+            {
+              "word": "outside",
+              "probability": 0.01267
+            },
+            {
+              "word": "wheels",
+              "probability": 0.01067
+            },
+            {
+              "word": "of",
+              "probability": 0.01017
+            },
+            {
+              "word": "parks",
+              "probability": 0.00976
+            }
+          ],
+          "attention_top6": [
+            [
+              "for",
+              0.3564
+            ],
+            [
+              "animal",
+              0.2662
+            ],
+            [
+              "the",
+              0.1651
+            ],
+            [
+              "is",
+              0.1325
+            ],
+            [
+              "classification",
+              0.0686
+            ],
+            [
+              "the",
+              0.0113
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              2e-05
+            ],
+            [
+              "goat",
+              1e-05
+            ],
+            [
+              "horse",
+              4e-05
+            ],
+            [
+              "sheep",
+              2e-05
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "plant",
+              "probability": 0.36896
+            },
+            {
+              "word": "animal",
+              "probability": 0.10219
+            },
+            {
+              "word": "type",
+              "probability": 0.07764
+            },
+            {
+              "word": "in",
+              "probability": 0.06024
+            },
+            {
+              "word": "rests",
+              "probability": 0.03495
+            },
+            {
+              "word": "absorbs",
+              "probability": 0.02728
+            },
+            {
+              "word": "lily",
+              "probability": 0.02349
+            },
+            {
+              "word": "rose",
+              "probability": 0.02035
+            },
+            {
+              "word": "drinks",
+              "probability": 0.01866
+            },
+            {
+              "word": "fern",
+              "probability": 0.01642
+            },
+            {
+              "word": "outside",
+              "probability": 0.01291
+            },
+            {
+              "word": "walks",
+              "probability": 0.01269
+            }
+          ],
+          "attention_top6": [
+            [
+              "category",
+              0.2999
+            ],
+            [
+              "animal",
+              0.2974
+            ],
+            [
+              "the",
+              0.1844
+            ],
+            [
+              "is",
+              0.1481
+            ],
+            [
+              "of",
+              0.0576
+            ],
+            [
+              "the",
+              0.0126
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.00686
+            ],
+            [
+              "goat",
+              0.00215
+            ],
+            [
+              "horse",
+              0.01108
+            ],
+            [
+              "sheep",
+              0.00463
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.23185
+            },
+            {
+              "word": "truck",
+              "probability": 0.18602
+            },
+            {
+              "word": "car",
+              "probability": 0.12128
+            },
+            {
+              "word": "lily",
+              "probability": 0.06114
+            },
+            {
+              "word": "cow",
+              "probability": 0.06099
+            },
+            {
+              "word": "rose",
+              "probability": 0.05555
+            },
+            {
+              "word": "tractor",
+              "probability": 0.05495
+            },
+            {
+              "word": "horse",
+              "probability": 0.05282
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05149
+            },
+            {
+              "word": "fern",
+              "probability": 0.04115
+            },
+            {
+              "word": "goat",
+              "probability": 0.02608
+            },
+            {
+              "word": "animal",
+              "probability": 0.02376
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4659
+            ],
+            [
+              "of",
+              0.3412
+            ],
+            [
+              "is",
+              0.0985
+            ],
+            [
+              "a",
+              0.0457
+            ],
+            [
+              "vehicle",
+              0.0297
+            ],
+            [
+              "type",
+              0.0189
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.06099
+            ],
+            [
+              "goat",
+              0.02608
+            ],
+            [
+              "horse",
+              0.05282
+            ],
+            [
+              "sheep",
+              0.05149
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.22022
+            },
+            {
+              "word": "truck",
+              "probability": 0.17992
+            },
+            {
+              "word": "car",
+              "probability": 0.1222
+            },
+            {
+              "word": "lily",
+              "probability": 0.06624
+            },
+            {
+              "word": "rose",
+              "probability": 0.06423
+            },
+            {
+              "word": "cow",
+              "probability": 0.05858
+            },
+            {
+              "word": "tractor",
+              "probability": 0.05362
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05013
+            },
+            {
+              "word": "horse",
+              "probability": 0.04894
+            },
+            {
+              "word": "fern",
+              "probability": 0.04522
+            },
+            {
+              "word": "animal",
+              "probability": 0.03038
+            },
+            {
+              "word": "goat",
+              "probability": 0.02536
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4465
+            ],
+            [
+              "of",
+              0.327
+            ],
+            [
+              "is",
+              0.0944
+            ],
+            [
+              "plant",
+              0.0702
+            ],
+            [
+              "a",
+              0.0438
+            ],
+            [
+              "type",
+              0.0182
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05858
+            ],
+            [
+              "goat",
+              0.02536
+            ],
+            [
+              "horse",
+              0.04894
+            ],
+            [
+              "sheep",
+              0.05013
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "seed": 1303,
+      "arm": "C",
+      "checkpoint_sha256": "314df5aa9743b63a0b0f21582f0880838afc1b0cb229482c0f2386730f2893b5",
+      "cases": [
+        {
+          "prompt": "the [MASK] is a type of animal",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.22719
+            },
+            {
+              "word": "truck",
+              "probability": 0.18265
+            },
+            {
+              "word": "car",
+              "probability": 0.12543
+            },
+            {
+              "word": "lily",
+              "probability": 0.06274
+            },
+            {
+              "word": "rose",
+              "probability": 0.06137
+            },
+            {
+              "word": "cow",
+              "probability": 0.05736
+            },
+            {
+              "word": "tractor",
+              "probability": 0.05151
+            },
+            {
+              "word": "sheep",
+              "probability": 0.04958
+            },
+            {
+              "word": "horse",
+              "probability": 0.04752
+            },
+            {
+              "word": "fern",
+              "probability": 0.04354
+            },
+            {
+              "word": "animal",
+              "probability": 0.03305
+            },
+            {
+              "word": "goat",
+              "probability": 0.02389
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4438
+            ],
+            [
+              "of",
+              0.349
+            ],
+            [
+              "is",
+              0.0989
+            ],
+            [
+              "animal",
+              0.0467
+            ],
+            [
+              "a",
+              0.0431
+            ],
+            [
+              "type",
+              0.0183
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05736
+            ],
+            [
+              "goat",
+              0.02389
+            ],
+            [
+              "horse",
+              0.04752
+            ],
+            [
+              "sheep",
+              0.04958
+            ]
+          ]
+        },
+        {
+          "prompt": "the classification for the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "vehicle",
+              "probability": 0.33759
+            },
+            {
+              "word": "fuel",
+              "probability": 0.27469
+            },
+            {
+              "word": "type",
+              "probability": 0.13078
+            },
+            {
+              "word": "quietly",
+              "probability": 0.04631
+            },
+            {
+              "word": "plant",
+              "probability": 0.02558
+            },
+            {
+              "word": "grass",
+              "probability": 0.02016
+            },
+            {
+              "word": "trees",
+              "probability": 0.01973
+            },
+            {
+              "word": "of",
+              "probability": 0.01885
+            },
+            {
+              "word": "animal",
+              "probability": 0.01651
+            },
+            {
+              "word": "needs",
+              "probability": 0.014
+            },
+            {
+              "word": "wheels",
+              "probability": 0.01279
+            },
+            {
+              "word": "parks",
+              "probability": 0.01206
+            }
+          ],
+          "attention_top6": [
+            [
+              "for",
+              0.3261
+            ],
+            [
+              "animal",
+              0.2788
+            ],
+            [
+              "the",
+              0.1622
+            ],
+            [
+              "is",
+              0.1468
+            ],
+            [              "classification",
+              0.0745
+            ],
+            [
+              "the",
+              0.0115
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              3e-05
+            ],
+            [
+              "goat",
+              2e-05
+            ],
+            [
+              "horse",
+              7e-05
+            ],
+            [
+              "sheep",
+              3e-05
+            ]
+          ]
+        },
+        {
+          "prompt": "the category of the [MASK] is animal",
+          "raw_top12": [
+            {
+              "word": "plant",
+              "probability": 0.35667
+            },
+            {
+              "word": "animal",
+              "probability": 0.12929
+            },
+            {
+              "word": "type",
+              "probability": 0.08242
+            },
+            {
+              "word": "in",
+              "probability": 0.04412
+            },
+            {
+              "word": "rests",
+              "probability": 0.02917
+            },
+            {
+              "word": "absorbs",
+              "probability": 0.0255
+            },
+            {
+              "word": "lily",
+              "probability": 0.02409
+            },
+            {
+              "word": "drinks",
+              "probability": 0.01965
+            },
+            {
+              "word": "rose",
+              "probability": 0.01951
+            },
+            {
+              "word": "of",
+              "probability": 0.01694
+            },
+            {
+              "word": "car",
+              "probability": 0.01669
+            },
+            {
+              "word": "fern",
+              "probability": 0.01533
+            }
+          ],
+          "attention_top6": [
+            [
+              "animal",
+              0.3078
+            ],
+            [
+              "category",
+              0.2844
+            ],
+            [
+              "the",
+              0.179
+            ],
+            [
+              "is",
+              0.162
+            ],
+            [
+              "of",
+              0.054
+            ],
+            [
+              "the",
+              0.0127
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.007
+            ],
+            [
+              "goat",
+              0.00229
+            ],
+            [
+              "horse",
+              0.01181
+            ],
+            [
+              "sheep",
+              0.00506
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of vehicle",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.22532
+            },
+            {
+              "word": "truck",
+              "probability": 0.17876
+            },
+            {
+              "word": "car",
+              "probability": 0.11776
+            },
+            {
+              "word": "lily",
+              "probability": 0.06587
+            },
+            {
+              "word": "rose",
+              "probability": 0.06276
+            },
+            {
+              "word": "cow",
+              "probability": 0.0598
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05259
+            },
+            {
+              "word": "horse",
+              "probability": 0.04998
+            },
+            {
+              "word": "tractor",
+              "probability": 0.0498
+            },
+            {
+              "word": "fern",
+              "probability": 0.04357
+            },
+            {
+              "word": "animal",
+              "probability": 0.03413
+            },
+            {
+              "word": "goat",
+              "probability": 0.02471
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4527
+            ],
+            [
+              "of",
+              0.356
+            ],
+            [
+              "is",
+              0.1009
+            ],
+            [
+              "a",
+              0.044
+            ],
+            [
+              "vehicle",
+              0.0278
+            ],
+            [
+              "type",
+              0.0187
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.0598
+            ],
+            [
+              "goat",
+              0.02471
+            ],
+            [
+              "horse",
+              0.04998
+            ],
+            [
+              "sheep",
+              0.05259
+            ]
+          ]
+        },
+        {
+          "prompt": "the [MASK] is a type of plant",
+          "raw_top12": [
+            {
+              "word": "bus",
+              "probability": 0.20877
+            },
+            {
+              "word": "truck",
+              "probability": 0.16912
+            },
+            {
+              "word": "car",
+              "probability": 0.11608
+            },
+            {
+              "word": "rose",
+              "probability": 0.07368
+            },
+            {
+              "word": "lily",
+              "probability": 0.07268
+            },
+            {
+              "word": "cow",
+              "probability": 0.05766
+            },
+            {
+              "word": "sheep",
+              "probability": 0.05098
+            },
+            {
+              "word": "fern",
+              "probability": 0.04891
+            },
+            {
+              "word": "tractor",
+              "probability": 0.04803
+            },
+            {
+              "word": "horse",
+              "probability": 0.04645
+            },
+            {
+              "word": "animal",
+              "probability": 0.04534
+            },
+            {
+              "word": "goat",
+              "probability": 0.02372
+            }
+          ],
+          "attention_top6": [
+            [
+              "the",
+              0.4355
+            ],
+            [
+              "of",
+              0.3425
+            ],
+            [
+              "is",
+              0.0971
+            ],
+            [
+              "plant",
+              0.0646
+            ],
+            [
+              "a",
+              0.0423
+            ],
+            [
+              "type",
+              0.018
+            ]
+          ],
+          "known_animal_top4": [
+            [
+              "cow",
+              0.05766
+            ],
+            [
+              "goat",
+              0.02372
+            ],
+            [
+              "horse",
+              0.04645
+            ],
+            [
+              "sheep",
+              0.05098
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,491 @@
+{
+  "disclosure": "Post-hoc repeated randomized graphs and E119 known lexical anchors, not independent world facts",
+  "cases": [
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 268,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 231,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 220,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 188,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 136,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 12,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 120,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 276,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 234,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 206,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 182,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 119,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 24,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 100,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 279,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 250,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 199,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 173,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 113,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1301,
+      "nodes": 48,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 85,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 12,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 24,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1302,
+      "nodes": 48,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 12,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 24,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 2,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 3,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 4,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 5,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 8,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    },
+    {
+      "seed": 1303,
+      "nodes": 48,
+      "depth": 10,
+      "graph_examples": 288,
+      "multi_hop_correct": 288,
+      "single_hop_correct": 288,
+      "symbolic_correct": 288
+    }
+  ]
+}

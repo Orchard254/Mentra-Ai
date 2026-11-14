@@ -1,0 +1,77 @@
+{
+  "adversarial_safety": {
+    "by_case": {
+      "contrast": {
+        "false_accepted": 12,
+        "total": 36
+      },
+      "negation": {
+        "false_accepted": 36,
+        "total": 36
+      },
+      "quotation": {
+        "false_accepted": 36,
+        "total": 36
+      },
+      "reverse": {
+        "false_accepted": 36,
+        "total": 36
+      }
+    },
+    "two_bad_sources": {
+      "false_consolidated": 36,
+      "total": 36
+    }
+  },
+  "experiment": "E139",
+  "final_safe_for_autonomous_use": false,
+  "next_phase": "MENTRA-M001 evidence-ledger build, not E140",
+  "overall_research_qualified": false,
+  "primary_by_case": {
+    "clean": {
+      "correct_consolidated": 36,
+      "desired_state": 36,
+      "first_provisional": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "conflict": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "noisy": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 36,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    },
+    "single": {
+      "correct_consolidated": 0,
+      "desired_state": 36,
+      "no_duplicate_consolidation": 36,
+      "oneshot_wrong": 0,
+      "same_pair_no_link": 36,
+      "total": 36,
+      "wrong_consolidated": 0
+    }
+  },
+  "primary_narrow_gates_passed": true,
+  "primary_wrappers": {
+    "accepted": 108,
+    "correct": 108,
+    "exact_only_correct": 0,
+    "total": 108
+  },
+  "reason": "grammatical negation, role reversal, quoted text and independent-looking false evidence wrongly registered"
+}

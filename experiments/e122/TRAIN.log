@@ -1,0 +1,16 @@
+E122 starting
+Training 1301
+  unseen_alias_1to3 359 / 360 heuristic 360 symbolic 360
+  unseen_parent_4to6 360 / 360 heuristic 360 symbolic 360
+  unseen_parent_7to9 269 / 270 heuristic 270 symbolic 270
+  unseen_parent_48nodes_4to8 270 / 270 heuristic 270 symbolic 270
+Training 1302
+  unseen_alias_1to3 354 / 360 heuristic 360 symbolic 360
+  unseen_parent_4to6 353 / 360 heuristic 360 symbolic 360
+  unseen_parent_7to9 268 / 270 heuristic 270 symbolic 270
+  unseen_parent_48nodes_4to8 268 / 270 heuristic 270 symbolic 270
+Training 1303
+  unseen_alias_1to3 360 / 360 heuristic 360 symbolic 360
+  unseen_parent_4to6 360 / 360 heuristic 360 symbolic 360
+  unseen_parent_7to9 270 / 270 heuristic 270 symbolic 270
+  unseen_parent_48nodes_4to8 270 / 270 heuristic 270 symbolic 270

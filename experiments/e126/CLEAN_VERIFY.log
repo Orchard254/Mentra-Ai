@@ -1,0 +1,7 @@
+SHA256_FILES 475
+REGRESSION_TESTS ........................................................................ [ 72%]
+...........................                                              [100%]
+99 passed in 6.31s
+RETRAIN_SEED1301_EXACT_SHA256 7ee56df252a62adbf49aaa635149243a042347b4bc2b422a525fa2e4ee59a8ae WEIGHT_FINGERPRINT 040a93d872532c5b98f0a5b5bcc6accc04db5be04cd0ddcc0498d98940936b76
+FROZEN_E125_E124 ('cafe606d25def07e8bd4f90bb07afc53f0b036623431f56f380102e1ae2bf91c', '37115487f7778d5742c2c834d04cafaaa87b8d1e44de4c7abef0d072202b8da0')
+E126_CLEAN_VERIFICATION_PASS

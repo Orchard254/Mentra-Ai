@@ -1,8 +1,10 @@
-# orchestration subsystem
+# Orchestration
 
-**Status:** reserved.  
-**Responsibility:** Run auditable multi-step train/evaluate/teacher jobs.
+`runner.py` executes validated external lessons, persists pre-update attempts,
+trains the native student, independently evaluates, and atomically accepts or
+rejects the candidate. Failed candidates cannot move the safe checkpoint.
+Run-local recovery reuses original attempts and cached assessments.
 
-**Reserved extension point:** the first candidate implementation is `runner.py` and must be created only with a real implementation, independent tests (`tests/unit/test_orchestration.py`), a documented issue, and an architecture review. No empty Python placeholder modules are permitted.
-
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+Protected examinations are reserved before inference and cannot be recycled
+for candidate tuning within the curriculum ledger. A crash after reservation
+without a durable score fails closed and requires a genuinely new exam.

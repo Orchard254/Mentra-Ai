@@ -74,7 +74,8 @@
         "language.py",
         "academy.py",
         "staged.py",
-        "exercises.py"
+        "exercises.py",
+        "graduation.py"
       ]
     },
     "curriculum": {
@@ -148,10 +149,12 @@
     },
     "orchestration": {
       "responsibility": "Run auditable multi-step train/evaluate/teacher jobs",
-      "status": "reserved",
+      "status": "active",
       "entry_module": "src/mentra/orchestration/runner.py",
       "test_module": "tests/unit/test_orchestration.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "runner.py"
+      ]
     },
     "observability": {
       "responsibility": "Capture comparable metrics, costs, traces, and failures",

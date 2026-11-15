@@ -1,7 +1,6 @@
 """Regression gates for *source assertions*, not learned semantics or factual truth."""
 from __future__ import annotations
 
-import json
 from mentra.memory.continual import ReadingMemory, connect
 from mentra.memory.evidence import EvidenceReader, parse_assertion, parse_question
 

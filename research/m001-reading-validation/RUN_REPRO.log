@@ -1,0 +1,10 @@
+{
+  "averages": {
+    "first_pass_4_words": 0.211,
+    "active_review_5_words": 0.309526,
+    "passive_first_5_words": 0.29516,
+    "random_extra_word_5_words": 0.277928,
+    "full_source_oracle": 1.0
+  },
+  "n": 240
+}

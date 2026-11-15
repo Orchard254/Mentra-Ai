@@ -145,7 +145,10 @@ class ReadingMemory:
                 raise KeyError(observation_id)
             parent = db.execute("SELECT original,sha256 FROM documents WHERE source=?",
                                 (row["source"],)).fetchone()
-            assert parent["original"][row["start"]:row["end"]] == row["raw"]
+            source_hash = hashlib.sha256(parent["original"].encode("utf-8")).hexdigest()
+            if (source_hash != parent["sha256"] or
+                    parent["original"][row["start"]:row["end"]] != row["raw"]):
+                raise ValueError("observation source hash or span no longer matches stored provenance")
             return {"id": row["id"], "source": row["source"], "span": [row["start"], row["end"]],
                     "original": row["raw"], "signals": json.loads(row["signals"]),
                     "source_sha256": parent["sha256"]}

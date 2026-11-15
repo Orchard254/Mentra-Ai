@@ -72,8 +72,17 @@ def accepted(directory: str | Path) -> dict:
 
 
 def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, before: dict,
-                    after: dict, policy: RetentionPolicy, parent: dict | None) -> dict:
+                    after: dict, policy: RetentionPolicy, parent: dict | None, qualification: dict | None = None) -> dict:
     ok, reasons = verdict(state, before, after, policy)
+    if state['lesson_id'].startswith('V2/Academy/') and qualification is None:
+        reasons.append('missing_academy_task_qualification')
+    if qualification is not None:
+        if (qualification.get('schema') != 'mentra-academy-qualification-v1' or
+            qualification.get('passed') is not True or qualification.get('reasons') != []):
+            reasons.append('academy_task_qualification_failed')
+        if not isinstance(qualification.get('plan_sha256'), str) or len(qualification['plan_sha256']) != 64:
+            raise ValueError('invalid Academy qualification contract identity')
+    ok = not reasons
     if parent is not None:
         actual = accepted(directory)
         if actual['digest'] != parent['digest'] or state['parent']['sha256'] != parent['checkpoint_sha256']:
@@ -91,6 +100,8 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
               'reasons': reasons, 'profile': state['config']['profile'],
               'scope': 'development continuation only; not V1/F2/K0 or sentence mastery',
               'review': 'owner-authorized self-review, not independent confirmation'}
+    if qualification is not None:
+        record['academy_qualification'] = qualification
     record['digest'] = digest(record)
     destination = directory / ('decision-' + record['digest'] + '.json')
     if destination.exists():

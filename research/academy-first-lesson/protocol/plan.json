@@ -1,0 +1,31 @@
+{
+  "schema": "mentra-academy-plan-v1",
+  "lesson_id": "V2/Academy/ARTICLES-001",
+  "stage": "sentences",
+  "teaching_ids": [
+    "academy-pilot-S1-06",
+    "academy-batch01-B01-TR-007"
+  ],
+  "control_ids": [
+    "academy-pilot-S1-02",
+    "academy-pilot-S1-03"
+  ],
+  "probes_sha256": "995a1917eb547260f9f1a806f15832ffcd6c7756dcab2f53b18c36025549e290",
+  "parent_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+  "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+  "steps": 128,
+  "length": 128,
+  "max_runtime_seconds": 300.0,
+  "max_new_tokens": 8,
+  "min_accuracy": 0.75,
+  "min_improvement": 0.25,
+  "min_control_margin": 0.125,
+  "safe_corrective_practice": [
+    "academy-pilot-S1-06:practice:1",
+    "academy-pilot-S1-06:practice:2",
+    "academy-batch01-B01-TR-007:practice:1",
+    "academy-batch01-B01-TR-007:practice:2",
+    "academy-batch01-B01-TR-007:practice:3"
+  ],
+  "mode": "new-lesson"
+}

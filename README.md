@@ -39,6 +39,19 @@ For Windows PowerShell, enter each command on one line or replace backslash cont
 
 **16 subsystem boundaries exist: 9 original active domains, 1 active read-side M001 memory prototype and 6 reserved domains.** M001 memory is **not** native neural continual learning or confirmed understanding. The [machine-readable domain registry](architecture/modules.json), [module map](docs/architecture/MODULES.md), and [architecture decision](docs/architecture/adr/0003-subsystem-contracts.md) specify every stable folder, canonical first file and individual test path. The tests reject unregistered flat code, numbered/temporary modules and missing tests when a mechanism is activated. We intentionally do **not** create empty Python placeholders for hypothetical features. The external commands `mentra doctor|train|generate|inspect|evaluate` stay unchanged.
 
+## M001 prototype: active reading and source-evidence retrieval (draft)
+
+M001 R0 stores passages, temporary compact notes, provisional shared-word patterns and explicit review steps in a local SQLite file. M001 R1 adds **source-limited** evidence retrieval, not automatic reasoning. These are programmed methods, **not** a learned neural language understanding system and **not** accepted Academy checkpoint training.
+
+Run an end-to-end cycle on your own UTF-8 text file:
+
+```bash
+mentra study-reading --file chapter.txt --source chapter-one --purpose "read and recall" --question "Does cow eat grass?" --review --db output/reading.sqlite
+mentra ask-reading --question "Is goat an animal?" --db output/reading.sqlite
+```
+
+The first command keeps the **closed-book recall** separate from an explicitly requested source reread and the open-book cited answer. The second can check multiple stored sources and will abstain on unfamiliar grammar or conflicts. A positive result means **the source asserts this**, not that an external fact has been verified. All surface-pattern links remain provisional. No external APIs, network calls or modifications to the accepted native student occur. Review [M001-R1 report](research/m001-reading-validation/R1_REPORT.md) and [ADR 0007](docs/architecture/adr/0007-reading-evidence.md) before using this prototype for decisions.
+
 ## M001 prototype: active reading (research-only, not Academy promotion)\n\nA local source-backed observation reader has been added on a draft branch. It records short temporary notes, compares provisional overlap patterns, and performs explicit source-review gap correction. Closed-book recall accesses only compact notes, and every pattern remains **unverified**. Commands: `mentra read --file <local.txt> --source <id>`, `mentra recall --source <id>`, `mentra review-reading --source <id>`, `mentra reading-patterns --source <id>`, `mentra inspect-reading --id <n>`; use `--db <local.sqlite>` if needed. This component neither reads unrestricted semantics nor updates the accepted native student. See `research/m001-reading-validation/REPORT.md`.\n\n## Start here (agent or engineer)
 
 Requirements: Python 3.10+, PyTorch. GPU optional. No API key is needed.

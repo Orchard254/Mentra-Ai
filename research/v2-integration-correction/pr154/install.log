@@ -1,0 +1,17 @@
+Obtaining file:///workspace/scratch/1f23dd50e066/verified-pr154
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: mentra-ai
+  Building editable for mentra-ai (pyproject.toml): started
+  Building editable for mentra-ai (pyproject.toml): finished with status 'done'
+  Created wheel for mentra-ai: filename=mentra_ai-0.1.0-0.editable-py3-none-any.whl size=6785 sha256=f8cd10a7a567e859769494e24edc776ef4d122dfda718339c354f393cfca56d2
+  Stored in directory: /tmp/pip-ephem-wheel-cache-cbkdifcj/wheels/3e/a4/c7/901e860edde67e3a74ecb4e147f66c8600c46a3b8993121d72
+Successfully built mentra-ai
+Installing collected packages: mentra-ai
+  Attempting uninstall: mentra-ai
+    Found existing installation: mentra-ai 0.1.0
+    Not uninstalling mentra-ai at /workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages, outside environment /workspace/scratch/1f23dd50e066/verified-pr154/.venv
+    Can't uninstall 'mentra-ai'. No files were found to uninstall.
+Successfully installed mentra-ai-0.1.0

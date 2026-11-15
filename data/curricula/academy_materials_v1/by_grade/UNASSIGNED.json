@@ -1,0 +1,725 @@
+{
+  "grade": "UNASSIGNED",
+  "source_documents": [
+    {
+      "id": "academy-pilot-S0-01",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8bddecbc579c9d19855716f04517e2abfd16d5b3fea503d64f058c8d70572bae"
+    },
+    {
+      "id": "academy-pilot-S0-02",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "dbb7755c49c6ce1617789eed57629e1ece6b1ce3ca78829847b0b253b384dbdc"
+    },
+    {
+      "id": "academy-pilot-S0-03",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "5755b88cbd1bf7a3d39afac84c05aeb901ea3a71eae007a1bc0de77909ab2fca"
+    },
+    {
+      "id": "academy-pilot-S0-04",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "b411f150bec0386f404975bb8d62669808743d7a122c266ee7e92761ab01d94e"
+    },
+    {
+      "id": "academy-pilot-S0-05",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "f56f5c66a8daf38ed2d221903c4066f8bbba7ae2a9aded925f9b8b8bf2ee48e3"
+    },
+    {
+      "id": "academy-pilot-S1-01",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "b3a89c3e816ec72a9a09fb9ea81ccacd7ab924b4ac913cb541c5b404e10d42ea"
+    },
+    {
+      "id": "academy-pilot-S1-02",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "74aea57bda4e28bfbd42e1dc0014e581eed6650569bcff0e42a90d2ddbb460ae"
+    },
+    {
+      "id": "academy-pilot-S1-03",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "4798a14a481635a946a6a02bba25d47f8c6abccf26deab113325573210e40eb8"
+    },
+    {
+      "id": "academy-pilot-S1-04",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "5af228e02382b4c02b313b203b1fd359e935078154a13382e5ee970d34a4ce30"
+    },
+    {
+      "id": "academy-pilot-S1-05",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "6d4e968cc26a60deb9f97d49accc699e6371240d133acad180b23b89868ffca4"
+    },
+    {
+      "id": "academy-pilot-S1-06",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "807ba9e73eada1d53a5902b77f2417a20013ea6c6d7048fa2c535f3d8c38d6f3"
+    },
+    {
+      "id": "academy-pilot-S1-07",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "a930e2d26473c4631cbea49cf0e8029645b240f2ac0b1f5514968d7a0359709a"
+    },
+    {
+      "id": "academy-pilot-S2-01",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "999969a6f916acfd294c47af1d08d53c01ed703c13074c2cac53170fcedc58db"
+    },
+    {
+      "id": "academy-pilot-S2-02",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "ca158ebf1b9a8cd7157a99469d31345ae18607c6b92b8ff3e57234436ed27dff"
+    },
+    {
+      "id": "academy-pilot-S2-03",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "c6e12e4b7dab4f1e54ab3215ddfc1448b618db9cee8a278892f947995af96ba2"
+    },
+    {
+      "id": "academy-pilot-S2-04",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7e09a1612b297f89db02072efd02b4ca1cb2f149551c4ca0ab123241fc070e9a"
+    },
+    {
+      "id": "academy-pilot-S2-05",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "94469c3d7d7cd3c2073e53ab3cb103a137ed150cb5d753c40c46cb741242a516"
+    },
+    {
+      "id": "academy-pilot-S2-06",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "305cf7dca6662a9803956e0bf5c6f719b0c294f8ea333447e54242212e1ecfc4"
+    },
+    {
+      "id": "academy-pilot-S2-07",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "1f375e28a7ecbe2866c0f61f08933e936d28b020ae2bade9d8dbde93c5f7c516"
+    },
+    {
+      "id": "academy-pilot-S2-08",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "cc10a51548b6dd647e8449fb31d8ea837eaa7eb020748885d04454be158fbb5c"
+    },
+    {
+      "id": "academy-pilot-S2-09",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "6c2826cfd7fdbd517326e905bd6f0ded5d3360fba71d58a7fa6031110a87828e"
+    },
+    {
+      "id": "academy-pilot-S2-10",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "4923b0e6f030cd7de60f8c17e5f17900dbf2c039d6bfa3bb7df489bc65a3bd81"
+    },
+    {
+      "id": "academy-pilot-S2-11",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "ba12db03a22016eb57dea87ef7142beed62fea262761d9d426a1d3aeaee66771"
+    },
+    {
+      "id": "academy-pilot-S3-01",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "5c9040bcb52cdc08b23811cd1c3bdb65fc683b92d029faf6b044ae041efe14d4"
+    },
+    {
+      "id": "academy-pilot-S3-02",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e855503d013c1d9186c8d79d239a5f79f27beba2240daae80abb355e2e0d7d65"
+    },
+    {
+      "id": "academy-pilot-S3-03",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "f0b7e38fcd88b10063504042e1a753b44307e83f394c561c8384d384a75be652"
+    },
+    {
+      "id": "academy-pilot-S3-04",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "9aa8eebccba9ead6e3f9e9974c1c2940310ce4b44e607bec2828015f5242a480"
+    },
+    {
+      "id": "academy-pilot-S3-05",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "0fee64d7378b64ad41ed4de0e7179c0b02045c4f492ce8511cbf10c442a44a84"
+    },
+    {
+      "id": "academy-pilot-S3-06",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "b131bd30dda50fc923968805d73ac76449ef7329d42ec0b9797bca06a52eeb2b"
+    },
+    {
+      "id": "academy-pilot-S3-07",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "b576af062a9e2e24c5bed0107c26d11196a60024de188e4841ab2f28293ea904"
+    },
+    {
+      "id": "academy-pilot-S3-08",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "162c1d051acd10a806e916c2c5c79f494076f53e49fc44e2d5afbd42a6b0b8f0"
+    },
+    {
+      "id": "academy-pilot-S3-09",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2f9cd5bc1f0e9ba99f246982fffa82b981503c3c4af9e3dc0d41a6444c94745c"
+    },
+    {
+      "id": "academy-pilot-R-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "d9e6d8e3cd3155574591d3e59c5804a814a175e705551717f894518448454c48"
+    },
+    {
+      "id": "academy-pilot-R-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "c67d933ef24b9be4cc79a5c160ef32991eb6cc0c9b44da98f08b278d2baa5bed"
+    },
+    {
+      "id": "academy-pilot-R-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "ce28de38f272ccb7a1e099eb7ecca4b0c2536e0b9d7a928f87010a01b6cc1aaa"
+    },
+    {
+      "id": "academy-pilot-R-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7594abfa7bde87799fd9823b3b5f582ed02af108e95009590f87038ede5abeee"
+    },
+    {
+      "id": "academy-pilot-R-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "84d18cc28787bd85b1151646cc192849f7c5cdaeeae7e739102d453dc798d9cf"
+    },
+    {
+      "id": "academy-pilot-R-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "310a3fc5d2cbee81edc95cf5c40d3b15b53df93952f87da6fed2092c249336fd"
+    },
+    {
+      "id": "academy-pilot-R-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "cbdd3a75f9d9fde22633e6584720b99b89367fb1a2fe46d0e7176410c32a9ba2"
+    },
+    {
+      "id": "academy-pilot-R-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "73510f461a6f2d9591e5b54c14cb78d9b11b064f5094348870bb3a3cd893d1c7"
+    },
+    {
+      "id": "academy-pilot-R-009",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "4189fc78a2b16a0014d304f41b175b359839472900541a5d27a6e267e10de4e5"
+    },
+    {
+      "id": "academy-pilot-R-010",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7d6d3774defb458083aa6396e3a8452398199098f0e74e73223aab64546b563f"
+    },
+    {
+      "id": "academy-pilot-R-011",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "26c86be9d569d4bf07ca9ede485179b00b839401322b97513346bbfa38e634a5"
+    },
+    {
+      "id": "academy-pilot-R-012",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7d8b02ddf9d13733ce9426d4570fae1b963b5e6a28cfaacb28683b2c112f2486"
+    },
+    {
+      "id": "academy-pilot-R-013",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "aa10e1e77254dbd670c485d41ad053e3cdca0a5e998bdab171f54d42dbc44412"
+    },
+    {
+      "id": "academy-pilot-R-014",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2f28a058a98dd99beafa72ff68a8d1b34682b6b64eb70e1500a2d6c2766bc492"
+    },
+    {
+      "id": "academy-pilot-R-015",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e5bcc76b3ced85369f9a177b2f7b7970e095143b46f47fb48059701042e8fe89"
+    },
+    {
+      "id": "academy-pilot-R-016",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "a752148e1bdbad995428ee73218c3324e8bc820249a168ca258b7bb65f1619f6"
+    },
+    {
+      "id": "academy-pilot-R-017",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "42d44634afa3c3574245c6f8d9df17623ad78a66f70454fae5d15904f2c223c4"
+    },
+    {
+      "id": "academy-pilot-R-018",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "54a4a605009d3066a84bbcc1843a1abf6dfcf4b9b4b30b8e70d381854a199764"
+    },
+    {
+      "id": "academy-pilot-R-019",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8d97ffa1a0d40f4b263001df0f7debd4d451f2ca884b86d0cf9836ed3740899a"
+    },
+    {
+      "id": "academy-pilot-R-020",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "069ed43d2c2429312b8e6b9c68e9993c424dbc084d649f7745a7ebe68ac87984"
+    },
+    {
+      "id": "academy-pilot-D-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "5ac35d8fe836ce26fec9139a68129465992dfcd1988771d69617defda130b7e4"
+    },
+    {
+      "id": "academy-pilot-D-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "35ae8294d6e073ac05be91df70383a70e7b2b85763594673910477f42e497049"
+    },
+    {
+      "id": "academy-pilot-D-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "1c23869b3e251c7a13d07ee614bec741791f04343d2029f91e365440aec3aea1"
+    },
+    {
+      "id": "academy-pilot-D-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "470581a5815a3b1f3148a604d9f024e459568e91b061ef171054e994d781cda5"
+    },
+    {
+      "id": "academy-pilot-D-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8abefa880d60afce6599e4d37d1fb664e19dd0e07e7acd1666c8dc6f547bb406"
+    },
+    {
+      "id": "academy-pilot-D-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "d45b92aa265c790bdcb9e261b95459daf4d2f1d7322b1f4cdde0b991caf15511"
+    },
+    {
+      "id": "academy-pilot-D-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e038c17acc237bc4d7c8a8a014617b8482525292f54fc98ac4dad2d1c879ee72"
+    },
+    {
+      "id": "academy-pilot-D-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "f22727970cb3a4b277d922d3e8be15a7ee4102e11a2017d398f87d666d1fe235"
+    },
+    {
+      "id": "academy-pilot-D-009",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2e3b8c245f82fedce2fdf52037df68c11fbab07eead9f12d0c263c2d6e7f8b3b"
+    },
+    {
+      "id": "academy-pilot-D-010",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "fa8d32e33857d025c2db6f78768a65a058b75c8aab2af6a3daf2bcbbf7388713"
+    },
+    {
+      "id": "academy-pilot-V0-01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e09bec8f561e1c37f2e116174c8829c5f191fc9b0bb4e055009c7644b978a43d"
+    },
+    {
+      "id": "academy-pilot-V1-01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "114cbd6b278c3db6155302add8c27d3316d7784ca310b50512bb39c9876480c4"
+    },
+    {
+      "id": "academy-pilot-V2-01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "10fad6508fa285f94789596acf724ff4ee2d5aab240852043b6822a56397232c"
+    },
+    {
+      "id": "academy-pilot-V3-01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2964c9b8e458570e51abb8c1a3dffc69ed040244943ecfcce28f0d352da5646f"
+    },
+    {
+      "id": "academy-pilot-V-R01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "3a010e2423aced8ac7fe02ae1d0ff89857f4ec9c8c53eac768c62fa0be3a6562"
+    },
+    {
+      "id": "academy-pilot-V-R02",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8b4f5880ac0b57a04f69d6d6294dcb0369b5c72a41f83566f318a7f3b8aac6bd"
+    },
+    {
+      "id": "academy-pilot-V-R03",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "cbea4be1975dda657aab73d868032ae90c5293a7e4fc2cefceb252d4538816b6"
+    },
+    {
+      "id": "academy-pilot-V-R04",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "44d51e3292d89aaa650fc23d7262fb84571fa794d10decd8f0b9e786efcdad9c"
+    },
+    {
+      "id": "academy-pilot-V-D01",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "438b2e6cafac212568aa2cd2583f8952bc7cabbbd3c91c6859f0e13c60f5f5ea"
+    },
+    {
+      "id": "academy-pilot-V-D02",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "a78ff6925e253922dd30beebb63df9cc6572b7f289854f0e7e2cbbb26ae466cd"
+    },
+    {
+      "id": "academy-b07-train-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "d0f918e3f82e4ef997716cacbcf2ffa0aa0a385a8b26e529441de863d38de6dc"
+    },
+    {
+      "id": "academy-b07-train-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "6e11241956defa707788bbad7b0ab492ded53f75fd10c0deb3d820febcdf42f1"
+    },
+    {
+      "id": "academy-b07-train-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "3c2438046de4ab35881b9b32e284af9db0a38b7897d611cda2f4adb206d7c4aa"
+    },
+    {
+      "id": "academy-b07-train-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "be72d293687672dd776d9875261da17a36b1bf2fee22816e61d6a0dd9380ecdf"
+    },
+    {
+      "id": "academy-b07-train-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "e5caa91a4149c06b02368ac68b62522884cfdb1d292350b97c886f89abbaf7eb"
+    },
+    {
+      "id": "academy-b07-train-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "b44cb59760c679625e24c4f1234b6ded7fd843b22e25d90d5b2e67cd31821842"
+    },
+    {
+      "id": "academy-b07-train-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "6d1c4508e3c4bd8039e9417038d9692e48c9705491145e5bec77cab8c6ec53b8"
+    },
+    {
+      "id": "academy-b07-train-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "6582e3b768c00f7d8d355a593c22aba2717978642030769d6cb420e88a3e6e39"
+    },
+    {
+      "id": "academy-b07-train-009",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "7601558daee3414163d057e2bad9f1e9e8166838a8220625e87b50773bea4bf9"
+    },
+    {
+      "id": "academy-b07-train-010",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "2ed885ffd7ab89f98e3c0bc744a72b2713bc40d18ea4eb3e5870595c757cc1fc"
+    },
+    {
+      "id": "academy-b07-train-011",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "d367b3baecdbd674a57b258e9903fedfea8152d7c85278b02f9fe161c5a88545"
+    },
+    {
+      "id": "academy-b07-train-012",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "f64d42f35d0cb7d3bd103e2acd4aa5563f4b6a42c1f0b20194a77c4a4c4eea71"
+    },
+    {
+      "id": "academy-b07-train-013",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "370926792d43a81f868c7b9442db6c945d81d8ab703fc052a63dfcb29702a7f4"
+    },
+    {
+      "id": "academy-b07-train-014",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "985268908e51e04fde3b9286ce316c67a0adc5e610175556d6d7ef6fa57e4b84"
+    },
+    {
+      "id": "academy-b07-train-015",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "722c1f4cbe0663329a639e8b1a18d606dddc39a62097008d862f8c2ee82259fc"
+    },
+    {
+      "id": "academy-b07-train-016",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "e2fd207f1cc7a13559f97ef40e44b6879487cb7f5b3fce100b17e3b37b7e82c3"
+    },
+    {
+      "id": "academy-b07-development-001",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "1cee23e27e00a5e588d26dbda0fdb2775f90a378b47ba7572eaa56f8bef79210"
+    },
+    {
+      "id": "academy-b07-development-002",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "c621e50687a18ed61fa7207a1f3e8bd76811132f3af428852e3b22fea1d00b1b"
+    },
+    {
+      "id": "academy-b07-development-003",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "fc7ef50948dab423cbd9b32fdf030f7875aa0d3e2e8bd656e8f38b8f9daabb92"
+    },
+    {
+      "id": "academy-b07-development-004",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch07_sentence_composition_v0.9.0/documents.jsonl",
+      "sha256": "3ccd15700bc7e6b44bf68355e0468d3fe1aabd096475fae54e9c43c81298e380"
+    },
+    {
+      "id": "academy-b08-train-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "9efd695f1b6f054dc9e73c9ac55c8ecdfd6e4dc0ba05c52a1475454296d10bf9"
+    },
+    {
+      "id": "academy-b08-train-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "5c7d1ee54586d1d0418e67e306bb53508ef793fa9f11f3b149691e2b1fceb22c"
+    },
+    {
+      "id": "academy-b08-train-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "49c8ba9172279ff2d484d63c837049a4da9c8483513800dd9e8d2ca8d560e7c3"
+    },
+    {
+      "id": "academy-b08-train-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "503a7f87c6c593817ed4eb4880a9c06c42e572c2dcf07fac4a195dc769866cfd"
+    },
+    {
+      "id": "academy-b08-train-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "99ce9b4492eaa0bc1a6a09b3106d093935a2092490108464a90063c0a42a0c1c"
+    },
+    {
+      "id": "academy-b08-train-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "9fa9e5834b840c24d2a1bc12d831536f3a37f6bef13df9c2e325a91ee2668c80"
+    },
+    {
+      "id": "academy-b08-train-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "a7aaf69ed5861a1aa51f2eddb2d07cadaeabc31319de46795eac8c9b87a3538e"
+    },
+    {
+      "id": "academy-b08-train-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "76b4366a0183ae397115fbf127298b600b5b9b1fff48a249ee870aad4485b0bf"
+    },
+    {
+      "id": "academy-b08-train-009",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "7a8e875410149a07dac083a29bed854daf24962975bc5a5ab7f2f769c8b79527"
+    },
+    {
+      "id": "academy-b08-train-010",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "3592262febaa6ba9352e40a2bf7f52a7a25becd6329ab4d02075a14c21afbdd8"
+    },
+    {
+      "id": "academy-b08-train-011",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "22a530a66cb218664359de1ef2b175af88e1e1a95e9c5df4e30a46f7754a490f"
+    },
+    {
+      "id": "academy-b08-train-012",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "0dd02e16aa6374acec7a5cfe9766272a1e1eb5632896fc0b29b301a71449f9d8"
+    },
+    {
+      "id": "academy-b08-train-013",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "a92af55deaec317a3501250d510cb4f0ca10e44c97020e1fdd0aae08d2609165"
+    },
+    {
+      "id": "academy-b08-train-014",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "14dd92c12f9feb68d8862655924d4e88be2a61b7e5eb2ae2e38f209141274d78"
+    },
+    {
+      "id": "academy-b08-train-015",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "5dcec0301b7f498e93764cd0fe8835201b942673b6e68adf479236d2ca7efeea"
+    },
+    {
+      "id": "academy-b08-train-016",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "5e889467d52fd0457511ae822a45db1b9592109d519f4360fd568dd3dffdde2a"
+    },
+    {
+      "id": "academy-b08-development-001",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "9a9270fce374f94fa3a4987dd4eec6fe08bf14f773de8a9c71e76d277b9cce5b"
+    },
+    {
+      "id": "academy-b08-development-002",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "00281b1de3dcb52026a4e63980fafd4e4a4cae74bedc523a602700206b202e09"
+    },
+    {
+      "id": "academy-b08-development-003",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "f3ee97517182bca5d5e7875bd50cfd02da7207149e7c769e61463000cd2b07e5"
+    },
+    {
+      "id": "academy-b08-development-004",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "6ee22d26529ff59cb21d75ac7ecc1beab0f0054753af2c08ad89f268c5dd57ca"
+    },
+    {
+      "id": "academy-b08-development-005",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "d95ce1cf1ce29c3c05af042b1008a98d50f82bf2d06dd3c631305e6c3d5ebb78"
+    },
+    {
+      "id": "academy-b08-development-006",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "c3b6954633ce8b552743d76fed805d7e8dbae6196080e6f704883a76cc22113c"
+    },
+    {
+      "id": "academy-b08-development-007",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "e0dcebab21bbec05adf1a15af4f0ed81fec322547f76341f9db8f1badcbb5aaa"
+    },
+    {
+      "id": "academy-b08-development-008",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch08_grammar_relations_v1.0.0/documents.jsonl",
+      "sha256": "dbcc1678719241248ce2a66499306d383c1e3c078b50a7a965b54cd762107f8a"
+    }
+  ],
+  "proposed_lesson_ids": [
+    "F1-01",
+    "F1-02",
+    "F1-03",
+    "F1-04",
+    "F2-01",
+    "F2-02",
+    "F2-03",
+    "F2-04",
+    "F3-01",
+    "F3-02",
+    "F3-03",
+    "F3-04",
+    "F3-05",
+    "F4-01",
+    "F4-02",
+    "F4-03",
+    "F4-04",
+    "F4-05"
+  ],
+  "source_total": 116,
+  "lessons_provisional": 18,
+  "school_grade_certified": false,
+  "model_grade_mastered": false
+}

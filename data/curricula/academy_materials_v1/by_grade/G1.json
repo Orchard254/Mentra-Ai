@@ -1,0 +1,305 @@
+{
+  "grade": "G1",
+  "source_documents": [
+    {
+      "id": "academy-batch01-B01-TR-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "1e16983869e0eb7025dbf9a21c7a068672d6090c3aac608b043511572fb20655"
+    },
+    {
+      "id": "academy-batch01-B01-TR-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "3ed98a88fbef46a85b4b1f34842e23c6046d1f846b57e6928b88caec9d3189ac"
+    },
+    {
+      "id": "academy-batch01-B01-TR-009",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "843ab9761e63a52b3d7f23e40ac008470ffb9352fc5878f5f717d86b4941fe78"
+    },
+    {
+      "id": "academy-batch01-B01-DV-003",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7cd304d810182476fb69b5d6b6365e3c1b73fdb63711f5215b612d3338b6af6c"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-015",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2298bddd0f6f59bf7f10c958c997003d806641901604661af124236703b97316"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-016",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "537be4e01cf547b6c80c0d145f44ec406764078c12ebf53b7e4296ff2f55c8ea"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-017",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "37654cec57212eccc2a0e67be94a79c231f614b55ad933bfb030cbebb4b38e24"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-018",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "230c620fc4bd96f23888d465a1b7306b8ec640f1f7e2cbe57ef1531865151b45"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-019",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7e817ea7a081086c545072557d10c3357ad1addf3509adbbec35ab1c6c764e43"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-020",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "2ab9f8f9cc4879ee210c5cfa1d3d3931f7ed7098f4a3867ed95e4f270efa3424"
+    },
+    {
+      "id": "academy-batch02-B02-LESSON-021",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8139ee901df7115d0fabaa9724d59ffbeaeca7995e9d7686c900c01d2b6b1c1c"
+    },
+    {
+      "id": "academy-batch02-B02-READ-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "6b7cef4ab2c12ba3da373105653e1154bb9fe2029c3757bbaba982bdd8f2bc21"
+    },
+    {
+      "id": "academy-batch02-B02-READ-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "11a6b23a55fd8b33a16207e405c9324549a6bad703d8826cf737b0040e9c3359"
+    },
+    {
+      "id": "academy-batch02-B02-READ-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e938d83ee8a1c5db34a9315479c0589dd16f7a4ccae39eeca4c68aabe365b4f4"
+    },
+    {
+      "id": "academy-batch02-B02-READ-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "13cd0b3e29e026ef4f12d07ec5a870801970b0324d57f6d3b258933039211fe6"
+    },
+    {
+      "id": "academy-batch02-B02-READ-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "94ad7a952105b73264a131bfd59261cebc2709b5850494faa65b24a7740d43a0"
+    },
+    {
+      "id": "academy-batch02-B02-DIALOGUE-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "da19f80e4dc9187ccda9eadd18c39630d78270ef91da1ece90f998b9e53daeeb"
+    },
+    {
+      "id": "academy-batch02-B02-DIALOGUE-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "c5f2466e711c8d169f9da91f7a01040f1c89250b71a3da09f7bfae3dd6581aad"
+    },
+    {
+      "id": "academy-batch02-B02-DEV-003",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "22d30bc3171e4d9daec983184dc4b9396ceb6dde47c6c00b9059a78bc031567e"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "f799e37b0b6a9ad1bc99fafcd938a537efae62143330cfbd1534ea5a295a7402"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "4e0fd7ad0fdc0fc3b52e879ab14b250c927c832090a5d17fc3e788d656da38fb"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "cdc2c9e91fbae95af479e4894a1dc12fc11cefb6b9998dbfb8ba0495a0a134ee"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "8ce136631efc56bfc5678cbbbd9318ca0c6b119c7c4dbd52c0c6a44b39ed3d1a"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "c8dfd1d46eeb1ea682d9b11ed67b01ee9f252d9a84fe9654d6db3b0822ed65b6"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-lesson-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "1c8b72f5e048b6583d2454bc5c1db67568834b8d4b57e06028d8c586008cd77b"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "79504f04f3bd72f2eb58384e9ff402febb8f5a28a8f4c8457b1714cbe8611a91"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "15eb56f8a5e3bd667f376b771e826bd61e2fbed91764d4626c26bd1f650faf89"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "e312e41fd404ee1170a888897bac5c6adc0dcdfa2c5dde066bf2d79762c8efdf"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "6c60a7ebb43c2714e1f1a17a6470d7c919c4b0777a5f73d45754d8bcd6eb5721"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-005",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "3fcb8d0e94b20b95d2bbaaa1b77cb59648278eeadb1a642fff1d4028071e26fb"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-006",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "82cd677426184256dba60f40ad27eba85c316836d5620cc72bb84035de787176"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-007",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "19067c5cdee4c9f36967902b7da936cf22737827645f5eed40ad6049f06ea9c3"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-train-reading-008",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "3cc657db7a8b65e56221adddda8a23afe359bd5654eff46346600a3860d079c0"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-development-reading-001",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "7e3d1b06658e946fa27464dd3b9349a9b43b1b91337d6d481cb6e597c965242e"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-development-reading-002",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "cce397fc6ae4cda73318b9126da5550b3564a5f7870b081b1202220c8cb8600f"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-development-reading-003",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "a6fd070e5a7f23f10944cc816c42d71144ed0bd3189b3a1ea5fd5fb37c9c01a4"
+    },
+    {
+      "id": "academy-batch03-mentra-b03-development-reading-004",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_native_v05/documents.jsonl",
+      "sha256": "5bb194fcab8fa9d2be9d5eb5af82a653ec5f1356a96e8166378a1585239d3568"
+    },
+    {
+      "id": "academy-b05-train-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+      "sha256": "60ebc814b04879a81b0c23bd988f07c1c3441c4de9a1177141d7b850ed1c80ea"
+    },
+    {
+      "id": "academy-b05-train-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+      "sha256": "5dbced8b5fd7dd6eb0107d3198647d3739049d51416c7765f2478ec9db2cd09b"
+    },
+    {
+      "id": "academy-b05-train-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+      "sha256": "c6dc24e643a3267cfc2c9e66560e82e7b9b2e75e1fe661d174de1eb9f43ddd43"
+    },
+    {
+      "id": "academy-b05-train-004",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+      "sha256": "1dbbe6e463e6ff6b1afbc12e0c560517c5a8de10e895bb877dcfe0800fe6cd09"
+    },
+    {
+      "id": "academy-b05-development-001",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+      "sha256": "6d94ecef68ba70fa85542c89da8a32f35ce2df10af37d92f16910fcbf54fb9f0"
+    },
+    {
+      "id": "academy-b06-train-001",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+      "sha256": "84274de0583d2b3e9e411728b41f907fa8765ad269858652ca453a4586d17811"
+    },
+    {
+      "id": "academy-b06-train-002",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+      "sha256": "f4cc90c499cec89ef3a257779b6c8a7497d545329c83940b65fc3e8a13ce020f"
+    },
+    {
+      "id": "academy-b06-train-003",
+      "split": "train",
+      "source_path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+      "sha256": "f136d103268cab57a090082b2894cb9d3467963f001560a78121376f43c992f9"
+    },
+    {
+      "id": "academy-b06-development-004",
+      "split": "development",
+      "source_path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+      "sha256": "0ae75b1dd0f71aa99ea3f46ec8a0a2e30863d86c96eed5a5d6c09d0072ac0cc3"
+    }
+  ],
+  "proposed_lesson_ids": [
+    "K1-01",
+    "K1-02",
+    "K1-03",
+    "K1-04",
+    "K1-05",
+    "K2-01",
+    "K2-02",
+    "K2-03",
+    "K2-04",
+    "K2-05",
+    "K2-06",
+    "P1-01",
+    "P1-02",
+    "P1-03",
+    "P1-04",
+    "P1-05",
+    "P1-06",
+    "P1-07"
+  ],
+  "source_total": 46,
+  "lessons_provisional": 18,
+  "school_grade_certified": false,
+  "model_grade_mastered": false
+}

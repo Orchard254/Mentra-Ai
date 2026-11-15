@@ -103,3 +103,12 @@ def test_metric_not_confused_with_correct_sentences():
     b = a + ["river"]
     assert retained_token_coverage(text, [b])[0] > retained_token_coverage(text, [a])[0]
     assert retained_token_coverage(text, [b])[1] == retained_token_coverage(text, [a])[1]
+
+def test_inspect_checks_source_hash_and_span_without_assert(tmp_path):
+    db = tmp_path / "provenance.sqlite"
+    reader = ReadingMemory(db)
+    reader.read("The cow is an animal.", "study")
+    with connect(db) as con:
+        con.execute("UPDATE observations SET raw='The cow is a vehicle.' WHERE source='study'")
+    with pytest.raises(ValueError, match="provenance"):
+        reader.inspect(1)

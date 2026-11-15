@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import math
+from decimal import Decimal, InvalidOperation
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -80,6 +81,12 @@ class Exercise:
             text(obj[key], key)
         if obj["evaluator"] not in EVALUATORS:
             raise ValueError("unregistered answer evaluator")
+        if obj["evaluator"] == "numeric":
+            try:
+                if not Decimal(obj["answer"]).is_finite():
+                    raise ValueError("numeric evaluator requires a finite numeric target")
+            except InvalidOperation as error:
+                raise ValueError("numeric evaluator requires a numeric target") from error
         provenance(obj["provenance"])
         if not isinstance(obj["hints"], list):
             raise ValueError("hints must be an ordered list")
@@ -145,7 +152,7 @@ def validate_manifest(obj: dict) -> None:
                "objectives", "prerequisites", "concept", "modality", "input_format", "answer_format",
                "data", "training", "hint_policy", "replay", "evaluation", "graduation", "provenance",
                "engineering_only"})
-    if obj["schema"] != SCHEMA or obj["version"] != 1:
+    if obj["schema"] != SCHEMA or type(obj["version"]) is not int or obj["version"] != 1:
         raise ValueError("unsupported lesson schema/version")
     for key in ("id", "title", "stage", "grade", "subject", "language", "skill", "input_format", "answer_format"):
         text(obj[key], key)

@@ -34,11 +34,14 @@ def read_ledger(path: str | Path) -> dict:
     return obj
 
 
-def initialize(path: Path, parent: dict, *, engineering_only: bool) -> dict:
+def initialize(path: Path, parent: dict, *, engineering_only: bool, baselines: tuple[Lesson, ...] = (),
+               baseline_paths: tuple[str, ...] = ()) -> dict:
     if path.exists():
         raise ValueError("cannot replace existing curriculum")
     obj = {"schema": SCHEMA, "safe_checkpoint": parent, "engineering_only": engineering_only,
-           "competencies": {}, "history": [], "exam_reservations": {}}
+           "competencies": {}, "active": {}, "history": [], "exam_reservations": {},
+           "baselines": [{"manifest": path, "dataset_sha256": lesson.sha256}
+                         for path, lesson in zip(baseline_paths, baselines)]}
     write_ledger(path, obj)
     return read_ledger(path)
 
@@ -80,20 +83,24 @@ def curriculum_status(lessons: tuple[Lesson, ...], ledger: dict) -> dict:
     for skill, lesson in skills.items():
         reasons = prerequisites(lesson, ledger)
         completed = skill in ledger["competencies"]
+        active = any(e["skill"] == skill for e in ledger.get("active", {}).values())
         failures = [h for h in ledger["history"] if h["skill"] == skill and h["status"] == "rejected"]
         rows.append({"skill": skill, "subject": lesson.manifest["subject"],
-                     "status": "completed" if completed else "blocked" if reasons else "failed" if failures else "eligible",
+                     "status": "completed" if completed else "active" if active else
+                     "blocked" if reasons else "failed" if failures else "eligible",
                      "reasons": [] if completed else reasons})
     return {"competencies": rows}
 
 
 def accepted_lessons(ledger: dict) -> tuple[Lesson, ...]:
     lessons = []
-    for evidence in ledger["competencies"].values():
+    for evidence in [*ledger.get("baselines", []), *ledger["competencies"].values()]:
         lesson = Lesson.load(evidence["manifest"])
         if lesson.sha256 != evidence["dataset_sha256"]:
             raise ValueError("accepted prior lesson data changed")
         lessons.append(lesson)
+    if len({lesson.manifest["skill"] for lesson in lessons}) != len(lessons):
+        raise ValueError("duplicate prior skill evidence")
     return tuple(lessons)
 
 
@@ -116,6 +123,7 @@ def decide(path: Path, ledger: dict, *, run_id: str, lesson: Lesson, manifest: s
                 "reasons": reasons, "candidate": candidate, "parent": ledger["safe_checkpoint"],
                 "report": report}
     ledger["history"].append(decision)
+    ledger.get("active", {}).pop(run_id, None)
     if not reasons:
         ledger["safe_checkpoint"] = candidate
         ledger["competencies"][lesson.manifest["skill"]] = {

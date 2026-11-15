@@ -1,0 +1,55 @@
+{
+  "schema": "mentra-exercise-lesson-v1",
+  "id": "engineering/copy-example",
+  "version": 1,
+  "title": "Copying format example (engineering only)",
+  "stage": "foundational-symbols",
+  "grade": "engineering",
+  "subject": "symbols",
+  "language": "en",
+  "skill": "copy-example",
+  "objectives": ["Verify native exercise loading and training"],
+  "prerequisites": [],
+  "concept": "Preserve symbol identity and order.",
+  "modality": "text",
+  "input_format": "text instruction",
+  "answer_format": "exact text followed by EOS",
+  "data": {
+    "train": "train.jsonl",
+    "diagnostic": "diagnostic.jsonl",
+    "validation": "validation.jsonl",
+    "transfer": "transfer.jsonl",
+    "examination": "examination.jsonl"
+  },
+  "training": {
+    "steps": 2,
+    "batch_size": 1,
+    "gradient_accumulation": 1,
+    "learning_rate": 0.001,
+    "clip_norm": 1.0,
+    "optimizer_policy": "reset",
+    "max_seconds": 120
+  },
+  "hint_policy": {
+    "max_level": 1,
+    "attempts_per_level": 1,
+    "max_attempts": 3,
+    "diagnostic_feedback": false
+  },
+  "replay": {"fraction": 0.15},
+  "evaluation": {"max_new_tokens": 4},
+  "graduation": {
+    "transfer": 0,
+    "examination": 0,
+    "retention": 0,
+    "max_retention_drop": 1,
+    "per_family": {}
+  },
+  "provenance": {
+    "source": "Mentra original synthetic engineering example",
+    "license": "CC0-1.0",
+    "verified": true,
+    "authorized": true
+  },
+  "engineering_only": true
+}

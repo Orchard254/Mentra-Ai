@@ -38,3 +38,16 @@ def test_invalid_records(key, value):
 def test_malformed_manifest():
     with pytest.raises(ValueError, match="fields"):
         validate_manifest({"schema": "unsupported"})
+
+
+def test_related_records_are_grouped_before_reproducible_split():
+    from mentra.data.partitioning import grouped_split
+    records = [record(str(i), str(i)) for i in range(12)]
+    records[1]["template"] = records[0]["template"]
+    result = grouped_split(records, seed=7)
+    repeated = grouped_split(list(reversed(records)), seed=7)
+    assert result == repeated
+    assert result["assignments"]["0"] == result["assignments"]["1"]
+    assert all(result["partitions"].values())
+    with pytest.raises(ValueError, match="five independent"):
+        grouped_split([record()], seed=7)

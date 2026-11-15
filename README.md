@@ -1,5 +1,110 @@
 # Mentra AI
 
+## V2 attempt-first learning (experimental branch)
+
+Working offline machinery is exposed through `mentra v2 academy`. It uses the
+existing native V2 Transformer, not another model. Accepted external checkpoints
+and the frozen tokenizer are never overwritten. No architecture completion or
+engineering fixture grants official Academy mastery.
+
+```powershell
+python scripts/verify_attempt_first.py
+mentra v2 academy demo --device cpu --out runs/attempt-first-demo
+mentra v2 academy validate --manifest data/curricula/engineering_example/manifest.json
+mentra v2 academy inventory --root data/curricula --out runs/coverage.json
+```
+
+Use a **new output directory** for each demo. The demo writes three lesson runs:
+copying, ordered combination with at least 15% supervised-token rehearsal, and an
+impossible-answer rejection/rollback fixture. All predictions are actual greedy
+neural generations. The tiny untrained student may score zero; copying/joining
+use explicitly zero-threshold **engineering-only** transitions so both machinery
+paths execute without pretending that the model learned the skills.
+
+Each lesson run writes `contract.json`, pre-update `teaching.json`, immutable
+native training checkpoints, cached independent assessments, `report.json` and
+`summary.md`. Reports include raw responses/token IDs, help levels, supervised
+new/replay tokens, input tokens, optimizer updates, measured parameter changes,
+retention, runtime and parent/candidate hashes. `inspect --report <path>` displays
+the full record. Engineering success and learning acceptance are separate.
+
+### Preparing and running real lessons
+
+Canonical educational data lives under **`data/curricula/`**, not `datasets/`.
+Copy the small `data/curricula/engineering_example/` format, not its content or
+zero thresholds. The complete executable contract is in `data/lessons.py` under
+`src/mentra/`; `exercise_fixtures.py` also creates a five-level, two-lesson example.
+
+* A version-1 `mentra-exercise-lesson-v1` manifest separates stage, grade, subject,
+  skill, objectives, prerequisites, provenance/license, data paths, budgets and
+  predeclared graduation/retention thresholds from exercise JSONL.
+* Five distinct nonempty partitions are required: `train`, `diagnostic`,
+  `validation`, `transfer`, `examination`. Relative paths stay inside the manifest
+  directory. Real protected exam files should remain outside Git and private.
+* Each exercise needs a stable ID, problem, verified answer, registered evaluator
+  (`exact`, `casefold`, `numeric`), explanation, ordered `{level,text}` hints,
+  worked steps, difficulty, family/template/generation/source group IDs, skill,
+  language, subject and verified/authorized provenance. `illustration` and
+  `concepts` are optional. UTF-8 symbols and text diagrams work; photographs and
+  other modalities are rejected because no visual encoder is implemented.
+* Sources, templates, generation groups and normalized duplicate questions cannot
+  cross partitions, including prior-lesson memory. Split related records together.
+  Family similarities are reported for independent audit; metadata checks cannot
+  establish semantic novelty or factual truth by themselves.
+* Dataset authors independently verify labels and license/authorization before
+  setting provenance flags. Diagnostic labels become supervision only with
+  `hint_policy.diagnostic_feedback=true`. Validation, transfer and examination
+  labels never become training or replay. Missing validators/hints fail clearly.
+* Manifest `training` controls steps, batch size, gradient accumulation, learning
+  rate, clipping, runtime and explicit optimizer `reset`/`continue` policy.
+  `replay.fraction` is at least 0.15 for previous-lesson rehearsal. Prompt and
+  guidance labels are masked; answers and EOS alone are supervised.
+* The existing 53-card draft pack is inventoried as **partial, unapproved and
+  unloadable**, not silently converted, authorized or counted as grade coverage.
+  It still needs verified executable records and independent scored partitions.
+
+Continue trusted existing weights (substitute actual paths and SHA-256):
+
+```powershell
+mentra v2 academy run --manifest data/curricula/my_lesson/manifest.json --checkpoint checkpoints/student.pt --checkpoint-sha256 <sha256> --ledger runs/academy-lineage/ledger.json --out runs/my-lesson --device cpu
+```
+
+For a deliberately new isolated experimental lineage, use `--experiment` instead
+of a checkpoint. Subsequent lessons use the **same ledger**, whose hash-verified
+safe head supplies the weights. Prerequisites require completed evidence from that
+lineage; no V1 or engineering competency transfers to official Academy status.
+New/failed skills cannot skip prerequisites. A candidate advances only after
+new-skill and old-skill gates pass; rejection keeps the previous safe checkpoint.
+An imported checkpoint alone does not assert any prerequisite competency.
+When importing a trained parent into a **new** non-engineering ledger, supply
+`--prior-manifest <previous-lesson-manifest>` for its previous skills (repeatable).
+These verified TRAIN/validation baselines provide rehearsal and retention probes,
+but do not invent prerequisite graduation. The ledger preserves their data hashes.
+
+Exact exercise recovery uses the **original arguments** plus `--resume`.
+`--stop-after N` can deliberately interrupt a predeclared schedule for verification.
+Changed data, tokenizer, model, engine or settings are rejected; original attempts
+and completed assessments are reused. This does not change the existing V2
+`recover` or V1 exact-resume semantics. A crash after sealed-exam reservation
+without a saved result fails closed rather than silently re-examining.
+
+```powershell
+mentra v2 academy evaluate --manifest data/curricula/my_lesson/manifest.json --checkpoint checkpoints/candidate.pt --checkpoint-sha256 <sha256> --split validation --out runs/public-evaluation.json
+mentra v2 academy compare --manifest data/curricula/my_lesson/manifest.json --checkpoint checkpoints/student.pt --checkpoint-sha256 <sha256> --seeds 42 43 44 --out runs/method-comparison --device cpu
+```
+
+Protected exams execute only inside gated lesson runs and are reserved against
+reuse within a lineage. Keep that ledger; starting a fresh ledger is not permission
+to tune against an already observed exam. Public evaluation cannot graduate a skill.
+Comparison arms share initial weights, verified targets, supervised-token/update
+budgets and seed schedules; the guidance actually shown determines guided training
+contexts. Later lineage weights can diverge. Exposure, initial-assessment overhead,
+wall time, acquisition, transfer and retention are reported separately per seed.
+No method is presumed to win.
+
+The sections below include historical V1 descriptions and older status statements.
+They do not override this V2 exercise interface or reopen archived development.
+
 ## Active track: V2
 
 **Owner decision, 2026-11-15:** V2 is the sole active student and development track.

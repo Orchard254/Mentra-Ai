@@ -34,6 +34,7 @@ def options_for(lesson: Lesson, model: dict, *, seed: int, device: str) -> Langu
 def run_lesson(manifest: str | Path, out: str | Path, ledger: str | Path, *,
                checkpoint: str | Path | None = None, checkpoint_sha256: str | None = None,
                tokenizer_path: str | Path | None = None, experiment: bool = False,
+               prior_manifests: tuple[str | Path, ...] = (),
                seed: int = 42, device: str = "cpu", method: str = "attempt-first",
                resume: bool = False, stop_after: int | None = None) -> dict:
     """Never changes accepted external checkpoints; own ledger advances only after gates."""
@@ -44,18 +45,22 @@ def run_lesson(manifest: str | Path, out: str | Path, ledger: str | Path, *,
     with run_lock(ledger.parent), run_lock(out):
         return _run(lesson, str(Path(manifest).resolve()), out, ledger, checkpoint=checkpoint,
                     checkpoint_sha256=checkpoint_sha256, tokenizer_path=tokenizer_path,
+                    prior_manifests=prior_manifests,
                     experiment=experiment, seed=seed, device=device, method=method,
                     resume=resume, stop_after=stop_after)
 
 
-def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokenizer_path,
+def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokenizer_path, prior_manifests,
          experiment, seed, device, method, resume, stop_after):
     started = time.perf_counter()
     if method not in {"attempt-first", "teach-first"}:
         raise ValueError("invalid learning method")
     registration = out / "contract.json"
+    baseline_paths = tuple(str(Path(p).resolve()) for p in prior_manifests)
+    baselines = tuple(Lesson.load(p) for p in baseline_paths)
     request = {"lesson_sha256": lesson.sha256, "seed": seed, "device": device,
-               "method": method, "experiment": experiment, "engine": engine_identity()}
+               "method": method, "experiment": experiment, "engine": engine_identity(),
+               "baselines": [b.sha256 for b in baselines]}
     if registration.exists():
         contract = json.loads(registration.read_text(encoding="utf-8"))
         if contract["request"] != request or contract["ledger"] != str(ledger):
@@ -92,6 +97,8 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
             raise ValueError("no registered lesson to recover")
         if ledger.exists():
             record = read_ledger(ledger)
+            if baselines and [b.sha256 for b in baselines] != [b["dataset_sha256"] for b in record.get("baselines", [])]:
+                raise ValueError("cannot change baseline evidence in an existing lineage")
             parent = record["safe_checkpoint"]
             if checkpoint and (not checkpoint_sha256 or file_sha256(checkpoint) != checkpoint_sha256 or
                                checkpoint_sha256 != parent["sha256"]):
@@ -116,22 +123,35 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
         if tokenizer_path and ByteBPE.load(tokenizer_path).sha256 != tokenizer.sha256:
             raise ValueError("frozen tokenizer mismatch")
         options = options_for(lesson, model, seed=seed, device=device)
+        if (origin and origin["global_step"] and not ledger.exists() and not baselines and
+            not lesson.manifest["engineering_only"]):
+            raise ValueError("trained imported parent requires --prior-manifest data for rehearsal and retention")
+        if any(e.fingerprint in {receipt[1] for receipt in tokenizer.sources}
+               for e in lesson.exercises if e.partition != "train"):
+            raise ValueError("evaluation record leaked into tokenizer fitting")
         student = Student(options, tokenizer, origin=origin,
                           optimizer_policy=lesson.manifest["training"]["optimizer_policy"])
         if origin is None:
             root = save(student.session.snapshot(step=0, history=[], sources={"root": lesson.sha256}), out / "root")
             parent = checkpoint_ref(root)
         if not ledger.exists():
-            record = initialize(ledger, parent, engineering_only=lesson.manifest["engineering_only"])
+            record = initialize(ledger, parent, engineering_only=lesson.manifest["engineering_only"],
+                                baselines=baselines, baseline_paths=baseline_paths)
         reasons = prerequisites(lesson, record)
         if reasons:
             atomic_json({"status": "blocked", "reasons": reasons}, out / "blocked.json")
             raise ValueError("; ".join(reasons))
+        if any(e["skill"] == lesson.manifest["skill"] for e in record.get("active", {}).values()):
+            raise ValueError("skill has an interrupted active run; recover it rather than starting another")
         contract = {"schema": "mentra-exercise-run-contract-v1", "request": request,
                     "lesson": lesson.manifest, "dataset_hashes": lesson.file_hashes,
                     "parent": parent, "options": asdict(options), "ledger": str(ledger),
                     "run_id": digest({"out": str(out), "request": request, "parent": parent})}
         atomic_json(contract, registration)
+        record.setdefault("active", {})[contract["run_id"]] = {
+            "skill": lesson.manifest["skill"], "lesson": lesson.manifest["id"], "output": str(out)}
+        write_ledger(ledger, record)
+        record = read_ledger(ledger)
         recovery = None
     reasons = prerequisites(lesson, record)
     if reasons:
@@ -178,6 +198,11 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
               "assessments": assessments, "retention_before": teaching["retention_before"], "retention_after": after,
               "replay_ids": [e.id for e in replay], "warnings": list(lesson.warnings),
               "runtime": student.session.runtime.identity(), "elapsed_seconds": time.perf_counter() - started,
+              "inference_costs": inference_costs(student, teaching, assessments, after),
+              "learning_efficiency": {
+                  "post_practice_accuracy_per_new_label": assessments["train"]["accuracy"] / training["costs"]["new_labels"],
+                  "transfer_accuracy_per_optimizer_update": assessments["transfer"]["accuracy"] / training["costs"]["updates"],
+                  "scope": "descriptive bounded-run ratios, not causal efficiency or evidence of mastery"},
               "limitations": ["Engineering fixtures never grant official Academy graduation.",
                               "Public retention probes are not sealed confirmation.",
                               "Passing this pipeline does not establish understanding or general intelligence."]}
@@ -187,6 +212,25 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
     if file_sha256(parent["path"]) != parent["sha256"]:
         raise ValueError("safe parent checkpoint changed")
     return publish_report(out, {**report, "decision": decision})
+
+
+def inference_costs(student, teaching, assessments, after):
+    attempts = [event for trace in teaching["coaching"]["traces"] for event in trace["events"]
+                if event["event"] == "attempt"]
+    evaluation = [row["response"] for result in (*assessments.values(), *after.values(),
+                  *teaching["retention_before"].values()) for row in result["raw"]]
+    responses = [event["response"] for event in attempts] + evaluation
+    first = [event["response"] for event in attempts if event["phase"] == "first_independent"]
+    guidance_events = [event for trace in teaching["coaching"]["traces"] for event in trace["events"]
+                       if event["event"] == "guidance"]
+    return {"neural_generations": len(responses),
+            "prompt_tokens": sum(1 + len(student.tokenizer.encode(r["prompt"])) for r in responses),
+            "generated_tokens": sum(len(r["token_ids"]) for r in responses),
+            "independent_initial_generations": len(first),
+            "initial_assessment_generated_tokens": sum(len(r["token_ids"]) for r in first),
+            "guidance_events": len(guidance_events),
+            "guidance_tokens_shown": sum(len(student.tokenizer.encode(e["text"])) for e in guidance_events),
+            "worked_solution_exposures": sum(e["level"] >= 4 for e in guidance_events)}
 
 
 def cached_assessment(student, lesson, partition, out, ledger, record, run_id, candidate):

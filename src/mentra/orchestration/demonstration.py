@@ -65,19 +65,22 @@ def compare(manifests: tuple[str | Path, ...], out: str | Path, *, seeds: tuple[
     paired = []
     for seed in seeds:
         arms = {r["method"]: r for r in rows if r["seed"] == seed}
-        for a, b in zip(arms["attempt-first"]["lessons"], arms["teach-first"]["lessons"]):
-            if a["parent"]["weights_sha256"] != b["parent"]["weights_sha256"]:
-                # Later accepted weights may diverge if future adaptive training is added.
-                raise ValueError("comparison arms no longer share comparable lesson initialization")
+        for index, (a, b) in enumerate(zip(arms["attempt-first"]["lessons"], arms["teach-first"]["lessons"])):
+            if index == 0 and a["parent"]["weights_sha256"] != b["parent"]["weights_sha256"]:
+                raise ValueError("paired comparison must start from identical native weights")
             ac, bc = a["training"]["costs"], b["training"]["costs"]
             if any(ac[k] != bc[k] for k in ("updates", "new_labels", "replay_labels")):
                 raise ValueError("comparison training budgets are not matched")
             paired.append({"seed": seed, "lesson": a["lesson"]["id"], "matched_training_budgets": True,
-                           "initial_weights_sha256": a["parent"]["weights_sha256"]})
+                           "attempt_parent_weights_sha256": a["parent"]["weights_sha256"],
+                           "teach_parent_weights_sha256": b["parent"]["weights_sha256"],
+                           "later_lineage_divergence_permitted": index > 0})
     result = {"schema": "mentra-teaching-comparison-v1", "individual_results": rows, "paired_checks": paired,
               "conclusion": "No presumed winner. Inspect acquisition, transfer, retention and all-in costs separately.",
               "method_contract": "The same verified targets and schedule are used. Attempt-first assesses before "
                                  "guidance; teach-first presents worked guidance before initial practice. "
+                                 "Supervised guided rows use the guidance actually required/shown in each arm; "
+                                 "alternating independent rows remove assistance. Input/exposure costs may differ. "
                                  "No labels are selected using examination outcomes."}
     atomic_json(result, out / "comparison.json")
     atomic_text("# Teaching-method comparison\n\n" + result["conclusion"] +

@@ -60,3 +60,35 @@ def test_matched_comparison_retains_each_seed(tmp_path):
     result = compare((a, b), tmp_path / "compare", seeds=(3, 4), experiment=True)
     assert len(result["individual_results"]) == 4
     assert len(result["paired_checks"]) == 4
+
+
+def test_retention_alone_rejects_and_optimizer_continuation_works(tmp_path):
+    torch.set_num_threads(1)
+    a, b, _ = write_fixtures(tmp_path / "fixtures")
+    ledger_path = tmp_path / "ledger/ledger.json"
+    parent = run_lesson(a, tmp_path / "a", ledger_path, experiment=True)
+    obj = json.loads(b.read_text())
+    obj["training"]["optimizer_policy"] = "continue"
+    obj["graduation"]["retention"] = 1.0
+    b.write_text(json.dumps(obj))
+    result = run_lesson(b, tmp_path / "b", ledger_path, experiment=True)
+    assert result["decision"]["status"] == "rejected"
+    assert result["decision"]["reasons"] == ["retention failed: copy"]
+    assert read_ledger(ledger_path)["safe_checkpoint"] == parent["candidate"]
+    state = load(result["candidate"]["path"])
+    assert state["optimizer_steps"] == 4
+    assert state["initial_weights_sha256"] == parent["candidate"]["weights_sha256"]
+    # Same protected answers cannot be used to tune another candidate.
+    with pytest.raises(ValueError, match="examination already consumed"):
+        run_lesson(b, tmp_path / "retry", ledger_path, experiment=True)
+
+
+def test_crash_after_decision_recovers_without_duplicate_acceptance(tmp_path):
+    torch.set_num_threads(1)
+    a, _, _ = write_fixtures(tmp_path / "fixtures")
+    ledger = tmp_path / "ledger/ledger.json"
+    report = run_lesson(a, tmp_path / "run", ledger, experiment=True)
+    (tmp_path / "run/report.json").unlink()
+    recovered = run_lesson(a, tmp_path / "run", ledger, experiment=True, resume=True)
+    assert recovered == report
+    assert len(read_ledger(ledger)["history"]) == 1

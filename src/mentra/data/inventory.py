@@ -6,7 +6,7 @@ from pathlib import Path
 
 from ..artifacts.checkpoints import file_sha256
 from ..tokenization.bpe import digest
-from .lessons import Lesson, PARTITIONS
+from .lessons import Exercise, Lesson, PARTITIONS, check_leakage
 
 
 def inventory(root: str | Path) -> dict:
@@ -25,6 +25,26 @@ def inventory(root: str | Path) -> dict:
                 continue
             row = {key: raw.get(key) for key in ("id", "title", "skill", "grade", "stage", "subject", "prerequisites")}
             row.update(path=str(path), counts={p: 0 for p in PARTITIONS}, problems=[], checksum=None, loadable=False)
+            present, checked, preflight_errors = {}, [], []
+            if isinstance(raw.get("data"), dict):
+                for partition, relative in raw["data"].items():
+                    if partition not in PARTITIONS or not isinstance(relative, str):
+                        continue
+                    source = (path.parent / relative).resolve()
+                    if source.is_relative_to(path.parent.resolve()) and source.is_file():
+                        present[partition] = file_sha256(source)
+                        lines = source.read_text(encoding="utf-8").splitlines()
+                        row["counts"][partition] = len(lines)
+                        for index, line in enumerate(lines, 1):
+                            try:
+                                checked.append(Exercise.parse(json.loads(line), partition))
+                            except (ValueError, TypeError) as error:
+                                preflight_errors.append(f"{source}:{index}: {error}")
+            try:
+                check_leakage(checked)
+            except ValueError as error:
+                preflight_errors.append(str(error))
+            row["checksum"] = digest({"manifest": raw, "present_files": present})
             try:
                 lesson = Lesson.load(path, require_ready=False)
                 row["counts"] = {p: len(lesson.split(p)) for p in PARTITIONS}
@@ -37,6 +57,9 @@ def inventory(root: str | Path) -> dict:
                 row.update(status="missing", problems=[str(error)])
             except (ValueError, TypeError, KeyError) as error:
                 row.update(status="invalid", problems=[str(error)])
+            if preflight_errors:
+                row.update(status="invalid", problems=list(dict.fromkeys(row["problems"] + preflight_errors)),
+                           loadable=False)
             rows.append(row)
         except (ValueError, OSError) as error:
             rows.append({"path": str(path), "status": "invalid", "problems": [str(error)], "loadable": False})

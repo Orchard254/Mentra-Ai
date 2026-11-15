@@ -19,7 +19,8 @@
         "packing.py",
         "lessons.py",
         "inventory.py",
-        "exercise_fixtures.py"
+        "exercise_fixtures.py",
+        "partitioning.py"
       ]
     },
     "tokenization": {

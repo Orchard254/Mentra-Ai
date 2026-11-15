@@ -18,7 +18,10 @@ from ..tokenization.bpe import digest
 def engine_identity() -> str:
     root = Path(__file__).resolve().parents[1]
     files = ("training/exercises.py", "training/session.py", "modeling/language.py",
-             "tokenization/bpe.py", "inference/student.py", "curriculum/coaching.py")
+             "tokenization/bpe.py", "inference/student.py", "curriculum/coaching.py",
+             "data/lessons.py", "memory/continual.py", "evaluation/exercises.py",
+             "evaluation/graduation.py", "curriculum/progression.py", "orchestration/runner.py",
+             "artifacts/language.py", "training/language.py", "infrastructure/runtime.py")
     return digest({"torch": str(torch.__version__),
                    "source": {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files}})
 
@@ -76,12 +79,16 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
         raise ValueError("stop must advance within the predeclared schedule")
     # Preflight every supervised example, including all available guidance.
     training_rows = []
+    help_levels = {trace["id"]: max((event["level"] for event in trace["events"]
+                    if event["event"] == "guidance"), default=0)
+                   for trace in (teaching or {}).get("coaching", {}).get("traces", [])}
+    guided_rows = []
     for e in pool:
         training_rows.append(supervised(e, student.tokenizer, student.model.cfg.context_size,
                                        allow_diagnostic=policy["diagnostic_feedback"]))
-        supervised(e, student.tokenizer, student.model.cfg.context_size,
-                   assistance=guidance(e, policy["max_level"]),
-                   allow_diagnostic=policy["diagnostic_feedback"])
+        guided_rows.append(supervised(e, student.tokenizer, student.model.cfg.context_size,
+                           assistance=guidance(e, help_levels.get(e.id, policy["max_level"])),
+                           allow_diagnostic=policy["diagnostic_feedback"]))
     replay_rows = [supervised(e, student.tokenizer, student.model.cfg.context_size) for e in replay]
     started = time.perf_counter()
     checkpoint = None
@@ -96,9 +103,7 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
             x, y = (replay_rows if old else training_rows)[index]
             # Alternate independent corrected practice with verified worked guidance.
             if not old and step % 2 == 0:
-                x, y = supervised(e, student.tokenizer, student.model.cfg.context_size,
-                                  assistance=guidance(e, policy["max_level"]),
-                                  allow_diagnostic=policy["diagnostic_feedback"])
+                x, y = guided_rows[index]
             y = y.clone()
             if quota is not None:
                 positions = (y != 0).nonzero().flatten()

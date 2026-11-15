@@ -34,8 +34,11 @@ def assess(student, exercises: tuple[Exercise, ...], *, limit: int) -> dict:
 
 def aggregate(rows: list[dict]) -> dict:
     groups = {}
+    templates = {}
     for row in rows:
         groups.setdefault(row["family"], []).append(row["correct"])
+        templates.setdefault(row.get("template", row["family"]), []).append(row["correct"])
     return {"count": len(rows), "accuracy": sum(r["correct"] for r in rows) / len(rows) if rows else None,
             "by_family": {key: {"count": len(v), "accuracy": sum(v) / len(v)} for key, v in groups.items()},
+            "by_template": {key: {"count": len(v), "accuracy": sum(v) / len(v)} for key, v in templates.items()},
             "raw": rows}

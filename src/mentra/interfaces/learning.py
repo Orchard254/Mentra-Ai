@@ -35,6 +35,8 @@ def add_commands(commands) -> None:
     run.add_argument("--checkpoint", type=Path)
     run.add_argument("--checkpoint-sha256")
     run.add_argument("--tokenizer", type=Path)
+    run.add_argument("--prior-manifest", type=Path, action="append", default=[],
+                     help="imported student's verified prior data for replay/retention, not prerequisite graduation")
     run.add_argument("--experiment", action="store_true", help="authorize isolated new experimental initialization")
     run.add_argument("--seed", type=int, default=42)
     run.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
@@ -96,6 +98,7 @@ def _execute(args) -> dict:
     if operation == "run":
         result = run_lesson(args.manifest, args.out, args.ledger, checkpoint=args.checkpoint,
             checkpoint_sha256=args.checkpoint_sha256, tokenizer_path=args.tokenizer,
+            prior_manifests=tuple(args.prior_manifest),
             experiment=args.experiment, seed=args.seed, device=args.device, resume=args.resume,
             stop_after=args.stop_after)
         return {"report": str(args.out / "report.json"), "decision": result.get("decision"),

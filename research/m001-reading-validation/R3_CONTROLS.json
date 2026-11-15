@@ -1,0 +1,35 @@
+{
+  "nearest_char_ngram_primary": 1.0,
+  "primary_count": 24,
+  "stress_target_words": [
+    "wetlands",
+    "cliffs",
+    "dunes",
+    "branches",
+    "wetlands",
+    "cliffs",
+    "dunes",
+    "branches",
+    "wetlands",
+    "cliffs",
+    "dunes",
+    "branches"
+  ],
+  "stress_nearest_accuracy": 1.0,
+  "models": [
+    {
+      "seed": 17,
+      "primary_exact": 1.0,
+      "primary_permuted_notes": 1.0,
+      "changed_wording_exact": 0.0,
+      "changed_wording_n": 12
+    },
+    {
+      "seed": 29,
+      "primary_exact": 1.0,
+      "primary_permuted_notes": 1.0,
+      "changed_wording_exact": 0.0,
+      "changed_wording_n": 12
+    }
+  ]
+}

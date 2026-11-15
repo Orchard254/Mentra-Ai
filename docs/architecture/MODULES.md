@@ -64,3 +64,7 @@ python -m build --no-isolation
 ```
 
 For model behavior, additionally run relevant real train/generate/resume and isolated test data; do not treat directory structure as scientific progress.
+
+## M001-R3: Native trained comparator (research-only)
+
+The existing `training` domain now contains `reading.py`, which supplies mechanically generated self-supervised exercises from the local observation ledger to the **same canonical Transformer architecture**. This updates *scratch research weights* only and cannot advance the accepted F1 student lineage, demonstrate semantic understanding or bypass the Academy F2 prerequisite. The `trainer.py` exact-resume behavior, modeling/tokenization blob fingerprints and 16-domain boundaries remain unchanged. See ADR 0009 and [R3 evidence](../../research/m001-reading-validation/R3_REPORT.md).

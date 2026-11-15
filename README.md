@@ -1,15 +1,3 @@
-## Read, compare, and explain provisional patterns (M001-R2, draft)
-
-After `mentra read` or `mentra study-reading`, use:
-
-```powershell
-mentra compare-reading --db output/reading.sqlite --limit 20
-mentra compare-reading --db output/reading.sqlite --source chapter-one
-mentra study-reading --file chapter.txt --source chapter-one --question "Does cow eat grass?" --review --compare
-```
-
-The optional second pass compares observations **already in memory** and returns their original source IDs, exact spans, and explicit reasons a pair may share a pattern. It separates repeated source claims, contradictions, reversed participant roles, shared relations and mere word overlap. **Every result remains provisional.** This is a programmed, limited grammar/lexical baseline; no neurons or accepted native weights are merged or updated. It does not decide which contradictory source is correct. If more than 250 observations are selected, narrow the comparison with `--source`. [R2 evidence](research/m001-reading-validation/R2_REPORT.md) and [ADR 0008](docs/architecture/adr/0008-second-pass-pattern-rationale.md).
-
 # Mentra AI
 
 **An original neural student educated continuously through a Kenya-inspired curriculum: teach one lesson, examine mastery, preserve prior knowledge, then advance using the same evolving weights.**
@@ -50,6 +38,18 @@ For Windows PowerShell, enter each command on one line or replace backslash cont
 ## Permanent module ownership for AI agents
 
 **16 subsystem boundaries exist: 9 original active domains, 1 active read-side M001 memory prototype and 6 reserved domains.** M001 memory is **not** native neural continual learning or confirmed understanding. The [machine-readable domain registry](architecture/modules.json), [module map](docs/architecture/MODULES.md), and [architecture decision](docs/architecture/adr/0003-subsystem-contracts.md) specify every stable folder, canonical first file and individual test path. The tests reject unregistered flat code, numbered/temporary modules and missing tests when a mechanism is activated. We intentionally do **not** create empty Python placeholders for hypothetical features. The external commands `mentra doctor|train|generate|inspect|evaluate` stay unchanged.
+
+## Read, compare, and explain provisional patterns (M001-R2, draft)
+
+After `mentra read` or `mentra study-reading`, use:
+
+```powershell
+mentra compare-reading --db output/reading.sqlite --limit 20
+mentra compare-reading --db output/reading.sqlite --source chapter-one
+mentra study-reading --file chapter.txt --source chapter-one --question "Does cow eat grass?" --review --compare
+```
+
+The optional second pass compares observations **already in memory** and returns their original source IDs, exact spans, and explicit reasons a pair may share a pattern. It separates repeated source claims, contradictions, reversed participant roles, shared relations and mere word overlap. **Every result remains provisional.** This is a programmed, limited grammar/lexical baseline; no neurons or accepted native weights are merged or updated. It does not decide which contradictory source is correct. If more than 250 observations are selected, narrow the comparison with `--source`. [R2 evidence](research/m001-reading-validation/R2_REPORT.md) and [ADR 0008](docs/architecture/adr/0008-second-pass-pattern-rationale.md).
 
 ## M001 prototype: active reading and source-evidence retrieval (draft)
 

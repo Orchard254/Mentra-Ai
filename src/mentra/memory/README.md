@@ -1,5 +1,7 @@
 # memory subsystem
 
+**R2 refinement:** Candidate generation starts with shared words in the short-term note sketches. The original source is inspected only after a pair attracts attention, and that interpretation is provisional. Reversed roles/negation cannot automatically be resolved from notes alone. No candidate is forced if notes have no shared tokens; this can miss genuine relations.
+
 ## R2 — comparison rationale, read-side only
 
 `patterns.py` reads the already-stored SQLite observations in a separate second pass, reports tentative *why* pairs look related (same supported-form source claim, opposite polarity, swapped roles, shared relation/object or lexical overlap only), and cites each original span. It never merges claims or updates native neural weights. A source claim remains distinct from verified world truth; matching source claims are **not independent confirmations**. Runtime is bounded to 250 observations / 40 displayed examples. See ADR 0008 and `research/m001-reading-validation/R2_REPORT.md`.

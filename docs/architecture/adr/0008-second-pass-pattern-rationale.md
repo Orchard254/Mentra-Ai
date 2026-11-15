@@ -25,6 +25,10 @@ No new top-level Python module, new permanent model architecture, or additional 
 - `study-reading --compare` is optional; long reading sessions do not silently fail when their accumulated observations exceed the comparison cap.
 - Explicit `compare-reading` CLI can compare all sources or a single source.
 
+## Note-first selection refinement (2026-11-15)
+
+The initial implementation interpreted every raw sentence pair directly. That diverged from the owner's two-stage reading requirement. A documented engineering correction now **selects candidate pairs using the first-pass compact temporary notes**. Only candidates with at least one shared distinctive note token reopen original source text for the second-pass programmed interpretation. This visibly separates recurrence as an **attention signal** from the evidence needed to support a relationship. Unshared-but-meaningfully-related paraphrases may be missed; the algorithm is still not a learned parser. The correction and its 34 passing tests are recorded in `agents/tasks/READING_PATTERN_RATIONALE_AMENDMENT.md`.
+
 ## Evidence, alternatives and rollback
 - Existing surface-Jaccard candidate matching alone: cannot say why similar text is relevant and can conflate role swaps or factual negation.
 - Full neural pattern induction: experiments E137/E138 demonstrated significant out-of-template failure or equivalence to cheap memory; not justified for automatic promotion.

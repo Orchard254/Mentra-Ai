@@ -1,0 +1,54 @@
+{
+  "cross_split_exact_document_overlap": 0,
+  "cross_split_source_id_overlap": 0,
+  "known_limitations": [
+    "total corpus is too small for training a capable 12M-parameter language model",
+    "some guided prompts allow multiple correct answers",
+    "development split is not an independent sealed exam",
+    "validation samples expose existing lesson families; not a strong new-syntax benchmark",
+    "public publication owner-approved, but downstream reuse license and educational review are pending"
+  ],
+  "results": {
+    "dev": {
+      "document_count": 10,
+      "exact_text_duplicates": 0,
+      "kind_counts": {
+        "dialogue": 2,
+        "lesson": 4,
+        "reading": 4
+      },
+      "source_hashes_valid": true,
+      "stage_counts": {
+        "S0": 1,
+        "S1": 2,
+        "S2": 3,
+        "S3": 4
+      },
+      "topic_count": 4,
+      "unique_source_ids": true,
+      "word_count": 894
+    },
+    "train": {
+      "document_count": 62,
+      "exact_text_duplicates": 0,
+      "kind_counts": {
+        "dialogue": 10,
+        "lesson": 32,
+        "reading": 20
+      },
+      "source_hashes_valid": true,
+      "stage_counts": {
+        "S0": 5,
+        "S1": 10,
+        "S2": 23,
+        "S3": 24
+      },
+      "topic_count": 14,
+      "unique_source_ids": true,
+      "word_count": 6701
+    }
+  },
+  "scope": "automatic integrity only; independent human educational/editorial review pending",
+  "verdict": "pass_technical_integrity_not_pedagogical_certification",
+  "version": "0.1.0"
+}

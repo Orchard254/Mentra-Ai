@@ -84,6 +84,23 @@ def parser() -> argparse.ArgumentParser:
     e.add_argument("--windows", type=int, default=8)
     i = sub.add_parser("inspect", help="checkpoint metadata without loading arbitrary pickle code")
     i.add_argument("--checkpoint", required=True)
+    # M001 read-side memory: never a substitute for the accepted native student.
+    reading = sub.add_parser("read", help="archive a passage and create temporary sketches; no factual claims")
+    reading.add_argument("--file", type=Path, required=True)
+    reading.add_argument("--source", required=True)
+    reading.add_argument("--purpose", default="observe")
+    reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    for name, help_text in [
+        ("recall", "closed-book temporary notes without source text"),
+        ("review-reading", "explicitly reread source to repair one note gap"),
+        ("reading-patterns", "propose shared surface patterns, never facts"),
+    ]:
+        cmd = sub.add_parser(name, help=help_text)
+        cmd.add_argument("--source", required=True)
+        cmd.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    inspect_reading = sub.add_parser("inspect-reading", help="audit an original observation and provenance")
+    inspect_reading.add_argument("--id", required=True, type=int)
+    inspect_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
     return p
 
 
@@ -146,6 +163,20 @@ def main(argv: list[str] | None = None) -> int:
         tokens = torch.tensor(ByteTokenizer().encode(data.decode("utf-8")), dtype=torch.long)
         print(json.dumps({"checkpoint": args.checkpoint, "data_sha256": hashlib.sha256(data).hexdigest(),
                           "metrics": evaluate(model, tokens, windows=args.windows)}, indent=2))
+    elif args.cmd in {"read", "recall", "review-reading", "reading-patterns", "inspect-reading"}:
+        from ..memory.continual import ReadingMemory
+        reader = ReadingMemory(args.db)
+        if args.cmd == "read":
+            result = reader.read(args.file.read_text(encoding="utf-8"), args.source, args.purpose)
+        elif args.cmd == "recall":
+            result = reader.recall(args.source)
+        elif args.cmd == "review-reading":
+            result = reader.review(args.source)
+        elif args.cmd == "reading-patterns":
+            result = reader.discover(args.source)
+        else:
+            result = reader.inspect(args.id)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 
 

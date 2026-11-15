@@ -107,4 +107,7 @@ def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[tor
         rows.append(x)
         labels.append(y)
         budget -= count
-    return torch.stack(rows), torch.stack(labels)
+    x, y = torch.stack(rows), torch.stack(labels)
+    # Avoid projecting a full padded context when BPE compresses short documents.
+    width = int((x != 0).sum(1).max())
+    return x[:, :width], y[:, :width]

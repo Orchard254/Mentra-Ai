@@ -1,0 +1,71 @@
+{
+  "version": "0.3.0",
+  "counts": {
+    "new_lessons": 37,
+    "worked_answers": 111,
+    "reading_checks": 20,
+    "new_readings": 20,
+    "new_dialogues": 10,
+    "dev_documents": 5,
+    "public_dev_questions": 10,
+    "train_documents": 67,
+    "covered_existing_objectives": 15,
+    "covered_new_objectives": 37,
+    "total_coverage": 52,
+    "train_words": 9420,
+    "dev_words": 298
+  },
+  "stages": {
+    "PP1": 8,
+    "PP2": 11,
+    "G1": 14,
+    "G2": 15,
+    "G3": 19
+  },
+  "kinds": {
+    "lesson": 37,
+    "reading": 20,
+    "dialogue": 10
+  },
+  "checks": {
+    "unique_ids": true,
+    "unique_canonical_texts": true,
+    "distinct_train_dev_source_families": true,
+    "no_12gram_train_dev_overlap": true,
+    "sha256_matched": true,
+    "37_missing_objectives_covered": true,
+    "answers_present_in_lessons": true,
+    "no_sealed_exams_public": true
+  },
+  "errors": [],
+  "warnings": [],
+  "editorial_limitations": [
+    "Grammar text requires iterative human proofread; automatic tests do not certify linguistic perfection",
+    "KICD grade correspondence is independently proposed, not a claim of exact KICD sub-strand equivalence",
+    "Natural text variety remains too limited for a mature 12M-parameter language model",
+    "Dev answers are public diagnostics; never use as sealed mastery-exam evidence"
+  ],
+  "lexical_stats": {
+    "unique_word_types": 1618,
+    "total_word_tokens": 9420,
+    "type_token_ratio": 0.1718,
+    "highest_7gram_doc_pair_jaccard": [],
+    "docs_flagged_at_7gram_jaccard_0.16": 0
+  },
+  "editorial_review": {
+    "status": "author_side_ai_proofread_and_machine_checks",
+    "human_independent_reviewer": "not_performed",
+    "process": [
+      "Every new lesson includes a distinct rule explanation, examples, caveat, original reading and three worked answers",
+      "Prompt and correct answer for each worked item checked for presence and internal consistency",
+      "English-grammar overgeneralization safeguards included for SVO, noun/plural rules, agreement, question words, tenses and pronouns",
+      "Diverse original settings and named fictional characters rather than fixed sentence templates",
+      "Sample passages and dialogues inspected as complete texts; no extracted KICD lesson prose reproduced"
+    ],
+    "limitations": [
+      "Self review does not replace an independent qualified educator",
+      "Some writing tasks allow multiple acceptable outputs, so exact-match grading is inappropriate",
+      "Public development questions are accessible to any model trainer and do not qualify as sealed exams"
+    ]
+  }
+}

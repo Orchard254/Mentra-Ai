@@ -34,5 +34,19 @@
     "Text-only tasks do not test oral literacy skills",
     "Dataset too small for broad LM proficiency",
     "Semantic near-duplicate check not yet independently done"
-  ]
+  ],
+  "editorial_revision": {
+    "date": "2026-11-15",
+    "changed_nine_flagged_lesson_texts": true,
+    "changes_receipted": true,
+    "changed_count": 9,
+    "original_20_skill_graph_unchanged": true,
+    "total_284_source_union_verified": true,
+    "train": 237,
+    "development": 47,
+    "shared_12word_train_dev_phrases": 0,
+    "qualified_educator_review": false,
+    "native_python_tests_executed": false,
+    "source_training_activated": false
+  }
 }

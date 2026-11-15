@@ -13,3 +13,8 @@ A deliberately text-only focus: written letter forms, word structure, greetings 
 Structural QA conducted by author: per-record SHA-256 algorithm known-answer tests, 40 unique IDs and normalized texts, zero exact duplicates across the 256 proposed documents, zero common 12-word phrases between combined TRAIN and DEVELOPMENT. These checks do not establish semantic near-duplicate safety or teacher-level quality. Independent educator/editorial review, PP2 grade alignment audit and actual Python native-loader tests remain pending.
 
 No tokenizer was refit; no neural weights changed, no model training executed and no sealed exam answers released. The original existing dataset PRs remain intact. Public download of these project-original texts is not a blanket external reuse license.
+
+
+## Editorial update (2026-11-15)
+
+Nine grade-flagged TRAIN passages were rewritten in place with old/new SHA receipts, keeping all original document IDs, skill identities and prerequisites. See `EDITORIAL_REVISION.md`. The prospective combined corpus after the merged Batch05 and Batch06 additions is now **284 documents (237 TRAIN / 47 DEVELOPMENT)**, not the historical 256 projection. Source staging alone is not model-training activation or independent grade certification.

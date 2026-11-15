@@ -65,3 +65,23 @@ def test_model_dimensions_and_nonfinite_loss_rejected(monkeypatch):
     with pytest.raises(RuntimeError, match="nonfinite"):
         student.session.update([(torch.tensor([[1, 5]]), torch.tensor([[5, 2]]))])
     assert weights_digest(student.model) == initial
+
+
+def test_expanded_draft_inventory_counts_files_without_authorizing_them(tmp_path):
+    card = {"id": "one", "objective": "Example", "skill": "example", "school_grade_targets": ["G1"],
+            "stage": "stage", "subject": "subject", "prerequisites": []}
+    banks = {"cards": [card], "guided": [{"lesson_id": "one"}], "attempts": [],
+             "unanswered": [{"lesson_id": "one"}], "extra": [{"lesson_id": "one"}],
+             "diagnostic": [{"lesson_id": "one"}]}
+    for name, rows in banks.items():
+        (tmp_path / (name + ".jsonl")).write_text("".join(json.dumps(r) + "\n" for r in rows))
+    path = tmp_path / "manifest.json"
+    pack = {"schema_version": "mentra.attempt_first.pack.v1", "counts": {"training_exercises": 9999},
+            "content_files": {"lesson_cards": "cards.jsonl", "guided_train": "guided.jsonl",
+                "independent_attempt_train": "attempts.jsonl", "public_development_unanswered": "unanswered.jsonl",
+                "additional_train_banks": ["extra.jsonl"], "public_scored_diagnostic_banks": ["diagnostic.jsonl"]}}
+    path.write_text(json.dumps(pack))
+    result = inventory(path)
+    row = result["lessons"][0]
+    assert row["counts"] == {"train": 2, "diagnostic": 1, "validation": 0, "transfer": 0, "examination": 0}
+    assert not row["loadable"] and row["status"] == "partial" and result["ready"] == 0

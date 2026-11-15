@@ -77,18 +77,32 @@ def card_inventory(path: Path, pack: dict) -> list[dict]:
             raise ValueError("card pack path escapes manifest directory")
         loaded[key] = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
         hashes[key] = file_sha256(source)
+    for key in ("additional_train_banks", "public_scored_diagnostic_banks"):
+        loaded[key] = []
+        if not isinstance(files.get(key, []), list):
+            raise ValueError(f"{key} must list real data paths")
+        for relative in files.get(key, []):
+            source = (path.parent / relative).resolve()
+            if not source.is_relative_to(path.parent.resolve()):
+                raise ValueError("expanded card pack path escapes manifest directory")
+            loaded[key].extend(json.loads(line) for line in source.read_text(encoding="utf-8").splitlines())
+            hashes[key + ":" + relative] = file_sha256(source)
     rows = []
     for card in loaded["lesson_cards"]:
         counts = {p: 0 for p in PARTITIONS}
         counts["train"] = sum(r["lesson_id"] == card["id"]
-                              for key in ("guided_train", "independent_attempt_train") for r in loaded[key])
+                              for key in ("guided_train", "independent_attempt_train", "additional_train_banks")
+                              for r in loaded[key])
+        counts["diagnostic"] = sum(r["lesson_id"] == card["id"] for r in loaded["public_scored_diagnostic_banks"])
         rows.append({"id": card["id"], "title": card["objective"], "skill": card["skill"],
                      "grade": card["school_grade_targets"], "stage": card["stage"], "subject": card["subject"],
                      "prerequisites": card["prerequisites"], "counts": counts, "status": "partial", "loadable": False,
                      "checksum": digest({"card": card, "files": hashes}), "path": str(path),
                      "problems": ["draft card pack is not an executable exercise manifest",
                                   "training authorization/educator verification not granted",
-                                  "scored diagnostic, validation, independent transfer and protected exams missing"],
+                                  "independent scored validation, transfer and protected exams missing"] +
+                                 ([] if counts["diagnostic"] else ["scored diagnostic examples missing"]),
+                     "diagnostic_status": "public visible keys; unapproved, never a protected examination",
                      "unanswered_public_probes": sum(r["lesson_id"] == card["id"]
                                                     for r in loaded["public_development_unanswered"])})
     return rows

@@ -61,7 +61,9 @@ zero thresholds. The complete executable contract is in `data/lessons.py` under
   guidance labels are masked; answers and EOS alone are supervised.
 * The existing 53-card draft pack is inventoried as **partial, unapproved and
   unloadable**, not silently converted, authorized or counted as grade coverage.
-  It still needs verified executable records and independent scored partitions.
+  Counts include its additional TRAIN banks and separately keyed public diagnostics,
+  read from real files rather than declared manifest totals. It still needs
+  verified executable records, independent transfer/validation and protected exams.
 
 Continue trusted existing weights (substitute actual paths and SHA-256):
 

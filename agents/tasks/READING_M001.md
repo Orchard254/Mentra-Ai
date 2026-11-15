@@ -1,3 +1,7 @@
+## R1 evidence-aware reading integration (stacked draft)
+
+Implement `ask-reading` and `study-reading` on top of R0 with a separate deterministic evidence interpreter. Preserve the exact read/closed recall/review boundary, support a small syntactic subset, return claims only with source spans/hashes, report conflicting source statements instead of choosing a side, and abstain on quoted/negated/unsupported constructions. No neural training or accepted checkpoint mutation; the native Academy contract remains binding. The focused M001-R0+R1 local checks pass, while full-repo tests and independent review remain mandatory before merge.
+
 # MENTRA-M001-R0 — Build a read / recall / review diagnostic
 
 Gate: G02 preliminary language/data infrastructure ONLY; G00/G01 official gates not graduated. Based on user instruction to experiment with active reading once, then begin product implementation.

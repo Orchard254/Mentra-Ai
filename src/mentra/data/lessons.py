@@ -9,6 +9,8 @@ from pathlib import Path
 
 from ..artifacts.checkpoints import file_sha256
 from ..tokenization.bpe import digest
+from ..curriculum.strategies import (StrategyInstruction, parse_strategy,
+                                   validate_strategy_contract)
 
 SCHEMA = "mentra-exercise-lesson-v1"
 PARTITIONS = ("train", "diagnostic", "validation", "transfer", "examination")
@@ -68,13 +70,14 @@ class Exercise:
     concepts: tuple[str, ...]
     partition: str
     fingerprint: str
+    strategy: StrategyInstruction | None = None
 
     @classmethod
     def parse(cls, obj: dict, partition: str) -> Exercise:
         required = {"id", "skill", "problem", "answer", "evaluator", "explanation", "hints",
                     "worked_steps", "difficulty", "family", "template", "generation_group",
                     "source_group", "language", "subject", "provenance"}
-        keys(obj, required, {"illustration", "concepts"})
+        keys(obj, required, {"illustration", "concepts", "strategy"})
         if partition not in PARTITIONS:
             raise ValueError("unsupported exercise partition")
         for key in required - {"provenance", "hints", "worked_steps", "difficulty"}:
@@ -104,7 +107,8 @@ class Exercise:
                     "explanation", "family", "template", "generation_group", "source_group", "language", "subject")},
                    hints=tuple(hints), worked_steps=strings(obj["worked_steps"], "worked_steps"),
                    illustration=obj.get("illustration", ""), concepts=strings(obj.get("concepts", []), "concepts"),
-                   difficulty=number(obj["difficulty"], "difficulty", 0), partition=partition, fingerprint=digest(obj))
+                   difficulty=number(obj["difficulty"], "difficulty", 0), partition=partition, fingerprint=digest(obj),
+                   strategy=parse_strategy(obj["strategy"]) if "strategy" in obj else None)
 
 
 @dataclass(frozen=True)
@@ -139,6 +143,16 @@ class Lesson:
         if any(e.skill != obj["skill"] or e.language != obj["language"] or e.subject != obj["subject"] for e in records):
             raise ValueError("exercise skill/language/subject differs from manifest")
         warnings = check_leakage(records)
+        strategy = obj.get("strategy_learning")
+        if strategy is not None:
+            if any(e.strategy is None or e.strategy.id != strategy["id"] for e in records):
+                raise ValueError("every exercise must use the declared strategy ID")
+            for partition in ("train", "transfer", "examination"):
+                covered = {e.strategy.target for e in records if e.partition == partition}
+                if not set(strategy["required_targets"]).issubset(covered):
+                    raise ValueError(f"{partition} missing solution or strategy coverage")
+        elif any(e.strategy is not None for e in records):
+            raise ValueError("undeclared strategy annotations in lesson")
         if require_ready and any(not any(e.partition == p for e in records) for p in PARTITIONS):
             raise ValueError("ready lesson requires nonempty train/diagnostic/validation/transfer/examination")
         allowed = obj["hint_policy"]["max_level"]
@@ -151,7 +165,7 @@ def validate_manifest(obj: dict) -> None:
     keys(obj, {"schema", "id", "version", "title", "stage", "grade", "subject", "language", "skill",
                "objectives", "prerequisites", "concept", "modality", "input_format", "answer_format",
                "data", "training", "hint_policy", "replay", "evaluation", "graduation", "provenance",
-               "engineering_only"})
+               "engineering_only"}, {"strategy_learning"})
     if obj["schema"] != SCHEMA or type(obj["version"]) is not int or obj["version"] != 1:
         raise ValueError("unsupported lesson schema/version")
     for key in ("id", "title", "stage", "grade", "subject", "language", "skill", "input_format", "answer_format"):
@@ -167,6 +181,10 @@ def validate_manifest(obj: dict) -> None:
     if obj["skill"] in prerequisites:
         raise ValueError("self prerequisite")
     provenance(obj["provenance"])
+    if "strategy_learning" in obj:
+        validate_strategy_contract(obj["strategy_learning"])
+        if obj["training"]["batch_size"] * obj["training"]["gradient_accumulation"] < 2:
+            raise ValueError("strategy learning requires at least two train slots per update")
     keys(obj["data"], set(), set(PARTITIONS))
     for value in obj["data"].values():
         text(value, "data path")

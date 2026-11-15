@@ -22,7 +22,7 @@ def engine_identity() -> str:
     root = Path(__file__).resolve().parents[1]
     files = ("training/exercises.py", "training/session.py", "modeling/language.py",
              "tokenization/bpe.py", "inference/student.py", "curriculum/coaching.py",
-             "data/lessons.py", "memory/continual.py", "evaluation/exercises.py",
+             "data/lessons.py", "curriculum/strategies.py", "memory/continual.py", "evaluation/exercises.py",
              "evaluation/graduation.py", "curriculum/progression.py", "orchestration/runner.py",
              "artifacts/language.py", "training/language.py", "infrastructure/runtime.py")
     return digest({"torch": str(torch.__version__),
@@ -82,11 +82,19 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
     method = (teaching or {}).get("coaching", {}).get("method", "attempt-first")
     if method not in {"attempt-first", "teach-first"}:
         raise ValueError("unknown learning method in teaching receipts")
+    strategy_contract = lesson.manifest.get("strategy_learning")
     pool = lesson.split("train")
     if policy["diagnostic_feedback"]:
         pool += lesson.split("diagnostic")
     if not pool:
         raise ValueError("no teaching examples")
+    target_pools = {}
+    if strategy_contract:
+        target_pools = {target: [i for i, e in enumerate(pool)
+                         if e.strategy is not None and e.strategy.target == target]
+                        for target in strategy_contract["required_targets"]}
+        if any(not candidates for candidates in target_pools.values()):
+            raise ValueError("verified train examples required for both learning targets")
     if len({e.id for e in replay}) != len(replay) or set(e.id for e in replay) & set(e.id for e in pool):
         raise ValueError("replay must be unique and distinct from current exercises")
     if any(e.partition != "train" for e in replay):
@@ -100,6 +108,8 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
         "new_labels": 0, "replay_labels": 0, "input_tokens": 0, "updates": 0,
         "guided_new_examples": 0, "independent_new_examples": 0,
         "examples": {}, "seconds": 0., "parameter_delta_l2": 0.}
+    if strategy_contract and not recovery:
+        totals["new_labels_by_target"] = {target: 0 for target in strategy_contract["required_targets"]}
     history = list(recovery["loss_history"]) if recovery else []
     start, stop = recovery["step"] if recovery else 0, stop_after or cfg["steps"]
     if not start < stop <= cfg["steps"]:
@@ -145,11 +155,22 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
                 old_count += count
             else:
                 new_count += count
+                if strategy_contract:
+                    target = e.strategy.target
+                    by_target = totals.setdefault("new_labels_by_target", {})
+                    by_target[target] = by_target.get(target, 0) + count
             totals["examples"][e.id] = totals["examples"].get(e.id, 0) + 1
             rows.append((x, y))
 
-        for _ in range(cfg["batch_size"] * cfg["gradient_accumulation"]):
-            consume(int(torch.randint(len(pool), (), generator=session.rng)), False)
+        for slot in range(cfg["batch_size"] * cfg["gradient_accumulation"]):
+            if strategy_contract:
+                required = strategy_contract["required_targets"]
+                target = required[(step + slot) % len(required)]
+                candidates = target_pools[target]
+                index = candidates[int(torch.randint(len(candidates), (), generator=session.rng))]
+            else:
+                index = int(torch.randint(len(pool), (), generator=session.rng))
+            consume(index, False)
         if replay:
             fraction = lesson.manifest["replay"]["fraction"]
             required = math.ceil((totals["new_labels"] + new_count) * fraction / (1 - fraction)) - totals["replay_labels"]

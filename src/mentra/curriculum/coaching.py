@@ -3,10 +3,12 @@ from __future__ import annotations
 
 from ..data.lessons import Exercise
 from ..evaluation.exercises import grade
+from .strategies import strategy_guidance
 
 
 def guidance(exercise: Exercise, level: int) -> str:
     content = [hint for n, hint in exercise.hints if n <= level]
+    content.extend(strategy_guidance(exercise.strategy, level))
     if level >= 3:
         content.append(exercise.explanation)
     if level >= 4:
@@ -34,7 +36,11 @@ def coach(student, exercises: tuple[Exercise, ...], policy: dict, *, limit: int,
             correct = grade(exercise, response)
             events.append({"event": "attempt", "phase": phase, "level": level,
                            "response": response, "correct": correct})
-            events.append({"event": "feedback", "correct": correct})
+            feedback = {"event": "feedback", "correct": correct}
+            if not correct and exercise.strategy is not None:
+                feedback.update(review_phase=exercise.strategy.review_phase,
+                                review_source="teacher_annotation_not_neural_diagnosis")
+            events.append(feedback)
             return correct
 
         if method == "teach-first":

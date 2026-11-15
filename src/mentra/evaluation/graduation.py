@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..data.lessons import Lesson
 from ..memory.continual import retention_gate
+from ..curriculum.strategies import strategy_gate_reasons
 
 
 def graduation(lesson: Lesson, assessments: dict, before: dict, after: dict,
@@ -24,6 +25,7 @@ def graduation(lesson: Lesson, assessments: dict, before: dict, after: dict,
         for family in thresholds["per_family"]:
             if family not in result.get("by_family", {}):
                 reasons.append(f"{partition} missing required family: {family}")
+    reasons += strategy_gate_reasons(lesson.manifest.get("strategy_learning"), assessments)
     reasons += retention_gate(before, after, minimum=thresholds["retention"],
                               max_drop=thresholds["max_retention_drop"])
     if not lesson.manifest["engineering_only"] and (

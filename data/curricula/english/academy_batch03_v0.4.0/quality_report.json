@@ -1,0 +1,35 @@
+{
+  "version": "0.4.0",
+  "created": "2026-11-15",
+  "counts": {
+    "train": 40,
+    "development": 12,
+    "original_lessons": 16,
+    "original_readings": 24,
+    "illustrative_corrections": 12,
+    "train_words": 2893,
+    "dev_words": 684,
+    "train_dev_12word_overlap": 0,
+    "record_sha256_checked": true
+  },
+  "checks": {
+    "sha256_reference_vector": "abc matched",
+    "per_record_sha256": true,
+    "duplicate_ids": 0,
+    "duplicate_normalized_texts": 0,
+    "within_batch_12word_train_development_overlap": 0,
+    "development_excluded_from_training": true,
+    "illustrative_error_answers_distinct": true,
+    "cross_batch_overlap": "not yet verified",
+    "independent_educator_review": false,
+    "actual_neural_training": false
+  },
+  "corpus_sha256": "2da62e67980a004357d12647da29da3ff9bf2ac5054fdbbf36628eb010e49ab1",
+  "correction_bank_sha256": "5cf2afcec127d3aa1328126b93fc46d17b8954461e96f153bfc9edb1811ef529",
+  "limitations": [
+    "Not KICD-endorsed or reproduced",
+    "Source lesson content AI-authored, editorially unverified by independent educator",
+    "No real exam failure captured",
+    "No sealed test data included"
+  ]
+}

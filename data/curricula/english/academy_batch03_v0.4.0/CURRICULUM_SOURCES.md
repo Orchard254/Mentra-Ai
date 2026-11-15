@@ -1,0 +1,6 @@
+# Curriculum provenance and rights
+**Outside education source: KICD only.** Reference consulted: KICD English Language Activities Grades 1-3 (revised 2024), https://kicd.ac.ke/wp-content/uploads/2024/10/Grade-1-3-English-Activities-Revised-Sept.pdf. The public KICD CBC directory is https://kicd.ac.ke/cbc-materials/.
+
+KICD's official document guided broad topic selection and progression (reading, English language use, writing and communication) but no official tables, exact exercises, book sentences or passages were copied. All text in this batch is newly authored Mentra material. Grade labels G1/G2/G3 are **proposed educational difficulty bands**, not exact official KICD sub-strand codes or certified grade alignments. Written dialogues cannot validate listening or pronunciation without audio.
+
+KICD official curriculum PDFs include all-rights-reserved reproduction notices. KICD OER terms at https://oer.kec.ac.ke/terms-of-use/ prohibit commercial use; this release includes zero direct OER extracts. Distinguish original Mentra content from source-derived content; no external author permissions have been assumed. Project-specific owner permission is documented within each native V2 corpus record; downstream public reuse remains unspecified.

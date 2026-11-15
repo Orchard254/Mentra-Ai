@@ -1,0 +1,3 @@
+{"seed": 17, "primary_exact": 1.0, "primary_permuted_notes": 1.0, "changed_wording_exact": 0.0, "changed_wording_n": 12}
+{"seed": 29, "primary_exact": 1.0, "primary_permuted_notes": 1.0, "changed_wording_exact": 0.0, "changed_wording_n": 12}
+{"baseline_same_templates": 1.0, "baseline_changed_templates": 1.0, "stress_targets": ["wetlands", "cliffs", "dunes", "branches", "wetlands", "cliffs", "dunes", "branches", "wetlands", "cliffs", "dunes", "branches"]}

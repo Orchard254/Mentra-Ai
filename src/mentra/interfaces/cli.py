@@ -112,6 +112,11 @@ def parser() -> argparse.ArgumentParser:
     study_reading.add_argument("--question", help="optional evidence-based question")
     study_reading.add_argument("--review", action="store_true", help="explicitly reopen source after closed recall")
     study_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    study_reading.add_argument("--compare", action="store_true", help="add reasoned provisional comparison pass")
+    compare_reading = sub.add_parser("compare-reading", help="explain why stored observations share patterns")
+    compare_reading.add_argument("--source", help="optional source filter, default compares all sources")
+    compare_reading.add_argument("--limit", type=int, default=40)
+    compare_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
     return p
 
 
@@ -196,6 +201,13 @@ def main(argv: list[str] | None = None) -> int:
         else:
             result = evidence.study(args.file.read_text(encoding="utf-8"), args.source, args.purpose,
                                     question=args.question, review=args.review)
+        if args.cmd == "study-reading" and args.compare:
+            from ..memory.patterns import PatternComparator
+            result["pattern_rationale"] = PatternComparator(args.db).compare(source=args.source)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.cmd == "compare-reading":
+        from ..memory.patterns import PatternComparator
+        result = PatternComparator(args.db).compare(source=args.source, max_examples=args.limit)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 

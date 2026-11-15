@@ -1,5 +1,5 @@
-from dataclasses import asdict
 import io
+from dataclasses import asdict
 
 import pytest
 import torch
@@ -31,7 +31,10 @@ def test_causal_logits_and_gradients_do_not_depend_on_future():
     right, _ = model(b)
     torch.testing.assert_close(left[:, :3], right[:, :3], rtol=0, atol=0)
     captured = []
-    handle = model.embedding.register_forward_hook(lambda module, args, out: (out.retain_grad(), captured.append(out)) and None)
+    def capture(module, args, output):
+        output.retain_grad()
+        captured.append(output)
+    handle = model.embedding.register_forward_hook(capture)
     logits, _ = model(a)
     logits[0, 1, 37].backward()
     assert torch.count_nonzero(captured[0].grad[:, 2:]) == 0

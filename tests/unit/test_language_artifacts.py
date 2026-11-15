@@ -1,7 +1,7 @@
 import pytest
 import torch
 
-from mentra.artifacts.language import load, restore_model, resolve_latest, tokenizer_from_state
+from mentra.artifacts.language import load, resolve_latest, restore_model, tokenizer_from_state
 
 
 def test_checkpoint_integrity_and_latest(trained_language):

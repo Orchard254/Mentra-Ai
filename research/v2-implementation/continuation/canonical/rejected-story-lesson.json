@@ -1,0 +1,208 @@
+{
+  "status": "candidate_only",
+  "checkpoint": "output/v2/stories/step-00000020.pt",
+  "step": 20,
+  "tokens": 7680,
+  "new_presented": 2176,
+  "replay_presented": 384,
+  "weights_sha256": "63748e79da2d609c41c3e82bb7c7bc4d06b06cef5d353996f3eb1ccc36bdd637",
+  "initial_weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+  "loss_history": [
+    {
+      "step": 0,
+      "train": {
+        "loss": 8.080746948283954,
+        "perplexity": 3231.6462079394746,
+        "tokens": 274,
+        "source_sha256": "9677b36789de9a00c32634c5a90cf99e55f2f8e7065f2fb5b56cfc223319ba8b",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 7.989213249235775,
+        "perplexity": 2948.9759374982195,
+        "tokens": 261,
+        "source_sha256": "22fc0ea93afec71c00a11b9f265f7c60f7cd55c96bdb515e84e44f7405cd4f43",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    {
+      "step": 10,
+      "batch_loss": 6.834076404571533,
+      "grad_norm": 2.3521389961242676,
+      "learning_rate": 0.00017614821163876486,
+      "train": {
+        "loss": 6.896427243295377,
+        "perplexity": 988.7358849168634,
+        "tokens": 274,
+        "source_sha256": "9677b36789de9a00c32634c5a90cf99e55f2f8e7065f2fb5b56cfc223319ba8b",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.167913632374614,
+        "perplexity": 3525.979794021526,
+        "tokens": 261,
+        "source_sha256": "22fc0ea93afec71c00a11b9f265f7c60f7cd55c96bdb515e84e44f7405cd4f43",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    {
+      "step": 20,
+      "batch_loss": 6.400196552276611,
+      "grad_norm": 3.237192392349243,
+      "learning_rate": 2.9999999999999997e-05,
+      "train": {
+        "loss": 6.432787141660704,
+        "perplexity": 621.9048717043613,
+        "tokens": 274,
+        "source_sha256": "9677b36789de9a00c32634c5a90cf99e55f2f8e7065f2fb5b56cfc223319ba8b",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.057762113110773,
+        "perplexity": 3158.214493260121,
+        "tokens": 261,
+        "source_sha256": "22fc0ea93afec71c00a11b9f265f7c60f7cd55c96bdb515e84e44f7405cd4f43",
+        "scope": "public development, not sealed qualification"
+      }
+    }
+  ],
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "torch_threads": 1,
+    "available_ram_bytes": 6727659520,
+    "cuda_available": false,
+    "required_ram_bytes": 1073741824,
+    "profile": "target",
+    "sequence_length": 128,
+    "probe_steps": 3,
+    "canonical_initialized": false,
+    "feasible": true,
+    "seconds": 0.633060253000167,
+    "tokens_per_second": 606.5773331687888,
+    "seconds_per_step": 0.211020084333389,
+    "parameters": 12194688,
+    "scope": "disposable CPU target probe only; no accepted weights"
+  },
+  "elapsed_seconds": 8.04521318399975,
+  "decision": {
+    "schema": "mentra-v2-development-acceptance",
+    "status": "rejected",
+    "checkpoint": "/workspace/scratch/1f23dd50e066/mentra/output/v2/stories/step-00000020.pt",
+    "checkpoint_sha256": "92186b37eb3597637774ae2845acadd57665bfdd68493978390d1319c8d24661",
+    "weights_sha256": "63748e79da2d609c41c3e82bb7c7bc4d06b06cef5d353996f3eb1ccc36bdd637",
+    "lesson_id": "V2/stories-001",
+    "parent_checkpoint_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+    "previous_decision_digest": "1cf4aea49b15a1aff052714c7ba99e8bf471ab872f0bbcaaf09e8bb90e94e802",
+    "policy": {
+      "max_loss_increase": 0.25,
+      "min_new_improvement": 0.0
+    },
+    "retention_before": {
+      "letters": {
+        "loss": 7.998840737187005,
+        "perplexity": 2977.504275566675,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      },
+      "sentences": {
+        "loss": 8.07945150905489,
+        "perplexity": 3227.462517110939,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    "retention_after": {
+      "letters": {
+        "loss": 7.714425270853479,
+        "perplexity": 2240.434884459666,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      },
+      "sentences": {
+        "loss": 7.92067095748333,
+        "perplexity": 2753.6179866456905,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    "reasons": [
+      "development_did_not_improve"
+    ],
+    "profile": "target",
+    "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+    "review": "owner-authorized self-review, not independent confirmation",
+    "digest": "43c57f9acc584a29fc231fbd48d63c163b320c36a72e7c79a66a0f00a3b92290"
+  },
+  "retention_before": {
+    "letters": {
+      "loss": 7.998840737187005,
+      "perplexity": 2977.504275566675,
+      "tokens": 153,
+      "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+      "scope": "public development, not sealed qualification"
+    },
+    "sentences": {
+      "loss": 8.07945150905489,
+      "perplexity": 3227.462517110939,
+      "tokens": 349,
+      "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+      "scope": "public development, not sealed qualification"
+    }
+  },
+  "retention_after": {
+    "letters": {
+      "loss": 7.714425270853479,
+      "perplexity": 2240.434884459666,
+      "tokens": 153,
+      "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+      "scope": "public development, not sealed qualification"
+    },
+    "sentences": {
+      "loss": 7.92067095748333,
+      "perplexity": 2753.6179866456905,
+      "tokens": 349,
+      "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+      "scope": "public development, not sealed qualification"
+    }
+  },
+  "sample_before": {
+    "prompt": "The",
+    "continuation": "A a B b C c D d E e F f G g. H h I i J j K k L l M m N n. O o P p Q q R r S s T t U u V v W w X x Y y Z z.\nA mark becomes a letter when we use it in writing. On this page, some letters are tall and some are small. Read slowly. Look again. The same little word can appear twice: sun, sun. Other words are different: rain, road, tree, cup, chair, goat, milk, hand, blue, near, open, quiet. A child traces a wide circle, then draws a straight line beneath it. There is room for another word.",
+    "token_ids": [
+      561,
+      276,
+      70,
+      1887,
+      2
+    ],
+    "seed": 42,
+    "greedy": true,
+    "temperature": 1.0,
+    "max_new_tokens": 24,
+    "terminated": true,
+    "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+    "source": "unedited native V2 model output"
+  },
+  "sample_after": {
+    "prompt": "The",
+    "continuation": "The ",
+    "token_ids": [
+      516,
+      2
+    ],
+    "seed": 42,
+    "greedy": true,
+    "temperature": 1.0,
+    "max_new_tokens": 24,
+    "terminated": true,
+    "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+    "source": "unedited native V2 model output"
+  },
+  "accepted_checkpoint": "/workspace/scratch/1f23dd50e066/mentra/output/v2/sentences/step-00000020.pt",
+  "rollback": true
+}

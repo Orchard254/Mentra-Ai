@@ -47,7 +47,8 @@
         "scaffolds.py",
         "readiness.py",
         "academy.py",
-        "language.py"
+        "language.py",
+        "continuation.py"
       ]
     },
     "evaluation": {
@@ -64,11 +65,13 @@
       ]
     },
     "curriculum": {
-      "responsibility": "Prerequisite-based Academy lesson planning, mastery tracking and diagnostic remedial selection (currently reserved)",
-      "status": "reserved",
+      "responsibility": "Separate V2 development prerequisite/retention acceptance ledger; no V1 mastery transfer",
+      "status": "active",
       "entry_module": "src/mentra/curriculum/planner.py",
       "test_module": "tests/unit/test_curriculum.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "planner.py"
+      ]
     },
     "teachers": {
       "responsibility": "Generate optional independently verified lesson candidates",

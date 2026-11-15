@@ -2,7 +2,7 @@
 
 **Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
 
-The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine have working initial code, seven are reserved for the approved research/product roadmap.
+The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine native domains have initial code; the memory domain now has a **read-side-only** M001-R0 prototype (ten active entries total), and six domains remain reserved for the approved research/product roadmap.
 
 ## Design principles
 
@@ -26,7 +26,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Curriculum | `curriculum` | Reserved | per-subject lessons, prerequisite graph, K0 exam, diagnosis/remediation, competency-based promotion |
 | Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
-| Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
+| Continual memory | `memory` | **Active: read-side-only prototype** | source-backed observation notes and provisional pattern links; actual prior-skill weight retention and checkpoint promotion remain unimplemented |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
 | Interfaces | `interfaces` | Implemented (CLI) | stable CLI; HTTP API only after security and model readiness |

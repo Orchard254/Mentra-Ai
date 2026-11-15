@@ -77,3 +77,20 @@ def test_replay_budget_partial_epochs_and_retention_limits(tmp_path):
     stage=replace(c.stages[1],gate={'target_perplexity':2,'max_retention_regression':{'letters':.1}})
     before={'letters':{'loss':1},'words':{'loss':1}}
     assert len(gate_reasons(stage,before,{'letters':{'loss':1.2},'words':{'loss':1,'perplexity':3}}))==2
+
+
+def test_reports_raw_outputs_probes_and_resume_metrics(tmp_path):
+    config=make_curriculum(tmp_path);probes=tmp_path/'probes';probes.mkdir()
+    (probes/'letters.jsonl').write_text(json.dumps({'prompt':'Copy a:','expected':'an impossible expected response longer than four tokens'}))
+    out=tmp_path/'reports';run_curriculum(config,out,stop_after_steps=2)
+    run_curriculum(config,out,resume=True)
+    summary=json.loads((out/'summary.json').read_text());samples=json.loads((out/'samples.json').read_text())
+    assert summary['status']=='complete' and summary['labels']==768
+    assert samples['stages']['letters']['probes']['letters']['correct']==0
+    assert 'token_ids' in samples['stages']['letters']['probes']['letters']['responses'][0]
+    metrics=[json.loads(line) for line in (out/'metrics.jsonl').read_text().splitlines()]
+    assert len([r for r in metrics if r['kind']=='train'])==12
+    assert len(json.loads((out/'retention.json').read_text())['rows'])==3
+    assert '## Retention' in (out/'report.md').read_text()
+    (probes/'letters.jsonl').write_text(json.dumps({'prompt':'Changed','expected':'a'}))
+    with pytest.raises(ValueError,match='resume configuration'):run_curriculum(config,out,resume=True)

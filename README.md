@@ -199,3 +199,12 @@ mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run --resume
 mentra v2 run-curriculum --curriculum curriculum.json --out runs/first --stop-after-stage letters
 mentra v2 run-curriculum --curriculum curriculum.json --out runs/later --from-checkpoint runs/first/stage-letters.pt
 ```
+
+Every stage writes `metrics.jsonl`, `samples.json` (raw continuations and token IDs),
+`retention.json`, `summary.json` and `report.md` into the run folder. Reports include
+per-stage loss, perplexity, replay labels, earlier-stage before/after loss, runtime
+and device. Configure `sample_prompts` and `generation_tokens` in the curriculum.
+Optional `probes/<stage>.jsonl` files contain `{"prompt":"...","expected":"..."}`;
+these are evaluated only, with exact text matching including whitespace. Override
+paths with a `probes` mapping in the curriculum. Probe hashes are frozen for recovery.
+Neither low loss nor passing these configurable checks certifies general understanding.

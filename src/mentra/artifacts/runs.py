@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import tempfile
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
@@ -19,7 +20,7 @@ def engine_hash():
     h=hashlib.sha256()
     for name in ('training/staged.py','training/session.py','training/language.py','artifacts/runs.py',
                  'artifacts/language.py','data/stages.py','data/packing.py','curriculum/academy.py',
-                 'modeling/language.py','tokenization/bpe.py','infrastructure/runtime.py','evaluation/language.py'):
+                 'modeling/language.py','evaluation/staged.py','tokenization/bpe.py','infrastructure/runtime.py','evaluation/language.py'):
         h.update(name.encode());h.update((root/name).read_bytes())
     return h.hexdigest()
 
@@ -74,3 +75,13 @@ def publish(target, folder, name):
                 out.write(Path(target).read_bytes());out.flush();os.fsync(out.fileno())
     atomic_json({'sha256':sha,'checkpoint':name},destination.with_suffix('.sha256.json'))
     return {'path':str(destination.resolve()),'sha256':sha}
+
+
+def atomic_text(text, target):
+    target=Path(target);target.parent.mkdir(parents=True,exist_ok=True);name=None
+    try:
+        with tempfile.NamedTemporaryFile(dir=target.parent,delete=False) as handle:
+            name=handle.name;handle.write(text.encode('utf-8'));handle.flush();os.fsync(handle.fileno())
+        os.replace(name,target)
+    finally:
+        if name and os.path.exists(name):os.unlink(name)

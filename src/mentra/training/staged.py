@@ -13,6 +13,7 @@ from ..curriculum.academy import Curriculum
 from ..data.packing import Packed
 from ..data.stages import StageDataset
 from ..evaluation.language import next_token_metrics
+from ..evaluation.staged import load_probes, observe, probes_hash, write_reports
 from ..tokenization.bpe import ByteBPE
 from .language import learning_rate
 from .session import Session
@@ -78,6 +79,7 @@ def run_curriculum(curriculum, out, *, resume=False, from_checkpoint=None, stop_
 
 def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tokenizer_path,mode):
     names=[s.name for s in c.stages];origin=load(from_checkpoint) if from_checkpoint else None
+    probes=load_probes(c)
     tokenfile=out/'tokenizer.json'
     tokenizer=(tokenizer_from_state(origin) if origin else ByteBPE.load(tokenizer_path) if tokenizer_path else
                ByteBPE.load(tokenfile) if tokenfile.exists() else data.fit_tokenizer(
@@ -86,12 +88,14 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
     data.validate_tokenizer(tokenizer);tokenizer.save(tokenfile)
     options=c.options(c.stages[0],1,seed=seed,device=device)
     identity={'curriculum_sha256':c.sha256,'data_sha256':data.sha256,'tokenizer_sha256':tokenizer.sha256,
-              'seed':options.seed,'mode':mode,'engine_sha256':engine_hash()}
+              'seed':options.seed,'mode':mode,'engine_sha256':engine_hash(),'probes_sha256':probes_hash(probes)}
     parent=None
     if resume:
         origin,_pointer=recover(out);p=origin['run']
         if p['identity']!=identity:raise ValueError('resume configuration, data, tokenizer, seed, mode or implementation changed')
-        if p['status'] in {'failed','complete'}:return p
+        if p['status'] in {'failed','complete'}:
+            session=Session(c.options(c.stages[min(p['index'],len(c.stages)-1)],p['stage_steps'],seed=seed,device=device),tokenizer,origin=origin,exact=True)
+            write_reports(out,p,session);return p
         options=c.options(c.stages[min(p['index'],len(c.stages)-1)],p['stage_steps'],seed=seed,device=device)
         session=Session(options,tokenizer,origin=origin,exact=True);parent=origin['parent']
     else:
@@ -108,7 +112,8 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
         p={'identity':identity,'sources':data.receipts(),'curriculum':c.raw,'index':index,'stage':None,
            'stage_step':0,'stage_steps':1,'stage_labels':0,'status':'ready','curves':[],'results':[],
            'last_good':parent,'initial_weights_sha256':session.initial_hash,'initial_tokens':session.tokens,
-           'initial_global_step':session.global_step,'elapsed_seconds':0.,'stage_parent':parent}
+           'initial_global_step':session.global_step,'elapsed_seconds':0.,'stage_parent':parent,
+           'initial_observations':observe(session,c,probes,names[:index+1])}
         target,_pointer=snapshot(session,out,p,step=0,parent=parent)
         if parent is None:p['last_good']=publish(target,out,'initial.pt')
     atomic_json({'frozen':True,'tokenizer_sha256':tokenizer.sha256,'actual_vocab_size':tokenizer.vocab_size,
@@ -142,25 +147,30 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
             if p['stage_step']%options.eval_every==0 or p['stage_step']==steps or pause:
                 p['elapsed_seconds']+=elapsed;started=time.monotonic()
                 target,_pointer=snapshot(session,out,p,step=p['stage_step'],parent=parent)
+                write_reports(out,p,session)
             if pause and p['stage_step']<steps:
                 print(f"PAUSED {stage.name} step {p['stage_step']}/{steps}; resume with --resume")
                 return p
         after=evaluate(session,data,tokenizer,names[:i+1]);reasons=gate_reasons(stage,p['before'],after)
         result={'stage':stage.name,'before':p['before'],'after':after,'reasons':reasons,'passed':not reasons,
-                'labels':p['stage_labels'],'replay_labels':p['stage_replay_labels']}
+                'labels':p['stage_labels'],'replay_labels':p['stage_replay_labels'],
+                'observations':observe(session,c,probes,names[:i+1])}
         p['results'].append(result);p['status']='failed' if reasons else 'passed'
         p['elapsed_seconds']+=time.monotonic()-started;started=time.monotonic()
         target,_pointer=snapshot(session,out,p,step=p['stage_step'],parent=parent)
         if reasons:
             publish(target,out,f'rejected-{stage.name}.pt')
+            write_reports(out,p,session)
             print(f"STOP {stage.name}: {'; '.join(reasons)}; last good: {p['last_good']['path']}")
             return p
         p['last_good']=publish(target,out,f'stage-{stage.name}.pt')
         print(f"PASS {stage.name}: held-out loss={after[stage.name]['loss']:.6f}; labels={p['stage_labels']}; replay={p['stage_replay_labels']}")
         p['index']+=1;p['status']='ready'
         target,_pointer=snapshot(session,out,p,step=p['stage_step'],parent=parent)
+        write_reports(out,p,session)
         if stop_stage==stage.name or (stop_steps is not None and updates>=stop_steps):return p
     p['status']='complete';p['final_heldout']=evaluate(session,data,tokenizer,names)
     snapshot(session,out,p,step=p['stage_step'],parent=parent)
+    write_reports(out,p,session)
     print(f"COMPLETE {out}; accepted checkpoints remain immutable")
     return p

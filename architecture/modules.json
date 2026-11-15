@@ -57,7 +57,8 @@
         "academy_language.py",
         "session.py",
         "tunable.py",
-        "staged.py"
+        "staged.py",
+        "exercises.py"
       ]
     },
     "evaluation": {

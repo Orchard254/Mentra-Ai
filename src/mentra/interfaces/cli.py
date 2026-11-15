@@ -101,6 +101,17 @@ def parser() -> argparse.ArgumentParser:
     inspect_reading = sub.add_parser("inspect-reading", help="audit an original observation and provenance")
     inspect_reading.add_argument("--id", required=True, type=int)
     inspect_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    ask_reading = sub.add_parser("ask-reading", help="query direct source assertions, always cite or abstain")
+    ask_reading.add_argument("--question", required=True)
+    ask_reading.add_argument("--source", help="optional source ID; default searches all read documents")
+    ask_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    study_reading = sub.add_parser("study-reading", help="read, recall, compare, optionally review and query")
+    study_reading.add_argument("--file", required=True, type=Path)
+    study_reading.add_argument("--source", required=True)
+    study_reading.add_argument("--purpose", default="observe")
+    study_reading.add_argument("--question", help="optional evidence-based question")
+    study_reading.add_argument("--review", action="store_true", help="explicitly reopen source after closed recall")
+    study_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
     return p
 
 
@@ -176,6 +187,15 @@ def main(argv: list[str] | None = None) -> int:
             result = reader.discover(args.source)
         else:
             result = reader.inspect(args.id)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.cmd in {"ask-reading", "study-reading"}:
+        from ..memory.evidence import EvidenceReader
+        evidence = EvidenceReader(args.db)
+        if args.cmd == "ask-reading":
+            result = evidence.ask(args.question, source=args.source)
+        else:
+            result = evidence.study(args.file.read_text(encoding="utf-8"), args.source, args.purpose,
+                                    question=args.question, review=args.review)
         print(json.dumps(result, indent=2, ensure_ascii=False))
     return 0
 

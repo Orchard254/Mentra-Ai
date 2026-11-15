@@ -1,0 +1,31 @@
+{
+  "archive": "/workspace/scratch/1f23dd50e066/Mentra_E_BLANK_001_2026-11-15.zip",
+  "bytes": 405118597,
+  "sha256": "e74d55fc5c55eddd01e3c7928de55e90cf53c3ce7a88bbccff2a1090f71c7895",
+  "checkpoints": {
+    "demonstrations": {
+      "checkpoint_sha256": "c6f83ee95a1c86309e3d77bff75d36a8d4e08d4e024811e7fc53697466e0d348",
+      "weights_sha256": "fea4fc766eff450a737b2de1d9f32ce4ae6b22a36301b3588801b637f066530b",
+      "initial_weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+      "step": 128,
+      "tokens": 9216,
+      "accepted": false
+    },
+    "mistake-explanations": {
+      "checkpoint_sha256": "8cb834cbefc945a4d665ba3918448c1ac61924fe3d74f1866ff7d9ff6764e482",
+      "weights_sha256": "fe8495604f2273cea11f0249ad430c6f75eb93ae27abdbd02f97ec0c666ee286",
+      "initial_weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+      "step": 128,
+      "tokens": 9216,
+      "accepted": false
+    },
+    "unrelated-control": {
+      "checkpoint_sha256": "08c4d818ec45069ddc6bb946758c47a36fc66eb02aaead6f80dbf31fc4194434",
+      "weights_sha256": "e3028a0ea78adb06727f8db2543bc93a5020a6688105d18d5b89d98ae2b28868",
+      "initial_weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+      "step": 128,
+      "tokens": 9216,
+      "accepted": false
+    }
+  }
+}

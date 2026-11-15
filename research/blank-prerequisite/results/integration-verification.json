@@ -1,0 +1,16 @@
+{
+  "schema": "mentra-local-integration-verification-v1",
+  "local_commit": "80670a2a67084d57c92776d17667a979ee4270f8",
+  "tree": "71da24dee7162c4a55b4a8d2f2cd5cf2d21d24a0",
+  "parents": [
+    "789c56587f474444c838f30e45d853c9637b9d0b",
+    "26edc52e7f691ce6bf363dd7d8ec11dd1607fee5"
+  ],
+  "scope": "local verification assembly only; no GitHub PR or main merge",
+  "tests": "247 passed,1actual CUDA skipped",
+  "doctor": "pass",
+  "build": "pass",
+  "focused_lint": "pass",
+  "hosted_ci": "not run",
+  "gpu_execution": "unverified"
+}

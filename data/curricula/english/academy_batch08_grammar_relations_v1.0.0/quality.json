@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "date": "2026-11-15",
+  "train_documents": 16,
+  "development_documents": 8,
+  "train_guided_tasks": 32,
+  "public_unanswered_development_prompts": 16,
+  "per_skill": {
+    "pronoun_reference": {
+      "train": 4,
+      "development": 2,
+      "guided_exercises": 8,
+      "development_prompts": 4
+    },
+    "time_and_verbs": {
+      "train": 4,
+      "development": 2,
+      "guided_exercises": 8,
+      "development_prompts": 4
+    },
+    "negation": {
+      "train": 4,
+      "development": 2,
+      "guided_exercises": 8,
+      "development_prompts": 4
+    },
+    "question_formation": {
+      "train": 4,
+      "development": 2,
+      "guided_exercises": 8,
+      "development_prompts": 4
+    }
+  },
+  "existing_source_documents_screened": 304,
+  "exact_duplicate_count": 0,
+  "shared_12word_sequences_with_prior": 0,
+  "train_development_12word_sequence_overlap": 0,
+  "all_sha256_verified": true,
+  "source_ids_and_guided_links_verified": true,
+  "dev_answer_keys_published": 0,
+  "rights": "project-owner-authorized original English",
+  "model_weights_changed": false,
+  "tokenizer_changed": false,
+  "student_trained": false,
+  "independent_educator_review": "pending",
+  "native_python_tests": "not executed in connector-only environment",
+  "note": "Public development probes are not sealed exams, and lexical checks cannot establish semantic independence or mastery."
+}

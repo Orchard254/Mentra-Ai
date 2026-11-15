@@ -1,3 +1,7 @@
+## M001 memory subsystem activation (draft)
+
+The memory domain now has two narrowly tested read-side modules: `continual.py` (SQLite observations, notes, provisional candidates) and `evidence.py` (guarded rule-based source claims and questions). It remains **unimplemented as neural continual learning** and does not graduate G01/G02/G05. R1 adds no new domain and no changes to the original Transformer/checkpoints. Tests include `tests/unit/test_memory.py`, `tests/unit/test_evidence_reading.py`, `tests/unit/test_evidence_cli.py`, and the existing negative-case suite.
+
 # Mentra subsystem contracts and agent-proof layout
 
 **Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.

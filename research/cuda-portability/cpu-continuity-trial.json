@@ -1,0 +1,152 @@
+{
+  "execution": {
+    "device": "cpu",
+    "torch": "2.15.0+cpu",
+    "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "threads": 1,
+    "interop_threads": 9,
+    "cuda_build": null,
+    "deterministic": false,
+    "dtype": "torch.float32",
+    "mkldnn": true,
+    "cublas_workspace": null,
+    "kernel_policy": "CUDA math SDPA, FP32, TF32 off; CPU native defaults",
+    "sha256": "cf6025bd401aeae1800b41ef15c9393c881b505d1f209793c2ec4382daa0fb00"
+  },
+  "device_evidence": {
+    "model": "cpu",
+    "inputs": "cpu",
+    "targets": "cpu",
+    "gradients": "cpu",
+    "optimizer": {
+      "moments": [
+        "cpu"
+      ],
+      "step_counters": [
+        "cpu"
+      ],
+      "counter_policy": "PyTorch unfused/noncapturable AdamW scalar CPU counters are intentional"
+    },
+    "peak_allocated_vram_bytes": 0
+  },
+  "status": "candidate_only",
+  "checkpoint": "output/cpu-continuity-trial/step-00000002.pt",
+  "step": 2,
+  "tokens": 5376,
+  "new_presented": 218,
+  "replay_presented": 38,
+  "weights_sha256": "013ea6f934525743192e95e852c2f8e498fb480cdcd00a6db24b9b7acb7a06c1",
+  "initial_weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+  "loss_history": [
+    {
+      "step": 0,
+      "train": {
+        "loss": 6.2422008830889135,
+        "perplexity": 513.988495592495,
+        "tokens": 226,
+        "source_sha256": "64b0b8bfa2a6186d750af9fd00837997b8847f3a8490f982f156372e14f4c60a",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.07945150905489,
+        "perplexity": 3227.462517110939,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    {
+      "step": 1,
+      "batch_loss": 5.378620147705078,
+      "grad_norm": 2.4120771884918213,
+      "learning_rate": 0.0003,
+      "train": {
+        "loss": 6.820055039583054,
+        "perplexity": 916.0354269016359,
+        "tokens": 226,
+        "source_sha256": "64b0b8bfa2a6186d750af9fd00837997b8847f3a8490f982f156372e14f4c60a",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.338998272630752,
+        "perplexity": 4183.896517930717,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    {
+      "step": 2,
+      "batch_loss": 5.562320709228516,
+      "grad_norm": 24.327781677246094,
+      "learning_rate": 2.9999999999999997e-05,
+      "train": {
+        "loss": 6.620468291561161,
+        "perplexity": 750.2963723153811,
+        "tokens": 226,
+        "source_sha256": "64b0b8bfa2a6186d750af9fd00837997b8847f3a8490f982f156372e14f4c60a",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.26130847056479,
+        "perplexity": 3871.156081816815,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    }
+  ],
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "torch_threads": 1,
+    "available_ram_bytes": 4869107712,
+    "cuda_available": false,
+    "required_ram_bytes": 1073741824,
+    "profile": "target",
+    "sequence_length": 128,
+    "probe_steps": 3,
+    "canonical_initialized": false,
+    "requested_device": "cpu",
+    "execution": {
+      "device": "cpu",
+      "torch": "2.15.0+cpu",
+      "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+      "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+      "threads": 1,
+      "interop_threads": 9,
+      "cuda_build": null,
+      "deterministic": false,
+      "dtype": "torch.float32",
+      "mkldnn": true,
+      "cublas_workspace": null,
+      "kernel_policy": "CUDA math SDPA, FP32, TF32 off; CPU native defaults",
+      "sha256": "cf6025bd401aeae1800b41ef15c9393c881b505d1f209793c2ec4382daa0fb00"
+    },
+    "model_device": "cpu",
+    "input_device": "cpu",
+    "gradient_device": "cpu",
+    "optimizer_devices": {
+      "moments": [
+        "cpu"
+      ],
+      "step_counters": [
+        "cpu"
+      ],
+      "counter_policy": "PyTorch unfused/noncapturable AdamW scalar CPU counters are intentional"
+    },
+    "real_weight_update": true,
+    "feasible": true,
+    "seconds": 0.6523395940021146,
+    "tokens_per_second": 588.6504568029566,
+    "seconds_per_step": 0.2174465313340382,
+    "parameters": 12194688,
+    "scope": "disposable cpu target probe only; no accepted weights"
+  },
+  "elapsed_seconds": 7.865292688999034,
+  "acceptance": "NOT CONSIDERED: hardware trial only; no lesson mastery",
+  "parent_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+  "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+  "accepted_checkpoint_unchanged": true
+}

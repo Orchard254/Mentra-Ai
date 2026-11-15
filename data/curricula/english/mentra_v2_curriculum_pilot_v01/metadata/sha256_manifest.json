@@ -1,0 +1,24 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "PUBLICATION_NOTICE.md": "a4edbce575e9ff15cab898da3602313108ce62e5499c2fffb24bf2659e151aba",
+    "README.md": "e5d4b712723c217400650cc5f60de3cb9efc19b9f9634a0c02a5835ebc0da387",
+    "dev/corpus_preview.txt": "9696203e5625c32971f3d2de3671d32ab302b15d3be99fd7ad49054c1f03f9ca",
+    "dev/dialogues.jsonl": "cb76201c2f8abb57403314f343f2ee9c336fe830b34d17079a92cdd41777df88",
+    "dev/guided_practice.jsonl": "e506ae826bda9fad37a5e98993b06047b024e5c8d72bf0f754c023e72d2a6e5c",
+    "dev/lessons.jsonl": "9c8b54f8089cb138ff69287552afd335f4a9b86e359b13945822be6fe952f280",
+    "dev/lm_documents.jsonl": "978ba36812c8488e98613a7e1828c60e2025ae54bfd132bf47fbf4fbed0ac609",
+    "dev/readings.jsonl": "c1841f783cf6476496dbb41aef970063ebe6c8a8696e36de3848e6d36acc8197",
+    "examples/subject_verb_object.md": "847db3088aecb9484b457eb1ee79dc1dadd552f79e89fc16f6598673e8008be6",
+    "manifest.json": "bb4f2011b516339cc48ad1351f947ff472ba8c02fcd8c6f73ffafcb784004042",
+    "metadata/quality_report.json": "6de59f83c99ff849be8f15ec2aa2bb300be5e517b98b87bfdaf8b4162687cac0",
+    "metadata/review_checklist.md": "3eecfa5f95ea382f9eab68ae7315ad63986d9b02b5cb59c033fabe90c353b28d",
+    "train/corpus_preview.txt": "27fc6dbc5d3b0099368d3e5c5544e039ce5741d7c231e3a53a96b941f7f5d4e4",
+    "train/dialogues.jsonl": "07a90f9e8c0449c8b1575921c14c81caa2ace9f6ee4e365ea159e649ad9a9af9",
+    "train/guided_practice.jsonl": "f58db1ab376de842e46dd238319508d189812f48c4868430ae15329dec71d9d0",
+    "train/lessons.jsonl": "8ba9609f0bcf6ad209b1b7faf1223413e8cdcfae6a593c833430b9f7f1ad9421",
+    "train/lm_documents.jsonl": "2fea2542de72ec61a4cbb48be5d839aed8087bb5bdf7bb32fcaaeb08b5e44759",
+    "train/readings.jsonl": "e9e096ff0f534b77bc09e4eadd26d20c8193ca2879f14f36a07181dc42bb59b7"
+  },
+  "notes": "Checksums for the public-owner-approved curriculum pilot publication including all files except this manifest itself"
+}

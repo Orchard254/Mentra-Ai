@@ -427,5 +427,10 @@
         }
       ]
     }
-  ]
+  ],
+  "status": "archived-v1-reference",
+  "active_development_track": "V2",
+  "owner_policy_date": "2026-11-15",
+  "current_workflow": "AGENTS.md",
+  "archive_scope": "Existing gates and work items are retained as V1 historical reference. Do not add F-series/V1 work or apply these gates to routine V2 development. PRs only on explicit owner request; verified fast-forward integration is authorized."
 }

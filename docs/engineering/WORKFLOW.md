@@ -1,41 +1,41 @@
-# Software engineering workflow — humans approve resources, agents write code
+# V2 development workflow
 
-**Learning mission:** [Mentra Academy](../product/LEARNING_CONTRACT.md) is mandatory. Agents work on **one evolving student** with prerequisite lessons, held-out exams and retention gates. A lesson training PR is NOT done unless it advances the accepted checkpoint lineage on actual new material or explicitly establishes K0 mastery. Scientific efficiency claims require matched cost comparisons but are not prerequisites for adopting the owner's curriculum.
+**Owner decision, 2026-11-15:** V2 is the sole active track. V1 and its F-series
+qualification/delivery programs are archived. [AGENTS.md](../../AGENTS.md) governs
+routine delivery and supersedes conflicting older process instructions.
+[LEARNING_CONTRACT.md](../product/LEARNING_CONTRACT.md) preserves the continuing-
+student mission and historical evidence; its archived V1 sequence does not gate V2.
 
-## Change lifecycle
+## Routine work
 
-1. **Specification:** agent opens a single issue/task with a user-visible outcome, success/failure tests, affected modules and risk. Architecture changes require an ADR.
-2. **Implementation:** agent works on a short-lived branch. Keep independent changes separate. Do not rewrite main or archive history.
-3. **Review:** tests, secure input/data checks, reproducibility, diff review, benchmark provenance, and rollback. PR template is mandatory.
-4. **Integration:** merge after required checks; when hosted CI cannot run because GitHub Actions credits are exhausted, require reproducibly executed tests in a trusted coding-agent environment, attach exact command/log/exit-code/source-SHA evidence, require independent review and explicitly record hosted CI blocked. Do not merge unattended until branch protection and permissions are verified. There is no automatic scientific qualification by merging.
-5. **Release:** tag only an independently tested model binary, attach checksum/model card, data license/provenance and benchmark card. An unqualified student is not a production release.
+- Implement on a focused working branch and commit directly to it. An existing
+  user request is sufficient scope; an issue and PR are not mandatory.
+- Review the diff and run checks appropriate to the change. Agents may self-review
+  routine work; no independent-review or milestone gate is required.
+- Push the working branch, then fast-forward `main` after verification, or leave
+  that fast-forward to the owner. Fetch first and use an expected-head check.
+  Reconcile concurrent work without force-pushing or bypassing repository protections.
+- Create a PR only when the owner explicitly requests PR review. Existing requested
+  review PRs are not automatically authorized for merging by this policy.
+- Report the revision, behavior changed, actual checks and material limitations.
 
-## Additional definition of done for learning PRs
+Use local tests while GitHub Actions credits are unavailable. Substantive source
+changes should pass the applicable regression suite, `mentra doctor`, full local
+suite and build/lint checks. Documentation-only edits need proportionate checks.
+Never describe a skipped or unexecuted hosted job as passed CI.
 
-- A lesson ID, subject, prerequisites, task/data provenance and split hashes; licensed or agent-authored examples.
-- Source weights inherited from last accepted student checkpoint, not silently reinitialized (except K0 fresh-lineage origin), with actual native parameter-update evidence.
-- A preregistered unseen new-skill examination, **old-skill retention check** at every transition, and fail-closed promotion or clear rollback outcome.
-- Separate record of *target acquisition steps*, total educational/teacher data, time and costs; no broad learning-speed claim inferred from a single short path.
-- No claims of working continual learning from the existing exact-same-corpus `--resume-from`; the changed-dataset continuation feature is currently missing.
+## Learning changes
 
-## Definition of done
+Continue the accepted V2 student, preserve the frozen tokenizer and checkpoint
+lineage, use authorized TRAIN material and keep held-out evaluation separate.
+Declare lesson objectives, actual weight updates, optimizer handling, 15% rehearsal,
+new-skill results and retention. Failed candidates remain separate from accepted
+weights. Code integration is not checkpoint promotion or proof of learning.
+No V1/F-series qualification is required to implement or test V2 capabilities.
 
-- Completed, executable behavior meeting explicit acceptance criteria.
-- Relevant unit + integration + safety tests, including past-regression tests and negative behavior.
-- No leaked train/validation/test data; no secrets or large generated files committed.
-- `mentra doctor` and `pytest -q` successful (or exact documented blocker).
-- Reproducible logs, source SHA, dependencies and numeric evidence if claiming an AI capability improvement.
-- Updated docs, code ownership, impact, rollback and resource/cost disclosures.
-- Independent review notes on dangerous operations, external APIs and GPU cost.
+## Ownership and protection
 
-## Work allocation
-
-**AI agents own:** design, source changes, tests, debugging, dataset generator/verifier code, experiments possible in an authorized environment, PRs, docs, releases and operational tooling.
-
-**Owner handles only:** credential creation/connection, Colab or compute account authorization, optional paid resource approval, relevant non-automatable user decisions. Do not ask the owner to edit Python, run Git commands or debug notebooks manually.
-
-Agents are not automatically running in the background just because this repo contains `AGENTS.md`. A connected execution environment or specifically authorized automation is required to execute tasks; GitHub Actions handles tests, not unattended AI coding.
-
-## Stable mechanism architecture
-
-For any code task, agents must identify the registered subsystem from `architecture/modules.json`, extend canonical files with stable names, create/adjust `tests/unit/test_<subsystem>.py`, and run architecture gates. Activation of a reserved mechanism requires a real implementation and tested behavior; no placeholder classes or task-numbered modules. See [module map](../architecture/MODULES.md).
+Agents own code, installation, tests, documentation and routine integration. The
+owner handles account access, credentials, hardware, spending and product decisions.
+Keep historical V1 code/evidence unchanged, follow existing module ownership, and
+never commit secrets or checkpoint binaries. No paid resource use without consent.

@@ -1,5 +1,8 @@
 # Mentra delivery program — school-style continual learning with measurable gates
 
+**Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
+
+
 **Primary training instruction:** [Mentra Academy learning contract](LEARNING_CONTRACT.md) is binding. We educate **the same native student** sequentially via prerequisite lessons, examine unseen mastery and old-skill retention, promote only accepted checkpoints and steadily advance to sentences/paragraphs and advanced subjects. This choice is NOT a pending research decision. Research gates evaluate *performance/efficiency*, not whether agents should use a curriculum.
 
 **Owner-confirmed mission:** build an independently trained general-purpose model that develops reusable conceptual understanding, handles practical reasoning and code, and may eventually learn more efficiently from targeted, validated lessons. **Status:** research and product ambitions, not demonstrated abilities. 

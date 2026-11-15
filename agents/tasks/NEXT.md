@@ -1,5 +1,8 @@
 # Mentra delivery queue (GitHub issues are the operational source of truth)
 
+**Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
+
+
 **Mission lock:** [Mentra Academy learning contract](../../docs/product/LEARNING_CONTRACT.md) is binding. **Official progression: F0 readiness diagnostic → F1 input-dependent rules → F2 identity/copying → F3 formal comparison/operation selection → F4 transformations → K0 alphabet → K1 blending → K2 semantic meaning/relations → sentences/paragraphs.** F0 is engineering evidence only, never Academy credit. F1–F4 and K0 onward require preregistered independent mastery and retention on **one continuing accepted student lineage**, with immutable parent/child hashes. Research-only results, public development scores and PR closure never constitute promotion. K0→K1 continuation, retention and all delivery-program gates remain required.
 
 ## Program scope and current gate

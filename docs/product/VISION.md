@@ -1,5 +1,8 @@
 # Product vision — owner confirmed (2026-11-12)
 
+**Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
+
+
 **Canonical owner-approved teaching contract:** [MENTRA ACADEMY](LEARNING_CONTRACT.md). When older general-research wording differs, follow that contract: sequential lesson-by-lesson education and continual updates of **one student** are mandatory engineering behavior. External comparisons test efficiency claims; they do not determine whether Mentra uses a curriculum.
 
 **Mentra is the owner's own general-purpose AI model with advanced reasoning and learning capabilities.**

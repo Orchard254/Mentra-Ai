@@ -1,13 +1,13 @@
 name: AI agent task
-description: A bounded implementation request honoring Mentra Academy's one-student continual-learning contract
+description: Optional V2 task; routine work does not require an issue or PR
 body:
   - type: textarea
     id: academy_alignment
     attributes:
-      label: Academy contract alignment (mandatory)
-      description: Read docs/product/LEARNING_CONTRACT.md. State relevant lesson/skill or why task is non-training; how it preserves same-student progression, mastery exam and prior retention. No stage resetting or unapproved pretrained student.
+      label: V2 learning impact (if applicable)
+      description: Follow AGENTS.md and the current scope in docs/product/LEARNING_CONTRACT.md. V2 only; preserve accepted student, tokenizer and evidence. No V1/F-series qualification required.
     validations:
-      required: true
+      required: false
   - type: textarea
     id: goal
     attributes:
@@ -19,7 +19,7 @@ body:
     id: acceptance
     attributes:
       label: Acceptance tests and evidence
-      description: Include unseen lesson exam, previous-skill retention, parent/child checksum, negative tests, real executed commands, reproducibility and all-in cost if ML-related. K0 alphabet is first; 95% per skill family is a proposed preregistered gate, NOT achieved.
+      description: Include unseen lesson exam, previous-skill retention, parent/child checksum, negative tests, real executed commands, reproducibility and all-in cost if ML-related. Use the current V2 curriculum; historical V1 gates do not apply.
     validations:
       required: true
   - type: textarea

@@ -1,86 +1,100 @@
-# Mentra — instructions for all AI coding agents
+# Mentra — instructions for coding agents
 
-These rules are mandatory for agents working in this repository. **Read `docs/product/LEARNING_CONTRACT.md` first**, then the README, product vision, architecture, active task and prior ADRs before changing code. The Academy contract is the canonical owner-approved behavior; conflicting older task phrasing is superseded. **The project owner does not write code.** Do not delegate coding, CLI repairs, package installation, Git operations, test fixes or documentation tasks to the owner. Ask them only for actions that genuinely require account access, credential approval, physical hardware or expenditure consent.
+## Current owner decision — 2026-11-15
 
-## Mission and boundaries
+**V2 is the only active development track. V1 is archived.** This decision and the
+workflow below supersede conflicting PR, reviewer, milestone and F-series
+instructions in older documents, task files, issue descriptions and templates.
+Read this file first, then the README, the current scope of
+[`docs/product/LEARNING_CONTRACT.md`](docs/product/LEARNING_CONTRACT.md), the V2
+architecture and the current user task.
 
-- Build **one original project-owned neural student that learns continuously through progressive lessons**: F0 readiness → F1 input-conditioned learning → F2 copying → F3 formal relationships → F4 transformations → K0 alphabet → K1 blending → K2 semantic relations → sentences/paragraphs → increasingly advanced subjects. This is a mandatory training design, **not an optional research hypothesis**. New lessons update the **same evolving weights**; promotion requires unseen new-skill mastery **and prior-skill retention**. Whether it learns more efficiently than strong baselines remains an unproven performance claim.
-- The production student does not depend on a remote LLM API. External teachers may generate *candidate* lesson data, subject to independent verification and licensing.
-- Source of truth for running code: `src/mentra/`. Source of truth for past evidence: `research/INDEX.md` plus its fixed archive commit. Do not reintroduce 70+ experimental modules into the active package.
-- The original model and tokenizer were moved **byte-for-byte** from the archive. Architectural changes require an ADR and clean baseline comparison, not unreviewed replacement.
+The owner does not write code. Agents implement, test, document and integrate
+routine work. Ask the owner only for genuinely missing account access, credentials,
+physical hardware, spending authorization or a product decision.
 
-## Non-negotiable lesson-by-lesson execution contract
+## Routine development and integration
 
-**Read and follow [`docs/product/LEARNING_CONTRACT.md`](docs/product/LEARNING_CONTRACT.md) before designing ANY training dataset, model continuation, evaluation, curriculum, memory or teacher mechanism.** Default to one bounded lesson and an independently prepared examination, not a giant shuffled corpus. Follow the binding **F0 → F1 → F2 → F3 → F4 → K0 → K1 → K2** order in the learning contract. F0 is an engineering diagnostic with **no curriculum credit**. F1 input-conditioned rules, F2 copying, F3 formal comparisons/operation routing and F4 transformations require independently confirmed mastery and retention of all previously accepted skills **before K0**. K1 blending follows independently accepted K0; K2 semantic relations are distinct from F3 symbol comparisons. A proposed ≥95% accuracy per K0 skill family is **not a passed exam**. Public development passes do not promote a student.
+1. Work on a focused working branch and commit changes directly to it. Use clear
+   commit messages and preserve unrelated work. A separate issue is optional when
+   the user's request already defines the task.
+2. Inspect the diff, run checks appropriate to the change and record actual results.
+   Routine work needs no independent reviewer, PR, G00–G08 milestone approval or
+   F-series qualification. The coding agent may review its own routine changes.
+3. Push the working branch. The agent is authorized to fast-forward `main` after
+   verification, or the owner may perform that fast-forward. Fetch current `main`
+   first and use an expected-head check; if it moved, reconcile and recheck affected
+   changes. Never force-push, overwrite another contributor's work or bypass actual
+   repository protections. Report a real permission/protection blocker if one occurs.
+4. Open a PR **only when the owner explicitly asks to review the change in a PR**.
+   Do not create PRs as an automatic delivery requirement. Do not automatically
+   merge existing review-requested PRs under this routine-work policy.
+5. Report what changed, the commit/branch or integrated revision, checks run and any
+   remaining blocker. Do not equate a commit, integration or passing tests with a
+   model-learning achievement.
 
-**Critical gap:** `--resume-from` currently resumes **the same corpus** only; no maintained, validated operation yet continues training on a *different lesson dataset*. Agents must implement a separately auditable new-lesson path preserving prior weights and parent/child hashes, while keeping exact same-run resume checks strict. Always verify real optimizer updates, post-lesson new-skill transfer and pre/post retention. On regression, do not promote the candidate checkpoint. An optimizer reset at a lesson boundary is permitted when declared; a hidden student-weight reset is forbidden. Optional replay is allowed if disclosed and measured; G05's no-old-label claim is a stronger independent criterion.
+GitHub Actions credits are exhausted. Use local verification; never claim hosted
+CI passed unless it actually executed successfully. Do not buy CI or GPU capacity
+without authorization. The detailed workflow is [WORKFLOW.md](docs/engineering/WORKFLOW.md).
 
-**Historical achievement rule:** The archive includes controlled positive knowledge transfer and reduced *target acquisition steps* in some studies, and reduced verifier-query costs in others. Preserve those gains and use them to inform engineering. Report **all-in** learning costs and the scope of the result, not either blanket denial of progress or unsupported scientific breakthrough. V0.46-a2 completed mixed-pretrain runs were faster on target acquisition (6/6 completed) but verdict remained inconclusive (4 incomplete, heavy prior cost); V0.45 showed negative transfer (10/10 seeds). See the contract and fixed archive.
+## One active student: V2
 
-## Required classroom-style teaching methodology
+- Continue the existing project-owned V2 Transformer and Academy curriculum from
+  the verified accepted V2 checkpoint. Issue #143 and ADR 0007 define the selected
+  architecture; the later V2 ADRs document implemented continuation and Academy
+  behavior. Do not restart development or create a replacement student.
+- Preserve the frozen 4,096-token tokenizer, model architecture, accepted weights,
+  checkpoint ancestry and backups. Never overwrite an accepted checkpoint or treat
+  merging code as restoring trained weights. Material architecture changes need a
+  documented rationale and explicit owner direction.
+- Select bounded lessons from verified, authorized V2 TRAIN data. Use the existing
+  new-lesson continuation path; exact same-run recovery and a new lesson are distinct
+  operations. Declare optimizer handling and preserve the 15% previous-lesson
+  rehearsal requirement. Do not silently reset neural weights.
+- Evaluation must target the skill actually taught. Keep TRAIN, diagnostics and
+  held-out examination data separate. Never use examination failures as corrective
+  teaching data. Set learning/retention acceptance criteria before scoring a new
+  candidate; preserve raw neural responses, real weight changes and measured costs.
+- Preserve the accepted student when a candidate fails learning or retention checks.
+  Do not claim understanding from training loss, memorized examples or a teacher
+  reconstruction function. Inference must use Mentra's neural predictions, not
+  hardcoded grammatical answers or another pretrained model answering for it.
+- Removing routine workflow gates does not remove checkpoint validation, tests,
+  data integrity, retention checks or evidence requirements for learning claims.
+  Follow the user's current curriculum priorities; do not invent new qualification
+  programs or run additional experiments merely to satisfy archived milestones.
 
-**Mandatory distinction between demonstrating reuse and teaching an operation:** `m + a → ma`, then `ma + ma → mama` illustrate *reuse of known symbols and an earlier constructed unit*. They do **not**, by themselves, establish that a student learned a general algorithm. Teach ordered combination with **many verified, varied examples**, guided partial answers and faded hints; then verify unfamiliar combinations and prompt variations on protected exams. Compare a K0-mastered student's K1 acquisition against fair controls and report marginal **and all-in** learning cost, plus K0 retention. Never report training-example copying as abstraction.
+## V1 archive boundary
 
-**Contrast with corpus-first LLM training accurately:** Mentra must begin with prerequisite lessons, not demand indiscriminate large-corpus next-token pretraining before K0. The intended difference is the mandatory teaching/progression/evidence loop, **not** a ban on Transformers, gradient-based learning or all text next-token objectives. Other LLMs can also use curricula; do not make false novelty claims. See the contract's foundational distinction.
+V1, its F0–F4/F-series qualification program and its old G00–G08 delivery program
+are historical reference only. **Do not add V1 features, F-series qualifications,
+legacy model experiments or new V1 curriculum stages.** They are not prerequisites
+or blockers for V2 development.
 
-Use **worked examples → guided missing-element exercises → progressively independent unseen tasks → corrective feedback → mastery exams**. Explain errors with a different **verified, well-structured example** when the original fails. After a lesson reaches mastery, **apply** the skill in later tasks instead of endlessly drilling the same basics; periodically test retention and provide remediation if actual forgetting occurs. Measure **relearning cost** separately from initial acquisition cost.
+Leave existing V1 code, tests, accepted F1 records, research reports and archive
+references intact. Existing legacy regression tests may still run to protect that
+history; running them does not reopen V1 development. Do not move, delete or rewrite
+historical evidence to make the active track look cleaner. Preserve documented
+positive transfer findings and failed/inconclusive results with their original scope.
+`research/INDEX.md` and the frozen archive remain the historical source of truth.
 
-**Do not confuse supervised correction and reinforcement learning:** supervised targets/loss train correct examples; RL requires a chosen verifiable reward/action setup. No coercion or corporal-punishment analogies. Agent-produced or optional third-party LLM-produced lesson material requires independent verification, dataset rights and protected examination separation. See [the Academy learning contract](docs/product/LEARNING_CONTRACT.md).
+## Engineering and safety
 
-## Stage-gated delivery program (required)
-
-The strategic delivery plan is [`docs/product/DELIVERY_PLAN.md`](docs/product/DELIVERY_PLAN.md) and the machine-readable dependency/evidence contract is [`agents/program.json`](agents/program.json); [program issue #46](https://github.com/Orchard254/Mentra-Ai/issues/46) coordinates the work. **The 9 delivery gates are NOT 9 new software modules.** Keep the existing 16-domain architecture frozen unless an approved ADR and migration tests justify changing it.
-
-Before accepting an issue, identify its G00–G08 gate and dependency status. Pre-register measurable success, cost, baselines, failed-case behavior and test/data splits before model experiments; do not treat closed issues, tests passing or reduced training loss as proof of intelligent learning. An independent reviewer must confirm required evidence to graduate a gate. Work on the G02→G06→G07 product path can continue when the G04/G05 research path stalls, but do not claim advanced-learning superiority until G08 qualifies.
-
-After two distinct complete failed approaches to the same hypothesis, pause and record a design review with alternatives instead of unbounded retries or sealed-test tuning. Never require owner-written code, and never enable paid training without explicit approval.
-
-## Work contract — one bounded outcome per PR
-
-1. State the hypothesis/bug, acceptance criteria and relevant files in a tracked issue or `agents/tasks/` task contract. Write an ADR for architectural changes.
-2. Work in `feat/`, `fix/`, `refactor/` or `research/` branches. Do not mix feature work with mass historical archive migration.
-3. Add regression tests **before** or with behavior changes. Tests must test real native neural state when the behavior involves training, loading, freezing, gradients, or replay.
-4. Run locally: `python -m pip install -e '.[dev]'`, `mentra doctor`, `pytest -q`, and relevant targeted trials. Record exact commands, source commit, environmental constraints and outputs. GitHub Actions credits are currently exhausted (owner confirmed 2026-11-12), so hosted CI may run zero steps. Execute tests in a trusted local/agent environment; attach exact commands, source SHA, environment, exit codes and full evidence, and obtain independent review. Do not call that a passing hosted CI run. Do not pay for CI or grant unattended merge until protected `main` and real agent-review gates are verified.
-5. No PR without a clear diff, test record, risk assessment and rollback description. Review against the task's acceptance criteria. Do not equate more lines/commits with improved AI capabilities.
-6. On merge, update the task status and architecture/evidence documents. Never silently change official training protocols or previously adjudicated results.
-
-## Training and research integrity
-
-- Separate **train**, **adaptive diagnostic**, **validation**, and **sealed final test** data. Adaptive teachers may see diagnostic errors but **never** final tests. Do not use protected historical seeds merely to speed iteration.
-- Always report scratch baselines, trained parameter count, training tokens/labels, optimizer steps, total teacher/synthetic-data generation cost, hardware time, evaluation coverage, new-skill retention and additional storage.
-- Verify generated arithmetic using a deterministic oracle; verify science, law and medical statements with independent trusted sources. Never treat a teacher's explanation as ground truth.
-- A narrow template test, copied text, lower loss or preserved frozen adapter is **not** proof of understanding, compositional reasoning or lifelong learning. Conversely, verified task-limited transfer and fewer target-acquisition steps **are real scoped results** and must not be dismissed or exaggerated. Keep post-pretraining steps, total data/compute and time separate.
-- Save failure records; choose scaling investments based on repeated, independent success.
-
-## Security and operations
-
-- Never commit secrets, credentials, private training data, generated weights, large binaries, notebook outputs, temporary artifacts or proprietary teacher outputs without explicit licensing and approval.
-- Do not enable billing, start paid GPU jobs, deploy externally, publish model weights or upload private user data unless the owner explicitly authorized that external action and cost.
-- Use `torch.load(..., weights_only=True)` only on trusted checkpoints, strict state dicts and explicit schemas. No arbitrary code execution for checkpoint loading.
-- Checkpoint binaries belong outside Git; store SHA-256, training config, provenance and verified backup location. **Never claim the missing historical V0.3 binary is in Git.**
-- Keep `archive/pre-rebuild-2026-11-12` unchanged. Old research is preserved, not a collection of modules to import into production.
-
-## Code quality
-
-- Python 3.10+ typed boundaries, focused modules, no global network/file side effects at import, errors fail closed, deterministic CPU tests, and reproducible CLI flags.
-- Add dependencies only when needed; document license and why. Keep tests fast and non-GPU in CI; run expensive jobs only from explicitly approved training environments.
-- **Focused file size:** keep maintained Python source files under 400 physical lines. Split cohesive functions by durable responsibility; do not suppress the layout tests or rename a module with a version number to evade the guard.
-- **Stable subsystem contracts:** before any source change read `architecture/modules.json` and `docs/architecture/MODULES.md`. Extend an owned domain; never add new flat `src/mentra/*.py` modules, numbered, dated, experiment or agent-named source files. Activate reserved domains only with behavior and independent tests. Architecture test failure is a blocker, not an invitation to weaken tests.
-- Keep the top-level clean. Model code in `src/`, tasks in `agents/`, evidence in `research/`, docs under `docs/`, tests under `tests/`.
-- Never change commit history with force-push or delete archived research solely to make the repository appear smaller.
-
-## If blocked
-
-Implement what can be independently verified; record exact blockers and next agent actions. **Never fabricate** model weights, evaluation outcomes, CI runs, credentials or repository state. The owner should receive a decision-oriented progress summary, not instructions to manually code.
-
-## Owner-approved prerequisite execution (2026-11-12)
-
-Before accepting an alphabet task, read the F0–F4 requirements in the learning
-contract and check agents/tasks/NEXT.md. The readiness experiment (PR #74)
-validates an engineering instrument, not F1 mastery. COPY/SAME/POS/routing
-development results do not independently certify F2/F3. Never use failed
-confirmation exams for training or claim a stage completed from public scores.
-After the first accepted foundation checkpoint, continue one student weight
-lineage and test retained foundation skills at K0/K1/K2 boundaries.
-Research on later stages is permitted but must remain explicitly unpromoted.
-Follow ADR 0005, agents/tasks/FOUNDATIONS.md and existing G00–G08 safeguards.
+- Source of truth for code: `src/mentra/`. Before source edits, read
+  `architecture/modules.json` and `docs/architecture/MODULES.md`. Extend existing
+  responsibilities; keep the 16-domain layout and maintained Python files below
+  400 physical lines. No numbered, dated or task-named source modules.
+- Test real native state when changing gradients, masking, replay, saving/loading
+  or recovery. Run relevant regressions and the complete local suite for substantive
+  integration changes; use proportionate checks for documentation-only work.
+- Python 3.10+, typed boundaries, deterministic CPU checks, no import-time network
+  or filesystem side effects, and clear failures. Distinguish CPU tests, skipped
+  CUDA tests and actual GPU execution. Detection alone is not GPU verification.
+- Use `torch.load(..., weights_only=True)`, strict schemas and verified SHA-256
+  hashes for trusted checkpoints. Keep trained binaries outside Git.
+- Keep credentials, private data, generated weights, notebook outputs and temporary
+  artifacts out of commits. Verify data authorization and factual teacher content.
+  Do not enable billing, paid jobs, public model release or private-data uploads
+  without the owner's authorization.
+- Never force-push, falsify measurements, rewrite past research verdicts or alter
+  `archive/pre-rebuild-2026-11-12`. Keep changes focused and reversible.

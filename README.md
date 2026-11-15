@@ -1,5 +1,20 @@
 # Mentra AI
 
+## Active track: V2
+
+**Owner decision, 2026-11-15:** V2 is the sole active student and development track.
+Continue its accepted Transformer checkpoint, frozen 4,096-token tokenizer and
+existing Academy curriculum. V1 is archived: its code, tests, F1 acceptance and
+research evidence remain intact, with no further V1 features or F-series qualification.
+The older V1 sections below are historical reference, not V2 prerequisites.
+
+Routine work uses direct commits on a working branch and verified fast-forward
+integration. PRs are only for changes the owner asks to review; no routine independent
+reviewer or G00–G08 approval is required. See [AGENTS.md](AGENTS.md) and the
+[current workflow](docs/engineering/WORKFLOW.md). This process change does not
+promote a model, change accepted weights or remove learning/retention checks.
+
+
 **An original neural student educated continuously through a Kenya-inspired curriculum: teach one lesson, examine mastery, preserve prior knowledge, then advance using the same evolving weights.**
 
 Mentra is **not** a wrapper around an existing pretrained model. We train the project's own neural weights from a documented initialization; outside LLMs may later provide independently checked lessons, but must never be silently substituted for the student.

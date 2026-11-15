@@ -44,7 +44,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mentra-f1-01-pilot-\${{ github.run_id }}
+          name: mentra-f1-01-pilot
           path: runs/gh-actions-F1-01/
           if-no-files-found: warn
           retention-days: 14

@@ -1,3 +1,9 @@
+# Mentra subsystem contracts and agent-proof layout
+
+**Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
+
+The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine native domains have initial code; the memory domain now has a **read-side-only** M001-R0 prototype (ten active entries total), and six domains remain reserved for the approved research/product roadmap.
+
 ## R2 read-side pattern comparisons (draft)
 
 The memory domain now contains `continual.py` (observations/notes), `evidence.py` (conservative source claims/abstention), and `patterns.py` (read-only second-pass explanations). These are programmed baselines, not native semantic learning or continual checkpoint updates. Source/hash validation is mandatory before comparison. `tests/unit/test_pattern_comparison.py` and `tests/unit/test_pattern_cli.py` cover R2; see ADR 0008. No new top-level domain was created.
@@ -5,12 +11,6 @@ The memory domain now contains `continual.py` (observations/notes), `evidence.py
 ## M001 memory subsystem activation (draft)
 
 The memory domain now has two narrowly tested read-side modules: `continual.py` (SQLite observations, notes, provisional candidates) and `evidence.py` (guarded rule-based source claims and questions). It remains **unimplemented as neural continual learning** and does not graduate G01/G02/G05. R1 adds no new domain and no changes to the original Transformer/checkpoints. Tests include `tests/unit/test_memory.py`, `tests/unit/test_evidence_reading.py`, `tests/unit/test_evidence_cli.py`, and the existing negative-case suite.
-
-# Mentra subsystem contracts and agent-proof layout
-
-**Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
-
-The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine native domains have initial code; the memory domain now has a **read-side-only** M001-R0 prototype (ten active entries total), and six domains remain reserved for the approved research/product roadmap.
 
 ## Design principles
 

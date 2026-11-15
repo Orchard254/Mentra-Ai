@@ -1,0 +1,110 @@
+[
+  {
+    "schema": "mentra.reading-rehearsal.v1",
+    "disposition": "research_only_unaccepted_scratch_candidate",
+    "objective": "native_self_supervised_observed_word_reconstruction",
+    "native_model": {
+      "vocab_size": 256,
+      "context_size": 128,
+      "n_layers": 1,
+      "n_heads": 4,
+      "d_model": 48,
+      "dropout": 0.0
+    },
+    "parameters": 46800,
+    "seed": 17,
+    "steps": 120,
+    "batch_size": 16,
+    "train_sources": {
+      "train-0": "f3031f7f506cf0f0b5c02caaa3a9b3c98c27c9f5c186403947a439211a895311",
+      "train-1": "d81fc15223c4b2856f2189b5330c827249978e0abb2ca48b48fbc1a0f445159b",
+      "train-2": "d436b0a5127266c597f5aa71e1ec36aa087b3e42f9490acc548778c3150f5af7",
+      "train-3": "075376e600cfddd50032ba5a266cede0d0b5cbcfc6b656a88eb380d0007a44f8"
+    },
+    "validation_sources": {
+      "val-0": "457ee7d4048a418cbf5201029d9fd446a60f2a91e3db19880c4510cbfd828cdd",
+      "val-1": "8186bec9462e0a5caf9c6c928227d2c575db64a38088f95e58009d7adb367005"
+    },
+    "train_exercises": 80,
+    "validation_exercises": 24,
+    "native_weight_sha_before": "6b887e39aae22def287484fd92e81a803fd8c4228330522e775c4e270d2dce51",
+    "native_weight_sha_after": "f579c661400ff78328c8b14fa90a3dda690b25ad5a71099cb44ca12171c2e275",
+    "validation_loss_before": 5.553460200627645,
+    "validation_loss_after": 0.02688078667658071,
+    "heldout_exact_before": 0.0,
+    "heldout_exact_after": 1.0,
+    "heldout_exact_majority_word": 0.25,
+    "heldout_exact_trained_with_ood_unknown_notes": 0.0,
+    "heldout_exact_trained_with_permuted_known_notes": 1.0,
+    "note_permutation_comparable_items": 20,
+    "note_use_demonstrated": false,
+    "note_diagnostic_warning": "OOD unknown-note drop alone does not demonstrate useful working memory; note permutation tests form sensitivity, not semantic understanding.",
+    "history": [
+      {
+        "step": 1,
+        "training_answer_loss": 5.561097145080566
+      },
+      {
+        "step": 120,
+        "training_answer_loss": 0.025438928976655006
+      }
+    ],
+    "accepted_f1_accessed": false,
+    "accepted_f1_retention_tested": false,
+    "limitations": "Observed-word objective and target masking are programmed. This measures a small native text-completion candidate, not understanding or official reading/Academy mastery."
+  },
+  {
+    "schema": "mentra.reading-rehearsal.v1",
+    "disposition": "research_only_unaccepted_scratch_candidate",
+    "objective": "native_self_supervised_observed_word_reconstruction",
+    "native_model": {
+      "vocab_size": 256,
+      "context_size": 128,
+      "n_layers": 1,
+      "n_heads": 4,
+      "d_model": 48,
+      "dropout": 0.0
+    },
+    "parameters": 46800,
+    "seed": 29,
+    "steps": 120,
+    "batch_size": 16,
+    "train_sources": {
+      "train-0": "f3031f7f506cf0f0b5c02caaa3a9b3c98c27c9f5c186403947a439211a895311",
+      "train-1": "d81fc15223c4b2856f2189b5330c827249978e0abb2ca48b48fbc1a0f445159b",
+      "train-2": "d436b0a5127266c597f5aa71e1ec36aa087b3e42f9490acc548778c3150f5af7",
+      "train-3": "075376e600cfddd50032ba5a266cede0d0b5cbcfc6b656a88eb380d0007a44f8"
+    },
+    "validation_sources": {
+      "val-0": "457ee7d4048a418cbf5201029d9fd446a60f2a91e3db19880c4510cbfd828cdd",
+      "val-1": "8186bec9462e0a5caf9c6c928227d2c575db64a38088f95e58009d7adb367005"
+    },
+    "train_exercises": 80,
+    "validation_exercises": 24,
+    "native_weight_sha_before": "0bc245bceed43dad2d1d3ccaf1c7339ab8abfbc307a979670707923f2d563bf5",
+    "native_weight_sha_after": "ab4a92a6d11ab675150225a96c4ecde9d04f6bf119799f706e88f8d7ad4a78c3",
+    "validation_loss_before": 5.526506344477336,
+    "validation_loss_after": 0.02494707959704101,
+    "heldout_exact_before": 0.0,
+    "heldout_exact_after": 1.0,
+    "heldout_exact_majority_word": 0.25,
+    "heldout_exact_trained_with_ood_unknown_notes": 0.0,
+    "heldout_exact_trained_with_permuted_known_notes": 1.0,
+    "note_permutation_comparable_items": 20,
+    "note_use_demonstrated": false,
+    "note_diagnostic_warning": "OOD unknown-note drop alone does not demonstrate useful working memory; note permutation tests form sensitivity, not semantic understanding.",
+    "history": [
+      {
+        "step": 1,
+        "training_answer_loss": 5.524830341339111
+      },
+      {
+        "step": 120,
+        "training_answer_loss": 0.025379037484526634
+      }
+    ],
+    "accepted_f1_accessed": false,
+    "accepted_f1_retention_tested": false,
+    "limitations": "Observed-word objective and target masking are programmed. This measures a small native text-completion candidate, not understanding or official reading/Academy mastery."
+  }
+]

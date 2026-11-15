@@ -14,11 +14,11 @@ PROVENANCE = {
     "authorized": True,
 }
 PHASE_TEXT = (
-    "Read all the terms.",
-    "Inspect neighboring gaps and ratios.",
-    "Suggest a repeated step or multiplier.",
-    "Test the proposed rule on every pair.",
-    "Use a rule that fits to extend the series.",
+    "Read all terms.",
+    "Compare gaps and ratios.",
+    "Propose a repeated rule.",
+    "Check each transition.",
+    "Extend using the verified rule.",
 )
 
 
@@ -44,8 +44,7 @@ def example(partition: str, partition_index: int, kind: str, variant: int, targe
     problem = (
         f"Study the sequence {series}. What number comes next? Reply with the number."
         if target == "solution" else
-        f"Study the sequence {series}. To check its rule, which should you compare: differences or ratios? "
-        "Reply with one word."
+        f"Series: {series}. Check differences or ratios? Reply with one word."
     )
     expected = str(answer) if target == "solution" else ("differences" if kind == "add" else "ratios")
     explanation = ("Look for the same gap." if kind == "add" else "Look for the same multiplier.")

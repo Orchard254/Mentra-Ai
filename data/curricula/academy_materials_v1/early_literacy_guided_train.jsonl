@@ -1,0 +1,32 @@
+{"id":"K0-01-train_guided-1","lesson_id":"K0-01","split":"train_guided","prompt":"IDENTIFY LETTER: R","teacher_answer":"R","approved_for_neural_training":false}
+{"id":"K0-01-train_guided-2","lesson_id":"K0-01","split":"train_guided","prompt":"IDENTIFY LETTER: g","teacher_answer":"g","approved_for_neural_training":false}
+{"id":"K0-02-train_guided-1","lesson_id":"K0-02","split":"train_guided","prompt":"LOWERCASE R","teacher_answer":"r","approved_for_neural_training":false}
+{"id":"K0-02-train_guided-2","lesson_id":"K0-02","split":"train_guided","prompt":"UPPERCASE n","teacher_answer":"N","approved_for_neural_training":false}
+{"id":"K0-03-train_guided-1","lesson_id":"K0-03","split":"train_guided","prompt":"BASIC VOWEL OR CONSONANT: O","teacher_answer":"VOWEL","approved_for_neural_training":false}
+{"id":"K0-03-train_guided-2","lesson_id":"K0-03","split":"train_guided","prompt":"BASIC VOWEL OR CONSONANT: P","teacher_answer":"CONSONANT","approved_for_neural_training":false}
+{"id":"K0-04-train_guided-1","lesson_id":"K0-04","split":"train_guided","prompt":"NEXT LETTER AFTER R","teacher_answer":"S","approved_for_neural_training":false}
+{"id":"K0-04-train_guided-2","lesson_id":"K0-04","split":"train_guided","prompt":"PREVIOUS LETTER BEFORE W","teacher_answer":"V","approved_for_neural_training":false}
+{"id":"K0-05-train_guided-1","lesson_id":"K0-05","split":"train_guided","prompt":"COMPLETE P Q _ S","teacher_answer":"R","approved_for_neural_training":false}
+{"id":"K0-05-train_guided-2","lesson_id":"K0-05","split":"train_guided","prompt":"COMPLETE D _ F","teacher_answer":"E","approved_for_neural_training":false}
+{"id":"K1-01-train_guided-1","lesson_id":"K1-01","split":"train_guided","prompt":"BLEND p + i","teacher_answer":"pi","approved_for_neural_training":false}
+{"id":"K1-01-train_guided-2","lesson_id":"K1-01","split":"train_guided","prompt":"BLEND b + o","teacher_answer":"bo","approved_for_neural_training":false}
+{"id":"K1-02-train_guided-1","lesson_id":"K1-02","split":"train_guided","prompt":"BLEND pa + pa","teacher_answer":"papa","approved_for_neural_training":false}
+{"id":"K1-02-train_guided-2","lesson_id":"K1-02","split":"train_guided","prompt":"BLEND ki + tu","teacher_answer":"kitu","approved_for_neural_training":false}
+{"id":"K1-03-train_guided-1","lesson_id":"K1-03","split":"train_guided","prompt":"SPLIT pape AFTER FIRST 2 CHARACTERS","teacher_answer":"pa | pe","approved_for_neural_training":false}
+{"id":"K1-03-train_guided-2","lesson_id":"K1-03","split":"train_guided","prompt":"SPLIT kito AFTER FIRST 2 CHARACTERS","teacher_answer":"ki | to","approved_for_neural_training":false}
+{"id":"K1-04-train_guided-1","lesson_id":"K1-04","split":"train_guided","prompt":"FIRST DIFFERENT POSITION pit | pet","teacher_answer":"2","approved_for_neural_training":false}
+{"id":"K1-04-train_guided-2","lesson_id":"K1-04","split":"train_guided","prompt":"FIRST DIFFERENT POSITION run | rug","teacher_answer":"3","approved_for_neural_training":false}
+{"id":"K1-05-train_guided-1","lesson_id":"K1-05","split":"train_guided","prompt":"Known word MAP. COMPLETE M_P","teacher_answer":"MAP","approved_for_neural_training":false}
+{"id":"K1-05-train_guided-2","lesson_id":"K1-05","split":"train_guided","prompt":"Known word DOG. COMPLETE D_G","teacher_answer":"DOG","approved_for_neural_training":false}
+{"id":"K2-01-train_guided-1","lesson_id":"K2-01","split":"train_guided","prompt":"World: vaka=id7, tama=id7. SAME REFERENT vaka | tama?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-01-train_guided-2","lesson_id":"K2-01","split":"train_guided","prompt":"World: lona=id4, nomi=id5. SAME REFERENT lona | nomi?","teacher_answer":"NO","approved_for_neural_training":false}
+{"id":"K2-02-train_guided-1","lesson_id":"K2-02","split":"train_guided","prompt":"World: lumo is tool; paki is animal. CATEGORY lumo?","teacher_answer":"tool","approved_for_neural_training":false}
+{"id":"K2-02-train_guided-2","lesson_id":"K2-02","split":"train_guided","prompt":"World: tavi is fruit; rino is tool. CATEGORY rino?","teacher_answer":"tool","approved_for_neural_training":false}
+{"id":"K2-03-train_guided-1","lesson_id":"K2-03","split":"train_guided","prompt":"World: object-J is soft; object-K is hard. PROPERTY object-K?","teacher_answer":"hard","approved_for_neural_training":false}
+{"id":"K2-03-train_guided-2","lesson_id":"K2-03","split":"train_guided","prompt":"World: parcel-M is light; parcel-N is heavy. PROPERTY parcel-M?","teacher_answer":"light","approved_for_neural_training":false}
+{"id":"K2-04-train_guided-1","lesson_id":"K2-04","split":"train_guided","prompt":"World: Sola greets Pani. WHO GREETS?","teacher_answer":"Sola","approved_for_neural_training":false}
+{"id":"K2-04-train_guided-2","lesson_id":"K2-04","split":"train_guided","prompt":"World: Lani carries box-A. WHAT IS CARRIED?","teacher_answer":"box-A","approved_for_neural_training":false}
+{"id":"K2-05-train_guided-1","lesson_id":"K2-05","split":"train_guided","prompt":"World: box-X inside room-Y; room-Y inside house-Z. IS box-X INSIDE house-Z?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-05-train_guided-2","lesson_id":"K2-05","split":"train_guided","prompt":"World: Noro is a plant; all plants are living. IS Noro LIVING?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-06-train_guided-1","lesson_id":"K2-06","split":"train_guided","prompt":"World: Mimi owns a cup. WHAT SIZE IS CUP?","teacher_answer":"NOT STATED","approved_for_neural_training":false}
+{"id":"K2-06-train_guided-2","lesson_id":"K2-06","split":"train_guided","prompt":"World: Lila is a bird. IS Lila A BIRD?","teacher_answer":"YES","approved_for_neural_training":false}

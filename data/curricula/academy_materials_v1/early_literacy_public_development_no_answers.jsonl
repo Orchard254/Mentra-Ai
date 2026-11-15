@@ -1,0 +1,32 @@
+{"id":"K0-01-DEV-1","lesson_id":"K0-01","split":"public_development","prompt":"IDENTIFY LETTER: k","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-01-DEV-2","lesson_id":"K0-01","split":"public_development","prompt":"IDENTIFY LETTER: Y","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-02-DEV-1","lesson_id":"K0-02","split":"public_development","prompt":"LOWERCASE T","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-02-DEV-2","lesson_id":"K0-02","split":"public_development","prompt":"UPPERCASE h","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-03-DEV-1","lesson_id":"K0-03","split":"public_development","prompt":"BASIC VOWEL OR CONSONANT: E","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-03-DEV-2","lesson_id":"K0-03","split":"public_development","prompt":"BASIC VOWEL OR CONSONANT: w","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-04-DEV-1","lesson_id":"K0-04","split":"public_development","prompt":"NEXT LETTER AFTER N","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-04-DEV-2","lesson_id":"K0-04","split":"public_development","prompt":"PREVIOUS LETTER BEFORE T","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-05-DEV-1","lesson_id":"K0-05","split":"public_development","prompt":"COMPLETE M N _ P","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K0-05-DEV-2","lesson_id":"K0-05","split":"public_development","prompt":"COMPLETE Q _ S","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-01-DEV-1","lesson_id":"K1-01","split":"public_development","prompt":"BLEND k + u","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-01-DEV-2","lesson_id":"K1-01","split":"public_development","prompt":"BLEND f + e","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-02-DEV-1","lesson_id":"K1-02","split":"public_development","prompt":"BLEND pi + na","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-02-DEV-2","lesson_id":"K1-02","split":"public_development","prompt":"BLEND sa + fu","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-03-DEV-1","lesson_id":"K1-03","split":"public_development","prompt":"SPLIT bafaro AFTER FIRST 2 CHARACTERS","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-03-DEV-2","lesson_id":"K1-03","split":"public_development","prompt":"SPLIT nutero AFTER FIRST 3 CHARACTERS","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-04-DEV-1","lesson_id":"K1-04","split":"public_development","prompt":"FIRST DIFFERENT POSITION fox | fix","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-04-DEV-2","lesson_id":"K1-04","split":"public_development","prompt":"FIRST DIFFERENT POSITION map | mat","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-05-DEV-1","lesson_id":"K1-05","split":"public_development","prompt":"Known word HAT. COMPLETE H_T","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K1-05-DEV-2","lesson_id":"K1-05","split":"public_development","prompt":"Known word BUS. COMPLETE B_S","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-01-DEV-1","lesson_id":"K2-01","split":"public_development","prompt":"World: raku=id6, pimi=id6. SAME REFERENT raku | pimi?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-01-DEV-2","lesson_id":"K2-01","split":"public_development","prompt":"World: jena=id4, nako=id5. SAME REFERENT jena | nako?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-02-DEV-1","lesson_id":"K2-02","split":"public_development","prompt":"World: soma is vehicle; sira is fruit. CATEGORY soma?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-02-DEV-2","lesson_id":"K2-02","split":"public_development","prompt":"World: daku is plant; feno is tool. CATEGORY daku?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-03-DEV-1","lesson_id":"K2-03","split":"public_development","prompt":"World: bag-D is black; bag-E is brown. COLOUR bag-D?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-03-DEV-2","lesson_id":"K2-03","split":"public_development","prompt":"World: item-Q is smooth; item-R is rough. PROPERTY item-R?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-04-DEV-1","lesson_id":"K2-04","split":"public_development","prompt":"World: Naro repairs cart-C. WHAT IS REPAIRED?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-04-DEV-2","lesson_id":"K2-04","split":"public_development","prompt":"World: Lora visits Teno. WHO IS VISITED?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-05-DEV-1","lesson_id":"K2-05","split":"public_development","prompt":"World: card-J inside case-K; case-K inside bag-L. IS card-J INSIDE bag-L?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-05-DEV-2","lesson_id":"K2-05","split":"public_development","prompt":"World: Tabo is a robin; all robins are birds. IS Tabo A BIRD?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-06-DEV-1","lesson_id":"K2-06","split":"public_development","prompt":"World: Sana has a red box. WHAT IS INSIDE IT?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"K2-06-DEV-2","lesson_id":"K2-06","split":"public_development","prompt":"World: Jori lives in town-R. WHICH STREET?","answer_key_published":false,"is_sealed_exam":false}

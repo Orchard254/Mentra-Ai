@@ -1,0 +1,32 @@
+{"id":"K0-01-train_independent-1","lesson_id":"K0-01","split":"train_independent","prompt":"IDENTIFY LETTER: j","teacher_answer":"j","approved_for_neural_training":false}
+{"id":"K0-01-train_independent-2","lesson_id":"K0-01","split":"train_independent","prompt":"IDENTIFY LETTER: W","teacher_answer":"W","approved_for_neural_training":false}
+{"id":"K0-02-train_independent-1","lesson_id":"K0-02","split":"train_independent","prompt":"LOWERCASE Q","teacher_answer":"q","approved_for_neural_training":false}
+{"id":"K0-02-train_independent-2","lesson_id":"K0-02","split":"train_independent","prompt":"UPPERCASE d","teacher_answer":"D","approved_for_neural_training":false}
+{"id":"K0-03-train_independent-1","lesson_id":"K0-03","split":"train_independent","prompt":"BASIC VOWEL OR CONSONANT: U","teacher_answer":"VOWEL","approved_for_neural_training":false}
+{"id":"K0-03-train_independent-2","lesson_id":"K0-03","split":"train_independent","prompt":"BASIC VOWEL OR CONSONANT: z","teacher_answer":"CONSONANT","approved_for_neural_training":false}
+{"id":"K0-04-train_independent-1","lesson_id":"K0-04","split":"train_independent","prompt":"NEXT LETTER AFTER J","teacher_answer":"K","approved_for_neural_training":false}
+{"id":"K0-04-train_independent-2","lesson_id":"K0-04","split":"train_independent","prompt":"PREVIOUS LETTER BEFORE H","teacher_answer":"G","approved_for_neural_training":false}
+{"id":"K0-05-train_independent-1","lesson_id":"K0-05","split":"train_independent","prompt":"COMPLETE R S _ U","teacher_answer":"T","approved_for_neural_training":false}
+{"id":"K0-05-train_independent-2","lesson_id":"K0-05","split":"train_independent","prompt":"COMPLETE X _ Z","teacher_answer":"Y","approved_for_neural_training":false}
+{"id":"K1-01-train_independent-1","lesson_id":"K1-01","split":"train_independent","prompt":"BLEND r + e","teacher_answer":"re","approved_for_neural_training":false}
+{"id":"K1-01-train_independent-2","lesson_id":"K1-01","split":"train_independent","prompt":"BLEND t + a","teacher_answer":"ta","approved_for_neural_training":false}
+{"id":"K1-02-train_independent-1","lesson_id":"K1-02","split":"train_independent","prompt":"BLEND bo + bo","teacher_answer":"bobo","approved_for_neural_training":false}
+{"id":"K1-02-train_independent-2","lesson_id":"K1-02","split":"train_independent","prompt":"BLEND ca + se","teacher_answer":"case","approved_for_neural_training":false}
+{"id":"K1-03-train_independent-1","lesson_id":"K1-03","split":"train_independent","prompt":"SPLIT poto AFTER FIRST 2 CHARACTERS","teacher_answer":"po | to","approved_for_neural_training":false}
+{"id":"K1-03-train_independent-2","lesson_id":"K1-03","split":"train_independent","prompt":"SPLIT tapo AFTER FIRST 2 CHARACTERS","teacher_answer":"ta | po","approved_for_neural_training":false}
+{"id":"K1-04-train_independent-1","lesson_id":"K1-04","split":"train_independent","prompt":"FIRST DIFFERENT POSITION fan | fin","teacher_answer":"2","approved_for_neural_training":false}
+{"id":"K1-04-train_independent-2","lesson_id":"K1-04","split":"train_independent","prompt":"FIRST DIFFERENT POSITION rod | red","teacher_answer":"2","approved_for_neural_training":false}
+{"id":"K1-05-train_independent-1","lesson_id":"K1-05","split":"train_independent","prompt":"Known word PEN. COMPLETE P_N","teacher_answer":"PEN","approved_for_neural_training":false}
+{"id":"K1-05-train_independent-2","lesson_id":"K1-05","split":"train_independent","prompt":"Known word BAG. COMPLETE B_G","teacher_answer":"BAG","approved_for_neural_training":false}
+{"id":"K2-01-train_independent-1","lesson_id":"K2-01","split":"train_independent","prompt":"World: bora=id2, nibra=id2. SAME REFERENT bora | nibra?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-01-train_independent-2","lesson_id":"K2-01","split":"train_independent","prompt":"World: mika=id8, teli=id9. SAME REFERENT mika | teli?","teacher_answer":"NO","approved_for_neural_training":false}
+{"id":"K2-02-train_independent-1","lesson_id":"K2-02","split":"train_independent","prompt":"World: viku is plant; nepa is tool. CATEGORY nepa?","teacher_answer":"tool","approved_for_neural_training":false}
+{"id":"K2-02-train_independent-2","lesson_id":"K2-02","split":"train_independent","prompt":"World: jali is animal; medo is fruit. CATEGORY jali?","teacher_answer":"animal","approved_for_neural_training":false}
+{"id":"K2-03-train_independent-1","lesson_id":"K2-03","split":"train_independent","prompt":"World: mug-C is purple; mug-D is yellow. COLOUR mug-C?","teacher_answer":"purple","approved_for_neural_training":false}
+{"id":"K2-03-train_independent-2","lesson_id":"K2-03","split":"train_independent","prompt":"World: token-X is square; token-Y is oval. SHAPE token-Y?","teacher_answer":"oval","approved_for_neural_training":false}
+{"id":"K2-04-train_independent-1","lesson_id":"K2-04","split":"train_independent","prompt":"World: Varo washes cup-B. WHAT IS WASHED?","teacher_answer":"cup-B","approved_for_neural_training":false}
+{"id":"K2-04-train_independent-2","lesson_id":"K2-04","split":"train_independent","prompt":"World: Feni meets Horo. WHO MEETS HORO?","teacher_answer":"Feni","approved_for_neural_training":false}
+{"id":"K2-05-train_independent-1","lesson_id":"K2-05","split":"train_independent","prompt":"World: dot-A inside box-B; box-B inside bag-C. IS dot-A INSIDE bag-C?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-05-train_independent-2","lesson_id":"K2-05","split":"train_independent","prompt":"World: Zeki is a fish; all fish are animals. IS Zeki AN ANIMAL?","teacher_answer":"YES","approved_for_neural_training":false}
+{"id":"K2-06-train_independent-1","lesson_id":"K2-06","split":"train_independent","prompt":"World: Peno owns a bicycle. WHAT COLOUR IS IT?","teacher_answer":"NOT STATED","approved_for_neural_training":false}
+{"id":"K2-06-train_independent-2","lesson_id":"K2-06","split":"train_independent","prompt":"World: object-X is blue. IS object-X BLUE?","teacher_answer":"YES","approved_for_neural_training":false}

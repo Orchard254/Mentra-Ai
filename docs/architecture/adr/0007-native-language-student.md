@@ -15,8 +15,9 @@ context 1024, vocabulary 4096, dropout 0.0. Disposable CPU smoke: 2 layers, widt
 interface. Smoke weights cannot be an accepted V2 student. Use bias-free attention
 and feed-forward projections, affine RMSNorm scales and RoPE base 10000 as ordinary
 implementation details; test the exact parameter count in PR B2. For these choices
-the expected count is 12,192,000 target and 926,336 smoke (shared embedding counted
-once); these are arithmetic expectations, not an instantiated model measurement.
+the expected count is 12,194,688 target and 926,336 smoke (shared embedding counted
+once); PR B2 verifies these against instantiated models. The earlier PR A target
+count (12,192,000) was an arithmetic error; dimensions remain unchanged.
 
 Train an offline deterministic byte-level BPE on approved training-only sources.
 Reserve PAD=0, BOS=1, EOS=2, DOCSEP=3, raw bytes at IDs 4..259; deterministic
@@ -133,3 +134,10 @@ codes and logs. Linux CPU evidence must not be labeled Windows evidence.
 Rollback PR A by reverting its added record/tests and documentation pointers. No
 runtime state or weights change in PR A. Later V2 rollback leaves V1 intact and
 restores the last accepted V2 pointer without deleting rejected candidates.
+
+## Owner review update (2026-11-15)
+
+The owner explicitly instructed: "just skip reviewer, you can be, no need".
+Sol self-reviews this record and subsequent stages; no independent-review claim
+is made. The separate V2 development curriculum amendment may proceed under that
+instruction; legacy V1 evidence and G00 branch protections are unchanged.

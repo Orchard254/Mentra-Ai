@@ -1,0 +1,25 @@
+........................................................................ [ 39%]
+........................................................................ [ 79%]
+.............F........................                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_locked_counts_tying_and_rope _______________________
+
+    def test_locked_counts_tying_and_rope():
+>       expected = 4096 * 384 + 6 * (4 * 384 * 384 + 3 * 384 * 1024 + 2 * 384) + 384
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: assert 12194688 == 12192000
+E        +  where 12194688 = parameter_count()
+E        +    where parameter_count = LanguageModel(\n  (embedding): Embedding(4096, 384)\n  (blocks): ModuleList(\n    (0-5): 6 x LanguageBlock(\n      (attent...tures=384, bias=False)\n    )\n  )\n  (norm): RMSNorm()\n  (head): Linear(in_features=384, out_features=4096, bias=False)\n).parameter_count
+E        +      where LanguageModel(\n  (embedding): Embedding(4096, 384)\n  (blocks): ModuleList(\n    (0-5): 6 x LanguageBlock(\n      (attent...tures=384, bias=False)\n    )\n  )\n  (norm): RMSNorm()\n  (head): Linear(in_features=384, out_features=4096, bias=False)\n) = LanguageModel(LanguageConfig(profile='target', vocab_size=4096, context_size=1024, n_layers=6, d_model=384, n_heads=6, intermediate=1024, dropout=0.0, norm_eps=1e-05, rope_base=10000.0))
+E        +        where LanguageConfig(profile='target', vocab_size=4096, context_size=1024, n_layers=6, d_model=384, n_heads=6, intermediate=1024, dropout=0.0, norm_eps=1e-05, rope_base=10000.0) = LanguageConfig()
+
+tests/unit/test_language.py:11: AssertionError
+=============================== warnings summary ===============================
+../../5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377
+  /workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+    cpu = _conversion_method_template(device=torch.device("cpu"))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/unit/test_language.py::test_locked_counts_tying_and_rope - Asser...
+1 failed, 181 passed, 1 warning in 14.90s

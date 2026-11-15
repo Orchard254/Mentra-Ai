@@ -31,7 +31,8 @@
       "entry_module": "src/mentra/modeling/transformer.py",
       "test_module": "tests/unit/test_modeling.py",
       "allowed_initial_py": [
-        "transformer.py"
+        "transformer.py",
+        "language.py"
       ]
     },
     "training": {

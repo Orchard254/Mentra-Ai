@@ -1,4 +1,4 @@
-name: Mentra F1-01 isolated neural pilot
+name: Mentra F1-01 extended neural pilot
 on:
   push:
     branches:
@@ -30,21 +30,42 @@ jobs:
           python -m pip install -e .
       - name: Run genuine bounded F1-01 training
         run: |
-          python scripts/start_attempt_first_pilot.py --device cpu --seed 42 --steps 24 --train-count 12 --max-seconds 900 --out runs/gh-actions-F1-01
+          python scripts/start_attempt_first_pilot.py --device cpu --seed 42 --steps 200 --train-count 24 --max-seconds 900 --out runs/gh-actions-F1-01-long
       - name: Print actual measurements
         if: always()
         shell: bash
         run: |
-          if [ -f runs/gh-actions-F1-01/pilot-summary.json ]; then
-            cat runs/gh-actions-F1-01/pilot-summary.json
+          if [ -f runs/gh-actions-F1-01-long/pilot-summary.json ]; then
+            cat runs/gh-actions-F1-01-long/pilot-summary.json
           else
             echo "No pilot summary created. Inspect prior step logs."
           fi
+      - name: Inspect unedited train and transfer neural predictions
+        if: always()
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path("runs/gh-actions-F1-01-long/attempt-first/report.json")
+          if not p.exists():
+              print("Missing report.json; cannot inspect neural responses")
+          else:
+              r=json.loads(p.read_text(encoding="utf-8"))
+              for split in ("train", "diagnostic", "validation", "transfer", "examination"):
+                  a=r.get("assessments",{}).get(split,{})
+                  print("SPLIT",split,"accuracy=",a.get("accuracy"),"count=",a.get("count"))
+                  for row in a.get("raw",[])[:3]:
+                      response=row.get("response",{})
+                      print("  id=",row["id"],"correct=",row["correct"],
+                            "response=",repr(response.get("continuation")),
+                            "terminated=",response.get("terminated"))
+              print("LAST_TRAINING_LOSS",r.get("training",{}).get("loss_history",[])[-3:])
+          PY
       - name: Store candidate checkpoint and raw learning reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mentra-f1-01-pilot
-          path: runs/gh-actions-F1-01/
+          name: mentra-f1-01-pilot-long
+          path: runs/gh-actions-F1-01-long/
           if-no-files-found: warn
           retention-days: 14

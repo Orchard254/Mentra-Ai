@@ -80,12 +80,13 @@
       "allowed_initial_py": []
     },
     "memory": {
-      "responsibility": "Read-side local observation ledger, closed-book temporary notes and provisional pattern proposals (M001-R0 only); continual neural retention/promotion remains unimplemented",
+      "responsibility": "M001 local observation ledger, compact closed recall, source-based review and conservative evidence retrieval (read-side only); native continual-weight learning, transfer and promotion not implemented",
       "status": "active",
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
       "allowed_initial_py": [
-        "continual.py"
+        "continual.py",
+        "evidence.py"
       ]
     },
     "artifacts": {

@@ -23,4 +23,4 @@ jobs:
       - name: Install lightweight test runner
         run: python -m pip install "pytest>=8,<10"
       - name: Validate original grade-labelled lesson records, splits and answer keys
-        run: python -m pytest -q tests/unit/test_kicd_aligned_data.py
+        run: PYTHONPATH=src python -m pytest --noconftest -q tests/unit/test_kicd_aligned_data.py

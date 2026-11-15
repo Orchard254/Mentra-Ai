@@ -16,3 +16,5 @@ Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create num
 ## M001-R3 — native reading rehearsal research adapter
 
 `reading.py` converts source-hash-verified observations from M001 SQLite into missing-observed-word exercises (using temporary notes + original source), then applies **real gradients to the canonical native MentraLM**. This is an explicit `--research-only` scratch-candidate pipeline; it never opens or modifies accepted F1 Academy weights and does not implement new-lesson checkpoint continuation. The candidate stays in a separate local output directory and cannot be promoted. See [R3 report](../../../research/m001-reading-validation/R3_REPORT.md) and ADR 0009. Native training with new entity identifiers learned familiar templates, but changed-expression transfer and useful attention to notes were **not** demonstrated; a simple lexical baseline matched/outperformed it.
+
+**Privacy warning:** locally trained checkpoints may memorize sensitive source content. Keep SQLite inputs, checkpoints, and validation reports private; never publish/upload trained weights or private documents without explicit authorization.

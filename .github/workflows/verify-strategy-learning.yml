@@ -5,6 +5,7 @@ on:
       - experiment/attempt-first-learning
     paths:
       - .github/workflows/verify-strategy-learning.yml
+      - architecture/modules.json
       - src/mentra/curriculum/strategies.py
       - src/mentra/curriculum/coaching.py
       - src/mentra/data/strategy_fixtures.py

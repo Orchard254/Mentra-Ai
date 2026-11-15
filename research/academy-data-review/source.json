@@ -1,0 +1,6 @@
+{
+  "tested_local_commit": "89ad2d564666ac2a16d91a9ba9a92769ac79177e",
+  "tested_tree": "1437460abcd013d3051d4b082fa3dd1548a9e802",
+  "environment": "Linux CPU / Python 3.12.14 / Torch 2.15.0+cpu",
+  "hosted_ci": "not executed; credits exhausted"
+}

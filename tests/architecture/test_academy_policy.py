@@ -60,7 +60,12 @@ def test_v2_curriculum_preserves_legacy_boundary_with_tested_exercise_memory():
     manifest = json.loads((ROOT / "architecture/modules.json").read_text(encoding="utf-8"))
     curriculum = manifest["domains"]["curriculum"]
     assert curriculum["status"] == "active"
-    assert curriculum["allowed_initial_py"] == ["planner.py", "academy.py", "coaching.py", "progression.py"]
+    assert curriculum["allowed_initial_py"] == [
+        "planner.py", "academy.py", "coaching.py", "progression.py", "strategies.py",
+    ]
+    # V2 discovery-strategy instruction is an additional tested curriculum module.
+    # The protected V1 Academy path and accepted-student boundary remain unchanged.
+    assert (ROOT / "tests/unit/test_strategy_learning.py").is_file()
     assert "no V1 mastery transfer" in curriculum["responsibility"]
     assert (ROOT / curriculum["entry_module"]).is_file()
     assert (ROOT / curriculum["test_module"]).is_file()

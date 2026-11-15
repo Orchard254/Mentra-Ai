@@ -117,6 +117,14 @@ def parser() -> argparse.ArgumentParser:
     compare_reading.add_argument("--source", help="optional source filter, default compares all sources")
     compare_reading.add_argument("--limit", type=int, default=40)
     compare_reading.add_argument("--db", type=Path, default=Path("output/reading.sqlite"))
+    rehearsal = sub.add_parser("reading-train", help="scratch-only native reading reconstruction (NOT Academy progression)")
+    rehearsal.add_argument("--db", type=Path, required=True)
+    rehearsal.add_argument("--train-sources", nargs="+", required=True)
+    rehearsal.add_argument("--val-sources", nargs="+", required=True)
+    rehearsal.add_argument("--output-dir", type=Path, required=True)
+    rehearsal.add_argument("--research-only", action="store_true", help="mandatory: candidate is not an accepted student")
+    rehearsal.add_argument("--steps", type=int, default=120)
+    rehearsal.add_argument("--seed", type=int, default=17)
     return p
 
 
@@ -209,6 +217,15 @@ def main(argv: list[str] | None = None) -> int:
         from ..memory.patterns import PatternComparator
         result = PatternComparator(args.db).compare(source=args.source, max_examples=args.limit)
         print(json.dumps(result, indent=2, ensure_ascii=False))
+    elif args.cmd == "reading-train":
+        from ..training.reading import ReadingTrainOptions, train_reading
+        options = ReadingTrainOptions(
+            database=args.db, train_sources=tuple(args.train_sources),
+            val_sources=tuple(args.val_sources), output_dir=args.output_dir,
+            research_only=args.research_only, seed=args.seed, steps=args.steps,
+        )
+        report = train_reading(options)
+        print(json.dumps(report, indent=2, ensure_ascii=False))
     return 0
 
 

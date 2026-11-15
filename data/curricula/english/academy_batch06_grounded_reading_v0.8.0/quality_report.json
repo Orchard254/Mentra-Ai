@@ -1,0 +1,39 @@
+{
+  "version": "0.8.0",
+  "date": "2026-11-15",
+  "new_documents": 12,
+  "train": 9,
+  "development": 3,
+  "graded_editorial_distribution": {
+    "G1": {
+      "train": 3,
+      "development": 1
+    },
+    "G2": {
+      "train": 3,
+      "development": 1
+    },
+    "G3": {
+      "train": 3,
+      "development": 1
+    }
+  },
+  "train_guided_question_count": 27,
+  "question_types": {
+    "detail": 9,
+    "sequence": 9,
+    "reason": 9
+  },
+  "prior_canonical_and_pending_documents_screened": 272,
+  "exact_duplicate_story_texts": 0,
+  "exact_duplicate_document_ids": 0,
+  "shared_12word_phrases_prior": 0,
+  "shared_12word_phrases_train_development": 0,
+  "all_text_sha256_verified": true,
+  "all_answers_supported_by_literal_evidence": true,
+  "development_answers_in_guided_bank": 0,
+  "model_and_tokenizer_modified": false,
+  "student_trained": false,
+  "educator_level_review": "pending",
+  "clean_checkout_python_tests": "not yet run"
+}

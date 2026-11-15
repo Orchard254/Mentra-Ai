@@ -1,0 +1,36 @@
+{"id":"F1-01-train_independent-1","lesson_id":"F1-01","split":"train_independent","prompt":"Map rain=wet, fire=hot. Output for rain?","teacher_answer":"wet","approved_for_neural_training":false}
+{"id":"F1-01-train_independent-2","lesson_id":"F1-01","split":"train_independent","prompt":"Map cow=animal, rose=plant. Output for rose?","teacher_answer":"plant","approved_for_neural_training":false}
+{"id":"F1-02-train_independent-1","lesson_id":"F1-02","split":"train_independent","prompt":"If input is red output STOP, otherwise GO. Input blue.","teacher_answer":"GO","approved_for_neural_training":false}
+{"id":"F1-02-train_independent-2","lesson_id":"F1-02","split":"train_independent","prompt":"If input contains ! output ALERT, otherwise QUIET. Input hi!","teacher_answer":"ALERT","approved_for_neural_training":false}
+{"id":"F1-03-train_independent-1","lesson_id":"F1-03","split":"train_independent","prompt":"Rule: prefix Z. Input: mn","teacher_answer":"Zmn","approved_for_neural_training":false}
+{"id":"F1-03-train_independent-2","lesson_id":"F1-03","split":"train_independent","prompt":"Rule: append END. Input: ab","teacher_answer":"abEND","approved_for_neural_training":false}
+{"id":"F1-04-train_independent-1","lesson_id":"F1-04","split":"train_independent","prompt":"Value=river. Reply as ANS:value","teacher_answer":"ANS:river","approved_for_neural_training":false}
+{"id":"F1-04-train_independent-2","lesson_id":"F1-04","split":"train_independent","prompt":"Value=36. Reply as VALUE=value","teacher_answer":"VALUE=36","approved_for_neural_training":false}
+{"id":"F2-01-train_independent-1","lesson_id":"F2-01","split":"train_independent","prompt":"COPY M","teacher_answer":"M","approved_for_neural_training":false}
+{"id":"F2-01-train_independent-2","lesson_id":"F2-01","split":"train_independent","prompt":"COPY r","teacher_answer":"r","approved_for_neural_training":false}
+{"id":"F2-02-train_independent-1","lesson_id":"F2-02","split":"train_independent","prompt":"COPY XYX","teacher_answer":"XYX","approved_for_neural_training":false}
+{"id":"F2-02-train_independent-2","lesson_id":"F2-02","split":"train_independent","prompt":"COPY xaz","teacher_answer":"xaz","approved_for_neural_training":false}
+{"id":"F2-03-train_independent-1","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE <aZc>","teacher_answer":"aZc","approved_for_neural_training":false}
+{"id":"F2-03-train_independent-2","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE [pqP]","teacher_answer":"pqP","approved_for_neural_training":false}
+{"id":"F2-04-train_independent-1","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: Q  R","teacher_answer":"Q  R","approved_for_neural_training":false}
+{"id":"F2-04-train_independent-2","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: a,b","teacher_answer":"a,b","approved_for_neural_training":false}
+{"id":"F3-01-train_independent-1","lesson_id":"F3-01","split":"train_independent","prompt":"SAME? rR | Rr","teacher_answer":"DIFFERENT","approved_for_neural_training":false}
+{"id":"F3-01-train_independent-2","lesson_id":"F3-01","split":"train_independent","prompt":"SAME? kk2 | kk2","teacher_answer":"SAME","approved_for_neural_training":false}
+{"id":"F3-02-train_independent-1","lesson_id":"F3-02","split":"train_independent","prompt":"FIRST IN Zaa","teacher_answer":"Z","approved_for_neural_training":false}
+{"id":"F3-02-train_independent-2","lesson_id":"F3-02","split":"train_independent","prompt":"LAST IN NqR","teacher_answer":"R","approved_for_neural_training":false}
+{"id":"F3-03-train_independent-1","lesson_id":"F3-03","split":"train_independent","prompt":"POSITION 2 IN MOP","teacher_answer":"O","approved_for_neural_training":false}
+{"id":"F3-03-train_independent-2","lesson_id":"F3-03","split":"train_independent","prompt":"POSITION 3 IN TREE","teacher_answer":"E","approved_for_neural_training":false}
+{"id":"F3-04-train_independent-1","lesson_id":"F3-04","split":"train_independent","prompt":"LONGER: xyZt | qrs","teacher_answer":"xyZt","approved_for_neural_training":false}
+{"id":"F3-04-train_independent-2","lesson_id":"F3-04","split":"train_independent","prompt":"LONGER: MN | pq","teacher_answer":"EQUAL","approved_for_neural_training":false}
+{"id":"F3-05-train_independent-1","lesson_id":"F3-05","split":"train_independent","prompt":"FIRST IN mQp","teacher_answer":"m","approved_for_neural_training":false}
+{"id":"F3-05-train_independent-2","lesson_id":"F3-05","split":"train_independent","prompt":"LAST IN Txy","teacher_answer":"y","approved_for_neural_training":false}
+{"id":"F4-01-train_independent-1","lesson_id":"F4-01","split":"train_independent","prompt":"JOIN pa + per","teacher_answer":"paper","approved_for_neural_training":false}
+{"id":"F4-01-train_independent-2","lesson_id":"F4-01","split":"train_independent","prompt":"JOIN wa + ter","teacher_answer":"water","approved_for_neural_training":false}
+{"id":"F4-02-train_independent-1","lesson_id":"F4-02","split":"train_independent","prompt":"REVERSE qxyz","teacher_answer":"zyxq","approved_for_neural_training":false}
+{"id":"F4-02-train_independent-2","lesson_id":"F4-02","split":"train_independent","prompt":"REVERSE Sun","teacher_answer":"nuS","approved_for_neural_training":false}
+{"id":"F4-03-train_independent-1","lesson_id":"F4-03","split":"train_independent","prompt":"REPEAT ZA 2","teacher_answer":"ZAZA","approved_for_neural_training":false}
+{"id":"F4-03-train_independent-2","lesson_id":"F4-03","split":"train_independent","prompt":"REPEAT p 4","teacher_answer":"pppp","approved_for_neural_training":false}
+{"id":"F4-04-train_independent-1","lesson_id":"F4-04","split":"train_independent","prompt":"ROTATE-LEFT-1 SNOW","teacher_answer":"NOWS","approved_for_neural_training":false}
+{"id":"F4-04-train_independent-2","lesson_id":"F4-04","split":"train_independent","prompt":"ROTATE-LEFT-1 ZaQ","teacher_answer":"aQZ","approved_for_neural_training":false}
+{"id":"F4-05-train_independent-1","lesson_id":"F4-05","split":"train_independent","prompt":"JOIN pa + th THEN REVERSE","teacher_answer":"htap","approved_for_neural_training":false}
+{"id":"F4-05-train_independent-2","lesson_id":"F4-05","split":"train_independent","prompt":"REVERSE den THEN REPEAT 2","teacher_answer":"nedned","approved_for_neural_training":false}

@@ -1,0 +1,36 @@
+{"id":"F1-01-train_guided-1","lesson_id":"F1-01","split":"train_guided","prompt":"Map A=near, B=far. Output for B?","teacher_answer":"far","approved_for_neural_training":false}
+{"id":"F1-01-train_guided-2","lesson_id":"F1-01","split":"train_guided","prompt":"Map k=up, z=down. Output for k?","teacher_answer":"up","approved_for_neural_training":false}
+{"id":"F1-02-train_guided-1","lesson_id":"F1-02","split":"train_guided","prompt":"If letter A or E output V, else C. Input E.","teacher_answer":"V","approved_for_neural_training":false}
+{"id":"F1-02-train_guided-2","lesson_id":"F1-02","split":"train_guided","prompt":"If size is 2 output SHORT, else LONG. Size 4.","teacher_answer":"LONG","approved_for_neural_training":false}
+{"id":"F1-03-train_guided-1","lesson_id":"F1-03","split":"train_guided","prompt":"Rule: append ?. Input: ready","teacher_answer":"ready?","approved_for_neural_training":false}
+{"id":"F1-03-train_guided-2","lesson_id":"F1-03","split":"train_guided","prompt":"Rule: surround with ( ). Input: ok","teacher_answer":"(ok)","approved_for_neural_training":false}
+{"id":"F1-04-train_guided-1","lesson_id":"F1-04","split":"train_guided","prompt":"Value=moon. Reply as ANS:value","teacher_answer":"ANS:moon","approved_for_neural_training":false}
+{"id":"F1-04-train_guided-2","lesson_id":"F1-04","split":"train_guided","prompt":"Value=18. Reply as VALUE=value","teacher_answer":"VALUE=18","approved_for_neural_training":false}
+{"id":"F2-01-train_guided-1","lesson_id":"F2-01","split":"train_guided","prompt":"COPY H","teacher_answer":"H","approved_for_neural_training":false}
+{"id":"F2-01-train_guided-2","lesson_id":"F2-01","split":"train_guided","prompt":"COPY p","teacher_answer":"p","approved_for_neural_training":false}
+{"id":"F2-02-train_guided-1","lesson_id":"F2-02","split":"train_guided","prompt":"COPY QTT","teacher_answer":"QTT","approved_for_neural_training":false}
+{"id":"F2-02-train_guided-2","lesson_id":"F2-02","split":"train_guided","prompt":"COPY bBb","teacher_answer":"bBb","approved_for_neural_training":false}
+{"id":"F2-03-train_guided-1","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE <rQp>","teacher_answer":"rQp","approved_for_neural_training":false}
+{"id":"F2-03-train_guided-2","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE [M2n]","teacher_answer":"M2n","approved_for_neural_training":false}
+{"id":"F2-04-train_guided-1","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: x y z","teacher_answer":"x y z","approved_for_neural_training":false}
+{"id":"F2-04-train_guided-2","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: Hi?","teacher_answer":"Hi?","approved_for_neural_training":false}
+{"id":"F3-01-train_guided-1","lesson_id":"F3-01","split":"train_guided","prompt":"SAME? Cc | CC","teacher_answer":"DIFFERENT","approved_for_neural_training":false}
+{"id":"F3-01-train_guided-2","lesson_id":"F3-01","split":"train_guided","prompt":"SAME? xy | xy","teacher_answer":"SAME","approved_for_neural_training":false}
+{"id":"F3-02-train_guided-1","lesson_id":"F3-02","split":"train_guided","prompt":"FIRST IN QMN","teacher_answer":"Q","approved_for_neural_training":false}
+{"id":"F3-02-train_guided-2","lesson_id":"F3-02","split":"train_guided","prompt":"LAST IN rTo","teacher_answer":"o","approved_for_neural_training":false}
+{"id":"F3-03-train_guided-1","lesson_id":"F3-03","split":"train_guided","prompt":"POSITION 1 IN RUG","teacher_answer":"R","approved_for_neural_training":false}
+{"id":"F3-03-train_guided-2","lesson_id":"F3-03","split":"train_guided","prompt":"POSITION 4 IN LAMP","teacher_answer":"P","approved_for_neural_training":false}
+{"id":"F3-04-train_guided-1","lesson_id":"F3-04","split":"train_guided","prompt":"LONGER: p | qrs","teacher_answer":"qrs","approved_for_neural_training":false}
+{"id":"F3-04-train_guided-2","lesson_id":"F3-04","split":"train_guided","prompt":"LONGER: moon | star","teacher_answer":"EQUAL","approved_for_neural_training":false}
+{"id":"F3-05-train_guided-1","lesson_id":"F3-05","split":"train_guided","prompt":"FIRST IN AbcD","teacher_answer":"A","approved_for_neural_training":false}
+{"id":"F3-05-train_guided-2","lesson_id":"F3-05","split":"train_guided","prompt":"LAST IN AbcD","teacher_answer":"D","approved_for_neural_training":false}
+{"id":"F4-01-train_guided-1","lesson_id":"F4-01","split":"train_guided","prompt":"JOIN bi + rd","teacher_answer":"bird","approved_for_neural_training":false}
+{"id":"F4-01-train_guided-2","lesson_id":"F4-01","split":"train_guided","prompt":"JOIN 12 + 34","teacher_answer":"1234","approved_for_neural_training":false}
+{"id":"F4-02-train_guided-1","lesson_id":"F4-02","split":"train_guided","prompt":"REVERSE 1203","teacher_answer":"3021","approved_for_neural_training":false}
+{"id":"F4-02-train_guided-2","lesson_id":"F4-02","split":"train_guided","prompt":"REVERSE mNO","teacher_answer":"ONm","approved_for_neural_training":false}
+{"id":"F4-03-train_guided-1","lesson_id":"F4-03","split":"train_guided","prompt":"REPEAT Qr 3","teacher_answer":"QrQrQr","approved_for_neural_training":false}
+{"id":"F4-03-train_guided-2","lesson_id":"F4-03","split":"train_guided","prompt":"REPEAT mn 2","teacher_answer":"mnmn","approved_for_neural_training":false}
+{"id":"F4-04-train_guided-1","lesson_id":"F4-04","split":"train_guided","prompt":"ROTATE-LEFT-1 xyZ","teacher_answer":"yZx","approved_for_neural_training":false}
+{"id":"F4-04-train_guided-2","lesson_id":"F4-04","split":"train_guided","prompt":"ROTATE-LEFT-1 abcd","teacher_answer":"bcda","approved_for_neural_training":false}
+{"id":"F4-05-train_guided-1","lesson_id":"F4-05","split":"train_guided","prompt":"JOIN XY + Z THEN REVERSE","teacher_answer":"ZYX","approved_for_neural_training":false}
+{"id":"F4-05-train_guided-2","lesson_id":"F4-05","split":"train_guided","prompt":"REVERSE cat THEN REPEAT 2","teacher_answer":"tactac","approved_for_neural_training":false}

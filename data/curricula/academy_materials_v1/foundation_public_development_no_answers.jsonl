@@ -1,0 +1,36 @@
+{"id":"F1-01-DEV-1","lesson_id":"F1-01","split":"public_development","prompt":"Map book=read, cup=drink. Output for cup?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-01-DEV-2","lesson_id":"F1-01","split":"public_development","prompt":"Map gate=open, road=closed. Output for road?","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-02-DEV-1","lesson_id":"F1-02","split":"public_development","prompt":"If a number is less than 5 output LOW, else HIGH. Input 7.","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-02-DEV-2","lesson_id":"F1-02","split":"public_development","prompt":"If input is M or N output YES, else NO. Input R.","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-03-DEV-1","lesson_id":"F1-03","split":"public_development","prompt":"Rule: wrap in [ ]. Input: pen","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-03-DEV-2","lesson_id":"F1-03","split":"public_development","prompt":"Rule: prefix R. Input: tY","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-04-DEV-1","lesson_id":"F1-04","split":"public_development","prompt":"Value=lamp. Reply as ANS:value","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F1-04-DEV-2","lesson_id":"F1-04","split":"public_development","prompt":"Value=52. Reply as VALUE=value","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-01-DEV-1","lesson_id":"F2-01","split":"public_development","prompt":"COPY N","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-01-DEV-2","lesson_id":"F2-01","split":"public_development","prompt":"COPY q","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-02-DEV-1","lesson_id":"F2-02","split":"public_development","prompt":"COPY nNn","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-02-DEV-2","lesson_id":"F2-02","split":"public_development","prompt":"COPY PSR","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-03-DEV-1","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE <tyT>","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-03-DEV-2","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE [4Xy]","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-04-DEV-1","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: A - B","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-04-DEV-2","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: M? N!","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-01-DEV-1","lesson_id":"F3-01","split":"public_development","prompt":"SAME? Mm | mM","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-01-DEV-2","lesson_id":"F3-01","split":"public_development","prompt":"SAME? pqZ | pqZ","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-02-DEV-1","lesson_id":"F3-02","split":"public_development","prompt":"FIRST IN uKW","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-02-DEV-2","lesson_id":"F3-02","split":"public_development","prompt":"LAST IN pQx","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-03-DEV-1","lesson_id":"F3-03","split":"public_development","prompt":"POSITION 2 IN HOPE","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-03-DEV-2","lesson_id":"F3-03","split":"public_development","prompt":"POSITION 4 IN KITE","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-04-DEV-1","lesson_id":"F3-04","split":"public_development","prompt":"LONGER: qwer | asd","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-04-DEV-2","lesson_id":"F3-04","split":"public_development","prompt":"LONGER: fish | bird","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-05-DEV-1","lesson_id":"F3-05","split":"public_development","prompt":"FIRST IN rTs","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F3-05-DEV-2","lesson_id":"F3-05","split":"public_development","prompt":"LAST IN zQw","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-01-DEV-1","lesson_id":"F4-01","split":"public_development","prompt":"JOIN ca + se","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-01-DEV-2","lesson_id":"F4-01","split":"public_development","prompt":"JOIN qR + 8","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-02-DEV-1","lesson_id":"F4-02","split":"public_development","prompt":"REVERSE tapE","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-02-DEV-2","lesson_id":"F4-02","split":"public_development","prompt":"REVERSE rPQ","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-03-DEV-1","lesson_id":"F4-03","split":"public_development","prompt":"REPEAT ki 3","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-03-DEV-2","lesson_id":"F4-03","split":"public_development","prompt":"REPEAT Zq 2","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-04-DEV-1","lesson_id":"F4-04","split":"public_development","prompt":"ROTATE-LEFT-1 Naru","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-04-DEV-2","lesson_id":"F4-04","split":"public_development","prompt":"ROTATE-LEFT-1 pQm","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-05-DEV-1","lesson_id":"F4-05","split":"public_development","prompt":"JOIN tA + B THEN REVERSE","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F4-05-DEV-2","lesson_id":"F4-05","split":"public_development","prompt":"REVERSE nib THEN REPEAT 2","answer_key_published":false,"is_sealed_exam":false}

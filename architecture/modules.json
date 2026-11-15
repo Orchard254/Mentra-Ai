@@ -80,11 +80,13 @@
       "allowed_initial_py": []
     },
     "memory": {
-      "responsibility": "Selective cross-lesson retention, transfer, safe integration and measured forgetting (currently reserved)",
-      "status": "reserved",
+      "responsibility": "Read-side local observation ledger, closed-book temporary notes and provisional pattern proposals (M001-R0 only); continual neural retention/promotion remains unimplemented",
+      "status": "active",
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "continual.py"
+      ]
     },
     "artifacts": {
       "responsibility": "Persist and restore native student checkpoints; develop verified accepted parent/child lesson-lineage and rollback records",

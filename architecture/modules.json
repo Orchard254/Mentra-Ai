@@ -21,7 +21,8 @@
       "entry_module": "src/mentra/tokenization/byte.py",
       "test_module": "tests/unit/test_tokenization.py",
       "allowed_initial_py": [
-        "byte.py"
+        "byte.py",
+        "bpe.py"
       ]
     },
     "modeling": {

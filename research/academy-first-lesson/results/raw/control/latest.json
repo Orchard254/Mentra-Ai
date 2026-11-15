@@ -1,0 +1,1 @@
+{"checkpoint":"step-00000128.pt","config":{"context_size":1024,"d_model":384,"dropout":0.0,"intermediate":1024,"n_heads":6,"n_layers":6,"norm_eps":1e-05,"profile":"target","rope_base":10000.0,"vocab_size":4096},"sha256":"bd8fc6386fa2c35c1fc21fc541f5510da08e5e58d0343086487656cef0c904b5","step":128}

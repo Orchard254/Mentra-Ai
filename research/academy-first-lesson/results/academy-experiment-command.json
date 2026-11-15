@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/workspace/scratch/1f23dd50e066/academy-published-163/.venv/bin/python",
+    "-m",
+    "mentra",
+    "v2",
+    "academy-run",
+    "--corpus",
+    "data/curricula/english/academy_native_v05/documents.jsonl",
+    "--prior-corpus",
+    "datasets/language/authored.jsonl",
+    "--tokenizer",
+    "/workspace/scratch/1f23dd50e066/mentra-academy/output/academy-baseline/tokenizer.json",
+    "--plan",
+    "research/academy-first-lesson/protocol/plan.json",
+    "--probes",
+    "research/academy-first-lesson/protocol/examination.jsonl",
+    "--ledger",
+    "/workspace/scratch/1f23dd50e066/mentra-academy/output/academy-accepted",
+    "--output",
+    "/workspace/scratch/1f23dd50e066/academy-published-163/output/academy-articles-001"
+  ],
+  "exit_code": 0,
+  "wall_seconds": 146.91891266200037,
+  "head": "408d67872f78835748599d38ef6eb6d4e36dfa3d",
+  "tree": "b727ebf86caa715f9251d6bf73a0a1575f0296e3",
+  "environment": "Linux CPU/Python 3.12.14/Torch 2.15.0+cpu; OMP_NUM_THREADS=1 MKL_NUM_THREADS=1",
+  "hosted_ci": "not run; credits exhausted"
+}

@@ -1,0 +1,43 @@
+{
+  "status": "pass",
+  "documents": 216,
+  "source_records_verified": 216,
+  "source_blobs": 7,
+  "train": 184,
+  "development": 32,
+  "stage_counts": {
+    "train:letters": 9,
+    "train:sentences": 91,
+    "train:paragraphs": 32,
+    "train:stories": 52,
+    "development:letters": 1,
+    "development:sentences": 9,
+    "development:paragraphs": 7,
+    "development:stories": 15
+  },
+  "cross_split_12word_overlap": 0,
+  "prior_train_dev_12word_overlap": 0,
+  "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+  "vocab_size": 4096,
+  "utf8_bytes": 141916,
+  "tokens": 56673,
+  "encoded_lengths": {
+    "min": 62,
+    "median": 198.5,
+    "max": 612,
+    "over_128": 178,
+    "over_1024": 0
+  },
+  "tokenizer_statistics": {
+    "vocab_size": 4096,
+    "max_token_bytes": 668,
+    "tokens_over_64_bytes": 2114,
+    "scope": "tokenizer compression only; long stored chunks are not learned language"
+  },
+  "limitations": [
+    "public development, not sealed examination",
+    "family labels alone do not prove template independence",
+    "semantic and independent educator validation are not certified",
+    "native stages are coarse exposure tags, not KICD grade equivalence"
+  ]
+}

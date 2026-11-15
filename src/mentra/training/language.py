@@ -13,6 +13,13 @@ import torch
 from ..artifacts.language import SCHEMA, atomic_json, load, restore_model, save, weights_digest
 from ..data.documents import STAGES, sample_tokens, select, source_digest, windows
 from ..evaluation.language import next_token_metrics
+from ..infrastructure.devices import (
+    execution_identity,
+    numerical_context,
+    optimizer_devices,
+    resolve_device,
+    synchronize,
+)
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
@@ -37,8 +44,11 @@ class LanguageOptions:
     lesson_id: str = 'V2/letters-001'
     training_ids: tuple[str, ...] = ()
     max_runtime_seconds: float = 600.0
+    device: str = 'cpu'
 
     def __post_init__(self) -> None:
+        if self.device not in {'cpu', 'cuda', 'auto'}:
+            raise ValueError('invalid execution device')
         limit = 128 if self.profile == 'smoke' else 1024
         if self.profile not in {'target', 'smoke'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
@@ -56,7 +66,8 @@ class LanguageOptions:
 def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py",
+                 "infrastructure/devices.py", "evaluation/language.py", "artifacts/language.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
@@ -72,8 +83,15 @@ def learning_rate(step: int, options: LanguageOptions) -> float:
 
 def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
           *, resume_from: str | Path | None = None, stop_after: int | None = None,
-          _continuation: dict | None = None) -> dict:
-    """Recovery enforces all protocol/data/tokenizer identity; lessons use a separate API."""
+          _continuation: dict | None = None, snapshot_directory: str | Path | None = None) -> dict:
+    """Recovery is same device/environment; new lessons may port verified weights."""
+    selected = resolve_device(options.device)
+    with numerical_context(selected):
+        return _train(records, tokenizer, output, options, selected, resume_from=resume_from,
+                      stop_after=stop_after, _continuation=_continuation, snapshot_directory=snapshot_directory)
+
+
+def _train(records, tokenizer, output, options, selected, *, resume_from, stop_after, _continuation, snapshot_directory):
     output = Path(output)
     cfg = LanguageConfig.smoke() if options.profile == 'smoke' else LanguageConfig()
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
@@ -108,7 +126,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     protocol = asdict(options)
     if _continuation and resume_from:
         raise ValueError('recovery and new lesson are separate operations')
+    execution = execution_identity(selected)
     if saved:
+        if saved.get('execution') != execution:
+            raise ValueError('exact recovery requires identical device/environment; use a new lesson for weight portability')
         if saved.get('engine_fingerprint') != engine_fingerprint():
             raise ValueError('exact recovery requires the same native engine/Torch revision')
         if (saved['config'] != asdict(cfg) or saved['tokenizer_sha256'] != tokenizer.sha256 or
@@ -116,22 +137,22 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             raise ValueError('exact recovery protocol/source/tokenizer/config mismatch')
     if stop_after is not None and (stop_after < 1 or stop_after > options.total_steps):
         raise ValueError('stop_after must be within predeclared total-step schedule')
-    hardware = {'scope': 'disposable CPU smoke only', 'canonical_initialized': False}
+    hardware = {'scope': 'disposable smoke only', 'canonical_initialized': False, 'execution': execution}
     if cfg.profile == 'target':
-        hardware = probe(length=options.sequence_length)
+        hardware = probe(length=options.sequence_length, device=options.device)
         estimated = hardware.get('seconds_per_step', float('inf')) * options.total_steps * options.batch_size
         if not hardware['feasible'] or estimated > options.max_runtime_seconds:
             atomic_json({'status': 'hardware_blocked', 'hardware': hardware,
                          'estimated_seconds': estimated}, output / 'hardware-blocker.json')
-            raise RuntimeError('measured target exceeds declared CPU/memory/runtime budget')
+            raise RuntimeError('measured target exceeds declared device/memory/runtime budget')
     torch.manual_seed(options.seed)
     random.seed(options.seed)
     if _continuation and _continuation['config'] != asdict(cfg):
         raise ValueError('new lesson cannot change target/smoke lineage shape')
-    model = restore_model(origin) if origin else LanguageModel(cfg)
+    model = restore_model(origin, device=options.device) if origin else LanguageModel(cfg).to(selected)
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
-                                 eps=options.epsilon, weight_decay=options.weight_decay)
+                                 eps=options.epsilon, weight_decay=options.weight_decay, foreach=False, fused=False)
     state = origin
     parent = state.get('parent')
     global_step = state.get('global_step', 0)
@@ -144,6 +165,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         rng.set_state(saved['sampler_rng'])
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
+        if selected.type == 'cuda':
+            if not isinstance(saved.get('cuda_rng'), torch.Tensor):
+                raise ValueError('missing exact CUDA recovery RNG')
+            torch.cuda.set_rng_state(saved['cuda_rng'], selected)
     train_data = windows(training, tokenizer, options.sequence_length, split='train')
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     dev_data = windows(development, tokenizer, options.sequence_length, split='development')
@@ -153,6 +178,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     stop = stop_after or options.total_steps
     if start >= stop:
         raise ValueError('no remaining optimizer steps in requested run')
+    synchronize(selected)
+    if selected.type == 'cuda':
+        torch.cuda.reset_peak_memory_stats(selected)
     started = time.perf_counter()
     replay_presented = state.get('replay_presented', 0) if saved else 0
     new_presented = state.get('new_presented', 0) if saved else 0
@@ -170,6 +198,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             pad = torch.nn.functional.pad
             x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
             y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        x, y = x.to(selected), y.to(selected)
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
@@ -192,7 +221,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                             'learning_rate': optimizer.param_groups[0]['lr'],
                             'train': next_token_metrics(model, train_data),
                             'development': next_token_metrics(model, dev_data)})
-            checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
+            checkpoint = {'execution': execution,
+                          'cuda_rng': torch.cuda.get_rng_state(selected) if selected.type == 'cuda' else None,
+                          'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
                           'tokens': tokens_seen, 'cpu_rng': torch.get_rng_state(), 'sampler_rng': rng.get_state(),
@@ -207,7 +238,15 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0}
             last_checkpoint = save(checkpoint, output)
-    report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
+            if snapshot_directory is not None:
+                from ..artifacts.snapshots import snapshot_checkpoint
+                snapshot_checkpoint(last_checkpoint, snapshot_directory)
+    synchronize(selected)
+    device_evidence = {'model': str(next(model.parameters()).device), 'inputs': str(x.device),
+                       'targets': str(y.device), 'gradients': str(model.embedding.weight.grad.device),
+                       'optimizer': optimizer_devices(optimizer, selected),
+                       'peak_allocated_vram_bytes': torch.cuda.max_memory_allocated(selected) if selected.type == 'cuda' else 0}
+    report = {'execution': execution, 'device_evidence': device_evidence, 'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
               'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started}

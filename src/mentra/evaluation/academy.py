@@ -38,13 +38,14 @@ def assert_unseen(probes: list[dict], records: list[dict], tokenizer) -> None:
 
 @torch.no_grad()
 def completion_log_probability(model, tokenizer, prompt: str, answer: str) -> float:
+    device = next(model.parameters()).device
     prefix = [1, *tokenizer.encode(prompt)]
     completion = tokenizer.encode(' ' + answer + '\n')
     prefix = prefix[-(model.cfg.context_size - len(completion) + 1):]
     ids = prefix + completion
-    logits = model(torch.tensor([ids[:-1]], dtype=torch.long))[0][0]
-    positions = torch.arange(len(prefix) - 1, len(ids) - 1)
-    return float(F.log_softmax(logits[positions], dim=-1).gather(1, torch.tensor(completion)[:, None]).sum())
+    logits = model(torch.tensor([ids[:-1]], dtype=torch.long, device=device))[0][0]
+    positions = torch.arange(len(prefix) - 1, len(ids) - 1, device=device)
+    return float(F.log_softmax(logits[positions], dim=-1).gather(1, torch.tensor(completion, device=device)[:, None]).sum())
 
 
 def first_answer(text: str) -> str:

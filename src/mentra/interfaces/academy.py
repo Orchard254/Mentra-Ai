@@ -29,12 +29,13 @@ def execute(args) -> dict:
     plan.validate_sources(corpus)
     if args.operation == 'academy-practice':
         state = load(args.checkpoint)
-        result = practice_report(restore_model(state), tokenizer_from_state(state), corpus, plan.teaching_ids, plan.stage)
+        result = practice_report(restore_model(state, device=args.device), tokenizer_from_state(state), corpus, plan.teaching_ids, plan.stage)
         atomic_json(result, args.output)
         return result
     feedback = json.loads(args.corrective_feedback.read_text()) if args.corrective_feedback else None
     result = run_academy(corpus, load_documents(args.prior_corpus), ByteBPE.load(args.tokenizer),
-                        plan, args.probes, args.ledger, args.output, corrective_feedback=feedback)
+                        plan, args.probes, args.ledger, args.output, corrective_feedback=feedback, device=args.device,
+                        snapshot_directory=args.snapshot_directory)
     # Full unedited responses remain in output/report.json; keep CLI progress readable.
     return {'report': str(args.output / 'report.json'), 'qualification': result['qualification'],
             'decision': result['decision'], 'rollback': result['rollback'],

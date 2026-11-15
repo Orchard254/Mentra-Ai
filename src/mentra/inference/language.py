@@ -17,13 +17,14 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     if not 0 <= max_new_tokens <= 4096 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')
     ids = [1, *tokenizer.encode(prompt)]
-    rng = torch.Generator().manual_seed(seed)
+    device = next(model.parameters()).device
+    rng = torch.Generator(device=device).manual_seed(seed)
     generated = []
     was_training = model.training
     model.eval()
     try:
         for _ in range(max_new_tokens):
-            tokens = torch.tensor([ids[-model.cfg.context_size:]], dtype=torch.long)
+            tokens = torch.tensor([ids[-model.cfg.context_size:]], dtype=torch.long, device=device)
             logits = model(tokens)[0][0, -1].clone()
             logits[[0, 1, 3]] = -torch.inf
             logits[tokenizer.vocab_size:] = -torch.inf
@@ -38,11 +39,11 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     return {'prompt': prompt, 'continuation': tokenizer.decode(generated, errors='replace'),
             'token_ids': generated, 'seed': seed, 'greedy': greedy, 'temperature': temperature,
             'max_new_tokens': max_new_tokens, 'terminated': bool(generated and generated[-1] == 2),
-            'tokenizer_sha256': tokenizer.sha256, 'source': 'unedited native V2 model output'}
+            'tokenizer_sha256': tokenizer.sha256, 'source': 'unedited native V2 model output', 'device': str(device)}
 
 
-def generate(checkpoint: str | Path, prompt: str, **kwargs) -> dict:
+def generate(checkpoint: str | Path, prompt: str, *, device: str = 'cpu', **kwargs) -> dict:
     state = load(checkpoint)
-    model = restore_model(state)
+    model = restore_model(state, device=device)
     return {**sample(model, tokenizer_from_state(state), prompt, **kwargs),
             'weights_sha256': state['weights_sha256'], 'profile': state['config']['profile']}

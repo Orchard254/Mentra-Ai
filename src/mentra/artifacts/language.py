@@ -25,6 +25,11 @@ _REQUIRED = {'config', 'tokenizer', 'tokenizer_sha256', 'model', 'optimizer', 's
 
 def weights_digest(model: LanguageModel) -> str:
     """Keep the original V2 fingerprint algorithm; do not rehash accepted lineages."""
+    if next(model.parameters()).device.type != 'cpu':
+        with torch.random.fork_rng(devices=[]):
+            cpu = LanguageModel(model.cfg)
+        cpu.load_state_dict(model.state_dict(), strict=True)
+        model = cpu
     stream = io.BytesIO()
     torch.save({k: v.detach().cpu() for k, v in sorted(model.state_dict().items())}, stream)
     return hashlib.sha256(stream.getvalue()).hexdigest()
@@ -122,7 +127,7 @@ def _validate_optimizer(state: dict, model: LanguageModel) -> None:
         raise ValueError('malformed optimizer recovery state') from error
 
 
-def restore_model(state: dict) -> LanguageModel:
+def restore_model(state: dict, *, device: str = 'cpu') -> LanguageModel:
     cfg = _validate_header(state)
     # Verification must not consume the caller's training RNG or mutate saved tensors.
     with torch.random.fork_rng(devices=[]):
@@ -143,7 +148,8 @@ def restore_model(state: dict) -> LanguageModel:
         raise ValueError('invalid native V2 model state') from error
     if weights_digest(model) != state['weights_sha256']:
         raise ValueError('checkpoint weight hash mismatch')
-    return model
+    from ..infrastructure.devices import resolve_device
+    return model.to(resolve_device(device))
 
 
 def _validate_state(state: dict) -> None:
@@ -166,6 +172,16 @@ def load(path: str | Path, *, expected_sha256: str | None = None) -> dict:
 def save(state: dict, output: str | Path) -> Path:
     """Never replace a step file; publish latest only after durable checkpoint bytes."""
     _validate_state(state)
+    # Persist portable CPU tensors, preserving tied model storage and historical weight digests.
+    def cpu_tree(value):
+        if isinstance(value, torch.Tensor):
+            return value.detach().cpu()
+        if isinstance(value, dict):
+            return {k: cpu_tree(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)):
+            return type(value)(cpu_tree(v) for v in value)
+        return value
+    state = {**state, 'model': restore_model(state).state_dict(), 'optimizer': cpu_tree(state['optimizer'])}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"step-{state['step']:08d}.pt"

@@ -20,7 +20,8 @@
         "lessons.py",
         "inventory.py",
         "exercise_fixtures.py",
-        "partitioning.py"
+        "partitioning.py",
+        "strategy_fixtures.py"
       ]
     },
     "tokenization": {
@@ -89,7 +90,8 @@
         "planner.py",
         "academy.py",
         "coaching.py",
-        "progression.py"
+        "progression.py",
+        "strategies.py"
       ]
     },
     "teachers": {

@@ -1,0 +1,202 @@
+{
+  "source_asserted_eat": {
+    "question": "Does cow eat grass?",
+    "source_filter": null,
+    "method": "rule_based_open_book_source_retrieval_not_neural",
+    "answer": "The recorded text supports this statement; it has not been independently verified.",
+    "status": "source_asserts",
+    "evidence": [
+      {
+        "observation_id": 2,
+        "source": "farm-chapter",
+        "ordinal": 1,
+        "span": [
+          51,
+          70
+        ],
+        "source_sha256": "f1e82d8e7566bd76b29b5175ec5bf831a51991550d37bec1e7fa582c09acf8ef",
+        "quote": "The cow eats grass.",
+        "parsed_claim": {
+          "subject": "cow",
+          "relation": "eat",
+          "object": "grass",
+          "polarity": "positive"
+        }
+      },
+      {
+        "observation_id": 5,
+        "source": "farm-chapter",
+        "ordinal": 4,
+        "span": [
+          147,
+          173
+        ],
+        "source_sha256": "f1e82d8e7566bd76b29b5175ec5bf831a51991550d37bec1e7fa582c09acf8ef",
+        "quote": "Grass is eaten by the cow.",
+        "parsed_claim": {
+          "subject": "cow",
+          "relation": "eat",
+          "object": "grass",
+          "polarity": "positive"
+        }
+      }
+    ],
+    "warning": "A source assertion is not an externally verified fact.",
+    "positive_count": 2,
+    "negative_count": 0
+  },
+  "poster_does_not_imply_category": {
+    "question": "Is goat an animal?",
+    "source_filter": null,
+    "method": "rule_based_open_book_source_retrieval_not_neural",
+    "answer": null,
+    "status": "insufficient_evidence",
+    "evidence": [],
+    "warning": "A source assertion is not an externally verified fact.",
+    "positive_count": 0,
+    "negative_count": 0
+  },
+  "negated_category": {
+    "question": "Is tractor an animal?",
+    "source_filter": null,
+    "method": "rule_based_open_book_source_retrieval_not_neural",
+    "answer": "The recorded text explicitly denies this statement; it has not been independently verified.",
+    "status": "source_denies",
+    "evidence": [
+      {
+        "observation_id": 6,
+        "source": "farm-chapter",
+        "ordinal": 5,
+        "span": [
+          174,
+          219
+        ],
+        "source_sha256": "f1e82d8e7566bd76b29b5175ec5bf831a51991550d37bec1e7fa582c09acf8ef",
+        "quote": "It is not true that the tractor is an animal.",
+        "parsed_claim": {
+          "subject": "tractor",
+          "relation": "type_of",
+          "object": "animal",
+          "polarity": "negative"
+        }
+      }
+    ],
+    "warning": "A source assertion is not an externally verified fact.",
+    "positive_count": 0,
+    "negative_count": 1
+  },
+  "closed_book": [
+    {
+      "id": 1,
+      "ordinal": 0,
+      "memory": [
+        "The",
+        "cow",
+        "is",
+        "an"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    },
+    {
+      "id": 2,
+      "ordinal": 1,
+      "memory": [
+        "The",
+        "cow",
+        "eats",
+        "grass"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    },
+    {
+      "id": 3,
+      "ordinal": 2,
+      "memory": [
+        "The",
+        "goat",
+        "is",
+        "near"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    },
+    {
+      "id": 4,
+      "ordinal": 3,
+      "memory": [
+        "The",
+        "poster",
+        "says",
+        "the"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    },
+    {
+      "id": 5,
+      "ordinal": 4,
+      "memory": [
+        "Grass",
+        "is",
+        "eaten",
+        "by"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    },
+    {
+      "id": 6,
+      "ordinal": 5,
+      "memory": [
+        "It",
+        "is",
+        "not",
+        "true"
+      ],
+      "reviews": 0,
+      "status": "partial_recall_not_a_fact"
+    }
+  ],
+  "read": {
+    "source": "farm-chapter",
+    "observations": 6,
+    "sha256": "f1e82d8e7566bd76b29b5175ec5bf831a51991550d37bec1e7fa582c09acf8ef",
+    "purpose": "remember and understand the passage",
+    "headings": [
+      "An unfamiliar farm chapter"
+    ],
+    "reimported": false
+  },
+  "review": {
+    "source": "farm-chapter",
+    "observations_reviewed": 6,
+    "gaps_repaired": 5,
+    "detail": [
+      {
+        "observation_id": 1,
+        "gap_word": "animal"
+      },
+      {
+        "observation_id": 3,
+        "gap_word": "poster"
+      },
+      {
+        "observation_id": 4,
+        "gap_word": "goat"
+      },
+      {
+        "observation_id": 5,
+        "gap_word": "cow"
+      },
+      {
+        "observation_id": 6,
+        "gap_word": "tractor"
+      }
+    ],
+    "warning": "word-level source correction, not semantic learning"
+  },
+  "proposals": [],
+  "model_weights_updated": false
+}

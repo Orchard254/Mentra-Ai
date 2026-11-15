@@ -1,0 +1,42 @@
+{
+  "created": "2026-11-15",
+  "version": "0.1.0",
+  "purpose": "forensic TRAIN-only diagnosis of B0 copying transfer confounds, not training/evaluation",
+  "sources_from_pr175": {
+    "historical_pr": 175,
+    "source_commit": "26edc52e7f691ce6bf363dd7d8ec11dd1607fee5",
+    "training_source_file": "research/blank-prerequisite/protocol/teaching.jsonl",
+    "old_examination_file_read_only_for_exact_overlap_screen": "research/blank-prerequisite/protocol/examination.jsonl"
+  },
+  "sample_count": 72,
+  "unique_content_values": 18,
+  "variants": {
+    "V00": 18,
+    "V01": 18,
+    "V10": 18,
+    "V11": 18
+  },
+  "content_categories": {
+    "historical_train_anchor": 24,
+    "new_common_word_relative_to_175_task_bank": 24,
+    "new_synthetic_string_relative_to_175_task_bank": 24
+  },
+  "exact_existing_train_positive_control_prompts": 6,
+  "exact_old_exam_prompt_overlaps": 0,
+  "all_new_content_absent_as_exact_task_answer_in_old_175_bank": true,
+  "each_content_repeated_with_four_factorial_conditions": true,
+  "no_observed_student_outputs_supplied": true,
+  "independent_holdout_status": "NOT_A_HELDOUT_EXAMINATION",
+  "author_approval": "proposed_read_only_diagnostic_only",
+  "neural_training_approved": false,
+  "evaluation_for_checkpoint_acceptance_approved": false,
+  "run_performed": false,
+  "tokenizer_checks": "pending_roster_tokenization_audit",
+  "known_limitations": [
+    "Prompt differences may alter BPE token counts or context representations; measure token lengths.",
+    "Train anchors are not new: comparisons on them are retrospective forensic checks.",
+    "New text is absent as exact PR175 replacement, not certified unseen across earlier native LM corpus.",
+    "Already exposed E-BLANK-001 exam shapes informed the diagnosis; this artifact cannot certify generalization.",
+    "Future confirmation requires independently designed protected questions not included here."
+  ]
+}

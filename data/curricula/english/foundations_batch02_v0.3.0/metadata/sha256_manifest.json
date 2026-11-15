@@ -1,0 +1,14 @@
+{
+  "CURRICULUM_SOURCES.md": "b7bcb17b8f2e590d465047b002fba8893b366e1a335b6c3958d9b55b4c164861",
+  "EDITORIAL_REVIEW.md": "ae2bbc05d32802b82e8f859bbe77c93e89658f3dd7fe3ab7aabf890e93ba3975",
+  "README.md": "ec6561cc955ec160f2a11cf731a2440cea8624f67aaa065acc7fdfab8b7629dd",
+  "curriculum/coverage_delta.jsonl": "d9a371716c2be50ad6b371f4ef72338ad142290b5df7c167ad2c7a19343a29c0",
+  "dev/development_questions.jsonl": "27c87215f462bd5831fb590c2083fa8390773486017654d9d4419fbeed85bc95",
+  "dev/lm_documents.jsonl": "2058340713124f942a2eb756ce94b8a9b6b832967882a23c5c1780ad27f51516",
+  "manifest.json": "6da28b613dca245afa573325115f9f026e1ba94f342cf948a72871a40d594e7b",
+  "metadata/quality_checks.json": "fb6d1384028871de72bf96e058622ec71c42898b95d035159ceb1b93779d05b2",
+  "train/lm_documents.jsonl": "a8492db1af0ecc2a7a2a8711d94b0b71eb09476e6c1b1279356e4a9af3084312",
+  "train/reading_checks_index.jsonl": "75ff1e9407e198cc03cb6b766b62e9d0684ab0327fa0f466bb4d165f78f48167",
+  "train/structured_lessons.jsonl": "1ba47ba267efb02d530fc2073cdd6396cdb82db0261108eccfc2255e7803827c",
+  "train/worked_answers_index.jsonl": "fffe6abf2bb46dfea4eaf6d602b0c03c7e0466f38f9bcef103f8e95dc3687941"
+}

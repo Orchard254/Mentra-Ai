@@ -41,6 +41,16 @@ For Windows PowerShell, enter each command on one line or replace backslash cont
 
 **How the second pass works:** first-pass temporary note tokens are compared for recurrence. A shared note token attracts attention; the system then revisits exact source spans to determine a *possible* reason. No overlapping temporary tokens means no R2 candidate, even when the sentences might mean the same thing. The current result is **34 passing isolated tests**; [read the limitations](research/m001-reading-validation/R2_REPORT.md).
 
+## Native neural learning from reading observations (M001-R3, research-only)
+
+The earlier M001 reader and relationship checks are **programmed**. R3 provides a separate opt-in path to train real native model weights from observed words in local chapters, with strict source-level validation splits:
+
+```powershell
+mentra reading-train --db output/reading.sqlite --train-sources chapter-1 chapter-2 --val-sources chapter-3 --output-dir output/reading-research --research-only --steps 120
+```
+
+The current small scratch trial: 2/2 seeds update native weights and complete familiar withheld templates 20/20; **simple character-ngram retrieval also gets 20/20, and on changed wording the native models get 0/12 versus lexical 12/12**. Swapping familiar temporary notes has no effect. Therefore this demonstrates **limited statistical learning, NOT learned reading comprehension, semantic relationships or useful neural working memory**. The accepted F1 checkpoint was not accessed; F2 is not graduated. [Full R3 results](research/m001-reading-validation/R3_REPORT.md) and [ADR 0009](docs/architecture/adr/0009-native-reading-rehearsal.md).
+
 ## Read, compare, and explain provisional patterns (M001-R2, draft)
 
 After `mentra read` or `mentra study-reading`, use:

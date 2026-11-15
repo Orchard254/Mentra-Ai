@@ -1,0 +1,26 @@
+name: Mentra KICD-aligned original dataset validation
+on:
+  push:
+    branches:
+      - experiment/attempt-first-learning
+    paths:
+      - .github/workflows/verify-kicd-data.yml
+      - data/curricula/kicd_aligned_v1/**
+      - data/curricula/active_curriculum.json
+      - tests/unit/test_kicd_aligned_data.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-kicd-originals:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight test runner
+        run: python -m pip install "pytest>=8,<10"
+      - name: Validate original grade-labelled lesson records, splits and answer keys
+        run: python -m pytest -q tests/unit/test_kicd_aligned_data.py

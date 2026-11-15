@@ -71,9 +71,9 @@ def _validate_header(state: dict) -> LanguageConfig:
         tokenizer = tokenizer_from_state(state)
         if tokenizer.vocab_size > cfg.vocab_size:
             raise ValueError('tokenizer exceeds checkpoint vocabulary')
-        if cfg.profile == 'experiment' and (type(state.get('optimizer_steps')) is not int or state['optimizer_steps'] < state['step']):
+        if (cfg.profile == 'experiment' or state.get('run_schema') == 'mentra-staged-run-v1') and (type(state.get('optimizer_steps')) is not int or state['optimizer_steps'] < state['step']):
             raise ValueError('invalid experiment optimizer progress')
-        if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
+        if cfg.profile == 'target' and tokenizer.vocab_size != 4096 and state.get('run_schema') != 'mentra-staged-run-v1':
             raise ValueError('canonical V2 requires full frozen 4096-ID tokenizer')
         if any(type(state[k]) is not int or state[k] < 0 for k in ('step', 'global_step', 'tokens')):
             raise ValueError('invalid progress counters')
@@ -125,7 +125,7 @@ def _validate_optimizer(state: dict, model: LanguageModel) -> None:
                     raise ValueError('optimizer recovery tensor mismatch')
             step = values['step']
             if (not isinstance(step, torch.Tensor) or step.numel() != 1 or
-                not bool(torch.isfinite(step).all()) or float(step) != (state.get('optimizer_steps', state['step']) if state['config']['profile'] == 'experiment' else state['step'])):
+                not bool(torch.isfinite(step).all()) or float(step) != (state.get('optimizer_steps', state['step']) if state['config']['profile'] == 'experiment' or state.get('run_schema') == 'mentra-staged-run-v1' else state['step'])):
                 raise ValueError('invalid optimizer step state')
     except (KeyError, TypeError, AttributeError) as error:
         raise ValueError('malformed optimizer recovery state') from error

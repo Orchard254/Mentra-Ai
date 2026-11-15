@@ -184,3 +184,18 @@ rough token budget, not a claim that the data will produce a capable model.
 mentra v2 check-data --curriculum curriculum.json
 mentra v2 fit-tokenizer --curriculum curriculum.json --out runs/my-run
 ```
+
+Run stages in the configured order. Each successful stage creates an immutable
+`stage-<name>.pt`; a failed loss/retention check stops training and saves a separate
+`rejected-<name>.pt`. `initial.pt` is the last-good fallback before the first pass.
+Replay fractions count supervised token labels; partial epochs mask unused labels.
+Checkpointing occurs at optimizer boundaries (default every 10 steps). Exact
+recovery requires unchanged data, config, implementation, seed and hardware/runtime.
+A new continuation can move devices; its lineage records the parent file hash.
+
+```bash
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run --resume
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/first --stop-after-stage letters
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/later --from-checkpoint runs/first/stage-letters.pt
+```

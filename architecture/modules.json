@@ -54,7 +54,8 @@
         "continuation.py",
         "academy_language.py",
         "session.py",
-        "tunable.py"
+        "tunable.py",
+        "staged.py"
       ]
     },
     "evaluation": {
@@ -109,7 +110,8 @@
       "test_module": "tests/unit/test_artifacts.py",
       "allowed_initial_py": [
         "checkpoints.py",
-        "language.py"
+        "language.py",
+        "runs.py"
       ]
     },
     "inference": {

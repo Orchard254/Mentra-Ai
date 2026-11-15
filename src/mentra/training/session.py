@@ -12,7 +12,7 @@ from ..modeling.language import LanguageModel
 
 
 class Session:
-    def __init__(self, options, tokenizer, *, origin=None, exact=False):
+    def __init__(self, options, tokenizer, *, origin=None, exact=False, carry=False):
         self.options, self.tokenizer = options, tokenizer
         self.runtime = Runtime(options.device, options.precision)
         torch.manual_seed(options.seed); random.seed(options.seed)
@@ -33,17 +33,17 @@ class Session:
         self.initial_hash = weights_digest(self.model)
         self.optimizer_steps = 0
         self.optimizer = self.new_optimizer(options.learning_rate)
-        if exact:
-            if origin.get('execution') != self.runtime.identity():
+        if exact or carry:
+            if exact and origin.get('execution') != self.runtime.identity():
                 raise ValueError('exact recovery requires same device, precision and environment')
             self.optimizer.load_state_dict(origin['optimizer'])
             self.optimizer_steps = origin.get('optimizer_steps', origin['step'])
             self.rng.set_state(origin['sampler_rng']); torch.set_rng_state(origin['cpu_rng'])
             random.setstate(origin['python_rng'])
             self.runtime.scaler.load_state_dict(origin.get('scaler', {}))
-            if self.runtime.device.type == 'cuda':
+            if self.runtime.device.type == 'cuda' and origin.get('cuda_rng') is not None:
                 torch.cuda.set_rng_state(origin['cuda_rng'], self.runtime.device)
-            self.initial_hash = origin['initial_weights_sha256']
+            if exact:self.initial_hash = origin['initial_weights_sha256']
 
     def new_optimizer(self, rate):
         o = self.options

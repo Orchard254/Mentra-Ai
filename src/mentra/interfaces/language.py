@@ -100,6 +100,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'run-curriculum':
+        from .staged import run
+        return run(args)
     if args.operation == 'check-data':
         from .staged import check_data
         return check_data(args)

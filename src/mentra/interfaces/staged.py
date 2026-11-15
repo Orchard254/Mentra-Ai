@@ -10,6 +10,16 @@ from ..tokenization.bpe import ByteBPE
 
 
 def add_commands(commands):
+    run=commands.add_parser('run-curriculum',help='train ordered stages with replay, held-out checks and recovery')
+    run.add_argument('--curriculum',type=Path,required=True)
+    run.add_argument('--out',type=Path,required=True)
+    run.add_argument('--resume',action='store_true')
+    run.add_argument('--from-checkpoint',type=Path)
+    run.add_argument('--tokenizer',type=Path)
+    run.add_argument('--stop-after-stage')
+    run.add_argument('--stop-after-steps',type=int)
+    run.add_argument('--seed',type=int)
+    run.add_argument('--device',choices=['auto','cpu','cuda'])
     check=commands.add_parser('check-data',help='audit simple text datasets and document-heldout splits')
     check.add_argument('--curriculum',type=Path,required=True)
     check.add_argument('--tokenizer',type=Path)
@@ -41,3 +51,11 @@ def fit_tokenizer(args):
                  'frozen':True,'data_sha256':data.sha256},target.with_name('tokenizer-manifest.json'))
     print(f'frozen tokenizer: {target}\nSHA256: {tokenizer.sha256}\nvocabulary: {tokenizer.vocab_size}/{size}')
     if tokenizer.vocab_size<size:print('WARNING: small TRAIN corpus exhausted observed merges; using smaller vocabulary')
+
+
+def run(args):
+    from ..training.staged import run_curriculum
+    p=run_curriculum(args.curriculum,args.out,resume=args.resume,from_checkpoint=args.from_checkpoint,
+        stop_after_stage=args.stop_after_stage,stop_after_steps=args.stop_after_steps,seed=args.seed,
+        device=args.device,tokenizer_path=args.tokenizer)
+    if p['status']=='failed':raise SystemExit(2)

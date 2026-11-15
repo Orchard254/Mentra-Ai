@@ -27,7 +27,7 @@ secrets/
 output/
 outputs/
 checkpoints/
-artifacts/
+/artifacts/
 runs/
 reports/
 wandb/

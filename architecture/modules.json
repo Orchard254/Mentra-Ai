@@ -85,7 +85,8 @@
       "allowed_initial_py": [
         "planner.py",
         "academy.py",
-        "coaching.py"
+        "coaching.py",
+        "progression.py"
       ]
     },
     "teachers": {
@@ -103,11 +104,13 @@
       "allowed_initial_py": []
     },
     "memory": {
-      "responsibility": "Selective cross-lesson retention, transfer, safe integration and measured forgetting (currently reserved)",
-      "status": "reserved",
+      "responsibility": "Verified prior TRAIN rehearsal and public prior-skill retention; no evaluation answer retrieval",
+      "status": "active",
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "continual.py"
+      ]
     },
     "artifacts": {
       "responsibility": "Persist and restore native student checkpoints; develop verified accepted parent/child lesson-lineage and rollback records",

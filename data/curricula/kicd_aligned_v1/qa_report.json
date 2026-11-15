@@ -48,7 +48,8 @@
     "unique_prompt_strings_across_training_and_public_development": true,
     "pp2_counting_progresses_to_6_through_10": true,
     "pp2_greetings_distinct_from_pp1": true,
-    "grade1_public_number_probes_hold_out_other_numbers": true
+    "grade1_public_number_probes_hold_out_other_numbers": true,
+    "all_kiswahili_planting_passages_are_semantically_plausible": true
   },
   "identical_prompt_pairs": [],
   "blocked": {
@@ -60,5 +61,6 @@
   },
   "approval": "DRAFT_NOT_KICD_APPROVED",
   "copyright": "All prompt wording is newly authored; official KICD designs linked for general curriculum alignment only",
-  "note": "Removed exact PP1/PP2 duplicates and held out new Grade 1 numbers. Grade-labelled material remains unapproved draft."
+  "note": "Removed exact PP1/PP2 duplicates and held out new Grade 1 numbers. Grade-labelled material remains unapproved draft.",
+  "notes": "Corrected grade-three Kiswahili planting stories so only plants or seeds are planted; 612 unique prompts maintained. Human educator review still required."
 }

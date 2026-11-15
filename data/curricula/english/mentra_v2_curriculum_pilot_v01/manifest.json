@@ -1,0 +1,69 @@
+{
+  "counts": {
+    "dev": {
+      "characters_in_documents": 5462,
+      "dialogues": 2,
+      "documents": 10,
+      "guided_practice": 12,
+      "lessons": 4,
+      "readings": 4,
+      "words_in_documents": 894
+    },
+    "train": {
+      "characters_in_documents": 39684,
+      "dialogues": 10,
+      "documents": 62,
+      "guided_practice": 97,
+      "lessons": 32,
+      "readings": 20,
+      "words_in_documents": 6701
+    }
+  },
+  "created": "2026-11-15",
+  "dataset": "Mentra V2 English Curriculum Pilot",
+  "description": "Owner-directed English reading and grammar educational starter: explicit explanations, varied demonstrations, answered guided practice, original readers and dialogues. Development documents held separate from train.",
+  "documents_per_stage": {
+    "dev": {
+      "S0": 1,
+      "S1": 2,
+      "S2": 3,
+      "S3": 4
+    },
+    "train": {
+      "S0": 5,
+      "S1": 10,
+      "S2": 23,
+      "S3": 24
+    }
+  },
+  "language": [
+    "en"
+  ],
+  "license_status": "owner_approved_publication_reuse_license_unspecified",
+  "publication": {
+    "editorial_review": "pending",
+    "owner_approved": "2026-11-15",
+    "permission": "publicly display as a project dataset",
+    "public_repo": "Orchard254/Mentra-Ai",
+    "reuse_license": "none expressly granted; clarify before redistribution/reuse beyond applicable rights"
+  },
+  "qa_method": "guided_practice_optional_later_do_not_double_count",
+  "requires_owner_review": [
+    "verify educational and grammatical quality",
+    "choose explicit downstream reuse license if desired",
+    "source/genre diversity expansion",
+    "do not use dev as tokenizer training",
+    "create a separate protected test set before qualification"
+  ],
+  "source_provenance": "original_synthetic_mentra_educational_text_2026-11-15",
+  "split_method": "document_and_unit_id_disjoint; exact long-line overlap checked; not sealed independent test",
+  "stages": {
+    "S0": "symbols and short word patterns",
+    "S1": "word classes and word relations",
+    "S2": "common sentence constructions and variation",
+    "S3": "connected text and paragraph structure"
+  },
+  "status": "original_synthetic_pilot_not_sufficient_for_full_LM_training",
+  "training_method": "next_token_on_document_text",
+  "version": "0.1.0"
+}

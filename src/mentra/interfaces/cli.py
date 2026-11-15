@@ -5,15 +5,16 @@ import argparse
 import json
 from pathlib import Path
 
+import torch
+
 from .. import __version__
 from ..artifacts.checkpoints import file_sha256, load_checkpoint, model_from_checkpoint
-from ..infrastructure.doctor import run_doctor
-from ..inference.generate import generate
-from ..training.trainer import AcademyTrainOptions, TrainOptions, train, train_academy_k0
-from ..evaluation.metrics import evaluate, evaluate_exercises
-from ..tokenization.byte import ByteTokenizer
 from ..data.corpus import load_exercises
-import torch
+from ..evaluation.metrics import evaluate, evaluate_exercises
+from ..inference.generate import generate
+from ..infrastructure.doctor import run_doctor
+from ..tokenization.byte import ByteTokenizer
+from ..training.trainer import AcademyTrainOptions, TrainOptions, train, train_academy_k0
 
 
 def parser() -> argparse.ArgumentParser:
@@ -93,7 +94,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     if args.cmd == "v2":
         from .language import execute
-        print(json.dumps(execute(args), indent=2))
+        result = execute(args)
+        if result is not None:
+            print(json.dumps(result, indent=2))
         return 0
     if args.cmd == "foundation-train":
         from ..training.lessons import run_foundations

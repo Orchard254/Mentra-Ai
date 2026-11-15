@@ -55,7 +55,7 @@ def tokenizer_from_state(state: dict) -> ByteBPE:
     try:
         payload = state['tokenizer']
         tokenizer = ByteBPE(tuple(tuple(p) for p in payload['merges']),
-                            tuple(tuple(p) for p in payload['training_sources']))
+                            tuple(tuple(p) for p in payload['training_sources']), experiment=payload.get('experiment',False))
         if payload != tokenizer.payload() or state['tokenizer_sha256'] != tokenizer.sha256:
             raise ValueError('checkpoint tokenizer integrity mismatch')
         return tokenizer

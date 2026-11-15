@@ -171,3 +171,16 @@ learning-rate scale. The packaged default names keep existing V2 commands compat
 ```bash
 mentra v2 validate-curriculum --curriculum curriculum.json
 ```
+
+Put JSONL files containing `{"text":"..."}` or plain UTF-8 `.txt` documents in
+`data/<stage>/`, and point each stage's `data_paths` there. Splits are deterministic
+by document (default 10% held out). Exact duplicates are counted and removed within
+a stage; any TRAIN/held-out overlap across stages blocks training. Tokenizer fitting
+uses TRAIN only, freezes its hash, and stops at the actual observed vocabulary when
+the requested number of BPE merges cannot be learned. Small-data warnings use a
+rough token budget, not a claim that the data will produce a capable model.
+
+```bash
+mentra v2 check-data --curriculum curriculum.json
+mentra v2 fit-tokenizer --curriculum curriculum.json --out runs/my-run
+```

@@ -20,13 +20,19 @@ def add_commands(sub) -> None:
     commands = root.add_subparsers(dest='operation', required=True)
     from .academy import add_commands as add_academy
     add_academy(commands)
+    from .staged import add_commands as add_staged
+    add_staged(commands)
     validate = commands.add_parser('validate-curriculum', help='validate ordered stages without opening datasets')
     validate.add_argument('--curriculum', type=Path, required=True)
     commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
     fit = commands.add_parser('fit-tokenizer', help='fit and freeze TRAIN ONLY byte BPE')
-    fit.add_argument('--corpus', type=Path, required=True)
-    fit.add_argument('--output', type=Path, required=True)
-    fit.add_argument('--vocab-size', type=int, default=4096)
+    fit_source=fit.add_mutually_exclusive_group(required=True)
+    fit_source.add_argument('--corpus', type=Path)
+    fit_source.add_argument('--curriculum', type=Path)
+    fit_dest=fit.add_mutually_exclusive_group(required=True)
+    fit_dest.add_argument('--output', type=Path)
+    fit_dest.add_argument('--out', type=Path)
+    fit.add_argument('--vocab-size', type=int)
     run = commands.add_parser('train', help='new V2 lineage; candidate only')
     run.add_argument('--corpus', type=Path, required=True)
     run.add_argument('--tokenizer', type=Path, required=True)
@@ -94,6 +100,12 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'check-data':
+        from .staged import check_data
+        return check_data(args)
+    if args.operation == 'fit-tokenizer' and args.curriculum:
+        from .staged import fit_tokenizer
+        return fit_tokenizer(args)
     if args.operation == 'validate-curriculum':
         from ..curriculum.academy import Curriculum
         c = Curriculum.load(args.curriculum)
@@ -123,8 +135,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation == 'probe':
         return probe()
     if args.operation == 'fit-tokenizer':
-        tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'), vocab_size=args.vocab_size)
-        tokenizer.save(args.output)
+        tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'), vocab_size=args.vocab_size or 4096)
+        target=args.output or args.out/'tokenizer.json'
+        tokenizer.save(target)
         return {'vocab_size': tokenizer.vocab_size, 'sha256': tokenizer.sha256, 'path': str(args.output)}
     if args.operation == 'generate':
         return generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens, seed=args.seed,

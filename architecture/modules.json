@@ -14,7 +14,9 @@
         "codes.py",
         "copying.py",
         "documents.py",
-        "academy.py"
+        "academy.py",
+        "stages.py",
+        "packing.py"
       ]
     },
     "tokenization": {
@@ -128,7 +130,8 @@
       "allowed_initial_py": [
         "cli.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "staged.py"
       ]
     },
     "orchestration": {

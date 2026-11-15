@@ -41,6 +41,8 @@ class ByteBPE:
     merges: tuple[tuple[int, int], ...]
     sources: tuple[tuple[str, str], ...]
 
+    experiment: bool = False
+
     def __post_init__(self) -> None:
         if len(set(self.sources)) != len(self.sources) or not self.sources:
             raise ValueError("tokenizer requires unique training source receipts")
@@ -49,7 +51,9 @@ class ByteBPE:
             if len(pair) != 2 or pair in seen or any(type(t) is not int or not 4 <= t < index for t in pair):
                 raise ValueError("invalid BPE merge graph")
             seen.add(pair)
-        if self.vocab_size > 4096:
+        if type(self.experiment) is not bool:
+            raise ValueError('invalid tokenizer experiment flag')
+        if not self.experiment and self.vocab_size > 4096:
             raise ValueError("vocabulary exceeds V2 interface")
 
     @property
@@ -70,7 +74,7 @@ class ByteBPE:
                 "scope": "tokenizer compression only; long stored chunks are not learned language"}
 
     def payload(self) -> dict:
-        return {"schema": "mentra-byte-bpe-v2", "specials": SPECIALS,
+        return {**({"experiment": True} if self.experiment else {}), "schema": "mentra-byte-bpe-v2", "specials": SPECIALS,
                 "vocab_hex": [value.hex() for value in self.vocabulary],
                 "merges": [list(pair) for pair in self.merges],
                 "training_sources": [list(source) for source in self.sources]}
@@ -109,15 +113,15 @@ class ByteBPE:
         obj = json.loads(Path(path).read_text(encoding="utf-8"))
         if obj.get("schema") != "mentra-byte-bpe-v2" or obj.get("specials") != SPECIALS:
             raise ValueError("unsupported tokenizer schema/specials")
-        instance = cls(tuple(tuple(x) for x in obj["merges"]), tuple(tuple(x) for x in obj["training_sources"]))
+        instance = cls(tuple(tuple(x) for x in obj["merges"]), tuple(tuple(x) for x in obj["training_sources"]), experiment=obj.get("experiment",False))
         if obj != {**instance.payload(), "sha256": instance.sha256}:
             raise ValueError("tokenizer digest or vocabulary mismatch")
         return instance
 
     @classmethod
-    def fit(cls, documents: Iterable[dict], *, vocab_size: int = 4096) -> ByteBPE:
+    def fit(cls, documents: Iterable[dict], *, vocab_size: int = 4096, allow_smaller: bool = False, experiment: bool = False) -> ByteBPE:
         """Only explicit approved train records; never reads evaluation files."""
-        if type(vocab_size) is not int or not 260 <= vocab_size <= 4096:
+        if type(vocab_size) is not int or not 260 <= vocab_size or (vocab_size > 4096 and not experiment):
             raise ValueError("vocabulary must contain bytes/specials and fit V2")
         sequences, receipts = [], []
         for doc in documents:
@@ -137,9 +141,10 @@ class ByteBPE:
         while len(vocab) < vocab_size:
             counts = Counter(pair for ids in sequences for pair in pairwise(ids))
             if not counts:
+                if allow_smaller: break
                 raise ValueError("insufficient training text to fit requested BPE vocabulary")
             pair = min(counts, key=lambda p: (-counts[p], vocab[p[0]], vocab[p[1]], p))
             sequences = [merge_pair(ids, pair, len(vocab)) for ids in sequences]
             vocab.append(vocab[pair[0]] + vocab[pair[1]])
             merges.append(pair)
-        return cls(tuple(merges), tuple(sorted(receipts)))
+        return cls(tuple(merges), tuple(sorted(receipts)), experiment=experiment)

@@ -1,0 +1,108 @@
+{
+  "source_pr": 161,
+  "prior_head": "e0d1e9df99452e667ea9cac50c065877c2fb56bb",
+  "changes": [
+    {
+      "id": "academy-b04-train-lesson-005",
+      "old_sha256": "6d84a05275a2d657a5ea2d76c3e25bd9dfa5e6ba9c26e46fe4fa5ac818dfeb5c",
+      "new_sha256": "700bc99af81529047dc77b412331ce0e406e7f918fdc1a3e6e80ad92bd589d59",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "letters",
+      "replacements": 1,
+      "original_length": 555,
+      "new_length": 553
+    },
+    {
+      "id": "academy-b04-train-lesson-008",
+      "old_sha256": "52c1319f1987beab6e37c9cf60f40c6ae6c9acbed5c9d3c71890e6554df5a95c",
+      "new_sha256": "ae2b895f711cdc1e0761dab3ef25848c6269b0f9f7329d0060dd32cd196ebc67",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "sentences",
+      "replacements": 1,
+      "original_length": 481,
+      "new_length": 476
+    },
+    {
+      "id": "academy-b04-train-lesson-009",
+      "old_sha256": "719ae1173588605fe49a4ee4c95f009de5251dcc9eb1b385aa4afb45d430f7ea",
+      "new_sha256": "4a7cf82d7aa5dfb91aa2171ab9b258cb92a25c7a45b8f07de42d131f291f1881",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "sentences",
+      "replacements": 1,
+      "original_length": 582,
+      "new_length": 578
+    },
+    {
+      "id": "academy-b04-train-lesson-010",
+      "old_sha256": "43aeec7c55610a61d66ddfdfef6fe169f144491f8a4140cbe2d6d3d7eb599de9",
+      "new_sha256": "5abc7cc40a096faeed97347d7b83760dba7f961dcc5745bdebe7879498ffb4b0",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "sentences",
+      "replacements": 2,
+      "original_length": 506,
+      "new_length": 473
+    },
+    {
+      "id": "academy-b04-train-lesson-011",
+      "old_sha256": "281cccf933f150c1514988904f0a9c75645019e4d9221cc3ff91f817ebe5b9ec",
+      "new_sha256": "5d6ed06d5116a77d8e84c2b7c260aa82f19038146566e8785e1a62c8ef33c4b4",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "sentences",
+      "replacements": 1,
+      "original_length": 470,
+      "new_length": 470
+    },
+    {
+      "id": "academy-b04-train-lesson-012",
+      "old_sha256": "3fa39d780764655ed972730d32961a6b3777125f84cb963ad23c504b753eb238",
+      "new_sha256": "409d7e5defec2197962c49c5585c9e435fcb353b1c05f939494e602a6f2ca81a",
+      "split": "train",
+      "grade": "PP1",
+      "stage": "sentences",
+      "replacements": 2,
+      "original_length": 471,
+      "new_length": 517
+    },
+    {
+      "id": "academy-b04-train-lesson-014",
+      "old_sha256": "58033546b01a4541229931384933e6065545802701b8f5693f1f1484674fd25f",
+      "new_sha256": "f1448e3e4777d4f22fcc3edf1f33a405dfb05488fc17c67997d40c54bd77954a",
+      "split": "train",
+      "grade": "PP2",
+      "stage": "letters",
+      "replacements": 1,
+      "original_length": 562,
+      "new_length": 559
+    },
+    {
+      "id": "academy-b04-train-lesson-015",
+      "old_sha256": "08fac39f13dd4840b4e62a3c0367b7cfbc1c005741883a25a8d2d645c3755f21",
+      "new_sha256": "ae9bb67569c69f12329ff906428a6990d101bf3ed1073bb7fb27ca153ea07dfa",
+      "split": "train",
+      "grade": "PP2",
+      "stage": "sentences",
+      "replacements": 3,
+      "original_length": 552,
+      "new_length": 560
+    },
+    {
+      "id": "academy-b04-train-lesson-019",
+      "old_sha256": "aebcb9f283cf3bf2ba6ce6966af37efc17abc98b05931e24bc72f4ec3576d16b",
+      "new_sha256": "498b2f03e5737e4a1f26f9a07e61517f3d4c8c915be103f10ec98bf9944578ad",
+      "split": "train",
+      "grade": "PP2",
+      "stage": "stories",
+      "replacements": 3,
+      "original_length": 517,
+      "new_length": 508
+    }
+  ],
+  "source_skill_graph_preserved": true,
+  "qualified_review_pending": true,
+  "model_training_not_changed": true
+}

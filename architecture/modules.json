@@ -46,7 +46,8 @@
         "lessons.py",
         "scaffolds.py",
         "readiness.py",
-        "academy.py"
+        "academy.py",
+        "language.py"
       ]
     },
     "evaluation": {
@@ -58,7 +59,8 @@
         "metrics.py",
         "operations.py",
         "readiness.py",
-        "diagnosis.py"
+        "diagnosis.py",
+        "language.py"
       ]
     },
     "curriculum": {
@@ -95,7 +97,8 @@
       "entry_module": "src/mentra/artifacts/checkpoints.py",
       "test_module": "tests/unit/test_artifacts.py",
       "allowed_initial_py": [
-        "checkpoints.py"
+        "checkpoints.py",
+        "language.py"
       ]
     },
     "inference": {
@@ -104,7 +107,8 @@
       "entry_module": "src/mentra/inference/generate.py",
       "test_module": "tests/unit/test_inference.py",
       "allowed_initial_py": [
-        "generate.py"
+        "generate.py",
+        "language.py"
       ]
     },
     "interfaces": {
@@ -113,7 +117,8 @@
       "entry_module": "src/mentra/interfaces/cli.py",
       "test_module": "tests/unit/test_interfaces.py",
       "allowed_initial_py": [
-        "cli.py"
+        "cli.py",
+        "language.py"
       ]
     },
     "orchestration": {
@@ -143,7 +148,8 @@
       "entry_module": "src/mentra/infrastructure/doctor.py",
       "test_module": "tests/unit/test_infrastructure.py",
       "allowed_initial_py": [
-        "doctor.py"
+        "doctor.py",
+        "hardware.py"
       ]
     }
   }

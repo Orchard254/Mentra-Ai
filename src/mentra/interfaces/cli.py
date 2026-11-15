@@ -84,11 +84,17 @@ def parser() -> argparse.ArgumentParser:
     e.add_argument("--windows", type=int, default=8)
     i = sub.add_parser("inspect", help="checkpoint metadata without loading arbitrary pickle code")
     i.add_argument("--checkpoint", required=True)
+    from .language import add_commands
+    add_commands(sub)
     return p
 
 
 def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
+    if args.cmd == "v2":
+        from .language import execute
+        print(json.dumps(execute(args), indent=2))
+        return 0
     if args.cmd == "foundation-train":
         from ..training.lessons import run_foundations
         run_foundations(args.output_dir, args.max_steps)

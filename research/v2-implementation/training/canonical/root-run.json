@@ -1,0 +1,68 @@
+{
+  "status": "candidate_only",
+  "checkpoint": "output/v2/root/step-00000020.pt",
+  "step": 20,
+  "tokens": 2560,
+  "new_presented": 2560,
+  "replay_presented": 0,
+  "weights_sha256": "010ef6b4846c2a51ebd3d29938dc6b20155e7e247883b079df112097e42c8cfa",
+  "initial_weights_sha256": "82180c91f9434839ea8973d3396a65f39637b5981ea152dae0a4e1170df38b47",
+  "loss_history": [
+    {
+      "step": 0,
+      "train": {
+        "loss": 8.622710227966309,
+        "perplexity": 5556.425184123771,
+        "tokens": 5,
+        "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.450558911741169,
+        "perplexity": 4677.68641889561,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    {
+      "step": 20,
+      "batch_loss": 0.5239427089691162,
+      "grad_norm": 3.605283737182617,
+      "learning_rate": 2.9999999999999997e-05,
+      "train": {
+        "loss": 0.5172305107116699,
+        "perplexity": 1.677375736825182,
+        "tokens": 5,
+        "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+        "scope": "public development, not sealed qualification"
+      },
+      "development": {
+        "loss": 8.380547754125658,
+        "perplexity": 4361.397245371217,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      }
+    }
+  ],
+  "hardware": {
+    "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+    "cpu_count": 9,
+    "torch_threads": 1,
+    "available_ram_bytes": 7335604224,
+    "cuda_available": false,
+    "required_ram_bytes": 1073741824,
+    "profile": "target",
+    "sequence_length": 128,
+    "probe_steps": 3,
+    "canonical_initialized": false,
+    "feasible": true,
+    "seconds": 0.6633270770003037,
+    "tokens_per_second": 578.8999323478909,
+    "seconds_per_step": 0.2211090256667679,
+    "parameters": 12194688,
+    "scope": "disposable CPU target probe only; no accepted weights"
+  },
+  "elapsed_seconds": 67.7544375489997
+}

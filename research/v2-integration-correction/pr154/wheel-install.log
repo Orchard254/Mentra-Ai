@@ -1,0 +1,7 @@
+Processing ./dist/mentra_ai-0.1.0-py3-none-any.whl
+Installing collected packages: mentra-ai
+  Attempting uninstall: mentra-ai
+    Found existing installation: mentra-ai 0.1.0
+    Not uninstalling mentra-ai at /workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages, outside environment /workspace/scratch/1f23dd50e066/verified-pr154/.wheel-venv
+    Can't uninstall 'mentra-ai'. No files were found to uninstall.
+Successfully installed mentra-ai-0.1.0

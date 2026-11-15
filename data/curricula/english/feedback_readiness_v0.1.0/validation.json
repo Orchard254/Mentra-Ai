@@ -1,0 +1,21 @@
+{
+  "status": "author_side_source_checked",
+  "created": "2026-11-15",
+  "source_pr": 164,
+  "source_evidence_sha1": "6f3f4c76e38400506a53257fa3d15505a8aac35b",
+  "source_main_branch_commit": "09edca2d18696e4eb86cbbc6e220f8569ea4113b",
+  "source_document_view_sha1": "d2375aed9c687dda125a5afe0958b9fd94c10aa6",
+  "verified_accepted_parent_weight_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+  "observed_errors": 6,
+  "not_exam_or_dev": true,
+  "all_six_verified_against_train_source_document_hash": true,
+  "all_six_failed_to_emit_text": true,
+  "all_six_ref_outputs_emitted_eos_token": true,
+  "observed_article_misunderstanding_proven": false,
+  "original_training_only_demonstrations": 12,
+  "total_train_practice_records": 18,
+  "independent_educator_review": "pending",
+  "native_runtime_training": "not_performed",
+  "frozen_tokenizer_or_model_weights_changed": false,
+  "actual_student_new_learning": "not_claimed"
+}

@@ -1,0 +1,28 @@
+{
+  "stage": "data",
+  "tested_local_commit": "f29e7827def585892738a48dd4e1a55dcddd516f",
+  "tested_source_tree": "7bfb13a3f17238f7f07fd98fc350ed61389a1ad0",
+  "environment": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "commands": [
+    {
+      "command": ".venv/bin/python -m pytest -q",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/mentra doctor",
+      "exit_code": 0
+    },
+    {
+      "command": ".venv/bin/python -m build --no-isolation",
+      "exit_code": 0
+    }
+  ],
+  "env": {
+    "PYTHONPATH": "src",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1"
+  },
+  "review": "Self-reviewed per owner instruction 2026-11-15; not independent review. No G00/Academy promotion.",
+  "limitations": "Linux CPU only; Windows not verified; no hosted CI pass; no model weights in Git. Published commit recreates metadata but file tree is checked identical."
+}

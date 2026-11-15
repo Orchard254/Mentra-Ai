@@ -12,7 +12,8 @@
         "foundations.py",
         "readiness.py",
         "codes.py",
-        "copying.py"
+        "copying.py",
+        "documents.py"
       ]
     },
     "tokenization": {

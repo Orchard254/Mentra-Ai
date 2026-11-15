@@ -1,0 +1,2 @@
+{"seed": 17, "initial_loss": 5.553460200627645, "final_loss": 0.02688078667658071, "initial_accuracy": 0.0, "final_accuracy": 1.0, "majority_accuracy": 0.25, "permuted_notes_accuracy": 1.0, "weights_changed": true}
+{"seed": 29, "initial_loss": 5.526506344477336, "final_loss": 0.02494707959704101, "initial_accuracy": 0.0, "final_accuracy": 1.0, "majority_accuracy": 0.25, "permuted_notes_accuracy": 1.0, "weights_changed": true}

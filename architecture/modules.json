@@ -14,7 +14,9 @@
         "codes.py",
         "copying.py",
         "documents.py",
-        "academy.py"
+        "academy.py",
+        "supervision.py",
+        "blanks.py"
       ]
     },
     "tokenization": {
@@ -50,7 +52,8 @@
         "academy.py",
         "language.py",
         "continuation.py",
-        "academy_language.py"
+        "academy_language.py",
+        "blanks.py"
       ]
     },
     "evaluation": {
@@ -64,7 +67,8 @@
         "readiness.py",
         "diagnosis.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "blanks.py"
       ]
     },
     "curriculum": {
@@ -127,7 +131,8 @@
       "allowed_initial_py": [
         "cli.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "blanks.py"
       ]
     },
     "orchestration": {

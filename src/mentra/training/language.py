@@ -45,8 +45,21 @@ class LanguageOptions:
     training_ids: tuple[str, ...] = ()
     max_runtime_seconds: float = 600.0
     device: str = 'cpu'
+    objective: str = 'next-token'
+    labels_per_step: int | None = None
+    curriculum: tuple[tuple[str, int], ...] = ()
 
     def __post_init__(self) -> None:
+        if self.curriculum:
+            if self.objective != 'answer-only':
+                raise ValueError('staged answer curriculum requires explicit answer-only supervision')
+            names, ends = zip(*self.curriculum)
+            if len(set(names)) != len(names) or list(ends) != sorted(set(ends)) or ends[0] < 1 or ends[-1] != self.total_steps:
+                raise ValueError('curriculum must partition the full preregistered step budget')
+        if self.objective not in {'next-token', 'answer-only'}:
+            raise ValueError('unknown explicit training objective')
+        if self.labels_per_step is not None and not 1 <= self.labels_per_step <= self.sequence_length * self.batch_size:
+            raise ValueError('invalid supervised-label budget')
         if self.device not in {'cpu', 'cuda', 'auto'}:
             raise ValueError('invalid execution device')
         limit = 128 if self.profile == 'smoke' else 1024
@@ -67,7 +80,7 @@ def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
     for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py",
-                 "infrastructure/devices.py", "evaluation/language.py", "artifacts/language.py"):
+                 "infrastructure/devices.py", "evaluation/language.py", "artifacts/language.py", "data/supervision.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
@@ -106,6 +119,8 @@ def _train(records, tokenizer, output, options, selected, *, resume_from, stop_a
         raise ValueError('lesson requires both training and development documents')
     if {d['sha256'] for d in development} & {s[1] for s in tokenizer.sources}:
         raise ValueError('development source leaked into tokenizer fitting')
+    if options.objective == 'answer-only' and not (_continuation or resume_from):
+        raise ValueError('supervised feedback requires existing student weights; no new canonical initialization')
     # New lessons may contain new text, but only when continuing existing weights.
     if not _continuation and not resume_from and not {d['sha256'] for d in training}.issubset(
         {s[1] for s in tokenizer.sources}
@@ -169,7 +184,17 @@ def _train(records, tokenizer, output, options, selected, *, resume_from, stop_a
             if not isinstance(saved.get('cuda_rng'), torch.Tensor):
                 raise ValueError('missing exact CUDA recovery RNG')
             torch.cuda.set_rng_state(saved['cuda_rng'], selected)
-    train_data = windows(training, tokenizer, options.sequence_length, split='train')
+    if options.objective == 'answer-only':
+        from ..data.supervision import supervised_windows
+        train_data = supervised_windows(training, tokenizer, options.sequence_length)
+    else:
+        train_data = windows(training, tokenizer, options.sequence_length, split='train')
+    level_data = {}
+    for level, _ in options.curriculum:
+        subset = [d for d in training if d.get('lesson_level') == level]
+        if not subset:
+            raise ValueError('curriculum has missing TRAIN coverage')
+        level_data[level] = supervised_windows(subset, tokenizer, options.sequence_length)
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     dev_data = windows(development, tokenizer, options.sequence_length, split='development')
     if not history:
@@ -185,19 +210,24 @@ def _train(records, tokenizer, output, options, selected, *, resume_from, stop_a
     replay_presented = state.get('replay_presented', 0) if saved else 0
     new_presented = state.get('new_presented', 0) if saved else 0
     last_checkpoint = None
+    context_tokens_presented = state.get('context_tokens_presented', 0) if saved else 0
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
-        budget = options.batch_size * options.sequence_length
+        budget = options.labels_per_step or options.batch_size * options.sequence_length
         old_budget = (step * budget * 15 // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
-        x, y = sample_tokens(train_data, new_budget, rng)
+        current_data = train_data
+        if options.curriculum:
+            current_data = level_data[next(level for level, end in options.curriculum if step <= end)]
+        x, y = sample_tokens(current_data, new_budget, rng)
         if old_budget:
             old_x, old_y = sample_tokens(replay_data, old_budget, rng)
             width = max(x.shape[1], old_x.shape[1])
             pad = torch.nn.functional.pad
             x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
             y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        context_tokens_presented += int((x != 0).sum())
         x, y = x.to(selected), y.to(selected)
         model.train()
         for group in optimizer.param_groups:
@@ -234,6 +264,7 @@ def _train(records, tokenizer, output, options, selected, *, resume_from, stop_a
                           state.get('protocol', {}).get('stages', ()))) | set(options.stages))),
                           'hardware': hardware, 'sampling_manifest': {'seed': 42, 'greedy': True,
                           'max_new_tokens': 40, 'prompt': 'The'}, 'replay_presented': replay_presented,
+                          'context_tokens_presented': context_tokens_presented,
                           'new_presented': new_presented, 'replay_ids': replay_ids,
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0}
@@ -246,7 +277,7 @@ def _train(records, tokenizer, output, options, selected, *, resume_from, stop_a
                        'targets': str(y.device), 'gradients': str(model.embedding.weight.grad.device),
                        'optimizer': optimizer_devices(optimizer, selected),
                        'peak_allocated_vram_bytes': torch.cuda.max_memory_allocated(selected) if selected.type == 'cuda' else 0}
-    report = {'execution': execution, 'device_evidence': device_evidence, 'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
+    report = {'context_tokens_presented': context_tokens_presented, 'execution': execution, 'device_evidence': device_evidence, 'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
               'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started}

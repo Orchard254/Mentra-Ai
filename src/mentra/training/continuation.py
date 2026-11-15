@@ -86,7 +86,8 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         available = {d['id']: d['sha256'] for d in records}
         if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
             raise ValueError('candidate sources changed')
-        presentations = child['step'] * child['protocol']['batch_size'] * child['protocol']['sequence_length']
+        presentations = child['step'] * (child['protocol'].get('labels_per_step') or
+                                       child['protocol']['batch_size'] * child['protocol']['sequence_length'])
         if (child['replay_presented'] != presentations * 15 // 100 or
             child['replay_presented'] + child['new_presented'] != presentations):
             raise ValueError('recovered candidate replay accounting mismatch')

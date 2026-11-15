@@ -103,7 +103,8 @@ def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[tor
         index = int(torch.randint(len(data.inputs), (1,), generator=rng).item())
         x, y = data.inputs[index].clone(), data.targets[index].clone()
         count = min(int((y != 0).sum()), budget)
-        y[count:] = 0
+        positions = torch.nonzero(y != 0).flatten()
+        y[positions[count:]] = 0
         rows.append(x)
         labels.append(y)
         budget -= count

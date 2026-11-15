@@ -39,12 +39,12 @@ This implementation stage teaches the **native** student using K0 question/answe
 
 ```bash
 mentra academy-train --research-only \
-  --train-exercises datasets/academy/k0/teaching_examples.jsonl \
-  --val-exercises datasets/academy/k0/validation_examples.jsonl \
+  --train-exercises tests/fixtures/legacy/academy/k0/teaching_examples.jsonl \
+  --val-exercises tests/fixtures/legacy/academy/k0/validation_examples.jsonl \
   --output-dir output/academy-k0 --max-steps 100
 mentra academy-evaluate \
   --checkpoint output/academy-k0/candidate.pt \
-  --exercises datasets/academy/k0/diagnostic_examples.jsonl \
+  --exercises tests/fixtures/legacy/academy/k0/diagnostic_examples.jsonl \
   --split diagnostic
 ```
 
@@ -62,7 +62,7 @@ Requirements: Python 3.10+, PyTorch. GPU optional. No API key is needed.
 python -m pip install -e ".[dev]"
 mentra doctor
 pytest -q
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
+mentra train --train-file tests/fixtures/legacy/examples/train.txt --val-file tests/fixtures/legacy/examples/val.txt \
   --output-dir output/first-run --max-steps 20 --eval-every 5 --context-size 32
 mentra generate --checkpoint output/first-run/best.pt --prompt "The farmer" --max-new-tokens 30
 mentra inspect --checkpoint output/first-run/latest.pt
@@ -73,7 +73,7 @@ Windows PowerShell: run the same commands on separate lines (or use backticks fo
 Resume **exactly the saved training process** (recovery, **not the new-lesson continual-learning operation**):
 
 ```bash
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
+mentra train --train-file tests/fixtures/legacy/examples/train.txt --val-file tests/fixtures/legacy/examples/val.txt \
   --output-dir output/first-run --max-steps 40 --eval-every 5 --context-size 32 \
   --resume-from output/first-run/latest.pt
 ```
@@ -88,7 +88,7 @@ The trainer rejects changed data, model dimensions, and optimization settings wh
 |---|---|
 | `src/mentra/` | Maintained student neural architecture, data, training, checkpoint, inference, CLI |
 | `tests/` | Unit, safety, and end-to-end regression tests; deterministic CPU smoke |
-| `datasets/examples/` | Tiny, explicit train/validation smoke fixtures only |
+| `tests/fixtures/legacy/examples/` | Tiny, explicit train/validation smoke fixtures only |
 | `docs/product/` | Owner-confirmed product vision and capability requirements |
 | `docs/architecture/` | Design and immutable architectural decision records |
 | `docs/engineering/` | Agent workflow, release and quality standards |
@@ -148,6 +148,10 @@ fresh public data and remaining independent/multi-seed qualification work.
 Selective position checks also require off-target-positive and distractor-negative contexts. Incomplete validation coverage is rejected before training; old POS templates alone cannot qualify selective comparison.
 
 ## Staged training quickstart
+
+**Data location policy (2026-11-15):** `data/curricula/` is the single source of truth for V2 teaching materials and native training corpora. `tests/fixtures/legacy/` stores historical Academy exercises, public remediation evidence, and disposable V2 test corpora, not approved production training data. The former top-level `datasets/` was retired. Historical evidence from earlier Git revisions retains its original paths. V1 student code and lesson code are unchanged.
+
+
 
 V2 staged training is isolated from accepted project weights. Existing V2 defaults
 remain locked; custom optimizer, seed, model, device or precision settings require

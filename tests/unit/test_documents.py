@@ -7,7 +7,7 @@ import torch
 from mentra.data.documents import assigned_split, load_documents, sample_tokens, select, validate_documents, windows
 from mentra.tokenization.bpe import ByteBPE
 
-PATH = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'
+PATH = Path(__file__).resolve().parents[2] / 'tests/fixtures/legacy/language/authored.jsonl'
 
 
 def test_corpus_rights_splits_and_training_only_tokenizer():

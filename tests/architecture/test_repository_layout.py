@@ -27,3 +27,15 @@ def test_no_real_model_weights_or_credentials_checked_into_repository():
     forbidden_patterns = ("*.pt", "*.pth", "*.safetensors", ".env", "*.pem")
     for pattern in forbidden_patterns:
         assert not list(ROOT.glob(pattern)), pattern
+
+
+def test_single_authoritative_curriculum_and_archived_fixtures():
+    """Keep active Academy material separate from historical and disposable test fixtures."""
+    assert not (ROOT / "datasets").exists()
+    assert (ROOT / "data/curricula/academy_materials_v1/units.jsonl").is_file()
+    assert (ROOT / "data/curricula/english/academy_native_v05/documents.jsonl").is_file()
+    legacy = ROOT / "tests/fixtures/legacy"
+    assert (legacy / "academy/k0/teaching_examples.jsonl").is_file()
+    assert (legacy / "academy/remediation/manifest.json").is_file()
+    assert (legacy / "language/authored.jsonl").is_file()
+    assert (legacy / "examples/train.txt").is_file()

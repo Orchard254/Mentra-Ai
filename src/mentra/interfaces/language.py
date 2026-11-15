@@ -18,6 +18,8 @@ def add_commands(sub) -> None:
     root = sub.add_parser('v2', help='native V2 development; separate from accepted V1')
     root.add_argument('--threads', type=int, default=1)
     commands = root.add_subparsers(dest='operation', required=True)
+    from .academy import add_commands as add_academy
+    add_academy(commands)
     commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
     fit = commands.add_parser('fit-tokenizer', help='fit and freeze TRAIN ONLY byte BPE')
     fit.add_argument('--corpus', type=Path, required=True)
@@ -79,6 +81,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation.startswith('academy-'):
+        from .academy import execute as execute_academy
+        return execute_academy(args)
     if args.operation == 'restore-ledger':
         from ..curriculum.planner import restore_ledger
         return restore_ledger(args.record, args.checkpoint, args.ledger)

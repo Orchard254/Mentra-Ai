@@ -13,7 +13,8 @@
         "readiness.py",
         "codes.py",
         "copying.py",
-        "documents.py"
+        "documents.py",
+        "academy.py"
       ]
     },
     "tokenization": {
@@ -48,7 +49,8 @@
         "readiness.py",
         "academy.py",
         "language.py",
-        "continuation.py"
+        "continuation.py",
+        "academy_language.py"
       ]
     },
     "evaluation": {
@@ -61,7 +63,8 @@
         "operations.py",
         "readiness.py",
         "diagnosis.py",
-        "language.py"
+        "language.py",
+        "academy.py"
       ]
     },
     "curriculum": {
@@ -70,7 +73,8 @@
       "entry_module": "src/mentra/curriculum/planner.py",
       "test_module": "tests/unit/test_curriculum.py",
       "allowed_initial_py": [
-        "planner.py"
+        "planner.py",
+        "academy.py"
       ]
     },
     "teachers": {
@@ -121,7 +125,8 @@
       "test_module": "tests/unit/test_interfaces.py",
       "allowed_initial_py": [
         "cli.py",
-        "language.py"
+        "language.py",
+        "academy.py"
       ]
     },
     "orchestration": {

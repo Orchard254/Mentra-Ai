@@ -1,0 +1,15 @@
+{
+  "source_local_commit": "9754ef026f0609c4dc5486869772a422178625da",
+  "source_tree": "3c912ff5c6d592daaff5b4e17c2ac7b3f48dfa0b",
+  "environment": "Linux CPU; Python 3.12.14; torch 2.15.0+cpu",
+  "tests": "235 passed",
+  "commands": [
+    "OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 .venv/bin/python -m pytest -q",
+    "OMP_NUM_THREADS=1 .venv/bin/mentra doctor",
+    ".venv/bin/python -m build --no-isolation",
+    "ruff check (all changed V2 source and test files)"
+  ],
+  "canonical_experiment": "not yet run; protocol preregistered before baseline scoring",
+  "hosted_ci": "not run; credits exhausted",
+  "scope": "engineering validation only; disposable native smoke checkpoints, no language mastery"
+}

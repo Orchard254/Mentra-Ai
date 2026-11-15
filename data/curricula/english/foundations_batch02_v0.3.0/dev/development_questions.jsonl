@@ -1,0 +1,10 @@
+{"answer": "Blue.", "id": "B02-DEV-001-QA-01", "question": "What colour was the lid?", "source_id": "B02-DEV-001", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "Three.", "id": "B02-DEV-001-QA-02", "question": "How many buttons were inside?", "source_id": "B02-DEV-001", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "At the community office.", "id": "B02-DEV-002-QA-01", "question": "Where was the puppy?", "source_id": "B02-DEV-002", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "A clean bowl of water.", "id": "B02-DEV-002-QA-02", "question": "What was beside the puppy?", "source_id": "B02-DEV-002", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "A drum and three small bells.", "id": "B02-DEV-003-QA-01", "question": "Which instruments did the leader bring?", "source_id": "B02-DEV-003", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "They put away the instruments.", "id": "B02-DEV-003-QA-02", "question": "What did the pupils do before leaving?", "source_id": "B02-DEV-003", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "Dark clouds suggested that heavy rain might be coming.", "id": "B02-DEV-004-QA-01", "question": "Why did the leader return to the visitor centre?", "source_id": "B02-DEV-004", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "They organized their nature notes.", "id": "B02-DEV-004-QA-02", "question": "What did the pupils do indoors?", "source_id": "B02-DEV-004", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "Some notices were hidden, and others were out of date.", "id": "B02-DEV-005-QA-01", "question": "What were two reasons the old board was difficult to use?", "source_id": "B02-DEV-005", "split": "dev", "visibility": "public_diagnostic_not_sealed"}
+{"answer": "Removing old notices, organizing the rest and checking details.", "id": "B02-DEV-005-QA-02", "question": "What improved the board?", "source_id": "B02-DEV-005", "split": "dev", "visibility": "public_diagnostic_not_sealed"}

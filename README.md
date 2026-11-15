@@ -146,3 +146,18 @@ See research/reliability/REVIEW.md for restored-checkpoint verification, prepare
 fresh public data and remaining independent/multi-seed qualification work.
 
 Selective position checks also require off-target-positive and distractor-negative contexts. Incomplete validation coverage is rejected before training; old POS templates alone cannot qualify selective comparison.
+
+## Staged training quickstart
+
+The `staged-training` branch adds an explicit `--experiment` mode. Existing V2
+training stays locked by default. Experiment mode records custom model/optimizer,
+batch size, gradient accumulation, seed, device, precision and runtime settings in
+each checkpoint. It has no default time cap; `--max-runtime SECONDS` is optional.
+CPU uses FP32; optional `--precision bf16` or `fp16` requires a compatible CUDA GPU.
+Experimental run files never replace the project's accepted student or tokenizer.
+
+```bash
+python -m pip install -e '.[dev]'
+mentra v2 fit-tokenizer --corpus datasets/language/authored.jsonl --output runs/options-tokenizer.json --vocab-size 270
+mentra v2 train --experiment --corpus datasets/language/authored.jsonl --tokenizer runs/options-tokenizer.json --output runs/options-demo --steps 2 --length 16 --n-layers 1 --d-model 32 --n-heads 4 --intermediate 64 --context-size 32 --vocab-size 270 --learning-rate .001 --betas .8 .9 --weight-decay .01 --batch-size 2 --gradient-accumulation 2 --seed 7
+```

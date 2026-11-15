@@ -16,7 +16,7 @@ def next_token_metrics(model: LanguageModel, data: Windows) -> dict:
     model.eval()
     try:
         for x, y in zip(data.inputs, data.targets):
-            _, loss = model(x[None], y[None])
+            _, loss = model(x[None].to(next(model.parameters()).device), y[None].to(next(model.parameters()).device))
             tokens = int((y != 0).sum())
             total_loss += float(loss) * tokens
             count += tokens

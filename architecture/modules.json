@@ -50,7 +50,9 @@
         "academy.py",
         "language.py",
         "continuation.py",
-        "academy_language.py"
+        "academy_language.py",
+        "session.py",
+        "tunable.py"
       ]
     },
     "evaluation": {
@@ -157,7 +159,8 @@
       "test_module": "tests/unit/test_infrastructure.py",
       "allowed_initial_py": [
         "doctor.py",
-        "hardware.py"
+        "hardware.py",
+        "runtime.py"
       ]
     }
   }

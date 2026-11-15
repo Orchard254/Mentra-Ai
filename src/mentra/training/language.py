@@ -36,27 +36,67 @@ class LanguageOptions:
     stages: tuple[str, ...] = ('letters',)
     lesson_id: str = 'V2/letters-001'
     training_ids: tuple[str, ...] = ()
-    max_runtime_seconds: float = 600.0
+    max_runtime_seconds: float | None = None
+    experiment: bool = False
+    gradient_accumulation: int = 1
+    device: str | None = None
+    precision: str = 'fp32'
+    model: dict | None = None
 
     def __post_init__(self) -> None:
-        limit = 128 if self.profile == 'smoke' else 1024
-        if self.profile not in {'target', 'smoke'} or not 2 <= self.sequence_length <= limit:
+        if not self.experiment and self.profile == 'experiment':
+            raise ValueError('explicit experiment mode required')
+        if any(type(v) is not int for v in (self.total_steps,self.sequence_length,self.batch_size,self.eval_every)):
+            raise ValueError('integer training budgets required')
+        if self.experiment:
+            object.__setattr__(self, 'profile', 'experiment')
+            object.__setattr__(self, 'betas', tuple(self.betas))
+            if self.device is None: object.__setattr__(self, 'device', 'auto')
+        else:
+            if self.max_runtime_seconds is None: object.__setattr__(self, 'max_runtime_seconds', 600.)
+            if self.device is None: object.__setattr__(self, 'device', 'cpu')
+            if self.model is not None or self.gradient_accumulation != 1 or self.precision != 'fp32' or self.device != 'cpu':
+                raise ValueError('custom model/device/accumulation/precision requires explicit experiment mode')
+        if self.device not in {'auto', 'cpu', 'cuda'} or self.precision not in {'fp32', 'bf16', 'fp16'}:
+            raise ValueError('invalid execution settings')
+        if self.experiment:
+            cfg = self.configuration()
+            limit = cfg.context_size
+        else:
+            limit = 128 if self.profile == 'smoke' else 1024
+        if self.profile not in {'target', 'smoke', 'experiment'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
-        if not self.stages or any(stage not in STAGES for stage in self.stages):
+        if not self.stages or (not self.experiment and any(stage not in STAGES for stage in self.stages)):
             raise ValueError('unknown curriculum stage')
-        if not math.isfinite(self.max_runtime_seconds) or self.max_runtime_seconds <= 0:
+        if self.max_runtime_seconds is not None and (not math.isfinite(self.max_runtime_seconds) or self.max_runtime_seconds <= 0):
             raise ValueError('finite runtime budget required')
-        if (self.learning_rate, self.betas, self.epsilon, self.weight_decay, self.clip_norm,
+        if (not math.isfinite(self.epsilon) or self.epsilon <= 0 or not math.isfinite(self.clip_norm) or self.clip_norm <= 0
+            or not 0 <= self.warmup_fraction <= 1 or not 0 <= self.final_lr_ratio <= 1):
+            raise ValueError('invalid numerical optimization settings')
+        if (type(self.seed) is not int or not 0 <= self.seed < 2**63 or
+            type(self.gradient_accumulation) is not int or self.gradient_accumulation < 1 or
+            not math.isfinite(self.learning_rate) or self.learning_rate <= 0 or
+            len(self.betas) != 2 or any(not math.isfinite(b) or not 0 <= b < 1 for b in self.betas) or
+            not math.isfinite(self.weight_decay) or self.weight_decay < 0):
+            raise ValueError('invalid optimizer/seed/accumulation settings')
+        if not self.experiment and (self.learning_rate, self.betas, self.epsilon, self.weight_decay, self.clip_norm,
             self.warmup_fraction, self.final_lr_ratio, self.seed) != (3e-4, (.9, .95), 1e-8, .1, 1., .02, .1, 42):
             raise ValueError('optimizer differs from locked V2 baseline')
+
+
+    def configuration(self) -> LanguageConfig:
+        if self.experiment:
+            return LanguageConfig(**{**(self.model or {}), 'profile': 'experiment'})
+        return LanguageConfig.smoke() if self.profile == 'smoke' else LanguageConfig()
 
 
 def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py",
+                 "training/session.py", "training/tunable.py", "infrastructure/runtime.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
@@ -74,6 +114,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
           *, resume_from: str | Path | None = None, stop_after: int | None = None,
           _continuation: dict | None = None) -> dict:
     """Recovery enforces all protocol/data/tokenizer identity; lessons use a separate API."""
+    if options.experiment:
+        from .tunable import train_experiment
+        return train_experiment(records, tokenizer, output, options, resume_from=resume_from,
+                                stop_after=stop_after, origin=_continuation)
     output = Path(output)
     cfg = LanguageConfig.smoke() if options.profile == 'smoke' else LanguageConfig()
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:

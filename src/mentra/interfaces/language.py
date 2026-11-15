@@ -24,6 +24,7 @@ def add_commands(sub) -> None:
     fit = commands.add_parser('fit-tokenizer', help='fit and freeze TRAIN ONLY byte BPE')
     fit.add_argument('--corpus', type=Path, required=True)
     fit.add_argument('--output', type=Path, required=True)
+    fit.add_argument('--vocab-size', type=int, default=4096)
     run = commands.add_parser('train', help='new V2 lineage; candidate only')
     run.add_argument('--corpus', type=Path, required=True)
     run.add_argument('--tokenizer', type=Path, required=True)
@@ -34,7 +35,17 @@ def add_commands(sub) -> None:
     run.add_argument('--eval-every', type=int, default=10)
     run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs'])
     run.add_argument('--lesson-id', default='V2/letters-001')
-    run.add_argument('--max-runtime', type=float, default=600.)
+    run.add_argument('--max-runtime', type=float)
+    run.add_argument('--experiment', action='store_true')
+    run.add_argument('--learning-rate', type=float, default=3e-4)
+    run.add_argument('--betas', type=float, nargs=2, default=(.9,.95))
+    run.add_argument('--weight-decay', type=float, default=.1)
+    run.add_argument('--seed', type=int, default=42)
+    run.add_argument('--gradient-accumulation', type=int, default=1)
+    run.add_argument('--device', choices=['auto','cpu','cuda'])
+    run.add_argument('--precision', choices=['fp32','bf16','fp16'], default='fp32')
+    for name in ('n-layers','d-model','n-heads','intermediate','context-size','vocab-size'):
+        run.add_argument('--'+name,type=int)
     run.add_argument('--smoke', action='store_true', help='disposable tests ONLY; never an accepted student')
     run.add_argument('--stop-after', type=int)
     recover = commands.add_parser('recover', help='EXACT same-run optimizer/data/RNG recovery')
@@ -106,7 +117,7 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation == 'probe':
         return probe()
     if args.operation == 'fit-tokenizer':
-        tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'))
+        tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'), vocab_size=args.vocab_size)
         tokenizer.save(args.output)
         return {'vocab_size': tokenizer.vocab_size, 'sha256': tokenizer.sha256, 'path': str(args.output)}
     if args.operation == 'generate':
@@ -125,7 +136,16 @@ def execute(args: argparse.Namespace) -> dict:
         state = load(args.checkpoint)
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),
                      resume_from=args.checkpoint, stop_after=args.stop_after)
-    options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
+    custom = {name:getattr(args,name) for name in ('n_layers','d_model','n_heads','intermediate','context_size','vocab_size') if getattr(args,name) is not None}
+    if args.smoke and args.experiment:
+        from dataclasses import asdict
+
+        from ..modeling.language import LanguageConfig
+        custom = {**asdict(LanguageConfig.smoke()), **custom}
+    options = LanguageOptions(experiment=args.experiment, model=custom or None, learning_rate=args.learning_rate,
+                              betas=tuple(args.betas), weight_decay=args.weight_decay, seed=args.seed,
+                              gradient_accumulation=args.gradient_accumulation, device=args.device, precision=args.precision,
+                              total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
                               eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
                               stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,
                               max_runtime_seconds=args.max_runtime)

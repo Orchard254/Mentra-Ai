@@ -25,6 +25,11 @@ _REQUIRED = {'config', 'tokenizer', 'tokenizer_sha256', 'model', 'optimizer', 's
 
 def weights_digest(model: LanguageModel) -> str:
     """Keep the original V2 fingerprint algorithm; do not rehash accepted lineages."""
+    if next(model.parameters()).device.type != 'cpu':
+        with torch.random.fork_rng(devices=[]):
+            cpu = LanguageModel(model.cfg)
+        cpu.load_state_dict(model.state_dict())
+        model = cpu
     stream = io.BytesIO()
     torch.save({k: v.detach().cpu() for k, v in sorted(model.state_dict().items())}, stream)
     return hashlib.sha256(stream.getvalue()).hexdigest()
@@ -64,6 +69,10 @@ def _validate_header(state: dict) -> LanguageConfig:
     try:
         cfg = LanguageConfig(**state['config'])
         tokenizer = tokenizer_from_state(state)
+        if tokenizer.vocab_size > cfg.vocab_size:
+            raise ValueError('tokenizer exceeds checkpoint vocabulary')
+        if cfg.profile == 'experiment' and (type(state.get('optimizer_steps')) is not int or state['optimizer_steps'] < state['step']):
+            raise ValueError('invalid experiment optimizer progress')
         if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
             raise ValueError('canonical V2 requires full frozen 4096-ID tokenizer')
         if any(type(state[k]) is not int or state[k] < 0 for k in ('step', 'global_step', 'tokens')):
@@ -116,7 +125,7 @@ def _validate_optimizer(state: dict, model: LanguageModel) -> None:
                     raise ValueError('optimizer recovery tensor mismatch')
             step = values['step']
             if (not isinstance(step, torch.Tensor) or step.numel() != 1 or
-                not bool(torch.isfinite(step).all()) or float(step) != state['step']):
+                not bool(torch.isfinite(step).all()) or float(step) != (state.get('optimizer_steps', state['step']) if state['config']['profile'] == 'experiment' else state['step'])):
                 raise ValueError('invalid optimizer step state')
     except (KeyError, TypeError, AttributeError) as error:
         raise ValueError('malformed optimizer recovery state') from error
@@ -166,6 +175,13 @@ def load(path: str | Path, *, expected_sha256: str | None = None) -> dict:
 def save(state: dict, output: str | Path) -> Path:
     """Never replace a step file; publish latest only after durable checkpoint bytes."""
     _validate_state(state)
+    def cpu_tree(value):
+        if isinstance(value, torch.Tensor): return value.detach().cpu()
+        if isinstance(value, dict): return {k: cpu_tree(v) for k, v in value.items()}
+        if isinstance(value, (list, tuple)): return type(value)(cpu_tree(v) for v in value)
+        return value
+    if any(v.device.type != 'cpu' for v in state['model'].values()):
+        state = {**state, 'model': restore_model(state).state_dict(), 'optimizer': cpu_tree(state['optimizer'])}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     target = output / f"step-{state['step']:08d}.pt"

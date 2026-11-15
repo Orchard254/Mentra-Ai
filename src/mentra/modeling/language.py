@@ -25,7 +25,12 @@ class LanguageConfig:
     def __post_init__(self) -> None:
         shape = (self.vocab_size, self.context_size, self.n_layers, self.d_model, self.n_heads, self.intermediate)
         expected = {"target": (4096, 1024, 6, 384, 6, 1024), "smoke": (4096, 128, 2, 128, 4, 352)}
-        if self.profile not in expected or shape != expected[self.profile]:
+        if self.profile == 'experiment':
+            if any(type(v) is not int or v <= 0 for v in shape) or self.vocab_size < 260 or self.context_size < 2:
+                raise ValueError('experiment dimensions must be positive integers; vocabulary >=260, context >=2')
+            if self.d_model % self.n_heads or (self.d_model // self.n_heads) % 2:
+                raise ValueError('d_model must divide n_heads with an even rotary head width')
+        elif self.profile not in expected or shape != expected[self.profile]:
             raise ValueError("configuration differs from locked V2 target/smoke shape")
         if self.dropout != 0.0 or self.norm_eps != 1e-5 or self.rope_base != 10000.0:
             raise ValueError("configuration differs from V2 numerical contract")

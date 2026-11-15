@@ -52,10 +52,15 @@ def exercise(problem: str, expected: str, *, identifier: str, partition: str,
     if oracle(problem) != expected:
         raise ValueError(f"incorrect verified target: {identifier}")
     base = lesson["teaching"]
+    # Native byte-token context is 512. Full Academy explanations and five
+    # cumulative hints can exceed it; use faithful, bounded mapping guidance
+    # for this first pilot instead of silently truncating neural inputs.
     hints = [
-        {"level": level["level"],
-         "text": level.get("text") or f"Study the {level['kind']} guidance."}
-        for level in base["progressive_hints"]
+        {"level": 1, "text": "Identify the queried key."},
+        {"level": 2, "text": "Match that key to its value."},
+        {"level": 3, "text": "Each key has its stated value."},
+        {"level": 4, "text": "Study a worked mapping."},
+        {"level": 5, "text": "Practice, then retry without help."},
     ]
     answer = expected
     return {
@@ -64,12 +69,12 @@ def exercise(problem: str, expected: str, *, identifier: str, partition: str,
         "problem": problem,
         "answer": answer,
         "evaluator": "exact",
-        "explanation": base["explanation"],
+        "explanation": "Return the value associated with the requested key.",
         "hints": hints,
         "worked_steps": [
-            "Find the key requested in the question.",
-            "Read its matching value from the two stated mappings.",
-            f"For this exercise the verified mapped value is {answer}.",
+            "Read the requested key.",
+            "Find its stated value.",
+            f"Return {answer}.",
         ],
         "illustration": base["text_illustrations"][0]["text"],
         "difficulty": 1.0,

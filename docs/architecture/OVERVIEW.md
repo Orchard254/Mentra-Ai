@@ -2,7 +2,7 @@
 
 **Owner-authorized product behavior:** [Mentra Academy](../product/LEARNING_CONTRACT.md) is a single student learning successive lessons with promotion exams and old-skill retention. The existing 16 domain boundaries support that learner; they are NOT sixteen separate grade models. The current diagram shows implemented native infrastructure only; no functional curriculum/continual-memory machinery is falsely implied.
 
-See [the executable subsystem registry](../../architecture/modules.json), [module boundaries](MODULES.md) and [ADR 0003](adr/0003-subsystem-contracts.md). The project is organized by **16 stable responsibilities**, nine implemented and seven reserved. No empty runnable stubs, and no renamed scientific achievements.
+See [the executable subsystem registry](../../architecture/modules.json), [module boundaries](MODULES.md) and [ADR 0003](adr/0003-subsystem-contracts.md). The project is organized by **16 stable responsibilities**, nine originally implemented domains, one read-side-only active memory prototype, and six reserved domains. No empty runnable stubs, and no renamed scientific achievements.
 
 ## Currently maintained native path
 
@@ -19,7 +19,7 @@ licensed/verified text -- data.corpus -- tokenization.byte -- modeling.transform
 
 infrastructure.doctor --> original native model gradient smoke
 
-planned within existing contracts: curriculum.planner, memory.continual, concepts, teachers, orchestration, observability, governance
+now implemented as a **separate reading prototype**: memory.continual (SQLite observations and compact notes, no student-weight updates)\nplanned: curriculum.planner, neural continual-retention integration, concepts, teachers, orchestration, observability, governance
 academy loop: accepted checkpoint -> next lesson -> same native student update -> unseen exam + earlier-skill retention -> promote/rollback
 ```
 

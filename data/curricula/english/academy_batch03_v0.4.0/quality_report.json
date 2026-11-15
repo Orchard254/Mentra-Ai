@@ -10,7 +10,9 @@
     "train_words": 2893,
     "dev_words": 684,
     "train_dev_12word_overlap": 0,
-    "record_sha256_checked": true
+    "record_sha256_checked": true,
+    "combined_proposed_train": 184,
+    "combined_proposed_development": 32
   },
   "checks": {
     "sha256_reference_vector": "abc matched",
@@ -20,9 +22,10 @@
     "within_batch_12word_train_development_overlap": 0,
     "development_excluded_from_training": true,
     "illustrative_error_answers_distinct": true,
-    "cross_batch_overlap": "not yet verified",
+    "cross_batch_overlap": "audited all three prior PR data sets (#153, #157, #158): zero exact duplicate texts, zero repeated IDs and zero shared 12-word train/development sequences across the combined 184 train and 32 development records",
     "independent_educator_review": false,
-    "actual_neural_training": false
+    "actual_neural_training": false,
+    "cross_batch_source_family_semantic_near_duplicates": "still requires independent editorial and schema-adapter review"
   },
   "corpus_sha256": "2da62e67980a004357d12647da29da3ff9bf2ac5054fdbbf36628eb010e49ab1",
   "correction_bank_sha256": "5cf2afcec127d3aa1328126b93fc46d17b8954461e96f153bfc9edb1811ef529",

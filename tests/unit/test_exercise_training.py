@@ -5,7 +5,7 @@ from mentra.artifacts.language import restore_model, save, load, weights_digest
 from mentra.data.lessons import Exercise
 from mentra.inference.student import Student, problem_prompt
 from mentra.tokenization.bpe import ByteBPE
-from mentra.training.exercises import supervised
+from mentra.training.exercises import supervised, guided_supervision_for
 from test_lesson_data import record
 from test_student import small_options
 
@@ -45,3 +45,16 @@ def test_continuation_keeps_weights_and_rejects_tokenizer():
     assert weights_digest(student.model) == weights_digest(child.model)
     with pytest.raises(ValueError, match="tokenizer"):
         Student(small_options(), ByteBPE((), (("other", "1" * 64),)), origin=state)
+
+
+def test_attempt_first_and_teach_first_have_distinct_predeclared_exposures():
+    assert [guided_supervision_for("attempt-first", i) for i in range(1, 9)] == [
+        False, False, False, True, False, False, False, True
+    ]
+    assert [guided_supervision_for("teach-first", i) for i in range(1, 9)] == [
+        True, True, True, False, True, True, True, False
+    ]
+    with pytest.raises(ValueError, match="invalid teaching method"):
+        guided_supervision_for("invalid", 1)
+    with pytest.raises(ValueError, match="invalid teaching method"):
+        guided_supervision_for("attempt-first", 0)

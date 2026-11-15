@@ -67,6 +67,15 @@ def computed_answer(row: dict) -> str | None:
     key = row["lesson_id"]
     p = row["student_first_attempt"]["prompt"]
     m = None
+    if key == "PP1-MATH-SORT":
+        m = re.search(r"sees: ([a-z]+) ([a-z]+), ([a-z]+) ([a-z]+), \1 ([a-z]+)\.", p)
+        if m:
+            return f"{m[2]} and {m[5]}"
+    if key == "G1-MATH-SHAPE":
+        m = re.search(r"which shape has (\d+) straight sides: ([a-z]+) or ([a-z]+)\?", p)
+        if m:
+            sides = {"triangle": 3, "square": 4, "rectangle": 4, "circle": 0}
+            return m[2] if sides.get(m[2]) == int(m[1]) else None
     if key.endswith("-MATH-COUNT"):
         return str(p.count("●"))
     if key == "PP2-MATH-ADD":

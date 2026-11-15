@@ -22,6 +22,8 @@ def add_commands(sub) -> None:
     add_academy(commands)
     from .staged import add_commands as add_staged
     add_staged(commands)
+    from .learning import add_commands as add_learning
+    add_learning(commands)
     validate = commands.add_parser('validate-curriculum', help='validate ordered stages without opening datasets')
     validate.add_argument('--curriculum', type=Path, required=True)
     commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
@@ -100,6 +102,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'academy':
+        from .learning import execute as execute_learning
+        return execute_learning(args)
     if args.operation == 'compare':
         from .staged import compare
         return compare(args)

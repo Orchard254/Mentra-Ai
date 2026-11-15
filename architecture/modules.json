@@ -18,7 +18,8 @@
         "stages.py",
         "packing.py",
         "lessons.py",
-        "inventory.py"
+        "inventory.py",
+        "exercise_fixtures.py"
       ]
     },
     "tokenization": {
@@ -144,7 +145,8 @@
         "cli.py",
         "language.py",
         "academy.py",
-        "staged.py"
+        "staged.py",
+        "learning.py"
       ]
     },
     "orchestration": {
@@ -153,7 +155,8 @@
       "entry_module": "src/mentra/orchestration/runner.py",
       "test_module": "tests/unit/test_orchestration.py",
       "allowed_initial_py": [
-        "runner.py"
+        "runner.py",
+        "demonstration.py"
       ]
     },
     "observability": {

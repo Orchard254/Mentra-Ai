@@ -65,7 +65,7 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
     sources = {"lesson": lesson.sha256, "replay": digest([(e.id, e.fingerprint) for e in replay])}
     if recovery and (recovery.get("exercise_sources") != sources or
                      recovery.get("exercise_engine") != engine_identity() or
-                     recovery["protocol"] != session.options.__dict__):
+                     digest(recovery["protocol"]) != digest(session.options.__dict__)):
         raise ValueError("exact exercise recovery source/engine/protocol mismatch")
     totals = dict(recovery["exercise_costs"]) if recovery else {
         "new_labels": 0, "replay_labels": 0, "input_tokens": 0, "updates": 0,

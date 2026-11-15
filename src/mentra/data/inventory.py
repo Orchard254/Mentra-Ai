@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from ..artifacts.checkpoints import file_sha256
+from ..tokenization.bpe import digest
 from .lessons import Lesson, PARTITIONS
 
 
@@ -14,8 +16,11 @@ def inventory(root: str | Path) -> dict:
     for path in paths:
         try:
             raw = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(raw, dict) and raw.get("schema_version") == "mentra.attempt_first.pack.v1":
+                rows.extend(card_inventory(path, raw))
+                continue
             if not isinstance(raw, dict) or raw.get("schema") != "mentra-exercise-lesson-v1":
-                if path == root:
+                if path == root or path.name == "manifest.json":
                     raise ValueError("unsupported lesson manifest; an existing lesson-card pack needs explicit conversion")
                 continue
             row = {key: raw.get(key) for key in ("id", "title", "skill", "grade", "stage", "subject", "prerequisites")}
@@ -37,3 +42,30 @@ def inventory(root: str | Path) -> dict:
             rows.append({"path": str(path), "status": "invalid", "problems": [str(error)], "loadable": False})
     return {"schema": "mentra-lesson-inventory-v1", "lessons": rows, "ready": sum(r["loadable"] for r in rows),
             "note": "Only validated exercise manifests count; lesson cards/directories do not establish coverage."}
+
+
+def card_inventory(path: Path, pack: dict) -> list[dict]:
+    """Inventory existing unapproved cards honestly, without converting/approving labels."""
+    files = pack["content_files"]
+    loaded, hashes = {}, {}
+    for key in ("lesson_cards", "guided_train", "independent_attempt_train", "public_development_unanswered"):
+        source = (path.parent / files[key]).resolve()
+        if not source.is_relative_to(path.parent.resolve()):
+            raise ValueError("card pack path escapes manifest directory")
+        loaded[key] = [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines()]
+        hashes[key] = file_sha256(source)
+    rows = []
+    for card in loaded["lesson_cards"]:
+        counts = {p: 0 for p in PARTITIONS}
+        counts["train"] = sum(r["lesson_id"] == card["id"]
+                              for key in ("guided_train", "independent_attempt_train") for r in loaded[key])
+        rows.append({"id": card["id"], "title": card["objective"], "skill": card["skill"],
+                     "grade": card["school_grade_targets"], "stage": card["stage"], "subject": card["subject"],
+                     "prerequisites": card["prerequisites"], "counts": counts, "status": "partial", "loadable": False,
+                     "checksum": digest({"card": card, "files": hashes}), "path": str(path),
+                     "problems": ["draft card pack is not an executable exercise manifest",
+                                  "training authorization/educator verification not granted",
+                                  "scored diagnostic, validation, independent transfer and protected exams missing"],
+                     "unanswered_public_probes": sum(r["lesson_id"] == card["id"]
+                                                    for r in loaded["public_development_unanswered"])})
+    return rows

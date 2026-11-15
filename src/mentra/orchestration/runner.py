@@ -176,7 +176,7 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
               "lesson": lesson.manifest, "dataset_sha256": lesson.sha256, "dataset_hashes": lesson.file_hashes,
               "parent": parent, "candidate": candidate, "teaching": teaching, "training": training,
               "assessments": assessments, "retention_before": teaching["retention_before"], "retention_after": after,
-              "replay_ids": [e.id for e in replay], "warnings": lesson.warnings,
+              "replay_ids": [e.id for e in replay], "warnings": list(lesson.warnings),
               "runtime": student.session.runtime.identity(), "elapsed_seconds": time.perf_counter() - started,
               "limitations": ["Engineering fixtures never grant official Academy graduation.",
                               "Public retention probes are not sealed confirmation.",

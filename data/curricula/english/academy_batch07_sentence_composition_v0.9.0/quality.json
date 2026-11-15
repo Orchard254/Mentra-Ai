@@ -1,0 +1,24 @@
+{
+  "version": "0.9.0",
+  "date": "2026-11-15",
+  "new_documents": 20,
+  "train": 16,
+  "development": 4,
+  "train_practice_tasks": 32,
+  "focus_skills": [
+    "roles",
+    "assembly",
+    "agreement",
+    "reversal"
+  ],
+  "prior_native_documents_screened": 284,
+  "prior_exact_duplicates": 0,
+  "prior_shared_12word_sequences": 0,
+  "train_development_shared_12word_sequences": 0,
+  "all_sha256_verified": true,
+  "no_dev_answer_keys": true,
+  "student_trained": false,
+  "tokenizer_modified": false,
+  "teacher_certification": "not obtained",
+  "native_pytest": "not executed"
+}

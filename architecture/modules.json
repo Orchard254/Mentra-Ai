@@ -16,7 +16,9 @@
         "documents.py",
         "academy.py",
         "stages.py",
-        "packing.py"
+        "packing.py",
+        "lessons.py",
+        "inventory.py"
       ]
     },
     "tokenization": {

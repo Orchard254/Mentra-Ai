@@ -1,0 +1,501 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "status": "pass",
+  "scope": "disposable smoke only; no accepted weights changed",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "train",
+        "--corpus",
+        "/workspace/scratch/1f23dd50e066/verified-pr155/datasets/language/authored.jsonl",
+        "--tokenizer",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/disposable-tokenizer.json",
+        "--output",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root",
+        "--smoke",
+        "--length",
+        "16",
+        "--steps",
+        "4",
+        "--eval-every",
+        "2",
+        "--stop-after",
+        "2"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "candidate_only",
+        "checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000002.pt",
+        "step": 2,
+        "tokens": 32,
+        "new_presented": 32,
+        "replay_presented": 0,
+        "weights_sha256": "13a1dcaa439351d184c5d982cb187ab0ef64422a07bd0f08892d82e9632f92e5",
+        "initial_weights_sha256": "48b6c995a2ee0deb497e5c78f29fc62b8fc5e325d6caf4b5fad1a0a682b2e279",
+        "loss_history": [
+          {
+            "step": 0,
+            "train": {
+              "loss": 8.329175500825803,
+              "perplexity": 4143.000243394635,
+              "tokens": 434,
+              "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.28503971957089,
+              "perplexity": 3964.1221886988565,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          {
+            "step": 2,
+            "batch_loss": 8.159191131591797,
+            "grad_norm": 7.560971260070801,
+            "learning_rate": 0.00023249999999999999,
+            "train": {
+              "loss": 8.247640319683585,
+              "perplexity": 3818.6044960384047,
+              "tokens": 434,
+              "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.20304628436485,
+              "perplexity": 3652.0585882277223,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          }
+        ],
+        "hardware": {
+          "scope": "disposable CPU smoke only",
+          "canonical_initialized": false
+        },
+        "elapsed_seconds": 0.19871599200087076
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "recover",
+        "--checkpoint",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000002.pt",
+        "--corpus",
+        "/workspace/scratch/1f23dd50e066/verified-pr155/datasets/language/authored.jsonl",
+        "--tokenizer",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/disposable-tokenizer.json",
+        "--output",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "candidate_only",
+        "checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000004.pt",
+        "step": 4,
+        "tokens": 64,
+        "new_presented": 64,
+        "replay_presented": 0,
+        "weights_sha256": "02f88f5e37e2bba3acc27bf9ac2b5701189597ecb890cf4fdd0299246f274300",
+        "initial_weights_sha256": "48b6c995a2ee0deb497e5c78f29fc62b8fc5e325d6caf4b5fad1a0a682b2e279",
+        "loss_history": [
+          {
+            "step": 0,
+            "train": {
+              "loss": 8.329175500825803,
+              "perplexity": 4143.000243394635,
+              "tokens": 434,
+              "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.28503971957089,
+              "perplexity": 3964.1221886988565,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          {
+            "step": 2,
+            "batch_loss": 8.159191131591797,
+            "grad_norm": 7.560971260070801,
+            "learning_rate": 0.00023249999999999999,
+            "train": {
+              "loss": 8.247640319683585,
+              "perplexity": 3818.6044960384047,
+              "tokens": 434,
+              "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.20304628436485,
+              "perplexity": 3652.0585882277223,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          {
+            "step": 4,
+            "batch_loss": 8.287955284118652,
+            "grad_norm": 8.598291397094727,
+            "learning_rate": 2.9999999999999997e-05,
+            "train": {
+              "loss": 8.21549815516318,
+              "perplexity": 3697.817852899202,
+              "tokens": 434,
+              "source_sha256": "75f6a31825d90b6b087bea4dd399039a9ea7cd1f45d017e50771234b4d0e7503",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.183518913354767,
+              "perplexity": 3581.4352732107814,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          }
+        ],
+        "hardware": {
+          "scope": "disposable CPU smoke only",
+          "canonical_initialized": false
+        },
+        "elapsed_seconds": 0.2113536570013821
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "generate",
+        "--checkpoint",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000004.pt",
+        "--prompt",
+        "A",
+        "--max-new-tokens",
+        "4"
+      ],
+      "exit_code": 0,
+      "result": {
+        "prompt": "A",
+        "continuation": "AAAA",
+        "token_ids": [
+          69,
+          69,
+          69,
+          69
+        ],
+        "seed": 42,
+        "greedy": true,
+        "temperature": 1.0,
+        "max_new_tokens": 4,
+        "terminated": false,
+        "tokenizer_sha256": "a32a165530c74e6555269c68b74f05ade9e6ec91ca3ed5597f41b9ffd7ca9b7d",
+        "source": "unedited native V2 model output",
+        "weights_sha256": "02f88f5e37e2bba3acc27bf9ac2b5701189597ecb890cf4fdd0299246f274300",
+        "profile": "smoke"
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "generate",
+        "--checkpoint",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000004.pt",
+        "--prompt",
+        "A",
+        "--max-new-tokens",
+        "4"
+      ],
+      "exit_code": 0,
+      "result": {
+        "prompt": "A",
+        "continuation": "AAAA",
+        "token_ids": [
+          69,
+          69,
+          69,
+          69
+        ],
+        "seed": 42,
+        "greedy": true,
+        "temperature": 1.0,
+        "max_new_tokens": 4,
+        "terminated": false,
+        "tokenizer_sha256": "a32a165530c74e6555269c68b74f05ade9e6ec91ca3ed5597f41b9ffd7ca9b7d",
+        "source": "unedited native V2 model output",
+        "weights_sha256": "02f88f5e37e2bba3acc27bf9ac2b5701189597ecb890cf4fdd0299246f274300",
+        "profile": "smoke"
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "accept-root",
+        "--checkpoint",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000004.pt",
+        "--ledger",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/ledger"
+      ],
+      "exit_code": 0,
+      "result": {
+        "schema": "mentra-v2-development-acceptance",
+        "status": "accepted_development",
+        "checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/root/step-00000004.pt",
+        "checkpoint_sha256": "96f2cf9f382f5130b8533ba7a13a2fde5f23ad23b5c84fc2a35f737f912c17e4",
+        "weights_sha256": "02f88f5e37e2bba3acc27bf9ac2b5701189597ecb890cf4fdd0299246f274300",
+        "lesson_id": "V2/letters-001",
+        "parent_checkpoint_sha256": null,
+        "previous_decision_digest": null,
+        "policy": {
+          "max_loss_increase": 0.25,
+          "min_new_improvement": 0.0
+        },
+        "retention_before": {},
+        "retention_after": {},
+        "reasons": [],
+        "profile": "smoke",
+        "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+        "review": "owner-authorized self-review, not independent confirmation",
+        "digest": "5ecb67279b2c28239bb9ca1a7eef07caccc3e88b31f1a6787c2f05c6c2a82b60"
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr155/.venv/bin/python",
+        "-m",
+        "mentra",
+        "v2",
+        "continue",
+        "--ledger",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/ledger",
+        "--corpus",
+        "/workspace/scratch/1f23dd50e066/verified-pr155/datasets/language/authored.jsonl",
+        "--tokenizer",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/disposable-tokenizer.json",
+        "--output",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/child",
+        "--stage",
+        "sentences",
+        "--lesson-id",
+        "V2/sentences-001",
+        "--steps",
+        "4",
+        "--length",
+        "16"
+      ],
+      "exit_code": 0,
+      "result": {
+        "status": "candidate_only",
+        "checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/child/step-00000004.pt",
+        "step": 4,
+        "tokens": 128,
+        "new_presented": 55,
+        "replay_presented": 9,
+        "weights_sha256": "056af41326d5ce7f99c1ccf926eced27d395ce319b2011aec6a685a5b67bda23",
+        "initial_weights_sha256": "02f88f5e37e2bba3acc27bf9ac2b5701189597ecb890cf4fdd0299246f274300",
+        "loss_history": [
+          {
+            "step": 0,
+            "train": {
+              "loss": 8.203161019827487,
+              "perplexity": 3652.4776328986004,
+              "tokens": 3380,
+              "source_sha256": "64b0b8bfa2a6186d750af9fd00837997b8847f3a8490f982f156372e14f4c60a",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.197820536156453,
+              "perplexity": 3633.023628873606,
+              "tokens": 914,
+              "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          {
+            "step": 4,
+            "batch_loss": 7.987123489379883,
+            "grad_norm": 8.338628768920898,
+            "learning_rate": 2.9999999999999997e-05,
+            "train": {
+              "loss": 8.090416396722286,
+              "perplexity": 3263.046009045181,
+              "tokens": 3380,
+              "source_sha256": "64b0b8bfa2a6186d750af9fd00837997b8847f3a8490f982f156372e14f4c60a",
+              "scope": "public development, not sealed qualification"
+            },
+            "development": {
+              "loss": 8.102463044014227,
+              "perplexity": 3302.5924964529054,
+              "tokens": 914,
+              "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+              "scope": "public development, not sealed qualification"
+            }
+          }
+        ],
+        "hardware": {
+          "scope": "disposable CPU smoke only",
+          "canonical_initialized": false
+        },
+        "elapsed_seconds": 0.478697282000212,
+        "decision": {
+          "schema": "mentra-v2-development-acceptance",
+          "status": "accepted_development",
+          "checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/child/step-00000004.pt",
+          "checkpoint_sha256": "4d0f85bb3c4a9d8951a1cd0184187bd90cbc4933bf6a1f00512131daab5fc1ed",
+          "weights_sha256": "056af41326d5ce7f99c1ccf926eced27d395ce319b2011aec6a685a5b67bda23",
+          "lesson_id": "V2/sentences-001",
+          "parent_checkpoint_sha256": "96f2cf9f382f5130b8533ba7a13a2fde5f23ad23b5c84fc2a35f737f912c17e4",
+          "previous_decision_digest": "5ecb67279b2c28239bb9ca1a7eef07caccc3e88b31f1a6787c2f05c6c2a82b60",
+          "policy": {
+            "max_loss_increase": 0.25,
+            "min_new_improvement": 0.0
+          },
+          "retention_before": {
+            "letters": {
+              "loss": 8.183518913354767,
+              "perplexity": 3581.4352732107814,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          "retention_after": {
+            "letters": {
+              "loss": 8.061419969194391,
+              "perplexity": 3169.787941457307,
+              "tokens": 356,
+              "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+              "scope": "public development, not sealed qualification"
+            }
+          },
+          "reasons": [],
+          "profile": "smoke",
+          "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+          "review": "owner-authorized self-review, not independent confirmation",
+          "digest": "bd02cca2e02b07b6ba909a478355cc8485e58b2b9c15312b23c1971fc22f16f3"
+        },
+        "retention_before": {
+          "letters": {
+            "loss": 8.183518913354767,
+            "perplexity": 3581.4352732107814,
+            "tokens": 356,
+            "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+            "scope": "public development, not sealed qualification"
+          }
+        },
+        "retention_after": {
+          "letters": {
+            "loss": 8.061419969194391,
+            "perplexity": 3169.787941457307,
+            "tokens": 356,
+            "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+            "scope": "public development, not sealed qualification"
+          }
+        },
+        "sample_before": {
+          "prompt": "The",
+          "continuation": "eeeeeeeeeeeeeeeeeeeeeeee",
+          "token_ids": [
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105
+          ],
+          "seed": 42,
+          "greedy": true,
+          "temperature": 1.0,
+          "max_new_tokens": 24,
+          "terminated": false,
+          "tokenizer_sha256": "a32a165530c74e6555269c68b74f05ade9e6ec91ca3ed5597f41b9ffd7ca9b7d",
+          "source": "unedited native V2 model output"
+        },
+        "sample_after": {
+          "prompt": "The",
+          "continuation": "eeeeeeeeeeeeeeeeeeeeeeee",
+          "token_ids": [
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105,
+            105
+          ],
+          "seed": 42,
+          "greedy": true,
+          "temperature": 1.0,
+          "max_new_tokens": 24,
+          "terminated": false,
+          "tokenizer_sha256": "a32a165530c74e6555269c68b74f05ade9e6ec91ca3ed5597f41b9ffd7ca9b7d",
+          "source": "unedited native V2 model output"
+        },
+        "accepted_checkpoint": "/workspace/scratch/1f23dd50e066/integration-verification/pr155/disposable-smoke/child/step-00000004.pt",
+        "rollback": false
+      },
+      "stderr": "/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)\n  cpu = _conversion_method_template(device=torch.device(\"cpu\"))\n"
+    }
+  ]
+}

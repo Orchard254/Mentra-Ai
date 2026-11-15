@@ -1,0 +1,37 @@
+{
+  "schema": "mentra-v2.curriculum-original/1",
+  "dataset": "Mentra V2 English Foundations Batch 02",
+  "version": "0.3.0",
+  "authorship": "Original project-commissioned educational text, 2026-11-15",
+  "publication_permission": "owner approved public repo publication; downstream reuse license unspecified",
+  "rights": "No copied KICD publication text; independently authored examples and materials",
+  "reference": "https://kicd.ac.ke/cbc-materials/",
+  "counts": {
+    "new_lessons": 37,
+    "worked_answers": 111,
+    "reading_checks": 20,
+    "new_readings": 20,
+    "new_dialogues": 10,
+    "dev_documents": 5,
+    "public_dev_questions": 10,
+    "train_documents": 67,
+    "covered_existing_objectives": 15,
+    "covered_new_objectives": 37,
+    "total_coverage": 52,
+    "train_words": 9420,
+    "dev_words": 298
+  },
+  "training_canonical": "train/lm_documents.jsonl",
+  "development_canonical": "dev/lm_documents.jsonl",
+  "artifacts_do_not_double_count": [
+    "train/structured_lessons.jsonl",
+    "train/worked_answers_index.jsonl",
+    "train/reading_checks_index.jsonl"
+  ],
+  "prior_batch_refs": [
+    "PR #153 (pilot)",
+    "PR #157 (Batch 01)"
+  ],
+  "status": "author_reviewed_small_dataset_candidate_not_sealed_not_full_pretraining",
+  "no_sealed_graduation_exam_in_public": true
+}

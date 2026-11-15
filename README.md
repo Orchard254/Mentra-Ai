@@ -259,6 +259,42 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Strategy learning: discover the rule
+
+Native V2 can now teach **two separate targets** within one lesson:
+(1) a subject-matter solution and (2) a reusable problem-solving strategy.
+The lesson's optional `strategy_learning` manifest contract declares its
+strategy ID, both required targets, and separate nonzero transfer/exam gates.
+Each `strategy` exercise annotation supplies the five teacher-authored phases
+`notice → compare → hypothesize → verify → apply` and a suggested review phase.
+
+First independent attempts receive no teacher explanation. Guided attempts
+reveal discovery hints progressively; the original answer remains a separate,
+masked supervision target. Each optimizer update on a strategy lesson trains
+both target types, with token exposure counters and blind per-target scores.
+Feedback's `review_phase` is explicitly **teacher annotation, not inferred
+neural reasoning**. A correct number answer cannot conceal failed strategy
+transfer. Existing lessons without strategy metadata retain their old behavior.
+
+Preview the original engineering fixture without training:
+
+```powershell
+python scripts/demo_strategy_learning.py
+```
+
+Run **real candidate neural updates** with an entirely fresh output directory:
+
+```powershell
+python scripts/demo_strategy_learning.py --native --out runs/strategy-pilot-1 --device cpu
+```
+
+It prints solution/strategy transfer metrics and writes checkpoint/response
+evidence. The 40 synthetic records are engineering-only examples, **not**
+KICD-approved lessons or sealed examinations. A demo that executes correctly
+does **not** establish strategy learning; meaningful claims require independent
+curriculum data, contrastive explanations and unfamiliar transfer tasks.
+
+
 ### Main educational curriculum — KICD-aligned original lessons
 
 The **primary educational dataset** is now `data/curricula/kicd_aligned_v1/manifest.json`, recorded in `data/curricula/active_curriculum.json`. It contains 36 original, selected-skill lesson cards for PP1–Grade 3, with 432 train exercises, 180 public development questions and progressive feedback. These lessons use everyday Kenyan life (greetings, reading, counting, shopping with KSh, Kiswahili, plants and the environment).

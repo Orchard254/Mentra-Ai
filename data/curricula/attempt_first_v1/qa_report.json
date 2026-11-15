@@ -1,689 +1,802 @@
 {
-  "schema_version": "mentra.attempt_first.data_quality.v1",
+  "schema_version": "mentra.attempt_first.data_quality.v2",
+  "release_version": "0.2.0",
   "branch": "experiment/attempt-first-learning",
-  "release_version": "0.1.0",
   "source_records_unchanged": true,
+  "status": "STRUCTURALLY_VALID_EXPANDED_DRAFT_NOT_CERTIFIED",
   "counts": {
-    "lesson_cards": 53,
+    "competencies": 53,
+    "training_exercises": 1410,
+    "original_training_exercises": 310,
+    "expanded_training_exercises": 1100,
+    "public_development_total": 491,
+    "unanswered_public_development": 106,
+    "public_development_with_visible_teacher_gold": 385,
     "worked_examples": 106,
+    "text_illustrations": 53,
     "scaffold_levels": 265,
-    "guided_train": 204,
-    "attempt_first_train": 106,
-    "all_train": 310,
-    "public_development_unanswered": 106,
-    "contrastive_pairs": 49,
-    "english_original_source_documents": 328,
-    "original_english_training_documents": 269,
-    "original_english_development_documents": 59,
-    "text_illustrations": 53
+    "contrastive_pairs": 49
   },
   "checks": {
-    "unique_ids": true,
-    "unique_training_and_development_ids": true,
-    "all_exercise_lesson_ids_resolve": true,
+    "all_53_lesson_cards_present": true,
+    "unique_identifiers": true,
+    "unique_training_prompts": true,
+    "unique_development_prompts": true,
+    "no_exact_train_dev_prompt_overlap": true,
+    "all_lesson_references_exist": true,
     "all_prerequisites_resolve": true,
     "all_lessons_have_two_worked_examples": true,
     "all_lessons_have_five_scaffold_levels": true,
-    "worked_examples_have_three_teacher_steps": true,
-    "initial_student_payload_contains_prompt_only": true,
-    "all_training_answers_teacher_only": true,
-    "all_public_dev_unanswered": true,
-    "all_contrast_pairs_have_two_records": true,
-    "no_duplicate_train_prompt": true,
-    "no_case_sensitive_exact_train_dev_prompt_overlap": true,
-    "all_training_approvals_unchanged_false": true,
-    "all_lesson_banks_have_minimum_material": true,
-    "all_p3_tasks_require_review": true,
-    "all_lessons_have_hidden_until_teaching_text_diagrams": true
+    "all_lessons_have_text_diagrams": true,
+    "all_worked_examples_have_three_steps": true,
+    "every_skill_has_minimum_pilot_material": true,
+    "all_train_answers_teacher_only": true,
+    "all_first_attempt_payloads_prompt_only": true,
+    "all_49_original_contrast_pairs_intact": true,
+    "all_public_development_marked_unsealed": true,
+    "original_unanswered_development_has_no_gold": true,
+    "all_new_P3_tasks_are_rubric_reviewed": true,
+    "training_approval_not_silently_enabled": true
   },
-  "per_lesson": {
+  "check_count": 19,
+  "by_stage": {
+    "F1": {
+      "competencies": 4,
+      "train": 120,
+      "public_development": 40
+    },
+    "F2": {
+      "competencies": 4,
+      "train": 116,
+      "public_development": 40
+    },
+    "F3": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "F4": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "K0": {
+      "competencies": 5,
+      "train": 134,
+      "public_development": 49
+    },
+    "K1": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "K2": {
+      "competencies": 6,
+      "train": 198,
+      "public_development": 60
+    },
+    "P1": {
+      "competencies": 7,
+      "train": 148,
+      "public_development": 56
+    },
+    "P2": {
+      "competencies": 6,
+      "train": 124,
+      "public_development": 48
+    },
+    "P3": {
+      "competencies": 6,
+      "train": 120,
+      "public_development": 48
+    }
+  },
+  "by_lesson": {
     "F1-01": {
       "stage": "F1",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F1-02": {
       "stage": "F1",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F1-03": {
       "stage": "F1",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F1-04": {
       "stage": "F1",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F2-01": {
       "stage": "F2",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 26,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F2-02": {
       "stage": "F2",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F2-03": {
       "stage": "F2",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F2-04": {
       "stage": "F2",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F3-01": {
       "stage": "F3",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F3-02": {
       "stage": "F3",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F3-03": {
       "stage": "F3",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F3-04": {
       "stage": "F3",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F3-05": {
       "stage": "F3",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F4-01": {
       "stage": "F4",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F4-02": {
       "stage": "F4",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F4-03": {
       "stage": "F4",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F4-04": {
       "stage": "F4",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "F4-05": {
       "stage": "F4",
-      "grade_targets": [],
+      "school_grade_targets": [],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K0-01": {
       "stage": "K0",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP1",
         "PP2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 27,
+      "public_development": 9,
+      "public_diagnostic_with_gold": 7
     },
     "K0-02": {
       "stage": "K0",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP1",
         "PP2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 26,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K0-03": {
       "stage": "K0",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP1",
         "PP2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 26,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K0-04": {
       "stage": "K0",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP1",
         "PP2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 25,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K0-05": {
       "stage": "K0",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP1",
         "PP2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K1-01": {
       "stage": "K1",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP2",
         "G1"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K1-02": {
       "stage": "K1",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP2",
         "G1"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K1-03": {
       "stage": "K1",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP2",
         "G1"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K1-04": {
       "stage": "K1",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP2",
         "G1"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K1-05": {
       "stage": "K1",
-      "grade_targets": [
+      "school_grade_targets": [
         "PP2",
         "G1"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 4,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 2
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 30,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-01": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 8,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 6
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 34,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-02": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 32,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-03": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 32,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-04": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 32,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-05": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 32,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "K2-06": {
       "stage": "K2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 10,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 8
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 36,
+      "public_development": 10,
+      "public_diagnostic_with_gold": 8
     },
     "P1-01": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 24,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-02": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-03": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-04": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 24,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-05": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-06": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P1-07": {
       "stage": "P1",
-      "grade_targets": [
+      "school_grade_targets": [
         "G1",
         "G2"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-01": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-02": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-03": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-04": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-05": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P2-06": {
       "stage": "P2",
-      "grade_targets": [
+      "school_grade_targets": [
         "G2",
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 6,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 4
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 24,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-01": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-02": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-03": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-04": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-05": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     },
     "P3-06": {
       "stage": "P3",
-      "grade_targets": [
+      "school_grade_targets": [
         "G3"
       ],
       "worked_examples": 2,
-      "teaching_levels": 5,
-      "guided_train": 2,
-      "attempt_first_train": 2,
-      "public_development": 2,
-      "contrastive_records": 0
+      "hint_levels": 5,
+      "text_illustrations": 1,
+      "train": 20,
+      "public_development": 8,
+      "public_diagnostic_with_gold": 6
     }
   },
-  "additional_verification": {
-    "task_specific_rule_checks_on_F2_to_F4_and_K0_to_K1_training_records": 144,
-    "incorrect_labels_found": 0,
-    "not_syntactically_verified_training_records": 166,
-    "limitation": "Task-verifier check covered matching patterns in symbolic and letter tasks only; remaining semantic and open-ended answers were NOT algorithmically certified. All 53 competencies need teacher/editorial approval.",
-    "text_illustrations_are_not_real_image_inputs": true
+  "label_quality": {
+    "independently_rule_checked_new_pilot_items": 1353,
+    "rule_checked_new_pilot_mismatches": 0,
+    "open_ended_P3_items_not_auto_certified": 132,
+    "original_symbolic_training_items_rule_checked_prior_release": 144,
+    "original_symbolic_rule_mismatches": 0,
+    "note": "Rule consistency checked via a second parser, not human/independent education certification. 132 P3 writing samples require rubric grading; other original language items and cross-item semantics require editorial review."
+  },
+  "exclusions": {
+    "deduplicated_augmented_training_items": 20,
+    "deduplicated_augmented_public_development_items": 1,
+    "notes": "Original source files were prioritized; duplicate new pilot prompts were removed. IDs may have gaps because deleted items were not renumbered."
   },
   "blockers": {
-    "substantive_training_approved": false,
-    "lesson_level_teacher_review_pending": true,
-    "semantic_and_family_leakage_review_pending": true,
-    "independent_unseen_transfer_answers_prepared": false,
-    "sealed_exam_outside_repo_prepared": false,
-    "sufficient_diverse_examples_per_skill": false,
-    "model_trained_on_pack": false,
-    "compatibility_loader_implemented_by_coding_agent": false
+    "official_curriculum_training_approved": false,
+    "human_educator_grade_review_pending": true,
+    "semantic_near_duplicate_and_family_generalization_review_pending": true,
+    "sealed_independent_exams_prepared": false,
+    "official_independent_transfer_exam_prepared": false,
+    "model_training_executed": false,
+    "architecture_loader_verified": false
   },
-  "status": "STRUCTURALLY_VALID_DRAFT_NOT_OFFICIALLY_APPROVED",
-  "note": "These are structural integrity checks on GitHub JSONL plus 144 scoped rule-verifier checks. This is not a PyTorch test or proof of neural learning. 53 text illustrations added after original structural check; each is explicitly teaching-only after first attempt."
+  "provenance": {
+    "sources": [
+      {
+        "file": "lessons.jsonl",
+        "git_blob_sha": "d560b8061e5e13fa7ecd0344c04315ee12e07137",
+        "rows": 53
+      },
+      {
+        "file": "train_guided.jsonl",
+        "git_blob_sha": "c57b747b13d9c26baaa1d1320b06085a47eaf170",
+        "rows": 204
+      },
+      {
+        "file": "train_independent.jsonl",
+        "git_blob_sha": "f541bf475045a3bfdef509fbe09883e6e5dc4f44",
+        "rows": 106
+      },
+      {
+        "file": "public_development_unanswered.jsonl",
+        "git_blob_sha": "70b55f99f4dbadf3f5027113d25555d39e78204e",
+        "rows": 106
+      },
+      {
+        "file": "expansion_foundations_train.jsonl",
+        "git_blob_sha": "5a0f8f891f0e0bb209f751fcce051d9e1065d4fa",
+        "rows": 428
+      },
+      {
+        "file": "expansion_foundations_public_diagnostic.jsonl",
+        "git_blob_sha": "30f0ea1485c3ecc40df9248cfc73244e3c9520d9",
+        "rows": 144
+      },
+      {
+        "file": "expansion_literacy_semantics_train.jsonl",
+        "git_blob_sha": "16051244c545a6100ae1f51a182c68cdf4182f68",
+        "rows": 368
+      },
+      {
+        "file": "expansion_literacy_semantics_public_diagnostic.jsonl",
+        "git_blob_sha": "1f4d061af391346696a15b6be2795700229336d7",
+        "rows": 127
+      },
+      {
+        "file": "expansion_language_train.jsonl",
+        "git_blob_sha": "f248913e43083f48f6254ab387cac1a90aa252ae",
+        "rows": 304
+      },
+      {
+        "file": "expansion_language_public_diagnostic.jsonl",
+        "git_blob_sha": "c290b46a469820a83ae1fccf8bdaf6688c4e52cf",
+        "rows": 114
+      }
+    ]
+  },
+  "notes": "All 19 QA checks passed on exact prompt and ID comparisons; this does not certify semantic independence, hidden evaluation, neural skill mastery, or official curriculum attainment."
 }

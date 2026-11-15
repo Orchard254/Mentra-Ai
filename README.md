@@ -259,6 +259,15 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Main educational curriculum — KICD-aligned original lessons
+
+The **primary educational dataset** is now `data/curricula/kicd_aligned_v1/manifest.json`, recorded in `data/curricula/active_curriculum.json`. It contains 36 original, selected-skill lesson cards for PP1–Grade 3, with 432 train exercises, 180 public development questions and progressive feedback. These lessons use everyday Kenyan life (greetings, reading, counting, shopping with KSh, Kiswahili, plants and the environment).
+
+KICD's official designs guide the learning area, grade and strand alignment; the question wording is original and **not copied from KICD**. This is not a complete PP1–Grade 3 syllabus and is not KICD-approved. Original drafts still require teacher review; public diagnostic keys do not count as protected independent examinations. Written prompts do not assess oral or practical competencies.
+
+The previous `data/curricula/attempt_first_v1/` F1 symbolic examples and F1 GitHub workflows are retained **for neural engineering research only**, not as the school curriculum. Do not infer educational progress from those F1 training results.
+
+
 ### Attempt-first F1-01 native learning pilot (engineering-only)
 
 The Academy lesson-card pack in \`data/curricula/attempt_first_v1/\` is a

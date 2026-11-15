@@ -1,0 +1,17 @@
+{
+  "schema_version": "mentra.active_educational_curriculum.v1",
+  "educational_default": "kicd_aligned_v1/manifest.json",
+  "engineering_diagnostics": "attempt_first_v1/manifest.json",
+  "school_levels": [
+    "PP1",
+    "PP2",
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "status": "draft_selected_skills",
+  "training_approved": false,
+  "official_graduation_allowed": false,
+  "source": "Original Mentra lessons mapped to KICD 2024 learning area themes; no KICD endorsement",
+  "note": "Legacy synthetic pattern exercises are engineering fixtures, not the primary school teaching curriculum."
+}

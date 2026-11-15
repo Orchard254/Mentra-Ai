@@ -43,3 +43,13 @@
 ## Review cadence
 
 One small PR per issue or bounded issue subsection. Update linked issue after a verified merge. Keep progress tied to **working student capability**, not numbers of commits or papers. If GitHub-hosted CI is unavailable, report that separately and run all required local checks. Preserve archived evidence at fixed SHA `606169f40461ac0fc3e27b7f38beade5edcd1df1`.
+
+## V2 implementation queue — issue #143
+
+Issue [#143](https://github.com/Orchard254/Mentra-Ai/issues/143) selects a new native
+language-model lineage; [ADR 0007](../../docs/architecture/adr/0007-native-language-student.md) records its fixed
+architecture, compatibility boundary and proposed separate V2 curriculum amendment.
+Issue #144 PR A must be reviewed before tokenizer/model implementation (B1/B2).
+Then implement #145 → #146 → #147 → #148 with local tests and separate reviewed PRs.
+This queue does not promote V1 F2, transfer V1 F1 mastery to V2, pass G00 or create
+a canonical V2 checkpoint. Existing evidence and accepted V1 records remain pinned.

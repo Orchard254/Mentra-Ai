@@ -31,3 +31,13 @@ ADR 0005 adds bounded foundation lesson continuation inside the existing data,
 training and evaluation domains. Parent weights, optimizer resets, replay and
 retention are explicit. General K0→K1 continuation and official independent
 promotion remain incomplete; the earlier gap descriptions refer to those APIs.
+
+## V2 implementation contract
+
+Issue [#143](https://github.com/Orchard254/Mentra-Ai/issues/143) selects a new native
+language-model lineage; [ADR 0007](adr/0007-native-language-student.md) records its fixed
+architecture, compatibility boundary and proposed separate V2 curriculum amendment.
+Issue #144 PR A must be reviewed before tokenizer/model implementation (B1/B2).
+Then implement #145 → #146 → #147 → #148 with local tests and separate reviewed PRs.
+This queue does not promote V1 F2, transfer V1 F1 mastery to V2, pass G00 or create
+a canonical V2 checkpoint. Existing evidence and accepted V1 records remain pinned.

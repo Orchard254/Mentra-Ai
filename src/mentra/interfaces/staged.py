@@ -18,7 +18,12 @@ def add_commands(commands):
     run.add_argument('--tokenizer',type=Path)
     run.add_argument('--stop-after-stage')
     run.add_argument('--stop-after-steps',type=int)
-    run.add_argument('--seed',type=int)
+    seeds=run.add_mutually_exclusive_group()
+    seeds.add_argument('--seed',type=int)
+    seeds.add_argument('--seeds',type=int,nargs='+')
+    run.add_argument('--mode',choices=['staged','shuffled','scratch-per-stage'],default='staged')
+    compare=commands.add_parser('compare',help='compare final held-out losses and raw samples across runs')
+    compare.add_argument('runs',type=Path,nargs='+')
     run.add_argument('--device',choices=['auto','cpu','cuda'])
     check=commands.add_parser('check-data',help='audit simple text datasets and document-heldout splits')
     check.add_argument('--curriculum',type=Path,required=True)
@@ -55,7 +60,17 @@ def fit_tokenizer(args):
 
 def run(args):
     from ..training.staged import run_curriculum
-    p=run_curriculum(args.curriculum,args.out,resume=args.resume,from_checkpoint=args.from_checkpoint,
-        stop_after_stage=args.stop_after_stage,stop_after_steps=args.stop_after_steps,seed=args.seed,
-        device=args.device,tokenizer_path=args.tokenizer)
-    if p['status']=='failed':raise SystemExit(2)
+    failed=False
+    if args.seeds and len(set(args.seeds))!=len(args.seeds):raise ValueError('seeds must be unique')
+    for seed in args.seeds or [args.seed]:
+        out=args.out/f'seed-{seed}' if args.seeds else args.out
+        p=run_curriculum(args.curriculum,out,resume=args.resume,from_checkpoint=args.from_checkpoint,
+            stop_after_stage=args.stop_after_stage,stop_after_steps=args.stop_after_steps,seed=seed,
+            device=args.device,tokenizer_path=args.tokenizer,mode=args.mode)
+        failed|=p['status']=='failed'
+    if failed:raise SystemExit(2)
+
+
+def compare(args):
+    from ..evaluation.staged import compare_runs
+    compare_runs(args.runs)

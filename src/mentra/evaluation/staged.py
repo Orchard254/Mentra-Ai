@@ -106,3 +106,36 @@ def write_reports(folder, progress, session):
 
 
 def probes_hash(probes):return digest(probes)
+
+
+def compare_runs(paths):
+    """Keep every seed visible; warn about unmatched budgets, parents or incomplete runs."""
+    runs=[]
+    for path in paths:
+        path=Path(path)
+        files=[path/'summary.json'] if (path/'summary.json').exists() else sorted(path.glob('seed-*/summary.json'))
+        if not files:raise ValueError(f'no run summaries in {path}')
+        runs.extend((str(f.parent),json.loads(f.read_text())) for f in files)
+    labels=[f"{path} ({r['identity']['mode']},seed={r['identity']['seed']})" for path,r in runs]
+    print('stage | '+' | '.join(labels))
+    names=list(dict.fromkeys(n for _,r in runs for n in r['final_heldout']))
+    for name in names:
+        print(name+' | '+' | '.join(f"{r['final_heldout'][name]['loss']:.6f}" if name in r['final_heldout'] else 'not evaluated' for _,r in runs))
+    print('labels | '+' | '.join(str(r['labels']) for _,r in runs))
+    print('input tokens | '+' | '.join(str(r['input_tokens']) for _,r in runs))
+    print('seconds | '+' | '.join(f"{r['elapsed_seconds']:.3f}" for _,r in runs))
+    for key in ('curriculum_sha256','data_sha256','tokenizer_sha256','engine_sha256'):
+        if len({r['identity'][key] for _,r in runs})>1:print('WARNING: unmatched '+key)
+    parents={r['initial_weights_sha256'] for _,r in runs if r['identity']['seed']==runs[0][1]['identity']['seed']}
+    if len(parents)>1:print('WARNING: same-seed initial weights differ')
+    if len({r['labels'] for _,r in runs})>1 or any(r['status']!='complete' for _,r in runs):
+        print('WARNING: incomplete or unequal label budgets; these are not matched-budget completed runs')
+    print('Budget matches supervised labels; replay can change computed contexts and wall time. Gates stop every mode on failure.')
+    print('prompt | '+' | '.join(labels))
+    samples=[]
+    for _,r in runs:
+        last=r['results'][-1].get('observations',{}).get('samples',[]) if r['results'] else []
+        samples.append({row['prompt']:row['continuation'] for row in last})
+    for prompt in dict.fromkeys(p for rows in samples for p in rows):
+        print(json.dumps(prompt)+' | '+' | '.join(json.dumps(rows.get(prompt),ensure_ascii=True) for rows in samples))
+    return runs

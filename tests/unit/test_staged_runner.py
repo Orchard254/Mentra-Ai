@@ -94,3 +94,28 @@ def test_reports_raw_outputs_probes_and_resume_metrics(tmp_path):
     assert '## Retention' in (out/'report.md').read_text()
     (probes/'letters.jsonl').write_text(json.dumps({'prompt':'Changed','expected':'a'}))
     with pytest.raises(ValueError,match='resume configuration'):run_curriculum(config,out,resume=True)
+
+
+def test_baselines_match_budgets_and_scratch_initialization(tmp_path,capsys):
+    from mentra.evaluation.staged import compare_runs
+    config=make_curriculum(tmp_path);runs={}
+    for mode in ('staged','shuffled','scratch-per-stage'):
+        runs[mode]=run_curriculum(config,tmp_path/mode,mode=mode)
+    for p in runs.values():assert sum(r['labels'] for r in p['curves'])==768
+    hashes={load(tmp_path/mode/'initial.pt')['weights_sha256'] for mode in runs}
+    assert len(hashes)==1
+    a=load(tmp_path/'scratch-per-stage'/'stage-letters.pt');b=load(tmp_path/'scratch-per-stage'/'stage-words.pt')
+    assert a['initial_weights_sha256']==b['initial_weights_sha256']
+    assert b['parent'] is None and b['optimizer_steps']==4
+    assert sum(r['replay_labels'] for r in runs['shuffled']['curves'])==0
+    compare_runs([tmp_path/mode for mode in runs]);output=capsys.readouterr().out
+    assert 'labels | 768 | 768 | 768' in output and 'prompt |' in output
+    assert 'WARNING: incomplete' not in output
+
+
+def test_shuffled_exact_resume(tmp_path):
+    config=make_curriculum(tmp_path)
+    run_curriculum(config,tmp_path/'full',mode='shuffled')
+    run_curriculum(config,tmp_path/'part',mode='shuffled',stop_after_steps=5)
+    run_curriculum(config,tmp_path/'part',mode='shuffled',resume=True)
+    assert load(tmp_path/'full'/'stage-sentences.pt')['weights_sha256']==load(tmp_path/'part'/'stage-sentences.pt')['weights_sha256']

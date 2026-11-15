@@ -70,7 +70,8 @@ def run_curriculum(curriculum, out, *, resume=False, from_checkpoint=None, stop_
     names=[s.name for s in c.stages]
     if stop_after_stage is not None and stop_after_stage not in names:raise ValueError('unknown stop-after-stage')
     if stop_after_steps is not None and stop_after_steps<1:raise ValueError('stop-after-steps must be positive')
-    if mode!='staged':raise ValueError('only staged mode is implemented')
+    if mode not in {'staged','shuffled','scratch-per-stage'}:raise ValueError('unknown training mode')
+    if mode=='scratch-per-stage' and from_checkpoint:raise ValueError('scratch-per-stage starts fresh; from-checkpoint would change this baseline')
     if resume and from_checkpoint:raise ValueError('resume and from-checkpoint are mutually exclusive')
     data=StageDataset.load(c);data.validate()
     with run_lock(out):
@@ -119,23 +120,29 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
     atomic_json({'frozen':True,'tokenizer_sha256':tokenizer.sha256,'actual_vocab_size':tokenizer.vocab_size,
                  'data_sha256':data.sha256},out/'tokenizer-manifest.json')
     atomic_json(c.raw,out/'curriculum.json')
+    all_train=Packed([d for stage_data in data.stages.values() for d in stage_data.train],tokenizer,options.sequence_length)
     started=time.monotonic();updates=0
     while p['index']<len(c.stages):
         i=p['index'];stage=c.stages[i];current=Packed(data.stages[stage.name].train,tokenizer,options.sequence_length)
         labels,steps=budget(stage,current,options)
         options=c.options(stage,steps,seed=seed,device=device);session.options=options
         if p['status']!='training':
+            if mode=='scratch-per-stage':
+                old_steps,old_tokens=session.global_step,session.tokens
+                session=Session(options,tokenizer)
+                session.global_step,session.tokens=old_steps,old_tokens
             p.update(stage=stage.name,stage_step=0,stage_steps=steps,stage_labels=0,status='training',
                      stage_parent=p['last_good'],before=evaluate(session,data,tokenizer,names[:i+1]),
                      stage_replay_labels=0)
             if stage.optimizer_reset:session.reset_optimizer(options.learning_rate*stage.learning_rate_scale)
-            parent=p['stage_parent']
+            parent=None if mode=='scratch-per-stage' else p['stage_parent']
             target,_pointer=snapshot(session,out,p,step=0,parent=parent)
         replay=Packed([d for n in stage.replay_from for d in data.stages[n].train],tokenizer,options.sequence_length) if stage.replay_from else None
         capacity=options.batch_size*options.gradient_accumulation*options.sequence_length
         while p['stage_step']<steps:
             count=min(capacity,labels-p['stage_labels'])
-            examples,old=batches(current,replay,options,session.rng,p['stage_labels'],count,stage.replay_fraction)
+            examples,old=batches(all_train if mode=='shuffled' else current,replay,options,session.rng,
+                                 p['stage_labels'],count,0. if mode=='shuffled' else stage.replay_fraction)
             rate=learning_rate(p['stage_step']+1,options)*stage.learning_rate_scale
             for group in session.optimizer.param_groups:group['lr']=rate
             stats=session.update(examples);updates+=1

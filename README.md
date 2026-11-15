@@ -208,3 +208,21 @@ Optional `probes/<stage>.jsonl` files contain `{"prompt":"...","expected":"..."}
 these are evaluated only, with exact text matching including whitespace. Override
 paths with a `probes` mapping in the curriculum. Probe hashes are frozen for recovery.
 Neither low loss nor passing these configurable checks certifies general understanding.
+
+Baselines share the seed, frozen tokenizer, stage learning-rate schedule and total
+supervised-label budget. `shuffled` samples all stages' TRAIN tokens from the start
+and has no extra replay; `scratch-per-stage` resets weights and optimizer to the
+same seeded initialization at every stage, then uses that stage's replay settings.
+All modes stop on a failed check. Compare warns when stops or differing configs make
+budgets unequal. Matching labels does not match FLOPs: replay can require additional
+forward passes, so input-token counts and wall times are shown too.
+
+```bash
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/shuffled --mode shuffled
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/scratch --mode scratch-per-stage
+mentra v2 compare runs/my-run runs/shuffled runs/scratch
+# Multiple model seeds; the document split seed stays fixed in curriculum.json.
+# Custom seeds require explicit experiment: true in that configuration.
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/seeds --seeds 42 43 44
+mentra v2 compare runs/seeds runs/shuffled
+```

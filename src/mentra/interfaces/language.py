@@ -50,6 +50,22 @@ def add_commands(sub) -> None:
     lesson.add_argument('--steps', type=int, default=40)
     lesson.add_argument('--length', type=int, default=128)
     lesson.add_argument('--max-runtime', type=float, default=600.)
+    evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
+    evaluate.add_argument('--checkpoint', type=Path, required=True)
+    evaluate.add_argument('--corpus', type=Path, required=True)
+    evaluate.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    evaluate.add_argument('--prompt', action='append', required=True)
+    evaluate.add_argument('--max-new-tokens', type=int, default=40)
+    evaluate.add_argument('--seed', type=int, default=42)
+    evaluate.add_argument('--sample', action='store_true')
+    evaluate.add_argument('--parent-checkpoint', type=Path)
+    evaluate.add_argument('--output', type=Path)
+    review = commands.add_parser('review-candidate', help='review a completed recovered lesson')
+    for flag in ('corpus', 'tokenizer', 'checkpoint', 'ledger'):
+        review.add_argument('--' + flag, type=Path, required=True)
+    restore = commands.add_parser('restore-ledger', help='verify copied weights and relocate development ledger')
+    for flag in ('record', 'checkpoint', 'ledger'):
+        restore.add_argument('--' + flag, type=Path, required=True)
     gen = commands.add_parser('generate', help='independent unedited native model sampling')
     gen.add_argument('--checkpoint', type=Path, required=True)
     gen.add_argument('--prompt', required=True)
@@ -63,6 +79,22 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'restore-ledger':
+        from ..curriculum.planner import restore_ledger
+        return restore_ledger(args.record, args.checkpoint, args.ledger)
+    if args.operation == 'review-candidate':
+        from ..training.continuation import review_candidate
+        return review_candidate(load_documents(args.corpus), ByteBPE.load(args.tokenizer),
+                                args.checkpoint, args.ledger)
+    if args.operation == 'evaluate':
+        from ..artifacts.language import atomic_json
+        from ..evaluation.language import assess
+        result = assess(args.checkpoint, load_documents(args.corpus), stage=args.stage, prompts=args.prompt,
+                        max_new_tokens=args.max_new_tokens, seed=args.seed, greedy=not args.sample,
+                        parent_checkpoint=args.parent_checkpoint)
+        if args.output:
+            atomic_json(result, args.output)
+        return result
     if args.operation == 'accept-root':
         from ..curriculum.planner import register_root
         return register_root(args.checkpoint, args.ledger)

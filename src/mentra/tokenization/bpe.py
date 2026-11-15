@@ -63,6 +63,12 @@ class ByteBPE:
             values.append(values[left] + values[right])
         return tuple(values)
 
+    def statistics(self) -> dict:
+        lengths = [len(value) for value in self.vocabulary[4:]]
+        return {"vocab_size": self.vocab_size, "max_token_bytes": max(lengths),
+                "tokens_over_64_bytes": sum(n > 64 for n in lengths),
+                "scope": "tokenizer compression only; long stored chunks are not learned language"}
+
     def payload(self) -> dict:
         return {"schema": "mentra-byte-bpe-v2", "specials": SPECIALS,
                 "vocab_hex": [value.hex() for value in self.vocabulary],

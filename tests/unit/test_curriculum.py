@@ -32,3 +32,19 @@ def test_retention_and_no_update_rejection(trained_language):
     state = deepcopy(state)
     state['weights_sha256'] = state['initial_weights_sha256']
     assert 'no_native_update' in verdict(state, {}, {}, RetentionPolicy())[1]
+
+
+def test_verified_checkpoint_copy_can_restore_ledger(trained_language, tmp_path):
+    import shutil
+    from pathlib import Path
+
+    from mentra.curriculum.planner import restore_ledger
+    _, _, report = trained_language
+    original = tmp_path / 'original-ledger'
+    record = register_root(report['checkpoint'], original)
+    copied = tmp_path / 'copy.pt'
+    shutil.copyfile(report['checkpoint'], copied)
+    restored = restore_ledger(original / 'accepted.json', copied, tmp_path / 'restored-ledger')
+    assert restored['checkpoint_sha256'] == record['checkpoint_sha256']
+    assert restored['relocated_from'] == record['digest']
+    assert Path(accepted(tmp_path / 'restored-ledger')['checkpoint']) == copied

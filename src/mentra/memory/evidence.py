@@ -57,7 +57,12 @@ def parse_assertion(sentence: str) -> Proposition | None:
 
     Syntax matching is *not* truth verification. Unrecognized forms abstain.
     """
-    s = sentence.strip().rstrip(".?! ").casefold()
+    raw = sentence.strip()
+    # Questions and exclamations are observations, not direct assertions.
+    # Removing ? or ! before matching formerly made questions appear factual.
+    if any(mark in raw for mark in ("?", "!", "؟", "！")):
+        return None
+    s = raw.rstrip(". ").casefold()
     if RISKY.search(s) or "\n" in s or "," in s or ";" in s or ":" in s:
         return None
     negated_wrapper = False

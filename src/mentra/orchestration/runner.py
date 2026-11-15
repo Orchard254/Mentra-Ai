@@ -3,11 +3,12 @@ from __future__ import annotations
 
 import json
 import time
+import uuid
 from dataclasses import asdict
 from pathlib import Path
 
 from ..artifacts.checkpoints import file_sha256
-from ..artifacts.language import atomic_json, load, resolve_latest, save, tokenizer_from_state
+from ..artifacts.language import atomic_json, load, save, tokenizer_from_state
 from ..artifacts.runs import atomic_text, run_lock
 from ..curriculum.coaching import coach
 from ..curriculum.progression import (accepted_lessons, checkpoint_ref, decide, initialize,
@@ -17,8 +18,9 @@ from ..evaluation.exercises import assess
 from ..evaluation.graduation import graduation
 from ..inference.student import Student
 from ..memory.continual import replay_exercises, retention
+from ..modeling.language import LanguageConfig
 from ..tokenization.bpe import ByteBPE, digest
-from ..training.exercises import engine_identity, train_exercises
+from ..training.exercises import checkpoint_for, engine_identity, train_exercises
 from ..training.language import LanguageOptions
 
 
@@ -55,9 +57,13 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
     started = time.perf_counter()
     if method not in {"attempt-first", "teach-first"}:
         raise ValueError("invalid learning method")
+    if experiment and not lesson.manifest["engineering_only"]:
+        raise ValueError("--experiment requires engineering_only lessons; experimental roots cannot grant official graduation")
     registration = out / "contract.json"
     baseline_paths = tuple(str(Path(p).resolve()) for p in prior_manifests)
     baselines = tuple(Lesson.load(p) for p in baseline_paths)
+    if any(b.manifest["engineering_only"] != lesson.manifest["engineering_only"] for b in baselines):
+        raise ValueError("engineering-only baseline data cannot substitute for official prior-skill evidence")
     request = {"lesson_sha256": lesson.sha256, "seed": seed, "device": device,
                "method": method, "experiment": experiment, "engine": engine_identity(),
                "baselines": [b.sha256 for b in baselines]}
@@ -84,8 +90,8 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
         if record["safe_checkpoint"] != parent:
             raise ValueError("safe parent changed since interrupted lesson")
         options = LanguageOptions(**contract["options"])
-        latest = out / "training" / "latest.json"
-        recovery = load(resolve_latest(out / "training")) if latest.exists() else None
+        latest = out / "training" / "progress.json"
+        recovery = load(checkpoint_for(out / "training")) if latest.exists() else None
         origin = recovery or load(parent["path"], expected_sha256=parent["sha256"])
         tokenizer = tokenizer_from_state(origin)
         if tokenizer_path and ByteBPE.load(tokenizer_path).sha256 != tokenizer.sha256:
@@ -123,6 +129,10 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
         if tokenizer_path and ByteBPE.load(tokenizer_path).sha256 != tokenizer.sha256:
             raise ValueError("frozen tokenizer mismatch")
         options = options_for(lesson, model, seed=seed, device=device)
+        if not ledger.exists() and not lesson.manifest["engineering_only"]:
+            canonical = asdict(LanguageConfig())
+            if any(model.get(key) != value for key, value in canonical.items() if key != "profile"):
+                raise ValueError("official curriculum requires the preserved native target architecture and frozen 4096 tokenizer")
         if (origin and origin["global_step"] and not ledger.exists() and not baselines and
             not lesson.manifest["engineering_only"]):
             raise ValueError("trained imported parent requires --prior-manifest data for rehearsal and retention")
@@ -132,7 +142,8 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
         student = Student(options, tokenizer, origin=origin,
                           optimizer_policy=lesson.manifest["training"]["optimizer_policy"])
         if origin is None:
-            root = save(student.session.snapshot(step=0, history=[], sources={"root": lesson.sha256}), out / "root")
+            root = save(student.session.snapshot(step=0, history=[], sources={"root": lesson.sha256}),
+                        out / "root" / uuid.uuid4().hex)
             parent = checkpoint_ref(root)
         if not ledger.exists():
             record = initialize(ledger, parent, engineering_only=lesson.manifest["engineering_only"],
@@ -175,7 +186,7 @@ def _run(lesson, manifest, out, ledger, *, checkpoint, checkpoint_sha256, tokeni
             method=method), "assessment_seconds": time.perf_counter() - started}
         atomic_json(teaching, teaching_path)
     if recovery and recovery["step"] == lesson.manifest["training"]["steps"]:
-        training = {"checkpoint": str(resolve_latest(out / "training")),
+        training = {"checkpoint": str(checkpoint_for(out / "training")),
                     "costs": recovery["exercise_costs"], "loss_history": recovery["loss_history"], "complete": True}
     else:
         training = train_exercises(student, lesson, out / "training", replay=replay, parent=parent,

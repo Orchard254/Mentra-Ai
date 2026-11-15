@@ -34,5 +34,16 @@ def test_foundation_contrasts_have_no_public_dev_overlap():
     for group in GROUPS:
         for suffix in ("guided_train","independent_train","public_development_no_answers"):
             records+=load(group+"_"+suffix+".jsonl")
-    prompts=[r["prompt"].strip().casefold() for r in records]
+    # Case is the target variable in COPY/REVERSE/letter-identity contrasts.
+    # Do not erase it and call opposite verified TRAIN cases duplicate questions.
+    prompts=[r["prompt"].strip() for r in records]
     assert len(prompts)==len(set(prompts))
+    folded=defaultdict(list)
+    for row in records:
+        folded[row["prompt"].strip().casefold()].append(row)
+    for group in folded.values():
+        if len(group)>1:
+            assert all(r["split"]=="train_guided" for r in group)
+            assert len({r.get("pair_id") for r in group})==1
+            assert group[0].get("pair_id")
+            assert len({r["teacher_answer"] for r in group})==len(group)

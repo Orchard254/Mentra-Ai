@@ -219,6 +219,9 @@ class FailureDiagnosisInstrumentTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('hard_category_scale', script)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
+        # The research script is frozen; bind its historical DATA location to
+        # the same fixtures relocated when the top-level datasets/ was retired.
+        module.DATA = Path(__file__).resolve().parents[2] / 'tests/fixtures/legacy/academy/remediation'
         categories = module.build_set()
         committed = module.committed_prompts()
         for name, rows in categories.items():

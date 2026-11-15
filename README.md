@@ -70,7 +70,8 @@ mentra v2 academy run --manifest data/curricula/my_lesson/manifest.json --checkp
 ```
 
 For a deliberately new isolated experimental lineage, use `--experiment` instead
-of a checkpoint. Subsequent lessons use the **same ledger**, whose hash-verified
+of a checkpoint with an `engineering_only` lesson. Experimental roots cannot grant
+official graduation. Subsequent lessons use the **same ledger**, whose hash-verified
 safe head supplies the weights. Prerequisites require completed evidence from that
 lineage; no V1 or engineering competency transfers to official Academy status.
 New/failed skills cannot skip prerequisites. A candidate advances only after
@@ -80,6 +81,8 @@ When importing a trained parent into a **new** non-engineering ledger, supply
 `--prior-manifest <previous-lesson-manifest>` for its previous skills (repeatable).
 These verified TRAIN/validation baselines provide rehearsal and retention probes,
 but do not invent prerequisite graduation. The ledger preserves their data hashes.
+Private curriculum sources/exams can live in an ignored `private/` subdirectory
+inside their manifest directory; never commit real protected examination material.
 
 Exact exercise recovery uses the **original arguments** plus `--resume`.
 `--stop-after N` can deliberately interrupt a predeclared schedule for verification.

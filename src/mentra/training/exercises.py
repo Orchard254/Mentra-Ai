@@ -4,11 +4,14 @@ from __future__ import annotations
 import hashlib
 import math
 import time
+import uuid
 from pathlib import Path
 
 import torch
 
-from ..artifacts.language import save, weights_digest
+from ..artifacts.checkpoints import file_sha256
+from ..artifacts.language import atomic_json, save, weights_digest
+from ..artifacts.runs import recover
 from ..curriculum.coaching import guidance
 from ..data.lessons import Exercise, Lesson
 from ..inference.student import problem_prompt
@@ -24,6 +27,12 @@ def engine_identity() -> str:
              "artifacts/language.py", "training/language.py", "infrastructure/runtime.py")
     return digest({"torch": str(torch.__version__),
                    "source": {p: hashlib.sha256((root / p).read_bytes()).hexdigest() for p in files}})
+
+
+def checkpoint_for(output: str | Path) -> Path:
+    """Verify the atomic cursor; never guess a partially written/orphan step."""
+    _, pointer = recover(output)
+    return Path(output) / pointer["checkpoint"]
 
 
 def supervised(exercise: Exercise, tokenizer, context: int, *, assistance: str = "",
@@ -141,7 +150,12 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
             "exercise_engine": engine_identity(), "exercise_sources": sources, "exercise_costs": costs,
             "exercise_teaching": teaching, "optimizer_policy": cfg["optimizer_policy"],
             "run_schema": "mentra-exercise-run-v1", "engineering_only": lesson.manifest["engineering_only"]})
-        checkpoint = save(state, output)
+        # Independent directories avoid stale native write locks or orphan step
+        # collisions after process death. Only the atomic cursor publishes a step.
+        output = Path(output)
+        checkpoint = save(state, output / "snapshots" / uuid.uuid4().hex)
+        atomic_json({"checkpoint": str(checkpoint.relative_to(output)), "sha256": file_sha256(checkpoint)},
+                    output / "progress.json")
     totals["seconds"] += time.perf_counter() - started
     return {"checkpoint": str(checkpoint), "costs": totals, "loss_history": history,
             "weights_sha256": weights_digest(student.model), "complete": stop == cfg["steps"]}

@@ -1,8 +1,6 @@
 """Stable exercise interface to the authoritative native V2 neural student."""
 from __future__ import annotations
 
-from dataclasses import replace
-
 from ..inference.language import sample
 from ..training.session import Session
 
@@ -21,9 +19,6 @@ class Student:
             raise ValueError("optimizer_policy must be reset or continue")
         if optimizer_policy == "continue" and origin is None:
             raise ValueError("optimizer continuation requires a checkpoint")
-        if origin and origin["config"]["profile"] != "experiment":
-            # Keep the locked native configuration, not a substitute small student.
-            options = replace(options, model=origin["config"])
         self.session = Session(options, tokenizer, origin=origin, exact=exact,
                                carry=bool(origin) and optimizer_policy == "continue")
 

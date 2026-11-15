@@ -1,15 +1,17 @@
 """Real native CPU gradients, two lessons, rejection and exact recovery."""
 import json
+from pathlib import Path
 
 import pytest
 import torch
 
-from mentra.artifacts.language import load, resolve_latest
+from mentra.artifacts.language import load
 from mentra.curriculum.progression import read_ledger
 from mentra.data.exercise_fixtures import write_fixtures
 from mentra.data.inventory import inventory
 from mentra.orchestration.demonstration import demo, compare
 from mentra.orchestration.runner import run_lesson
+from mentra.training.exercises import checkpoint_for
 
 
 def test_native_two_lesson_demo_and_rollback(tmp_path):
@@ -41,8 +43,8 @@ def test_exact_recovery_matches_uninterrupted_and_is_idempotent(tmp_path):
     resumed = run_lesson(a, tmp_path / "resume", tmp_path / "resume-ledger/ledger.json",
                          experiment=True, resume=True)
     assert resumed["candidate"]["weights_sha256"] == full["candidate"]["weights_sha256"]
-    first_state = load(resolve_latest(tmp_path / "full/training"))
-    second_state = load(resolve_latest(tmp_path / "resume/training"))
+    first_state = load(checkpoint_for(tmp_path / "full/training"))
+    second_state = load(checkpoint_for(tmp_path / "resume/training"))
     assert first_state["tokens"] == second_state["tokens"]
     assert torch.equal(first_state["sampler_rng"], second_state["sampler_rng"])
     again = run_lesson(a, tmp_path / "resume", tmp_path / "resume-ledger/ledger.json",
@@ -92,3 +94,28 @@ def test_crash_after_decision_recovers_without_duplicate_acceptance(tmp_path):
     recovered = run_lesson(a, tmp_path / "run", ledger, experiment=True, resume=True)
     assert recovered == report
     assert len(read_ledger(ledger)["history"]) == 1
+
+
+def test_experimental_root_cannot_grant_official_graduation(tmp_path):
+    a, _, _ = write_fixtures(tmp_path / "fixtures")
+    value = json.loads(a.read_text())
+    value["engineering_only"] = False
+    a.write_text(json.dumps(value))
+    with pytest.raises(ValueError, match="experimental roots cannot grant"):
+        run_lesson(a, tmp_path / "a", tmp_path / "ledger/ledger.json", experiment=True)
+
+
+def test_orphan_checkpoint_and_stale_native_lock_do_not_block_recovery(tmp_path):
+    torch.set_num_threads(1)
+    a, _, _ = write_fixtures(tmp_path / "fixtures")
+    out, ledger = tmp_path / "run", tmp_path / "ledger/ledger.json"
+    run_lesson(a, out, ledger, experiment=True, stop_after=1)
+    # Simulate process death while native save held its per-directory lock,
+    # including an incomplete orphan of the next step. Neither is published.
+    folder = out / "training/snapshots/orphan"
+    folder.mkdir()
+    (folder / ".checkpoint-write-lock").write_text("stale")
+    (folder / "step-00000002.pt").write_bytes(b"incomplete")
+    recovered = run_lesson(a, out, ledger, experiment=True, resume=True)
+    assert recovered["decision"]["status"] == "accepted_engineering"
+    assert Path(recovered["candidate"]["path"]).parent != folder

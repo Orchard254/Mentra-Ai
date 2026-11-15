@@ -51,3 +51,10 @@ def test_related_records_are_grouped_before_reproducible_split():
     assert all(result["partitions"].values())
     with pytest.raises(ValueError, match="five independent"):
         grouped_split([record()], seed=7)
+
+
+def test_symbol_operators_are_not_erased_by_duplicate_detection():
+    a, b = record("a", "train"), record("b", "transfer")
+    a["problem"], a["answer"] = "Copy +", "+"
+    b["problem"], b["answer"] = "Copy -", "-"
+    check_leakage([Exercise.parse(a, "train"), Exercise.parse(b, "transfer")])

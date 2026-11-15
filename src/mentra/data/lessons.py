@@ -201,6 +201,11 @@ def validate_manifest(obj: dict) -> None:
         text(key, "family"); number(value, "family threshold", 0, 1)
 
 
+def problem_signature(problem: str) -> str:
+    """Normalize prose variation without erasing mathematical/diagram operators."""
+    return " ".join(problem.casefold().split()).rstrip(" .!?")
+
+
 def check_leakage(records: list[Exercise]) -> list[str]:
     """Fail closed on exact and grouping overlaps; report weaker family similarities."""
     ids, seen, groups, families, warnings = set(), {}, {}, {}, []
@@ -208,8 +213,7 @@ def check_leakage(records: list[Exercise]) -> list[str]:
         if e.id in ids:
             raise ValueError(f"duplicate exercise ID {e.id}")
         ids.add(e.id)
-        # Normalize punctuation/whitespace for obvious answer-bearing duplicates.
-        normalized = "".join(c.casefold() for c in e.problem if c.isalnum())
+        normalized = problem_signature(e.problem)
         for signature in (("problem", normalized), ("record", e.fingerprint)):
             previous = seen.setdefault(signature, e.partition)
             if previous != e.partition:

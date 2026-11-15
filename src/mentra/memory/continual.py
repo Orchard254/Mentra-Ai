@@ -11,8 +11,9 @@ def replay_exercises(prior: tuple[Lesson, ...], current: Lesson) -> tuple[Exerci
     selected, seen = [], set()
     for lesson in sorted(prior, key=lambda lesson: lesson.manifest["id"]):
         for exercise in sorted(lesson.split("train"), key=lambda e: e.id):
-            if exercise.fingerprint not in seen:
-                selected.append(exercise); seen.add(exercise.fingerprint)
+            signature = (exercise.problem, exercise.answer, exercise.evaluator)
+            if signature not in seen:
+                selected.append(exercise); seen.add(signature)
     return tuple(selected)
 
 

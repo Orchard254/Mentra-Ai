@@ -49,3 +49,7 @@ datasets/cache/
 # Generated staged-training demo; user datasets remain outside tracked smoke fixtures.
 /data/demo/
 /curriculum.demo.json
+
+# Future private curriculum sources/examinations must not be published.
+/data/curricula/private/
+/data/curricula/**/private/

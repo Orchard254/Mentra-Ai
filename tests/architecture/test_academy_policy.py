@@ -56,15 +56,16 @@ def test_machine_program_makes_same_student_lesson_training_mandatory():
     assert any("k0" in evidence.lower() for evidence in g01["evidence"])
 
 
-def test_v2_curriculum_does_not_claim_legacy_academy_or_memory():
+def test_v2_curriculum_preserves_legacy_boundary_with_tested_exercise_memory():
     manifest = json.loads((ROOT / "architecture/modules.json").read_text(encoding="utf-8"))
     curriculum = manifest["domains"]["curriculum"]
     assert curriculum["status"] == "active"
-    assert curriculum["allowed_initial_py"] == ["planner.py", "academy.py"]
+    assert curriculum["allowed_initial_py"] == ["planner.py", "academy.py", "coaching.py", "progression.py"]
     assert "no V1 mastery transfer" in curriculum["responsibility"]
     assert (ROOT / curriculum["entry_module"]).is_file()
     assert (ROOT / curriculum["test_module"]).is_file()
-    assert manifest["domains"]["memory"]["status"] == "reserved"
+    assert manifest["domains"]["memory"]["status"] == "active"
+    assert (ROOT / manifest["domains"]["memory"]["test_module"]).is_file()
     doc = (ROOT / "docs/product/LEARNING_CONTRACT.md").read_text(encoding="utf-8")
     assert "new-lesson continuation" in doc
     assert "does **not** implement" in doc

@@ -52,7 +52,11 @@ def prerequisites(lesson: Lesson, ledger: dict) -> list[str]:
         reasons.append("engineering and official curriculum evidence cannot be mixed")
     for skill in lesson.manifest["prerequisites"]:
         evidence = ledger["competencies"].get(skill)
-        if not evidence or evidence["status"] != "completed":
+        expected_status = "accepted_engineering" if ledger["engineering_only"] else "accepted"
+        decision_exists = bool(evidence) and any(
+            h.get("run_id") == evidence.get("run_id") and h.get("skill") == skill and
+            h.get("status") == expected_status for h in ledger["history"])
+        if not evidence or evidence.get("status") != "completed" or not decision_exists:
             reasons.append(f"missing prerequisite evidence: {skill}")
     if lesson.manifest["skill"] in ledger["competencies"]:
         reasons.append("competency already completed; use a new skill/lesson contract")

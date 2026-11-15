@@ -1,7 +1,7 @@
 """Reproducible group-before-split helper for authorized dataset preparation."""
 from __future__ import annotations
 
-from .lessons import Exercise, PARTITIONS, check_leakage, number
+from .lessons import Exercise, PARTITIONS, check_leakage, number, problem_signature
 from ..tokenization.bpe import digest
 
 
@@ -35,7 +35,7 @@ def grouped_split(records: list[dict], *, seed: int,
     seen = {}
     for i, exercise in enumerate(parsed):
         signatures = [(key, getattr(exercise, key)) for key in ("source_group", "template", "generation_group")]
-        signatures.append(("problem", "".join(c.casefold() for c in exercise.problem if c.isalnum())))
+        signatures.append(("problem", problem_signature(exercise.problem)))
         for signature in signatures:
             if signature in seen:
                 parent[root(i)] = root(seen[signature])

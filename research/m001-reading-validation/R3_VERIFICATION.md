@@ -1,0 +1,9 @@
+# M001-R3 verification scope
+
+- Canonical `MentraLM` and tokenizer were copied byte-for-byte from `main` by matching the Git blob IDs `ccd3fa1e626a4438bfa4b4417a3b61a0608731ed` and `064298cd83a4a005db1e4841ffebf7396ecea820`.
+- Local isolated Python 3.13 / PyTorch 2.10 CPU: `PYTHONPATH=src pytest -q tests --ignore=tests/test_reading_train_cli.py` -> **40 passed**; original R0/R1/R2 tests and six new R3 tests. `python -m compileall -q src tests` succeeded.
+- `tests/test_reading_train_cli.py` was authored for the **full installed package**, but has NOT been executed in this local minimal checkout because most existing Mentra CLI dependencies were not cloned. Do NOT count it as a pass.
+- Two fixed 120-step scratch native training seeds, actual optimizer updates, SHA-based weight fingerprints before and after; both heldout source-level datasets are disjoint from training. Old surface forms 20/20 for both, changed surface forms 0/12. Small character-ngram nearest-template retrieval baseline is 20/20 and 12/12 respectively. Matching known-note permutation leaves native heldout results unchanged (20/20). Genuine learned ability is limited to familiar patterns.
+- After post-result note control detected a false claim of note usefulness, the training report was corrected to disallow the claim. Original first-run reports and checkpoints were preserved under `evidence/PRIMARY_BEFORE_NOTE_AUDIT/`, the original erroring rerun under `evidence/RERUN_ABORTED_AFTER_REPORT_KEY_ERROR/`, and the exact two seeds were rerun. Their final weight SHA256 fingerprints are **identical to the originals**.
+- The actual accepted F1 checkpoint binary is absent; neither its weights nor retention were tested. NO Academy promotion.
+- Full installed GitHub-repository tests, package build, independent code review, branch protection and Actions remain unverified. GitHub Actions account credits exhausted. All R0–R3 PRs remain drafts unless independently qualified.

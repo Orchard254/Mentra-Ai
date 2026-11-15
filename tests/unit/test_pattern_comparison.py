@@ -110,3 +110,35 @@ def test_missing_data_and_parameter_errors(tmp_path):
         tool.compare(max_examples=0)
     with pytest.raises(ValueError):
         tool.compare(max_observations=500)
+
+
+def test_temporary_notes_are_the_attention_gate(tmp_path):
+    import json
+    db = tmp_path / "notes.sqlite"
+    _read(ReadingMemory(db), "The cow eats grass.", "Grass is eaten by the cow.")
+    tool = PatternComparator(db)
+    assert tool.compare()["counts_by_reason"]["same_source_claim"] == 1
+    with connect(db) as cn:
+        cn.execute("UPDATE notes SET recalled_tokens=? WHERE observation_id=1",
+                   (json.dumps(["left", "only"]),))
+        cn.execute("UPDATE notes SET recalled_tokens=? WHERE observation_id=2",
+                   (json.dumps(["right", "only"]),))
+    # Original sources still express the same claim. Disconnected note sketches
+    # cause no candidate: candidate formation genuinely depends on pass one.
+    new = tool.compare()
+    assert new["attention_pairs"] == 1  # Both sketches share the word 'only'.
+    assert new["counts_by_reason"]["same_source_claim"] == 1
+    with connect(db) as cn:
+        cn.execute("UPDATE notes SET recalled_tokens=? WHERE observation_id=2",
+                   (json.dumps(["other", "word"]),))
+    assert tool.compare()["attention_pairs"] == 0
+    assert tool.compare()["candidate_pairs"] == 0
+
+
+def test_missing_temporary_note_fails_closed(tmp_path):
+    db = tmp_path / "notes.sqlite"
+    _read(ReadingMemory(db), "The cow eats grass.", "The goat eats grass.")
+    with connect(db) as cn:
+        cn.execute("DELETE FROM notes WHERE observation_id=1")
+    with pytest.raises(ValueError, match="memory_integrity_failure"):
+        PatternComparator(db).compare()

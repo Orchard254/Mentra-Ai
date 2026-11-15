@@ -1,14 +1,11 @@
 # memory subsystem
 
-**Status:** reserved.  
-**Responsibility:** Help the ONE native student retain already passed skills after each new curriculum lesson, measure interference and reuse stable representations. This is mandatory learning behavior from K0→K1 onward, not a feature postponed until the advanced five-skill G05 research qualification. **Not yet implemented**.
+**Status:** active for **M001 read-side observation memory only**. The mandatory native student continual-weight update, old-skill retention and promotion mechanisms are STILL UNIMPLEMENTED.
 
-**Reserved extension point:** the first candidate implementation is `continual.py` and must be created only with a real implementation, independent tests (`tests/unit/test_memory.py`), a documented issue, and an architecture review. No empty Python placeholder modules are permitted.
+**Current entry point:** `continual.py` holds a local, provenance-aware SQLite observation archive, compact temporary reading sketches, closed-book `recall`, explicit source-based `review`, and surface-overlap hypotheses. All proposals remain `provisional`, never asserted truths. It does not train or alter any native student weights, cannot infer semantic relationships or decide factual truth. It is an inspectable experimental reading interface, **not** the completed Academy memory mechanism.
 
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+**Owner's binding requirement:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md) still requires one evolving native student and protected parent/child checkpoint lineage. A future continuation mechanism must verify prior and new skill independently, measure interference, preserve accepted weights and fail closed on regression. G01/G05 remain ungraduated.
 
-**Owner's contract:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Future `continual.py` must use same-student checkpoint lineage and recorded before/after old-skill exams; stop promotion on unacceptable forgetting, preserve previous accepted weights and use any replay/adapters only with explicit accounting and evaluation. The no-old-labeled-rehearsal standard is a stronger G05 claim, not a ban on all engineering repair strategies.
+**Tests:** `tests/unit/test_memory.py`, `tests/unit/test_reading_safety.py` and CLI integration. Activation rationale and limitations: `docs/architecture/adr/0006-active-reading-memory.md`. The untouched historical findings remain research-only.
 
-**Required responsibility:** retain previously mastered skills during successive lessons, measure interference, reuse earlier knowledge and prevent promotion after unacceptable regression. A separate frozen skill model is a baseline, not automatically integrated continual learning. Reserved; not yet implemented.
-
-**Binding policy:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Do not claim this behavior is implemented until neural integration tests demonstrate it.
+**Data privacy:** local SQLite only; operator retains control of storage path and permissions. Unverified observations must never be treated as validated claims.

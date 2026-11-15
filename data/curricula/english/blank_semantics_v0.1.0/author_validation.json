@@ -1,0 +1,50 @@
+{
+  "schema": "mentra-blank-author-validation-v1",
+  "date": "2026-11-15",
+  "version": "0.1.0",
+  "source_main_sha": "09edca2d18696e4eb86cbbc6e220f8569ea4113b",
+  "records": 72,
+  "tiers": {
+    "B0": 12,
+    "B1": 18,
+    "B2": 24,
+    "B3": 18
+  },
+  "slotCounts": {
+    "B1": {
+      "beginning": 6,
+      "middle": 6,
+      "end": 6
+    },
+    "B2": {
+      "beginning": 8,
+      "middle": 8,
+      "end": 8
+    },
+    "B3": {
+      "beginning": 6,
+      "middle": 6,
+      "end": 6
+    }
+  },
+  "outputModes": {
+    "answer_only": 12,
+    "missing_text": 30,
+    "full_sentence": 30
+  },
+  "paired_B2_input_contracts": 12,
+  "choice_position_balanced": {
+    "first": 9,
+    "second": 9
+  },
+  "all_blank_tasks_exactly_one_marker": true,
+  "all_expected_reconstructions_verified": true,
+  "all_expected_answers_match_output_contract": true,
+  "public_exam_exact_prompt_overlaps": 0,
+  "prior_original_readiness_exact_prompt_overlaps": 0,
+  "baseline_model_failures_claimed": 0,
+  "teacher_approval": "pending",
+  "student_training": "not performed",
+  "original_accepted_checkpoint_unchanged": true,
+  "native_python_test_execution": "not yet run"
+}

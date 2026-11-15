@@ -6,6 +6,7 @@ Unsupported grammar must abstain instead of inferring from shared keywords.
 """
 from __future__ import annotations
 
+import hashlib
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -143,6 +144,21 @@ class EvidenceReader:
                 rows = db.execute("""SELECT o.id,o.source,o.ordinal,o.start,o.end,o.raw,d.sha256
                                       FROM observations o JOIN documents d ON o.source=d.source
                                       WHERE o.source=? ORDER BY o.ordinal""", (source,)).fetchall()
+            # Open-book questions must verify provenance before using any row.
+            # Otherwise a changed negative statement can erase contradictions.
+            documents = {}
+            for row in rows:
+                if row["source"] not in documents:
+                    doc = db.execute("SELECT original,sha256 FROM documents WHERE source=?",
+                                     (row["source"],)).fetchone()
+                    valid = (doc is not None and
+                             hashlib.sha256(doc["original"].encode("utf-8")).hexdigest() == doc["sha256"])
+                    documents[row["source"]] = doc["original"] if valid else None
+                original = documents[row["source"]]
+                if original is None or original[row["start"]:row["end"]] != row["raw"]:
+                    result["status"] = "source_integrity_failure"
+                    result["warning"] = "Stored document or observation no longer matches its recorded source hash/span."
+                    return result
         positive, negative = [], []
         for row in rows:
             p = parse_assertion(row["raw"])

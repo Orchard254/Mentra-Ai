@@ -1,0 +1,19 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "status": "pass",
+  "torch": "2.15.0+cpu",
+  "python": "3.12.14",
+  "cuda_available": false,
+  "test_model": {
+    "vocab_size": 256,
+    "context_size": 16,
+    "n_layers": 1,
+    "n_heads": 4,
+    "d_model": 16,
+    "dropout": 0.0
+  },
+  "test_parameters": 7664,
+  "real_gradient_update": true,
+  "scope": "runtime-only; no historical checkpoints, accuracy or transfer claim"
+}

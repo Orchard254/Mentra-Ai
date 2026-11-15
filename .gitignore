@@ -45,3 +45,7 @@ mlruns/
 datasets/private/
 datasets/raw/
 datasets/cache/
+
+# Generated staged-training demo; user datasets remain outside tracked smoke fixtures.
+/data/demo/
+/curriculum.demo.json

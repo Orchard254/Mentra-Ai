@@ -119,3 +119,40 @@ def test_shuffled_exact_resume(tmp_path):
     run_curriculum(config,tmp_path/'part',mode='shuffled',stop_after_steps=5)
     run_curriculum(config,tmp_path/'part',mode='shuffled',resume=True)
     assert load(tmp_path/'full'/'stage-sentences.pt')['weights_sha256']==load(tmp_path/'part'/'stage-sentences.pt')['weights_sha256']
+
+
+@pytest.mark.parametrize('boundary',['initial','passed'])
+def test_recovery_across_publication_crash_boundaries(tmp_path,monkeypatch,boundary):
+    import mentra.training.staged as engine
+    config=make_curriculum(tmp_path);full=run_curriculum(config,tmp_path/'full');crashed=False
+    publish=engine.publish;snapshot=engine.snapshot
+    def interrupted_publish(*args,**kwargs):
+        nonlocal crashed
+        answer=publish(*args,**kwargs)
+        if boundary=='initial' and not crashed:
+            crashed=True;raise RuntimeError('simulated disconnect after initial publication')
+        return answer
+    def interrupted_snapshot(*args,**kwargs):
+        nonlocal crashed
+        answer=snapshot(*args,**kwargs)
+        if boundary=='passed' and args[2]['status']=='passed' and not crashed:
+            crashed=True;raise RuntimeError('simulated disconnect before stage alias publication')
+        return answer
+    monkeypatch.setattr(engine,'publish',interrupted_publish);monkeypatch.setattr(engine,'snapshot',interrupted_snapshot)
+    with pytest.raises(RuntimeError,match='simulated disconnect'):run_curriculum(config,tmp_path/'crash')
+    resumed=run_curriculum(config,tmp_path/'crash',resume=True)
+    assert resumed['status']=='complete' and resumed['curves']==full['curves']
+    assert load(tmp_path/'full'/'stage-sentences.pt')['weights_sha256']==load(tmp_path/'crash'/'stage-sentences.pt')['weights_sha256']
+
+
+def test_partial_epoch_budget_and_optimizer_reset(tmp_path):
+    from math import ceil
+    config=make_curriculum(tmp_path);raw=json.loads(config.read_text())
+    for s in raw['stages']:
+        s.pop('steps');s['epochs']=.17;s['optimizer_reset']=True
+    config.write_text(json.dumps(raw));c=Curriculum.load(config);data=StageDataset.load(c)
+    out=tmp_path/'epochs';p=run_curriculum(config,out);tok=__import__('mentra.tokenization.bpe',fromlist=['ByteBPE']).ByteBPE.load(out/'tokenizer.json')
+    for result in p['results']:
+        assert result['labels']==ceil(data.stages[result['stage']].tokens(tok)*.17)
+        assert result['replay_labels']==replay_quota(result['labels'],.15 if result['stage']!='letters' else 0)
+    assert load(out/'stage-sentences.pt')['optimizer_steps']==p['stage_step']

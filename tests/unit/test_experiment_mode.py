@@ -55,3 +55,6 @@ def test_gpu_experiment_updates(language_fixture,tmp_path,precision):
     state=load(out['checkpoint'])
     assert state['execution']['device'].startswith('cuda')
     assert state['weights_sha256']!=state['initial_weights_sha256']
+    for key in ('model_device','input_device','optimizer_device'):
+        assert state['loss_history'][-1][key].startswith('cuda')
+    assert state['hardware']['peak_cuda_bytes']>0

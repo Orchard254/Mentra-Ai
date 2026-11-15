@@ -149,80 +149,151 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
-The `staged-training` branch adds an explicit `--experiment` mode. Existing V2
-training stays locked by default. Experiment mode records custom model/optimizer,
-batch size, gradient accumulation, seed, device, precision and runtime settings in
-each checkpoint. It has no default time cap; `--max-runtime SECONDS` is optional.
-CPU uses FP32; optional `--precision bf16` or `fp16` requires a compatible CUDA GPU.
-Experimental run files never replace the project's accepted student or tokenizer.
+V2 staged training is isolated from accepted project weights. Existing V2 defaults
+remain locked; custom optimizer, seed, model, device or precision settings require
+`"experiment": true` in the curriculum (or `v2 train --experiment`). That mode has
+no default time cap; set `training.max_runtime_seconds` to bound it. Every setting
+and the frozen tokenizer hash are stored in native checkpoints. CPU uses FP32;
+optional GPU `bf16`/`fp16` autocast requires compatible CUDA hardware.
+
+Install and run the complete CPU demo (three stages, 96 documents each):
 
 ```bash
+python -m venv .venv
+# Linux/macOS; on Windows use .venv\Scripts\activate
+source .venv/bin/activate
 python -m pip install -e '.[dev]'
-mentra v2 fit-tokenizer --corpus datasets/language/authored.jsonl --output runs/options-tokenizer.json --vocab-size 270
-mentra v2 train --experiment --corpus datasets/language/authored.jsonl --tokenizer runs/options-tokenizer.json --output runs/options-demo --steps 2 --length 16 --n-layers 1 --d-model 32 --n-heads 4 --intermediate 64 --context-size 32 --vocab-size 270 --learning-rate .001 --betas .8 .9 --weight-decay .01 --batch-size 2 --gradient-accumulation 2 --seed 7
+python scripts/make_demo_data.py
+mentra v2 check-data --curriculum curriculum.demo.json
+mentra v2 fit-tokenizer --curriculum curriculum.demo.json --out runs/demo
+mentra v2 run-curriculum --curriculum curriculum.demo.json --out runs/demo --device cpu
+mentra v2 run-curriculum --curriculum curriculum.demo.json --out runs/demo-shuffled --mode shuffled --device cpu
+mentra v2 compare runs/demo runs/demo-shuffled
+pytest -q
 ```
 
-`curriculum.json` is a four-stage example. Stage names are arbitrary and order is
-strict: replay and retention references must point to earlier entries. Each stage
-uses either `steps` or `epochs`, explicit replay settings, one held-out loss or
-perplexity target, optional earlier-stage regression limits, optimizer reset and
-learning-rate scale. The packaged default names keep existing V2 commands compatible.
+Read `runs/demo/report.md`. It contains stage loss and retention; `samples.json`
+contains unedited generations and token IDs. Demo thresholds are deliberately
+permissive so the plumbing runs; passing them is not evidence of language mastery.
+Use a new output folder for another run, or `--resume` to continue the same run.
+
+For your own data, put UTF-8 files in `data/<stage>/`: JSONL lines containing
+`{"text":"..."}`, or plain `.txt` with one document per file. No metadata is
+required. Edit the four-stage example `curriculum.json`: names are arbitrary
+(e.g. `pp1`, `grade1`), and `data_paths` resolve relative to that JSON file.
 
 ```bash
 mentra v2 validate-curriculum --curriculum curriculum.json
-```
-
-Put JSONL files containing `{"text":"..."}` or plain UTF-8 `.txt` documents in
-`data/<stage>/`, and point each stage's `data_paths` there. Splits are deterministic
-by document (default 10% held out). Exact duplicates are counted and removed within
-a stage; any TRAIN/held-out overlap across stages blocks training. Tokenizer fitting
-uses TRAIN only, freezes its hash, and stops at the actual observed vocabulary when
-the requested number of BPE merges cannot be learned. Small-data warnings use a
-rough token budget, not a claim that the data will produce a capable model.
-
-```bash
 mentra v2 check-data --curriculum curriculum.json
 mentra v2 fit-tokenizer --curriculum curriculum.json --out runs/my-run
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run
 ```
 
-Run stages in the configured order. Each successful stage creates an immutable
-`stage-<name>.pt`; a failed loss/retention check stops training and saves a separate
-`rejected-<name>.pt`. `initial.pt` is the last-good fallback before the first pass.
-Replay fractions count supervised token labels; partial epochs mask unused labels.
-Checkpointing occurs at optimizer boundaries (default every 10 steps). Exact
-recovery requires unchanged data, config, implementation, seed and hardware/runtime.
-A new continuation can move devices; its lineage records the parent file hash.
+Each stage needs `name`, `data_paths`, `steps` OR `epochs`, `replay_fraction`,
+`replay_from`, `optimizer_reset`, `learning_rate_scale`, and a `gate` with either
+`max_heldout_loss` or `target_perplexity`. The optional
+`max_retention_regression` is a loss increase relative to immediately before the
+stage: a number for all earlier stages, or a mapping of earlier-stage names to limits.
+Set meaningful thresholds before running your data. Names, replay and retention
+references must follow listed order. `steps` count optimizer updates; `epochs`
+count TRAIN token-budget equivalents including replay, using sampled packed windows.
+They do not guarantee each document is visited exactly once. Replay fractions count
+supervised labels cumulatively, including partial updates; unused targets use PAD
+masking. Multiple documents are packed with EOS separators into full contexts.
+
+Splits are by whole document (default 10% held out, deterministic `split_seed`).
+Exact within-stage duplicates are counted and removed; cross-stage TRAIN/held-out
+leakage blocks training. Tokenizer fitting uses TRAIN from all stages, never held-out
+text. It freezes its hash and stops when observed BPE merges run out, allowing a
+smaller vocabulary without invented merges. `check-data` prints counts and rough
+small-data warnings. Exact hashes do not catch paraphrases or shared source families.
+The experimental tokenizer is separate from the accepted project's frozen tokenizer.
+
+`model` accepts `n_layers`, `d_model`, `n_heads`, `intermediate`, `context_size`, and
+`vocab_size`. `training` accepts `learning_rate`, `betas`, `weight_decay`,
+`batch_size`, `gradient_accumulation`, `sequence_length`, `seed`, `device`,
+`precision`, `max_runtime_seconds`, `epsilon`, `clip_norm`, `warmup_fraction` and
+`final_lr_ratio`. Tokenizer size is `tokenizer.vocab_size` (at least 260, no larger
+than model vocabulary). The model remains Mentra's V2 Transformer; architecture
+settings change its size. Default target and smoke profiles keep their fixed shapes.
+
+Each passing stage saves immutable `stage-<name>.pt`. Failure stops every mode and
+keeps `rejected-<name>.pt` separately; `initial.pt` is the fallback before a first
+pass. These are run-local decisions and never promote to the project's accepted
+student. Recovery snapshots include optimizer/scaler, RNG, execution identity,
+source hashes and progress; progress files publish only after durable checkpoint
+bytes. Default checkpoint interval is ten updates (`checkpoint_every`). A crash can
+repeat work since the last snapshot, never lose the previous accepted stage.
 
 ```bash
-mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run
 mentra v2 run-curriculum --curriculum curriculum.json --out runs/my-run --resume
 mentra v2 run-curriculum --curriculum curriculum.json --out runs/first --stop-after-stage letters
 mentra v2 run-curriculum --curriculum curriculum.json --out runs/later --from-checkpoint runs/first/stage-letters.pt
+# Optional controlled interruption inside a stage, then use --resume:
+mentra v2 run-curriculum --curriculum curriculum.json --out runs/paused --stop-after-steps 5
 ```
 
-Every stage writes `metrics.jsonl`, `samples.json` (raw continuations and token IDs),
-`retention.json`, `summary.json` and `report.md` into the run folder. Reports include
-per-stage loss, perplexity, replay labels, earlier-stage before/after loss, runtime
-and device. Configure `sample_prompts` and `generation_tokens` in the curriculum.
-Optional `probes/<stage>.jsonl` files contain `{"prompt":"...","expected":"..."}`;
-these are evaluated only, with exact text matching including whitespace. Override
-paths with a `probes` mapping in the curriculum. Probe hashes are frozen for recovery.
-Neither low loss nor passing these configurable checks certifies general understanding.
+Exact recovery requires unchanged data, probes, config, implementation, seed and
+hardware/runtime; pass the same CLI seed/device overrides again. A separate
+`--from-checkpoint` continuation can move devices. For a saved stage it starts the
+next named stage; for an original native V2 checkpoint it starts the first. Shapes
+and frozen tokenizer must match. `optimizer_reset: false` preserves optimizer and
+sampler state for native parents; `true` resets optimizer while keeping weights.
+Never point a fresh experimental run at accepted artifacts as output.
 
-Baselines share the seed, frozen tokenizer, stage learning-rate schedule and total
-supervised-label budget. `shuffled` samples all stages' TRAIN tokens from the start
-and has no extra replay; `scratch-per-stage` resets weights and optimizer to the
-same seeded initialization at every stage, then uses that stage's replay settings.
-All modes stop on a failed check. Compare warns when stops or differing configs make
-budgets unequal. Matching labels does not match FLOPs: replay can require additional
-forward passes, so input-token counts and wall times are shown too.
+Every stage writes `metrics.jsonl` (training curves and held-out measurements),
+`samples.json`, `retention.json`, `summary.json`, and `report.md`. Configure fixed
+`sample_prompts` and `generation_tokens`. Optional `probes/<stage>.jsonl` files
+contain `{"prompt":"...","expected":"..."}`. Override paths using a `probes`
+mapping in the curriculum. Probes are evaluation-only and scored by exact text,
+including whitespace. Responses and token IDs are preserved. Public held-out loss
+and probes are measurements, not proof of understanding.
+
+Baselines use the same seed, frozen tokenizer, learning-rate schedule and planned
+supervised-label budget. `shuffled` samples all stages' TRAIN data from the start
+without additional replay. `scratch-per-stage` resets weights and optimizer to the
+same seeded initialization each stage, then uses that stage's replay configuration.
+All modes stop on failed checks; `compare` warns about incomplete or unequal budgets.
+Matching labels does not match FLOPs: input-token counts and elapsed times are also
+reported. Multi-seed comparisons keep each seed visible rather than hiding variation.
 
 ```bash
-mentra v2 run-curriculum --curriculum curriculum.json --out runs/shuffled --mode shuffled
-mentra v2 run-curriculum --curriculum curriculum.json --out runs/scratch --mode scratch-per-stage
-mentra v2 compare runs/my-run runs/shuffled runs/scratch
-# Multiple model seeds; the document split seed stays fixed in curriculum.json.
-# Custom seeds require explicit experiment: true in that configuration.
-mentra v2 run-curriculum --curriculum curriculum.json --out runs/seeds --seeds 42 43 44
-mentra v2 compare runs/seeds runs/shuffled
+mentra v2 run-curriculum --curriculum curriculum.demo.json --out runs/demo-scratch --mode scratch-per-stage
+mentra v2 run-curriculum --curriculum curriculum.demo.json --out runs/seeds --seeds 42 43 44
+mentra v2 compare runs/demo runs/demo-shuffled runs/demo-scratch runs/seeds
 ```
+
+For Google Colab, select a GPU runtime and use these cells. Keep the data and output
+on Drive for persistence. CUDA detection alone does not verify execution: the run
+records actual model/input device, precision, time and peak GPU allocation. This
+branch's CPU tests have run locally; GPU tests require actual GPU hardware.
+
+```python
+from google.colab import drive
+from pathlib import Path
+import subprocess
+import torch
+
+drive.mount('/content/drive')
+subprocess.run(['git', 'clone', '--branch', 'staged-training',
+                'https://github.com/Orchard254/Mentra-Ai.git', '/content/Mentra-Ai'], check=True)
+subprocess.run(['python', '-m', 'pip', 'install', '-e', '/content/Mentra-Ai[dev]'], check=True)
+print('Torch:', torch.__version__, 'CUDA:', torch.cuda.is_available())
+assert torch.cuda.is_available(), 'Select a GPU runtime first'
+print(torch.cuda.get_device_name(0))
+# Put curriculum.json and data/<stage>/ under this folder before the next cell.
+base = Path('/content/drive/MyDrive/Mentra')
+cmd = ['mentra', 'v2', 'run-curriculum', '--curriculum', str(base/'curriculum.json'),
+       '--out', str(base/'runs/gpu'), '--device', 'cuda']
+# curriculum must use experiment: true; training.precision may be fp32/bf16/fp16.
+# On a later connection, add '--resume' (same GPU/runtime required for exact recovery).
+# To move runtime types, use a new --out and --from-checkpoint pointing to a passed stage.
+subprocess.run(cmd, check=True)
+subprocess.run(['python', '-m', 'pytest', '/content/Mentra-Ai/tests/unit/test_experiment_mode.py', '-q'], check=True)
+print((base/'runs/gpu/report.md').read_text())
+```
+
+Drive is a mounted filesystem; OS rename/flush cannot guarantee remote upload before
+a Colab disconnect. After a passed stage, verify its `.sha256.json` against the `.pt`
+file on the restored mount. If latest bytes are missing/corrupt, use a verified
+previous passed checkpoint and a new run folder. Never overwrite accepted weights.

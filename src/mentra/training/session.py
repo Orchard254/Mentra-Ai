@@ -38,6 +38,9 @@ class Session:
                 raise ValueError('exact recovery requires same device, precision and environment')
             self.optimizer.load_state_dict(origin['optimizer'])
             self.optimizer_steps = origin.get('optimizer_steps', origin['step'])
+            if carry and not exact:
+                for group in self.optimizer.param_groups:
+                    group.update(lr=options.learning_rate,betas=options.betas,eps=options.epsilon,weight_decay=options.weight_decay)
             self.rng.set_state(origin['sampler_rng']); torch.set_rng_state(origin['cpu_rng'])
             random.setstate(origin['python_rng'])
             self.runtime.scaler.load_state_dict(origin.get('scaler', {}))
@@ -79,7 +82,9 @@ class Session:
         else: raise RuntimeError('FP16 overflow did not recover; use bf16/fp32')
         self.optimizer_steps += 1; self.global_step += 1; self.tokens += total
         return {'loss': measured, 'grad_norm': float(norm), 'labels': total, 'overflow_retries': attempt,
-                'input_tokens': sum(int((x != 0).sum()) for x, _ in batches)}
+                'input_tokens': sum(int((x != 0).sum()) for x, _ in batches),
+                'model_device':str(next(model.parameters()).device),'input_device':str(x.device),
+                'optimizer_device':str(next(iter(optimizer.state.values()))['exp_avg'].device)}
 
     def snapshot(self, *, step, history, sources, parent=None, extra=None):
         o = self.options

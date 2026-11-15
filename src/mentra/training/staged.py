@@ -94,11 +94,18 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
     if resume:
         origin,_pointer=recover(out);p=origin['run']
         if p['identity']!=identity:raise ValueError('resume configuration, data, tokenizer, seed, mode or implementation changed')
-        if p['status'] in {'failed','complete'}:
-            session=Session(c.options(c.stages[min(p['index'],len(c.stages)-1)],p['stage_steps'],seed=seed,device=device),tokenizer,origin=origin,exact=True)
-            write_reports(out,p,session);return p
         options=c.options(c.stages[min(p['index'],len(c.stages)-1)],p['stage_steps'],seed=seed,device=device)
         session=Session(options,tokenizer,origin=origin,exact=True);parent=origin['parent']
+        cursor_target=out/_pointer['checkpoint']
+        if p['last_good'] is None and p['stage'] is None:
+            p['last_good']=publish(cursor_target,out,'initial.pt')
+        if p['status']=='passed':
+            p['last_good']=publish(cursor_target,out,f"stage-{p['stage']}.pt")
+            p['index']+=1;p['status']='ready'
+            snapshot(session,out,p,step=p['stage_step'],parent=parent)
+        if p['status']=='failed':publish(cursor_target,out,f"rejected-{p['stage']}.pt")
+        if p['status'] in {'failed','complete'}:
+            write_reports(out,p,session);return p
     else:
         if (out/'progress.json').exists():raise ValueError('run already exists; use --resume or a different --out')
         index=0
@@ -109,7 +116,7 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
                 if old.get('status')!='passed':raise ValueError('from-checkpoint requires a passed stage checkpoint')
                 index=names.index(old['stage'])+1
                 if index>=len(names):raise ValueError('checkpoint already completed the last stage')
-        session=Session(options,tokenizer,origin=origin,carry=bool(origin and origin.get('run_schema')==SCHEMA))
+        session=Session(options,tokenizer,origin=origin,carry=bool(origin))
         p={'identity':identity,'sources':data.receipts(),'curriculum':c.raw,'index':index,'stage':None,
            'stage_step':0,'stage_steps':1,'stage_labels':0,'status':'ready','curves':[],'results':[],
            'last_good':parent,'initial_weights_sha256':session.initial_hash,'initial_tokens':session.tokens,
@@ -127,12 +134,13 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
         labels,steps=budget(stage,current,options)
         options=c.options(stage,steps,seed=seed,device=device);session.options=options
         if p['status']!='training':
+            before=evaluate(session,data,tokenizer,names[:i+1])
             if mode=='scratch-per-stage':
                 old_steps,old_tokens=session.global_step,session.tokens
                 session=Session(options,tokenizer)
                 session.global_step,session.tokens=old_steps,old_tokens
             p.update(stage=stage.name,stage_step=0,stage_steps=steps,stage_labels=0,status='training',
-                     stage_parent=p['last_good'],before=evaluate(session,data,tokenizer,names[:i+1]),
+                     stage_parent=p['last_good'],before=before,
                      stage_replay_labels=0)
             if stage.optimizer_reset:session.reset_optimizer(options.learning_rate*stage.learning_rate_scale)
             parent=None if mode=='scratch-per-stage' else p['stage_parent']

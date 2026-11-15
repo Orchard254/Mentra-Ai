@@ -1,9 +1,8 @@
 """Independent engineering tests; do not assert that language is understood."""
-import json
 import sqlite3
 
 import pytest
-from mentra.memory.continual import ReadingMemory, connect, spans, retained_token_coverage
+from mentra.memory.continual import ReadingMemory, connect, retained_token_coverage
 
 
 PASSAGE = '''# Farm notes

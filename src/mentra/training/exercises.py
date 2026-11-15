@@ -59,12 +59,29 @@ def _batch(rows: list[tuple[torch.Tensor, torch.Tensor]], size: int):
     return batches
 
 
+def guided_supervision_for(method: str, step: int) -> bool:
+    """Predeclared exposure schedule, not chosen from protected exam outcomes.
+
+    Both methods use identical supervised target labels and optimizer steps.
+    Attempt-first emphasizes independent corrected practice (3 of 4 updates);
+    teach-first emphasizes worked guidance (3 of 4). Coaching chronology alone
+    does not alter weights, so without an exposure distinction the two arms
+    collapse into identical neural training, invalidating a pedagogy comparison.
+    """
+    if method not in {"attempt-first", "teach-first"} or step < 1:
+        raise ValueError("invalid teaching method or update index")
+    return step % 4 == 0 if method == "attempt-first" else step % 4 != 0
+
+
 def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tuple[Exercise, ...] = (),
                     parent: dict | None = None, recovery: dict | None = None,
                     stop_after: int | None = None, teaching: dict | None = None) -> dict:
     """New-lesson reset/continuation differs from exact recovery of this schedule."""
     session = student.session
     cfg, policy = lesson.manifest["training"], lesson.manifest["hint_policy"]
+    method = (teaching or {}).get("coaching", {}).get("method", "attempt-first")
+    if method not in {"attempt-first", "teach-first"}:
+        raise ValueError("unknown learning method in teaching receipts")
     pool = lesson.split("train")
     if policy["diagnostic_feedback"]:
         pool += lesson.split("diagnostic")
@@ -81,6 +98,7 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
         raise ValueError("exact exercise recovery source/engine/protocol mismatch")
     totals = dict(recovery["exercise_costs"]) if recovery else {
         "new_labels": 0, "replay_labels": 0, "input_tokens": 0, "updates": 0,
+        "guided_new_examples": 0, "independent_new_examples": 0,
         "examples": {}, "seconds": 0., "parameter_delta_l2": 0.}
     history = list(recovery["loss_history"]) if recovery else []
     start, stop = recovery["step"] if recovery else 0, stop_after or cfg["steps"]
@@ -110,9 +128,14 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
             nonlocal new_count, old_count
             e = (replay if old else pool)[index]
             x, y = (replay_rows if old else training_rows)[index]
-            # Alternate independent corrected practice with verified worked guidance.
-            if not old and step % 2 == 0:
+            # Distinct, preregistered instructional exposures for matched arms.
+            # The target tokens stay unchanged. Answer budgets remain comparable.
+            guided = not old and guided_supervision_for(method, step)
+            if guided:
                 x, y = guided_rows[index]
+            if not old:
+                counter = "guided_new_examples" if guided else "independent_new_examples"
+                totals[counter] = totals.get(counter, 0) + 1
             y = y.clone()
             if quota is not None:
                 positions = (y != 0).nonzero().flatten()

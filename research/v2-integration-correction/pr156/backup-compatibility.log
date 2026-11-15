@@ -1,0 +1,46 @@
+/workspace/scratch/5c8832d60c52/mentra/.venv/lib/python3.12/site-packages/torch/_subclasses/functional_tensor.py:377: UserWarning: Failed to initialize NumPy: No module named 'numpy' (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:82.)
+  cpu = _conversion_method_template(device=torch.device("cpu"))
+{
+  "status": "pass",
+  "archive_sha256_before": "510234340bbebebff3ef38b2037e6433b93d2f6022eb275e6384bee2d99788df",
+  "archive_sha256_after": "510234340bbebebff3ef38b2037e6433b93d2f6022eb275e6384bee2d99788df",
+  "verified_members": 19,
+  "accepted_member": "output/v2/sentences/step-00000020.pt",
+  "rejected_member": "output/v2/stories/step-00000020.pt",
+  "checkpoints": [
+    {
+      "member": "output/v2/root/step-00000020.pt",
+      "file_sha256": "a6e18fa83023424d9c95d0337761f2a20d4ada4224881bd89dc8aeaab7df85ea",
+      "weights_sha256": "010ef6b4846c2a51ebd3d29938dc6b20155e7e247883b079df112097e42c8cfa",
+      "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+      "profile": "target",
+      "lesson_id": "V2/letters-001",
+      "step": 20,
+      "exact_native_restore": true,
+      "deterministic_inference": true
+    },
+    {
+      "member": "output/v2/sentences/step-00000020.pt",
+      "file_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+      "weights_sha256": "91d6e51c0d87726d3911235cf1f4694ab328301ba52c31cdc9adf52875d30835",
+      "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+      "profile": "target",
+      "lesson_id": "V2/sentences-001",
+      "step": 20,
+      "exact_native_restore": true,
+      "deterministic_inference": true
+    },
+    {
+      "member": "output/v2/stories/step-00000020.pt",
+      "file_sha256": "92186b37eb3597637774ae2845acadd57665bfdd68493978390d1319c8d24661",
+      "weights_sha256": "63748e79da2d609c41c3e82bb7c7bc4d06b06cef5d353996f3eb1ccc36bdd637",
+      "tokenizer_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+      "profile": "target",
+      "lesson_id": "V2/stories-001",
+      "step": 20,
+      "exact_native_restore": true,
+      "deterministic_inference": true
+    }
+  ],
+  "scope": "read-only restore/inference; no training, promotion, or backup replacement"
+}

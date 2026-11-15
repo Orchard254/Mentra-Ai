@@ -1,0 +1,242 @@
+{
+  "pr": 156,
+  "head": "568d0f0a69fde96d49c516e4090591b0eb7f1248",
+  "tree": "c9b04dbf80cf4efb2af43fe733beb467ccf954af",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "commands": [
+    {
+      "name": "clone",
+      "command": [
+        "git",
+        "clone",
+        "--single-branch",
+        "--branch",
+        "feat/v2-language-evaluation",
+        "https://github.com/Orchard254/Mentra-Ai.git",
+        "/workspace/scratch/1f23dd50e066/verified-pr156"
+      ],
+      "exit_code": 0,
+      "seconds": 6.590281714999946
+    },
+    {
+      "name": "checkout",
+      "command": [
+        "git",
+        "checkout",
+        "--detach",
+        "568d0f0a69fde96d49c516e4090591b0eb7f1248"
+      ],
+      "exit_code": 0,
+      "seconds": 0.049526015000083135
+    },
+    {
+      "name": "venv",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        ".venv"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8030522220014973
+    },
+    {
+      "name": "install",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--no-deps",
+        "--no-build-isolation",
+        "-e",
+        ".[dev]"
+      ],
+      "exit_code": 0,
+      "seconds": 6.101147896000839
+    },
+    {
+      "name": "environment",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-c",
+        "import sys,torch,mentra,json; print(json.dumps({\"python\":sys.version,\"torch\":str(torch.__version__),\"cuda_available\":torch.cuda.is_available(),\"mentra\":mentra.__file__},indent=2))"
+      ],
+      "exit_code": 0,
+      "seconds": 1.6329372539985343
+    },
+    {
+      "name": "pytest",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "seconds": 33.214796250998916
+    },
+    {
+      "name": "doctor",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/mentra",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "seconds": 2.4429724879992136
+    },
+    {
+      "name": "build",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-m",
+        "build",
+        "--no-isolation"
+      ],
+      "exit_code": 0,
+      "seconds": 1.081984886999635
+    },
+    {
+      "name": "lint",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "src/mentra/artifacts/language.py",
+        "tests/architecture/test_published_sources.py",
+        "tests/unit/test_language_checkpoint_safety.py",
+        "tests/integration/v2_cli_smoke.py",
+        "tests/integration/verify_v2_backup.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.031166613000095822
+    },
+    {
+      "name": "cli-smoke",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "tests/integration/v2_cli_smoke.py",
+        "--workdir",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr156/disposable-smoke"
+      ],
+      "exit_code": 0,
+      "seconds": 17.328357188000155
+    },
+    {
+      "name": "backup-compatibility",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "tests/integration/verify_v2_backup.py",
+        "--archive",
+        "/workspace/scratch/1f23dd50e066/integration-backup/Mentra_V2_Development_Checkpoints_2026-11-15.zip",
+        "--workdir",
+        "/workspace/scratch/1f23dd50e066/integration-verification/pr156/backup-verification"
+      ],
+      "exit_code": 0,
+      "seconds": 9.231555914000637
+    },
+    {
+      "name": "package-contents",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-c",
+        "import pathlib,subprocess,zipfile,tarfile; p=pathlib.Path('.'); names=[n for n in subprocess.check_output(['git','ls-files','src/mentra'],text=True).splitlines() if n.endswith('.py')]; w=next((p/'dist').glob('*.whl')); a=next((p/'dist').glob('*.tar.gz')); z=zipfile.ZipFile(w); t=tarfile.open(a); members=t.getnames(); assert all(n.removeprefix('src/') in z.namelist() for n in names); assert all(any(m.endswith('/'+n) for m in members) for n in names); print('wheel/sdist: all',len(names),'tracked modules present')"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04096845999993093
+    },
+    {
+      "name": "wheel-venv",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-m",
+        "venv",
+        ".wheel-venv"
+      ],
+      "exit_code": 0,
+      "seconds": 1.8754678850000346
+    },
+    {
+      "name": "wheel-install",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.wheel-venv/bin/python",
+        "-m",
+        "pip",
+        "install",
+        "--ignore-installed",
+        "--no-deps",
+        "/workspace/scratch/1f23dd50e066/verified-pr156/dist/mentra_ai-0.1.0-py3-none-any.whl"
+      ],
+      "exit_code": 0,
+      "seconds": 5.401679554001021
+    },
+    {
+      "name": "wheel-import",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.wheel-venv/bin/python",
+        "-I",
+        "-c",
+        "import pathlib,sys,mentra.artifacts.language as a; p=pathlib.Path(a.__file__).resolve(); assert p.is_relative_to(pathlib.Path(sys.prefix)); print(p); print(a.SCHEMA)"
+      ],
+      "exit_code": 0,
+      "seconds": 1.354010233999361
+    },
+    {
+      "name": "wheel-doctor",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.wheel-venv/bin/python",
+        "-I",
+        "-m",
+        "mentra",
+        "doctor"
+      ],
+      "exit_code": 0,
+      "seconds": 2.556964526998854
+    },
+    {
+      "name": "preservation",
+      "command": [
+        "/workspace/scratch/1f23dd50e066/verified-pr156/.venv/bin/python",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/architecture/test_v1_preservation.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.7355154319993744
+    },
+    {
+      "name": "clean-tracked-tree",
+      "command": [
+        "git",
+        "diff",
+        "--exit-code",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04338441000072635
+    },
+    {
+      "name": "tracked-status",
+      "command": [
+        "git",
+        "status",
+        "--short",
+        "--untracked-files=no"
+      ],
+      "exit_code": 0,
+      "seconds": 0.04106589199909649
+    }
+  ],
+  "checkout": "/workspace/scratch/1f23dd50e066/verified-pr156",
+  "status": "pass",
+  "hosted_ci": "not run; account credits exhausted",
+  "constraints": [
+    "Linux CPU only; Windows not executed",
+    "CPU dependencies reused, but every Mentra import must resolve to the fresh checkout or installed wheel",
+    "original backup read-only; no accepted weights/tokenizer changed"
+  ],
+  "source_manifest_sha256": "c81dd691b0b1688a438bf4b2333478e195b02261e1393b0776e5ed238ae425d8",
+  "note": "This commit adds verification evidence only. Refer to the PR handoff for final head; source bytes are pinned in verified-source-files.json."
+}

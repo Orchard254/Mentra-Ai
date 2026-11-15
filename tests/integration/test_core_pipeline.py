@@ -219,8 +219,9 @@ class FailureDiagnosisInstrumentTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location('hard_category_scale', script)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        module.DATA = Path(__file__).resolve().parents[1] / 'fixtures/legacy/academy/remediation'
-        self.assertTrue(module.DATA.is_dir())
+        # Supply relocated fixtures without modifying the archived instrument.
+        module.DATA = Path(__file__).resolve().parents[2] / 'tests/fixtures/legacy/academy/remediation'
+        self.assertTrue(list(module.DATA.glob('*.jsonl')))
         categories = module.build_set()
         committed = module.committed_prompts()
         for name, rows in categories.items():

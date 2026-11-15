@@ -31,8 +31,14 @@ def test_f1_f4_k0_k1_coverage_and_frozen_training():
 
 def test_foundation_contrasts_have_no_public_dev_overlap():
     records=load("contrastive_train_v1.jsonl")+load("foundation_literacy_contrastive_train_v1.jsonl")
+    development=[]
     for group in GROUPS:
-        for suffix in ("guided_train","independent_train","public_development_no_answers"):
+        for suffix in ("guided_train","independent_train"):
             records+=load(group+"_"+suffix+".jsonl")
-    prompts=[r["prompt"].strip() for r in records]
+        development+=load(group+"_public_development_no_answers.jsonl")
+    # Case is the taught distinction in COPY, SAME, REVERSE and letter identity.
+    prompts=[r["prompt"].strip() for r in records+development]
     assert len(prompts)==len(set(prompts))
+    train_folded={r["prompt"].strip().casefold() for r in records}
+    dev_folded={r["prompt"].strip().casefold() for r in development}
+    assert train_folded.isdisjoint(dev_folded)

@@ -1,0 +1,686 @@
+{
+  "schema_version": "mentra.attempt_first.data_quality.v1",
+  "branch": "experiment/attempt-first-learning",
+  "release_version": "0.1.0",
+  "source_records_unchanged": true,
+  "counts": {
+    "lesson_cards": 53,
+    "worked_examples": 106,
+    "scaffold_levels": 265,
+    "guided_train": 204,
+    "attempt_first_train": 106,
+    "all_train": 310,
+    "public_development_unanswered": 106,
+    "contrastive_pairs": 49,
+    "english_original_source_documents": 328,
+    "original_english_training_documents": 269,
+    "original_english_development_documents": 59
+  },
+  "checks": {
+    "unique_ids": true,
+    "unique_training_and_development_ids": true,
+    "all_exercise_lesson_ids_resolve": true,
+    "all_prerequisites_resolve": true,
+    "all_lessons_have_two_worked_examples": true,
+    "all_lessons_have_five_scaffold_levels": true,
+    "worked_examples_have_three_teacher_steps": true,
+    "initial_student_payload_contains_prompt_only": true,
+    "all_training_answers_teacher_only": true,
+    "all_public_dev_unanswered": true,
+    "all_contrast_pairs_have_two_records": true,
+    "no_duplicate_train_prompt": true,
+    "no_case_sensitive_exact_train_dev_prompt_overlap": true,
+    "all_training_approvals_unchanged_false": true,
+    "all_lesson_banks_have_minimum_material": true,
+    "all_p3_tasks_require_review": true
+  },
+  "per_lesson": {
+    "F1-01": {
+      "stage": "F1",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F1-02": {
+      "stage": "F1",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F1-03": {
+      "stage": "F1",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F1-04": {
+      "stage": "F1",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F2-01": {
+      "stage": "F2",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F2-02": {
+      "stage": "F2",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F2-03": {
+      "stage": "F2",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F2-04": {
+      "stage": "F2",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F3-01": {
+      "stage": "F3",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F3-02": {
+      "stage": "F3",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F3-03": {
+      "stage": "F3",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F3-04": {
+      "stage": "F3",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F3-05": {
+      "stage": "F3",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F4-01": {
+      "stage": "F4",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F4-02": {
+      "stage": "F4",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F4-03": {
+      "stage": "F4",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F4-04": {
+      "stage": "F4",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "F4-05": {
+      "stage": "F4",
+      "grade_targets": [],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K0-01": {
+      "stage": "K0",
+      "grade_targets": [
+        "PP1",
+        "PP2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K0-02": {
+      "stage": "K0",
+      "grade_targets": [
+        "PP1",
+        "PP2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K0-03": {
+      "stage": "K0",
+      "grade_targets": [
+        "PP1",
+        "PP2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K0-04": {
+      "stage": "K0",
+      "grade_targets": [
+        "PP1",
+        "PP2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K0-05": {
+      "stage": "K0",
+      "grade_targets": [
+        "PP1",
+        "PP2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K1-01": {
+      "stage": "K1",
+      "grade_targets": [
+        "PP2",
+        "G1"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K1-02": {
+      "stage": "K1",
+      "grade_targets": [
+        "PP2",
+        "G1"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K1-03": {
+      "stage": "K1",
+      "grade_targets": [
+        "PP2",
+        "G1"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K1-04": {
+      "stage": "K1",
+      "grade_targets": [
+        "PP2",
+        "G1"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K1-05": {
+      "stage": "K1",
+      "grade_targets": [
+        "PP2",
+        "G1"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 4,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 2
+    },
+    "K2-01": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 8,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 6
+    },
+    "K2-02": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "K2-03": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "K2-04": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "K2-05": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "K2-06": {
+      "stage": "K2",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 10,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 8
+    },
+    "P1-01": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "P1-02": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P1-03": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P1-04": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "P1-05": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P1-06": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P1-07": {
+      "stage": "P1",
+      "grade_targets": [
+        "G1",
+        "G2"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-01": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-02": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-03": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-04": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-05": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P2-06": {
+      "stage": "P2",
+      "grade_targets": [
+        "G2",
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 6,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 4
+    },
+    "P3-01": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P3-02": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P3-03": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P3-04": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P3-05": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    },
+    "P3-06": {
+      "stage": "P3",
+      "grade_targets": [
+        "G3"
+      ],
+      "worked_examples": 2,
+      "teaching_levels": 5,
+      "guided_train": 2,
+      "attempt_first_train": 2,
+      "public_development": 2,
+      "contrastive_records": 0
+    }
+  },
+  "additional_verification": {
+    "task_specific_rule_checks_on_F2_to_F4_and_K0_to_K1_training_records": 144,
+    "incorrect_labels_found": 0,
+    "not_syntactically_verified_training_records": 166,
+    "limitation": "Task-verifier check covered matching patterns in symbolic and letter tasks only; remaining semantic and open-ended answers were NOT algorithmically certified. All 53 competencies need teacher/editorial approval."
+  },
+  "blockers": {
+    "substantive_training_approved": false,
+    "lesson_level_teacher_review_pending": true,
+    "semantic_and_family_leakage_review_pending": true,
+    "independent_unseen_transfer_answers_prepared": false,
+    "sealed_exam_outside_repo_prepared": false,
+    "sufficient_diverse_examples_per_skill": false,
+    "model_trained_on_pack": false,
+    "compatibility_loader_implemented_by_coding_agent": false
+  },
+  "status": "STRUCTURALLY_VALID_DRAFT_NOT_OFFICIALLY_APPROVED",
+  "note": "These are structural integrity checks on GitHub JSONL plus 144 scoped rule-verifier checks. This is not a PyTorch test or proof of neural learning."
+}

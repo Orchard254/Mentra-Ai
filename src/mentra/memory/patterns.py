@@ -6,6 +6,7 @@ semantic understanding, truth verification, or an accepted Academy learner.
 from __future__ import annotations
 
 import hashlib
+import json
 import sqlite3
 from collections import Counter
 from pathlib import Path
@@ -76,8 +77,8 @@ class PatternComparator:
         with sqlite3.connect(uri, uri=True) as db:
             db.row_factory = sqlite3.Row
             clause = "WHERE o.source=?" if source is not None else ""
-            sql = f"""SELECT o.id,o.source,o.ordinal,o.start,o.end,o.raw
-                       FROM observations o {clause}
+            sql = f"""SELECT o.id,o.source,o.ordinal,o.start,o.end,o.raw,n.recalled_tokens
+                       FROM observations o LEFT JOIN notes n ON n.observation_id=o.id {clause}
                        ORDER BY o.source,o.ordinal LIMIT ?"""
             params = (source, max_observations + 1) if source is not None else (max_observations + 1,)
             rows = db.execute(sql, params).fetchall()
@@ -95,21 +96,39 @@ class PatternComparator:
                 doc = parents[row["source"]]["original"]
                 if doc[row["start"]:row["end"]] != row["raw"]:
                     raise ValueError("source_integrity_failure: observation span mismatch")
-        records = [(_evidence(row, parents[row["source"]]), parse_assertion(row["raw"]),
-                    set(distinctive(tokenize(row["raw"])))) for row in rows]
+        # Pass 1: only the earlier, compact memory sketch decides what merits attention.
+        # Pass 2: revisit the original source solely for candidates selected by pass 1.
+        records = []
+        for row in rows:
+            try:
+                note = json.loads(row["recalled_tokens"])
+                if not isinstance(note, list) or not all(isinstance(w, str) for w in note):
+                    raise TypeError("invalid note structure")
+            except (TypeError, ValueError) as exc:
+                raise ValueError("memory_integrity_failure: missing or invalid temporary note") from exc
+            records.append((_evidence(row, parents[row["source"]]),
+                            set(distinctive(note))))
         counts: Counter[str] = Counter()
         examples = []
-        for i, (left, lp, lt) in enumerate(records):
-            for right, rp, rt in records[i + 1:]:
+        attention_pairs = 0
+        for i, (left, lt) in enumerate(records):
+            for right, rt in records[i + 1:]:
+                shared_sketch = sorted(lt & rt)
+                if not shared_sketch:
+                    continue  # This pair was not attended to; no source interpretation.
+                attention_pairs += 1
+                lp, rp = parse_assertion(left["quote"]), parse_assertion(right["quote"])
                 reason = _semantic_reason(lp, rp) if lp is not None and rp is not None else None
-                shared = sorted(lt & rt)
+                shared = sorted(set(distinctive(tokenize(left["quote"]))) &
+                                set(distinctive(tokenize(right["quote"]))))
                 if reason is None and len(shared) < 2:
                     continue
                 kind = reason or "lexical_overlap_uninterpreted"
                 counts[kind] += 1
                 examples.append({
                     "kind": kind, "reason": REASONS[kind],
-                    "state": "provisional_not_truth", "shared_words": shared,
+                    "state": "provisional_not_truth", "shared_memory_tokens": shared_sketch,
+                    "shared_words": shared,
                     "left": left, "right": right,
                     "interpreter_support": "both_supported" if lp is not None and rp is not None else "incomplete_or_unrecognized",
                 })
@@ -119,8 +138,9 @@ class PatternComparator:
                                      x["right"]["observation_id"]))
         return {
             "status": "provisional_comparison_only", "source_filter": source,
-            "method": "programmed_second_pass_not_neural_learning",
-            "observations_compared": len(records), "candidate_pairs": len(examples),
+            "method": "temporary_note_attention_then_programmed_source_investigation_not_neural_learning",
+            "observations_compared": len(records), "attention_pairs": attention_pairs,
+            "candidate_pairs": len(examples),
             "counts_by_reason": {kind: counts[kind] for kind in ORDER if counts[kind]},
             "examples_truncated": len(examples) > max_examples,
             "examples": examples[:max_examples],

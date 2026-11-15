@@ -1,3 +1,5 @@
+# memory subsystem
+
 ## R2 — comparison rationale, read-side only
 
 `patterns.py` reads the already-stored SQLite observations in a separate second pass, reports tentative *why* pairs look related (same supported-form source claim, opposite polarity, swapped roles, shared relation/object or lexical overlap only), and cites each original span. It never merges claims or updates native neural weights. A source claim remains distinct from verified world truth; matching source claims are **not independent confirmations**. Runtime is bounded to 250 observations / 40 displayed examples. See ADR 0008 and `research/m001-reading-validation/R2_REPORT.md`.
@@ -5,8 +7,6 @@
 ## R1 evidence-aware retrieval (draft)
 
 `evidence.py` is a conservative, programmed direct-clause interpreter over the local observation ledger. `ask-reading` always distinguishes source claims, source denials, conflicts and abstentions, and returns exact source spans/hashes. `study-reading` joins read → closed-book recall → provisional pattern comparison → optional explicit review → evidence query. **This is not neural understanding, truth verification, model training, or checkpoint promotion.** Unknown grammar, attribution and quotation remain unverified; the native continual-learning skill-retention mechanism is still unimplemented.
-
-# memory subsystem
 
 **Status:** active for **M001 read-side observation memory only**. The mandatory native student continual-weight update, old-skill retention and promotion mechanisms are STILL UNIMPLEMENTED.
 

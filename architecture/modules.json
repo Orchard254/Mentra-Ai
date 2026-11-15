@@ -72,7 +72,8 @@
         "diagnosis.py",
         "language.py",
         "academy.py",
-        "staged.py"
+        "staged.py",
+        "exercises.py"
       ]
     },
     "curriculum": {
@@ -82,7 +83,8 @@
       "test_module": "tests/unit/test_curriculum.py",
       "allowed_initial_py": [
         "planner.py",
-        "academy.py"
+        "academy.py",
+        "coaching.py"
       ]
     },
     "teachers": {

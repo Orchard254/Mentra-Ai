@@ -1,0 +1,53 @@
+{
+  "schema_version": "mentra.attempt_first.pack.v1",
+  "id": "academy-attempt-first-v1",
+  "version": "0.1.0",
+  "source_release": "academy_materials_v1",
+  "learning_method": "attempt -> feedback -> graded hints -> worked example -> supervised updates -> unaided transfer -> retention",
+  "modality": "text_only",
+  "stage_counts": {
+    "F1": 4,
+    "F2": 4,
+    "F3": 5,
+    "F4": 5,
+    "K0": 5,
+    "K1": 5,
+    "K2": 6,
+    "P1": 7,
+    "P2": 6,
+    "P3": 6
+  },
+  "content_files": {
+    "lesson_cards": "lessons.jsonl",
+    "guided_train": "train_guided.jsonl",
+    "independent_attempt_train": "train_independent.jsonl",
+    "public_development_unanswered": "public_development_unanswered.jsonl",
+    "qa": "qa_report.json"
+  },
+  "content_status": {
+    "all_53_lesson_cards_enriched": true,
+    "original_sources_unchanged": true,
+    "training_approved": false,
+    "independent_educator_review": "pending",
+    "sealed_exams_outside_repo": "not yet prepared",
+    "independent_transfer_set": "not yet prepared",
+    "grade_alignment_certified": false
+  },
+  "policy": {
+    "original_training_flags_must_not_be_overridden": true,
+    "student_attempt_must_read_only_prompt": true,
+    "teacher_only_answers_never_in_initial_prompt": true,
+    "public_development_not_a_sealed_exam": true,
+    "no_promotion_from_sample_accuracy": true
+  },
+  "canonical_sources": {
+    "lessons": [
+      "data/curricula/academy_materials_v1/foundation_lessons.jsonl",
+      "data/curricula/academy_materials_v1/early_literacy_lessons.jsonl",
+      "data/curricula/academy_materials_v1/advanced_language_lessons.jsonl"
+    ],
+    "curriculum": "data/curricula/academy_materials_v1/units.jsonl",
+    "source_english_corpus": "data/curricula/english/",
+    "provenance": "Each row records original ID and Git blob SHA"
+  }
+}

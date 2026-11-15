@@ -39,6 +39,8 @@ For Windows PowerShell, enter each command on one line or replace backslash cont
 
 **16 subsystem boundaries exist: 9 original active domains, 1 active read-side M001 memory prototype and 6 reserved domains.** M001 memory is **not** native neural continual learning or confirmed understanding. The [machine-readable domain registry](architecture/modules.json), [module map](docs/architecture/MODULES.md), and [architecture decision](docs/architecture/adr/0003-subsystem-contracts.md) specify every stable folder, canonical first file and individual test path. The tests reject unregistered flat code, numbered/temporary modules and missing tests when a mechanism is activated. We intentionally do **not** create empty Python placeholders for hypothetical features. The external commands `mentra doctor|train|generate|inspect|evaluate` stay unchanged.
 
+**How the second pass works:** first-pass temporary note tokens are compared for recurrence. A shared note token attracts attention; the system then revisits exact source spans to determine a *possible* reason. No overlapping temporary tokens means no R2 candidate, even when the sentences might mean the same thing. The current result is **34 passing isolated tests**; [read the limitations](research/m001-reading-validation/R2_REPORT.md).
+
 ## Read, compare, and explain provisional patterns (M001-R2, draft)
 
 After `mentra read` or `mentra study-reading`, use:

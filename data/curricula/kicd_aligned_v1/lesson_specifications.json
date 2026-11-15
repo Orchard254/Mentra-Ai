@@ -1,0 +1,326 @@
+[
+  {
+    "id": "PP1-LANG-GREET",
+    "grade": "PP1",
+    "area": "Language Activities",
+    "strand": "Listening and speaking",
+    "topic": "Greetings and polite replies",
+    "objective": "Choose a suitable greeting in a familiar situation",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP1-LANG-OBJECT",
+    "grade": "PP1",
+    "area": "Language Activities",
+    "strand": "Oral vocabulary (text proxy)",
+    "topic": "Things at home and school",
+    "objective": "Connect an everyday object with its familiar use",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP1-MATH-COUNT",
+    "grade": "PP1",
+    "area": "Mathematical Activities",
+    "strand": "Number readiness",
+    "topic": "Counting small groups",
+    "objective": "Count up to five objects represented in text",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP1-MATH-SORT",
+    "grade": "PP1",
+    "area": "Mathematical Activities",
+    "strand": "Pre-number",
+    "topic": "Sorting by a shared attribute",
+    "objective": "Match objects sharing a stated colour",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP1-ENV-HYGIENE",
+    "grade": "PP1",
+    "area": "Environmental Activities",
+    "strand": "Personal care",
+    "topic": "Clean hands",
+    "objective": "Choose safe daily hygiene habits",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP1-ENV-LIVING",
+    "grade": "PP1",
+    "area": "Environmental Activities",
+    "strand": "Living things",
+    "topic": "Plants and everyday objects",
+    "objective": "Distinguish living from nonliving things",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-LANG-GREET",
+    "grade": "PP2",
+    "area": "Language Activities",
+    "strand": "Listening and speaking",
+    "topic": "Time-based greetings",
+    "objective": "Select appropriate greetings by time",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-LANG-READ",
+    "grade": "PP2",
+    "area": "Language Activities",
+    "strand": "Reading readiness (text proxy)",
+    "topic": "Short familiar sentences",
+    "objective": "Find a fact in a short sentence",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-MATH-COUNT",
+    "grade": "PP2",
+    "area": "Mathematical Activities",
+    "strand": "Number readiness",
+    "topic": "Counting everyday items",
+    "objective": "Count up to ten objects",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-MATH-ADD",
+    "grade": "PP2",
+    "area": "Mathematical Activities",
+    "strand": "Combining sets",
+    "topic": "Joining small groups",
+    "objective": "Find totals from two small groups",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-ENV-WATER",
+    "grade": "PP2",
+    "area": "Environmental Activities",
+    "strand": "Health and hygiene",
+    "topic": "Safer drinking water",
+    "objective": "Identify safe drinking-water choices",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "PP2-ENV-WEATHER",
+    "grade": "PP2",
+    "area": "Environmental Activities",
+    "strand": "Weather",
+    "topic": "Clothing and weather",
+    "objective": "Choose sensible clothing for weather",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-EN-GREET",
+    "grade": "G1",
+    "area": "English Language Activities",
+    "strand": "Listening and speaking (text proxy)",
+    "topic": "Everyday greetings",
+    "objective": "Respond politely to a greeting",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-EN-READ",
+    "grade": "G1",
+    "area": "English Language Activities",
+    "strand": "Reading comprehension",
+    "topic": "Everyday people and objects",
+    "objective": "Answer a literal reading question",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-MATH-NUMBER",
+    "grade": "G1",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Whole numbers",
+    "topic": "Counting forward",
+    "objective": "Find the next whole number",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-MATH-ADD",
+    "grade": "G1",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Addition",
+    "topic": "Putting groups together",
+    "objective": "Add two single-digit quantities",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-MATH-SUB",
+    "grade": "G1",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Subtraction",
+    "topic": "Taking away objects",
+    "objective": "Subtract objects in a simple situation",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-MATH-SHAPE",
+    "grade": "G1",
+    "area": "Mathematical Activities",
+    "strand": "Geometry: Shapes",
+    "topic": "Common flat shapes",
+    "objective": "Identify two-dimensional shapes",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-SW-GREET",
+    "grade": "G1",
+    "area": "Kiswahili Language Activities",
+    "strand": "Mazungumzo (text proxy)",
+    "topic": "Salamu za kila siku",
+    "objective": "Choose a natural Kiswahili reply",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G1-ENV-PLANTS",
+    "grade": "G1",
+    "area": "Environmental Activities",
+    "strand": "Plants and their care",
+    "topic": "Looking after seedlings",
+    "objective": "Identify a way to care for a plant",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-EN-ORDER",
+    "grade": "G2",
+    "area": "English Language Activities",
+    "strand": "Reading: Comprehension",
+    "topic": "Sequence of events",
+    "objective": "Find the first or last event in a passage",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-EN-USAGE",
+    "grade": "G2",
+    "area": "English Language Activities",
+    "strand": "Language use: Implicit structures",
+    "topic": "Natural sentence choices",
+    "objective": "Select a natural sentence without grammar labels",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-MATH-ADD",
+    "grade": "G2",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Addition",
+    "topic": "Two-digit addition",
+    "objective": "Add two whole numbers in an everyday problem",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-MATH-SUB",
+    "grade": "G2",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Subtraction",
+    "topic": "Two-digit subtraction",
+    "objective": "Subtract amounts in an everyday problem",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-MATH-MONEY",
+    "grade": "G2",
+    "area": "Mathematical Activities",
+    "strand": "Measurement: Money",
+    "topic": "Prices in shillings",
+    "objective": "Add prices in Kenyan shillings",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-MATH-TIME",
+    "grade": "G2",
+    "area": "Mathematical Activities",
+    "strand": "Measurement: Time",
+    "topic": "Hours and daily routines",
+    "objective": "Find a clock time after a few hours",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-SW-READ",
+    "grade": "G2",
+    "area": "Kiswahili Language Activities",
+    "strand": "Kusoma na ufahamu",
+    "topic": "Kusoma sentensi",
+    "objective": "Find a fact in a Kiswahili sentence",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G2-ENV-WATER",
+    "grade": "G2",
+    "area": "Environmental Activities",
+    "strand": "Environment and resources",
+    "topic": "Using water responsibly",
+    "objective": "Identify ways to save water",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-EN-CAUSE",
+    "grade": "G3",
+    "area": "English Language Activities",
+    "strand": "Reading: Comprehension",
+    "topic": "Reasons in short passages",
+    "objective": "Find a stated cause",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-EN-WRITE",
+    "grade": "G3",
+    "area": "English Language Activities",
+    "strand": "Writing: Basic punctuation",
+    "topic": "Capital letters and full stops",
+    "objective": "Correct simple capitalization and punctuation",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-MATH-MULT",
+    "grade": "G3",
+    "area": "Mathematical Activities",
+    "strand": "Numbers: Multiplication",
+    "topic": "Equal groups",
+    "objective": "Calculate totals for equal groups",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-MATH-CHANGE",
+    "grade": "G3",
+    "area": "Mathematical Activities",
+    "strand": "Measurement: Money",
+    "topic": "Change when shopping",
+    "objective": "Work out shopping change",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-MATH-LENGTH",
+    "grade": "G3",
+    "area": "Mathematical Activities",
+    "strand": "Measurement: Length",
+    "topic": "Combining measured lengths",
+    "objective": "Add lengths in centimetres",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-SW-READ",
+    "grade": "G3",
+    "area": "Kiswahili Language Activities",
+    "strand": "Kusoma na ufahamu",
+    "topic": "Hadithi fupi",
+    "objective": "Answer a question about a Kiswahili passage",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-ENV-CONSERVE",
+    "grade": "G3",
+    "area": "Environmental Activities",
+    "strand": "Environment conservation",
+    "topic": "Community care",
+    "objective": "Identify actions protecting surroundings",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  },
+  {
+    "id": "G3-ENV-FOOD",
+    "grade": "G3",
+    "area": "Environmental Activities",
+    "strand": "Healthy daily living",
+    "topic": "Foods around us",
+    "objective": "Identify familiar food categories",
+    "authoring": "Original Mentra content, KICD topic alignment provisional"
+  }
+]

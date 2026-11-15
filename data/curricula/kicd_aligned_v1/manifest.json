@@ -1,0 +1,52 @@
+{
+  "schema_version": "mentra.attempt_first.pack.v1",
+  "id": "mentra-kicd-aligned-original-v1",
+  "version": "0.1.0",
+  "priority": "PRIMARY_EDUCATIONAL_CURRICULUM",
+  "status": "original_content_draft_not_KICD_approved",
+  "content_files": {
+    "lesson_cards": "lessons.jsonl",
+    "guided_train": "train_guided.jsonl",
+    "independent_attempt_train": "train_independent.jsonl",
+    "additional_train_banks": [],
+    "public_development_unanswered": "public_development_unanswered.jsonl",
+    "public_scored_diagnostic_banks": [
+      "public_diagnostic.jsonl"
+    ],
+    "qa": "qa_report.json"
+  },
+  "stage_order": [
+    "PP1",
+    "PP2",
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "intended_lessons": 36,
+  "source_references": {
+    "pre_primary": "https://kicd.ac.ke/cbc-materials/pre-primary/",
+    "pre_primary_legacy": "https://kicd.ac.ke/wp-content/uploads/2018/02/PP-1-Curriculum-Designs-Dec-2017C-1-min.pdf",
+    "english_2024": "https://kicd.ac.ke/wp-content/uploads/2024/10/Grade-1-3-English-Activities-Revised-Sept.pdf",
+    "mathematics_2024": "https://kicd.ac.ke/wp-content/uploads/2024/10/Grade-1-3-Mathematics-Revised.pdf",
+    "lower_primary": "https://kicd.ac.ke/cbc-materials/lower-primary/"
+  },
+  "legacy_experiments": "../attempt_first_v1/",
+  "source_policy": {
+    "kicd_material_reproduced": false,
+    "original_problem_authorship": true,
+    "grade_and_strand_alignment": "provisional selected skills not full curriculum",
+    "teacher_editorial_approval": false
+  },
+  "assessment_policy": {
+    "initial_student_view": "student_first_attempt.prompt only",
+    "teacher_answer_view": "teacher_only.expected_answer",
+    "train_must_not_consume_public_diagnostics": true,
+    "public_diagnostics_not_protected_exams": true,
+    "official_graduation_disabled": true
+  },
+  "modality_limitations": [
+    "Reading text does not test listening or pronunciation",
+    "Typed answers do not test handwriting",
+    "Text cannot assess manipulating physical objects"
+  ]
+}

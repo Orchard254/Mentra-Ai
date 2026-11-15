@@ -1,0 +1,170 @@
+{
+  "protocol": "research/m001-reading-validation/PROTOCOL.md",
+  "study": "M001-R0, algorithmic token memory engineering diagnostic",
+  "neural_learning": false,
+  "sets": {
+    "development": [
+      {
+        "seed": 12,
+        "observations": 20,
+        "first_pass_4_words": 0.207921,
+        "active_review_5_words": 0.306931,
+        "passive_first_5_words": 0.292079,
+        "random_extra_word_5_words": 0.287129,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "4ae54d6b672e251e9c47fded3217c23adc2725589d8b600e687ca253f92be962"
+      },
+      {
+        "seed": 13,
+        "observations": 20,
+        "first_pass_4_words": 0.214634,
+        "active_review_5_words": 0.312195,
+        "passive_first_5_words": 0.297561,
+        "random_extra_word_5_words": 0.282927,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 19,
+        "source_gaps_repaired": 20,
+        "source_sha256": "dbb88aa1c716a146ef8e5d2cac7b39fab39d2513905d34e591c2992c2f7390a7"
+      },
+      {
+        "seed": 14,
+        "observations": 20,
+        "first_pass_4_words": 0.205882,
+        "active_review_5_words": 0.303922,
+        "passive_first_5_words": 0.289216,
+        "random_extra_word_5_words": 0.269608,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "4f2094c6781584fd7fa0a3f6eb62e6e56bdb5b65a337f97bb64ae6c0afcf7305"
+      },
+      {
+        "seed": 15,
+        "observations": 20,
+        "first_pass_4_words": 0.211823,
+        "active_review_5_words": 0.310345,
+        "passive_first_5_words": 0.295567,
+        "random_extra_word_5_words": 0.275862,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 17,
+        "source_gaps_repaired": 20,
+        "source_sha256": "a3b216aebde64381f3a067a69338102725f4c4d4df54815bdafd272d07d86642"
+      },
+      {
+        "seed": 16,
+        "observations": 20,
+        "first_pass_4_words": 0.212871,
+        "active_review_5_words": 0.311881,
+        "passive_first_5_words": 0.29703,
+        "random_extra_word_5_words": 0.277228,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 17,
+        "source_gaps_repaired": 20,
+        "source_sha256": "a26069bf18b1e87e0e2451b9d4bfcfdbae1d961d2bcbf7d6e6acc85c7658aeee"
+      },
+      {
+        "seed": 17,
+        "observations": 20,
+        "first_pass_4_words": 0.212871,
+        "active_review_5_words": 0.311881,
+        "passive_first_5_words": 0.29703,
+        "random_extra_word_5_words": 0.277228,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "7407819af17f07b7cc0e35793faaac2c2b786261ebc535e065579773121603ed"
+      }
+    ],
+    "fresh_same_family": [
+      {
+        "seed": 200,
+        "observations": 20,
+        "first_pass_4_words": 0.212871,
+        "active_review_5_words": 0.311881,
+        "passive_first_5_words": 0.30198,
+        "random_extra_word_5_words": 0.287129,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "600827d6539c37be5fee00eb5389ed85155ac1c3faccbceb6106dadeacb4ebc8"
+      },
+      {
+        "seed": 201,
+        "observations": 20,
+        "first_pass_4_words": 0.207921,
+        "active_review_5_words": 0.306931,
+        "passive_first_5_words": 0.292079,
+        "random_extra_word_5_words": 0.272277,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "7eb89da1dd12c7f82f4fcf5e7b82399a13fe07cf9dce6845ed8864f7255322cb"
+      },
+      {
+        "seed": 202,
+        "observations": 20,
+        "first_pass_4_words": 0.214634,
+        "active_review_5_words": 0.312195,
+        "passive_first_5_words": 0.297561,
+        "random_extra_word_5_words": 0.273171,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 19,
+        "source_gaps_repaired": 20,
+        "source_sha256": "95877f446774211913e6a9a890e82d6a0a5f89d3b1dfc3442f3645b190f1ecda"
+      },
+      {
+        "seed": 203,
+        "observations": 20,
+        "first_pass_4_words": 0.205882,
+        "active_review_5_words": 0.303922,
+        "passive_first_5_words": 0.289216,
+        "random_extra_word_5_words": 0.269608,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "3a68583b9cb36c8d3d8430447c336e86eb1490bc845c161cf60f63465e154cbf"
+      },
+      {
+        "seed": 204,
+        "observations": 20,
+        "first_pass_4_words": 0.211823,
+        "active_review_5_words": 0.310345,
+        "passive_first_5_words": 0.295567,
+        "random_extra_word_5_words": 0.280788,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "98cf5c24c00195f3b41195d00734cd7c298d3c9e4870aaff65efdf303db4a4b2"
+      },
+      {
+        "seed": 205,
+        "observations": 20,
+        "first_pass_4_words": 0.212871,
+        "active_review_5_words": 0.311881,
+        "passive_first_5_words": 0.29703,
+        "random_extra_word_5_words": 0.282178,
+        "full_source_oracle": 1.0,
+        "provisional_pattern_proposals": 16,
+        "source_gaps_repaired": 20,
+        "source_sha256": "ea7fe252f1ec51a9fb351f8ef441b5421f70275273684db1aa6e0db273561ff0"
+      }
+    ]
+  },
+  "average": {
+    "first_pass_4_words": 0.211,
+    "active_review_5_words": 0.309526,
+    "passive_first_5_words": 0.29516,
+    "random_extra_word_5_words": 0.277928,
+    "full_source_oracle": 1.0
+  },
+  "total_observations": 240,
+  "claims": {
+    "active_recall_only_uses_compact_notes": true,
+    "review_can_read_source": true,
+    "knowledge_or_semantics_learned": false,
+    "proposals_are_validated_truth": false,
+    "random_control_equal_storage_budget": true
+  }
+}

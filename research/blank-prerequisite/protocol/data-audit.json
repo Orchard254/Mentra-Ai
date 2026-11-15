@@ -1,0 +1,6 @@
+{
+  "train_rows": 140,
+  "heldout_rows": 112,
+  "full_prompt_answer_family_frame_replacement_overlap": 0,
+  "scope": "task dataset separation; literal replacement operation and ___ necessarily shared"
+}

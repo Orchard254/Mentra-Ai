@@ -65,3 +65,17 @@ def test_paired_answerable_and_unknown_share_only_train_source():
         assert siblings[0]["contrast_pair_id"] == siblings[1]["contrast_pair_id"] == original["id"]
         assert {r["answerable"] for r in siblings} == {True, False}
         assert all(r["split"] == "train_practice_only" for r in siblings)
+
+
+def test_p3_supported_evidence_is_not_always_in_first_sentence():
+    sources = {s["id"]: s["text"] for s in read_jsonl("sources.jsonl")}
+    rows = read_jsonl("train_exercises.jsonl")
+    offsets = {"first": 0, "second": 0}
+    for record in rows:
+        if record["tier"] != "P3" or not record["answerable"]:
+            continue
+        source = sources[record["source_id"]]
+        first_boundary = source.index(". ")
+        answer_offset = source.index(record["evidence_span"])
+        offsets["first" if answer_offset < first_boundary else "second"] += 1
+    assert offsets == {"first": 4, "second": 4}

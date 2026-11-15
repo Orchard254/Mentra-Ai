@@ -28,5 +28,10 @@
   "protected_evaluation": "not_created_here",
   "independent_Python_tests": "not_run",
   "source_pr_175_protocol_untouched": true,
-  "all_approved_for_training": false
+  "all_approved_for_training": false,
+  "supported_evidence_sentence_position_P3": {
+    "first": 4,
+    "second": 4
+  },
+  "answer_shortcut_review": "P3 source-evidence position balanced 4 first/4 second sentence; answer not trivially always in same sentence"
 }

@@ -8,7 +8,7 @@ The purpose of this original dataset is to establish a *later* progression from 
 - **P0 (8):** Identify/copy a precise printed word. This does not prove generalized reading ability.
 - **P1 (8):** Answer directly from one sentence with an auditable evidence span.
 - **P2 (8):** Follow the order of two or three explicitly described events.
-- **P3 (16):** Eight two-question **contrastive pairs** from the same source passage: one answer explicitly supported by the passage and one requiring the exact answer `not stated`. Balanced eight supported/eight unsupported. This teaches *calibrated answerability*, not an actual verified ability to reason.
+- **P3 (16):** Eight two-question **contrastive pairs** from the same source passage: one answer explicitly supported by the passage and one requiring the exact answer `not stated`. Balanced eight supported/eight unsupported. For supported questions, the cited answer occurs in the first sentence for four examples and in the second sentence for four examples, reducing a fixed-position shortcut. This teaches *calibrated answerability*, not an actual verified ability to reason.
 - Both questions within a P3 pair carry the same `source_id` and `source_sha256`; do not split them across TRAIN/DEV or treat them as independent holdout samples.
 
 ## Files

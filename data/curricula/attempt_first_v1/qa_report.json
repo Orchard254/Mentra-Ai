@@ -14,7 +14,8 @@
     "contrastive_pairs": 49,
     "english_original_source_documents": 328,
     "original_english_training_documents": 269,
-    "original_english_development_documents": 59
+    "original_english_development_documents": 59,
+    "text_illustrations": 53
   },
   "checks": {
     "unique_ids": true,
@@ -32,7 +33,8 @@
     "no_case_sensitive_exact_train_dev_prompt_overlap": true,
     "all_training_approvals_unchanged_false": true,
     "all_lesson_banks_have_minimum_material": true,
-    "all_p3_tasks_require_review": true
+    "all_p3_tasks_require_review": true,
+    "all_lessons_have_hidden_until_teaching_text_diagrams": true
   },
   "per_lesson": {
     "F1-01": {
@@ -669,7 +671,8 @@
     "task_specific_rule_checks_on_F2_to_F4_and_K0_to_K1_training_records": 144,
     "incorrect_labels_found": 0,
     "not_syntactically_verified_training_records": 166,
-    "limitation": "Task-verifier check covered matching patterns in symbolic and letter tasks only; remaining semantic and open-ended answers were NOT algorithmically certified. All 53 competencies need teacher/editorial approval."
+    "limitation": "Task-verifier check covered matching patterns in symbolic and letter tasks only; remaining semantic and open-ended answers were NOT algorithmically certified. All 53 competencies need teacher/editorial approval.",
+    "text_illustrations_are_not_real_image_inputs": true
   },
   "blockers": {
     "substantive_training_approved": false,
@@ -682,5 +685,5 @@
     "compatibility_loader_implemented_by_coding_agent": false
   },
   "status": "STRUCTURALLY_VALID_DRAFT_NOT_OFFICIALLY_APPROVED",
-  "note": "These are structural integrity checks on GitHub JSONL plus 144 scoped rule-verifier checks. This is not a PyTorch test or proof of neural learning."
+  "note": "These are structural integrity checks on GitHub JSONL plus 144 scoped rule-verifier checks. This is not a PyTorch test or proof of neural learning. 53 text illustrations added after original structural check; each is explicitly teaching-only after first attempt."
 }

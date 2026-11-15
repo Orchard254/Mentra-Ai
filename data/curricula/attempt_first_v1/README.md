@@ -15,3 +15,7 @@ For P3 creative or open-ended responses, one sample answer is not necessarily th
 There are very few exercises per skill at present. These materials are aligned structurally, but additional diverse practice, contamination checks, and grade review are necessary for credible full educational training. Grade tags are provisional. Refer to `../academy_materials_v1/GRADE_COVERAGE.md` and the KICD editorial flags before approval.
 
 The current V2 tokenizer, accepted checkpoint lineage, historic research and legacy lesson sources must remain unchanged.
+
+## Expansion pack v0.2.0
+
+The unified file list, counts, provisional school-grade coverage and explicit training/diagnostic separation are maintained in `manifest.json`, `GRADE_STATUS.md` and `DATASET_INTEGRATION.md`. Do not load `public_scored_diagnostic_banks` as training, and do not confuse their public answer keys with protected exams. Source approval flags remain false. 53 lesson cards include 53 text diagrams and 265 scaffold levels; the expansion provides 1410 TRAIN exercises and 491 public development prompts in total.

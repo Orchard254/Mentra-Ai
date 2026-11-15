@@ -1,33 +1,32 @@
-# Mentra dataset coverage — attempt-first v0.1.0
+# Mentra Academy — dataset coverage v0.2.0
 
-This status distinguishes source-document grade tags, tentative lesson-to-grade pointers and actual graduated skills. A pointer may occur in multiple school grades. **No school grade is complete, approved, or demonstrably learned.**
+School grade labels indicate **provisional learning material assignments**, not KICD certification, completed schooling or skill mastery. The Academy competency stages and Kenyan school grades are distinct.
 
-| School level | Original English source documents | Provisional lesson pointers | Status |
-|---|---:|---:|---|
-| PP1 | 35 | 5 | Provisional draft; not certified or learned |
-| PP2 | 34 | 10 | Provisional draft; not certified or learned |
-| Grade 1 | 46 | 18 | Provisional draft; not certified or learned |
-| Grade 2 | 47 | 19 | Provisional draft; not certified or learned |
-| Grade 3 | 50 | 12 | Provisional draft; not certified or learned |
-| Unassigned / mixed | 116 | 18 | Provisional draft; not certified or learned |
-| **Total source documents** | **328** | — | **Draft** |
+| School grade | Provisional competencies | Training questions | Public development questions | Original source documents | Status |
+|---|---:|---:|---:|---:|---|
+| PP1 | 5 | 134 | 49 | 35 | Draft; no student mastery |
+| PP2 | 10 | 284 | 99 | 34 | Draft; no student mastery |
+| G1 | 18 | 496 | 166 | 46 | Draft; no student mastery |
+| G2 | 19 | 470 | 164 | 47 | Draft; no student mastery |
+| G3 | 12 | 244 | 96 | 50 | Draft; no student mastery |
 
-There are **53 unique Academy competencies** across stages F1 (4), F2 (4), F3 (5), F4 (5), K0 (5), K1 (5), K2 (6), P1 (7), P2 (6) and P3 (6). F1–F4 are pre-grade foundations, not Kenyan school grades.
+**Pre-grade foundations:** 18 F1–F4 competencies; 536 training questions; 180 public development prompts.
 
-This adapter provides 106 teacher-only worked examples, 265 teaching steps/levels, 310 TRAIN exercises (204 guided including 49 contrastive pairs, plus 106 independent first attempts), and 106 public development prompts without answer keys.
+**Unassigned original source documents:** 116, distinct from these Academy-grade assignments.
 
-The 328 original English source documents remain in `data/curricula/english/`; the attempt-first records are derived from existing lesson and exercise banks in `data/curricula/academy_materials_v1/` with original IDs and source Git blob SHAs. They are *not* 328 new attempt-first exercises.
+Grade assignments overlap; do not add grade table counts together as if they were unique records. Unique inventory: **53 competencies, 1410 TRAIN exercises, 491 public development prompts, 106 worked examples, 53 text illustrations, and 49 contrastive pairs**.
 
-## Readiness to train
+Of the 491 public prompts, 106 have no published answer key and 385 are explicitly *public scored diagnostics* with teacher-only keys. None is a protected/sealed examination. Independent examination datasets must be created and kept outside the repository.
 
-- Structural validation: all 16 integrity checks passed, including no exact case-sensitive TRAIN/public-dev prompt overlap.
-- A scoped answer checker validated 144 of 310 training items in F2–F4/K0–K1 without mismatches. Remaining items require other verifiers and/or human editorial review.
-- Actual school-grade alignment: **not certified**.
-- Lesson approval for substantive neural training: **not granted**.
-- Independent unseen transfer gold and protected examination sets: **not prepared**.
-- Current count of varied exercises per skill: **insufficient for a credible mastery claim**.
-- No GPU, CPU model training or PyTorch integration tests were run as part of this dataset commit.
+The 328 English source documents (269 train, 59 development) live in `data/curricula/english/` and are **not additional attempt-first exercises**. 212 source documents have grade labels and 116 remain unassigned; source-to-grade assignments are provisional.
 
-Next work: coding agent integrates the v1 adapter with the neural lesson engine; content team checks factual/grade appropriateness and prepares larger family-isolated training/transfer sets and protected exams. Only then enable official curriculum training and report measured mastery.
+## Readiness
 
-See `qa_report.json` for machine-readable per-competency counts. Keep the current accepted model and frozen tokenizer untouched.
+- Structural integrity: **19/19 checks passed** (see `qa_report.json`).
+- Rule-consistency spot/secondary parser validation of 1353 newly generated items: **0 mismatches**; this is not independent pedagogical certification.
+- 132 new open-ended writing items: **human or validated rubric required**.
+- All 53 lesson cards remain draft; official neural training/Academy graduation approval remains **disabled**.
+- True family-disjoint independent transfer, sealed confirmation exams, teacher/grade review and real neural learning measurements remain pending.
+- Grade 4 onward, mathematics, Kiswahili, science, speech and image-learning datasets are **outside the scope** of this first text/language course.
+
+The working branch's coding agent can load this dataset via the `manifest.json` file list without modifying the historical source material.

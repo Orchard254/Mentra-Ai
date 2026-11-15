@@ -1,7 +1,7 @@
 {
   "schema_version": "mentra.attempt_first.pack.v1",
   "id": "academy-attempt-first-v1",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "source_release": "academy_materials_v1",
   "learning_method": "attempt -> feedback -> graded hints -> worked example -> supervised updates -> unaided transfer -> retention",
   "modality": "text_only",
@@ -21,8 +21,19 @@
     "lesson_cards": "lessons.jsonl",
     "guided_train": "train_guided.jsonl",
     "independent_attempt_train": "train_independent.jsonl",
+    "additional_train_banks": [
+      "expansion_foundations_train.jsonl",
+      "expansion_literacy_semantics_train.jsonl",
+      "expansion_language_train.jsonl"
+    ],
     "public_development_unanswered": "public_development_unanswered.jsonl",
-    "qa": "qa_report.json"
+    "public_scored_diagnostic_banks": [
+      "expansion_foundations_public_diagnostic.jsonl",
+      "expansion_literacy_semantics_public_diagnostic.jsonl",
+      "expansion_language_public_diagnostic.jsonl"
+    ],
+    "qa": "qa_report.json",
+    "grade_coverage": "GRADE_STATUS.md"
   },
   "content_status": {
     "all_53_lesson_cards_enriched": true,
@@ -31,14 +42,26 @@
     "independent_educator_review": "pending",
     "sealed_exams_outside_repo": "not yet prepared",
     "independent_transfer_set": "not yet prepared",
-    "grade_alignment_certified": false
+    "grade_alignment_certified": false,
+    "expanded_attempt_first_banks_complete": true,
+    "per_skill_training_and_public_diagnostic_material": true,
+    "all_19_structural_checks_passed": true,
+    "official_training_approved": false,
+    "official_unseen_exam_ready": false,
+    "rule_checked_new_items": 1353,
+    "open_ended_P3_items_require_rubric_review": 132,
+    "meaningful_generalization_claim_allowed": false
   },
   "policy": {
     "original_training_flags_must_not_be_overridden": true,
     "student_attempt_must_read_only_prompt": true,
     "teacher_only_answers_never_in_initial_prompt": true,
     "public_development_not_a_sealed_exam": true,
-    "no_promotion_from_sample_accuracy": true
+    "no_promotion_from_sample_accuracy": true,
+    "public_scored_diagnostic_gold_is_not_sealed_exam": true,
+    "do_not_train_on_public_scored_diagnostics": true,
+    "pilot_use": "development-only with explicit awareness of unapproved draft data; never official Academy promotion",
+    "source_approval_flags_unchanged": true
   },
   "canonical_sources": {
     "lessons": [
@@ -49,5 +72,121 @@
     "curriculum": "data/curricula/academy_materials_v1/units.jsonl",
     "source_english_corpus": "data/curricula/english/",
     "provenance": "Each row records original ID and Git blob SHA"
+  },
+  "counts": {
+    "competencies": 53,
+    "training_exercises": 1410,
+    "original_training_exercises": 310,
+    "expanded_training_exercises": 1100,
+    "public_development_total": 491,
+    "unanswered_public_development": 106,
+    "public_development_with_visible_teacher_gold": 385,
+    "worked_examples": 106,
+    "text_illustrations": 53,
+    "scaffold_levels": 265,
+    "contrastive_pairs": 49
+  },
+  "by_academy_stage": {
+    "F1": {
+      "competencies": 4,
+      "train": 120,
+      "public_development": 40
+    },
+    "F2": {
+      "competencies": 4,
+      "train": 116,
+      "public_development": 40
+    },
+    "F3": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "F4": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "K0": {
+      "competencies": 5,
+      "train": 134,
+      "public_development": 49
+    },
+    "K1": {
+      "competencies": 5,
+      "train": 150,
+      "public_development": 50
+    },
+    "K2": {
+      "competencies": 6,
+      "train": 198,
+      "public_development": 60
+    },
+    "P1": {
+      "competencies": 7,
+      "train": 148,
+      "public_development": 56
+    },
+    "P2": {
+      "competencies": 6,
+      "train": 124,
+      "public_development": 48
+    },
+    "P3": {
+      "competencies": 6,
+      "train": 120,
+      "public_development": 48
+    }
+  },
+  "by_school_grade": {
+    "PP1": {
+      "original_english_source_documents": 35,
+      "provisional_skill_cards": 5,
+      "training_exercises": 134,
+      "public_development_prompts": 49,
+      "educator_certified": false,
+      "model_mastery_proven": false
+    },
+    "PP2": {
+      "original_english_source_documents": 34,
+      "provisional_skill_cards": 10,
+      "training_exercises": 284,
+      "public_development_prompts": 99,
+      "educator_certified": false,
+      "model_mastery_proven": false
+    },
+    "G1": {
+      "original_english_source_documents": 46,
+      "provisional_skill_cards": 18,
+      "training_exercises": 496,
+      "public_development_prompts": 166,
+      "educator_certified": false,
+      "model_mastery_proven": false
+    },
+    "G2": {
+      "original_english_source_documents": 47,
+      "provisional_skill_cards": 19,
+      "training_exercises": 470,
+      "public_development_prompts": 164,
+      "educator_certified": false,
+      "model_mastery_proven": false
+    },
+    "G3": {
+      "original_english_source_documents": 50,
+      "provisional_skill_cards": 12,
+      "training_exercises": 244,
+      "public_development_prompts": 96,
+      "educator_certified": false,
+      "model_mastery_proven": false
+    }
+  },
+  "integration": {
+    "manifest_version": "0.2.0",
+    "initial_neural_prompt_field": "student_first_attempt.prompt",
+    "teacher_target_field": "teacher_only.expected_answer",
+    "lesson_ids_in": "lessons.jsonl",
+    "split_source_of_truth": "record.split",
+    "gold_visibility": "teacher_only not passed to student before independent attempt",
+    "legacy_source_english_documents_not_automatically_counted_as_attempt_first_exercises": true
   }
 }

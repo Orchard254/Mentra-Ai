@@ -34,7 +34,7 @@
       ]
     },
     "training": {
-      "responsibility": "Native corpus training and exact recovery; bounded foundation lesson continuation with parent hashes, declared replay and development retention gates; general K0-to-K1 continuation remains pending",
+      "responsibility": "Native corpus training and exact recovery; bounded foundation lesson continuation with parent hashes, declared replay and development retention gates; general K0-to-K1 continuation remains pending; research-only source-verified reading rehearsal is a scratch baseline, not accepted F1 continuation",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
@@ -43,7 +43,8 @@
         "lessons.py",
         "scaffolds.py",
         "readiness.py",
-        "academy.py"
+        "academy.py",
+        "reading.py"
       ]
     },
     "evaluation": {

@@ -122,7 +122,8 @@
       "test_module": "tests/unit/test_inference.py",
       "allowed_initial_py": [
         "generate.py",
-        "language.py"
+        "language.py",
+        "student.py"
       ]
     },
     "interfaces": {

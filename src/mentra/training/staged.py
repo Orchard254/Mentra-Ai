@@ -128,7 +128,11 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
                  'data_sha256':data.sha256},out/'tokenizer-manifest.json')
     atomic_json(c.raw,out/'curriculum.json')
     all_train=Packed([d for stage_data in data.stages.values() for d in stage_data.train],tokenizer,options.sequence_length)
-    started=time.monotonic();updates=0
+    if stop_stage is not None and p['index']>names.index(stop_stage):
+        write_reports(out,p,session)
+        print(f'STOP requested stage {stop_stage} is already complete; no further updates')
+        return p
+    started=invocation_started=time.monotonic();updates=0
     while p['index']<len(c.stages):
         i=p['index'];stage=c.stages[i];current=Packed(data.stages[stage.name].train,tokenizer,options.sequence_length)
         labels,steps=budget(stage,current,options)
@@ -157,8 +161,9 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
             p['stage_step']+=1;p['stage_labels']+=count;p['stage_replay_labels']+=old
             p['curves'].append({'stage':stage.name,'step':p['stage_step'],'global_step':session.global_step,
                                 'learning_rate':rate,'replay_labels':old,**stats})
-            elapsed=time.monotonic()-started
-            pause=(stop_steps is not None and updates>=stop_steps) or (options.max_runtime_seconds is not None and elapsed>=options.max_runtime_seconds)
+            now=time.monotonic();elapsed=now-started
+            runtime_expired=(options.max_runtime_seconds is not None and now-invocation_started>=options.max_runtime_seconds)
+            pause=(stop_steps is not None and updates>=stop_steps) or runtime_expired
             if p['stage_step']%options.eval_every==0 or p['stage_step']==steps or pause:
                 p['elapsed_seconds']+=elapsed;started=time.monotonic()
                 target,_pointer=snapshot(session,out,p,step=p['stage_step'],parent=parent)
@@ -184,6 +189,10 @@ def _run(c,data,out,resume,from_checkpoint,stop_stage,stop_steps,seed,device,tok
         target,_pointer=snapshot(session,out,p,step=p['stage_step'],parent=parent)
         write_reports(out,p,session)
         if stop_stage==stage.name or (stop_steps is not None and updates>=stop_steps):return p
+        if (p['index']<len(c.stages) and options.max_runtime_seconds is not None and
+            time.monotonic()-invocation_started>=options.max_runtime_seconds):
+            print(f"PAUSED after {stage.name}: configured runtime limit reached; resume with --resume")
+            return p
     p['status']='complete';p['final_heldout']=evaluate(session,data,tokenizer,names)
     snapshot(session,out,p,step=p['stage_step'],parent=parent)
     write_reports(out,p,session)

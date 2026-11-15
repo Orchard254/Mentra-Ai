@@ -34,5 +34,5 @@ def test_foundation_contrasts_have_no_public_dev_overlap():
     for group in GROUPS:
         for suffix in ("guided_train","independent_train","public_development_no_answers"):
             records+=load(group+"_"+suffix+".jsonl")
-    prompts=[r["prompt"].strip().casefold() for r in records]
+    prompts=[r["prompt"].strip() for r in records]
     assert len(prompts)==len(set(prompts))

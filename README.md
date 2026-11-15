@@ -156,8 +156,11 @@ Selective position checks also require off-target-positive and distractor-negati
 V2 staged training is isolated from accepted project weights. Existing V2 defaults
 remain locked; custom optimizer, seed, model, device or precision settings require
 `"experiment": true` in the curriculum (or `v2 train --experiment`). That mode has
-no default time cap; set `training.max_runtime_seconds` to bound it. Every setting
-and the frozen tokenizer hash are stored in native checkpoints. CPU uses FP32;
+no default time cap; set `training.max_runtime_seconds` to bound it.
+The limit covers the training loop of one invocation across checkpoints and stages;
+`--resume` receives a fresh time allowance. A limit is checked after each update,
+and a completed stage is evaluated and saved before pausing.
+Every setting and the frozen tokenizer hash are stored in native checkpoints. CPU uses FP32;
 optional GPU `bf16`/`fp16` autocast requires compatible CUDA hardware.
 
 Install and run the complete CPU demo (three stages, 96 documents each):

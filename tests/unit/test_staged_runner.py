@@ -55,6 +55,9 @@ def test_failed_stage_keeps_last_good_and_requires_new_run(tmp_path):
 def test_stage_checkpoint_restart_and_changed_data_refusal(tmp_path):
     config=make_curriculum(tmp_path);out=tmp_path/'source'
     run_curriculum(config,out,stop_after_stage='letters')
+    stopped=run_curriculum(config,out,resume=True,stop_after_stage='letters')
+    assert stopped['index']==1 and len(stopped['curves'])==4
+    assert not (out/'stage-words.pt').exists()
     run_curriculum(config,out,resume=True)
     run_curriculum(config,tmp_path/'child',from_checkpoint=out/'stage-letters.pt')
     # Explicit optimizer_reset=False also preserves native optimizer and sampler state across run folders.
@@ -156,3 +159,35 @@ def test_partial_epoch_budget_and_optimizer_reset(tmp_path):
         assert result['labels']==ceil(data.stages[result['stage']].tokens(tok)*.17)
         assert result['replay_labels']==replay_quota(result['labels'],.15 if result['stage']!='letters' else 0)
     assert load(out/'stage-sentences.pt')['optimizer_steps']==p['stage_step']
+
+
+@pytest.mark.parametrize('limit', [2., 4.])
+def test_runtime_limit_survives_checkpoints_and_stage_boundaries(tmp_path, monkeypatch, limit):
+    from types import SimpleNamespace
+    import mentra.training.staged as engine
+
+    torch.set_num_threads(1)
+    config=make_curriculum(tmp_path);raw=json.loads(config.read_text())
+    raw['training']['max_runtime_seconds']=limit;raw['checkpoint_every']=1
+    config.write_text(json.dumps(raw))
+    clock=[0.]
+    monkeypatch.setattr(engine, 'time', SimpleNamespace(monotonic=lambda: clock[0]))
+    full=run_curriculum(config,tmp_path/'full')
+    original_update=engine.Session.update
+
+    def timed_update(self, examples):
+        result=original_update(self,examples)
+        clock[0]+=1.
+        return result
+
+    monkeypatch.setattr(engine.Session,'update',timed_update)
+    out=tmp_path/'limited';paused=run_curriculum(config,out)
+    assert len(paused['curves'])==int(limit)
+    assert paused['index']==(1 if limit==4 else 0)
+    assert paused['stage_step']==int(limit)
+    for _ in range(12):
+        resumed=run_curriculum(config,out,resume=True)
+        if resumed['status']=='complete':break
+    assert resumed['status']=='complete'
+    assert resumed['curves']==full['curves']
+    assert load(out/'stage-sentences.pt')['weights_sha256']==load(tmp_path/'full'/'stage-sentences.pt')['weights_sha256']

@@ -10,10 +10,10 @@
   "train": 184,
   "development": 32,
   "stage_counts": {
-    "train:letters": 11,
+    "train:letters": 9,
     "train:sentences": 91,
     "train:paragraphs": 32,
-    "train:stories": 50,
+    "train:stories": 52,
     "development:letters": 1,
     "development:sentences": 9,
     "development:paragraphs": 7,
@@ -24,13 +24,14 @@
     "normalized_duplicate_count": 0,
     "source_hash_fields_present": true,
     "source_hashes_recomputed_in_conversion": false,
-    "source_hashes_verified_by_native_loader_test": "pending execution",
+    "source_hashes_verified_by_native_loader_test": "3 passed on fb29cc473609f7022e69cc4b42c74c95accb22af; corrected-head rerun recorded separately",
     "family_split_overlap": 0,
     "train_dev_shared_12word": 0,
     "semantic_near_duplicate_review": "pending",
     "independent_educator_review": "pending",
     "hosted_CI": "unavailable",
-    "actual_training": "not performed"
+    "actual_training": "not performed",
+    "source_texts_compared_to_immutable_git_records": 216
   },
   "source_blob_shas": {
     "data/curricula/english/mentra_v2_curriculum_pilot_v01/train/lm_documents.jsonl": "ca9494ceef06a1f49ea935828c74053d03635313",
@@ -40,5 +41,12 @@
     "data/curricula/english/foundations_batch02_v0.3.0/train/lm_documents.jsonl": "15d76c3f7868eacd369b10d81a148be2c205af97",
     "data/curricula/english/foundations_batch02_v0.3.0/dev/lm_documents.jsonl": "49897ecb8a81a9cb0bbf501d772b7552ff8aeecf",
     "data/curricula/english/academy_batch03_v0.4.0/corpus.jsonl": "60a68b21368002e32768199c4b89b77fba48e4a6"
+  },
+  "stage_review": {
+    "corrected_ids": [
+      "academy-batch02-B02-READ-012",
+      "academy-batch02-B02-READ-018"
+    ],
+    "reason": "Connected reading about written correspondence is not letter-identity teaching; text/hash/original fields unchanged."
   }
 }

@@ -53,3 +53,11 @@ def test_academy_original_rights_and_source_tracking():
         and d["source_file"]
         for d in docs
     )
+
+
+def test_reading_about_correspondence_is_not_letter_identity():
+    docs = {d['id']: d for d in load_documents(DOCS)}
+    for identity in ('academy-batch02-B02-READ-012', 'academy-batch02-B02-READ-018'):
+        assert docs[identity]['stage'] == 'stories'
+        assert docs[identity]['source_kind'] == 'reading'
+        assert docs[identity]['stage_mapping_reason'] == 'connected_reading_manual_review_not_letter_identity'

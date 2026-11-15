@@ -62,6 +62,18 @@ def test_matched_comparison_retains_each_seed(tmp_path):
     result = compare((a, b), tmp_path / "compare", seeds=(3, 4), experiment=True)
     assert len(result["individual_results"]) == 4
     assert len(result["paired_checks"]) == 4
+    for seed in (3, 4):
+        a = next(x for x in result["individual_results"]
+                 if x["seed"] == seed and x["method"] == "attempt-first")["lessons"][0]
+        b = next(x for x in result["individual_results"]
+                 if x["seed"] == seed and x["method"] == "teach-first")["lessons"][0]
+        ac, bc = a["training"]["costs"], b["training"]["costs"]
+        assert ac["new_labels"] == bc["new_labels"]
+        assert ac["updates"] == bc["updates"]
+        assert ac["guided_new_examples"] < bc["guided_new_examples"]
+        assert ac["independent_new_examples"] > bc["independent_new_examples"]
+        assert (ac["guided_new_examples"] + ac["independent_new_examples"]
+                == bc["guided_new_examples"] + bc["independent_new_examples"])
 
 
 def test_retention_alone_rejects_and_optimizer_continuation_works(tmp_path):

@@ -1,0 +1,54 @@
+{
+  "release": "Mentra Academy full core written-language course",
+  "version": "1.0.0-preparation",
+  "date": "2026-11-15",
+  "training_enabled": false,
+  "ready_for_lessons": false,
+  "first_release_stages": [
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "K0",
+    "K1",
+    "K2",
+    "P1",
+    "P2",
+    "P3"
+  ],
+  "competencies": 53,
+  "existing_documents": {
+    "total": 328,
+    "train": 269,
+    "development": 59,
+    "batches": [
+      "academy_native_v05",
+      "academy_batch04_v0.6.0",
+      "academy_batch05_v0.7.0",
+      "academy_batch06_grounded_reading_v0.8.0",
+      "academy_batch07_sentence_composition_v0.9.0",
+      "academy_batch08_grammar_relations_v1.0.0"
+    ]
+  },
+  "subsequent_subjects": [
+    "mathematics",
+    "Kiswahili",
+    "environmental learning",
+    "science",
+    "computing"
+  ],
+  "future_modalities": [
+    "audio/speech requires actual audio data",
+    "vision requires actual image data"
+  ],
+  "required_before_teaching": [
+    "all 53 competencies have editorially reviewed complete teaching packages",
+    "review train independent answers and lesson prerequisites",
+    "check contamination and dev/train family separation",
+    "test native loaders and full local suite",
+    "prepare protected exams outside public repo",
+    "confirm accepted V2 student weights and frozen tokenizer"
+  ],
+  "source_rights": "original in-project authorized content; KICD broad topic reference only",
+  "F0": "engineering diagnostic only, not student lesson"
+}

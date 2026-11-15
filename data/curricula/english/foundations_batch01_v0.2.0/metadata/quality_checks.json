@@ -1,0 +1,26 @@
+{
+  "all_source_hashes_verified": true,
+  "counts": {
+    "G1": 10,
+    "G2": 10,
+    "G3": 12,
+    "PP1": 10,
+    "PP2": 10
+  },
+  "dev_documents": 5,
+  "dev_questions": 10,
+  "exact_doc_duplicates": 0,
+  "notes": [
+    "No sealed exams published",
+    "Human grammar review pending",
+    "Independent inventory, not official KICD row mapping",
+    "Audio language outcomes excluded",
+    "Exercises nested within training lesson texts; do not double-count"
+  ],
+  "source_family_overlap": false,
+  "split_overlap_exact_text": 0,
+  "status": "automated_checks_passed_human_review_pending",
+  "total_inventory": 52,
+  "train_lessons": 15,
+  "train_worked_items": 45
+}

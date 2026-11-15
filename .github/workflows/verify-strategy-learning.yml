@@ -1,0 +1,53 @@
+name: Mentra V2 strategy learning verification
+on:
+  push:
+    branches:
+      - experiment/attempt-first-learning
+    paths:
+      - .github/workflows/verify-strategy-learning.yml
+      - src/mentra/curriculum/strategies.py
+      - src/mentra/curriculum/coaching.py
+      - src/mentra/data/strategy_fixtures.py
+      - src/mentra/data/lessons.py
+      - src/mentra/training/exercises.py
+      - src/mentra/evaluation/exercises.py
+      - src/mentra/evaluation/graduation.py
+      - scripts/demo_strategy_learning.py
+      - tests/unit/test_strategy_learning.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  strategy-learning:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install native V2 CPU runtime and tests
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install 'torch>=2.2,<3' --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e '.[dev]'
+      - name: Strategy-specific regression tests
+        run: python -m pytest -q tests/unit/test_strategy_learning.py
+      - name: Verify all maintained unit and integration tests
+        run: python -m pytest -q tests
+      - name: Inspect teaching and discovery contract
+        run: python scripts/demo_strategy_learning.py
+      - name: Native candidate training, strict solution and strategy gates
+        run: python scripts/demo_strategy_learning.py --native --out runs/strategy-ci --device cpu
+      - name: Preserve experimental evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mentra-strategy-learning-engineering-evidence
+          path: runs/strategy-ci/
+          retention-days: 14
+          if-no-files-found: ignore

@@ -120,3 +120,14 @@ def audit_separation(training: list[dict], probes: list[dict]) -> dict:
         raise ValueError('TRAIN/heldout replacement overlap')
     return {'train_rows': len(train), 'heldout_rows': len(probes), 'full_prompt_answer_family_frame_replacement_overlap': 0,
             'scope': 'task dataset separation; literal replacement operation and ___ necessarily shared'}
+
+
+def validate_unrelated_controls(records: list[dict], identities: list[str] | tuple[str, ...]) -> None:
+    """Lexical guard, not a semantic certificate: blank teaching cannot be unrelated control."""
+    import re
+    found = [r for r in records if r['id'] in identities]
+    if len(found) != len(identities) or len(set(identities)) != len(identities):
+        raise ValueError('missing/duplicate unrelated control sources')
+    for r in found:
+        if r['split'] != 'train' or r['stage'] != 'sentences' or re.search(r'___|\bblank\b', r['text'], re.IGNORECASE):
+            raise ValueError('control is not unrelated: requires TRAIN sentences without missing-text markers or blank teaching')

@@ -7,7 +7,7 @@ from pathlib import Path
 from ..artifacts.checkpoints import file_sha256
 from ..artifacts.language import atomic_json, load, restore_model
 from ..curriculum.planner import RetentionPolicy, accepted, ledger_lock, record_decision, verdict
-from ..data.blanks import audit_separation, teaching_documents, validate_rows
+from ..data.blanks import audit_separation, teaching_documents, validate_rows, validate_unrelated_controls
 from ..data.documents import validate_documents
 from ..evaluation.academy import assert_unseen
 from ..evaluation.blanks import evaluate, mastery_reasons, old_behavior, readiness
@@ -50,6 +50,7 @@ def run_blank(*, rows, diagnostic, corpus, prior, tokenizer, plan_path: Path, ob
     if digest(observations) != plan['observations_sha256'] or observations['tasks_sha256'] != digest(rows):
         raise ValueError('actual TRAIN mistake evidence changed')
     records = validate_documents(prior + corpus.records)
+    validate_unrelated_controls(records, plan['control_ids'])
     output.mkdir(parents=True, exist_ok=False)
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)

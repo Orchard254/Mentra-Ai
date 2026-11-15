@@ -48,3 +48,14 @@ PR168/169 records are not automatically ingested. No examination-driven retries,
 weight overwrite, paid compute, hosted-CI claim or self-merge. After a second distinct
 complete failure record a design review before further attempts; retain all gains
 and negative research evidence.
+
+## Post-run control-boundary correction
+
+The immutable first protocol#175 selected two legacy grammar documents that each
+contained a blank question. Although they did not teach supplied-text replacement,
+they were not a clean blank-free unrelated control. Record this selection error in
+results; do not replace controls or rerun after examination. New executions must
+reject explicit___/blank-teaching control sources before scoring or updates. This
+is a lexical guard, not a complete semantic independence certificate. Reproducing
+the historical flawed-control run requires its exact published source26edc52;
+current corrected code intentionally rejects that historical control selection.

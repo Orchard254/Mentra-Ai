@@ -90,6 +90,9 @@ def test_three_native_arms_stop_at_train_gate_and_reject(trained_language, tmp_p
     # Short fixture-only feedback avoids imposing the target tokenizer/context on a smoke fixture.
     import mentra.data.blanks as teacher
     monkeypatch.setattr(teacher, 'teacher_explanation', lambda r, o: 'Write ' + r['answer'] + '.')
+    corpus = AcademyCorpus.load(ROOT/'data/curricula/english/academy_native_v05/documents.jsonl')
+    controls = [r['id'] for r in corpus.records if r['stage']=='sentences' and r['split']=='train'
+                and '___' not in r['text'] and 'blank' not in r['text'].casefold()][:2]
     prior, tok, run = trained_language; ledger = tmp_path/'ledger'; parent = register_root(run['checkpoint'], ledger)
     rows = [row('b0', level='B0', mode='copy'),row('b1',level='B1'),row('b2',level='B2',mode='missing')]
     observations = diagnose_train(rows, tok, ledger, tmp_path/'observations.json', max_new_tokens=2)
@@ -108,7 +111,7 @@ def test_three_native_arms_stop_at_train_gate_and_reject(trained_language, tmp_p
           'steps_per_level':1,'length':128,'labels_per_step':8,'eval_every':1,'max_runtime_seconds_per_stage':60,
           'max_new_tokens':2,'old_behavior_prefix_lengths':[2], 'train_readiness_min':1.,
           'mastery_min':.8,'format_min':.8,'gain_min':.25,'control_margin_min':.15,'old_behavior_max_drop':.1,
-          'control_ids':['academy-pilot-S1-02','academy-pilot-S1-03']}
+          'control_ids':controls}
     path=tmp_path/'plan.json';path.write_text(json.dumps(plan))
     result=run_blank(rows=rows, diagnostic=probes, corpus=AcademyCorpus.load(ROOT/'data/curricula/english/academy_native_v05/documents.jsonl'),
                      prior=prior, tokenizer=tok, plan_path=path, observations_path=tmp_path/'observations.json', ledger=ledger,
@@ -125,3 +128,14 @@ def test_three_native_arms_stop_at_train_gate_and_reject(trained_language, tmp_p
     assert mastery_reasons(plan,result['baseline']['tasks'],assessment,result['arms']['unrelated-control']['tasks'])
     model=restore_model(states[0]); measured=evaluate(model,tok,[probes[0]],2)
     assert measured['items'][0]['output']['source']=='unedited native V2 model output'
+
+
+def test_blank_related_control_is_rejected_before_any_training():
+    from mentra.data.blanks import validate_unrelated_controls
+    clean = {'id':'clean','split':'train','stage':'sentences','text':'The wind moves the leaves.'}
+    validate_unrelated_controls([clean], ['clean'])
+    for text in ['Complete with a verb: The farmer ___ maize.', 'A lesson about a blank.']:
+        with pytest.raises(ValueError, match='not unrelated'):
+            validate_unrelated_controls([{**clean,'text':text}], ['clean'])
+    with pytest.raises(ValueError, match='missing/duplicate'):
+        validate_unrelated_controls([clean], ['clean','clean'])

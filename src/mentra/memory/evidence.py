@@ -6,12 +6,11 @@ Unsupported grammar must abstain instead of inferring from shared keywords.
 """
 from __future__ import annotations
 
-import json
 import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from .continual import ReadingMemory, connect, distinctive, tokenize
+from .continual import ReadingMemory, connect
 
 WORD = r"[\w]+(?:'[\w]+)?"
 TERM = rf"(?:{WORD})(?:\s+{WORD}){{0,3}}"

@@ -1,0 +1,34 @@
+{
+  "counts": {
+    "dev_docs": 5,
+    "dev_questions": 10,
+    "inventory": 52,
+    "train_docs": 15,
+    "train_worked_items": 45
+  },
+  "created": "2026-11-15",
+  "files": {
+    "CURRICULUM_SOURCES.md": "79c59d5fa92697fff19b3fdf7edeaf64aa8d5336184c8c8a8f6ccb897a5d2bf7",
+    "QUALITY_REPORT.md": "fe4db7f85a86589b905c649f96571cc7504bda82434d37ecb0ebd13da9d6fbc2",
+    "README.md": "1b9497752767033fd60b24f8da58ca35938475e716f6d4827dd9a2962718c5ec",
+    "curriculum/foundational_inventory.jsonl": "d1055595efd8d54c1d6ff40f48459d6cf1c40d18e36eeb68501c8bf4b4b00030",
+    "dev/development_documents.jsonl": "ce97407cc31f9611c5470004de02b62bff754df4f5b2538c9e2aedf225d0e496",
+    "dev/development_questions.jsonl": "8bbf93b46348a2d2725eae4090d0006896ebe03501b9b59f3704dcac5604dad7",
+    "metadata/quality_checks.json": "3aef871c6ca1aef5f47128484fa4ac2ca57471d8e3aaf7cee845d170ce953024",
+    "train/lesson_documents.jsonl": "e2b54ad791acce9e452252e6e458bcae13cf1e09a94514e6102e0cb10ca55e08",
+    "train/worked_exercises.jsonl": "a7bb8d2800f95155f805f3728eb062acb237d137936e49b69b420c3033ed7d50"
+  },
+  "kind": "original_curriculum_aligned_dataset",
+  "project": "Mentra V2",
+  "redistribution": "publication_approved_reuse_license_unspecified",
+  "source_class": "independently_authored_KICD_themes_inspiration",
+  "sources": {
+    "G1": "https://kicd.ac.ke/cbc-materials/lower-primary/",
+    "G2": "https://kicd.ac.ke/cbc-materials/lower-primary/",
+    "G3": "https://kicd.ac.ke/cbc-materials/lower-primary/",
+    "PP1": "https://kicd.ac.ke/wp-content/uploads/2024/02/PP1.LANGUAGE.ACTIVITIES.pdf",
+    "PP2": "https://kicd.ac.ke/wp-content/uploads/2024/10/Pre-Primary-2-Designs-Revised.pdf"
+  },
+  "status": "pilot_human_review_pending",
+  "version": "0.2.0-b01"
+}

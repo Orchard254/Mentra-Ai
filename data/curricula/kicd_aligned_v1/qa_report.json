@@ -44,138 +44,13 @@
     "all_lessons_have_progressive_hints": true,
     "no_explicit_word_class_prompts": true,
     "training_not_automatically_approved": true,
-    "minimum_per_lesson": true
+    "minimum_per_lesson": true,
+    "unique_prompt_strings_across_training_and_public_development": true,
+    "pp2_counting_progresses_to_6_through_10": true,
+    "pp2_greetings_distinct_from_pp1": true,
+    "grade1_public_number_probes_hold_out_other_numbers": true
   },
-  "identical_prompt_pairs": [
-    [
-      "KICD-PP2-LANG-GREET-TR-001",
-      "KICD-PP1-LANG-GREET-TR-001"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-002",
-      "KICD-PP1-LANG-GREET-TR-002"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-003",
-      "KICD-PP1-LANG-GREET-TR-003"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-004",
-      "KICD-PP1-LANG-GREET-TR-004"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-005",
-      "KICD-PP1-LANG-GREET-TR-005"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-006",
-      "KICD-PP1-LANG-GREET-TR-006"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-001",
-      "KICD-PP1-MATH-COUNT-TR-001"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-002",
-      "KICD-PP1-MATH-COUNT-TR-002"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-003",
-      "KICD-PP1-MATH-COUNT-TR-003"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-004",
-      "KICD-PP1-MATH-COUNT-TR-004"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-005",
-      "KICD-PP1-MATH-COUNT-TR-005"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-007",
-      "KICD-PP1-LANG-GREET-TR-007"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-008",
-      "KICD-PP1-LANG-GREET-TR-008"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-009",
-      "KICD-PP1-LANG-GREET-TR-009"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-010",
-      "KICD-PP1-LANG-GREET-TR-010"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-011",
-      "KICD-PP1-LANG-GREET-TR-011"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-TR-012",
-      "KICD-PP1-LANG-GREET-TR-012"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-011",
-      "KICD-PP1-MATH-COUNT-TR-011"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-TR-012",
-      "KICD-PP1-MATH-COUNT-TR-012"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-DV-013",
-      "KICD-PP1-LANG-GREET-DV-013"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-DV-014",
-      "KICD-PP1-LANG-GREET-DV-014"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-DV-015",
-      "KICD-PP1-LANG-GREET-DV-015"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-DV-016",
-      "KICD-PP1-LANG-GREET-DV-016"
-    ],
-    [
-      "KICD-PP2-LANG-GREET-DV-017",
-      "KICD-PP1-LANG-GREET-DV-017"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-DV-013",
-      "KICD-PP1-MATH-COUNT-DV-013"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-DV-014",
-      "KICD-PP1-MATH-COUNT-DV-014"
-    ],
-    [
-      "KICD-PP2-MATH-COUNT-DV-015",
-      "KICD-PP1-MATH-COUNT-DV-015"
-    ],
-    [
-      "KICD-G1-MATH-NUMBER-DV-013",
-      "KICD-G1-MATH-NUMBER-TR-006"
-    ],
-    [
-      "KICD-G1-MATH-NUMBER-DV-014",
-      "KICD-G1-MATH-NUMBER-TR-007"
-    ],
-    [
-      "KICD-G1-MATH-NUMBER-DV-015",
-      "KICD-G1-MATH-NUMBER-TR-008"
-    ],
-    [
-      "KICD-G1-MATH-NUMBER-DV-016",
-      "KICD-G1-MATH-NUMBER-TR-009"
-    ],
-    [
-      "KICD-G1-MATH-NUMBER-DV-017",
-      "KICD-G1-MATH-NUMBER-TR-010"
-    ]
-  ],
+  "identical_prompt_pairs": [],
   "blocked": {
     "educator_review": true,
     "full_curriculum_coverage": true,
@@ -184,5 +59,6 @@
     "spoken_and_practical_skill_testing": true
   },
   "approval": "DRAFT_NOT_KICD_APPROVED",
-  "copyright": "All prompt wording is newly authored; official KICD designs linked for general curriculum alignment only"
+  "copyright": "All prompt wording is newly authored; official KICD designs linked for general curriculum alignment only",
+  "note": "Removed exact PP1/PP2 duplicates and held out new Grade 1 numbers. Grade-labelled material remains unapproved draft."
 }

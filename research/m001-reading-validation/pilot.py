@@ -4,7 +4,6 @@ import json
 import random
 import statistics
 import tempfile
-from collections import Counter
 from pathlib import Path
 from mentra.memory.continual import ReadingMemory, tokenize, spans, retained_token_coverage
 

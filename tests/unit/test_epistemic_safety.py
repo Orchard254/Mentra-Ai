@@ -54,3 +54,24 @@ def test_exactly_once_source_identity(tmp_path):
     assert memory.read("The cow eats grass.", "same")["reimported"] is True
     res = EvidenceReader(db).ask("Does cow eat grass?")
     assert res["positive_count"] == 1
+
+def test_altered_observation_cannot_forge_source_evidence(tmp_path):
+    from mentra.memory.continual import connect
+    db = tmp_path / "altered.sqlite"
+    ReadingMemory(db).read("The cow is not an animal. The cow eats grass.", "original")
+    with connect(db) as conn:
+        conn.execute("UPDATE observations SET raw='The cow is an animal.' WHERE ordinal=0")
+    got = EvidenceReader(db).ask("Is cow an animal?")
+    assert got["status"] == "source_integrity_failure"
+    assert got["answer"] is None and not got["evidence"]
+
+
+def test_changed_document_content_invalidates_source_hash(tmp_path):
+    from mentra.memory.continual import connect
+    db = tmp_path / "changed.sqlite"
+    ReadingMemory(db).read("The cow is an animal.", "original")
+    with connect(db) as conn:
+        conn.execute("UPDATE documents SET original='The cow is a vehicle.' WHERE source='original'")
+    got = EvidenceReader(db).ask("Is cow an animal?")
+    assert got["status"] == "source_integrity_failure"
+    assert got["answer"] is None

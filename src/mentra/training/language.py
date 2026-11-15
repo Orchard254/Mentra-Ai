@@ -1,11 +1,12 @@
 """Native V2 next-token gradients and strict same-run recovery."""
 from __future__ import annotations
 
-from dataclasses import asdict, dataclass
+import hashlib
 import math
-from pathlib import Path
 import random
 import time
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 import torch
 
@@ -51,6 +52,14 @@ class LanguageOptions:
             raise ValueError('optimizer differs from locked V2 baseline')
 
 
+def engine_fingerprint() -> str:
+    root = Path(__file__).resolve().parents[1]
+    digest = hashlib.sha256(str(torch.__version__).encode())
+    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+        digest.update((root / name).read_bytes())
+    return digest.hexdigest()
+
+
 def learning_rate(step: int, options: LanguageOptions) -> float:
     warmup = max(1, math.ceil(options.total_steps * options.warmup_fraction))
     if step <= warmup:
@@ -72,17 +81,31 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     development = select(records, 'development', options.stages)
     if not training or not development:
         raise ValueError('lesson requires both training and development documents')
-    if not {d['sha256'] for d in training}.issubset({s[1] for s in tokenizer.sources}):
-        # New lessons may contain new text but must explicitly continue accepted weights.
-        if not _continuation and not resume_from:
-            raise ValueError('initial teaching sources absent from tokenizer fitting receipts')
-    sources = {'train': source_digest(training), 'development': source_digest(development),
-               'receipts': [(d['id'], d['sha256'], d['split']) for d in training + development]}
+    if {d['sha256'] for d in development} & {s[1] for s in tokenizer.sources}:
+        raise ValueError('development source leaked into tokenizer fitting')
+    # New lessons may contain new text, but only when continuing existing weights.
+    if not _continuation and not resume_from and not {d['sha256'] for d in training}.issubset(
+        {s[1] for s in tokenizer.sources}
+    ):
+        raise ValueError('initial teaching sources absent from tokenizer fitting receipts')
+    saved = load(resume_from) if resume_from else None
+    origin = saved or _continuation or {}
+    replay_ids = tuple(origin.get('replay_ids', ()))
+    retention_ids = tuple(origin.get('retention_ids', ()))
+    replay = [d for d in records if d['id'] in replay_ids]
+    retention = [d for d in records if d['id'] in retention_ids]
+    if len(replay) != len(replay_ids) or len(retention) != len(retention_ids):
+        raise ValueError('missing previous-lesson sources')
+    if {d['id'] for d in training} & set(replay_ids):
+        raise ValueError('new lesson must declare distinct current and replay sources')
+    sources = {'replay': source_digest(replay), 'retention': source_digest(retention), 'train': source_digest(training), 'development': source_digest(development),
+               'receipts': [(d['id'], d['sha256'], d['split']) for d in training + development + replay + retention]}
     protocol = asdict(options)
     if _continuation and resume_from:
         raise ValueError('recovery and new lesson are separate operations')
-    saved = load(resume_from) if resume_from else None
     if saved:
+        if saved.get('engine_fingerprint') != engine_fingerprint():
+            raise ValueError('exact recovery requires the same native engine/Torch revision')
         if (saved['config'] != asdict(cfg) or saved['tokenizer_sha256'] != tokenizer.sha256 or
             saved['sources'] != sources or saved['protocol'] != protocol):
             raise ValueError('exact recovery protocol/source/tokenizer/config mismatch')
@@ -98,14 +121,13 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             raise RuntimeError('measured target exceeds declared CPU/memory/runtime budget')
     torch.manual_seed(options.seed)
     random.seed(options.seed)
-    model = restore_model(saved) if saved else LanguageModel(cfg)
+    if _continuation and _continuation['config'] != asdict(cfg):
+        raise ValueError('new lesson cannot change target/smoke lineage shape')
+    model = restore_model(origin) if origin else LanguageModel(cfg)
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
-    state = saved or {}
-    if _continuation:
-        model.load_state_dict(_continuation['model'], strict=True)
-        state = _continuation
+    state = origin
     parent = state.get('parent')
     global_step = state.get('global_step', 0)
     tokens_seen = state.get('tokens', 0)
@@ -118,6 +140,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
     train_data = windows(training, tokenizer, options.sequence_length, split='train')
+    replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     dev_data = windows(development, tokenizer, options.sequence_length, split='development')
     if not history:
         history.append({'step': 0, 'train': next_token_metrics(model, train_data),
@@ -133,7 +156,15 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
         budget = options.batch_size * options.sequence_length
-        x, y = sample_tokens(train_data, budget, rng)
+        old_budget = (step * budget * 15 // 100 - replay_presented) if replay_data else 0
+        new_budget = budget - old_budget
+        x, y = sample_tokens(train_data, new_budget, rng)
+        if old_budget:
+            old_x, old_y = sample_tokens(replay_data, old_budget, rng)
+            width = max(x.shape[1], old_x.shape[1])
+            pad = torch.nn.functional.pad
+            x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
+            y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
@@ -146,7 +177,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         optimizer.step()
         global_step += 1
         tokens_seen += budget
-        new_presented += budget
+        new_presented += new_budget
+        replay_presented += old_budget
         if step % options.eval_every == 0 or step == stop:
             current_hash = weights_digest(model)
             if current_hash == initial_hash:
@@ -155,7 +187,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                             'learning_rate': optimizer.param_groups[0]['lr'],
                             'train': next_token_metrics(model, train_data),
                             'development': next_token_metrics(model, dev_data)})
-            checkpoint = {'schema': SCHEMA, 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
+            checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
                           'tokens': tokens_seen, 'cpu_rng': torch.get_rng_state(), 'sampler_rng': rng.get_state(),
@@ -164,7 +196,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'lesson_id': options.lesson_id, 'initial_weights_sha256': initial_hash,
                           'hardware': hardware, 'sampling_manifest': {'seed': 42, 'greedy': True,
                           'max_new_tokens': 40, 'prompt': 'The'}, 'replay_presented': replay_presented,
-                          'new_presented': new_presented}
+                          'new_presented': new_presented, 'replay_ids': replay_ids,
+                          'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
+                          bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0}
             last_checkpoint = save(checkpoint, output)
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,

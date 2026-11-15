@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 import torch
 
-from mentra.data.documents import load_documents, select, validate_documents, windows, sample_tokens, assigned_split
+from mentra.data.documents import assigned_split, load_documents, sample_tokens, select, validate_documents, windows
 from mentra.tokenization.bpe import ByteBPE
 
 PATH = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'

@@ -1,0 +1,21 @@
+{
+  "schema": "mentra-v2-development-acceptance",
+  "status": "accepted_development",
+  "checkpoint": "/workspace/scratch/1f23dd50e066/mentra/output/v2/root/step-00000020.pt",
+  "checkpoint_sha256": "a6e18fa83023424d9c95d0337761f2a20d4ada4224881bd89dc8aeaab7df85ea",
+  "weights_sha256": "010ef6b4846c2a51ebd3d29938dc6b20155e7e247883b079df112097e42c8cfa",
+  "lesson_id": "V2/letters-001",
+  "parent_checkpoint_sha256": null,
+  "previous_decision_digest": null,
+  "policy": {
+    "max_loss_increase": 0.25,
+    "min_new_improvement": 0.0
+  },
+  "retention_before": {},
+  "retention_after": {},
+  "reasons": [],
+  "profile": "target",
+  "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+  "review": "owner-authorized self-review, not independent confirmation",
+  "digest": "d9f18053bfa5433021e4bfc7b82caf0ea147940d136eac39539a59ee28f801be"
+}

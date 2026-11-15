@@ -1,11 +1,11 @@
 """Rights-checked document splits and independent causal windows for V2."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import hashlib
 import json
-from pathlib import Path
 import unicodedata
+from dataclasses import dataclass
+from pathlib import Path
 
 import torch
 

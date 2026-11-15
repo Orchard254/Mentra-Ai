@@ -1,8 +1,8 @@
 """Native V2 causal language Transformer; no V1 imports or pretrained state."""
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import torch
 from torch import nn

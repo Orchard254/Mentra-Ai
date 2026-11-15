@@ -39,6 +39,17 @@ def add_commands(sub) -> None:
     for flag in ('corpus', 'tokenizer', 'output', 'checkpoint'):
         recover.add_argument('--' + flag, type=Path, required=True)
     recover.add_argument('--stop-after', type=int)
+    accept = commands.add_parser('accept-root', help='accept development root; no Academy mastery')
+    accept.add_argument('--checkpoint', type=Path, required=True)
+    accept.add_argument('--ledger', type=Path, required=True)
+    lesson = commands.add_parser('continue', help='NEW lesson from accepted weights with 15% replay')
+    for flag in ('corpus', 'tokenizer', 'output', 'ledger'):
+        lesson.add_argument('--' + flag, type=Path, required=True)
+    lesson.add_argument('--lesson-id', required=True)
+    lesson.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    lesson.add_argument('--steps', type=int, default=40)
+    lesson.add_argument('--length', type=int, default=128)
+    lesson.add_argument('--max-runtime', type=float, default=600.)
     gen = commands.add_parser('generate', help='independent unedited native model sampling')
     gen.add_argument('--checkpoint', type=Path, required=True)
     gen.add_argument('--prompt', required=True)
@@ -52,6 +63,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'accept-root':
+        from ..curriculum.planner import register_root
+        return register_root(args.checkpoint, args.ledger)
     if args.operation == 'probe':
         return probe()
     if args.operation == 'fit-tokenizer':
@@ -63,6 +77,13 @@ def execute(args: argparse.Namespace) -> dict:
                         temperature=args.temperature, greedy=not args.sample)
     records = load_documents(args.corpus)
     tokenizer = ByteBPE.load(args.tokenizer)
+    if args.operation == 'continue':
+        from ..curriculum.planner import accepted
+        from ..training.continuation import continue_lesson
+        profile = accepted(args.ledger)['profile']
+        options = LanguageOptions(total_steps=args.steps, sequence_length=args.length,
+            profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime)
+        return continue_lesson(records, tokenizer, args.output, options, args.ledger)
     if args.operation == 'recover':
         state = load(args.checkpoint)
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),

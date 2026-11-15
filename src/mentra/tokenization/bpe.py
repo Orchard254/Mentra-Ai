@@ -1,12 +1,13 @@
 """Offline, frozen byte BPE for the native V2 lineage (V1 stays untouched)."""
 from __future__ import annotations
 
-from collections import Counter
-from dataclasses import dataclass
 import hashlib
 import json
+from collections import Counter
+from collections.abc import Iterable
+from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
-from typing import Iterable
 
 SPECIALS = {"PAD": 0, "BOS": 1, "EOS": 2, "DOCSEP": 3}
 BYTE_OFFSET = 4
@@ -128,7 +129,7 @@ class ByteBPE:
         merges = []
         vocab = [b""] * 4 + [bytes([b]) for b in range(256)]
         while len(vocab) < vocab_size:
-            counts = Counter(pair for ids in sequences for pair in zip(ids, ids[1:]))
+            counts = Counter(pair for ids in sequences for pair in pairwise(ids))
             if not counts:
                 raise ValueError("insufficient training text to fit requested BPE vocabulary")
             pair = min(counts, key=lambda p: (-counts[p], vocab[p[0]], vocab[p[1]], p))

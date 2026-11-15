@@ -23,7 +23,7 @@ def retention_metrics(model, records: list[dict], tokenizer: ByteBPE, ids: tuple
 
 def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                     options: LanguageOptions, ledger: str | Path,
-                    policy: RetentionPolicy | None = None) -> dict:
+                    policy: RetentionPolicy | None = None, *, snapshot_directory: str | Path | None = None) -> dict:
     policy = policy or RetentionPolicy()
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)
@@ -52,15 +52,15 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         origin = {**state, 'replay_ids': old_ids, 'retention_ids': retention_ids,
                   'parent': {'sha256': parent['checkpoint_sha256'], 'weights_sha256': parent['weights_sha256'],
                              'lesson_id': state['lesson_id'], 'path': parent['checkpoint']}}
-        model = restore_model(state)
+        model = restore_model(state, device=options.device)
         before = retention_metrics(model, records, tokenizer, retention_ids, options.sequence_length)
         prior_sample = sample(model, tokenizer, 'The', max_new_tokens=24)
         atomic_json({'parent': parent, 'policy': asdict(policy), 'options': asdict(options),
                      'retention_before': before, 'replay_percent': 15, 'optimizer_reset': True},
                     Path(output) / 'continuation-preregistration.json')
-        report = train(records, tokenizer, output, options, _continuation=origin)
+        report = train(records, tokenizer, output, options, _continuation=origin, snapshot_directory=snapshot_directory)
         child = load(report['checkpoint'])
-        candidate_model = restore_model(child)
+        candidate_model = restore_model(child, device=options.device)
         after = retention_metrics(candidate_model, records, tokenizer, retention_ids, options.sequence_length)
         decision = record_decision(directory, report['checkpoint'], child, before=before, after=after,
                                    policy=policy, parent=parent)
@@ -73,7 +73,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
 
 
 def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | Path,
-                     ledger: str | Path) -> dict:
+                     ledger: str | Path, *, device: str = 'cpu') -> dict:
     """Review a completed recovered lesson without resetting or retraining it."""
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)
@@ -92,7 +92,7 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
             raise ValueError('recovered candidate replay accounting mismatch')
         ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
         length = child['protocol']['sequence_length']
-        before = retention_metrics(restore_model(state), records, tokenizer, ids, length)
-        after = retention_metrics(restore_model(child), records, tokenizer, ids, length)
+        before = retention_metrics(restore_model(state, device=device), records, tokenizer, ids, length)
+        after = retention_metrics(restore_model(child, device=device), records, tokenizer, ids, length)
         return record_decision(directory, checkpoint, child, before=before, after=after,
                                policy=RetentionPolicy(**parent['policy']), parent=parent)

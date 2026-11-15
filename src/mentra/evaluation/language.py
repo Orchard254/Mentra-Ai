@@ -16,7 +16,7 @@ def next_token_metrics(model: LanguageModel, data: Windows) -> dict:
     model.eval()
     try:
         for x, y in zip(data.inputs, data.targets):
-            _, loss = model(x[None], y[None])
+            _, loss = model(x[None].to(next(model.parameters()).device), y[None].to(next(model.parameters()).device))
             tokens = int((y != 0).sum())
             total_loss += float(loss) * tokens
             count += tokens
@@ -46,7 +46,7 @@ def surface_metrics(text: str) -> dict:
 
 
 def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
-           max_new_tokens: int = 40, seed: int = 42, greedy: bool = True, parent_checkpoint=None) -> dict:
+           max_new_tokens: int = 40, seed: int = 42, greedy: bool = True, parent_checkpoint=None, device: str = 'cpu') -> dict:
     """Stage-appropriate public development report with unedited native samples."""
     from pathlib import Path
 
@@ -60,7 +60,7 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
     exposed_rank = max(STAGES.index(s) for s in state.get('curriculum_exposure', state['protocol']['stages']))
     if STAGES.index(stage) > exposed_rank:
         raise ValueError('requested stage exceeds recorded teaching exposure; do not impose an advanced exam')
-    model, tokenizer = restore_model(state), tokenizer_from_state(state)
+    model, tokenizer = restore_model(state, device=device), tokenizer_from_state(state)
     forbidden = {row[1] for row in state['sources']['receipts'] if row[2] == 'train'} | {s[1] for s in tokenizer.sources}
     metrics = {}
     for subject in STAGES[:STAGES.index(stage) + 1]:
@@ -83,7 +83,7 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
             parent = load(parent_path, expected_sha256=state['parent']['sha256'])
             if parent['tokenizer_sha256'] != tokenizer.sha256 or parent['config'] != state['config']:
                 raise ValueError('retention parent architecture/tokenizer mismatch')
-            prior = restore_model(parent)
+            prior = restore_model(parent, device=device)
             prior_rank = max(STAGES.index(s) for s in parent['protocol']['stages'])
             for subject in STAGES[:min(prior_rank, STAGES.index(stage)) + 1]:
                 data = windows(select(records, 'development', (subject,)), tokenizer,

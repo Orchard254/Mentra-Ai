@@ -16,6 +16,8 @@ from ..training.language import LanguageOptions, train
 
 def add_commands(sub) -> None:
     root = sub.add_parser('v2', help='native V2 development; separate from accepted V1')
+    root.add_argument('--snapshot-directory', type=Path, help='private durable checkpoint copies; no public binaries')
+    root.add_argument('--device', choices=['cpu', 'cuda', 'auto'], default='cpu')
     root.add_argument('--threads', type=int, default=1)
     commands = root.add_subparsers(dest='operation', required=True)
     from .academy import add_commands as add_academy
@@ -90,28 +92,28 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation == 'review-candidate':
         from ..training.continuation import review_candidate
         return review_candidate(load_documents(args.corpus), ByteBPE.load(args.tokenizer),
-                                args.checkpoint, args.ledger)
+                                args.checkpoint, args.ledger, device=args.device)
     if args.operation == 'evaluate':
         from ..artifacts.language import atomic_json
         from ..evaluation.language import assess
         result = assess(args.checkpoint, load_documents(args.corpus), stage=args.stage, prompts=args.prompt,
                         max_new_tokens=args.max_new_tokens, seed=args.seed, greedy=not args.sample,
-                        parent_checkpoint=args.parent_checkpoint)
+                        parent_checkpoint=args.parent_checkpoint, device=args.device)
         if args.output:
             atomic_json(result, args.output)
         return result
     if args.operation == 'accept-root':
         from ..curriculum.planner import register_root
-        return register_root(args.checkpoint, args.ledger)
+        return register_root(args.checkpoint, args.ledger, device=args.device)
     if args.operation == 'probe':
-        return probe()
+        return probe(device=args.device)
     if args.operation == 'fit-tokenizer':
         tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'))
         tokenizer.save(args.output)
         return {'vocab_size': tokenizer.vocab_size, 'sha256': tokenizer.sha256, 'path': str(args.output)}
     if args.operation == 'generate':
         return generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens, seed=args.seed,
-                        temperature=args.temperature, greedy=not args.sample)
+                        temperature=args.temperature, greedy=not args.sample, device=args.device)
     records = load_documents(args.corpus)
     tokenizer = ByteBPE.load(args.tokenizer)
     if args.operation == 'continue':
@@ -119,14 +121,15 @@ def execute(args: argparse.Namespace) -> dict:
         from ..training.continuation import continue_lesson
         profile = accepted(args.ledger)['profile']
         options = LanguageOptions(total_steps=args.steps, sequence_length=args.length,
-            profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime)
-        return continue_lesson(records, tokenizer, args.output, options, args.ledger)
+            profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime, device=args.device)
+        return continue_lesson(records, tokenizer, args.output, options, args.ledger,
+                               snapshot_directory=args.snapshot_directory)
     if args.operation == 'recover':
         state = load(args.checkpoint)
-        return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),
-                     resume_from=args.checkpoint, stop_after=args.stop_after)
+        return train(records, tokenizer, args.output, LanguageOptions(**{**state['protocol'], 'device': args.device}),
+                     resume_from=args.checkpoint, stop_after=args.stop_after, snapshot_directory=args.snapshot_directory)
     options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
                               eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
                               stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,
-                              max_runtime_seconds=args.max_runtime)
-    return train(records, tokenizer, args.output, options, stop_after=args.stop_after)
+                              max_runtime_seconds=args.max_runtime, device=args.device)
+    return train(records, tokenizer, args.output, options, stop_after=args.stop_after, snapshot_directory=args.snapshot_directory)

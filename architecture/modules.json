@@ -105,7 +105,8 @@
       "test_module": "tests/unit/test_artifacts.py",
       "allowed_initial_py": [
         "checkpoints.py",
-        "language.py"
+        "language.py",
+        "snapshots.py"
       ]
     },
     "inference": {
@@ -157,7 +158,9 @@
       "test_module": "tests/unit/test_infrastructure.py",
       "allowed_initial_py": [
         "doctor.py",
-        "hardware.py"
+        "hardware.py",
+        "devices.py",
+        "colab.py"
       ]
     }
   }

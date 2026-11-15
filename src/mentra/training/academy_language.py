@@ -19,7 +19,7 @@ from .language import LanguageOptions, train
 
 def run_academy(corpus: AcademyCorpus, prior: list[dict], tokenizer: ByteBPE,
                 plan: AcademyPlan, probes_path: str | Path, ledger: str | Path,
-                output: str | Path, *, corrective_feedback: dict | None = None) -> dict:
+                output: str | Path, *, corrective_feedback: dict | None = None, device: str = 'cpu', snapshot_directory: str | Path | None = None) -> dict:
     plan.validate_sources(corpus)
     probes = load_probes(probes_path, plan.probes_sha256)
     records = validate_documents(prior + corpus.records)
@@ -53,7 +53,7 @@ def run_academy(corpus: AcademyCorpus, prior: list[dict], tokenizer: ByteBPE,
         if plan.mode == 'new-lesson' and set(teaching_ids) & prior_train:
             raise ValueError('new Academy lesson repeats prior training sources; declare correction mode')
         retention_ids = tuple(sorted({r[0] for r in state['sources']['receipts'] if r[2] == 'development'}))
-        parent_model = restore_model(state)
+        parent_model = restore_model(state, device=device)
         prior_metrics = retention_metrics(parent_model, records, tokenizer, retention_ids, plan.length)
         # Store a complete contract BEFORE observing the examination or doing any updates.
         atomic_json({'schema': 'mentra-academy-preregistration-v1', 'plan': asdict(plan),
@@ -79,15 +79,16 @@ def run_academy(corpus: AcademyCorpus, prior: list[dict], tokenizer: ByteBPE,
             options = LanguageOptions(total_steps=plan.steps, sequence_length=plan.length,
                                       eval_every=plan.steps, stages=(plan.stage,), training_ids=identities,
                                       lesson_id=plan.lesson_id + ('/control' if label == 'control' else ''),
-                                      profile=state['config']['profile'], max_runtime_seconds=plan.max_runtime_seconds)
-            report = train(records, tokenizer, output / label, options, _continuation=origin)
+                                      profile=state['config']['profile'], max_runtime_seconds=plan.max_runtime_seconds, device=device)
+            report = train(records, tokenizer, output / label, options, _continuation=origin,
+                           snapshot_directory=Path(snapshot_directory) / label if snapshot_directory else None)
             child = load(report['checkpoint'])
             if child['initial_weights_sha256'] != state['weights_sha256']:
                 raise ValueError('Academy arm did not inherit exact accepted parent weights')
             presentations = plan.steps * plan.length
             if child['replay_presented'] != presentations * 15 // 100 or child['new_presented'] + child['replay_presented'] != presentations:
                 raise ValueError('Academy arm token/rehearsal accounting mismatch')
-            model = restore_model(child)
+            model = restore_model(child, device=device)
             assessment = evaluate_probes(model, tokenizer, probes, plan.probes_sha256, max_new_tokens=plan.max_new_tokens)
             metrics = retention_metrics(model, records, tokenizer, retention_ids, plan.length)
             atomic_json(assessment, output / (label + '-examination.json'))

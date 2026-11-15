@@ -14,6 +14,7 @@ on:
       - src/mentra/evaluation/exercises.py
       - src/mentra/evaluation/graduation.py
       - scripts/demo_strategy_learning.py
+      - tests/architecture/test_academy_policy.py
       - tests/unit/test_strategy_learning.py
   workflow_dispatch:
 permissions:

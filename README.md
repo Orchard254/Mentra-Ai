@@ -161,3 +161,13 @@ python -m pip install -e '.[dev]'
 mentra v2 fit-tokenizer --corpus datasets/language/authored.jsonl --output runs/options-tokenizer.json --vocab-size 270
 mentra v2 train --experiment --corpus datasets/language/authored.jsonl --tokenizer runs/options-tokenizer.json --output runs/options-demo --steps 2 --length 16 --n-layers 1 --d-model 32 --n-heads 4 --intermediate 64 --context-size 32 --vocab-size 270 --learning-rate .001 --betas .8 .9 --weight-decay .01 --batch-size 2 --gradient-accumulation 2 --seed 7
 ```
+
+`curriculum.json` is a four-stage example. Stage names are arbitrary and order is
+strict: replay and retention references must point to earlier entries. Each stage
+uses either `steps` or `epochs`, explicit replay settings, one held-out loss or
+perplexity target, optional earlier-stage regression limits, optimizer reset and
+learning-rate scale. The packaged default names keep existing V2 commands compatible.
+
+```bash
+mentra v2 validate-curriculum --curriculum curriculum.json
+```

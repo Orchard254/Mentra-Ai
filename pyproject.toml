@@ -27,3 +27,6 @@ addopts = "-ra"
 [tool.ruff]
 line-length = 120
 src = ["src", "tests"]
+
+[tool.setuptools.package-data]
+"mentra.curriculum" = ["curriculum.json"]

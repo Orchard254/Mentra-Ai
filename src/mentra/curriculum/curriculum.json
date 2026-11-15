@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "experiment": false,
+  "model": {"profile": "target"},
+  "training": {"sequence_length": 128, "batch_size": 1, "learning_rate": 0.0003, "seed": 42},
+  "tokenizer": {"vocab_size": 4096},
+  "heldout_fraction": 0.1,
+  "split_seed": 42,
+  "sample_prompts": ["A", "The child", "In the morning"],
+  "generation_tokens": 40,
+  "checkpoint_every": 100,
+  "stages": [
+    {"name": "letters", "data_paths": ["data/letters"], "steps": 1000, "replay_fraction": 0.0, "replay_from": [], "gate": {"max_heldout_loss": 8.0, "max_retention_regression": {}}, "optimizer_reset": true, "learning_rate_scale": 1.0},
+    {"name": "sentences", "data_paths": ["data/sentences"], "steps": 1000, "replay_fraction": 0.15, "replay_from": ["letters"], "gate": {"max_heldout_loss": 8.0, "max_retention_regression": {"letters": 0.25}}, "optimizer_reset": true, "learning_rate_scale": 1.0},
+    {"name": "stories", "data_paths": ["data/stories"], "epochs": 2, "replay_fraction": 0.15, "replay_from": ["letters", "sentences"], "gate": {"target_perplexity": 2980, "max_retention_regression": {"letters": 0.25, "sentences": 0.25}}, "optimizer_reset": false, "learning_rate_scale": 0.5},
+    {"name": "paragraphs", "data_paths": ["data/paragraphs"], "steps": 1000, "replay_fraction": 0.15, "replay_from": ["letters", "sentences", "stories"], "gate": {"max_heldout_loss": 8.0, "max_retention_regression": 0.25}, "optimizer_reset": false, "learning_rate_scale": 0.5}
+  ]
+}

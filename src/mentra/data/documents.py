@@ -5,13 +5,16 @@ import hashlib
 import json
 import unicodedata
 from dataclasses import dataclass
+
+# Compatibility labels come from the packaged default, not a hard-coded registry.
+from importlib.resources import files
 from pathlib import Path
 
 import torch
 
 from ..tokenization.bpe import ByteBPE, digest
 
-STAGES = ("letters", "sentences", "stories", "paragraphs")
+STAGES = tuple(s['name'] for s in json.loads(files('mentra.curriculum').joinpath('curriculum.json').read_text())['stages'])
 
 
 def assigned_split(family: str) -> str:

@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 from ..artifacts.language import load
-from ..data.documents import load_documents, select
+from ..data.documents import STAGES, load_documents, select
 from ..inference.language import generate
 from ..infrastructure.hardware import probe
 from ..tokenization.bpe import ByteBPE
@@ -20,6 +20,8 @@ def add_commands(sub) -> None:
     commands = root.add_subparsers(dest='operation', required=True)
     from .academy import add_commands as add_academy
     add_academy(commands)
+    validate = commands.add_parser('validate-curriculum', help='validate ordered stages without opening datasets')
+    validate.add_argument('--curriculum', type=Path, required=True)
     commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
     fit = commands.add_parser('fit-tokenizer', help='fit and freeze TRAIN ONLY byte BPE')
     fit.add_argument('--corpus', type=Path, required=True)
@@ -33,7 +35,7 @@ def add_commands(sub) -> None:
     run.add_argument('--length', type=int, default=128)
     run.add_argument('--batch-size', type=int, default=1)
     run.add_argument('--eval-every', type=int, default=10)
-    run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    run.add_argument('--stage', action='append', choices=STAGES)
     run.add_argument('--lesson-id', default='V2/letters-001')
     run.add_argument('--max-runtime', type=float)
     run.add_argument('--experiment', action='store_true')
@@ -59,14 +61,14 @@ def add_commands(sub) -> None:
     for flag in ('corpus', 'tokenizer', 'output', 'ledger'):
         lesson.add_argument('--' + flag, type=Path, required=True)
     lesson.add_argument('--lesson-id', required=True)
-    lesson.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    lesson.add_argument('--stage', required=True, choices=STAGES)
     lesson.add_argument('--steps', type=int, default=40)
     lesson.add_argument('--length', type=int, default=128)
     lesson.add_argument('--max-runtime', type=float, default=600.)
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
-    evaluate.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    evaluate.add_argument('--stage', required=True, choices=STAGES)
     evaluate.add_argument('--prompt', action='append', required=True)
     evaluate.add_argument('--max-new-tokens', type=int, default=40)
     evaluate.add_argument('--seed', type=int, default=42)
@@ -92,6 +94,10 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'validate-curriculum':
+        from ..curriculum.academy import Curriculum
+        c = Curriculum.load(args.curriculum)
+        return {'curriculum_sha256':c.sha256,'stages':[s.name for s in c.stages], 'order':'strict listed order'}
     if args.operation.startswith('academy-'):
         from .academy import execute as execute_academy
         return execute_academy(args)

@@ -1,3 +1,7 @@
+## M001 read-side integration (draft)
+
+`memory.continual` stores original passages, compact notes and provisional overlap patterns. `memory.evidence` provides a *separate rule-based source retrieval* boundary with explicit evidence citations, denial/conflict/abstention statuses, and a `study-reading` command that exercises the full read/recall/review/query cycle. No path connects this scaffold to an accepted native neural weight update; the accepted F1 student and F2 qualification gates are unchanged.
+
 # Maintained system architecture
 
 **Owner-authorized product behavior:** [Mentra Academy](../product/LEARNING_CONTRACT.md) is a single student learning successive lessons with promotion exams and old-skill retention. The existing 16 domain boundaries support that learner; they are NOT sixteen separate grade models. The current diagram shows implemented native infrastructure only; no functional curriculum/continual-memory machinery is falsely implied.

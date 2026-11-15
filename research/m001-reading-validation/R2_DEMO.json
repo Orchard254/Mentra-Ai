@@ -1,0 +1,385 @@
+{
+  "patterns": {
+    "status": "provisional_comparison_only",
+    "source_filter": null,
+    "method": "programmed_second_pass_not_neural_learning",
+    "observations_compared": 9,
+    "candidate_pairs": 9,
+    "counts_by_reason": {
+      "contradiction": 2,
+      "same_source_claim": 1,
+      "reversed_roles": 1,
+      "shared_relation_object": 2,
+      "lexical_overlap_uninterpreted": 3
+    },
+    "examples_truncated": false,
+    "examples": [
+      {
+        "kind": "contradiction",
+        "reason": "Same subject, relation and object, but opposite source-asserted polarity; do not choose a truth.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "cow",
+          "grass"
+        ],
+        "left": {
+          "observation_id": 1,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            13,
+            32
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The cow eats grass."
+        },
+        "right": {
+          "observation_id": 5,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            27,
+            54
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "The cow does not eat grass."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "contradiction",
+        "reason": "Same subject, relation and object, but opposite source-asserted polarity; do not choose a truth.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "cow",
+          "grass"
+        ],
+        "left": {
+          "observation_id": 4,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            0,
+            26
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "Grass is eaten by the cow."
+        },
+        "right": {
+          "observation_id": 5,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            27,
+            54
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "The cow does not eat grass."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "same_source_claim",
+        "reason": "The supported syntax yields the same subject, relation, object and polarity; repeated assertion is not external verification.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "cow",
+          "grass"
+        ],
+        "left": {
+          "observation_id": 1,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            13,
+            32
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The cow eats grass."
+        },
+        "right": {
+          "observation_id": 4,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            0,
+            26
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "Grass is eaten by the cow."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "reversed_roles",
+        "reason": "Same supported relation and entities, but subject/object positions are reversed; not automatically equivalent.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "cow",
+          "follows",
+          "goat"
+        ],
+        "left": {
+          "observation_id": 6,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            55,
+            80
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "The cow follows the goat."
+        },
+        "right": {
+          "observation_id": 7,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            81,
+            106
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "The goat follows the cow."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "shared_relation_object",
+        "reason": "Different subjects participate in the same supported relation with the same object; this does not make the subjects identical.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "eats",
+          "grass"
+        ],
+        "left": {
+          "observation_id": 1,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            13,
+            32
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The cow eats grass."
+        },
+        "right": {
+          "observation_id": 2,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            33,
+            53
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The goat eats grass."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "shared_relation_object",
+        "reason": "Different subjects participate in the same supported relation with the same object; this does not make the subjects identical.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "grass"
+        ],
+        "left": {
+          "observation_id": 2,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            33,
+            53
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The goat eats grass."
+        },
+        "right": {
+          "observation_id": 4,
+          "source": "witness",
+          "purpose": "look for contradictions and roles",
+          "span": [
+            0,
+            26
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "Grass is eaten by the cow."
+        },
+        "interpreter_support": "both_supported"
+      },
+      {
+        "kind": "lexical_overlap_uninterpreted",
+        "reason": "Words overlap, but no supported relational reason was established. This is not semantic evidence.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "animal",
+          "goat",
+          "poster"
+        ],
+        "left": {
+          "observation_id": 3,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            54,
+            88
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The goat is near an animal poster."
+        },
+        "right": {
+          "observation_id": 8,
+          "source": "poster",
+          "purpose": "distinguish mentions",
+          "span": [
+            0,
+            40
+          ],
+          "source_sha256": "0deec6f430af0425e1c76880c8a22ca63f15044fbb62ede0897d5020799894bc",
+          "quote": "The poster says \"the goat is an animal\"."
+        },
+        "interpreter_support": "incomplete_or_unrecognized"
+      },
+      {
+        "kind": "lexical_overlap_uninterpreted",
+        "reason": "Words overlap, but no supported relational reason was established. This is not semantic evidence.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "animal",
+          "goat"
+        ],
+        "left": {
+          "observation_id": 3,
+          "source": "farm",
+          "purpose": "compare animal feeding facts",
+          "span": [
+            54,
+            88
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The goat is near an animal poster."
+        },
+        "right": {
+          "observation_id": 9,
+          "source": "poster",
+          "purpose": "distinguish mentions",
+          "span": [
+            41,
+            63
+          ],
+          "source_sha256": "0deec6f430af0425e1c76880c8a22ca63f15044fbb62ede0897d5020799894bc",
+          "quote": "Is the goat an animal?"
+        },
+        "interpreter_support": "incomplete_or_unrecognized"
+      },
+      {
+        "kind": "lexical_overlap_uninterpreted",
+        "reason": "Words overlap, but no supported relational reason was established. This is not semantic evidence.",
+        "state": "provisional_not_truth",
+        "shared_words": [
+          "animal",
+          "goat"
+        ],
+        "left": {
+          "observation_id": 8,
+          "source": "poster",
+          "purpose": "distinguish mentions",
+          "span": [
+            0,
+            40
+          ],
+          "source_sha256": "0deec6f430af0425e1c76880c8a22ca63f15044fbb62ede0897d5020799894bc",
+          "quote": "The poster says \"the goat is an animal\"."
+        },
+        "right": {
+          "observation_id": 9,
+          "source": "poster",
+          "purpose": "distinguish mentions",
+          "span": [
+            41,
+            63
+          ],
+          "source_sha256": "0deec6f430af0425e1c76880c8a22ca63f15044fbb62ede0897d5020799894bc",
+          "quote": "Is the goat an animal?"
+        },
+        "interpreter_support": "incomplete_or_unrecognized"
+      }
+    ],
+    "warning": "Similar observations are not necessarily the same fact or meaning. No knowledge was merged."
+  },
+  "questions": {
+    "Does cow eat grass?": {
+      "question": "Does cow eat grass?",
+      "source_filter": null,
+      "method": "rule_based_open_book_source_retrieval_not_neural",
+      "answer": null,
+      "status": "conflicting_source_statements",
+      "evidence": [
+        {
+          "observation_id": 1,
+          "source": "farm",
+          "ordinal": 0,
+          "span": [
+            13,
+            32
+          ],
+          "source_sha256": "3cce4823958e0efcd01dc0727e68816317b5103058ba5fe25bcae6e85b20ffba",
+          "quote": "The cow eats grass.",
+          "parsed_claim": {
+            "subject": "cow",
+            "relation": "eat",
+            "object": "grass",
+            "polarity": "positive"
+          }
+        },
+        {
+          "observation_id": 4,
+          "source": "witness",
+          "ordinal": 0,
+          "span": [
+            0,
+            26
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "Grass is eaten by the cow.",
+          "parsed_claim": {
+            "subject": "cow",
+            "relation": "eat",
+            "object": "grass",
+            "polarity": "positive"
+          }
+        },
+        {
+          "observation_id": 5,
+          "source": "witness",
+          "ordinal": 1,
+          "span": [
+            27,
+            54
+          ],
+          "source_sha256": "1faa294ff1cdf4f29c1ddec1e0373092669a67300ee9dfb3a9ee72c225a665d7",
+          "quote": "The cow does not eat grass.",
+          "parsed_claim": {
+            "subject": "cow",
+            "relation": "eat",
+            "object": "grass",
+            "polarity": "negative"
+          }
+        }
+      ],
+      "warning": "A source assertion is not an externally verified fact.",
+      "positive_count": 2,
+      "negative_count": 1
+    },
+    "Is goat an animal?": {
+      "question": "Is goat an animal?",
+      "source_filter": null,
+      "method": "rule_based_open_book_source_retrieval_not_neural",
+      "answer": null,
+      "status": "insufficient_evidence",
+      "evidence": [],
+      "warning": "A source assertion is not an externally verified fact.",
+      "positive_count": 0,
+      "negative_count": 0
+    }
+  }
+}

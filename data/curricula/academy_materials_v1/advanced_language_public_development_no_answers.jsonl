@@ -25,7 +25,7 @@
 {"id":"P2-06-DEV-1","lesson_id":"P2-06","split":"public_development","prompt":"Rule: If key turns, lock opens. Key turns. OPEN?","answer_key_published":false,"is_sealed_exam":false}
 {"id":"P2-06-DEV-2","lesson_id":"P2-06","split":"public_development","prompt":"Rule: If button pressed, door opens. Door opens. MUST BUTTON PRESSED?","answer_key_published":false,"is_sealed_exam":false}
 {"id":"P3-01-DEV-1","lesson_id":"P3-01","split":"public_development","prompt":"Facts: Sela wrote a note. Sela placed it on the desk. COMBINE WITH AND.","answer_key_published":false,"is_sealed_exam":false}
-{"id":"P3-01-DEV-2","lesson_id":"P3-01","split":"public_development","prompt":"Facts: Bag heavy. Naro used a trolley. COMBINE WITH SO.","answer_key_published":false,"is_sealed_exam":false}
+{"id":"P3-01-DEV-2","lesson_id":"P3-01","split":"public_development","prompt":"Facts: The bag was heavy. Naro used a trolley because the bag was heavy. COMBINE WITH SO.","answer_key_published":false,"is_sealed_exam":false}
 {"id":"P3-02-DEV-1","lesson_id":"P3-02","split":"public_development","prompt":"Facts: Tree is tall. It shades a bench. TOPIC?","answer_key_published":false,"is_sealed_exam":false}
 {"id":"P3-02-DEV-2","lesson_id":"P3-02","split":"public_development","prompt":"Facts: Market is busy. Four stalls sell fruit. DETAIL?","answer_key_published":false,"is_sealed_exam":false}
 {"id":"P3-03-DEV-1","lesson_id":"P3-03","split":"public_development","prompt":"Facts: gate red, metal bars. ONE DESCRIPTION?","answer_key_published":false,"is_sealed_exam":false}

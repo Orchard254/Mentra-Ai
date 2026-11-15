@@ -105,6 +105,29 @@ def register_root(checkpoint: str | Path, directory: str | Path,
                   policy: RetentionPolicy | None = None) -> dict:
     policy = policy or RetentionPolicy()
     state = load(checkpoint)
+    if tuple(state['protocol']['stages']) != ('letters',):
+        raise ValueError('development root must begin with the letters/words stage')
     restore_model(state)  # validate tied weights, strict shapes and measured weight digest
     with ledger_lock(directory) as path:
         return record_decision(path, checkpoint, state, before={}, after={}, policy=policy, parent=None)
+
+
+def restore_ledger(record_file: str | Path, checkpoint: str | Path, directory: str | Path) -> dict:
+    """Relocate an acceptance record to a verified copy; never modify weight bytes."""
+    old = json.loads(Path(record_file).read_text())
+    if (old.get('schema') != 'mentra-v2-development-acceptance' or old.get('status') != 'accepted_development' or
+        old.get('digest') != digest({k: v for k, v in old.items() if k != 'digest'})):
+        raise ValueError('invalid original acceptance record')
+    state = load(checkpoint, expected_sha256=old['checkpoint_sha256'])
+    restore_model(state)
+    if old['weights_sha256'] != state['weights_sha256']:
+        raise ValueError('restored weight identity mismatch')
+    with ledger_lock(directory) as path:
+        if (path / 'accepted.json').exists():
+            raise ValueError('restore requires a new ledger directory')
+        atomic_json(old, path / ('relocation-source-' + old['digest'] + '.json'))
+        moved = {k: v for k, v in old.items() if k != 'digest'}
+        moved.update(checkpoint=str(Path(checkpoint).resolve()), relocated_from=old['digest'])
+        moved['digest'] = digest(moved)
+        atomic_json(moved, path / 'accepted.json')
+        return moved

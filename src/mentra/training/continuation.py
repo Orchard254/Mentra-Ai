@@ -1,12 +1,12 @@
 """New-lesson continuation from accepted V2 weights, rehearsal and gated rollback."""
 from __future__ import annotations
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from pathlib import Path
 
 from ..artifacts.language import atomic_json, load, restore_model
 from ..curriculum.planner import RetentionPolicy, accepted, ledger_lock, record_decision
-from ..data.documents import windows
+from ..data.documents import STAGES, windows
 from ..evaluation.language import next_token_metrics
 from ..inference.language import sample
 from ..tokenization.bpe import ByteBPE
@@ -37,9 +37,16 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         available = {d['id']: d['sha256'] for d in records}
         if any(available.get(row[0]) != row[1] for row in state['sources']['receipts']):
             raise ValueError('previous accepted source hash changed or disappeared')
-        current_ids = {d['id'] for d in records if d['stage'] in options.stages and d['split'] == 'train'}
+        exposed = state.get('curriculum_exposure', state['protocol']['stages'])
+        if max(STAGES.index(s) for s in options.stages) > max(STAGES.index(s) for s in exposed) + 1:
+            raise ValueError('cannot skip development curriculum prerequisites')
         old_ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'train'}))
         retention_ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
+        eligible = {d['id'] for d in records if d['stage'] in options.stages and d['split'] == 'train'}
+        current_ids = set(options.training_ids) if options.training_ids else eligible - set(old_ids)
+        if not current_ids.issubset(eligible):
+            raise ValueError('current lesson includes ineligible source IDs')
+        options = replace(options, training_ids=tuple(sorted(current_ids)))
         if not current_ids or current_ids.intersection(old_ids) or not old_ids or not retention_ids:
             raise ValueError('new lesson requires distinct current and previous sources with retention coverage')
         origin = {**state, 'replay_ids': old_ids, 'retention_ids': retention_ids,
@@ -63,3 +70,29 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                   'rollback': decision['status'] == 'rejected'}
         atomic_json(result, Path(output) / 'continuation-report.json')
         return result
+
+
+def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | Path,
+                     ledger: str | Path) -> dict:
+    """Review a completed recovered lesson without resetting or retraining it."""
+    with ledger_lock(ledger) as directory:
+        parent = accepted(directory)
+        state = load(parent['checkpoint'], expected_sha256=parent['checkpoint_sha256'])
+        child = load(checkpoint)
+        if not child['parent'] or child['parent']['sha256'] != parent['checkpoint_sha256']:
+            raise ValueError('recovered candidate does not belong to current accepted parent')
+        if child['tokenizer_sha256'] != tokenizer.sha256 or child['config'] != state['config']:
+            raise ValueError('recovered candidate tokenizer/model mismatch')
+        available = {d['id']: d['sha256'] for d in records}
+        if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
+            raise ValueError('candidate sources changed')
+        presentations = child['step'] * child['protocol']['batch_size'] * child['protocol']['sequence_length']
+        if (child['replay_presented'] != presentations * 15 // 100 or
+            child['replay_presented'] + child['new_presented'] != presentations):
+            raise ValueError('recovered candidate replay accounting mismatch')
+        ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
+        length = child['protocol']['sequence_length']
+        before = retention_metrics(restore_model(state), records, tokenizer, ids, length)
+        after = retention_metrics(restore_model(child), records, tokenizer, ids, length)
+        return record_decision(directory, checkpoint, child, before=before, after=after,
+                               policy=RetentionPolicy(**parent['policy']), parent=parent)

@@ -35,6 +35,7 @@ class LanguageOptions:
     profile: str = 'target'
     stages: tuple[str, ...] = ('letters',)
     lesson_id: str = 'V2/letters-001'
+    training_ids: tuple[str, ...] = ()
     max_runtime_seconds: float = 600.0
 
     def __post_init__(self) -> None:
@@ -78,6 +79,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
         raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)
+    if options.training_ids:
+        training = [d for d in training if d['id'] in options.training_ids]
+        if len(training) != len(options.training_ids):
+            raise ValueError('missing or duplicated current lesson sources')
     development = select(records, 'development', options.stages)
     if not training or not development:
         raise ValueError('lesson requires both training and development documents')
@@ -194,6 +199,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'python_rng': random.getstate(), 'protocol': protocol, 'sources': sources,
                           'loss_history': history, 'weights_sha256': current_hash, 'parent': parent,
                           'lesson_id': options.lesson_id, 'initial_weights_sha256': initial_hash,
+                          'curriculum_exposure': tuple(sorted(set(state.get('curriculum_exposure',
+                          state.get('protocol', {}).get('stages', ()))) | set(options.stages))),
                           'hardware': hardware, 'sampling_manifest': {'seed': 42, 'greedy': True,
                           'max_new_tokens': 40, 'prompt': 'The'}, 'replay_presented': replay_presented,
                           'new_presented': new_presented, 'replay_ids': replay_ids,

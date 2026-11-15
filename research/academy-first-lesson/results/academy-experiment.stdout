@@ -1,0 +1,100 @@
+{
+  "report": "/workspace/scratch/1f23dd50e066/academy-published-163/output/academy-articles-001/report.json",
+  "qualification": {
+    "schema": "mentra-academy-qualification-v1",
+    "plan_sha256": "83456c97fd18cf641bbe63024bf55c7fdf4c355130cc32768ae2c85d3209f45a",
+    "passed": false,
+    "reasons": [
+      "unseen_accuracy_below_preregistered_threshold",
+      "insufficient_unseen_improvement_over_parent",
+      "insufficient_skill_specific_margin_over_unrelated_control",
+      "contrastive_choice_accuracy_below_threshold"
+    ],
+    "criteria": {
+      "min_accuracy": 0.75,
+      "min_improvement": 0.25,
+      "min_control_margin": 0.125
+    },
+    "before_accuracy": 0.0,
+    "after_accuracy": 0.0,
+    "control_accuracy": 0.0,
+    "choice_accuracy": 0.5,
+    "scope": "one preregistered public diagnostic; not sealed or general-language qualification"
+  },
+  "decision": {
+    "schema": "mentra-v2-development-acceptance",
+    "status": "rejected",
+    "checkpoint": "/workspace/scratch/1f23dd50e066/academy-published-163/output/academy-articles-001/candidate/step-00000128.pt",
+    "checkpoint_sha256": "2ea9301c35826d8c2c7f2be64cf55ec2166ffb304b4179e37cce005f078f27eb",
+    "weights_sha256": "d44636b12c0cabe7703908d3b0de116ab708cff1517e821708bfb21a7d0b0e32",
+    "lesson_id": "V2/Academy/ARTICLES-001",
+    "parent_checkpoint_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+    "previous_decision_digest": "c05886185b9fa6d67b54e74f5276d98c838f23193a0adfd4ca2afcb86520deb7",
+    "policy": {
+      "max_loss_increase": 0.25,
+      "min_new_improvement": 0.0
+    },
+    "retention_before": {
+      "letters": {
+        "loss": 7.998840737187005,
+        "perplexity": 2977.504275566675,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      },
+      "sentences": {
+        "loss": 8.07945150905489,
+        "perplexity": 3227.462517110939,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    "retention_after": {
+      "letters": {
+        "loss": 7.211768533669266,
+        "perplexity": 1355.2870198760381,
+        "tokens": 153,
+        "source_sha256": "e7b031ba8bed046958df0f726c384bd85530e3ec511d26f34d9dfcd12952b84c",
+        "scope": "public development, not sealed qualification"
+      },
+      "sentences": {
+        "loss": 7.442716058823987,
+        "perplexity": 1707.3812771773169,
+        "tokens": 349,
+        "source_sha256": "d57960ca947c33769d2f485eb49614a07d6274061c1ac49407f33b1fc6f965d0",
+        "scope": "public development, not sealed qualification"
+      }
+    },
+    "reasons": [
+      "academy_task_qualification_failed"
+    ],
+    "profile": "target",
+    "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+    "review": "owner-authorized self-review, not independent confirmation",
+    "academy_qualification": {
+      "schema": "mentra-academy-qualification-v1",
+      "plan_sha256": "83456c97fd18cf641bbe63024bf55c7fdf4c355130cc32768ae2c85d3209f45a",
+      "passed": false,
+      "reasons": [
+        "unseen_accuracy_below_preregistered_threshold",
+        "insufficient_unseen_improvement_over_parent",
+        "insufficient_skill_specific_margin_over_unrelated_control",
+        "contrastive_choice_accuracy_below_threshold"
+      ],
+      "criteria": {
+        "min_accuracy": 0.75,
+        "min_improvement": 0.25,
+        "min_control_margin": 0.125
+      },
+      "before_accuracy": 0.0,
+      "after_accuracy": 0.0,
+      "control_accuracy": 0.0,
+      "choice_accuracy": 0.5,
+      "scope": "one preregistered public diagnostic; not sealed or general-language qualification"
+    },
+    "digest": "624efb6ec9a18b36496620337c189a1625cd3b6cff76cf5ad64a9baea72d4f82"
+  },
+  "rollback": true,
+  "accepted_checkpoint": "/workspace/scratch/1f23dd50e066/mentra-academy/output/academy-baseline/sentences/step-00000020.pt"
+}

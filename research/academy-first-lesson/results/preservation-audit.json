@@ -1,0 +1,15 @@
+{
+  "schema": "academy-artifact-preservation-v1",
+  "accepted_record_digest_unchanged": "c05886185b9fa6d67b54e74f5276d98c838f23193a0adfd4ca2afcb86520deb7",
+  "accepted_checkpoint_sha256": "deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101",
+  "original_backup_sha256": "510234340bbebebff3ef38b2037e6433b93d2f6022eb275e6384bee2d99788df",
+  "candidate_checkpoint_sha256": "2ea9301c35826d8c2c7f2be64cf55ec2166ffb304b4179e37cce005f078f27eb",
+  "control_checkpoint_sha256": "bd8fc6386fa2c35c1fc21fc541f5510da08e5e58d0343086487656cef0c904b5",
+  "original_backup_modified": false,
+  "accepted_checkpoint_modified": false,
+  "accepted_pointer_changed": false,
+  "frozen_tokenizer_logical_sha256": "317a8cc7ad74f1d56e5ff6a6458e31f920da871eeed65f183f5720347bf622d8",
+  "qualification_passed": false,
+  "decision": "rejected",
+  "plan_sha256": "83456c97fd18cf641bbe63024bf55c7fdf4c355130cc32768ae2c85d3209f45a"
+}

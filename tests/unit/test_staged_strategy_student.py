@@ -9,7 +9,7 @@ import pytest
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from scripts.start_fresh_strategy_student import Plan
 from scripts.start_staged_strategy_student import (
-    STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    FOUNDATION_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_launch,
 )
 
@@ -64,6 +64,48 @@ def test_stage_manifests_in_order_and_no_cross_stage_leakage(tmp_path):
     assert lessons[-1].manifest["strategy_learning"]["required_targets"] == ["solution", "strategy"]
     check_leakage([row for lesson in lessons for row in lesson.exercises])
     assert not list((tmp_path / "prepared").rglob("*.pt"))
+
+
+def test_foundation_first_prepares_all_prerequisites_without_training(tmp_path):
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    out = tmp_path / "foundation-preview"
+    launch = prepare(out, plan, prepare_only=True, program="foundation-first")
+    assert launch["program"] == "foundation-first"
+    assert [stage["name"] for stage in launch["stages"]] == list(FOUNDATION_STAGES)
+    lessons = [Lesson.load(stage["manifest"]) for stage in launch["stages"]]
+    for index, lesson in enumerate(lessons):
+        expected = [] if index == 0 else [f"strategy-{FOUNDATION_STAGES[index-1]}"]
+        assert lesson.manifest["prerequisites"] == expected
+        assert lesson.manifest["graduation"]["transfer"] == .75
+    check_leakage([e for lesson in lessons for e in lesson.exercises])
+    assert not list(out.rglob("*.pt"))
+
+
+def test_foundational_arithmetic_and_balanced_order():
+    for split in PARTITIONS:
+        families = []
+        for i in range(8):
+            count = teaching_record("quantity", split, i, "add", "answer")
+            shown = count["problem"].split("[", 1)[1].split("]", 1)[0]
+            assert shown.count("|") == int(count["answer"])
+            assert count["family"] == "count-bars"
+            order = teaching_record("order", split, i, "add", "answer")
+            left, right = [int(n.strip(" ?")) for n in
+                           order["problem"].split(": ", 1)[1].split(" or ")]
+            assert max(left, right) == int(order["answer"])
+            families.append(order["family"])
+            next_number = teaching_record("successor", split, i, "add", "answer")
+            source_number = int(next_number["problem"].split("follows ")[1].split(" when")[0])
+            assert int(next_number["answer"]) == source_number + 1
+        assert families.count("larger-first") == 4
+        assert families.count("larger-second") == 4
+
+
+def test_invalid_program_rejected_without_creating_files(tmp_path):
+    out = tmp_path / "invalid"
+    with pytest.raises(ValueError, match="unrecognized staged training program"):
+        prepare(out, Plan(), prepare_only=True, program="unknown")
+    assert not out.exists()
 
 
 def test_preparation_does_not_train_or_qualify(tmp_path):

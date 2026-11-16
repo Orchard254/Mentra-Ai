@@ -369,10 +369,12 @@ New V2 engineering Same/Different lessons now preregister a
 `decision_token_weight` of **16.0**. The native training session assigns 16
 times the standard loss weight to the first supervised answer token, while
 **all other answer letters and EOS remain supervised at weight 1**. Each
-microbatch is normalized by the sum of weighted labels. The first token of
-prior accepted TRAIN replay is treated consistently, to avoid hiding prior
-skills from the decision gradient. All other V2 lessons use their exact
-original unweighted objective; V1 has not been changed.
+microbatch is normalized by the sum of weighted labels. **Only new
+Same/Different TRAIN rows receive weight 16.** Prior accepted TRAIN replay
+rows retain weight 1 because their first tokens represent unrelated skills,
+not Same/Different decisions. Training metrics report weighted and unweighted
+row counts. All other V2 lessons use their exact original unweighted
+objective; V1 has not been changed.
 
 This is a controlled engineering intervention, **not** a guarantee of
 success. The third attempt holds train size (120), optimizer steps (300),
@@ -383,11 +385,22 @@ questions from **both** previous rejected runs. No original
 same 75% per-family transfer/examination and retention gates remain in
 force; a rejection stops all later stages.
 
+**Result of attempt 003b:** preparation succeeded and all 392 tests passed
+(3 CUDA-only tests skipped), but the candidate was rejected at 50% transfer:
+it predicted `SAME` for all 24 transfer questions. No safe checkpoint was
+advanced. A source review found that the first-token weight of 16 was also
+applied to every prior-skill replay row. Since replay contains unrelated
+quantity skills and is budgeted at 40% of raw target labels, this was an
+unintended competing gradient. The correction below applies weight 16 only
+to new Same/Different rows; prior-skill replay retains the normal weight 1.
+This is a plausible contributor, not proof of the only cause.
+
 ```powershell
 git pull --ff-only
-python -m pytest -q tests/unit/test_decision_weighted_training.py tests/unit/test_reasoning_primitives_import.py tests/unit/test_exercise_training.py tests/unit/test_exercise_safety.py tests/unit/test_first_decision_learning_probe.py
-python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-003 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002
-python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-003 --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --steps-per-stage 300 --device cpu
+python -m pytest -q tests/unit/test_decision_weighted_training.py tests/unit/test_exercise_training.py tests/unit/test_exercise_safety.py
+# Next attempt must also exclude the consumed 003b DEV questions.
+python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-004 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --exclude-dev-from runs/reasoning-primitives-003b
+python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-004 --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --exclude-dev-from runs/reasoning-primitives-003b --steps-per-stage 300 --device cpu
 ```
 
 Run the first three preflight commands successfully before starting the

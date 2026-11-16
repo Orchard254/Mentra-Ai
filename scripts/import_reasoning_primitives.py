@@ -116,23 +116,26 @@ def balanced_select(rows: list[dict], count: int, seed: int, stage: str) -> list
         raise ValueError("requested sample exceeds the original source partition")
     buckets = defaultdict(list)
     for item in rows:
-        key = (item["level"], item["answer"] if stage == "same_different" else "")
+        key = (item["answer"], item["level"]) if stage == "same_different" else ("", item["level"])
         buckets[key].append(item)
     for key in buckets:
         buckets[key].sort(key=lambda item: hashlib.sha256(
             f"{seed}/{stage}/{item['id']}".encode("utf-8")).hexdigest())
     selected = []
-    keys = sorted(buckets)
+    answers = ("DIFFERENT", "SAME") if stage == "same_different" else ("",)
+    keys_by_answer = {answer: sorted(k for k in buckets if k[0] == answer) for answer in answers}
     while len(selected) < count:
-        any_remaining = False
-        for key in keys:
-            if buckets[key]:
-                any_remaining = True
-                selected.append(buckets[key].pop(0))
-                if len(selected) == count:
-                    break
-        if not any_remaining:
-            raise ValueError("insufficient original records for sampling")
+        for answer in answers:
+            candidates = keys_by_answer[answer]
+            if not any(buckets[k] for k in candidates):
+                raise ValueError(f"source cannot balance requested {stage} sample")
+            # Advance within each answer class so a rare level cannot make the
+            # SAME/DIFFERENT label distribution diverge across held-out splits.
+            key = next((k for k in candidates if buckets[k]), None)
+            selected.append(buckets[key].pop(0))
+            candidates.append(candidates.pop(candidates.index(key)))
+            if len(selected) == count:
+                break
     return selected
 
 

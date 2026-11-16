@@ -31,7 +31,7 @@ def test_native_teacher_micro_updates_preserve_one_v2_student_optimizer_and_acce
         profile="smoke", stages=("sentences",), lesson_id="V2/sentences-teacher-micro",
         total_steps=2, eval_every=1, sequence_length=16,
     )
-    trainer = NativeTeacherMicroTrainer(docs, tokenizer, tmp_path / "micro-candidate", options, ledger)
+    trainer = NativeTeacherMicroTrainer(docs, tokenizer, tmp_path / "micro-candidate", options, ledger,\n        targets_for(docs, "sentence-construction", "guided") +\n        targets_for(docs, "sentence-construction", "independent"),\n    )
 
     first = trainer.apply_update(
         "native-student", parent["checkpoint_sha256"], parent["weights_sha256"],

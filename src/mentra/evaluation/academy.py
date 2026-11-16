@@ -145,7 +145,8 @@ def score_transfer_report(
         raise ValueError("transfer policy requires a valid accuracy threshold and positive category size")
     items = report.get("items")
     if (report.get("probe_type") != "transfer" or not isinstance(items, list) or not items
-        or not re.fullmatch(r"[0-9a-f]{64}", str(report.get("probe_sha256", "")))\n        or len({row.get("id") for row in items}) != len(items)):
+        or not re.fullmatch(r"[0-9a-f]{64}", str(report.get("probe_sha256", "")))
+        or len({row.get("id") for row in items}) != len(items)):
         raise ValueError("transfer report contains no uniquely identified, independently scored probes")
     categories = _probe_category_metrics(items)
     for category, metric in categories.items():
@@ -176,7 +177,8 @@ def compare_retention_reports(
     parent_items = parent_report.get("items")
     candidate_items = candidate_report.get("items")
     if (parent_report.get("probe_type") != "retention" or candidate_report.get("probe_type") != "retention"
-        or not re.fullmatch(r"[0-9a-f]{64}", str(parent_report.get("probe_sha256", "")))\n        or parent_report.get("probe_sha256") != candidate_report.get("probe_sha256")
+        or not re.fullmatch(r"[0-9a-f]{64}", str(parent_report.get("probe_sha256", "")))
+        or parent_report.get("probe_sha256") != candidate_report.get("probe_sha256")
         or not isinstance(parent_items, list) or not isinstance(candidate_items, list)):
         raise ValueError("retention comparison requires complete parent and candidate reports")
     parent_by_id = {row.get("id"): row for row in parent_items}

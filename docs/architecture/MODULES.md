@@ -30,7 +30,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
 | Interfaces | `interfaces` | Implemented (CLI) | stable CLI; HTTP API only after security and model readiness |
-| Orchestration | `orchestration` | Reserved | auditable jobs, approvals, resume and failure visibility |
+| Orchestration | `orchestration` | Implemented (bounded, dependency-injected lesson coordinator) | native verified micro-update adapter, durable jobs, resume and failure visibility |
 | Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
 | Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |
 | Infrastructure | `infrastructure` | Implemented (doctor) | CPU/GPU environment diagnostics without hidden spending |

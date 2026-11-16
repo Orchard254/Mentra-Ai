@@ -395,13 +395,35 @@ unintended competing gradient. The correction below applies weight 16 only
 to new Same/Different rows; prior-skill replay retains the normal weight 1.
 This is a plausible contributor, not proof of the only cause.
 
+**Before another training run, audit 003b and test the replay-weight correction.**
+Do not launch attempt 004 until this read-only audit is reviewed:
+
 ```powershell
 git pull --ff-only
 python -m pytest -q tests/unit/test_decision_weighted_training.py tests/unit/test_exercise_training.py tests/unit/test_exercise_safety.py
-# Next attempt must also exclude the consumed 003b DEV questions.
-python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-004 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --exclude-dev-from runs/reasoning-primitives-003b
-python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-004 --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --exclude-dev-from runs/reasoning-primitives-003b --steps-per-stage 300 --device cpu
+python scripts/diagnose_reasoning_decision.py --runs runs/reasoning-primitives-003b
+@'
+import json
+from collections import Counter
+from pathlib import Path
+
+report = json.loads(Path("runs/reasoning-primitives-003b/runs/same_different/report.json").read_text(encoding="utf-8"))
+training = report["training"]
+history = training["loss_history"]
+costs = training["costs"]
+replay_ids = set(report["replay_ids"])
+uses = costs["examples"]
+print("Configured decision-token weight:", report["lesson"]["training"].get("decision_token_weight"))
+print("Optimizer updates:", len(history))
+print("Recorded scalar weights:", dict(Counter(str(row.get("first_label_weight")) for row in history)))
+print("Raw new labels:", costs["new_labels"], "raw replay labels:", costs["replay_labels"])
+print("Unique replay examples used:", sum(1 for key, count in uses.items() if key in replay_ids and count))
+print("Unique new examples used:", sum(1 for key, count in uses.items() if key not in replay_ids and count))
+print("Mean weighted/raw labels per update:", round(sum(row["weighted_labels"] for row in history) / max(1, sum(row["labels"] for row in history)), 3))
+'@ | python -
 ```
+
+Only after reviewing those results should attempt 004 be prepared. It must exclude the DEV questions already consumed by attempts 001, 002 and 003b.
 
 Run the first three preflight commands successfully before starting the
 fourth. Do not run if the output directory already exists. Existing

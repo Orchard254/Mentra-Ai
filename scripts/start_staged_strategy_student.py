@@ -35,7 +35,12 @@ STAGES = ("copy", "difference", "ratio", "selection", "application")
 FOUNDATION_STAGES = (
     "copy", "quantity", "order", "successor", "difference", "ratio", "selection", "application"
 )
-PROGRAMS = {"original": STAGES, "foundation-first": FOUNDATION_STAGES}
+RELATIONSHIP_STAGES = FOUNDATION_STAGES[1:]
+PROGRAMS = {
+    "original": STAGES,
+    "foundation-first": FOUNDATION_STAGES,
+    "relationships-first": RELATIONSHIP_STAGES,
+}
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 # More held-out cases make the 75% per-family gate measurable beyond 2 questions.
 FOUNDATION_SPLIT_COUNTS = {
@@ -257,7 +262,9 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     previous = None
     lessons = []
     for stage in PROGRAMS[program]:
-        split_counts = FOUNDATION_SPLIT_COUNTS if program == "foundation-first" else SPLIT_COUNTS
+        split_counts = (
+            FOUNDATION_SPLIT_COUNTS if program != "original" else SPLIT_COUNTS
+        )
         path = build_stage(out / "lessons" / stage, plan, stage, previous,
                            split_counts=split_counts)
         lessons.append((stage, path, Lesson.load(path)))
@@ -406,6 +413,8 @@ def main() -> int:
     p.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
     p.add_argument("--with-number-foundations", action="store_true",
                    help="add quantity, comparison, and successor prerequisites; old runs stay compatible")
+    p.add_argument("--relationships-first", action="store_true",
+                   help="start with quantity relationships, omitting copying as a prerequisite")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -417,8 +426,10 @@ def main() -> int:
         a.max_seconds != 3600.0 or a.device != "cpu"
     ):
         p.error("resume uses the original frozen run; do not override hyperparameters")
-    if a.resume and a.with_number_foundations:
-        p.error("--resume follows the original frozen launch program; omit --with-number-foundations")
+    if a.with_number_foundations and a.relationships_first:
+        p.error("choose only one of --with-number-foundations and --relationships-first")
+    if a.resume and (a.with_number_foundations or a.relationships_first):
+        p.error("resume follows the frozen launch program; omit stage-selection flags")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
     plan = Plan(seed=a.seed, steps=a.steps_per_stage, train_cases=a.train_cases,
@@ -427,7 +438,10 @@ def main() -> int:
     try:
         answer = execute(
             out, plan, prepare_only=a.prepare_only, resume=a.resume,
-            program="foundation-first" if a.with_number_foundations else "original",
+            program=(
+                "relationships-first" if a.relationships_first else
+                "foundation-first" if a.with_number_foundations else "original"
+            ),
         )
     except (ValueError, RuntimeError, OSError) as error:
         p.exit(2, f"Staged strategy student stopped safely: {error}\n")

@@ -7,7 +7,7 @@
     "v1_archive": "Archived V1 / F-series material (datasets/academy/remediation) is historical reference only; do not extend with new V1 qualification work.",
     "sealed_exam": "Files with role sealed-exam are read-only protected examination/probe catalogs. They must never be used as training input or for adaptive tuning decisions (docs/operations/SECURITY.md).",
     "untracked_wti": "Untracked or modified entries are in-flight working-tree snapshots (as of 2026-11-17), not accepted/committed datasets; their hashes change without notice.",
-    "canonical_corpus": "The only canonical Academy English training input is data/curricula/english/academy_native_v05/documents.jsonl per its README; staging batches and candidates are not to be added ad hoc.",
+    "canonical_corpus": "The only canonical Academy English training input is datasets/curricula/english/academy_native_v05/documents.jsonl per its README; staging batches and candidates are not to be added ad hoc.",
     "frozen_tokenizer": "No catalog operation may refit the frozen 4096-token tokenizer; bulk corpus changes invalidate V2 lineage claims.",
     "no_claim_inflation": "Presence, hashes or parsing success imply nothing about learned capability; K0 public data and development splits are not graduation exams.",
     "kicd": "KICD documents were used as topic references only; no KICD/OER text is reproduced in any dataset listed here (per unit provenance notes)."
@@ -15,7 +15,7 @@
   "totals": {
     "units": 33,
     "files": 153,
-    "bytes": 52334542,
+    "bytes": 52334465,
     "units_fully_tracked": 19,
     "units_with_untracked": 14,
     "units_with_modified": 1,
@@ -24,15 +24,15 @@
     "jsonl_parse_errors": 0
   },
   "sealed_exam_files": [
-    "data/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
-    "data/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
-    "data/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
-    "data/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
+    "datasets/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
+    "datasets/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
+    "datasets/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
     "datasets/echo/letter_v0.1.0/probes.jsonl",
     "datasets/echo/letter_v0.2.0/probes.jsonl",
     "datasets/echo/letter_v0.3.0/probes.jsonl",
@@ -148,7 +148,7 @@
       "path": "datasets/academy/remediation/",
       "group": "academy",
       "status": "archived-v1",
-      "purpose": "Legacy F-series remediation data for the SAME/copy position tasks (position1-3, same, copy_sequence, copy_symbol, symbol-reproduction, engine-*) with a pinned manifest.json (source baseline 39f252d2…, public teaching/validation scope).",
+      "purpose": "Legacy F-series remediation data for the SAME/copy position tasks (position1-3, same, copy_sequence, copy_symbol, symbol-reproduction, engine-*) with a pinned manifest.json (source baseline 39f252d2â€¦, public teaching/validation scope).",
       "provenance": "Local handoff package; manifest.json records per-file rows/hashes/source paths and a candidate (not accepted) checkpoint reference.",
       "protection": "Public teaching/validation and historical regression only; no reserved confirmation examples included; archived under the V1 boundary - do not extend with new V1 qualification work.",
       "notes": "2,030 rows total per manifest. Historical V1 evidence; retained intact per the archive boundary, not a V2 prerequisite.",
@@ -373,9 +373,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/editorial_kicd_alignment_2026-11-15",
-      "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15",
+      "path": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15/",
+      "group": "curricula-english",
       "status": "audit-artifact",
       "purpose": "Editorial screening record (2026-11-15): flags 53 source documents with formal word-class terminology inappropriate for KICD early-years implicits; records 72 unmapped experimental S0-S3 records (no certified grade mapping).",
       "provenance": "Assistant-side editorial screening against official KICD 2024 Grade 1-3 English Activities; no KICD text reproduced.",
@@ -390,13 +390,13 @@
       "total_bytes": 49033,
       "files": [
         {
-          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/audit_summary.json",
+          "path": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15/audit_summary.json",
           "bytes": 1071,
           "sha256": "2b914f07ba396ca7fec775ae199acf48832f9ec4d9f1eb889d6f3d94efa9e9b5",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/grade_alignment_flags.jsonl",
+          "path": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15/grade_alignment_flags.jsonl",
           "bytes": 32239,
           "sha256": "880ac7b1fa9df51a653017afa2dd0ad5e98f719fe7a07c28d5222a0b516f5c5c",
           "lines": 53,
@@ -417,13 +417,13 @@
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/README.md",
+          "path": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15/README.md",
           "bytes": 3195,
           "sha256": "4bc0c61b727183cb6913834a0db597185f313d7c0d4be08c17a1e3732c781869",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/unmapped_pilot_records.jsonl",
+          "path": "datasets/curricula/english/editorial_kicd_alignment_2026-11-15/unmapped_pilot_records.jsonl",
           "bytes": 12528,
           "sha256": "4c475dfd47e187fcd03c4cedefd347322d30f28a2b7c17c7ab7234c3f373b0df",
           "lines": 72,
@@ -472,9 +472,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/implicit_teaching_alternatives_v0.1.0",
-      "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0",
+      "path": "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0/",
+      "group": "curricula-english",
       "status": "proposal-artifact",
       "purpose": "12 author-created alternative passages for flagged early-years lessons (implicit grammar; no formal word-class labels).",
       "provenance": "Original Mentra proposals replaces_original_id/sha256 references; approved_for_training:false in every record.",
@@ -489,7 +489,7 @@
       "total_bytes": 21591,
       "files": [
         {
-          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/alternatives.jsonl",
+          "path": "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0/alternatives.jsonl",
           "bytes": 18127,
           "sha256": "64a2a5ef9299414c4694198582f6f4e524b14dda1b87e8d106f8f2d6e41c5fd4",
           "lines": 12,
@@ -516,13 +516,13 @@
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/editorial_checks.json",
+          "path": "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0/editorial_checks.json",
           "bytes": 692,
           "sha256": "89004e919085fddb10229429bd93a6493da8c127c95e05d470b6f4a5556a8d2f",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/README.md",
+          "path": "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0/README.md",
           "bytes": 2772,
           "sha256": "15916a7de8141d9bc5304491260159073672f6daff8325bfa8392985eb922cd2",
           "role": "readme/notes"
@@ -530,8 +530,8 @@
       ]
     },
     {
-      "id": "data/curricula/mentra_reasoning_primitives_v01",
-      "path": "data/curricula/mentra_reasoning_primitives_v01/",
+      "id": "datasets/curricula/mentra_reasoning_primitives_v01",
+      "path": "datasets/curricula/mentra_reasoning_primitives_v01/",
       "group": "reasoning-primitives",
       "status": "reasoning-block-staged",
       "purpose": "Mentra Reasoning Primitives v0.1.0: 28,800 programmatic records, six skills (same_different, matching, position, ordering, quantity, relationships), levels 1-4; arranged into lessons RP-1..RP-7 (F1-F4 order, same_different first) per docs/product/REASONING_PRIMITIVES.md.",
@@ -547,7 +547,7 @@
       "total_bytes": 15176377,
       "files": [
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/dev/reasoning_drills.jsonl",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/dev/reasoning_drills.jsonl",
           "bytes": 1241827,
           "sha256": "ff6235b2d34866369773a49e36aa0f50e9815363dc522a0c06dc6b71bc61fe6e",
           "lines": 2401,
@@ -570,43 +570,43 @@
           "role": "validation"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/generate.py",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/generator/generate.py",
           "bytes": 9421,
           "sha256": "0cb37ca072e381b6d20b2bdf1b40fc9df7506e5a81fd9f666824bfda3d597978",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/verify.py",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/generator/verify.py",
           "bytes": 4485,
           "sha256": "8d04a12c1b5dc634bc507b770cadde5f27ac0e2deddfeeefeb08a2d14162c098",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/manifest.json",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/manifest.json",
           "bytes": 2489,
           "sha256": "6c53a8f5bf38689746e751874ac993f82ca776115d391b6a728315ea0423ffae",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/metadata/samples.md",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/metadata/samples.md",
           "bytes": 2414,
           "sha256": "f10cb272f7a42c2ba4d129028990b9a8af77c279c80bc80867f3e380c71a399e",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/metadata/sha256_manifest.json",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/metadata/sha256_manifest.json",
           "bytes": 755,
           "sha256": "d59125b6c071f2f3a315af54edbca6a0502445e61bf0ef30d7ba2baefb410415",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/README.md",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/README.md",
           "bytes": 2387,
           "sha256": "ebb3b310e44c59c09ac4441c3a63b4f3f76d437a45da58d2bb938e18b5f5fbbe",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/test_length/reasoning_drills.jsonl",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/test_length/reasoning_drills.jsonl",
           "bytes": 1416212,
           "sha256": "0648ab7d7812dd4f85c46951701f89d79b0732e766bc839df291f1d0aba0374c",
           "lines": 2400,
@@ -629,7 +629,7 @@
           "role": "exam"
         },
         {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/train/reasoning_drills.jsonl",
+          "path": "datasets/curricula/mentra_reasoning_primitives_v01/train/reasoning_drills.jsonl",
           "bytes": 12496387,
           "sha256": "5cdbfaffe52099e2e5fa11952836cc46d6ff02b80c132c53baa72c1b500a01d2",
           "lines": 23999,
@@ -703,9 +703,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v06_candidate",
-      "path": "data/curricula/english/academy_native_v06_candidate/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v06_candidate",
+      "path": "datasets/curricula/english/academy_native_v06_candidate/",
+      "group": "curricula-english",
       "status": "v2-curriculum-candidate",
       "purpose": "Non-canonical candidate union of v05 + Batch04/05/06: 284 records (237 TRAIN + 47 DEVELOPMENT); letters root subset 17 TRAIN + 3 DEVELOPMENT.",
       "provenance": "Source texts/metadata copied unchanged from v05 and the three batches; validation_report.json holds fingerprints.",
@@ -717,10 +717,10 @@
         "has_modified": false
       },
       "file_count": 3,
-      "total_bytes": 522973,
+      "total_bytes": 522919,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v06_candidate/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v06_candidate/documents.jsonl",
           "bytes": 519690,
           "sha256": "5f2faef61f7db39e71ea621608f129db4e68f2ee7a409f415d76b941e7e7284d",
           "lines": 284,
@@ -755,23 +755,23 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v06_candidate/README.md",
-          "bytes": 1082,
-          "sha256": "c10c7dfca4ba29138deda73beb3a518ec2f375f90b85dc21066a1a6a2a663ff5",
+          "path": "datasets/curricula/english/academy_native_v06_candidate/README.md",
+          "bytes": 1075,
+          "sha256": "b95e311f95dfa8d6089ebf2cb0620b2e4a6d6162e9f893ced99a6a5f4ea77550",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v06_candidate/validation_report.json",
-          "bytes": 2201,
-          "sha256": "5dab855dc6b9baada1e7096dd1874c65e4fe658d6f5880b4acdf11f1e8c2cada",
+          "path": "datasets/curricula/english/academy_native_v06_candidate/validation_report.json",
+          "bytes": 2154,
+          "sha256": "c9ad9b03ea31eabc86858660a7cb0d06c74fe92dca126eb38a3ba22ebb749168",
           "role": "metadata"
         }
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v05",
-      "path": "data/curricula/english/academy_native_v05/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v05",
+      "path": "datasets/curricula/english/academy_native_v05/",
+      "group": "curricula-english",
       "status": "v2-curriculum-canonical",
       "purpose": "Canonical Academy native V2 corpus v0.5.0: 216 records (184 TRAIN + 32 DEVELOPMENT); the only canonical training input for the Academy English corpus per its README.",
       "provenance": "Text copied unchanged from PRs #153/#157/#158/#159; per-record SHA-256, source commit/file/line in source_manifest.jsonl; license=owner-authorized, consent limited to Mentra training; KICD content not reproduced.",
@@ -783,10 +783,10 @@
         "has_modified": false
       },
       "file_count": 4,
-      "total_bytes": 504690,
+      "total_bytes": 504699,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v05/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v05/documents.jsonl",
           "bytes": 412150,
           "sha256": "5e6d34dae36aacdabeae9cd5e68a6fd15d9f4ee3bb3764926fe5526df27cbdd5",
           "lines": 216,
@@ -821,13 +821,13 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v05/README.md",
-          "bytes": 3739,
-          "sha256": "44bf3eea3aebf863365cc812d0c8a426efd7307bb4d39928958189e5fe0894e2",
+          "path": "datasets/curricula/english/academy_native_v05/README.md",
+          "bytes": 3748,
+          "sha256": "14d52a52117fbcd7d95ec168c280de3a1d0ff65a6ed1a28e38112a99e995f508",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v05/source_manifest.jsonl",
+          "path": "datasets/curricula/english/academy_native_v05/source_manifest.jsonl",
           "bytes": 86627,
           "sha256": "f69b9bc4b3042750f2e4c9cb48b98d20fe1f849692dac41609faf9cfaea61dc9",
           "lines": 216,
@@ -846,7 +846,7 @@
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v05/validation.json",
+          "path": "datasets/curricula/english/academy_native_v05/validation.json",
           "bytes": 2174,
           "sha256": "6fa164c8aeb466e6698311f8d221d83672ae0f81fa63e05eb0e15efefe35e898",
           "role": "metadata"
@@ -854,9 +854,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_batch04_v0.6.0",
-      "path": "data/curricula/english/academy_batch04_v0.6.0/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_batch04_v0.6.0",
+      "path": "datasets/curricula/english/academy_batch04_v0.6.0/",
+      "group": "curricula-english",
       "status": "v2-curriculum-staging",
       "purpose": "Academy English early-literacy source batch v0.6.0 (2026-11-15): 40 records (32 TRAIN + 8 DEVELOPMENT), KICD-2024-referenced topic alignment with fully original Mentra writing; authored as a staging source for a one-time verified union into the canonical Academy corpus.",
       "provenance": "Original Mentra writing; owner-authorized consent limited to Mentra training; KICD 2024 PP1/PP2/G1-3 English as topic reference only (not reproduced).",
@@ -871,7 +871,7 @@
       "total_bytes": 86267,
       "files": [
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/documents.jsonl",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/documents.jsonl",
           "bytes": 63429,
           "sha256": "b0b595e12ccdbebbe432a961e843e5de9cd4ef6a0c228c87605640103eb524e8",
           "lines": 40,
@@ -902,19 +902,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/editorial_change_receipt.json",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/editorial_change_receipt.json",
           "bytes": 3684,
           "sha256": "d0cdde693910cedf743aba38e353e60bd2b5ba25ffd696fcfcda8f209c4d1001",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/EDITORIAL_REVISION.md",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/EDITORIAL_REVISION.md",
           "bytes": 1834,
           "sha256": "7a83c79f3f5bf496c4c5affc88a688b64afe3b1f3efd673d3f5987ac63d51c46",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/lesson_graph.jsonl",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/lesson_graph.jsonl",
           "bytes": 10385,
           "sha256": "60cc1075db737fb24ce6207ecb5a6fd37244d070342122d7ca3a972555f8e951",
           "lines": 20,
@@ -936,25 +936,25 @@
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/LESSON_SEQUENCE.md",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/LESSON_SEQUENCE.md",
           "bytes": 1251,
           "sha256": "f6f0852922921ec54447bb941d10b0e2085f70757d41970d35c4d6f7f3b0e4e3",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/quality_report.json",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/quality_report.json",
           "bytes": 1546,
           "sha256": "ecda5e434d69f019117b99683a630d507683ae4f1dbe779cfd5b0785089aceac",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/README.md",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/README.md",
           "bytes": 3000,
           "sha256": "cdbacc935026655125b79b4b85a14babc7c2a956be22bf4b47c99568a73b0260",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_batch04_v0.6.0/SOURCES.md",
+          "path": "datasets/curricula/english/academy_batch04_v0.6.0/SOURCES.md",
           "bytes": 1138,
           "sha256": "0b711abe7e8630d5c353e3893c2d8081f461f369f4efb8ac0864c9c324361194",
           "role": "readme/notes"
@@ -962,9 +962,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_batch05_v0.7.0",
-      "path": "data/curricula/english/academy_batch05_v0.7.0/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_batch05_v0.7.0",
+      "path": "datasets/curricula/english/academy_batch05_v0.7.0/",
+      "group": "curricula-english",
       "status": "v2-curriculum-staging",
       "purpose": "Academy Batch 05 v0.7.0: 12 TRAIN + 4 DEVELOPMENT contextual written-English passages plus 24 TRAIN-only guided questions (public_guided_questions.jsonl).",
       "provenance": "Original Mentra writing; KICD 2024 Grade 1-3 English Activities as broad topic reference only.",
@@ -979,13 +979,13 @@
       "total_bytes": 38345,
       "files": [
         {
-          "path": "data/curricula/english/academy_batch05_v0.7.0/CURRICULUM_SOURCES.md",
+          "path": "datasets/curricula/english/academy_batch05_v0.7.0/CURRICULUM_SOURCES.md",
           "bytes": 1684,
           "sha256": "98edab853ec4379dd57e273026fa2d2ee8aee615306375f0e93549cbf3a11bba",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+          "path": "datasets/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
           "bytes": 26475,
           "sha256": "07e3eabb9450c33a8e38f789a3623261a5df502351389fbdf79d3425e9728b11",
           "lines": 16,
@@ -1013,7 +1013,7 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_batch05_v0.7.0/public_guided_questions.jsonl",
+          "path": "datasets/curricula/english/academy_batch05_v0.7.0/public_guided_questions.jsonl",
           "bytes": 6731,
           "sha256": "29f103d8cb6ceaed2bfccae21f3ef003dfffdb62853f7ebef26d1fc7b76e099c",
           "lines": 24,
@@ -1029,13 +1029,13 @@
           "role": "guided-questions"
         },
         {
-          "path": "data/curricula/english/academy_batch05_v0.7.0/quality_report.json",
+          "path": "datasets/curricula/english/academy_batch05_v0.7.0/quality_report.json",
           "bytes": 1404,
           "sha256": "110fc9db85817a5138da78cad3dc60e5b193e839c0811d6b8c325151f1ce2dcd",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_batch05_v0.7.0/README.md",
+          "path": "datasets/curricula/english/academy_batch05_v0.7.0/README.md",
           "bytes": 2051,
           "sha256": "e2695f77a85006447ff2461a4b2542e05d2270467fe7a3265282c0ca94ddb1c4",
           "role": "readme/notes"
@@ -1043,9 +1043,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0",
-      "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0",
+      "path": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/",
+      "group": "curricula-english",
       "status": "v2-curriculum-staging",
       "purpose": "Academy Batch 06 v0.8.0: 9 TRAIN + 3 DEVELOPMENT narrative-comprehension stories (G1/G2/G3 editorial levels) plus 27 TRAIN-only guided questions (train_guided_questions.jsonl, answers quoted literally in evidence_quote).",
       "provenance": "Original Mentra fictional stories; KICD as broad reference only.",
@@ -1060,7 +1060,7 @@
       "total_bytes": 40406,
       "files": [
         {
-          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+          "path": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
           "bytes": 17627,
           "sha256": "049ee5879aa32bed6042fcbcd0d3b89532bb61042b16e9e1812748f715bedf12",
           "lines": 12,
@@ -1088,19 +1088,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/quality_report.json",
+          "path": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/quality_report.json",
           "bytes": 944,
           "sha256": "6b03292ef5df0ecc28ae7698267f28ab96b4aaffe861201e443334b481a5d9cd",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/README.md",
+          "path": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/README.md",
           "bytes": 2228,
           "sha256": "8ebb7e728f514fca3b80fab28aac6300b966ad57350d70401f7c8e1e2fdff585",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/train_guided_questions.jsonl",
+          "path": "datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/train_guided_questions.jsonl",
           "bytes": 19607,
           "sha256": "3890d673d8b89b00c9c123262d56b93abcbbc68e98a2f5ff01f5ce879766c77e",
           "lines": 27,
@@ -2222,9 +2222,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v07_interaction_candidate",
-      "path": "data/curricula/english/academy_native_v07_interaction_candidate/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v07_interaction_candidate",
+      "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Teacher-emphasis interaction lesson candidate: 316 native-corpus lines (documents.jsonl) plus hash-pinned preregistered transfer (12) and retention (8) examination catalogs.",
       "provenance": "Original Mentra dialogue content; PREREGISTRATION.json scopes gates; frozen tokenizer reused unchanged.",
@@ -2236,10 +2236,10 @@
         "has_modified": false
       },
       "file_count": 5,
-      "total_bytes": 558150,
+      "total_bytes": 558118,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v07_interaction_candidate/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/documents.jsonl",
           "bytes": 547340,
           "sha256": "043cf272b9b1f3cd8ba2e2f75bdedacd8d035385e704293ef468a4777cc4a88c",
           "lines": 316,
@@ -2274,19 +2274,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v07_interaction_candidate/PREREGISTRATION.json",
-          "bytes": 1917,
-          "sha256": "edb763567a311cbbcefba2b70aabe34f3782e60e7a7d82439795d10ee40008d6",
+          "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/PREREGISTRATION.json",
+          "bytes": 1885,
+          "sha256": "011ea2c90297b5fcc74ed44042b85d7ec33aa126128401465a159813f2ad4238",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v07_interaction_candidate/README.md",
+          "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/README.md",
           "bytes": 293,
           "sha256": "26a6450763a47c8acfc2dcf4239ca25ef1948b68f20215dcd0db0f78cc65ef61",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
           "bytes": 3052,
           "sha256": "36bdc0a512a42c0949559399bafdce97efcaa66bffac2f3811aa9d40500ce4ed",
           "lines": 8,
@@ -2307,7 +2307,7 @@
           "role": "sealed-exam"
         },
         {
-          "path": "data/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
           "bytes": 5548,
           "sha256": "519ce3903ec5af06ca6ff69050c69b5a20b91d0f6d1b912a6cd640a22020baca",
           "lines": 12,
@@ -2330,9 +2330,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v08_identity_dialogue",
-      "path": "data/curricula/english/academy_native_v08_identity_dialogue/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v08_identity_dialogue",
+      "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Answer-masked identity-and-dialogue lesson candidate: 368 corpus lines, hash-pinned transfer (15) and retention (8) examination catalogs; preregistered.",
       "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
@@ -2347,7 +2347,7 @@
       "total_bytes": 599588,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v08_identity_dialogue/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/documents.jsonl",
           "bytes": 588473,
           "sha256": "5d3700d34afcae9a33652845df90ed4d582ae4ee26d21ca9fadb66cd1a26c6de",
           "lines": 368,
@@ -2382,19 +2382,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v08_identity_dialogue/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/PREREGISTRATION.json",
           "bytes": 2754,
           "sha256": "a79362247fa719ea59132f481293f4d4ff27e54dec423dbb1248a9d5f7086556",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v08_identity_dialogue/README.md",
+          "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/README.md",
           "bytes": 132,
           "sha256": "76a10fb4f5eac53ef994d554a34529fa5c85658ba7ccc0a65fc708242d3592c1",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
           "bytes": 2384,
           "sha256": "c99065f70834b0450858310ccf7c35611d930822e2f881b522180b01b4a96177",
           "lines": 8,
@@ -2415,7 +2415,7 @@
           "role": "sealed-exam"
         },
         {
-          "path": "data/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
           "bytes": 5845,
           "sha256": "964a0c76e5b1d5407fbc3ef4e5e2107933412e2755a40e43f22068ba5ca1df41",
           "lines": 15,
@@ -2438,9 +2438,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v09_selection",
-      "path": "data/curricula/english/academy_native_v09_selection/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v09_selection",
+      "path": "datasets/curricula/english/academy_native_v09_selection/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Answer-masked selection lesson candidate: 422 corpus lines, hash-pinned transfer examination catalog (9); preregistered.",
       "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
@@ -2455,7 +2455,7 @@
       "total_bytes": 633669,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v09_selection/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v09_selection/documents.jsonl",
           "bytes": 627461,
           "sha256": "7c4cf63afefb110fc732f765b7e76266c94b89fefac602953fffa00d7eb8ba04",
           "lines": 422,
@@ -2490,19 +2490,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v09_selection/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v09_selection/PREREGISTRATION.json",
           "bytes": 2413,
           "sha256": "dceaf09538fd8ae48f0c865f8fab45fa7d712dd032ddc8d276f2ce0e0ca90fb5",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v09_selection/README.md",
+          "path": "datasets/curricula/english/academy_native_v09_selection/README.md",
           "bytes": 121,
           "sha256": "14c9adedb89842c1c4eb686735674a972489c3513f97cc6af231fb907765f066",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
           "bytes": 3674,
           "sha256": "23fe49568610b2e2390838bd7420da23702bfa34a126a664ebf7582684598737",
           "lines": 9,
@@ -2525,9 +2525,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v10_selection_large",
-      "path": "data/curricula/english/academy_native_v10_selection_large/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v10_selection_large",
+      "path": "datasets/curricula/english/academy_native_v10_selection_large/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Answer-masked selection lesson, large recombination candidate: 1102 corpus lines, hash-pinned transfer examination catalog (9); preregistered (detailed preregistration, 14 KB).",
       "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
@@ -2542,7 +2542,7 @@
       "total_bytes": 1120775,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v10_selection_large/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v10_selection_large/documents.jsonl",
           "bytes": 1102312,
           "sha256": "9b771aae19a7896a71e3d3c5498446395954dbe57281e8d7d70420946d567ebc",
           "lines": 1102,
@@ -2577,19 +2577,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v10_selection_large/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v10_selection_large/PREREGISTRATION.json",
           "bytes": 14926,
           "sha256": "5dc2ee7e4611b4160bd479c389393f25ffceb38dc36dae62faa2a6551f9cde29",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v10_selection_large/README.md",
+          "path": "datasets/curricula/english/academy_native_v10_selection_large/README.md",
           "bytes": 97,
           "sha256": "bd16b7a765e3850fb676ae07d03a42108b813e7d865dda84b07ca70f392bf1c4",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
           "bytes": 3440,
           "sha256": "2cae141b3338aa8e45040cca51b63d5fee99ed63790886ef1e5a62242316b172",
           "lines": 9,
@@ -2612,9 +2612,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v11_copying",
-      "path": "data/curricula/english/academy_native_v11_copying/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v11_copying",
+      "path": "datasets/curricula/english/academy_native_v11_copying/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Answer-masked copying lesson candidate: 1718 corpus lines, hash-pinned transfer examination catalog (12); preregistered (detailed preregistration, 31 KB).",
       "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
@@ -2629,7 +2629,7 @@
       "total_bytes": 1537211,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v11_copying/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v11_copying/documents.jsonl",
           "bytes": 1501629,
           "sha256": "ac88603a9879cdb6e39c951bf6100071f6c0ae6338c2f7c7d7fe5272f0bc1eb7",
           "lines": 1718,
@@ -2664,19 +2664,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v11_copying/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v11_copying/PREREGISTRATION.json",
           "bytes": 31386,
           "sha256": "981452c6bcfd417fd245eb9d742d18fc5e851eb6d3e4afe4c6c564130dbc4655",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v11_copying/README.md",
+          "path": "datasets/curricula/english/academy_native_v11_copying/README.md",
           "bytes": 73,
           "sha256": "e2c29775809155c0040842ad79ee4d741ab01acdca20484f824dde6798db3a70",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
           "bytes": 4123,
           "sha256": "5655cde2874fc7fa3737f6bc1e1c169a8e451245e9c56652f5e28bacbc6fc9e4",
           "lines": 12,
@@ -2699,9 +2699,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v12_copy_drill",
-      "path": "data/curricula/english/academy_native_v12_copy_drill/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v12_copy_drill",
+      "path": "datasets/curricula/english/academy_native_v12_copy_drill/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Randomized copying drill (mentra-v2-copy-drill-v1): 13,465 TRAIN documents; held-out hash-pinned transfer catalog (32); answer-masked loss; reproduce arbitrary unseen strings exactly and terminate.",
       "provenance": "Mentra-generated randomized drill; PREREGISTRATION.json (schema mentra-v2-copy-drill-v1); frozen tokenizer reused.",
@@ -2716,7 +2716,7 @@
       "total_bytes": 10066110,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v12_copy_drill/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v12_copy_drill/documents.jsonl",
           "bytes": 9665905,
           "sha256": "8126a77f143f63b3739a925663bc07ec479ed8f25cee57cb2b16ed93f8c46be8",
           "lines": 13465,
@@ -2751,19 +2751,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v12_copy_drill/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v12_copy_drill/PREREGISTRATION.json",
           "bytes": 390229,
           "sha256": "547fa3d903e62e616f4905c009f5aa8bccad45cf45d2e1959485c0c6088e0929",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v12_copy_drill/README.md",
+          "path": "datasets/curricula/english/academy_native_v12_copy_drill/README.md",
           "bytes": 98,
           "sha256": "64ca287f63be5fc2069bf09cdc851eeff35dacd51be487ebc59c2cd7b4b42609",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
           "bytes": 9878,
           "sha256": "f9fd28269548bba24db31cdb760508f7273187d742bb86ed6a3447e7db92e8dc",
           "lines": 32,
@@ -2786,9 +2786,9 @@
       ]
     },
     {
-      "id": "data/curricula/english/academy_native_v13_selection_drill",
-      "path": "data/curricula/english/academy_native_v13_selection_drill/",
-      "group": "academy-english",
+      "id": "datasets/curricula/english/academy_native_v13_selection_drill",
+      "path": "datasets/curricula/english/academy_native_v13_selection_drill/",
+      "group": "curricula-english",
       "status": "v2-lesson-candidate",
       "purpose": "Randomized selection drill (mentra-v2-selection-drill-v1): 20,065 TRAIN documents; held-out hash-pinned transfer catalog (32); answer-masked loss; emit the selected item and terminate.",
       "provenance": "Mentra-generated randomized drill; PREREGISTRATION.json (schema mentra-v2-selection-drill-v1); frozen tokenizer reused.",
@@ -2803,7 +2803,7 @@
       "total_bytes": 14575287,
       "files": [
         {
-          "path": "data/curricula/english/academy_native_v13_selection_drill/documents.jsonl",
+          "path": "datasets/curricula/english/academy_native_v13_selection_drill/documents.jsonl",
           "bytes": 14373936,
           "sha256": "5b6de59fe1e3edf55e477b3bfb8ea14ef12de2f59e5f57dc6a0cd05edfd94838",
           "lines": 20065,
@@ -2838,19 +2838,19 @@
           "role": "corpus"
         },
         {
-          "path": "data/curricula/english/academy_native_v13_selection_drill/PREREGISTRATION.json",
+          "path": "datasets/curricula/english/academy_native_v13_selection_drill/PREREGISTRATION.json",
           "bytes": 190522,
           "sha256": "b6428b052f642a00d0dd7dd1c6aa75a36c8e09d1f20bc93e907f2775248db396",
           "role": "metadata"
         },
         {
-          "path": "data/curricula/english/academy_native_v13_selection_drill/README.md",
+          "path": "datasets/curricula/english/academy_native_v13_selection_drill/README.md",
           "bytes": 98,
           "sha256": "a46def3051a950e439c2284b5930034be742fed26b8c6545c5c42120798f2429",
           "role": "readme/notes"
         },
         {
-          "path": "data/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
+          "path": "datasets/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
           "bytes": 10731,
           "sha256": "7c5e670251fbc464431b68b6e525521e321bb46037ef1047b09470d0a783597f",
           "lines": 32,

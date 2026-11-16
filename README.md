@@ -324,6 +324,35 @@ Monitor per-family answer accuracy and the complete prior-skill retention
 results, not only falling training loss. Public synthetic graduation remains
 engineering-only evidence, never proof of independent general reasoning.
 
+### Read-only decision-loss diagnosis
+
+The two rejected Same/Different runs had low token-level training loss but
+failed to learn the **first** answer label: the second run emitted
+`SAME` on all 120 TRAIN examples, 12/12 SAME and 0/12 DIFFERENT on
+public validation and transfer. This is **not** a transfer-only failure.
+A low teacher-forced character loss is not proof that the first
+comparison decision is learned.
+
+The following diagnostic loads both rejected checkpoint files read-only
+and uses TRAIN and existing public VALIDATION questions **only**. It
+measures the probability of the initial `S` versus `D`, first-token
+accuracy/NLL, and teacher-forced **suffix** accuracy/NLL. It does not
+start training, modify a checkpoint, evaluate a sealed exam, or
+promote any candidate.
+
+```powershell
+git pull --ff-only
+python -m pytest -q tests/unit/test_reasoning_decision_diagnostic.py
+python scripts/diagnose_reasoning_decision.py
+```
+
+If suffix accuracy is high but first-token accuracy is near 50%, the
+sequence loss mainly reports **spelling** rather than the decision we
+care about. That alone cannot prove whether the underlying issue is
+loss weighting, insufficient reasoning representations, task format,
+or an optimization issue. Inspect the reported probabilities before
+changing the training objective or running a third experiment.
+
 ### Reasoning retry after SAME-only bias (engineering only)
 
 The first owner-provided pilot in `runs/reasoning-primitives-001`

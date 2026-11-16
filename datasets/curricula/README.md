@@ -21,9 +21,8 @@ scratchpad. If it isn't a lesson sequence, it doesn't belong here.
 1. **No experiments.** Disposable V2 experiments were deleted at owner
    direction on 2026-11-17; any new experiment requires a new lesson ID on
    `docs/product/CURRICULUM_MAP.md` and never lands in `curricula/`.
-2. **No fixtures or smoke files.** `datasets/examples/` is infrastructure only.
-3. **No archived V1 material.** `datasets/academy/remediation/` is the V1 archive
-   boundary — historical reference, never curriculum.
+2. **No fixtures or smoke files.** There is no fixture area in this tree; all content here is curriculum.
+3. **No archived V1 material.** The V1 archive (`datasets/academy/remediation/`, since deleted at owner direction) is never added here.
 4. **Splits stay separated.** `train` / `development` / held-out (`test_length`)
    are distinct files; sealed examination and probe files are read-only; `dev`
    is never a graduation exam.

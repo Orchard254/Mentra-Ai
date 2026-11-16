@@ -159,13 +159,13 @@ class CurriculumAnswerKeyEvaluator:
 
     def __init__(self, corpus: AcademyCorpus, identities_by_concept: dict[str, tuple[str, ...]],
                  stage_by_concept: dict[str, str], verified_target_catalog: tuple[VerifiedTeachingTarget, ...]) -> None:
-        self.answers: dict[str, dict] = {}
+        self.answers: dict[tuple[str, str], dict] = {}
         for concept_id, identities in identities_by_concept.items():
             for item in corpus.practice(identities, stage_by_concept[concept_id]):
                 if item["concept_id"] == concept_id:
-                    if item["prompt"] in self.answers:
+                    if (concept_id, item["prompt"]) in self.answers:
                         raise ValueError("duplicate authored practice prompt")
-                    self.answers[item["prompt"]] = item
+                    self.answers[(concept_id, item["prompt"])] = item
         self.target_by_practice = {item.target_id: item for item in verified_target_catalog}
         if len(self.target_by_practice) != len(verified_target_catalog):
             raise ValueError("verified answer-key catalog contains duplicate target IDs")
@@ -177,8 +177,10 @@ class CurriculumAnswerKeyEvaluator:
             raise NotImplementedError(
                 "TRAIN answer keys cannot certify transfer or retention; use a separate probe evaluator"
             )
-        item = self.answers.get(material.prompt)
-        if item is None or item["concept_id"] != material.concept_id:
+        if decision.target_concept_id != material.concept_id:
+            raise ValueError("teacher decision and instructional material target different concepts")
+        item = self.answers.get((material.concept_id, material.prompt))
+        if item is None:
             raise ValueError("evaluation prompt is not in the authored lesson answer-key catalog")
         concept_id = material.concept_id
         correct = _normalize_answer(answer) == _normalize_answer(item["answer"])
@@ -264,6 +266,8 @@ def build_native_lesson_runner(
         raise ValueError("each curriculum concept must have an explicit stage")
     if any(stage not in options.stages for stage in stage_by_concept.values()):
         raise ValueError("lesson source stage is outside the preregistered V2 training stages")
+    if options.training_ids and set(options.training_ids) != set(selected_ids):
+        raise ValueError("lesson source IDs must match the preregistered V2 training scope")
     lesson_options = replace(options, training_ids=tuple(sorted(selected_ids)))
     corpus = AcademyCorpus(records)
     catalog = build_verified_target_catalog(corpus, identities_by_concept, stage_by_concept)

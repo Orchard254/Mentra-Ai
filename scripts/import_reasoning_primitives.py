@@ -171,6 +171,19 @@ def build_stage(root: Path, stage: str, previous: str | None, *,
     root.mkdir(parents=True, exist_ok=False)
     diag = len(dev) // 10
     other = (len(dev) - diag) // 3
+    if stage == "quantity":
+        # The owner's original DEV has only two level-1 quantity questions.
+        # Keep one in transfer and one in examination rather than exhausting
+        # both on diagnostic probes and implicitly graduating without them.
+        dev = list(dev)
+        targets = (diag + other, diag + 2 * other)
+        for target in targets:
+            if dev[target]["level"] != 1:
+                donor = next((i for i, row in enumerate(dev)
+                              if row["level"] == 1 and i not in targets), None)
+                if donor is None:
+                    raise ValueError("quantity DEV lacks independent beginner transfer/exam items")
+                dev[target], dev[donor] = dev[donor], dev[target]
     partition_rows = {
         "train": train,
         "diagnostic": dev[:diag],
@@ -203,7 +216,12 @@ def build_stage(root: Path, stage: str, previous: str | None, *,
         "replay": {"fraction": .4},
         "evaluation": {"max_new_tokens": 64 if stage == "ordering" else 32},
         "graduation": {"transfer": .75, "examination": .75, "retention": .75,
-                       "max_retention_drop": .10, "per_family": {}},
+                       "max_retention_drop": .10,
+                       "per_family": (
+                           {"identity-SAME": .75, "identity-DIFFERENT": .75}
+                           if stage == "same_different" else
+                           {f"level-{level}": .75 for level in (1, 2, 3)}
+                       )},
         "provenance": SOURCE, "engineering_only": True,
     }
     path = root / "manifest.json"

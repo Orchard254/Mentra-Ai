@@ -194,11 +194,10 @@ def test_small_quantity_factorial_teaches_count_not_wrapper_or_wording():
             assert {right for _, right in layouts} == set(range(1, 7))
         if split in {"validation", "transfer", "examination"}:
             assert min(counts.values()) >= 5
-    # Every held-out set uses unseen padding *combinations*, never a new
-    # punctuation class or previously unseen padding width.
-    for earlier_index, earlier in enumerate(limits):
-        for later in list(limits)[earlier_index + 1:]:
-            assert not padding_by_split[earlier] & padding_by_split[later]
+    # Every assessment uses padding *combinations* absent from TRAIN.
+    # Different assessments may share a layout but never the same full prompt.
+    for split in ("diagnostic", "validation", "transfer", "examination"):
+        assert not padding_by_split["train"] & padding_by_split[split]
 
 
 def test_foundational_arithmetic_and_balanced_order():

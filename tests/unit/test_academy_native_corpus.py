@@ -8,7 +8,7 @@ from mentra.data.documents import load_documents, select
 
 DOCS = (
     Path(__file__).resolve().parents[2]
-    / "data/curricula/english/academy_native_v05/documents.jsonl"
+    / "datasets/curricula/english/academy_native_v05/documents.jsonl"
 )
 
 

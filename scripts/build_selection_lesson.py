@@ -9,9 +9,9 @@ from mentra.data.documents import load_documents, validate_documents
 from mentra.tokenization.bpe import ByteBPE
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = ROOT / 'data/curricula/english/academy_native_v08_identity_dialogue/documents.jsonl'
+BASE = ROOT / 'datasets/curricula/english/academy_native_v08_identity_dialogue/documents.jsonl'
 TOKENIZER = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
-OUTPUT = ROOT / 'data/curricula/english/academy_native_v09_selection'
+OUTPUT = ROOT / 'datasets/curricula/english/academy_native_v09_selection'
 CONSENT = 'Original in-project authored lesson for Mentra under the owner instruction; no third-party text.'
 
 CUES = (

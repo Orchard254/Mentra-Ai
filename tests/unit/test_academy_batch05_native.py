@@ -10,7 +10,7 @@ from mentra.data.documents import load_documents, select
 
 DIRECTORY = (
     Path(__file__).resolve().parents[2]
-    / "data/curricula/english/academy_batch05_v0.7.0"
+    / "datasets/curricula/english/academy_batch05_v0.7.0"
 )
 
 

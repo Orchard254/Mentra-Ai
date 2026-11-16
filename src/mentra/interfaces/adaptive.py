@@ -1,0 +1,209 @@
+"""Local, fail-closed adapters connecting the V2 model to adaptive lessons.
+
+Only authored TRAIN question/answer pairs are used for practice grading and
+verified teaching targets. This adapter deliberately cannot certify transfer,
+retention or curriculum mastery.
+"""
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import Protocol
+
+from ..artifacts.checkpoints import file_sha256
+from ..artifacts.language import load
+from ..curriculum.planner import accepted
+from ..data.academy import AcademyCorpus
+from ..inference.language import generate
+from ..orchestration.runner import EvaluationResult, InstructionalMaterial
+from ..teachers.contracts import (
+    AssistanceLevel,
+    ConceptEvidence,
+    ConceptStatus,
+    ErrorKind,
+    LearnerProfile,
+    StudentResponse,
+    TeachingAction,
+    TeachingDecision,
+    VerifiedTeachingTarget,
+    VerifierKind,
+)
+
+
+class CandidateCheckpointPort(Protocol):
+    @property
+    def checkpoint_path(self) -> Path | None: ...
+
+
+class NativeCheckpointResolver:
+    """Resolve only the accepted checkpoint or the active trainer's candidate."""
+
+    def __init__(self, ledger: str | Path, trainer: CandidateCheckpointPort) -> None:
+        self.ledger = Path(ledger)
+        self.trainer = trainer
+
+    def resolve(self, checkpoint_sha256: str) -> Path:
+        record = accepted(self.ledger)
+        if record["checkpoint_sha256"] == checkpoint_sha256:
+            path = Path(record["checkpoint"])
+        else:
+            candidate = self.trainer.checkpoint_path
+            if candidate is None or file_sha256(candidate) != checkpoint_sha256:
+                raise ValueError("student requested a checkpoint outside its accepted/candidate lineage")
+            path = candidate
+        load(path, expected_sha256=checkpoint_sha256)
+        return path
+
+
+class NativeV2Student:
+    """Generate an unedited answer from the exact checkpoint supplied by the runner."""
+
+    def __init__(
+        self,
+        resolver: NativeCheckpointResolver,
+        *,
+        max_new_tokens: int = 48,
+        seed: int = 42,
+    ) -> None:
+        if not 1 <= max_new_tokens <= 512:
+            raise ValueError("student generation budget must be between 1 and 512 tokens")
+        self.resolver = resolver
+        self.max_new_tokens = max_new_tokens
+        self.seed = seed
+
+    def attempt(self, student_id: str, checkpoint_sha256: str, material: InstructionalMaterial) -> str:
+        if not student_id.strip():
+            raise ValueError("student identity is required")
+        checkpoint = self.resolver.resolve(checkpoint_sha256)
+        prompt = material.prompt
+        if material.content.strip():
+            prompt = material.content.strip() + "\n\n" + prompt
+        result = generate(
+            checkpoint, prompt, max_new_tokens=self.max_new_tokens,
+            seed=self.seed, greedy=True,
+        )
+        return result["continuation"]
+
+
+class AuthoredPracticeProvider:
+    """Select unique authored TRAIN practice items without exposing their answer key."""
+
+    def __init__(self, corpus: AcademyCorpus, identities_by_concept: dict[str, tuple[str, ...]],
+                 stage_by_concept: dict[str, str]) -> None:
+        self.corpus = corpus
+        self.items: dict[str, list[dict]] = {}
+        self.materials: dict[str, list[str]] = {}
+        self._used: set[str] = set()
+        for concept_id, identities in identities_by_concept.items():
+            stage = stage_by_concept[concept_id]
+            rows = corpus.practice(identities, stage)
+            rows = [row for row in rows if row["concept_id"] == concept_id]
+            if not rows:
+                raise ValueError("each lesson concept needs authored TRAIN question/answer pairs")
+            self.items[concept_id] = rows
+            self.materials[concept_id] = [
+                corpus.materials(identity)["explanation"]
+                for identity in identities
+                if corpus.materials(identity)["explanation"]
+            ]
+
+    def provide(self, decision: TeachingDecision) -> InstructionalMaterial:
+        if decision.action in {TeachingAction.ASSESS_TRANSFER, TeachingAction.ASSESS_RETENTION}:
+            raise NotImplementedError(
+                "transfer and retention require separate approved probe catalogs; TRAIN practice cannot certify them"
+            )
+        rows = self.items.get(decision.target_concept_id, [])
+        item = next((row for row in rows if row["id"] not in self._used), None)
+        if item is None:
+            raise RuntimeError("no unused authored TRAIN practice item remains for this concept")
+        self._used.add(item["id"])
+        content = ""
+        if decision.strategy.value in {"worked_example", "alternative_explanation", "scaffolded_practice"}:
+            content = "Lesson explanation: " + " ".join(self.materials.get(decision.target_concept_id, ()))
+        return InstructionalMaterial(decision.target_concept_id, item["prompt"], content)
+
+
+def _normalize_answer(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip().casefold()
+
+
+class CurriculumAnswerKeyEvaluator:
+    """Grade only exact authored answers; never treat free-form guesses as targets."""
+
+    def __init__(self, corpus: AcademyCorpus, identities_by_concept: dict[str, tuple[str, ...]],
+                 stage_by_concept: dict[str, str], verified_target_catalog: tuple[VerifiedTeachingTarget, ...]) -> None:
+        self.answers: dict[str, dict] = {}
+        for concept_id, identities in identities_by_concept.items():
+            for item in corpus.practice(identities, stage_by_concept[concept_id]):
+                if item["concept_id"] == concept_id:
+                    if item["prompt"] in self.answers:
+                        raise ValueError("duplicate authored practice prompt")
+                    self.answers[item["prompt"]] = item
+        self.targets = {item.source_ref + ":" + item.target_id: item for item in verified_target_catalog}
+        self.target_by_practice = {item.target_id: item for item in verified_target_catalog}
+        if len(self.target_by_practice) != len(verified_target_catalog):
+            raise ValueError("verified answer-key catalog contains duplicate target IDs")
+        self._attempts: dict[str, int] = {}
+
+    def evaluate(self, decision: TeachingDecision, material: InstructionalMaterial,
+                 answer: str, learner: LearnerProfile) -> EvaluationResult:
+        if decision.action in {TeachingAction.ASSESS_TRANSFER, TeachingAction.ASSESS_RETENTION}:
+            raise NotImplementedError(
+                "TRAIN answer keys cannot certify transfer or retention; use a separate probe evaluator"
+            )
+        item = self.answers.get(material.prompt)
+        if item is None or item["concept_id"] != material.concept_id:
+            raise ValueError("evaluation prompt is not in the authored lesson answer-key catalog")
+        concept_id = material.concept_id
+        correct = _normalize_answer(answer) == _normalize_answer(item["answer"])
+        previous = learner.evidence_for(concept_id)
+        attempt_number = self._attempts.get(concept_id, previous.attempts) + 1
+        self._attempts[concept_id] = attempt_number
+        assistance = (
+            AssistanceLevel.NONE
+            if decision.action is TeachingAction.INDEPENDENT_ATTEMPT
+            else AssistanceLevel.HINT
+            if decision.action is TeachingAction.GIVE_HINT
+            else AssistanceLevel.EXPLANATION
+        )
+        guided = previous.guided_attempts + int(correct and assistance is not AssistanceLevel.NONE)
+        independent = previous.independent_attempts + int(correct and assistance is AssistanceLevel.NONE)
+        status = previous.status
+        if correct and assistance is not AssistanceLevel.NONE:
+            status = max(status, ConceptStatus.GUIDED)
+        elif correct and independent >= 2:
+            status = max(status, ConceptStatus.INDEPENDENT)
+        elif correct:
+            status = max(status, ConceptStatus.ATTEMPTED)
+        else:
+            status = max(status, ConceptStatus.ATTEMPTED)
+        updated = ConceptEvidence(
+            concept_id=concept_id,
+            status=ConceptStatus(status),
+            attempts=previous.attempts + 1,
+            guided_attempts=guided,
+            independent_attempts=independent,
+            transfer_passes=previous.transfer_passes,
+            retention_passes=previous.retention_passes,
+            association_ids=previous.association_ids,
+            observed_errors=previous.observed_errors if correct else previous.observed_errors + (ErrorKind.UNKNOWN,),
+        )
+        profile_rows = [row for row in learner.concepts if row.concept_id != concept_id]
+        profile_rows.append(updated)
+        target = self.target_by_practice.get(item["id"])
+        targets = (target,) if correct and target is not None else ()
+        response = StudentResponse(
+            concept_id, correct, assistance, attempt_number,
+            ErrorKind.UNKNOWN if not correct else ErrorKind.UNKNOWN,
+        )
+        return EvaluationResult(response, LearnerProfile(tuple(profile_rows)), targets)
+
+
+class CurriculumProgressionVerifier:
+    """Require the curriculum's complete mastery status and prerequisite evidence."""
+
+    def independently_qualifies(self, context) -> bool:
+        objective = context.curriculum.objective_for(context.curriculum.active_concept_id)
+        if context.learner.status(objective.concept_id) < objective.mastery_status:
+            return False
+        return context.curriculum.deepest_missing_prerequisite(context.learner) is None

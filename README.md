@@ -261,40 +261,46 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ### Progressive quantity scaffold (V2 engineering only)
 
-The initial relationship-first public run (`runs/relationships-001`) passed only
-5/16 transfer counting questions; its TRAIN result was 19/30. The diagnostic
-suggested that some labels were memorized while several counts were not yet
-generalized. The old generator also used different distractor punctuation
-across data partitions; that confound was corrected in later fresh experiments.
+The first progressive counting run (`runs/quantities-001`) scored 27/30
+TRAIN and 11/16 TRANSFER on 1–3 bars. Wrong answers included two blank
+continuations and several wrong counts of one or two bars. In that original
+lesson, eight question phrasings and five different bracket types were taught
+at once. Its loss reduction was not evidence of format-independent counting.
 
-The opt-in `--progressive-quantities` mode tests a more incremental curriculum
-without changing previous runs or weakening graduation thresholds:
+A revised first lesson fixes the question wording and bracket type, while
+varying only harmless space padding around the marked bars. Thirty TRAIN
+questions form ten complete 1/2/3 counting contrasts on different layouts;
+validation, transfer and examination introduce new padding combinations
+without new wording or symbols. Each quantity remains independently gated.
+The subsequent stages retain broader wording and wrappers, so those harder
+forms are assessed *after* the simpler counting relationship.
 
-1. Count 1–3 plain bars.
-2. Count 1–6 plain bars.
-3. Count 1–9 plain bars.
-4. Count 1–9 bars while ignoring punctuation distractors.
-5. Compare numbers, find successors, calculate differences, ratios, choose
-   strategies, and apply them to unfamiliar number sequences.
+The opt-in `--progressive-quantities` mode uses this sequence:
 
-The same native student continues between accepted stages, rehearses earlier
-TRAIN examples and stops on transfer or retention failure. The plain-count
-exercises use diverse phrasings and wrappers across all partitions; their
-answer targets are generated from the actual number of bars. This is still
-engineering-only evidence, not independent Academy qualification.
+1. Count 1–3 plain bars with one shared instruction format.
+2. Count 1–6 bars across varying formats.
+3. Count 1–9 bars across varying formats.
+4. Count 1–9 bars while ignoring unrelated punctuation.
+5. Compare numbers, find successors, calculate differences, ratios,
+   choose strategies and apply them to new sequences.
 
-From `experiment/attempt-first-learning`, start with a new directory:
+Graduation thresholds and retention gates are unchanged. Successful
+stages retain the same student's weights and rehearse earlier TRAIN examples.
+All results remain engineering-only; no claim of independent Academy mastery.
+
+Prepare a **new run directory**; do not resume a previously rejected
+experiment against changed teaching materials:
 
 ```powershell
 python -m pytest -q tests/unit/test_staged_strategy_student.py
-python scripts/start_staged_strategy_student.py --progressive-quantities --prepare-only --out runs/quantities-preview-001 --train-cases 30
-python scripts/start_staged_strategy_student.py --progressive-quantities --out runs/quantities-001 --steps-per-stage 300 --train-cases 30 --device cpu
+python scripts/start_staged_strategy_student.py --progressive-quantities --prepare-only --out runs/quantities-preview-002 --train-cases 30
+python scripts/start_staged_strategy_student.py --progressive-quantities --out runs/quantities-002 --steps-per-stage 300 --train-cases 30 --device cpu
 ```
 
-Run the next command only if the previous one succeeded. To recover an
-interrupted original run, use `--resume --out runs/quantities-001` without
-the stage-selection flag. A failure is preserved as evidence; do not tune
-against the public examination repeatedly.
+Only run a subsequent command after the preceding one succeeds. To recover
+an interrupted new run, use `--resume --out runs/quantities-002` without
+the stage-selection flag. The original `runs/quantities-001` checkpoint
+and frozen exam evidence remain unchanged.
 
 ### Relationship-first training (V2 engineering only)
 

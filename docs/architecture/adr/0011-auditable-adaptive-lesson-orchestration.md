@@ -1,6 +1,6 @@
 # ADR 0011 — Auditable adaptive lesson orchestration
 
-**Status:** implemented as a bounded coordinator; native micro-update adapter pending  
+**Status:** implemented as a bounded coordinator with a native V2 micro-update adapter; live student/evaluator wiring and promotion review remain pending  
 **Issue:** [#180](https://github.com/Orchard254/Mentra-Ai/issues/180)  
 **Scope:** coordinate curriculum, teacher decisions, student interaction, independent evaluation and safe training requests; no neural architecture change
 
@@ -16,7 +16,7 @@ The teacher decision engine is implemented, but it is not connected to a live le
 2. Implement a typed, dependency-injected lesson runner. Student interaction, independent evaluation, instructional content resolution, verified-target lookup and training execution are explicit ports. Importing the module performs no I/O, network access or training.
 3. Each turn follows the auditable order: resolve instructional action → present bounded instruction/task → collect student attempt → independently evaluate → construct a typed `StudentResponse` → ask `TeacherDecisionEngine` for the next decision → execute only the validated action → append a structured trace event.
 4. The raw student answer is passed only to the independent evaluator and is never placed in the teacher context or a training target. A training target must be a separately verified source record with concept, source reference and verifier provenance.
-5. Teacher requests for weight updates are requests, not authority to train. The training port must validate every selected target against the verified-target store, enforce one-concept batches, preserve the same student lineage and return auditable update evidence. If the configured trainer cannot satisfy these conditions, the runner fails closed and leaves accepted artifacts untouched.
+5. Teacher requests for weight updates are requests, not authority to train. The training port must validate every selected target against the verified-target store, enforce one-concept batches, preserve the same student lineage and return auditable update evidence. The native adapter opens from the hash-verified accepted V2 ledger, uses the existing 15% prior-lesson rehearsal policy, resumes each immutable candidate step with its exact optimizer state, and leaves the accepted ledger untouched. If any provenance or lineage check fails, the session fails closed.
 6. Transfer and retention assessments are independent evaluator operations. A teacher `ADVANCE` decision is a recommendation only; progression is permitted only after curriculum-owned criteria are independently satisfied.
 7. Session traces are append-only in-memory values returned to the caller. Persistence, hosted jobs, provider integrations and observability backends are outside this first implementation.
 8. Unit tests use deterministic fakes to test orchestration behavior. Passing fake-port tests is not evidence that the neural student learned a skill.
@@ -32,6 +32,6 @@ The teacher decision engine is implemented, but it is not connected to a live le
 
 ## Consequences
 
-The orchestration domain becomes testable without coupling the teacher policy to PyTorch or a provider. It provides a safe coordination boundary and exposes the remaining integration gap honestly: a native training adapter must be implemented against verified V2 lesson sources before teacher-requested updates can modify student weights. Until then, update requests must fail closed rather than silently degrade to no-ops or unsafe candidate chaining.
+The orchestration domain remains provider-neutral and delegates native training to the training subsystem. The native adapter now applies teacher-directed updates to the actual V2 Transformer and preserves the optimizer across candidate steps. It does not evaluate mastery or promote candidates; the lesson still needs independent new-skill and prior-skill review before acceptance.
 
-The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`, with focused unit/integration tests, an architecture boundary test and an active registry entry. The issue remains open until the native training adapter and live V2 integration are implemented and verified.
+The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`; the native adapter is `src/mentra/training/teacher_updates.py`. Focused unit/integration tests and architecture boundaries cover both. The issue remains open for full live V2 student/evaluator integration and final lesson qualification/promotion workflow.

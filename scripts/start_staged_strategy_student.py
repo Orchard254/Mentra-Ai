@@ -17,6 +17,8 @@ import json
 from collections import Counter
 from dataclasses import asdict
 from datetime import datetime, timezone
+from functools import lru_cache
+from math import gcd
 from pathlib import Path
 
 from mentra.artifacts.checkpoints import file_sha256
@@ -41,6 +43,7 @@ FOUNDATION_STAGES = (
 RELATIONSHIP_STAGES = FOUNDATION_STAGES[1:]
 EXTENSION_STAGES = ("quantity-four", "quantity-five", "quantity-six")
 CONSOLIDATION_STAGES = ("quantity-five-consolidated", "quantity-six-consolidated")
+STRATIFIED_STAGES = ("quantity-five-stratified", "quantity-six-stratified")
 PROGRESSIVE_STAGES = (
     "quantity-small", "quantity-growing", "quantity-plain",
     *RELATIONSHIP_STAGES,
@@ -52,6 +55,7 @@ PROGRAMS = {
     "progressive-quantities": PROGRESSIVE_STAGES,
     "quantity-extension": EXTENSION_STAGES,
     "quantity-consolidation": CONSOLIDATION_STAGES,
+    "quantity-stratified": STRATIFIED_STAGES,
 }
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 # More held-out cases make the 75% per-family gate measurable beyond 2 questions.
@@ -79,6 +83,8 @@ PLAIN_QUANTITY_STAGES = {
     "quantity-six": (6, ""),
     "quantity-five-consolidated": (5, ""),
     "quantity-six-consolidated": (6, ""),
+    "quantity-five-stratified": (5, ""),
+    "quantity-six-stratified": (6, ""),
     "quantity-growing": (6, "Growing set: "),
     "quantity-plain": (9, "Full set: "),
 }
@@ -118,9 +124,13 @@ def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list
         stage_id = len(STAGES) + len(FOUNDATION_STAGES) + PROGRESSIVE_STAGES.index(stage)
     elif stage in EXTENSION_STAGES:
         stage_id = len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) + EXTENSION_STAGES.index(stage)
-    else:
+    elif stage in CONSOLIDATION_STAGES:
         stage_id = (len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) +
                     len(EXTENSION_STAGES) + CONSOLIDATION_STAGES.index(stage))
+    else:
+        stage_id = (len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) +
+                    len(EXTENSION_STAGES) + len(CONSOLIDATION_STAGES) +
+                    STRATIFIED_STAGES.index(stage))
     split_id = PARTITIONS.index(split)
     start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
     amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))
@@ -133,6 +143,47 @@ def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list
     raise ValueError("unsupported numeric relationship")
 
 
+@lru_cache(maxsize=1)
+def previously_examined_five_prompts() -> frozenset[str]:
+    """Exclude the prior public, rejected five-count candidates."""
+    protected = set()
+    for old_stage, counts in (
+        ("quantity-five", FOUNDATION_SPLIT_COUNTS),
+        ("quantity-five-consolidated", CONSOLIDATION_SPLIT_COUNTS),
+    ):
+        for split in PARTITIONS:
+            size = 30 if split == "train" else counts[split]
+            for index in range(size):
+                record = teaching_record(old_stage, split, index, "add", "answer")
+                protected.add(record["problem"])
+    return frozenset(protected)
+
+
+def stratified_count_board(stage: str, split: str, index: int) -> tuple[int, list[str]]:
+    """Use interleaved positions in all partitions, excluding inspected boards."""
+    if stage not in STRATIFIED_STAGES or split not in PARTITIONS:
+        raise ValueError("unsupported stratified stage or partition")
+    limit = 5 if stage == STRATIFIED_STAGES[0] else 6
+    source_index = CONSOLIDATION_OFFSETS[split] + index
+    count, rank = 1 + source_index % limit, source_index // limit
+    widths = range(13, 19) if limit == 5 else range(19, 22)
+    reserved = previously_examined_five_prompts() if limit == 5 else frozenset()
+    candidates = []
+    for width in widths:
+        for start in range(width - count + 1):
+            cells = ["."] * width
+            cells[start:start + count] = ["|"] * count
+            prompt = f"Count the bars inside [{' '.join(cells)}]. How many?"
+            if prompt not in reserved:
+                candidates.append(cells)
+    step = next((n for n in (7, 11, 13, 17, 19, 23, 29, 31)
+                 if gcd(n, len(candidates)) == 1), None)
+    if not step or rank >= len(candidates):
+        raise ValueError("insufficient distinct stratified counting layouts")
+    board = candidates[((count * 11 + 3) + step * rank) % len(candidates)]
+    return count, board
+
+
 def teaching_record(stage: str, split: str, index: int, kind: str, task: str) -> dict:
     """Verified targets for copy, numeric comparisons, strategy choice and transfer."""
     terms, next_value, amount = numeric_pattern(kind, stage, split, index)
@@ -141,7 +192,11 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     if stage in PLAIN_QUANTITY_STAGES:
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
-        if stage in CONSOLIDATION_STAGES:
+        if stage in STRATIFIED_STAGES:
+            count, cells = stratified_count_board(stage, split, index)
+            marks = "[" + " ".join(cells) + "]"
+            problem = f"Count the bars inside {marks}. How many?"
+        elif stage in CONSOLIDATION_STAGES:
             source_index = CONSOLIDATION_OFFSETS[split] + index
             # New stage IDs and novel board layouts: no reuse of previously
             # examined quantity-five fixtures. Keep the dot/bar vocabulary and
@@ -306,6 +361,12 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         "quantity-six-consolidated": (
             "Count only bars.", "One | is one item.",
             "Count the full set, including six.", "Use worked counting steps."),
+        "quantity-five-stratified": (
+            "Count only bars.", "Each | is one item.",
+            "Count every bar once, including five.", "Use worked counting steps."),
+        "quantity-six-stratified": (
+            "Count only bars.", "Each | is one item.",
+            "Count every bar once, including six.", "Use worked counting steps."),
         "quantity-growing": (
             "Look only at the vertical bars.", "Count each bar exactly once.",
             "Continue counting past three as needed.", "Use the worked counting steps."),
@@ -391,7 +452,7 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None,
             "attempts_per_level": 1, "max_attempts": 6,
             "diagnostic_feedback": False,
         },
-        "replay": {"fraction": .40 if stage in CONSOLIDATION_STAGES else .15},
+        "replay": {"fraction": .40 if stage in (*CONSOLIDATION_STAGES, *STRATIFIED_STAGES) else .15},
         "evaluation": {"max_new_tokens": 16},
         "graduation": {
             "transfer": family_threshold, "examination": family_threshold,
@@ -469,25 +530,25 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     plan.validate()
     if program not in PROGRAMS:
         raise ValueError(f"unrecognized staged training program: {program}")
-    if (program in {"quantity-extension", "quantity-consolidation"}) != (continue_from is not None):
+    if (program in {"quantity-extension", "quantity-consolidation", "quantity-stratified"}) != (continue_from is not None):
         raise ValueError("quantity continuation requires a verified source run")
     source = continue_from.resolve() if continue_from else None
     if source and (out.resolve().is_relative_to(source) or source.is_relative_to(out.resolve())):
         raise ValueError("continuation output must be separate from source run")
     source_ledger = (accepted_quantity_source(
-        source, require_four=(program == "quantity-consolidation"))[1]
+        source, require_four=(program in {"quantity-consolidation", "quantity-stratified"}))[1]
         if source else None)
     if source_ledger:
         parent = source_ledger["safe_checkpoint"]
         snapshot = load(parent["path"], expected_sha256=parent["sha256"])
         verify_continuation_architecture(snapshot["config"], plan)
     out.mkdir(parents=True, exist_ok=False)
-    previous = ("quantity-four" if program == "quantity-consolidation" else
+    previous = ("quantity-four" if program in {"quantity-consolidation", "quantity-stratified"} else
                 "quantity-small" if source else None)
     lessons = []
     for stage in PROGRAMS[program]:
         split_counts = (
-            CONSOLIDATION_SPLIT_COUNTS if program == "quantity-consolidation" else
+            CONSOLIDATION_SPLIT_COUNTS if program in {"quantity-consolidation", "quantity-stratified"} else
             FOUNDATION_SPLIT_COUNTS if program != "original" else SPLIT_COUNTS
         )
         path = build_stage(out / "lessons" / stage, plan, stage, previous,
@@ -548,11 +609,11 @@ def verify_launch(out: Path, launch: dict) -> tuple[Plan, Path]:
         if Lesson.load(item["manifest"]).sha256 != item["hash"]:
             raise ValueError("immutable curriculum source files changed")
     source = launch.get("continue_from")
-    if program in {"quantity-extension", "quantity-consolidation"}:
+    if program in {"quantity-extension", "quantity-consolidation", "quantity-stratified"}:
         if not source or not launch.get("source_ledger_digest"):
             raise ValueError("missing trusted continuation source")
         _, previous = accepted_quantity_source(
-            Path(source), require_four=(program == "quantity-consolidation"))
+            Path(source), require_four=(program in {"quantity-consolidation", "quantity-stratified"}))
         if previous["digest"] != launch["source_ledger_digest"]:
             raise ValueError("source accepted evidence changed after launch")
         if previous["safe_checkpoint"]["sha256"] != launch["initial_sha256"]:
@@ -680,6 +741,8 @@ def main() -> int:
                    help="extend the accepted quantity-small checkpoint in a new lineage")
     p.add_argument("--consolidate-quantities-from", type=Path,
                    help="consolidate counting from the accepted quantity-four checkpoint")
+    p.add_argument("--stratify-quantities-from", type=Path,
+                   help="continue from accepted quantity-four with position-stratified lessons")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -693,11 +756,13 @@ def main() -> int:
         p.error("resume uses the original frozen run; do not override hyperparameters")
     if sum((a.with_number_foundations, a.relationships_first, a.progressive_quantities,
             a.continue_quantities_from is not None,
-            a.consolidate_quantities_from is not None)) > 1:
+            a.consolidate_quantities_from is not None,
+            a.stratify_quantities_from is not None)) > 1:
         p.error("choose only one stage-selection flag")
     if a.resume and (a.with_number_foundations or a.relationships_first or
                      a.progressive_quantities or a.continue_quantities_from is not None
-                     or a.consolidate_quantities_from is not None):
+                     or a.consolidate_quantities_from is not None
+                     or a.stratify_quantities_from is not None):
         p.error("resume follows the frozen launch program; omit stage-selection flags")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
@@ -707,8 +772,10 @@ def main() -> int:
     try:
         answer = execute(
             out, plan, prepare_only=a.prepare_only, resume=a.resume,
-            continue_from=a.consolidate_quantities_from or a.continue_quantities_from,
+            continue_from=(a.stratify_quantities_from or a.consolidate_quantities_from
+                           or a.continue_quantities_from),
             program=(
+                "quantity-stratified" if a.stratify_quantities_from is not None else
                 "quantity-consolidation" if a.consolidate_quantities_from is not None else
                 "quantity-extension" if a.continue_quantities_from is not None else
                 "progressive-quantities" if a.progressive_quantities else

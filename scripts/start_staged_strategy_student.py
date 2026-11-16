@@ -167,7 +167,9 @@ def stratified_count_board(stage: str, split: str, index: int) -> tuple[int, lis
     source_index = CONSOLIDATION_OFFSETS[split] + index
     count, rank = 1 + source_index % limit, source_index // limit
     widths = range(13, 19) if limit == 5 else range(19, 22)
-    reserved = previously_examined_five_prompts() if limit == 5 else frozenset()
+    # Quantity-six still contains 1..5-count prompts, so it must exclude
+    # all previously inspected five-count questions as well.
+    reserved = previously_examined_five_prompts()
     candidates = []
     for width in widths:
         for start in range(width - count + 1):

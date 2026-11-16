@@ -217,7 +217,9 @@ def test_quantity_extension_stages_have_real_new_layouts_and_gates(tmp_path):
         assert len(lesson.split("train")) == 30
         assert len(lesson.split("transfer")) == 16
         widths = set()
+        widths_by_split = {}
         for split in PARTITIONS:
+            split_widths = set()
             rows = lesson.split(split)
             assert {int(e.answer) for e in rows} == set(range(1, limit + 1))
             for e in rows:
@@ -228,8 +230,12 @@ def test_quantity_extension_stages_have_real_new_layouts_and_gates(tmp_path):
                 assert board.count("|") == int(e.answer)
                 assert len(board) >= 10 + 4 * (limit - 4)
                 widths.add(len(board))
+                split_widths.add(len(board))
                 assert e.family == f"count-plain-{e.answer}"
-        assert len(widths) >= 2
+            widths_by_split[split] = split_widths
+        assert len(widths) == 3
+        for split in ("train", "validation", "transfer", "examination"):
+            assert widths_by_split[split] == widths
         lessons.append(lesson)
         prev = stage
     check_leakage([e for lesson in lessons for e in lesson.exercises])

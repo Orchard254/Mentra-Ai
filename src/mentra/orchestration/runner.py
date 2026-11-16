@@ -81,7 +81,8 @@ class MicroUpdateResult:
             raise ValueError("micro-update must produce a distinct candidate checkpoint")
         if self.parent_weights_sha256 == self.child_weights_sha256:
             raise ValueError("micro-update must demonstrate an actual weight change")
-        if not isinstance(self.optimizer_steps, int) or isinstance(self.optimizer_steps, bool) or self.optimizer_steps < 1:
+        if (not isinstance(self.optimizer_steps, int) or isinstance(self.optimizer_steps, bool)
+            or self.optimizer_steps < 1):
             raise ValueError("micro-update must report at least one optimizer step")
         if len(set(self.applied_target_ids)) != len(self.applied_target_ids):
             raise ValueError("applied target IDs must be unique")

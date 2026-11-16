@@ -59,8 +59,10 @@ def test_micro_update_extends_the_same_student_checkpoint_lineage():
             )
 
     class Trainer:
-        def apply_update(self, student_id, selected):
+        def apply_update(self, student_id, parent_checkpoint_sha256, parent_weights_sha256, selected):
             assert student_id == "one-native-student"
+            assert parent_checkpoint_sha256 == "a" * 64
+            assert parent_weights_sha256 == "b" * 64
             assert {item.target_id for item in selected} == {item.target_id for item in targets}
             return MicroUpdateResult(
                 student_id, tuple(item.target_id for item in selected),
@@ -72,7 +74,8 @@ def test_micro_update_extends_the_same_student_checkpoint_lineage():
             return InstructionalMaterial("numbers", "Try a new number task", "Fresh example")
 
     class Student:
-        def attempt(self, student_id, material):
+        def attempt(self, student_id, checkpoint_sha256, material):
+            assert checkpoint_sha256 == "c" * 64
             return "five"
 
     class Evaluator:

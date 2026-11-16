@@ -282,7 +282,10 @@ The new program has two new skill contracts:
 
 **Rehearsal target increases from 15% to 40% of supervised answer tokens**
 for these two lessons. Replay uses only accepted earlier TRAIN examples, not
-validation/transfer/examination. The same 75% transfer, examination,
+validation/transfer/examination. Each new scored partition uses 30 disjoint
+questions, giving six assessment examples per quantity in the 1–5 lesson
+and five per quantity in the 1–6 lesson; a single four-bar mistake no longer
+determines the family gate. The same 75% transfer, examination,
 per-family, retention, and 10-point maximum drop gates remain active.
 This is a new public engineering experiment with two simultaneously changed
 factors (boards and rehearsal strength), not an isolated causal test.

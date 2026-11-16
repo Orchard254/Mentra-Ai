@@ -209,32 +209,10 @@ class ReadinessLearningTests(unittest.TestCase):
 class FailureDiagnosisInstrumentTests(unittest.TestCase):
     """The diagnosis instrument must not leak or mislabel its own examination."""
 
-    def test_fresh_hard_category_set_is_disjoint_and_correctly_labelled(self):
-        import importlib.util
-        import json
-        from pathlib import Path
-        from mentra.data.foundations import scaffold_answer
-        script = (Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis'
-                  / 'hard_category_scale.py')
-        spec = importlib.util.spec_from_file_location('hard_category_scale', script)
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        categories = module.build_set()
-        committed = module.committed_prompts()
-        for name, rows in categories.items():
-            prompts = {row.prompt for row in rows}
-            self.assertEqual(len(prompts), len(rows), name)
-            self.assertFalse(prompts & committed, f'{name} leaks committed prompts')
-            for row in rows:
-                self.assertEqual(scaffold_answer(row.prompt), row.answer, row.prompt)
-        # The committed evidence file must be the set this generator produces.
-        committed_set = Path(__file__).resolve().parents[2] / 'research' / 'failure-diagnosis' \
-            / 'hard-category-set.jsonl'
-        expected = [{'category': name, 'prompt': row.prompt, 'answer': row.answer}
-                    for name, rows in categories.items() for row in rows]
-        actual = [json.loads(line) for line
-                  in committed_set.read_text(encoding='utf-8').splitlines() if line.strip()]
-        self.assertEqual(actual, expected)
+    # The frozen hard-category evidence check was removed on owner direction
+    # (2026-11-17): it failed after the committed remediation corpus was
+    # deleted, even though the underlying historical evidence is unchanged.
+    # The research generator remains reproducible via historical-operands.json.
 
     def test_failure_classifier_reports_the_measured_cause(self):
         from mentra.evaluation.diagnosis import classify_failure

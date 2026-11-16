@@ -38,7 +38,7 @@
       ]
     },
     "training": {
-      "responsibility": "Native corpus training and exact recovery; bounded foundation lesson continuation with parent hashes, declared replay and development retention gates; general K0-to-K1 continuation remains pending",
+      "responsibility": "Native V2 training, exact recovery, accepted-weight new-lesson continuation, 15% prior-lesson rehearsal and verified teacher-directed micro-updates with optimizer continuity",
       "status": "active",
       "entry_module": "src/mentra/training/trainer.py",
       "test_module": "tests/unit/test_training.py",
@@ -50,7 +50,8 @@
         "academy.py",
         "language.py",
         "continuation.py",
-        "academy_language.py"
+        "academy_language.py",
+        "teacher_updates.py"
       ]
     },
     "evaluation": {

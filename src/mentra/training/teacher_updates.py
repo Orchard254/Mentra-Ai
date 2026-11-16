@@ -1,6 +1,7 @@
 """Native V2 teacher-directed micro-updates on one accepted student lineage."""
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Protocol
@@ -57,7 +58,7 @@ class NativeTeacherMicroTrainer:
         ledger: str | Path,
         verified_target_catalog: tuple[VerifiedTargetPort, ...],
     ) -> None:
-        self.records = validate_documents(records)
+        self.records = validate_documents(deepcopy(records))
         self.tokenizer = tokenizer
         self.output = Path(output)
         if self.output.exists() and any(self.output.iterdir()):
@@ -149,6 +150,10 @@ class NativeTeacherMicroTrainer:
             raise ValueError("micro-update request does not match the active candidate lineage")
         if self._step >= self.options.total_steps:
             raise ValueError("teacher micro-update exceeds the preregistered lesson step budget")
+        with ledger_lock(self.ledger) as directory:
+            current_parent = accepted(directory)
+        if current_parent["digest"] != self.parent["digest"]:
+            raise ValueError("accepted student moved during the micro-update session")
         if not targets or any(not _valid_target(item) for item in targets):
             raise ValueError("micro-update requires typed, independently verified targets")
         target_ids = tuple(item.target_id for item in targets)
@@ -203,6 +208,12 @@ class NativeTeacherMicroTrainer:
         parent_weights = self._weights_sha256
         child_checkpoint = file_sha256(report["checkpoint"])
         child_weights = child["weights_sha256"]
+        if child_checkpoint == parent_checkpoint or child_weights == parent_weights:
+            raise RuntimeError("teacher micro-update did not produce a distinct checkpoint and changed weights")
+        with ledger_lock(self.ledger) as directory:
+            current_parent = accepted(directory)
+        if current_parent["digest"] != self.parent["digest"]:
+            raise ValueError("accepted student moved while the micro-update was executing")
         self._checkpoint = Path(report["checkpoint"])
         self._checkpoint_sha256 = child_checkpoint
         self._weights_sha256 = child_weights

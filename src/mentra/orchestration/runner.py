@@ -92,7 +92,7 @@ class InstructionProvider(Protocol):
 
 
 class StudentPort(Protocol):
-    def attempt(self, student_id: str, material: InstructionalMaterial) -> str: ...
+    def attempt(self, student_id: str, checkpoint_sha256: str, material: InstructionalMaterial) -> str: ...
 
 
 class IndependentEvaluator(Protocol):
@@ -104,7 +104,8 @@ class IndependentEvaluator(Protocol):
 
 class MicroTrainer(Protocol):
     def apply_update(
-        self, student_id: str, targets: tuple[VerifiedTeachingTarget, ...],
+        self, student_id: str, parent_checkpoint_sha256: str, parent_weights_sha256: str,
+        targets: tuple[VerifiedTeachingTarget, ...],
     ) -> MicroUpdateResult: ...
 
 
@@ -202,7 +203,7 @@ class LessonRunner:
                 targets = tuple(selected[target_id] for target_id in decision.update_target_ids)
                 if len({item.concept_id for item in targets}) != 1:
                     raise ValueError("micro-update cannot mix concept targets")
-                update = self._trainer.apply_update(student_id, targets)
+                update = self._trainer.apply_update(student_id, current_checkpoint, current_weights, targets)
                 if not isinstance(update, MicroUpdateResult):
                     raise TypeError("training port must return MicroUpdateResult evidence")
                 if update.student_id != student_id:
@@ -223,7 +224,8 @@ class LessonRunner:
                 trace.append(self._event(
                     trace, "micro_update_applied", context, decision.target_concept_id,
                     f"Applied {len(update.applied_target_ids)} verified targets in {update.optimizer_steps} steps; "
-                    f"candidate {update.child_checkpoint_sha256}.",
+                    f"checkpoint {update.parent_checkpoint_sha256} -> {update.child_checkpoint_sha256}; "
+                    f"weights {update.parent_weights_sha256} -> {update.child_weights_sha256}.",
                 ))
                 continue
 
@@ -236,7 +238,7 @@ class LessonRunner:
                 trace, "instruction_presented", context, material.concept_id,
                 f"Presented {decision.strategy.value} instruction and bounded task.",
             ))
-            answer = self._student.attempt(student_id, material)
+            answer = self._student.attempt(student_id, current_checkpoint, material)
             if not isinstance(answer, str):
                 raise TypeError("student port must return a text response")
             evaluated = self._evaluator.evaluate(decision, material, answer, context.learner)

@@ -139,7 +139,11 @@ def test_progressive_quantity_preparation_with_distinct_splits_and_gates(tmp_pat
             assert actual <= set(range(1, max_count + 1))
             if part != "diagnostic":
                 assert actual == set(range(1, max_count + 1))
-            assert all(e.family == "count-plain" for e in examples)
+            assert all(e.family == f"count-plain-{e.answer}" for e in examples)
+            # A constant prediction cannot pass by exploiting the class majority.
+            assert set(e.family for e in examples) == {
+                f"count-plain-{n}" for n in actual
+            }
             # No irrelevant punctuation placed inside the counted bar group.
             for e in examples:
                 start = min((e.problem.find(ch) for ch in "[({<«" if ch in e.problem),

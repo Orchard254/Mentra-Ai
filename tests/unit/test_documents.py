@@ -4,7 +4,8 @@ from pathlib import Path
 import pytest
 import torch
 
-from mentra.data.documents import assigned_split, load_documents, sample_tokens, select, validate_documents, windows
+from mentra.data.documents import (answer_windows, assigned_split, load_documents, sample_rows,
+                                   sample_tokens, select, validate_documents, windows)
 from mentra.tokenization.bpe import ByteBPE
 
 PATH = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'
@@ -40,13 +41,46 @@ def test_boundaries_correct_shift_padding_and_reproducible_sampling():
     assert all(torch.equal(x, y) for x, y in zip(a, b))
 
 
+def test_answer_windows_supervise_only_student_reply_and_terminator():
+    import hashlib
+    base = dict(load_documents(PATH)[0])
+    base['split'] = 'train'
+    base['approved'] = True
+    docs = []
+    for index, answer in enumerate(('map', 'fig', 'Mentra')):
+        row = dict(base)
+        row.update({
+            'id': f'answer-mask-{index}',
+            'text': f'Teacher: Repeat only {answer}.\nStudent: {answer}',
+            'family': f'answer-mask-family-{index}',
+            'template_family': f'answer-mask-template-{index}',
+        })
+        row['sha256'] = hashlib.sha256(row['text'].encode()).hexdigest()
+        docs.append(row)
+    tokenizer = ByteBPE.fit(docs, vocab_size=270)
+    data = answer_windows(docs, tokenizer, 32, split='train')
+    assert len(data.inputs) == 3
+    for row, doc in enumerate(docs):
+        labels = [int(t) for t in data.targets[row] if int(t)]
+        answer = doc['text'].splitlines()[-1].split(':', 1)[1].strip()
+        assert labels == [*tokenizer.encode(answer), 2]
+        assert int(data.inputs[row, 0]) == 1  # BOS retained after alignment
+    a = sample_rows(data, 2, torch.Generator().manual_seed(42))
+    b = sample_rows(data, 2, torch.Generator().manual_seed(42))
+    assert all(torch.equal(x, y) for x, y in zip(a, b))
+
+
 @pytest.mark.parametrize('fault', ['hash', 'rights', 'duplicate', 'template'])
 def test_invalid_sources_and_leakage_fail(fault):
     docs = deepcopy(load_documents(PATH))
-    if fault == 'hash': docs[0]['sha256'] = 'bad'
-    if fault == 'rights': docs[0]['approved'] = False
-    if fault == 'duplicate': docs.append(dict(docs[0]))
+    if fault == 'hash':
+        docs[0]['sha256'] = 'bad'
+    if fault == 'rights':
+        docs[0]['approved'] = False
+    if fault == 'duplicate':
+        docs.append(dict(docs[0]))
     if fault == 'template':
         docs[1]['template_family'] = docs[0]['template_family']
         docs[1]['split'] = 'development' if docs[0]['split'] == 'train' else 'train'
-    with pytest.raises(ValueError): validate_documents(docs)
+    with pytest.raises(ValueError):
+        validate_documents(docs)

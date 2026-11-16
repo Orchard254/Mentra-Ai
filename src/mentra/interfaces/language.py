@@ -37,6 +37,8 @@ def add_commands(sub) -> None:
     run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs'])
     run.add_argument('--lesson-id', default='V2/letters-001')
     run.add_argument('--max-runtime', type=float, default=600.)
+    run.add_argument('--allow-new-sources-with-frozen-tokenizer', action='store_true',
+                     help='reuse the frozen tokenizer for new TRAIN sources after byte-exact round-trip validation')
     run.add_argument('--smoke', action='store_true', help='disposable tests ONLY; never an accepted student')
     run.add_argument('--stop-after', type=int)
     recover = commands.add_parser('recover', help='EXACT same-run optimizer/data/RNG recovery')
@@ -131,7 +133,8 @@ def execute(args: argparse.Namespace) -> dict:
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),
                      resume_from=args.checkpoint, stop_after=args.stop_after)
     options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
-                              eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
-                              stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,
-                              max_runtime_seconds=args.max_runtime)
+                               eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
+                               stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,
+                               max_runtime_seconds=args.max_runtime,
+                               allow_new_sources_with_frozen_tokenizer=args.allow_new_sources_with_frozen_tokenizer)
     return train(records, tokenizer, args.output, options, stop_after=args.stop_after)

@@ -94,6 +94,60 @@ def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str)
                    tuple(identities), source_digest(records))
 
 
+def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str,
+                   answer_prefix: str = 'Student: ') -> Windows:
+    """Supervise only the final student reply and end-of-turn marker.
+
+    A blank student cannot learn turn behavior from full-dialogue next-token
+    loss: that objective also rewards predicting the teacher's own words. Each
+    row keeps the complete dialogue as context but masks every label before the
+    final ``Student:`` answer. This is a loss-mask change only; the model and
+    frozen tokenizer are untouched.
+    """
+    if length < 2 or not records or split not in {'train', 'development'}:
+        raise ValueError('invalid answer-masked window request')
+    validate_documents(records)
+    if any(doc['split'] != split for doc in records):
+        raise ValueError('mixed or incorrect source split')
+    rows, labels, identities = [], [], []
+    for doc in records:
+        lines = doc['text'].splitlines()
+        if not lines or not lines[-1].strip().startswith(answer_prefix):
+            raise ValueError('answer-masked source must end with a student turn: ' + doc['id'])
+        answer = lines[-1].strip().split(':', 1)[1].strip()
+        if not answer:
+            raise ValueError('empty student answer in ' + doc['id'])
+        prompt = '\n'.join(lines[:-1]) + '\n' + answer_prefix
+        prompt_ids = tokenizer.encode(prompt)
+        answer_ids = tokenizer.encode(answer)
+        full = [1, *prompt_ids, *answer_ids, 2]
+        x, y = full[:-1], full[1:]
+        # y[i] is the token following x[i]. The answer starts at y index
+        # len(prompt_ids); masking the prompt positions leaves reply + EOS only.
+        y = [0] * len(prompt_ids) + y[len(prompt_ids):]
+        if len(x) != len(y) or len(x) < 2:
+            raise ValueError('invalid answer alignment in ' + doc['id'])
+        if len(x) > length:
+            cut = len(x) - length
+            x, y = x[cut:], y[cut:]
+        if not any(label != 0 for label in y) or 2 not in y:
+            raise ValueError('student answer or end-of-turn label lost in truncation: ' + doc['id'])
+        pad = length - len(x)
+        rows.append(x + [0] * pad)
+        labels.append(y + [0] * pad)
+        identities.append(doc['id'])
+    return Windows(torch.tensor(rows, dtype=torch.long), torch.tensor(labels, dtype=torch.long),
+                   tuple(identities), source_digest(records))
+
+
+def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
+    """Sample whole masked dialogue rows without disturbing label positions."""
+    if count < 1 or count > len(data.inputs):
+        raise ValueError('row sample count outside available source rows')
+    index = torch.randint(len(data.inputs), (count,), generator=rng)
+    return data.inputs[index], data.targets[index]
+
+
 def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
     """Present exactly budget non-PAD labels; no context crosses document rows."""
     if budget < 1:

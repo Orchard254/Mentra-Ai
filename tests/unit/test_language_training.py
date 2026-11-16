@@ -1,4 +1,5 @@
 from dataclasses import replace
+import hashlib
 
 import pytest
 import torch
@@ -30,7 +31,8 @@ def test_loss_decreases_and_exact_resume_matches(language_fixture, tmp_path):
     assert a['loss_history'] == b['loss_history']
     assert a['loss_history'][-1]['train']['loss'] < a['loss_history'][0]['train']['loss']
     assert a['loss_history'][-1]['development']['tokens'] > 0
-    for key in a['model']: assert torch.equal(a['model'][key], b['model'][key])
+    for key in a['model']:
+        assert torch.equal(a['model'][key], b['model'][key])
 
 
 def test_recovery_rejects_protocol_tokenizer_and_data_changes(trained_language, tmp_path):
@@ -58,7 +60,47 @@ def test_schedule_and_options():
     assert learning_rate(1, options) == 1.5e-4
     assert learning_rate(2, options) == 3e-4
     assert learning_rate(100, options) == pytest.approx(3e-5)
-    with pytest.raises(ValueError): LanguageOptions(learning_rate=.01)
+    with pytest.raises(ValueError):
+        LanguageOptions(learning_rate=.01)
+
+
+def test_new_root_requires_explicit_frozen_tokenizer_reuse_for_unseen_train_sources(
+        language_fixture, tmp_path):
+    docs, tokenizer = language_fixture
+    source = next(row for row in docs if row['split'] == 'train')
+    added = dict(source)
+    added.update({
+        'id': source['id'] + '-new-authored-source',
+        'text': source['text'] + '\nNew beginner example: Repeat only the word zebra.',
+        'family': source['family'] + '-new-source',
+        'template_family': source['template_family'] + '-new-source',
+    })
+    added['sha256'] = hashlib.sha256(added['text'].encode('utf-8')).hexdigest()
+    expanded = [*docs, added]
+    options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=1, eval_every=1)
+
+    with pytest.raises(ValueError, match='explicit frozen-tokenizer reuse'):
+        train(expanded, tokenizer, tmp_path / 'default-policy', options)
+
+    report = train(
+        expanded,
+        tokenizer,
+        tmp_path / 'frozen-tokenizer-reuse',
+        replace(options, allow_new_sources_with_frozen_tokenizer=True),
+    )
+    existing_train = [
+        row for row in docs
+        if row['split'] == 'train' and row['stage'] == 'letters'
+    ]
+    assert report['tokenizer_source_coverage'] == {
+        'train_sources_total': len(existing_train) + 1,
+        'train_sources_in_tokenizer_receipts': sum(
+            (row['id'], row['sha256']) in set(tokenizer.sources) for row in existing_train
+        ),
+        'train_sources_outside_tokenizer_receipts': [added['id']],
+        'policy': 'explicit_frozen_tokenizer_reuse',
+    }
+    assert load(report['checkpoint'])['tokenizer_sha256'] == tokenizer.sha256
 
 
 def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer_state(language_fixture, tmp_path):

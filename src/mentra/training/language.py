@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 from ..artifacts.language import SCHEMA, atomic_json, load, restore_model, save, weights_digest
-from ..data.documents import STAGES, sample_tokens, select, source_digest, windows
+from ..data.documents import STAGES, answer_windows, sample_rows, sample_tokens, select, source_digest, windows
 from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
@@ -37,6 +37,9 @@ class LanguageOptions:
     lesson_id: str = 'V2/letters-001'
     training_ids: tuple[str, ...] = ()
     max_runtime_seconds: float = 600.0
+    allow_new_sources_with_frozen_tokenizer: bool = False
+    answer_masked: bool = False
+    development_ids: tuple[str, ...] = ()
 
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 1024
@@ -48,6 +51,10 @@ class LanguageOptions:
             raise ValueError('unknown curriculum stage')
         if not math.isfinite(self.max_runtime_seconds) or self.max_runtime_seconds <= 0:
             raise ValueError('finite runtime budget required')
+        if type(self.allow_new_sources_with_frozen_tokenizer) is not bool:
+            raise ValueError('frozen-tokenizer source policy must be boolean')
+        if type(self.answer_masked) is not bool:
+            raise ValueError('answer-mask policy must be boolean')
         if (self.learning_rate, self.betas, self.epsilon, self.weight_decay, self.clip_norm,
             self.warmup_fraction, self.final_lr_ratio, self.seed) != (3e-4, (.9, .95), 1e-8, .1, 1., .02, .1, 42):
             raise ValueError('optimizer differs from locked V2 baseline')
@@ -85,6 +92,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         if len(training) != len(options.training_ids):
             raise ValueError('missing or duplicated current lesson sources')
     development = select(records, 'development', options.stages)
+    if options.development_ids:
+        development = [d for d in development if d['id'] in options.development_ids]
+        if len(development) != len(options.development_ids):
+            raise ValueError('missing or duplicated current lesson development sources')
     if not training or not development:
         raise ValueError('lesson requires both training and development documents')
     training_by_id = {row['id']: row for row in training}
@@ -103,10 +114,19 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if {d['sha256'] for d in development} & {s[1] for s in tokenizer.sources}:
         raise ValueError('development source leaked into tokenizer fitting')
     # New lessons may contain new text, but only when continuing existing weights.
-    if not _continuation and not resume_from and not {d['sha256'] for d in training}.issubset(
-        {s[1] for s in tokenizer.sources}
-    ):
-        raise ValueError('initial teaching sources absent from tokenizer fitting receipts')
+    tokenizer_receipts = set(tokenizer.sources)
+    unseen_train = [d for d in training if (d['id'], d['sha256']) not in tokenizer_receipts]
+    if (not _continuation and not resume_from and unseen_train and
+            not options.allow_new_sources_with_frozen_tokenizer):
+        raise ValueError(
+            'initial teaching sources absent from tokenizer fitting receipts; '
+            'explicit frozen-tokenizer reuse is required for new TRAIN sources'
+        )
+    if options.allow_new_sources_with_frozen_tokenizer:
+        for document in unseen_train:
+            encoded = tokenizer.encode(document['text'])
+            if tokenizer.decode(encoded) != document['text']:
+                raise ValueError('new TRAIN source does not round-trip through the frozen tokenizer')
     saved = load(resume_from) if resume_from else None
     origin = saved or _continuation or {}
     instructional_updates = [] if _continuation else list(origin.get('instructional_updates', ()))
@@ -181,12 +201,18 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         rng.set_state(saved['sampler_rng'])
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
-    train_data = windows(training, tokenizer, options.sequence_length, split='train')
-    micro_train_data = windows(micro_training, tokenizer, options.sequence_length, split='train')
+    if options.answer_masked:
+        train_data = answer_windows(training, tokenizer, options.sequence_length, split='train')
+        micro_train_data = answer_windows(micro_training, tokenizer, options.sequence_length, split='train')
+    else:
+        train_data = windows(training, tokenizer, options.sequence_length, split='train')
+        micro_train_data = windows(micro_training, tokenizer, options.sequence_length, split='train')
     if not len(micro_train_data.inputs):
         raise ValueError('teacher micro-update has no usable TRAIN windows')
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
-    dev_data = windows(development, tokenizer, options.sequence_length, split='development')
+    dev_data = (answer_windows(development, tokenizer, options.sequence_length, split='development')
+                if options.answer_masked else
+                windows(development, tokenizer, options.sequence_length, split='development'))
     if not history:
         history.append({'step': 0, 'train': next_token_metrics(model, train_data),
                         'development': next_token_metrics(model, dev_data)})
@@ -207,16 +233,22 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
-        budget = options.batch_size * options.sequence_length
+        budget = options.batch_size if options.answer_masked else options.batch_size * options.sequence_length
         old_budget = (step * budget * 15 // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
-        x, y = sample_tokens(micro_train_data, new_budget, rng)
-        if old_budget:
-            old_x, old_y = sample_tokens(replay_data, old_budget, rng)
-            width = max(x.shape[1], old_x.shape[1])
-            pad = torch.nn.functional.pad
-            x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
-            y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        if options.answer_masked:
+            x, y = sample_rows(micro_train_data, new_budget, rng) if new_budget else (None, None)
+            if old_budget:
+                old_x, old_y = sample_rows(replay_data, old_budget, rng)
+                x, y = (old_x, old_y) if x is None else (torch.cat((x, old_x)), torch.cat((y, old_y)))
+        else:
+            x, y = sample_tokens(micro_train_data, new_budget, rng)
+            if old_budget:
+                old_x, old_y = sample_tokens(replay_data, old_budget, rng)
+                width = max(x.shape[1], old_x.shape[1])
+                pad = torch.nn.functional.pad
+                x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
+                y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
@@ -260,6 +292,13 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
+              'tokenizer_source_coverage': {
+                  'train_sources_total': len(training),
+                  'train_sources_in_tokenizer_receipts': len(training) - len(unseen_train),
+                  'train_sources_outside_tokenizer_receipts': [d['id'] for d in unseen_train],
+                  'policy': ('explicit_frozen_tokenizer_reuse' if options.allow_new_sources_with_frozen_tokenizer
+                             else 'tokenizer_fit_receipts_required'),
+              },
               'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started,
               'instructional_updates': [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]}
     atomic_json(report, output / 'run.json')

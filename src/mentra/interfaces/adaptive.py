@@ -7,8 +7,8 @@ retention or curriculum mastery.
 from __future__ import annotations
 
 import re
-from pathlib import Path
 from dataclasses import replace
+from pathlib import Path
 from typing import Protocol
 
 from ..artifacts.checkpoints import file_sha256
@@ -124,8 +124,7 @@ class AuthoredPracticeProvider:
             if not rows:
                 raise ValueError("each lesson concept needs authored TRAIN question/answer pairs")
             self.items[concept_id] = rows
-            explanations = [corpus.materials(identity)["explanation"] for identity in identities]
-            self.materials[concept_id] = [value for value in explanations if value]
+            self.materials[concept_id] = [corpus.materials(identity) for identity in identities]
 
     def provide(self, decision: TeachingDecision) -> InstructionalMaterial:
         if decision.action in {TeachingAction.ASSESS_TRANSFER, TeachingAction.ASSESS_RETENTION}:
@@ -138,8 +137,16 @@ class AuthoredPracticeProvider:
             raise RuntimeError("no unused authored TRAIN practice item remains for this concept")
         self._used.add(item["id"])
         content = ""
-        if decision.strategy.value in {"worked_example", "alternative_explanation", "scaffolded_practice"}:
-            content = "Lesson explanation: " + " ".join(self.materials.get(decision.target_concept_id, ()))
+        sources = self.materials.get(decision.target_concept_id, ())
+        explanations = [row["explanation"] for row in sources if row["explanation"]]
+        examples = [example for row in sources for example in row["examples"]]
+        if decision.action is TeachingAction.GIVE_HINT:
+            first = explanations[0].split(".")[0].strip() if explanations else ""
+            content = "Hint: " + first if first else ""
+        elif decision.strategy.value in {"worked_example", "alternative_explanation", "scaffolded_practice"}:
+            content = "Lesson explanation: " + " ".join(explanations)
+            if decision.strategy.value in {"worked_example", "alternative_explanation"} and examples:
+                content += "\nExample: " + examples[0]
         return InstructionalMaterial(decision.target_concept_id, item["prompt"], content)
 
 

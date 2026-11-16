@@ -421,3 +421,106 @@ def test_auto_budget_scales_with_the_records_longest_answer():
     records = (Row('COPY A=', 'A'), Row('COPY ABCDEF=', 'ABCDEF'))
     score = score_operations(SameAnswerModel(), records)
     assert score['termination_rate'] == 1.0 and score['accuracy'] == 1.0
+
+
+def test_adaptive_probe_catalog_is_hash_pinned_sealed_and_unseen(tmp_path):
+    import hashlib
+    import json
+    from mentra.evaluation.academy import load_adaptive_probes
+
+    rows = [{
+        "id": "transfer-1", "prompt": "Novel sequence: A B C. Next?",
+        "answer": "D", "choices": ["D", "X"], "split": "examination",
+        "probe_type": "transfer", "concept_id": "sequence", "category": "successor",
+    }]
+    path = tmp_path / "probes.jsonl"
+    raw = "".join(json.dumps(row, sort_keys=True) + "\\n" for row in rows).encode()
+    path.write_bytes(raw)
+    tokenizer = SimpleNamespace(vocabulary=[b"", b"", b"", b""])
+    train = [{"split": "train", "text": "Teaching examples about symbols."}]
+    loaded = load_adaptive_probes(
+        path, hashlib.sha256(raw).hexdigest(), train, tokenizer,
+        probe_type="transfer", concept_ids=("sequence",),
+    )
+    assert loaded == rows
+    with pytest.raises(ValueError, match="checksum"):
+        load_adaptive_probes(
+            path, "0" * 64, train, tokenizer,
+            probe_type="transfer", concept_ids=("sequence",),
+        )
+    with pytest.raises(ValueError, match="outside the preregistered"):
+        load_adaptive_probes(
+            path, hashlib.sha256(raw).hexdigest(), train, tokenizer,
+            probe_type="retention", concept_ids=("sequence",),
+        )
+
+
+def test_transfer_gate_checks_every_category_and_minimum_coverage():
+    from mentra.evaluation.academy import score_transfer_report
+
+    report = {
+        "probe_type": "transfer",
+        "probe_sha256": "a" * 64,
+        "items": [
+            {"id": "a", "category": "successor", "correct": True},
+            {"id": "b", "category": "successor", "correct": True},
+            {"id": "c", "category": "predecessor", "correct": False},
+            {"id": "d", "category": "predecessor", "correct": True},
+        ],
+    }
+    result = score_transfer_report(report, minimum_accuracy=0.75, minimum_items_per_category=2)
+    assert result["passed"] is False
+    assert result["categories"]["successor"]["passed"] is True
+    assert result["categories"]["predecessor"]["passed"] is False
+    thin = score_transfer_report(
+        {"probe_type": "transfer", "items": [{"id": "a", "category": "one", "correct": True}]},
+        minimum_accuracy=1.0, minimum_items_per_category=2,
+    )
+    assert thin["passed"] is False
+
+
+def test_retention_counts_only_skills_the_parent_previously_demonstrated():
+    from mentra.evaluation.academy import compare_retention_reports
+
+    parent = {
+        "probe_type": "retention",
+        "items": [
+            {"id": "a", "category": "copy", "correct": True},
+            {"id": "b", "category": "copy", "correct": True},
+            {"id": "c", "category": "copy", "correct": False},
+        ],
+    }
+    candidate = {
+        "probe_type": "retention",
+        "items": [
+            {"id": "a", "category": "copy", "correct": True},
+            {"id": "b", "category": "copy", "correct": False},
+            {"id": "c", "category": "copy", "correct": False},
+        ],
+    }
+    result = compare_retention_reports(
+        parent, candidate, minimum_accuracy=0.95, minimum_items_per_category=2,
+    )
+    assert result["baseline_mastered_items"] == 2
+    assert result["retained_items"] == 1
+    assert result["regressed_ids"] == ["b"]
+    assert result["passed"] is False
+
+    unlearned = compare_retention_reports(
+        {"probe_type": "retention", "items": [{"id": "x", "category": "copy", "correct": False}]},
+        {"probe_type": "retention", "items": [{"id": "x", "category": "copy", "correct": False}]},
+        minimum_accuracy=0.95, minimum_items_per_category=1,
+    )
+    assert unlearned["status"] == "not_previously_mastered"
+    assert unlearned["passed"] is None
+
+
+def test_retention_requires_exact_same_probe_ids_in_parent_and_candidate():
+    from mentra.evaluation.academy import compare_retention_reports
+
+    with pytest.raises(ValueError, match="exact same"):
+        compare_retention_reports(
+            {"probe_type": "retention", "items": [{"id": "a", "correct": True, "category": "x"}]},
+            {"probe_type": "retention", "items": [{"id": "b", "correct": True, "category": "x"}]},
+            minimum_accuracy=0.95, minimum_items_per_category=1,
+        )

@@ -10,7 +10,7 @@ The older V1 sections below are historical reference, not V2 prerequisites.
 
 Routine work uses direct commits on a working branch and verified fast-forward
 integration. PRs are only for changes the owner asks to review; no routine independent
-reviewer or G00â€“G08 approval is required. See [AGENTS.md](AGENTS.md) and the
+reviewer or G00Ã¢â‚¬â€œG08 approval is required. See [AGENTS.md](AGENTS.md) and the
 [current workflow](docs/engineering/WORKFLOW.md). This process change does not
 promote a model, change accepted weights or remove learning/retention checks.
 
@@ -19,7 +19,7 @@ promote a model, change accepted weights or remove learning/retention checks.
 
 Mentra is **not** a wrapper around an existing pretrained model. We train the project's own neural weights from a documented initialization; outside LLMs may later provide independently checked lessons, but must never be silently substituted for the student.
 
-**Owner-defined training mission:** [MENTRA ACADEMY â€” binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material follows the binding sequence (**F0 readiness diagnostic â†’ F1 input-dependent learning â†’ F2 copying â†’ F3 formal relationships â†’ F4 transformations â†’ K0 alphabet â†’ K1 blending â†’ K2 semantic relations â†’ original compositions**), with independently withheld exams, accepted checkpoint lineage and previous-skill retention. F0 is engineering evidence, not Academy promotion. **This learning pathway is a product requirement, not an optional research test.**
+**Owner-defined training mission:** [MENTRA ACADEMY Ã¢â‚¬â€ binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material follows the binding sequence (**F0 readiness diagnostic Ã¢â€ â€™ F1 input-dependent learning Ã¢â€ â€™ F2 copying Ã¢â€ â€™ F3 formal relationships Ã¢â€ â€™ F4 transformations Ã¢â€ â€™ K0 alphabet Ã¢â€ â€™ K1 blending Ã¢â€ â€™ K2 semantic relations Ã¢â€ â€™ original compositions**), with independently withheld exams, accepted checkpoint lineage and previous-skill retention. F0 is engineering evidence, not Academy promotion. **This learning pathway is a product requirement, not an optional research test.**
 
 **Reality check:** This is a *clean, working engineering foundation*, not an intelligent general-purpose model or a proven data-efficient learning breakthrough. The initial learner is the original small causal Transformer with a UTF-8 byte tokenizer. Every scientific claim needs held-out evaluation and matched baselines.
 
@@ -27,9 +27,9 @@ Mentra is **not** a wrapper around an existing pretrained model. We train the pr
 
 Many language models are initially trained by predicting tokens from large, mixed text corpora and may later receive instruction tuning or preference/reward-based training. **Mentra's intended primary learning pathway is not an indiscriminate corpus-first prerequisite to its first lesson.** Start with independently verified, prerequisite-based education of one persistent student, then assess whether earlier knowledge helps it learn later operations and concepts.
 
-**Two distinct roles for examples:** `m + a â†’ ma`, then `ma + ma â†’ mama` *illustrate reuse* of previously known symbols, a composed unit and the combination operation. **Varied demonstrations** such as `d + a â†’ da`, `b + o â†’ bo` and `k + i â†’ ki` are intended to *teach the general combination rule*. Only successful unfamiliar, independently held-out combinations demonstrate the model learned to apply that rule; reproducing the taught examples alone does not.
+**Two distinct roles for examples:** `m + a Ã¢â€ â€™ ma`, then `ma + ma Ã¢â€ â€™ mama` *illustrate reuse* of previously known symbols, a composed unit and the combination operation. **Varied demonstrations** such as `d + a Ã¢â€ â€™ da`, `b + o Ã¢â€ â€™ bo` and `k + i Ã¢â€ â€™ ki` are intended to *teach the general combination rule*. Only successful unfamiliar, independently held-out combinations demonstrate the model learned to apply that rule; reproducing the taught examples alone does not.
 
-At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace the F1â€“F4 and K0/K1 prerequisites.
+At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace the F1Ã¢â‚¬â€œF4 and K0/K1 prerequisites.
 
 See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact teaching, transfer and examination requirements.
 
@@ -62,7 +62,7 @@ Requirements: Python 3.10+, PyTorch. GPU optional. No API key is needed.
 python -m pip install -e ".[dev]"
 mentra doctor
 pytest -q
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
+mentra train --train-file datasets/curricula/english/academy_native_v05/documents.jsonl --val-file datasets/curricula/english/academy_native_v05/documents.jsonl \
   --output-dir output/first-run --max-steps 20 --eval-every 5 --context-size 32
 mentra generate --checkpoint output/first-run/best.pt --prompt "The farmer" --max-new-tokens 30
 mentra inspect --checkpoint output/first-run/latest.pt
@@ -73,7 +73,7 @@ Windows PowerShell: run the same commands on separate lines (or use backticks fo
 Resume **exactly the saved training process** (recovery, **not the new-lesson continual-learning operation**):
 
 ```bash
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
+mentra train --train-file datasets/curricula/english/academy_native_v05/documents.jsonl --val-file datasets/curricula/english/academy_native_v05/documents.jsonl \
   --output-dir output/first-run --max-steps 40 --eval-every 5 --context-size 32 \
   --resume-from output/first-run/latest.pt
 ```
@@ -88,7 +88,7 @@ The trainer rejects changed data, model dimensions, and optimization settings wh
 |---|---|
 | `src/mentra/` | Maintained student neural architecture, data, training, checkpoint, inference, CLI |
 | `tests/` | Unit, safety, and end-to-end regression tests; deterministic CPU smoke |
-| `datasets/examples/` | Tiny, explicit train/validation smoke fixtures only |
+| `datasets/curricula/` | All lesson packages (reasoning foundation, Academy English, K0) |
 | `docs/product/` | Owner-confirmed product vision and capability requirements |
 | `docs/architecture/` | Design and immutable architectural decision records |
 | `docs/engineering/` | Agent workflow, release and quality standards |
@@ -99,13 +99,13 @@ The trainer rejects changed data, model dimensions, and optimization settings wh
 
 ## Authoritative project context
 
-1. [Mentra Academy learning contract](docs/product/LEARNING_CONTRACT.md) â€” **authoritative mission, curriculum, exams and evidence expectations**.
-2. [AI agent instructions](AGENTS.md) â€” **mandatory for autonomous coding agents**.
-3. [Product vision](docs/product/VISION.md) â€” what Mentra is meant to become.
+1. [Mentra Academy learning contract](docs/product/LEARNING_CONTRACT.md) Ã¢â‚¬â€ **authoritative mission, curriculum, exams and evidence expectations**.
+2. [AI agent instructions](AGENTS.md) Ã¢â‚¬â€ **mandatory for autonomous coding agents**.
+3. [Product vision](docs/product/VISION.md) Ã¢â‚¬â€ what Mentra is meant to become.
 4. [Architecture](docs/architecture/OVERVIEW.md) and [ADRs](docs/architecture/adr/).
-5. [Engineering rules](docs/engineering/WORKFLOW.md) â€” what counts as a finished change.
-6. [Research evidence index](research/INDEX.md) â€” prior successes, negative results and archive provenance.
-7. [Current task](agents/tasks/NEXT.md) â€” the next capability increment; not another version-number experiment.
+5. [Engineering rules](docs/engineering/WORKFLOW.md) Ã¢â‚¬â€ what counts as a finished change.
+6. [Research evidence index](research/INDEX.md) Ã¢â‚¬â€ prior successes, negative results and archive provenance.
+7. [Current task](agents/tasks/NEXT.md) Ã¢â‚¬â€ the next capability increment; not another version-number experiment.
 
 ## Earlier Mentra discoveries
 
@@ -125,9 +125,9 @@ previous development-passing weights, explicitly resets the optimizer, uses 25%
 prior labeled practice after the first lesson, and stops on failed task/retention
 gates. See `agents/tasks/FOUNDATIONS.md` and ADR 0005 for the frozen protocol.
 This development path and PR #74's readiness diagnostic precede K0. The agreed
-order is F0 â†’ F1 â†’ F2 â†’ F3 â†’ F4 â†’ K0 â†’ K1 â†’ K2. F0 certifies no Academy
+order is F0 Ã¢â€ â€™ F1 Ã¢â€ â€™ F2 Ã¢â€ â€™ F3 Ã¢â€ â€™ F4 Ã¢â€ â€™ K0 Ã¢â€ â€™ K1 Ã¢â€ â€™ K2. F0 certifies no Academy
 skill; development COPY/SAME scores do not independently qualify F2/F3.
-The K0â†’K1 API and Academy promotions still require verified implementation.
+The K0Ã¢â€ â€™K1 API and Academy promotions still require verified implementation.
 All existing foundation checkpoints remain candidates.
 
 ## Reliability guardrails

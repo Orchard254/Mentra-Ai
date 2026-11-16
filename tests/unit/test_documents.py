@@ -1,18 +1,22 @@
 from copy import deepcopy
-from pathlib import Path
 
 import pytest
 import torch
+
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from conftest import make_records  # noqa: E402
 
 from mentra.data.documents import (answer_windows, assigned_split, load_documents, sample_rows,
                                    sample_tokens, select, validate_documents, windows)
 from mentra.tokenization.bpe import ByteBPE
 
-PATH = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'
+PATH = None  # see make_records()
 
 
 def test_corpus_rights_splits_and_training_only_tokenizer():
-    docs = load_documents(PATH)
+    docs = make_records()
     assert len(docs) >= 25
     assert all(d['split'] == assigned_split(d['family']) for d in docs)
     train, dev = select(docs, 'train'), select(docs, 'development')
@@ -27,7 +31,7 @@ def test_corpus_rights_splits_and_training_only_tokenizer():
 
 
 def test_boundaries_correct_shift_padding_and_reproducible_sampling():
-    docs = select(load_documents(PATH), 'train')[:2]
+    docs = select(make_records(), 'train')[:2]
     tokenizer = ByteBPE.fit(docs, vocab_size=270)
     data = windows(docs, tokenizer, 32, split='train')
     for identity in {d['id'] for d in docs}:
@@ -43,7 +47,7 @@ def test_boundaries_correct_shift_padding_and_reproducible_sampling():
 
 def test_answer_windows_supervise_only_student_reply_and_terminator():
     import hashlib
-    base = dict(load_documents(PATH)[0])
+    base = dict(make_records()[0])
     base['split'] = 'train'
     base['approved'] = True
     docs = []
@@ -72,7 +76,7 @@ def test_answer_windows_supervise_only_student_reply_and_terminator():
 
 @pytest.mark.parametrize('fault', ['hash', 'rights', 'duplicate', 'template'])
 def test_invalid_sources_and_leakage_fail(fault):
-    docs = deepcopy(load_documents(PATH))
+    docs = deepcopy(make_records())
     if fault == 'hash':
         docs[0]['sha256'] = 'bad'
     if fault == 'rights':

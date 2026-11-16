@@ -18,7 +18,7 @@ def main() -> None:
     args = parser.parse_args()
     args.workdir.mkdir(parents=True, exist_ok=False)
     root = Path(__file__).resolve().parents[2]
-    corpus = root / 'datasets/language/authored.jsonl'
+    corpus = root / 'datasets/curricula/english/academy_native_v05/documents.jsonl'
     tokenizer = args.workdir / 'disposable-tokenizer.json'
     ByteBPE.fit(select(load_documents(corpus), 'train'), vocab_size=270).save(tokenizer)
     commands = []

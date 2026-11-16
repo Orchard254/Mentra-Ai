@@ -410,31 +410,40 @@ def verify_continuation_architecture(saved_config: dict, plan: Plan) -> None:
         raise ValueError("continuation model architecture differs from accepted checkpoint")
 
 
-def accepted_quantity_source(source: Path) -> tuple[dict, dict]:
-    """Verify an accepted Stage 1 checkpoint before continuing in a new ledger."""
+def accepted_quantity_source(source: Path, *, require_four: bool = False) -> tuple[dict, dict]:
+    """Verify accepted checkpoint ancestry; rejected candidates never qualify."""
     source = source.resolve()
     path = source / "launch.json"
     if not path.is_file():
         raise ValueError("continuation source launch.json missing")
     launch = json.loads(path.read_text(encoding="utf-8"))
-    if launch.get("program") != "progressive-quantities" or launch.get("prepare_only"):
-        raise ValueError("continuation requires a neural progressive-quantities run")
+    expected_program = "quantity-extension" if require_four else "progressive-quantities"
+    if launch.get("program") != expected_program or launch.get("prepare_only"):
+        raise ValueError(f"continuation requires a neural {expected_program} run")
     verify_launch(source, launch)
     ledger = read_ledger(source / "lineage" / "ledger.json")
     if not ledger["engineering_only"] or ledger.get("active"):
         raise ValueError("continuation requires an inactive engineering-only lineage")
-    if set(ledger["competencies"]) != {"strategy-quantity-small"}:
-        raise ValueError("continuation requires exactly one accepted quantity-small skill")
-    accepted = ledger["competencies"]["strategy-quantity-small"]
+    required_skills = {"strategy-quantity-small"}
+    if require_four:
+        required_skills.add("strategy-quantity-four")
+    if set(ledger["competencies"]) != required_skills:
+        raise ValueError("source lacks the required accepted quantity competencies")
+    head_skill = "strategy-quantity-four" if require_four else "strategy-quantity-small"
+    accepted = ledger["competencies"][head_skill]
     if accepted.get("status") != "completed":
-        raise ValueError("small-count prerequisite was not accepted")
+        raise ValueError("quantity prerequisite was not accepted")
     evidence = [row for row in ledger["history"]
                 if row.get("run_id") == accepted.get("run_id")
-                and row.get("skill") == "strategy-quantity-small"
+                and row.get("skill") == head_skill
                 and row.get("status") == "accepted_engineering"]
     if len(evidence) != 1 or ledger["safe_checkpoint"]["sha256"] != evidence[0]["candidate"]["sha256"]:
         raise ValueError("accepted checkpoint differs from lineage evidence")
-    source_manifest = Path(launch["stages"][0]["manifest"]).resolve()
+    head_stage = "quantity-four" if require_four else "quantity-small"
+    launch_item = next((item for item in launch["stages"] if item["name"] == head_stage), None)
+    if not launch_item:
+        raise ValueError("accepted skill is not present in source launch")
+    source_manifest = Path(launch_item["manifest"]).resolve()
     if Path(accepted["manifest"]).resolve() != source_manifest:
         raise ValueError("accepted lesson differs from source launch")
     if accepted["dataset_sha256"] != Lesson.load(source_manifest).sha256:
@@ -451,18 +460,21 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     plan.validate()
     if program not in PROGRAMS:
         raise ValueError(f"unrecognized staged training program: {program}")
-    if (program == "quantity-extension") != (continue_from is not None):
-        raise ValueError("quantity extension requires a verified source run")
+    if (program in {"quantity-extension", "quantity-consolidation"}) != (continue_from is not None):
+        raise ValueError("quantity continuation requires a verified source run")
     source = continue_from.resolve() if continue_from else None
     if source and (out.resolve().is_relative_to(source) or source.is_relative_to(out.resolve())):
         raise ValueError("continuation output must be separate from source run")
-    source_ledger = accepted_quantity_source(source)[1] if source else None
+    source_ledger = (accepted_quantity_source(
+        source, require_four=(program == "quantity-consolidation"))[1]
+        if source else None)
     if source_ledger:
         parent = source_ledger["safe_checkpoint"]
         snapshot = load(parent["path"], expected_sha256=parent["sha256"])
         verify_continuation_architecture(snapshot["config"], plan)
     out.mkdir(parents=True, exist_ok=False)
-    previous = "quantity-small" if source else None
+    previous = ("quantity-four" if program == "quantity-consolidation" else
+                "quantity-small" if source else None)
     lessons = []
     for stage in PROGRAMS[program]:
         split_counts = (
@@ -526,17 +538,19 @@ def verify_launch(out: Path, launch: dict) -> tuple[Plan, Path]:
         if Lesson.load(item["manifest"]).sha256 != item["hash"]:
             raise ValueError("immutable curriculum source files changed")
     source = launch.get("continue_from")
-    if program == "quantity-extension":
+    if program in {"quantity-extension", "quantity-consolidation"}:
         if not source or not launch.get("source_ledger_digest"):
             raise ValueError("missing trusted continuation source")
-        _, previous = accepted_quantity_source(Path(source))
+        _, previous = accepted_quantity_source(
+            Path(source), require_four=(program == "quantity-consolidation"))
         if previous["digest"] != launch["source_ledger_digest"]:
             raise ValueError("source accepted evidence changed after launch")
         if previous["safe_checkpoint"]["sha256"] != launch["initial_sha256"]:
             raise ValueError("source checkpoint changed after launch")
         current = read_ledger(out / "lineage" / "ledger.json")
-        if current["competencies"].get("strategy-quantity-small") != previous["competencies"]["strategy-quantity-small"]:
-            raise ValueError("continuation lost accepted prerequisite evidence")
+        for skill, accepted in previous["competencies"].items():
+            if current["competencies"].get(skill) != accepted:
+                raise ValueError(f"continuation lost accepted prerequisite evidence: {skill}")
     elif source:
         raise ValueError("unexpected source on fresh training program")
     return plan, initial

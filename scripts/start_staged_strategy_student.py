@@ -21,6 +21,7 @@ from pathlib import Path
 from mentra.artifacts.checkpoints import file_sha256
 from mentra.artifacts.language import atomic_json, load
 from mentra.curriculum.coaching import guidance
+from mentra.curriculum.progression import accepted_lessons, read_ledger, write_ledger
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from mentra.orchestration.runner import run_lesson
 from mentra.tokenization.bpe import ByteBPE
@@ -36,6 +37,7 @@ FOUNDATION_STAGES = (
     "copy", "quantity", "order", "successor", "difference", "ratio", "selection", "application"
 )
 RELATIONSHIP_STAGES = FOUNDATION_STAGES[1:]
+EXTENSION_STAGES = ("quantity-four", "quantity-five", "quantity-six")
 PROGRESSIVE_STAGES = (
     "quantity-small", "quantity-growing", "quantity-plain",
     *RELATIONSHIP_STAGES,
@@ -45,6 +47,7 @@ PROGRAMS = {
     "foundation-first": FOUNDATION_STAGES,
     "relationships-first": RELATIONSHIP_STAGES,
     "progressive-quantities": PROGRESSIVE_STAGES,
+    "quantity-extension": EXTENSION_STAGES,
 }
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 # More held-out cases make the 75% per-family gate measurable beyond 2 questions.
@@ -59,6 +62,9 @@ SOURCE = {
 # The stage descriptions mark a learning objective, never the numeric answer.
 PLAIN_QUANTITY_STAGES = {
     "quantity-small": (3, "Small set: "),
+    "quantity-four": (4, ""),
+    "quantity-five": (5, ""),
+    "quantity-six": (6, ""),
     "quantity-growing": (6, "Growing set: "),
     "quantity-plain": (9, "Full set: "),
 }
@@ -94,8 +100,10 @@ def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list
         stage_id = STAGES.index(stage)
     elif stage in FOUNDATION_STAGES:
         stage_id = len(STAGES) + FOUNDATION_STAGES.index(stage)
-    else:
+    elif stage in PROGRESSIVE_STAGES:
         stage_id = len(STAGES) + len(FOUNDATION_STAGES) + PROGRESSIVE_STAGES.index(stage)
+    else:
+        stage_id = len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) + EXTENSION_STAGES.index(stage)
     split_id = PARTITIONS.index(split)
     start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
     amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))
@@ -116,7 +124,20 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     if stage in PLAIN_QUANTITY_STAGES:
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
-        if stage == "quantity-small":
+        if stage in EXTENSION_STAGES:
+            # Keep the accepted Stage 1 board representation, adding one
+            # quantity per stage. Wider boards separate new questions from
+            # accepted Stage 1 fixtures; unique positions separate splits.
+            count = 1 + source_index % limit
+            layout = source_index // limit
+            width = 10 + 4 * (limit - 4) + layout // 10
+            first = layout % width
+            cells = ["."] * width
+            for bar in range(count):
+                cells[(first + bar) % width] = "|"
+            marks = "[" + " ".join(cells) + "]"
+            problem = f"Count the bars inside {marks}. How many?"
+        elif stage == "quantity-small":
             # Space-only layouts become identical under check_leakage's
             # whitespace normalization. Instead represent distinct boards
             # with 6..9 positions, where "." is an empty position and "|"
@@ -237,6 +258,15 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         "quantity-small": (
             "Look only at the vertical bars.", "Each | is one item.",
             "Count one, then two, then three as needed.", "Use the worked counting steps."),
+        "quantity-four": (
+            "Look only at vertical bars.", "One bar means one item.",
+            "Count all the bars, including a fourth.", "Use the worked counting steps."),
+        "quantity-five": (
+            "Look only at vertical bars.", "One bar means one item.",
+            "Count all the bars, including a fifth.", "Use the worked counting steps."),
+        "quantity-six": (
+            "Look only at vertical bars.", "One bar means one item.",
+            "Count all the bars, including a sixth.", "Use the worked counting steps."),
         "quantity-growing": (
             "Look only at the vertical bars.", "Count each bar exactly once.",
             "Continue counting past three as needed.", "Use the worked counting steps."),

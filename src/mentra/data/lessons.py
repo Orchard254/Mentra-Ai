@@ -190,7 +190,12 @@ def validate_manifest(obj: dict) -> None:
         text(value, "data path")
     cfg = obj["training"]
     keys(cfg, {"steps", "batch_size", "gradient_accumulation", "learning_rate", "clip_norm",
-               "optimizer_policy", "max_seconds"})
+               "optimizer_policy", "max_seconds"}, {"decision_token_weight"})
+    if "decision_token_weight" in cfg:
+        number(cfg["decision_token_weight"], "decision token weight", 1.000001, 32)
+        if (not obj["engineering_only"] or obj["skill"] != "primitive-same_different" or
+                obj["stage"] != "same_different"):
+            raise ValueError("decision token weighting is restricted to engineering Same/Different lessons")
     for key in ("steps", "batch_size", "gradient_accumulation"):
         if type(cfg[key]) is not int or cfg[key] < 1:
             raise ValueError(f"positive integer {key} required")

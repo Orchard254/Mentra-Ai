@@ -259,6 +259,58 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Prerequisite-gated strategy training (engineering-only)
+
+The original 300-update fresh experiment predicted `ratios` for *all* method
+selection examples: 12/12 correct for multiplication and 0/12 for addition on
+TRAIN, and 6/6 versus 0/6 on transfer. That is a collapsed constant prediction,
+not a learned rule. A lower training loss did not demonstrate generalization.
+
+The staged strategy launcher trains a **new native V2 student** through five
+predeclared prerequisites, in the same accepted-weight lineage:
+
+1. Echo a digit from the input, without substituting a fixed answer.
+2. Calculate an increase between neighboring numbers.
+3. Calculate a multiplier between neighboring numbers.
+4. Choose `differences` or `ratios` on **matched contrastive** sequences.
+5. Apply the discovered rule to unfamiliar sequences, measuring solutions and
+   strategy-selection/intermediate steps independently.
+
+Each stage gets a separate, verified lesson with train/diagnostic/validation/
+transfer/public-engineering examination partitions. It uses attempt-first
+teaching, graduated hints, explicit worked guidance, and at least 15% old-skill
+replay for subsequent stages. Gates enforce >=75% transfer and examination
+accuracy **for every family** plus previous-skill retention. If a prerequisite
+fails, later stages are NOT trained and the previous safe checkpoint remains.
+Synthetic examinations are not official protected Academy exams.
+
+Create a full set of validated lessons without neural training:
+
+```powershell
+python scripts/start_staged_strategy_student.py --prepare-only --out runs/staged-preview-001
+```
+
+Train from fresh weights, with a new output directory:
+
+```powershell
+python scripts/start_staged_strategy_student.py --out runs/staged-strategy-001 --steps-per-stage 300 --train-cases 12 --device cpu
+```
+
+The command prints each stage's independent transfer accuracy, accuracy by
+family, most frequent predictions and first/last loss. It saves checkpoints,
+lesson receipts and `stage-summary.json`. A rejection is diagnostic evidence,
+not a broken run or permission to inspect/retry sealed official examinations.
+To resume the **original** immutable run after an interruption:
+
+```powershell
+python scripts/start_staged_strategy_student.py --resume --out runs/staged-strategy-001
+```
+
+The 300-step budget may be insufficient for some steps. This tests whether the
+native model can acquire each prerequisite at all; it does not establish general
+reasoning, nor does it recycle previously rejected candidates into safe weights.
+
+
 ### Fresh native strategy student — real training and replay-safe checkpoints
 
 Use this independent V2 engineering launcher to initialize **new neural weights**,

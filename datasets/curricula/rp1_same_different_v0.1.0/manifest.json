@@ -1,0 +1,12 @@
+{
+ "schema": "mentra-rp1-dataset-v1",
+ "lesson_id": "V2/RP-1/same-different",
+ "source": "datasets/curricula/mentra_reasoning_primitives_v01/{train,dev}/reasoning_drills.jsonl",
+ "counts": {
+  "documents.jsonl": 3891,
+  "development.jsonl": 381
+ },
+ "stage": "letters",
+ "concept": "SAME_DIFFERENT",
+ "split_policy": "development is public; sealed examination generated outside the repository"
+}

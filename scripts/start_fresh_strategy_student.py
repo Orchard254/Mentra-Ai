@@ -325,7 +325,7 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool, resume: bool,
     finally:
         stop.set()
         watcher.join(timeout=1.0)
-    if report["status"] == "interrupted_for_recovery":
+    if report.get("status") == "interrupted_for_recovery":
         return {
             "status": "interrupted safely at immutable checkpoint; original schedule retained",
             "resume_command": f"python scripts/start_fresh_strategy_student.py --resume --out \"{out}\"",

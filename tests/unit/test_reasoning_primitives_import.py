@@ -59,6 +59,9 @@ def test_native_lesson_conversion_preserves_prompts_answers_and_boundaries(tmp_p
         lesson = Lesson.load(path)
         assert lesson.manifest["engineering_only"] is True
         assert lesson.manifest["replay"]["fraction"] == .4
+        assert lesson.manifest["training"].get("decision_token_weight", 1.0) == (
+            16.0 if stage == "same_different" else 1.0
+        )
         assert lesson.manifest["graduation"]["max_retention_drop"] == .10
         required_families = (
             {"identity-SAME", "identity-DIFFERENT"} if stage == "same_different"

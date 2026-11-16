@@ -13,14 +13,14 @@
     "kicd": "KICD documents were used as topic references only; no KICD/OER text is reproduced in any dataset listed here (per unit provenance notes)."
   },
   "totals": {
-    "units": 31,
-    "files": 137,
-    "bytes": 12525158,
-    "units_fully_tracked": 18,
-    "units_with_untracked": 12,
+    "units": 33,
+    "files": 153,
+    "bytes": 52334542,
+    "units_fully_tracked": 19,
+    "units_with_untracked": 14,
     "units_with_modified": 1,
-    "sealed_exam_files": 24,
-    "jsonl_files_checked": 84,
+    "sealed_exam_files": 26,
+    "jsonl_files_checked": 91,
     "jsonl_parse_errors": 0
   },
   "sealed_exam_files": [
@@ -31,6 +31,8 @@
     "data/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
     "data/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
     "data/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
     "datasets/echo/letter_v0.1.0/probes.jsonl",
     "datasets/echo/letter_v0.2.0/probes.jsonl",
     "datasets/echo/letter_v0.3.0/probes.jsonl",
@@ -61,7 +63,8 @@
     "archived-v1": "V1/F-series historical reference; archive boundary applies",
     "audit-artifact": "Review/audit record; not training data",
     "proposal-artifact": "Unapproved proposals; approved_for_training=false",
-    "junk-candidate": "Non-dataset debris; deletion requires owner confirmation"
+    "junk-candidate": "Non-dataset debris; deletion requires owner confirmation",
+    "reasoning-block-staged": "Mentra Reasoning Primitives block, verified and staged; arrangement in docs/product/REASONING_PRIMITIVES.md; no claim beyond staged status"
   },
   "entries": [
     {
@@ -117,7 +120,7 @@
             "split",
             "teaching_hint"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/k0/validation_examples.jsonl",
@@ -136,7 +139,7 @@
             "split",
             "teaching_hint"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -179,7 +182,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/copy_sequence-validation.jsonl",
@@ -191,7 +194,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/copy_symbol-train.jsonl",
@@ -203,7 +206,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/copy_symbol-validation.jsonl",
@@ -215,7 +218,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/engine-train.jsonl",
@@ -227,7 +230,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/engine-validation.jsonl",
@@ -239,7 +242,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/legacy-same-validation.jsonl",
@@ -251,7 +254,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/manifest.json",
@@ -269,7 +272,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/position1-validation.jsonl",
@@ -281,7 +284,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/position2-train.jsonl",
@@ -293,7 +296,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/position2-validation.jsonl",
@@ -305,7 +308,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/position3-train.jsonl",
@@ -317,7 +320,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/position3-validation.jsonl",
@@ -329,7 +332,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/same-train.jsonl",
@@ -341,7 +344,7 @@
             "answer",
             "prompt"
           ],
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/same-validation.jsonl",
@@ -353,7 +356,7 @@
             "answer",
             "prompt"
           ],
-          "role": "validation"
+          "role": "metadata"
         },
         {
           "path": "datasets/academy/remediation/symbol-reproduction.jsonl",
@@ -457,39 +460,14 @@
           "bytes": 400,
           "sha256": "40c4ed7b01b64d82ab16a1c91cd99781ae671a089a46dafd1400b7a03a51094a",
           "lines": 8,
-          "role": "train"
+          "role": "metadata"
         },
         {
           "path": "datasets/examples/val.txt",
           "bytes": 318,
           "sha256": "126b704ece4bd7f35302baa733c199df2087d15415277cb8361bba540918ff02",
           "lines": 6,
-          "role": "validation"
-        }
-      ]
-    },
-    {
-      "id": "data/curricula/mentra_reasoning_primitives_v01",
-      "path": "data/curricula/mentra_reasoning_primitives_v01/",
-      "group": "reasoning-primitives",
-      "status": "junk-candidate",
-      "purpose": "Empty staging folder for a reasoning-primitives generator; only git-ignored bytecode (generator/__pycache__/verify.cpython-314.pyc) remains on disk.",
-      "provenance": "none on disk",
-      "protection": "n/a",
-      "notes": "Git-ignored debris; deletion candidate pending owner confirmation. No dataset present.",
-      "git": {
-        "fully_tracked": false,
-        "has_untracked": false,
-        "has_modified": false
-      },
-      "file_count": 1,
-      "total_bytes": 8390,
-      "files": [
-        {
-          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/__pycache__/verify.cpython-314.pyc",
-          "junk": true,
-          "bytes": 8390,
-          "role": "junk"
+          "role": "metadata"
         }
       ]
     },
@@ -548,6 +526,130 @@
           "bytes": 2772,
           "sha256": "15916a7de8141d9bc5304491260159073672f6daff8325bfa8392985eb922cd2",
           "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/mentra_reasoning_primitives_v01",
+      "path": "data/curricula/mentra_reasoning_primitives_v01/",
+      "group": "reasoning-primitives",
+      "status": "reasoning-block-staged",
+      "purpose": "Mentra Reasoning Primitives v0.1.0: 28,800 programmatic records, six skills (same_different, matching, position, ordering, quantity, relationships), levels 1-4; arranged into lessons RP-1..RP-7 (F1-F4 order, same_different first) per docs/product/REASONING_PRIMITIVES.md.",
+      "provenance": "Programmatic deterministic generation (seed 1337); archive SHA-256 1415d8f7cfc2fa17f70caa43671942471ab6bb647da7a7dc346b548fa14d915e; 8/8 files hash-verified; independent re-solve 28,800/28,800 (0 failures); prompts disjoint across splits; owner-supplied SAFE package; staged 2026-11-17.",
+      "protection": "test_length/ is the level-4 length-generalisation exam: never training input. dev is public development, NOT sealed; a private sealed seed set outside the repo is required before any 'confident' claim.",
+      "notes": "Staged and verified; owner-approved for the repo and GitHub (main fast-forwarded to 6028988 on 2026-11-17). Not yet trained; no lesson promoted. License original_programmatic_owner_review.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 9,
+      "total_bytes": 15176377,
+      "files": [
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/dev/reasoning_drills.jsonl",
+          "bytes": 1241827,
+          "sha256": "ff6235b2d34866369773a49e36aa0f50e9815363dc522a0c06dc6b71bc61fe6e",
+          "lines": 2401,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "kind",
+            "language",
+            "level",
+            "license_status",
+            "prompt",
+            "provenance",
+            "source_sha256",
+            "split",
+            "stage",
+            "stage_code",
+            "text"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/generate.py",
+          "bytes": 9421,
+          "sha256": "0cb37ca072e381b6d20b2bdf1b40fc9df7506e5a81fd9f666824bfda3d597978",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/verify.py",
+          "bytes": 4485,
+          "sha256": "8d04a12c1b5dc634bc507b770cadde5f27ac0e2deddfeeefeb08a2d14162c098",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/manifest.json",
+          "bytes": 2489,
+          "sha256": "6c53a8f5bf38689746e751874ac993f82ca776115d391b6a728315ea0423ffae",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/metadata/samples.md",
+          "bytes": 2414,
+          "sha256": "f10cb272f7a42c2ba4d129028990b9a8af77c279c80bc80867f3e380c71a399e",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/metadata/sha256_manifest.json",
+          "bytes": 755,
+          "sha256": "d59125b6c071f2f3a315af54edbca6a0502445e61bf0ef30d7ba2baefb410415",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/README.md",
+          "bytes": 2387,
+          "sha256": "ebb3b310e44c59c09ac4441c3a63b4f3f76d437a45da58d2bb938e18b5f5fbbe",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/test_length/reasoning_drills.jsonl",
+          "bytes": 1416212,
+          "sha256": "0648ab7d7812dd4f85c46951701f89d79b0732e766bc839df291f1d0aba0374c",
+          "lines": 2400,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "kind",
+            "language",
+            "level",
+            "license_status",
+            "prompt",
+            "provenance",
+            "source_sha256",
+            "split",
+            "stage",
+            "stage_code",
+            "text"
+          ],
+          "role": "exam"
+        },
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/train/reasoning_drills.jsonl",
+          "bytes": 12496387,
+          "sha256": "5cdbfaffe52099e2e5fa11952836cc46d6ff02b80c132c53baa72c1b500a01d2",
+          "lines": 23999,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "kind",
+            "language",
+            "level",
+            "license_status",
+            "prompt",
+            "provenance",
+            "source_sha256",
+            "split",
+            "stage",
+            "stage_code",
+            "text"
+          ],
+          "role": "train"
         }
       ]
     },
@@ -662,7 +764,7 @@
           "path": "data/curricula/english/academy_native_v06_candidate/validation_report.json",
           "bytes": 2201,
           "sha256": "5dab855dc6b9baada1e7096dd1874c65e4fe658d6f5880b4acdf11f1e8c2cada",
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -747,7 +849,7 @@
           "path": "data/curricula/english/academy_native_v05/validation.json",
           "bytes": 2174,
           "sha256": "6fa164c8aeb466e6698311f8d221d83672ae0f81fa63e05eb0e15efefe35e898",
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -924,7 +1026,7 @@
             "question",
             "train_document_id"
           ],
-          "role": "metadata"
+          "role": "guided-questions"
         },
         {
           "path": "data/curricula/english/academy_batch05_v0.7.0/quality_report.json",
@@ -1020,7 +1122,7 @@
             "train_document_id",
             "train_document_sha256"
           ],
-          "role": "metadata"
+          "role": "guided-questions"
         }
       ]
     },
@@ -1375,7 +1477,7 @@
             "prompt",
             "split"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1448,7 +1550,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1521,7 +1623,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1594,7 +1696,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1667,7 +1769,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1740,7 +1842,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1813,7 +1915,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -1892,7 +1994,7 @@
             "split",
             "teacher_turn"
           ],
-          "role": "validation"
+          "role": "metadata"
         }
       ]
     },
@@ -2578,6 +2680,180 @@
           "bytes": 4123,
           "sha256": "5655cde2874fc7fa3737f6bc1e1c169a8e451245e9c56652f5e28bacbc6fc9e4",
           "lines": 12,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v12_copy_drill",
+      "path": "data/curricula/english/academy_native_v12_copy_drill/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Randomized copying drill (mentra-v2-copy-drill-v1): 13,465 TRAIN documents; held-out hash-pinned transfer catalog (32); answer-masked loss; reproduce arbitrary unseen strings exactly and terminate.",
+      "provenance": "Mentra-generated randomized drill; PREREGISTRATION.json (schema mentra-v2-copy-drill-v1); frozen tokenizer reused.",
+      "protection": "transfer-examination.jsonl is a sealed transfer catalog: read-only, never training input.",
+      "notes": "Untracked work in progress on 2026-11-17 (in-flight, may change); no mastery claim.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 10066110,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v12_copy_drill/documents.jsonl",
+          "bytes": 9665905,
+          "sha256": "8126a77f143f63b3739a925663bc07ec479ed8f25cee57cb2b16ed93f8c46be8",
+          "lines": 13465,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v12_copy_drill/PREREGISTRATION.json",
+          "bytes": 390229,
+          "sha256": "547fa3d903e62e616f4905c009f5aa8bccad45cf45d2e1959485c0c6088e0929",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v12_copy_drill/README.md",
+          "bytes": 98,
+          "sha256": "64ca287f63be5fc2069bf09cdc851eeff35dacd51be487ebc59c2cd7b4b42609",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v12_copy_drill/transfer-examination.jsonl",
+          "bytes": 9878,
+          "sha256": "f9fd28269548bba24db31cdb760508f7273187d742bb86ed6a3447e7db92e8dc",
+          "lines": 32,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v13_selection_drill",
+      "path": "data/curricula/english/academy_native_v13_selection_drill/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Randomized selection drill (mentra-v2-selection-drill-v1): 20,065 TRAIN documents; held-out hash-pinned transfer catalog (32); answer-masked loss; emit the selected item and terminate.",
+      "provenance": "Mentra-generated randomized drill; PREREGISTRATION.json (schema mentra-v2-selection-drill-v1); frozen tokenizer reused.",
+      "protection": "transfer-examination.jsonl is a sealed transfer catalog: read-only, never training input.",
+      "notes": "Untracked work in progress on 2026-11-17 (in-flight, may change); no mastery claim.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 14575287,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v13_selection_drill/documents.jsonl",
+          "bytes": 14373936,
+          "sha256": "5b6de59fe1e3edf55e477b3bfb8ea14ef12de2f59e5f57dc6a0cd05edfd94838",
+          "lines": 20065,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v13_selection_drill/PREREGISTRATION.json",
+          "bytes": 190522,
+          "sha256": "b6428b052f642a00d0dd7dd1c6aa75a36c8e09d1f20bc93e907f2775248db396",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v13_selection_drill/README.md",
+          "bytes": 98,
+          "sha256": "a46def3051a950e439c2284b5930034be742fed26b8c6545c5c42120798f2429",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v13_selection_drill/transfer-examination.jsonl",
+          "bytes": 10731,
+          "sha256": "7c5e670251fbc464431b68b6e525521e321bb46037ef1047b09470d0a783597f",
+          "lines": 32,
           "jsonl_parse_errors": 0,
           "first_record_keys": [
             "answer",

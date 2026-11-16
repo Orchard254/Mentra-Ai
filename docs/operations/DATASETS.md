@@ -16,11 +16,16 @@ data change.
 
 ## Scope and method
 
-- **In scope:** `data/**` and `datasets/**` in the working tree (31 units,
-  137 files, 12,525,158 bytes).
+- **In scope:** `data/**` and `datasets/**` in the working tree (33 units,
+  153 files, 52,334,542 bytes).
+- **Method:** files were hashed, counted and git-status-flagged in one read-only
+  pass; this catalog never moved, merged or modified dataset content. (The
+  separate 2026-11-17 staging of `data/curricula/mentra_reasoning_primitives_v01/`
+  and `docs/product/REASONING_PRIMITIVES.md` was an owner-approved operation,
+  commit `6028988`, merged here from `main`.)
 - **Excluded:** `output/`, `runs/`, `checkpoints/`, `dist/`, `reports/` —
   generated artifacts, git-ignored, not canonical datasets.
-- **Verification at generation time:** every `.jsonl` in scope (84 files) was
+- **Verification at generation time:** every `.jsonl` in scope (91 files) was
   parsed; **0 parse errors**. Line and byte counts, SHA-256 hashes and git
   state are a snapshot as of 2026-11-17; untracked/modified units change
   without notice (see "In-flight data" below).
@@ -58,6 +63,7 @@ such a move safe later; the move itself needs separate owner direction.
 | `audit-artifact` | Review/audit record; not training data |
 | `proposal-artifact` | Unapproved proposals; `approved_for_training:false` |
 | `junk-candidate` | Non-dataset debris; deletion requires owner confirmation |
+| `reasoning-block-staged` | Mentra Reasoning Primitives v0.1.0, verified and staged; arrangement in `docs/product/REASONING_PRIMITIVES.md` |
 
 Git state per unit: `tracked` = fully committed; `untracked` = contains files
 absent from git; `modified` = contains uncommitted changes to tracked files.
@@ -88,7 +94,7 @@ absent from git; `modified` = contains uncommitted changes to tracked files.
 | `datasets/language` | v2-active | tracked | 2 | 36,508 |
 | `datasets/examples` | infrastructure-fixture | tracked | 2 | 718 |
 
-### Academy English curriculum (`data/curricula/english/`, 12 units)
+### Academy English curriculum (`data/curricula/english/`, 14 units)
 
 | Unit | Status | Git | Files | Notes |
 |---|---|---|---|---|
@@ -99,6 +105,8 @@ absent from git; `modified` = contains uncommitted changes to tracked files.
 | `academy_native_v09_selection` | v2-lesson-candidate | tracked | 4 | Answer-masked selection; +1 sealed catalog |
 | `academy_native_v10_selection_large` | v2-lesson-candidate | tracked | 4 | Selection, large recombination; +1 sealed catalog |
 | `academy_native_v11_copying` | v2-lesson-candidate | tracked | 4 | Answer-masked copying; +1 sealed catalog |
+| `academy_native_v12_copy_drill` | v2-lesson-candidate | **untracked** | 4 | Randomized copying drill, 13,465 TRAIN; +1 sealed transfer catalog (32) |
+| `academy_native_v13_selection_drill` | v2-lesson-candidate | **untracked** | 4 | Randomized selection drill, 20,065 TRAIN; +1 sealed transfer catalog (32) |
 | `academy_batch04_v0.6.0` | v2-curriculum-staging | tracked | 8 | 40 records, TRAIN + DEVELOPMENT; staging only |
 | `academy_batch05_v0.7.0` | v2-curriculum-staging | tracked | 5 | 12 TRAIN + 4 DEV + 24 guided questions; staging only |
 | `academy_batch06_grounded_reading_v0.8.0` | v2-curriculum-staging | tracked | 4 | 9 TRAIN + 3 DEV stories + 27 guided questions; staging only |
@@ -111,6 +119,12 @@ absent from git; `modified` = contains uncommitted changes to tracked files.
 |---|---|---|---|---|
 | `datasets/academy/k0` | academy-k0-public-dev | tracked | 3 | 255 teaching / 120 validation / 120 diagnostic |
 | `datasets/academy/remediation` | archived-v1 | tracked | 18 | F-series position remediation; manifest.json pinned |
+
+### Reasoning Primitives block (1 unit)
+
+| Unit | Status | Git | Files | Notes |
+|---|---|---|---|---|
+| `data/curricula/mentra_reasoning_primitives_v01` | reasoning-block-staged | tracked | 9 | 28,800 verified records, six skills; arrangement RP-1..RP-7 in `docs/product/REASONING_PRIMITIVES.md`; not yet trained |
 
 ### Echo / teacher-repeat and numbers experiments (14 units)
 
@@ -128,12 +142,11 @@ absent from git; `modified` = contains uncommitted changes to tracked files.
 
 | Unit | Status | Content |
 |---|---|---|
-| `data/curricula/mentra_reasoning_primitives_v01/` | junk-candidate | Only git-ignored `__pycache__/verify.cpython-314.pyc`; no dataset on disk |
 | `mentra/__pycache__/` (root) | junk-candidate | Only git-ignored bytecode; no source on disk |
 
-## Sealed examination files (24) — never training input
+## Sealed examination files (26) — never training input
 
-- `data/curricula/english/academy_native_v0{7,8,9,10,11}_*/…*-examination.jsonl` (8)
+- `data/curricula/english/academy_native_v0{7,8,9,10,11,12,13}_*/…*-examination.jsonl` (9; v12/v13 untracked)
 - `datasets/echo/letter_v0.{1,2,3,4}.0/probes.jsonl` (4)
 - `datasets/echo/teacher_repeat_v0.{5,6,7,8,9}.0/examination.jsonl` (5)
 - `datasets/echo/teacher_repeat_v1.{0,1,2}.0/examination.jsonl` (3)
@@ -141,8 +154,10 @@ absent from git; `modified` = contains uncommitted changes to tracked files.
 - `datasets/numbers/echo_v0.1.0/probes/{transfer,retention,base_generation}.jsonl` and `diagnostic_one_digit/probes.jsonl` (4)
 
 The exact per-unit file roles are enumerated in `dataset-catalog.json` under
-`files[].role` (`corpus`, `train`, `validation`, `sealed-exam`, `readme/notes`,
-`metadata`, `junk`).
+`files[].role` (`corpus`, `train`, `validation`, `exam`, `guided-questions`,
+`sealed-exam`, `readme/notes`, `metadata`, `junk`). Note: `exam` marks the
+level-4 length-generalisation sets (`…/test_length/reasoning_drills.jsonl`) —
+promotion evidence, never training input — distinct from `sealed-exam`.
 
 ## In-flight data (untracked/modified), as of 2026-11-17
 
@@ -152,14 +167,24 @@ The exact per-unit file roles are enumerated in `dataset-catalog.json` under
   `probes/retention.jsonl`, `probes/transfer.jsonl` modified; `diagnostic_one_digit/`
   and `probes/base_generation.jsonl` untracked. This is active V2 experiment
   work; the catalog does not modify or freeze it.
+- `data/curricula/english/academy_native_v12_copy_drill/` and
+  `academy_native_v13_selection_drill/` — untracked randomized drill candidates
+  (13,465 / 20,065 TRAIN documents; preregistered, answer-masked; no mastery
+  claim). Their sealed transfer catalogs (32 items each) are read-only.
+- `data/curricula/mentra_reasoning_primitives_v01/` — owner-approved, hash-verified
+  and staged 2026-11-17 (commit `6028988`, fast-forwarded to `main`); tracked,
+  not in-flight.
 - `data/curricula/english/academy_native_v07_…` through `v11_…` and the
-  builder scripts were committed as `216875c` (already reachable from
-  `origin/main`); earlier snapshots of this catalog predating that commit would
-  have listed them as untracked.
+  builder scripts were committed as `216875c` (reachable from `origin/main`);
+  earlier snapshots of this catalog predating that commit would have listed
+  them as untracked.
 
 ## What this catalog does not do
 
-- No files were moved, deleted, merged, deduplicated or rewritten.
+- No dataset files were moved, deleted, merged, deduplicated or rewritten to
+  produce this catalog (the 2026-11-17 staging of the Reasoning Primitives
+  block was a separate, owner-approved operation: commit `6028988`; it removed
+  one stale git-ignored `.pyc` and added 9 new files).
 - No dataset content was read into any training path.
 - No CI, remote compute, training or examination was run.
 - Merging `data/` and `datasets/` into one canonical root (or retiring stale
@@ -169,6 +194,7 @@ The exact per-unit file roles are enumerated in `dataset-catalog.json` under
 ## References
 
 - [dataset-catalog.json](dataset-catalog.json) — machine-readable detail
+- [REASONING_PRIMITIVES.md](../product/REASONING_PRIMITIVES.md) — Reasoning Primitives block arrangement and gates
 - [SECURITY.md](SECURITY.md), [CHECKPOINTS.md](CHECKPOINTS.md), [V2_LANGUAGE.md](V2_LANGUAGE.md)
 - Academy corpus policy: `data/curricula/english/academy_native_v05/README.md`
 - [AGENTS.md](../../AGENTS.md) — V2 active track, V1 archive boundary

@@ -418,12 +418,26 @@ def execute(out: Path, plan: Plan, *, source: Path | None, resume: bool = False,
             history.append({"stage": stage, "updates": report["training"]["costs"]["updates"]})
             break
         transfer = report["assessments"]["transfer"]
+        predictions = {
+            family: Counter(
+                item["response"]["continuation"]
+                for item in transfer["raw"] if item["family"] == family
+            ).most_common(5)
+            for family in sorted(transfer["by_family"])
+        }
+        unterminated = sum(
+            not item["response"]["terminated"] for item in transfer["raw"]
+        )
         row = {"stage": stage, "decision": report["decision"]["status"],
                "reasons": report["decision"]["reasons"],
                "transfer_accuracy": transfer["accuracy"],
-               "family_accuracy": transfer["by_family"]}
+               "family_accuracy": transfer["by_family"],
+               "predictions_by_family": predictions,
+               "unterminated_responses": unterminated}
         history.append(row)
         print(f"  Transfer {transfer['accuracy']:.1%}; decision {row['decision']}", flush=True)
+        print(f"  Predictions by family: {predictions}; "
+              f"unterminated responses: {unterminated}", flush=True)
         if row["decision"] != "accepted_engineering":
             status = "stopped_on_unmet_prerequisite"
             print("STOP: previous accepted checkpoint preserved.", flush=True)

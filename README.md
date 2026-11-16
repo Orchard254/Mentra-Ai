@@ -261,46 +261,50 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ### Progressive quantity scaffold (V2 engineering only)
 
-The first progressive counting run (`runs/quantities-001`) scored 27/30
-TRAIN and 11/16 TRANSFER on 1–3 bars. Wrong answers included two blank
-continuations and several wrong counts of one or two bars. In that original
-lesson, eight question phrasings and five different bracket types were taught
-at once. Its loss reduction was not evidence of format-independent counting.
+The first progressive quantity run (`runs/quantities-001`) scored 27/30 TRAIN
+and 11/16 TRANSFER on quantities 1–3. Its incorrect answers included empty
+continuations and 1-versus-2 or 2-versus-3 mistakes. It also introduced eight
+question phrasings and five bracket types in the first lesson.
 
-A revised first lesson fixes the question wording and bracket type, while
-varying only harmless space padding around the marked bars. Thirty TRAIN
-questions form ten complete 1/2/3 counting contrasts on different layouts;
-validation, transfer and examination introduce new padding combinations
-without new wording or symbols. Each quantity remains independently gated.
-The subsequent stages retain broader wording and wrappers, so those harder
-forms are assessed *after* the simpler counting relationship.
+A follow-up *spacing-only* simplification failed data preparation, because
+the leakage checker correctly normalizes whitespace: different amounts of
+padding are not genuinely different examples. **No neural training started**
+for that version. Do not relax the cross-partition duplicate check.
 
-The opt-in `--progressive-quantities` mode uses this sequence:
+The corrected first lesson now uses one fixed question and bracket style and
+a 6–9-position board. Each position contains a bar `|` (one item) or a dot
+`.` (an empty position). Mentra must count **only the bars**, even as their
+positions and the total number of empty positions change. TRAIN contains
+ten layouts per quantity (1, 2, 3), balanced across counts. Assessment splits
+contain different layouts of the same symbol vocabulary. These are genuinely
+distinct examples after whitespace normalization, although counting with
+empty slots introduces one explicitly stated visual discrimination task.
 
-1. Count 1–3 plain bars with one shared instruction format.
-2. Count 1–6 bars across varying formats.
-3. Count 1–9 bars across varying formats.
-4. Count 1–9 bars while ignoring unrelated punctuation.
+The opt-in `--progressive-quantities` program then teaches:
+
+1. Count 1–3 marked bars using one fixed instruction and board representation.
+2. Count 1–6 plain bars across varied presentations.
+3. Count 1–9 plain bars across varied presentations.
+4. Count 1–9 bars among punctuation distractors.
 5. Compare numbers, find successors, calculate differences, ratios,
-   choose strategies and apply them to new sequences.
+   choose strategies, and apply them to unfamiliar sequences.
 
-Graduation thresholds and retention gates are unchanged. Successful
-stages retain the same student's weights and rehearse earlier TRAIN examples.
-All results remain engineering-only; no claim of independent Academy mastery.
+Graduation and retention gates remain unchanged. Accepted stages continue the
+same native student and rehearse earlier TRAIN examples. A pass is still
+engineering-only evidence, not an independent Academy qualification.
 
-Prepare a **new run directory**; do not resume a previously rejected
-experiment against changed teaching materials:
+Use **fresh run directories** after a successful test-and-prepare sequence:
 
 ```powershell
 python -m pytest -q tests/unit/test_staged_strategy_student.py
-python scripts/start_staged_strategy_student.py --progressive-quantities --prepare-only --out runs/quantities-preview-002 --train-cases 30
-python scripts/start_staged_strategy_student.py --progressive-quantities --out runs/quantities-002 --steps-per-stage 300 --train-cases 30 --device cpu
+python scripts/start_staged_strategy_student.py --progressive-quantities --prepare-only --out runs/quantities-preview-003 --train-cases 30
+python scripts/start_staged_strategy_student.py --progressive-quantities --out runs/quantities-003 --steps-per-stage 300 --train-cases 30 --device cpu
 ```
 
-Only run a subsequent command after the preceding one succeeds. To recover
-an interrupted new run, use `--resume --out runs/quantities-002` without
-the stage-selection flag. The original `runs/quantities-001` checkpoint
-and frozen exam evidence remain unchanged.
+Run the next command only if the previous succeeds; for interrupted recovery,
+omit the stage-selection flag and use `--resume --out runs/quantities-003`.
+Keep `runs/quantities-001` and failed `runs/quantities-preview-002`
+untouched as historical evidence.
 
 ### Relationship-first training (V2 engineering only)
 

@@ -30,6 +30,7 @@ from ..teachers.contracts import (
     StudentResponse,
     TeachingAction,
     TeachingDecision,
+    TeacherContext,
     VerifiedTeachingTarget,
     VerifierKind,
 )
@@ -125,6 +126,8 @@ class AuthoredPracticeProvider:
                 raise ValueError("each lesson concept needs authored TRAIN question/answer pairs")
             self.items[concept_id] = rows
             self.materials[concept_id] = [corpus.materials(identity) for identity in identities]
+            if not any(row["explanation"] for row in self.materials[concept_id]):
+                raise ValueError("each lesson concept requires an authored explanation section")
 
     def provide(self, decision: TeachingDecision) -> InstructionalMaterial:
         if decision.action in {TeachingAction.ASSESS_TRANSFER, TeachingAction.ASSESS_RETENTION}:
@@ -235,7 +238,7 @@ class CurriculumAnswerKeyEvaluator:
 class CurriculumProgressionVerifier:
     """Require the curriculum's complete mastery status and prerequisite evidence."""
 
-    def independently_qualifies(self, context) -> bool:
+    def independently_qualifies(self, context: TeacherContext) -> bool:
         objective = context.curriculum.objective_for(context.curriculum.active_concept_id)
         if context.learner.status(objective.concept_id) < objective.mastery_status:
             return False

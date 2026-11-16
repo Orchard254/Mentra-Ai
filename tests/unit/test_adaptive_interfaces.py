@@ -1,12 +1,13 @@
 import hashlib
 
 from mentra.data.academy import AcademyCorpus
-from mentra.interfaces import adaptive
 from mentra.interfaces.adaptive import (
     AuthoredPracticeProvider,
+    NativeV2Student,
     CurriculumAnswerKeyEvaluator,
     build_verified_target_catalog,
 )
+from mentra.orchestration.runner import InstructionalMaterial
 from mentra.teachers.contracts import (
     AssistanceLevel,
     IllustrationMode,
@@ -101,3 +102,31 @@ def test_authored_train_answer_key_cannot_certify_transfer_or_retention():
         evaluator.evaluate(decision, provider.provide(
             make_decision(TeachingAction.INTRODUCE_CONCEPT)
         ), "two", LearnerProfile())
+
+
+
+def test_native_student_uses_the_checkpoint_supplied_by_the_runner(monkeypatch):
+    calls = []
+
+    class Resolver:
+        def resolve(self, checkpoint_sha256):
+            calls.append(("resolve", checkpoint_sha256))
+            return "verified-candidate.pt"
+
+    def fake_generate(checkpoint, prompt, **kwargs):
+        calls.append(("generate", checkpoint, prompt, kwargs))
+        return {"continuation": "two"}
+
+    monkeypatch.setattr("mentra.interfaces.adaptive.generate", fake_generate)
+    student = NativeV2Student(Resolver(), max_new_tokens=12, seed=7)
+    answer = student.attempt(
+        "student-1", "a" * 64,
+        InstructionalMaterial("counting", "Question: What comes after one?", "Count forward."),
+    )
+    assert answer == "two"
+    assert calls[0] == ("resolve", "a" * 64)
+    assert calls[1][0:3] == (
+        "generate", "verified-candidate.pt",
+        "Count forward.\\n\\nQuestion: What comes after one?",
+    )
+    assert calls[1][3] == {"max_new_tokens": 12, "seed": 7, "greedy": True}

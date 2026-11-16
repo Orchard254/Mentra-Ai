@@ -16,6 +16,8 @@ on:
       - scripts/demo_strategy_learning.py
       - scripts/start_fresh_strategy_student.py
       - tests/unit/test_fresh_strategy_student.py
+      - scripts/start_staged_strategy_student.py
+      - tests/unit/test_staged_strategy_student.py
       - tests/architecture/test_academy_policy.py
       - tests/unit/test_strategy_learning.py
   workflow_dispatch:
@@ -50,6 +52,13 @@ jobs:
       - name: Verify fresh training origin and observable result
         run: |
           python -c "import json,pathlib; p=pathlib.Path('runs/fresh-smoke'); a=json.loads((p/'launch.json').read_text()); s=json.loads((p/'fresh-summary.json').read_text()); assert a['initial_sha256']==s['initial_checkpoint_sha256']; assert s['optimizer_updates']==3; assert s['parent_checkpoint']==a['initial']; assert s['decision'] in ('rejected','accepted_engineering'); print('Native Step 0 to 3 checkpoint lineage verified')"
+      - name: Verify staged curriculum and all five lesson data contracts
+        run: python scripts/start_staged_strategy_student.py --prepare-only --out runs/staged-preview --steps-per-stage 2 --train-cases 2 --width 32 --layers 1 --batch-size 2
+      - name: Native staged student stops on missing prerequisite mastery
+        run: python scripts/start_staged_strategy_student.py --out runs/staged-smoke --steps-per-stage 2 --train-cases 2 --width 32 --layers 1 --batch-size 2 --max-seconds 240 --device cpu
+      - name: Verify failed first stage never trains later lessons
+        run: |
+          python -c "import json,pathlib; p=pathlib.Path('runs/staged-smoke'); s=json.loads((p/'stage-summary.json').read_text()); assert s['status']=='stopped_on_unmet_prerequisite'; assert len(s['stages'])==1; assert s['stages'][0]['decision']=='rejected'; assert not (p/'runs'/'difference').exists(); print('Stage gating, rejection, and Step 0 preservation verified')"
       - name: Inspect teaching and discovery contract
         run: python scripts/demo_strategy_learning.py
       - name: Native candidate training, strict solution and strategy gates
@@ -62,5 +71,6 @@ jobs:
           path: |
             runs/strategy-ci/
             runs/fresh-smoke/
+            runs/staged-smoke/
           retention-days: 14
           if-no-files-found: ignore

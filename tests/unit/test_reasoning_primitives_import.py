@@ -60,6 +60,11 @@ def test_native_lesson_conversion_preserves_prompts_answers_and_boundaries(tmp_p
         assert lesson.manifest["engineering_only"] is True
         assert lesson.manifest["replay"]["fraction"] == .4
         assert lesson.manifest["graduation"]["max_retention_drop"] == .10
+        required_families = (
+            {"identity-SAME", "identity-DIFFERENT"} if stage == "same_different"
+            else {"level-1", "level-2", "level-3"}
+        )
+        assert set(lesson.manifest["graduation"]["per_family"]) == required_families
         assert lesson.manifest["prerequisites"] == (
             [f"primitive-{previous}"] if previous else []
         )
@@ -72,6 +77,9 @@ def test_native_lesson_conversion_preserves_prompts_answers_and_boundaries(tmp_p
             assert row.difficulty == original["level"]
             assert row.partition != "test_length"
             assert row.evaluator == ("numeric" if stage == "quantity" else "exact")
+        if stage == "quantity":
+            for partition in ("transfer", "examination"):
+                assert Counter(e.family for e in lesson.split(partition))["level-1"] == 1
         if stage == "same_different":
             for partition in ("train", "diagnostic", "validation", "transfer", "examination"):
                 rows = lesson.split(partition)

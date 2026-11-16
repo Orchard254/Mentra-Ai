@@ -8,7 +8,7 @@
 
 The Curriculum–Teacher–Student Contract (ADR 0010 and `docs/product/TEACHER_CONTRACT.md`) defines the authority boundary: the curriculum owns objectives and mastery criteria, the teacher adapts instruction, the student develops capability, and independent evidence determines progress.
 
-The teacher decision engine is implemented, but it is not connected to a live lesson loop. The orchestration domain is reserved. The existing V2 Academy stage trainer is bounded and validates continuation from an accepted checkpoint registry. It is not a general within-lesson micro-update API and must not be bypassed by treating an unaccepted candidate as an accepted parent.
+The teacher decision engine and bounded lesson coordinator are implemented. The V2 language trainer supports teacher-selected TRAIN source subsets and exact candidate recovery. The new adapter must preserve that V2 path and must not substitute the legacy byte-model Academy stage trainer.
 
 ## Decision
 
@@ -27,7 +27,7 @@ The teacher decision engine is implemented, but it is not connected to a live le
 - No training run, accepted-checkpoint mutation or promotion.
 - No external LLM teacher, network service, paid API or generated lesson content.
 - No bypass of the accepted checkpoint registry or Academy evaluation/examination split.
-- No claim that the current Academy trainer already supports within-lesson micro-updates.
+- No use of the legacy byte-model Academy stage trainer for the native V2 student.
 - No persistence service, background worker, CLI command or public API.
 
 ## Consequences

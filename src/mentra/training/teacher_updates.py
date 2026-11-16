@@ -149,7 +149,7 @@ class NativeTeacherMicroTrainer:
             raise ValueError("micro-update request does not match the active candidate lineage")
         if self._step >= self.options.total_steps:
             raise ValueError("teacher micro-update exceeds the preregistered lesson step budget")
-        if not targets or any(not isinstance(item, VerifiedTeachingTarget) for item in targets):
+        if not targets or any(not _valid_target(item) for item in targets):
             raise ValueError("micro-update requires typed, independently verified targets")
         target_ids = tuple(item.target_id for item in targets)
         if len(set(target_ids)) != len(target_ids) or self._used_target_ids.intersection(target_ids):

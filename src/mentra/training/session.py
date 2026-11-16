@@ -13,24 +13,32 @@ from ..infrastructure.runtime import Runtime
 from ..modeling.language import LanguageModel
 
 
-def first_label_weighted_loss(logits: torch.Tensor, targets: torch.Tensor, weight: float
-                              ) -> tuple[torch.Tensor, float]:
-    """Full-answer CE, with the first non-PAD answer token emphasized per row.
+def first_label_weighted_loss(logits: torch.Tensor, targets: torch.Tensor,
+                              weight: float | torch.Tensor) -> tuple[torch.Tensor, float]:
+    """Full-answer CE with a scalar or per-row first-answer-token weight.
 
-    Crucially, suffix/EOS targets remain supervised. Normalization uses the
-    *weighted* label count; it cannot be diluted by longer spelled labels.
-    PAD and prompt tokens always have zero contribution. This helper never
-    sees evaluation records (the lesson trainer supplies TRAIN/replay only).
+    Suffix/EOS targets remain supervised. A row-weight vector lets the current
+    lesson emphasize its decision while keeping prior-skill replay at weight 1.
+    PAD and prompt tokens always have zero contribution.
     """
-    if not isinstance(weight, (int, float)) or isinstance(weight, bool) or not math.isfinite(weight) or not 1 < weight <= 32:
-        raise ValueError("first-label weight must be finite in (1, 32]")
     if logits.shape[:-1] != targets.shape or targets.dtype != torch.long:
         raise ValueError("logits/targets shape mismatch")
+    if isinstance(weight, torch.Tensor):
+        if weight.dtype == torch.bool or weight.ndim != 1 or weight.shape[0] != targets.shape[0]:
+            raise ValueError("first-label row weights must match the batch")
+        row_weights = weight.detach().to(device=targets.device, dtype=torch.float32)
+        if not bool(torch.isfinite(row_weights).all()) or bool(((row_weights < 1) | (row_weights > 32)).any()):
+            raise ValueError("first-label weights must be finite in [1, 32]")
+        first_weights = row_weights.unsqueeze(-1)
+    else:
+        if not isinstance(weight, (int, float)) or isinstance(weight, bool) or not math.isfinite(weight) or not 1 < weight <= 32:
+            raise ValueError("first-label weight must be finite in (1, 32]")
+        first_weights = float(weight)
     active = targets != 0
     if not bool(active.any()):
         raise ValueError("weighted loss requires supervised labels")
     first = active & (active.long().cumsum(dim=-1) == 1)
-    token_weights = active.float() + (weight - 1) * first.float()
+    token_weights = active.float() + (first_weights - 1) * first.float()
     nll = F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]),
                           targets.reshape(-1), ignore_index=0, reduction="none").reshape_as(targets)
     effective = float(token_weights.sum().item())
@@ -83,34 +91,55 @@ class Session:
         self.optimizer = self.new_optimizer(rate)
         self.optimizer_steps = 0
 
-    def update(self, batches, *, first_label_weight: float = 1.0):
-        """One update; optionally emphasize first answer tokens, keeping full answers.
+    def update(self, batches, *, first_label_weight: float = 1.0,
+               first_label_weights: list[torch.Tensor] | None = None):
+        """One update with optional scalar or per-row first-answer emphasis.
 
-        The default path remains *exactly* the original native update. Weighted
-        training uses an effective weighted label count across microbatches.
-        First-token emphasis also applies to TRAIN-only replay rows, so prior
-        skills keep comparable decision-level gradient emphasis.
+        Per-row weights are used by the Same/Different lesson: new target-skill
+        rows receive its declared emphasis, while prior-skill replay stays at
+        weight 1. The default and scalar-weight paths remain backward compatible.
         """
         if not isinstance(first_label_weight, (int, float)) or isinstance(first_label_weight, bool) or not math.isfinite(first_label_weight) or not 1 <= first_label_weight <= 32:
             raise ValueError("first-label weight must be finite in [1, 32]")
+        if first_label_weights is not None:
+            if first_label_weight != 1.0 or len(first_label_weights) != len(batches):
+                raise ValueError("provide either one scalar first-label weight or one row-weight vector per batch")
+            for (_, y), row_weights in zip(batches, first_label_weights):
+                if (not isinstance(row_weights, torch.Tensor) or row_weights.dtype == torch.bool or
+                        row_weights.ndim != 1 or row_weights.shape[0] != y.shape[0] or
+                        not bool(torch.isfinite(row_weights).all()) or
+                        bool(((row_weights < 1) | (row_weights > 32)).any())):
+                    raise ValueError("first-label row weights must match batches and be finite in [1, 32]")
         total = sum(int((y != 0).sum()) for _, y in batches)
         if total < 1: raise ValueError('update requires labels')
-        weighted = first_label_weight != 1
-        effective_total = (sum(int((y != 0).sum()) +
-                               (first_label_weight - 1) * int((y != 0).any(dim=1).sum())
-                               for _, y in batches) if weighted else total)
+        effective_total = float(total)
+        if first_label_weights is None:
+            effective_total += sum(
+                (first_label_weight - 1) * int((y != 0).any(dim=1).sum())
+                for _, y in batches
+            )
+            row_weight_values = [float(first_label_weight)] * sum(y.shape[0] for _, y in batches)
+        else:
+            effective_total += sum(
+                float(((weights.float() - 1) * (y != 0).any(dim=1).float()).sum().item())
+                for (_, y), weights in zip(batches, first_label_weights)
+            )
+            row_weight_values = [float(value) for weights in first_label_weights for value in weights.tolist()]
+        weighted = effective_total > total
         model, optimizer, scaler = self.model, self.optimizer, self.runtime.scaler
         model.train()
         for attempt in range(10):
             optimizer.zero_grad(set_to_none=True); measured = 0.
-            for x, y in batches:
+            for index, (x, y) in enumerate(batches):
                 count = int((y != 0).sum())
                 if not count: continue
                 x, y = x.to(self.runtime.device), y.to(self.runtime.device)
                 with self.runtime.autocast():
                     if weighted:
                         logits, _ = model(x)
-                        loss, contribution = first_label_weighted_loss(logits, y, first_label_weight)
+                        weight = (first_label_weights[index].to(self.runtime.device)
+                                  if first_label_weights is not None else first_label_weight)
+                        loss, contribution = first_label_weighted_loss(logits, y, weight)
                     else:
                         _, loss = model(x, y)
                         contribution = count
@@ -126,7 +155,9 @@ class Session:
         else: raise RuntimeError('FP16 overflow did not recover; use bf16/fp32')
         self.optimizer_steps += 1; self.global_step += 1; self.tokens += total
         return {'loss': measured, 'grad_norm': float(norm), 'labels': total,
-                'first_label_weight': first_label_weight,
+                'first_label_weight': max(row_weight_values, default=1.0),
+                'first_label_weighted_rows': sum(value > 1 for value in row_weight_values),
+                'first_label_unweighted_rows': sum(value == 1 for value in row_weight_values),
                 'weighted_labels': effective_total, 'overflow_retries': attempt,
                 'input_tokens': sum(int((x != 0).sum()) for x, _ in batches),
                 'model_device':str(next(model.parameters()).device),'input_device':str(x.device),

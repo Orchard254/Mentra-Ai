@@ -259,6 +259,46 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Split-stratified counting (V2 engineering only)
+
+The first `quantity-consolidation-001` run failed at 40% transfer, despite
+training loss decreasing from 3.265 to 0.007. A generator audit found a
+significant, inadvertent positional confound: all TRAIN bars began at
+positions 0–1, TRANSFER began at 5–7, and EXAMINATION at 8–9. The test
+therefore mixed counting with extrapolation to unseen bar positions. Neither
+a low loss nor a low transfer score alone diagnoses a rehearsal effect.
+
+The opt-in `--stratify-quantities-from` program uses the accepted 1–4
+checkpoint from `runs/quantity-extension-002`, not either rejected
+quantity-five candidate, with **new** `quantity-five-stratified` and
+`quantity-six-stratified` skill contracts. TRAIN and held-out examples
+interleave bar starting positions and board widths instead of isolating each
+split in a non-overlapping position range. The generator excludes all
+previously examined quantity-five questions from the two failed programs.
+Counts remain balanced at six scored examples per class for 1–5 and five
+per class for 1–6. Tests validate distinct prompts, plausible overlapping
+position ranges and the same board symbol vocabulary. Rehearsal remains
+at the 40% answer-token target for comparability with consolidation.
+
+The 75% mastery and per-family thresholds, 75% retention minimum, maximum
+10-percentage-point decline and previous accepted lesson replay stay in
+force. These examples are **public engineering probes**, not an untouched
+independent exam; a pass will require later external confirmation.
+
+From `experiment/attempt-first-learning`, use fresh output paths:
+
+```powershell
+python -m pytest -q tests/unit/test_staged_strategy_student.py
+python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --prepare-only --out runs/quantity-stratified-preview-001 --train-cases 30
+python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --out runs/quantity-stratified-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+Only run the subsequent command if the prior one passes. The existing
+`quantity-consolidation-001` and `quantity-extension-002` artifacts remain
+unchanged; never reattempt their consumed exams or replace their accepted
+checkpoint. Resume an interrupted new run using
+`--resume --out runs/quantity-stratified-001` with default options.
+
 ### Consolidate quantity five without losing accepted counting (V2 engineering only)
 
 The first `quantity-extension-002` attempt accepted **quantity-four** at

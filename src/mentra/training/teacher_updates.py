@@ -3,12 +3,12 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 from pathlib import Path
+from typing import Protocol
 
 from ..artifacts.checkpoints import file_sha256
 from ..artifacts.language import load
 from ..curriculum.planner import accepted, ledger_lock
 from ..data.documents import STAGES, validate_documents
-from ..teachers.contracts import VerifiedTeachingTarget
 from ..tokenization.bpe import ByteBPE
 from .language import LanguageOptions, train
 
@@ -22,6 +22,22 @@ class NativeMicroUpdateEvidence:
     parent_weights_sha256: str
     child_weights_sha256: str
     optimizer_steps: int
+
+
+class VerifiedTargetPort(Protocol):
+    target_id: str
+    concept_id: str
+    source_ref: str
+    verifier: object
+
+
+def _valid_target(item: object) -> bool:
+    verifier = getattr(getattr(item, "verifier", None), "value", None)
+    return (
+        all(isinstance(getattr(item, field, None), str) and getattr(item, field).strip()
+            for field in ("target_id", "concept_id", "source_ref"))
+        and verifier in {"curriculum_answer_key", "deterministic_verifier", "independent_review"}
+    )
 
 
 class NativeTeacherMicroTrainer:
@@ -39,7 +55,7 @@ class NativeTeacherMicroTrainer:
         output: str | Path,
         options: LanguageOptions,
         ledger: str | Path,
-        verified_target_catalog: tuple[VerifiedTeachingTarget, ...],
+        verified_target_catalog: tuple[VerifiedTargetPort, ...],
     ) -> None:
         self.records = validate_documents(records)
         self.tokenizer = tokenizer
@@ -77,8 +93,8 @@ class NativeTeacherMicroTrainer:
         if options.training_ids and len(options.training_ids) != len(set(options.training_ids)):
             raise ValueError("current lesson TRAIN source IDs must be unique")
         self.options = replace(options, training_ids=tuple(sorted(current_ids)))
-        if any(not isinstance(item, VerifiedTeachingTarget) for item in verified_target_catalog):
-            raise ValueError("verified target catalog must contain typed verifier records")
+        if any(not _valid_target(item) for item in verified_target_catalog):
+            raise ValueError("verified target catalog must contain valid verifier records")
         catalog_ids = [item.target_id for item in verified_target_catalog]
         if len(set(catalog_ids)) != len(catalog_ids):
             raise ValueError("verified target catalog contains duplicate IDs")
@@ -122,7 +138,7 @@ class NativeTeacherMicroTrainer:
         student_id: str,
         parent_checkpoint_sha256: str,
         parent_weights_sha256: str,
-        targets: tuple[VerifiedTeachingTarget, ...],
+        targets: tuple[VerifiedTargetPort, ...],
     ) -> NativeMicroUpdateEvidence:
         if not student_id.strip():
             raise ValueError("stable student identity is required")

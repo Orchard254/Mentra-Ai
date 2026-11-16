@@ -115,7 +115,7 @@ class AuthoredPracticeProvider:
                  stage_by_concept: dict[str, str]) -> None:
         self.corpus = corpus
         self.items: dict[str, list[dict]] = {}
-        self.materials: dict[str, list[str]] = {}
+        self.materials: dict[str, list[dict]] = {}
         self._used: set[str] = set()
         for concept_id, identities in identities_by_concept.items():
             stage = stage_by_concept[concept_id]
@@ -146,7 +146,7 @@ class AuthoredPracticeProvider:
         elif decision.strategy.value in {"worked_example", "alternative_explanation", "scaffolded_practice"}:
             content = "Lesson explanation: " + " ".join(explanations)
             if decision.strategy.value in {"worked_example", "alternative_explanation"} and examples:
-                content += "\nExample: " + examples[0]
+                content += "\nExample: " + examples[len(self._used) % len(examples)]
         return InstructionalMaterial(decision.target_concept_id, item["prompt"], content)
 
 
@@ -167,8 +167,10 @@ class CurriculumAnswerKeyEvaluator:
                         raise ValueError("duplicate authored practice prompt")
                     self.answers[(concept_id, item["prompt"])] = item
         self.target_by_practice = {item.target_id: item for item in verified_target_catalog}
-        if len(self.target_by_practice) != len(verified_target_catalog):
-            raise ValueError("verified answer-key catalog contains duplicate target IDs")
+        expected_target_ids = {item["id"] for item in self.answers.values()}
+        if (len(self.target_by_practice) != len(verified_target_catalog) or
+            set(self.target_by_practice) != expected_target_ids):
+            raise ValueError("verified target catalog must exactly match the authored answer-key lesson scope")
         self._attempts: dict[str, int] = {}
 
     def evaluate(self, decision: TeachingDecision, material: InstructionalMaterial,

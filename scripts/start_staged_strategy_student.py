@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import json
 from collections import Counter
+from dataclasses import asdict
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,6 +24,7 @@ from mentra.artifacts.language import atomic_json, load
 from mentra.curriculum.coaching import guidance
 from mentra.curriculum.progression import accepted_lessons, read_ledger, write_ledger
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
+from mentra.modeling.language import LanguageConfig
 from mentra.orchestration.runner import run_lesson
 from mentra.tokenization.bpe import ByteBPE
 from mentra.training.exercises import supervised
@@ -424,7 +426,7 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     if source_ledger:
         parent = source_ledger["safe_checkpoint"]
         snapshot = load(parent["path"], expected_sha256=parent["sha256"])
-        if snapshot["config"] != model_config(plan):
+        if snapshot["config"] != asdict(LanguageConfig(**model_config(plan))):
             raise ValueError("continuation model architecture differs from accepted checkpoint")
     out.mkdir(parents=True, exist_ok=False)
     previous = "quantity-small" if source else None

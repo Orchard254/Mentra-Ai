@@ -5,7 +5,7 @@ from mentra.artifacts.language import restore_model, save, load, weights_digest
 from mentra.data.lessons import Exercise
 from mentra.inference.student import Student, problem_prompt
 from mentra.tokenization.bpe import ByteBPE
-from mentra.training.exercises import supervised, guided_supervision_for
+from mentra.training.exercises import supervised, guided_supervision_for, first_token_weight_for_example
 from test_lesson_data import record
 from test_student import small_options
 
@@ -45,6 +45,14 @@ def test_continuation_keeps_weights_and_rejects_tokenizer():
     assert weights_digest(student.model) == weights_digest(child.model)
     with pytest.raises(ValueError, match="tokenizer"):
         Student(small_options(), ByteBPE((), (("other", "1" * 64),)), origin=state)
+
+
+def test_decision_weight_is_only_applied_to_current_skill_not_replay():
+    cfg = {"decision_token_weight": 16.0}
+    assert first_token_weight_for_example(cfg, replay=False) == 16.0
+    assert first_token_weight_for_example(cfg, replay=True) == 1.0
+    assert first_token_weight_for_example({}, replay=False) == 1.0
+    assert first_token_weight_for_example({}, replay=True) == 1.0
 
 
 def test_attempt_first_and_teach_first_have_distinct_predeclared_exposures():

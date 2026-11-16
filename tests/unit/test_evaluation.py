@@ -474,7 +474,7 @@ def test_transfer_gate_checks_every_category_and_minimum_coverage():
     assert result["categories"]["successor"]["passed"] is True
     assert result["categories"]["predecessor"]["passed"] is False
     thin = score_transfer_report(
-        {"probe_type": "transfer", "items": [{"id": "a", "category": "one", "correct": True}]},
+        {"probe_type": "transfer", "probe_sha256": "a" * 64, "items": [{"id": "a", "category": "one", "correct": True}]},
         minimum_accuracy=1.0, minimum_items_per_category=2,
     )
     assert thin["passed"] is False
@@ -509,7 +509,7 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
 
     unlearned = compare_retention_reports(
         {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "category": "copy", "correct": False}]},
-        {"probe_type": "retention", "items": [{"id": "x", "category": "copy", "correct": False}]},
+        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "category": "copy", "correct": False}]},
         minimum_accuracy=0.95, minimum_items_per_category=1,
     )
     assert unlearned["status"] == "not_previously_mastered"

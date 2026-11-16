@@ -288,16 +288,23 @@ the source checkpoint and lesson data, requires compatible model architecture,
 rejects output paths nested within the source, and copies history into a
 **new** ledger. Neither the earlier run nor the accepted checkpoint is overwritten.
 
+The first continuation attempt stopped safely before dataset generation:
+the preflight compared a complete checkpoint configuration (including
+`dropout`, `norm_eps`, and `rope_base`) to a shorter model specification.
+The corrected comparison expands the specification through the same native
+`LanguageConfig` validator, then compares all fields strictly. This preserves
+architecture integrity rather than bypassing the check.
+
 Use separate output directories from `experiment/attempt-first-learning`:
 
 ```powershell
 python -m pytest -q tests/unit/test_staged_strategy_student.py
-python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --prepare-only --out runs/quantity-extension-preview-001 --train-cases 30
-python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --out runs/quantity-extension-001 --steps-per-stage 300 --train-cases 30 --device cpu
+python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --prepare-only --out runs/quantity-extension-preview-002 --train-cases 30
+python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --out runs/quantity-extension-002 --steps-per-stage 300 --train-cases 30 --device cpu
 ```
 
 Only continue when the preceding command succeeds. To resume an interrupted
-continuation use `--resume --out runs/quantity-extension-001` without
+continuation use `--resume --out runs/quantity-extension-002` without
 the `--continue-quantities-from` option. Never retry a rejected run against
 its consumed examination; use a new, separately versioned lesson plan.
 All assessments remain public engineering fixtures, not Academy certifications.

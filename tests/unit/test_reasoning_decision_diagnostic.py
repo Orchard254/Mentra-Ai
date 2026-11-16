@@ -62,3 +62,35 @@ def test_label_grouping_preserves_per_family_first_token_metrics():
     assert report["DIFFERENT"]["first_token_accuracy"] == 0.
     assert report["SAME"]["first_token_accuracy"] == 1.
     assert report["DIFFERENT"]["teacher_forced_suffix_accuracy"] == 1.
+
+
+def test_diagnostic_main_resolves_default_runs(monkeypatch, capsys, tmp_path):
+    """Argparse type=Path does not convert string defaults; both must be Paths."""
+    import sys
+    from pathlib import Path
+    from scripts import diagnose_reasoning_decision as diagnostic
+
+    called = []
+
+    def fake_inspect(root):
+        assert isinstance(root, Path)
+        assert root.is_absolute()
+        called.append(root)
+        return {
+            "run": root.name,
+            "candidate_sha256": "a" * 64,
+            "token_ids": {"SAME": [87, 69, 81, 73], "DIFFERENT": [72]},
+            "parts": {},
+        }
+
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(sys, "argv", ["diagnose_reasoning_decision.py"])
+    monkeypatch.setattr(diagnostic, "inspect_run", fake_inspect)
+
+    diagnostic.main()
+
+    assert [p.name for p in called] == [
+        "reasoning-primitives-001", "reasoning-primitives-002"
+    ]
+    assert all(p.parent == tmp_path.resolve() / "runs" for p in called)
+    assert "Read-only diagnostic complete" in capsys.readouterr().out

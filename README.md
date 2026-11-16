@@ -328,13 +328,13 @@ engineering-only evidence, never proof of independent general reasoning.
 
 The two rejected Same/Different checkpoints show **100% teacher-forced
 answer suffix accuracy** yet first-token validation accuracy of 50%.
-The second candidate assigns about 67.6% probability to \`S\` even
-when the answer begins with \`D\`. Low next-token training loss therefore
+The second candidate assigns about 67.6% probability to `S` even
+when the answer begins with `D`. Low next-token training loss therefore
 does not establish that the comparison decision was learned. The original
 neural model/trainer are not yet proven defective; the full-word training
 objective may underemphasize the first label decision.
 
-\`scripts/probe_first_decision_learning.py\` loads the verified accepted
+`scripts/probe_first_decision_learning.py` loads the verified accepted
 1–6 counting checkpoint into memory and optimizes **only the first S/D
 answer token**, using four balanced synthetic TRAIN examples. It reports
 accuracy before/after on those four examples and on four **untrained**
@@ -344,11 +344,11 @@ questions. It does **not save** a new checkpoint or edit any lineage.
 This is an isolated optimizer/signal check, **not** a new curriculum
 graduation or a claim of transfer competence.
 
-\`\`\`powershell
+```powershell
 git pull --ff-only
 python -m pytest -q tests/unit/test_first_decision_learning_probe.py tests/unit/test_reasoning_decision_diagnostic.py
 python scripts/probe_first_decision_learning.py --steps 300
-\`\`\`
+```
 
 Interpretation: if the in-memory student learns all four training
 comparisons, the first-token gradient/optimizer path can fit a toy

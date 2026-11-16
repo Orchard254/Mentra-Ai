@@ -122,7 +122,6 @@ def main():
         tokenizer = ByteBPE.load(TOKENIZER)
     else:
         print("Fitting V2 tokenizer from corpus...", flush=True)
-        import json
         docs = [json.loads(line) for line in (ROOT / "data/curricula/english/academy_native_v05/documents.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
         train_docs = [d for d in docs if d.get("split") == "train" and d.get("approved") is True]
         tokenizer = ByteBPE.fit(train_docs, vocab_size=4096)

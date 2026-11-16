@@ -416,7 +416,14 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     if (program == "quantity-extension") != (continue_from is not None):
         raise ValueError("quantity extension requires a verified source run")
     source = continue_from.resolve() if continue_from else None
+    if source and (out.resolve().is_relative_to(source) or source.is_relative_to(out.resolve())):
+        raise ValueError("continuation output must be separate from source run")
     source_ledger = accepted_quantity_source(source)[1] if source else None
+    if source_ledger:
+        parent = source_ledger["safe_checkpoint"]
+        snapshot = load(parent["path"], expected_sha256=parent["sha256"])
+        if snapshot["config"] != model_config(plan):
+            raise ValueError("continuation model architecture differs from accepted checkpoint")
     out.mkdir(parents=True, exist_ok=False)
     previous = "quantity-small" if source else None
     lessons = []

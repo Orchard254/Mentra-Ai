@@ -9,7 +9,7 @@ import pytest
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from scripts.start_fresh_strategy_student import Plan
 from scripts.start_staged_strategy_student import (
-    FOUNDATION_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_launch,
 )
 
@@ -110,6 +110,43 @@ def test_relationships_first_removes_copy_gate_without_changing_original(tmp_pat
     assert all(lesson.manifest["graduation"]["transfer"] >= .75 for lesson in lessons)
     check_leakage([record for lesson in lessons for record in lesson.exercises])
     assert not list((tmp_path / "relationships").rglob("*.pt"))
+
+
+
+def test_progressive_quantity_preparation_with_distinct_splits_and_gates(tmp_path):
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    out = tmp_path / "progressive"
+    launch = prepare(out, plan, prepare_only=True, program="progressive-quantities")
+    assert [s["name"] for s in launch["stages"]] == list(PROGRESSIVE_STAGES)
+    lessons = [Lesson.load(s["manifest"]) for s in launch["stages"]]
+    assert lessons[0].manifest["prerequisites"] == []
+    assert "strategy-copy" not in {
+        p for lesson in lessons for p in lesson.manifest["prerequisites"]
+    }
+    for i, lesson in enumerate(lessons[1:], 1):
+        assert lesson.manifest["prerequisites"] == [f"strategy-{PROGRESSIVE_STAGES[i-1]}"]
+    check_leakage([e for lesson in lessons for e in lesson.exercises])
+    for stage, max_count in (("quantity-small", 3), ("quantity-growing", 6),
+                             ("quantity-plain", 9)):
+        lesson = lessons[PROGRESSIVE_STAGES.index(stage)]
+        assert lesson.manifest["graduation"]["transfer"] == .75
+        assert len(lesson.split("train")) == 30
+        assert len(lesson.split("transfer")) == 16
+        for part in PARTITIONS:
+            examples = lesson.split(part)
+            assert examples
+            assert {int(e.answer) for e in examples} == set(range(1, max_count + 1))
+            assert all(e.family == "count-plain" for e in examples)
+            # No irrelevant punctuation placed inside the counted bar group.
+            for e in examples:
+                start = min((e.problem.find(ch) for ch in "[({<«" if ch in e.problem),
+                            default=-1)
+                assert start >= 0
+                end_char = {"[": "]", "(": ")", "{": "}", "<": ">", "«": "»"}[e.problem[start]]
+                end = e.problem.index(end_char, start + 1)
+                group = e.problem[start + 1:end]
+                assert group.replace(" ", "") == "|" * int(e.answer)
+    assert not list(out.rglob("*.pt"))
 
 
 def test_foundational_arithmetic_and_balanced_order():

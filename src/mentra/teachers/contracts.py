@@ -288,10 +288,9 @@ class TeacherContext:
         if self.latest_response and self.latest_response.concept_id not in target_scope:
             raise ValueError("latest response is outside the active curriculum path")
         if self.latest_response and self.latest_response.missing_prerequisite_id:
-            if self.latest_response.missing_prerequisite_id not in self.curriculum.ancestors(
-                self.curriculum.active_concept_id
-            ):
-                raise ValueError("reported missing prerequisite is outside the active curriculum path")
+            response_ancestors = self.curriculum.ancestors(self.latest_response.concept_id)
+            if self.latest_response.missing_prerequisite_id not in response_ancestors:
+                raise ValueError("reported missing prerequisite is not a prerequisite of the response concept")
         ids = [item.target_id for item in self.pending_verified_targets]
         if len(set(ids)) != len(ids):
             raise ValueError("pending verified target IDs must be unique")

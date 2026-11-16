@@ -270,3 +270,12 @@ def test_teacher_contract_rejects_untyped_or_invalid_control_values():
         TeacherContext(curriculum(), profile_for_words(), min_targets_per_update=1.5)
     with pytest.raises(ValueError, match="typed assistance"):
         StudentResponse("words", False, "none", 1)
+
+
+def test_response_cannot_claim_an_unrelated_missing_prerequisite():
+    response = StudentResponse(
+        "syllables", False, AssistanceLevel.NONE, 1, ErrorKind.MISSING_PREREQUISITE,
+        missing_prerequisite_id="words",
+    )
+    with pytest.raises(ValueError, match="not a prerequisite of the response concept"):
+        TeacherContext(curriculum(), profile_for_words(), response)

@@ -54,6 +54,13 @@ def test_stage_manifests_in_order_and_no_cross_stage_leakage(tmp_path):
     for index, lesson in enumerate(lessons):
         prereq = [] if index == 0 else [f"strategy-{STAGES[index-1]}"]
         assert lesson.manifest["prerequisites"] == prereq
+    ratio = lessons[STAGES.index("ratio")]
+    assert all(e.family.startswith("multiplier-") for e in ratio.split("train"))
+    assert all(
+        int(e.problem.split("Numbers ")[1].split(", ")[1].split(".")[0]) ==
+        int(e.problem.split("Numbers ")[1].split(", ")[0]) * int(e.answer)
+        for e in ratio.split("train")
+    )
     assert lessons[-1].manifest["strategy_learning"]["required_targets"] == ["solution", "strategy"]
     check_leakage([row for lesson in lessons for row in lesson.exercises])
     assert not list((tmp_path / "prepared").rglob("*.pt"))

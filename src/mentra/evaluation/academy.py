@@ -85,3 +85,130 @@ def practice_report(model, tokenizer, corpus, identities: tuple[str, ...], stage
         items.append({**row, 'output': output, 'correct': normalized(output['continuation']) == normalized(row['answer']),
                       'grading_scope': 'exact authored reference only, not a general semantic error judgment'})
     return {'schema': 'mentra-academy-practice-v1', 'corpus_sha256': corpus.sha256, 'weights_sha256': weights_digest(model), 'split': 'train', 'items': items}
+
+
+
+def load_adaptive_probes(
+    path: str | Path,
+    expected_sha256: str,
+    records: list[dict],
+    tokenizer,
+    *,
+    probe_type: str,
+    concept_ids: tuple[str, ...],
+) -> list[dict]:
+    """Load hash-pinned sealed transfer/retention probes outside the teaching corpus."""
+    if probe_type not in {"transfer", "retention"} or not concept_ids or len(set(concept_ids)) != len(concept_ids):
+        raise ValueError("adaptive probes require a valid type and explicit unique concept scope")
+    probes = load_probes(path, expected_sha256)
+    if any(
+        row.get("probe_type") != probe_type
+        or row.get("concept_id") not in concept_ids
+        or not isinstance(row.get("category"), str)
+        or not row["category"].strip()
+        for row in probes
+    ):
+        raise ValueError("probe type, concept or category is outside the preregistered catalog scope")
+    if set(row["concept_id"] for row in probes) != set(concept_ids):
+        raise ValueError("every requested concept must have heldout probe coverage")
+    assert_unseen(probes, records, tokenizer)
+    return probes
+
+
+def _probe_category_metrics(items: list[dict]) -> dict:
+    categories = {}
+    for row in items:
+        category = row.get("category")
+        if not isinstance(category, str) or not category.strip() or not isinstance(row.get("correct"), bool):
+            raise ValueError("probe results require a category and boolean correctness")
+        metric = categories.setdefault(category, {"correct": 0, "total": 0})
+        metric["correct"] += int(row["correct"])
+        metric["total"] += 1
+    return categories
+
+
+def score_transfer_report(
+    report: dict,
+    *,
+    minimum_accuracy: float,
+    minimum_items_per_category: int,
+) -> dict:
+    """Qualify unseen transfer only when every preregistered category meets its gate."""
+    if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
+        raise ValueError("transfer policy requires a valid accuracy threshold and positive category size")
+    items = report.get("items")
+    if not isinstance(items, list) or not items:
+        raise ValueError("transfer report contains no independently scored probes")
+    categories = _probe_category_metrics(items)
+    for category, metric in categories.items():
+        metric["accuracy"] = metric["correct"] / metric["total"]
+        metric["meets_minimum_items"] = metric["total"] >= minimum_items_per_category
+        metric["meets_accuracy"] = metric["accuracy"] >= minimum_accuracy
+        metric["passed"] = metric["meets_minimum_items"] and metric["meets_accuracy"]
+    return {
+        "probe_sha256": report.get("probe_sha256"),
+        "probe_type": "transfer",
+        "items": len(items),
+        "categories": categories,
+        "passed": all(row["passed"] for row in categories.values()),
+        "scope": "unseen sealed probes; category-level gate; no training or checkpoint mutation",
+    }
+
+
+def compare_retention_reports(
+    parent_report: dict,
+    candidate_report: dict,
+    *,
+    minimum_accuracy: float,
+    minimum_items_per_category: int,
+) -> dict:
+    """Measure retention only on skills the parent independently demonstrated."""
+    if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
+        raise ValueError("retention policy requires a valid accuracy threshold and positive category size")
+    parent_items = parent_report.get("items")
+    candidate_items = candidate_report.get("items")
+    if not isinstance(parent_items, list) or not isinstance(candidate_items, list):
+        raise ValueError("retention comparison requires complete parent and candidate reports")
+    parent_by_id = {row.get("id"): row for row in parent_items}
+    candidate_by_id = {row.get("id"): row for row in candidate_items}
+    if (not parent_by_id or len(parent_by_id) != len(parent_items)
+        or set(parent_by_id) != set(candidate_by_id)):
+        raise ValueError("parent and candidate must be scored on the exact same unique retention probes")
+    if any(not isinstance(row.get("correct"), bool) for row in parent_items + candidate_items):
+        raise ValueError("retention reports require boolean correctness for every probe")
+    previously_mastered = [row for row in parent_items if row["correct"]]
+    if not previously_mastered:
+        return {
+            "probe_type": "retention",
+            "status": "not_previously_mastered",
+            "baseline_mastered_items": 0,
+            "retained_items": 0,
+            "regressed_ids": [],
+            "passed": None,
+            "scope": "no prior capability demonstrated; cannot claim forgetting or retention",
+        }
+    retained_ids = {
+        row["id"] for row in previously_mastered
+        if candidate_by_id[row["id"]]["correct"]
+    }
+    regressed_ids = sorted(row["id"] for row in previously_mastered if row["id"] not in retained_ids)
+    by_category = {}
+    for row in previously_mastered:
+        metric = by_category.setdefault(row["category"], {"retained": 0, "baseline_mastered": 0})
+        metric["baseline_mastered"] += 1
+        metric["retained"] += int(row["id"] in retained_ids)
+    for category, metric in by_category.items():
+        metric["retention_accuracy"] = metric["retained"] / metric["baseline_mastered"]
+        metric["meets_minimum_items"] = metric["baseline_mastered"] >= minimum_items_per_category
+        metric["meets_accuracy"] = metric["retention_accuracy"] >= minimum_accuracy
+        metric["passed"] = metric["meets_minimum_items"] and metric["meets_accuracy"]
+    return {
+        "probe_type": "retention",
+        "status": "measured",
+        "baseline_mastered_items": len(previously_mastered),
+        "retained_items": len(retained_ids),
+        "regressed_ids": regressed_ids,
+        "categories": by_category,
+        "passed": all(row["passed"] for row in by_category.values()),
+        "scope": "only parent-passed items count; unlearned parent items are not called forgotten",
+    }

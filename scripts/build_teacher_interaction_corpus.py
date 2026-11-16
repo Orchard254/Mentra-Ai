@@ -9,9 +9,9 @@ from mentra.data.documents import load_documents, validate_documents
 from mentra.tokenization.bpe import ByteBPE
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE_CORPUS = ROOT / "data/curricula/english/academy_native_v06_candidate/documents.jsonl"
+BASE_CORPUS = ROOT / "datasets/curricula/english/academy_native_v06_candidate/documents.jsonl"
 TOKENIZER = ROOT / "runs/fresh-academy-v2/tokenizer.json"
-OUTPUT = ROOT / "data/curricula/english/academy_native_v07_interaction_candidate"
+OUTPUT = ROOT / "datasets/curricula/english/academy_native_v07_interaction_candidate"
 CONCEPT = "teacher_emphasis_interaction"
 CONSENT = (
     "Original in-project lesson examples authored for Mentra training under the "
@@ -89,7 +89,7 @@ def _record(identity: str, split: str, family: str, template: str, text: str) ->
         "family": family,
         "template_family": template,
         "version": "1.0.0",
-        "storage_location": "data/curricula/english/academy_native_v07_interaction_candidate/documents.jsonl",
+        "storage_location": "datasets/curricula/english/academy_native_v07_interaction_candidate/documents.jsonl",
         "split": split,
         "concept_id": CONCEPT,
         "prerequisites": [],

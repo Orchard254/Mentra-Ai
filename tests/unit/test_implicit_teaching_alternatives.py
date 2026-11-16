@@ -6,11 +6,11 @@ from pathlib import Path
 from mentra.data.documents import load_documents
 
 ROOT = Path(__file__).resolve().parents[2]
-CANONICAL = ROOT / "data/curricula/english/academy_native_v05/documents.jsonl"
-PROPOSALS = ROOT / "data/curricula/english/implicit_teaching_alternatives_v0.1.0/alternatives.jsonl"
+CANONICAL = ROOT / "datasets/curricula/english/academy_native_v05/documents.jsonl"
+PROPOSALS = ROOT / "datasets/curricula/english/implicit_teaching_alternatives_v0.1.0/alternatives.jsonl"
 FORMAL = re.compile(
     r"\b(?:nouns?|verbs?|pronouns?|adjectives?|adverbs?|word classes?|"
-    r"grammar|grammatical|subject[-– ]verb[-– ]object|head noun|determiners?)\b",
+    r"grammar|grammatical|subject[-â€“ ]verb[-â€“ ]object|head noun|determiners?)\b",
     re.IGNORECASE,
 )
 

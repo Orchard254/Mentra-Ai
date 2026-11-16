@@ -1,10 +1,10 @@
-# Mentra Academy — native V2 canonical dataset (v0.5.0)
+# Mentra Academy â€” native V2 canonical dataset (v0.5.0)
 
 Original Mentra-authored English curriculum data collected and transformed, **not KICD-publication content**, a sealed exam, a trained model or a proven language capability.
 
 **216 documents: 184 TRAIN + 32 DEVELOPMENT**, taken once each from PRs #153, #157, #158, #159. Every source `text` is copied without alteration; its original claimed text SHA-256 is preserved in the field `sha256` and linked to an immutable source commit, file and line in `source_manifest.jsonl`. The source text hashes should be independently recomputed using `load_documents` (a regression test is included). The original source files remain unchanged. No extra copies from structured lesson views or worked-answer indexes were added.
 
-The canonical training input is **only** `data/curricula/english/academy_native_v05/documents.jsonl`; never concatenate the previous PR JSONL files as additional training sources. Every row uses Sol's native `src/mentra/data/documents.py` schema (`license=owner-authorized`, `approved=true`, `consent`, `sha256`, `family`, `template_family`, `stage`, and `split`). `dev` is normalized to `development`; original grade/stage are retained separately and native stage mapping is explained by `stage_mapping_reason`. Proposed mapping does NOT certify mastery or exact KICD grade equivalence.
+The canonical training input is **only** `datasets/curricula/english/academy_native_v05/documents.jsonl`; never concatenate the previous PR JSONL files as additional training sources. Every row uses Sol's native `src/mentra/data/documents.py` schema (`license=owner-authorized`, `approved=true`, `consent`, `sha256`, `family`, `template_family`, `stage`, and `split`). `dev` is normalized to `development`; original grade/stage are retained separately and native stage mapping is explained by `stage_mapping_reason`. Proposed mapping does NOT certify mastery or exact KICD grade equivalence.
 
 The original source batches record owner-approved publication but no downstream public reuse license. Owner's conversation instructions authorize creating and preparing **original project text for Mentra's own model training**; the `consent` receipt records only that limited use, not a blanket CC-BY/CC0 grant or third-party KICD permission. We have reproduced **zero KICD passages or OER excerpts**, using official KICD designs only for curriculum topic inspiration.
 

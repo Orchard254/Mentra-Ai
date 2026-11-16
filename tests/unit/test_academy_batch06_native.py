@@ -7,8 +7,8 @@ from pathlib import Path
 from mentra.data.documents import load_documents, select, validate_documents
 
 ROOT=Path(__file__).resolve().parents[2]
-BATCH=ROOT/"data/curricula/english/academy_batch06_grounded_reading_v0.8.0"
-BASE=ROOT/"data/curricula/english/academy_native_v05/documents.jsonl"
+BATCH=ROOT/"datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0"
+BASE=ROOT/"datasets/curricula/english/academy_native_v05/documents.jsonl"
 
 def jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]

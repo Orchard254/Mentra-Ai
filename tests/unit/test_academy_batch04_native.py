@@ -6,10 +6,10 @@ from pathlib import Path
 from mentra.data.documents import load_documents, select, validate_documents
 
 ROOT=Path(__file__).resolve().parents[2]
-BASE=ROOT/"data/curricula/english/academy_native_v05/documents.jsonl"
-B4=ROOT/"data/curricula/english/academy_batch04_v0.6.0"
-B5=ROOT/"data/curricula/english/academy_batch05_v0.7.0/documents.jsonl"
-B6=ROOT/"data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl"
+BASE=ROOT/"datasets/curricula/english/academy_native_v05/documents.jsonl"
+B4=ROOT/"datasets/curricula/english/academy_batch04_v0.6.0"
+B5=ROOT/"datasets/curricula/english/academy_batch05_v0.7.0/documents.jsonl"
+B6=ROOT/"datasets/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl"
 
 def test_native_union_after_batch04_corrections():
     original=load_documents(BASE)

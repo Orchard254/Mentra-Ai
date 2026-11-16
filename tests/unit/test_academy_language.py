@@ -17,7 +17,7 @@ from mentra.training.academy_language import run_academy
 from mentra.training.continuation import review_candidate
 
 ROOT = Path(__file__).resolve().parents[2]
-CORPUS = ROOT / 'data/curricula/english/academy_native_v05/documents.jsonl'
+CORPUS = ROOT / 'datasets/curricula/english/academy_native_v05/documents.jsonl'
 FOCUS = ('academy-pilot-S1-06', 'academy-batch01-B01-TR-007')
 CONTROL = ('academy-pilot-S1-02', 'academy-pilot-S1-03')
 

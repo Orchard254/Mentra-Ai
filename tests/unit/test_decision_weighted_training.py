@@ -133,6 +133,27 @@ def test_unweighted_default_remains_available_and_invalid_weights_rejected():
     assert metric["first_label_weight"] == 1.0
 
 
+def test_invalid_per_row_weights_fail_before_any_optimizer_update():
+    torch.set_num_threads(1)
+    tok = ByteBPE((), (("fixture", "0" * 64),))
+    ex = record("row-weight-validation")
+    ex["answer"] = "SAME"
+    batches = _batch([supervised(Exercise.parse(ex, "train"), tok, 256)], 1)
+    student = Student(small_options(), tok)
+    invalid = (
+        torch.tensor([0.0]),
+        torch.tensor([33.0]),
+        torch.tensor([float("nan")]),
+        torch.tensor([float("inf")]),
+        torch.tensor([True]),
+        torch.tensor([16.0, 1.0]),
+    )
+    for weights in invalid:
+        with pytest.raises(ValueError, match="first-label row weights"):
+            student.session.update(batches, first_label_weights=[weights])
+    assert student.session.global_step == 0
+
+
 def test_manifest_restricts_weight_to_engineering_same_different(tmp_path):
     manifest_path, _, _ = write_fixtures(tmp_path / "fixtures")
     base = json.loads(manifest_path.read_text(encoding="utf-8"))

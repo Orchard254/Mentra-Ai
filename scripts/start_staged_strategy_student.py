@@ -166,7 +166,8 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None) ->
             "max_seconds": plan.max_seconds,
         },
         "hint_policy": {
-            "max_level": 4, "attempts_per_level": 1, "max_attempts": 6,
+            "max_level": 3 if stage == "application" else 4,
+            "attempts_per_level": 1, "max_attempts": 6,
             "diagnostic_feedback": False,
         },
         "replay": {"fraction": .15}, "evaluation": {"max_new_tokens": 16},
@@ -207,7 +208,8 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool) -> dict:
     tokenizer = ByteBPE((), tuple((e.id, e.fingerprint) for e in first.split("train")))
     for _, _, lesson in lessons:
         for example in lesson.split("train"):
-            supervised(example, tokenizer, 512, assistance=guidance(example, 4))
+            level = lesson.manifest["hint_policy"]["max_level"]
+            supervised(example, tokenizer, 512, assistance=guidance(example, level))
     initial = None if prepare_only else make_initial_checkpoint(first, plan, out)
     launch = {
         "schema": "mentra-staged-strategy-launch-v1",

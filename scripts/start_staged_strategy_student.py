@@ -32,6 +32,10 @@ else:
     from start_fresh_strategy_student import Plan, make_initial_checkpoint, model_config
 
 STAGES = ("copy", "difference", "ratio", "selection", "application")
+FOUNDATION_STAGES = (
+    "copy", "quantity", "order", "successor", "difference", "ratio", "selection", "application"
+)
+PROGRAMS = {"original": STAGES, "foundation-first": FOUNDATION_STAGES}
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 SOURCE = {
     "source": "Mentra original deterministic, arithmetic-verified engineering teaching",
@@ -48,7 +52,7 @@ DISCOVERY = (
 
 def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list[int], int, int]:
     """Independent arithmetic oracle; unique wording and groups protect partitions."""
-    stage_id = STAGES.index(stage)
+    stage_id = STAGES.index(stage) if stage in STAGES else len(STAGES) + FOUNDATION_STAGES.index(stage)
     split_id = PARTITIONS.index(split)
     start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
     amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))
@@ -72,6 +76,35 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         explanation = "Read the digit in brackets. Repeat only that digit."
         worked = ("Locate the bracketed digit.", "Copy it without changing it.")
         family = "echo"
+    elif stage == "quantity":
+        count = 1 + (index * 5 + split_id * 7) % 9
+        distractor = (".", ":", "~", "-", "+")[split_id] * (1 + (index + split_id) % 4)
+        marks = " ".join("|" for _ in range(count))
+        problem = f"Count only the vertical bars in [{distractor} {marks} {distractor}]. How many bars?"
+        answer, evaluator = str(count), "numeric"
+        explanation = "Each vertical bar represents one item. Ignore the other symbols."
+        worked = ("Find each | symbol.", "Count the bars one at a time.", "Report the total.")
+        family = "count-bars"
+    elif stage == "order":
+        smaller = 2 + (index * 7 + split_id * 11) % 43
+        larger = smaller + 1 + (index + 2 * split_id) % 5
+        first, second = (larger, smaller) if index % 2 == 0 else (smaller, larger)
+        problem = f"Which number is larger: {first} or {second}?"
+        answer, evaluator = str(larger), "numeric"
+        explanation = "The greater number represents more than the smaller number."
+        worked = (f"Read both numbers: {first} and {second}.",
+                  "Compare their values instead of always picking one position.")
+        family = "larger-first" if index % 2 == 0 else "larger-second"
+    elif stage == "successor":
+        offsets = {"train": 0, "diagnostic": 30, "validation": 36,
+                   "transfer": 44, "examination": 52}
+        number = 1 + index + offsets[split]
+        problem = f"What whole number immediately follows {number} when counting by ones?"
+        answer, evaluator = str(number + 1), "numeric"
+        explanation = "When counting forward by one, the next number is one greater."
+        worked = (f"Start at {number}.", "Take one counting step forward.",
+                  "Give the new number.")
+        family = "next-one"
     elif stage == "difference":
         problem = f"Numbers {terms[0]}, {terms[1]}. What is the increase?"
         answer, evaluator = str(amount), "numeric"
@@ -192,15 +225,17 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None) ->
     return path
 
 
-def prepare(out: Path, plan: Plan, *, prepare_only: bool) -> dict:
+def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "original") -> dict:
     """Create fresh original source data, and optionally immutable Step 0 weights."""
     if out.exists():
         raise ValueError(f"output directory already exists: {out}")
     plan.validate()
+    if program not in PROGRAMS:
+        raise ValueError(f"unrecognized staged training program: {program}")
     out.mkdir(parents=True, exist_ok=False)
     previous = None
     lessons = []
-    for stage in STAGES:
+    for stage in PROGRAMS[program]:
         path = build_stage(out / "lessons" / stage, plan, stage, previous)
         lessons.append((stage, path, Lesson.load(path)))
         previous = stage
@@ -216,7 +251,7 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool) -> dict:
     initial = None if prepare_only else make_initial_checkpoint(first, plan, out)
     launch = {
         "schema": "mentra-staged-strategy-launch-v1",
-        "plan": vars(plan), "prepare_only": prepare_only,
+        "program": program, "plan": vars(plan), "prepare_only": prepare_only,
         "stages": [{ "name": stage, "manifest": str(path),
                      "hash": lesson.sha256} for stage, path, lesson in lessons],
         "initial": str(initial) if initial else None,
@@ -237,7 +272,8 @@ def verify_launch(out: Path, launch: dict) -> tuple[Plan, Path]:
     initial = Path(launch["initial"])
     if not initial.is_file() or file_sha256(initial) != launch["initial_sha256"]:
         raise ValueError("original immutable Step 0 checkpoint is missing or changed")
-    if [s["name"] for s in launch["stages"]] != list(STAGES):
+    program = launch.get("program", "original")
+    if program not in PROGRAMS or [s["name"] for s in launch["stages"]] != list(PROGRAMS[program]):
         raise ValueError("stage contract has changed")
     for item in launch["stages"]:
         if Lesson.load(item["manifest"]).sha256 != item["hash"]:
@@ -264,14 +300,15 @@ def report_stage(report: dict) -> dict:
     }
 
 
-def execute(out: Path, plan: Plan, *, prepare_only: bool = False, resume: bool = False) -> dict:
+def execute(out: Path, plan: Plan, *, prepare_only: bool = False,
+            resume: bool = False, program: str = "original") -> dict:
     out = out.resolve()
     if resume:
         if not (out / "launch.json").is_file():
             raise ValueError("cannot resume: immutable launch.json not found")
         launch = json.loads((out / "launch.json").read_text(encoding="utf-8"))
     else:
-        launch = prepare(out, plan, prepare_only=prepare_only)
+        launch = prepare(out, plan, prepare_only=prepare_only, program=program)
     if prepare_only:
         return {
             "status": "prepared only; no neural student or checkpoint initialized",
@@ -280,9 +317,10 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool = False, resume: bool =
             "path": str(out / "launch.json"),
         }
     plan, initial = verify_launch(out, launch)
+    stage_order = PROGRAMS[launch.get("program", "original")]
     print(f"Fresh student Step 0: {initial}", flush=True)
     print(f"Architecture: {model_config(plan)}", flush=True)
-    print(f"Stage order: {', '.join(STAGES)}; {plan.steps} updates/stage", flush=True)
+    print(f"Stage order: {', '.join(stage_order)}; {plan.steps} updates/stage", flush=True)
     ledger = out / "lineage" / "ledger.json"
     results = []
     status = "complete"
@@ -290,7 +328,7 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool = False, resume: bool =
         name = item["name"]
         run_dir = out / "runs" / name
         recovery = (run_dir / "contract.json").exists()
-        print(f"STAGE {index+1}/{len(STAGES)}: {name}", flush=True)
+        print(f"STAGE {index+1}/{len(stage_order)}: {name}", flush=True)
         report = run_lesson(
             item["manifest"], run_dir, ledger,
             checkpoint=initial if index == 0 else None,
@@ -318,7 +356,7 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool = False, resume: bool =
         "status": status, "engineering_only": True,
         "initial_checkpoint": str(initial),
         "initial_sha256": launch["initial_sha256"],
-        "stage_order": list(STAGES), "stages": results,
+        "stage_order": list(stage_order), "stages": results,
         "completed_prerequisites": sum(row.get("decision") == "accepted_engineering" for row in results),
         "safe_ledger": str(ledger),
         "limitations": [
@@ -343,6 +381,8 @@ def main() -> int:
     p.add_argument("--learning-rate", type=float, default=.001)
     p.add_argument("--max-seconds", type=float, default=3600.0)
     p.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
+    p.add_argument("--with-number-foundations", action="store_true",
+                   help="add quantity, comparison, and successor prerequisites; old runs stay compatible")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -354,13 +394,18 @@ def main() -> int:
         a.max_seconds != 3600.0 or a.device != "cpu"
     ):
         p.error("resume uses the original frozen run; do not override hyperparameters")
+    if a.resume and a.with_number_foundations:
+        p.error("--resume follows the original frozen launch program; omit --with-number-foundations")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
     plan = Plan(seed=a.seed, steps=a.steps_per_stage, train_cases=a.train_cases,
                 batch_size=a.batch_size, width=a.width, layers=a.layers,
                 learning_rate=a.learning_rate, max_seconds=a.max_seconds, device=a.device)
     try:
-        answer = execute(out, plan, prepare_only=a.prepare_only, resume=a.resume)
+        answer = execute(
+            out, plan, prepare_only=a.prepare_only, resume=a.resume,
+            program="foundation-first" if a.with_number_foundations else "original",
+        )
     except (ValueError, RuntimeError, OSError) as error:
         p.exit(2, f"Staged strategy student stopped safely: {error}\n")
     print(json.dumps(answer, indent=2), flush=True)

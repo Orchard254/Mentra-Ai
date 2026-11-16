@@ -177,7 +177,8 @@ def compare_retention_reports(
     minimum_items_per_category: int,
 ) -> dict:
     """Measure retention only on skills the parent independently demonstrated."""
-    if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
+    if (not 0.0 <= minimum_accuracy <= 1.0 or not isinstance(minimum_items_per_category, int)
+        or isinstance(minimum_items_per_category, bool) or minimum_items_per_category < 1):
         raise ValueError("retention policy requires a valid accuracy threshold and positive category size")
     parent_items = parent_report.get("items")
     candidate_items = candidate_report.get("items")
@@ -191,12 +192,14 @@ def compare_retention_reports(
     if (not parent_by_id or len(parent_by_id) != len(parent_items)
         or len(candidate_by_id) != len(candidate_items)
         or set(parent_by_id) != set(candidate_by_id)
-        or any(parent_by_id[key].get("category") != candidate_by_id[key].get("category") for key in parent_by_id)):
+        or any((parent_by_id[key].get("concept_id"), parent_by_id[key].get("category")) !=\n               (candidate_by_id[key].get("concept_id"), candidate_by_id[key].get("category")) for key in parent_by_id)):
         raise ValueError("parent and candidate must be scored on the exact same unique retention probes")
     if any(
         not isinstance(row.get("correct"), bool)
         or not isinstance(row.get("category"), str)
         or not row["category"].strip()
+        or not isinstance(row.get("concept_id"), str)
+        or not row["concept_id"].strip()
         for row in parent_items + candidate_items
     ):
         raise ValueError("retention reports require category and boolean correctness for every probe")

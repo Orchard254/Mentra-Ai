@@ -14,11 +14,13 @@ from mentra.teachers.contracts import (
     IllustrationMode,
     ConceptObjective,
     ConceptStatus,
+    ConceptEvidence,
     CurriculumContext,
     LearnerProfile,
     TeachingAction,
     TeachingDecision,
     TeachingStrategy,
+    TeacherContext,
 )
 
 

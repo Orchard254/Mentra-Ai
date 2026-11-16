@@ -57,7 +57,7 @@ class Session:
         self.optimizer = self.new_optimizer(rate)
         self.optimizer_steps = 0
 
-    def update(self, batches):
+    def update(self, batches, *, objective=None):
         """One optimizer update; weight microbatch losses by actual non-PAD labels."""
         total = sum(int((y != 0).sum()) for _, y in batches)
         if total < 1: raise ValueError('update requires labels')
@@ -65,11 +65,13 @@ class Session:
         model.train()
         for attempt in range(10):
             optimizer.zero_grad(set_to_none=True); measured = 0.
-            for x, y in batches:
+            for batch_index, (x, y) in enumerate(batches):
                 count = int((y != 0).sum())
                 if not count: continue
                 x, y = x.to(self.runtime.device), y.to(self.runtime.device)
-                with self.runtime.autocast(): _, loss = model(x, y)
+                with self.runtime.autocast():
+                    logits, loss = model(x, y)
+                    if objective is not None:loss = objective(logits, y, batch_index)
                 if not bool(torch.isfinite(loss)): raise RuntimeError('nonfinite experiment loss')
                 measured += float(loss.detach()) * count / total
                 scaler.scale(loss * (count / total)).backward()

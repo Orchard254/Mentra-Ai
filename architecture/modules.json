@@ -16,7 +16,8 @@
         "documents.py",
         "academy.py",
         "stages.py",
-        "packing.py"
+        "packing.py",
+        "primitives.py"
       ]
     },
     "tokenization": {
@@ -56,7 +57,8 @@
         "session.py",
         "tunable.py",
         "staged.py",
-        "answers.py"
+        "answers.py",
+        "relational.py"
       ]
     },
     "evaluation": {

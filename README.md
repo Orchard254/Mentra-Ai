@@ -363,3 +363,33 @@ remains `deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101`;
 no next lesson is authorized by this failed run. No hosted CI or GPU execution
 was used. All raw responses and both final trained checkpoints were preserved
 separately from the accepted parent.
+
+The reasoning-primitives loss ablation uses the owner's original ZIP as a read-only
+input. It independently re-solves all six tasks and checks all declared file and
+record hashes, but trains only `same_different`. The supplied package has 23,999
+TRAIN, 2,401 DEV and 2,400 level-4 records; its exact-prompt split checks miss
+case-variant and operand-swapped comparison families. The loader excludes protected
+evaluation families and previously used comparison questions before forming
+656 counterfactual groups (2,422 unique derived TRAIN questions). The original ZIP
+is never modified or refitted into a tokenizer. Other skills are not taught.
+
+```bash
+python scripts/run_relational_objectives.py --checkpoint output/v2/sentences/step-00000020.pt --parent-sha256 deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101 --parent-record output/v2/ledger/accepted.json --prior-corpus tests/fixtures/legacy/language/authored.jsonl --dataset-zip data/mentra_reasoning_primitives_v01.zip --previous-run runs/same-different-001 --out runs/relational-objectives-002
+```
+
+The three lesson arms share the same parent, example-exposure schedule, optimizer
+and 340-update budget. Uniform answer-token CE is compared against 80% decision-token
+CE plus 20% continuation CE, then that decision loss with a normalized paired
+log-odds margin penalty (margin 1, coefficient 0.2). The paired model does not
+receive a symbolic equality function at inference. An unrelated prior-TRAIN arm
+is a separate control. Each arm sees 24,000 supervised labels, including exactly
+3,600 rehearsal labels (15%); actual input tokens and wall time are reported.
+
+Criteria are saved before any model evaluation. The primary paired candidate must
+pass fresh private generated-answer accuracy, per-class/domain coverage, strict
+length transfer and old-development retention. Supplied level 4 is reported both
+as a mixed set and a verified strictly-longer subset. All raw responses remain
+unedited. The earlier failed comparison examination is excluded from new teaching
+and scoring. `--prepare-only` validates and records the contract; repeat the same
+command with `--resume` to continue a registered run. Native optimizer/RNG recovery
+occurs from the latest immutable snapshot, without reinitializing the student.

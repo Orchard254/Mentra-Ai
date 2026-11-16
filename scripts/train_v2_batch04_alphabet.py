@@ -116,9 +116,17 @@ def main():
     if args.out.exists() or min(args.steps, args.batch_size) < 1 or args.max_seconds <= 0:
         parser.error("unused output and positive budgets required")
 
-    # Load frozen V2 tokenizer
-    print("Loading frozen V2 tokenizer...", flush=True)
-    tokenizer = ByteBPE.load(TOKENIZER)
+    # Load or fit frozen V2 tokenizer
+    if TOKENIZER.exists():
+        print("Loading frozen V2 tokenizer...", flush=True)
+        tokenizer = ByteBPE.load(TOKENIZER)
+    else:
+        print("Fitting V2 tokenizer from corpus...", flush=True)
+        import json
+        docs = [json.loads(line) for line in (ROOT / "data/curricula/english/academy_native_v05/documents.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+        train_docs = [d for d in docs if d.get("split") == "train" and d.get("approved") is True]
+        tokenizer = ByteBPE.fit(train_docs, vocab_size=4096)
+        tokenizer.save(TOKENIZER)
     print(f"Tokenizer: {tokenizer.vocab_size} vocab, sha={tokenizer.sha256[:16]}...", flush=True)
 
     # Load or create V2 model

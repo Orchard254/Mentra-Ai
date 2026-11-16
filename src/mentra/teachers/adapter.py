@@ -173,6 +173,32 @@ class RuleBasedTeacher:
         )
 
 
+class AssociationFirstTeacher(RuleBasedTeacher):
+    """Reference strategy that reuses demonstrated knowledge before repeating instructions.
+
+    It makes the same curriculum teachable by a different valid method: when a
+    learner has independently demonstrated an association, an incorrect attempt
+    receives a different explanation built on that association instead of a
+    generic hint. All decisions still pass the shared validator.
+    """
+
+    def propose(self, context: TeacherContext) -> TeachingDecision:
+        response = context.latest_response
+        if (
+            response is not None
+            and not response.correct
+            and context.curriculum.deepest_missing_prerequisite(context.learner) is None
+            and context.learner.demonstrated_associations(response.concept_id)
+        ):
+            return self._make(
+                context, TeachingAction.CHANGE_EXPLANATION, response.concept_id,
+                TeachingStrategy.FAMILIAR_ASSOCIATION,
+                "Re-explain using an association the learner already demonstrated independently.",
+                "A first explanation failed; reuse proven knowledge rather than repeat a hint.",
+            )
+        return super().propose(context)
+
+
 class TeacherDecisionEngine:
     """Validates teacher proposals against curriculum, evidence and training safety rules."""
 

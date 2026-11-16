@@ -131,16 +131,18 @@
         "cli.py",
         "language.py",
         "academy.py",
-        "adaptive.py"
+        "adaptive.py",
+        "probes.py"
       ]
     },
     "orchestration": {
-      "responsibility": "Run auditable multi-step train/evaluate/teacher jobs",
+      "responsibility": "Run auditable multi-step train/evaluate/teacher jobs and persist hash-chained session evidence",
       "status": "active",
       "entry_module": "src/mentra/orchestration/runner.py",
       "test_module": "tests/unit/test_orchestration.py",
       "allowed_initial_py": [
-        "runner.py"
+        "runner.py",
+        "sessions.py"
       ]
     },
     "observability": {

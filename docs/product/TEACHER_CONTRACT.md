@@ -115,6 +115,6 @@ The teacher does not execute backpropagation, select optimizer internals or modi
 
 The current implementation provides typed contracts, a deterministic local reference policy, provider-neutral adapter protocol, decision validation and focused unit/architecture tests.
 
-It does **not yet** connect to an external teacher model, the live Academy runner, or the training engine's incremental update path. Those are separate integration steps. The current milestone does not modify the Transformer, tokenizer, optimizer, accepted weights or checkpoint lineage.
+The decision engine is wired into the native V2 lesson runner with the exact-checkpoint student adapter, authored TRAIN answer grading, verified micro-update training port, sealed transfer/retention assessor and fail-closed progression controller. Durable answer-free, hash-chained session records are available through `mentra.orchestration.sessions`. No external teacher model or paid provider is connected. The integration does not modify the Transformer, tokenizer, optimizer, accepted weights or checkpoint lineage, and it does not train or promote a candidate by itself. See [adaptive lesson implementation status](ADAPTIVE_LESSON_IMPLEMENTATION.md).
 
 **The curriculum guides. The teacher teaches. The student learns. Evidence determines progress.**

@@ -7,6 +7,16 @@ from mentra.artifacts.language import load
 from mentra.training.language import LanguageOptions, learning_rate, train
 
 
+def _micro_update_source_rows(docs):
+    """Pick a TRAIN stage with at least two authorized rows for micro-update tests."""
+    stages = sorted({row['stage'] for row in docs if row['split'] == 'train'})
+    for stage in stages:
+        rows = [row for row in docs if row['split'] == 'train' and row['stage'] == stage]
+        if len(rows) >= 2:
+            return stage, rows
+    raise AssertionError('fixture has no TRAIN stage with two or more source documents')
+
+
 def test_loss_decreases_and_exact_resume_matches(language_fixture, tmp_path):
     docs, tokenizer = language_fixture
     options = LanguageOptions(profile='smoke', sequence_length=32, total_steps=12, eval_every=6)
@@ -53,9 +63,7 @@ def test_schedule_and_options():
 
 def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer_state(language_fixture, tmp_path):
     docs, tokenizer = language_fixture
-    from mentra.artifacts.language import load
-    train_docs = [row for row in docs if row['split'] == 'train' and row['stage'] == 'letters']
-    assert len(train_docs) >= 2
+    stage, train_docs = _micro_update_source_rows(docs)
     first_id, second_id = (row['id'] for row in train_docs[:2])
     origin_run = train(docs, tokenizer, tmp_path / 'parent', LanguageOptions(
         profile='smoke', sequence_length=16, total_steps=1, eval_every=1
@@ -66,7 +74,8 @@ def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer
     origin['parent'] = {'sha256': 'a' * 64, 'weights_sha256': origin['weights_sha256'],
                         'lesson_id': origin['lesson_id'], 'path': origin_run['checkpoint']}
     options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=2, eval_every=2,
-                              training_ids=(first_id, second_id), lesson_id='V2/Teacher/micro-smoke')
+                              stages=(stage,), training_ids=(first_id, second_id),
+                              lesson_id='V2/Teacher/micro-smoke')
     first_update = {
         'sequence': 1, 'action': 'request_weight_update', 'concept_id': first_id,
         'target_ids': ['target-1'], 'source_ids': [first_id],
@@ -94,11 +103,11 @@ def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer
 
 def test_teacher_micro_update_rejects_sources_outside_lesson_scope(language_fixture, tmp_path):
     docs, tokenizer = language_fixture
-    from mentra.artifacts.language import load
-    train_docs = [row for row in docs if row['split'] == 'train' and row['stage'] == 'letters']
+    stage, train_docs = _micro_update_source_rows(docs)
     first_id, outside_id = train_docs[0]['id'], train_docs[1]['id']
     options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=1, eval_every=1,
-                              training_ids=(first_id,), lesson_id='V2/Teacher/unsafe-smoke')
+                              stages=(stage,), training_ids=(first_id,),
+                              lesson_id='V2/Teacher/unsafe-smoke')
     origin_run = train(docs, tokenizer, tmp_path / 'parent', LanguageOptions(
         profile='smoke', sequence_length=16, total_steps=1, eval_every=1
     ))

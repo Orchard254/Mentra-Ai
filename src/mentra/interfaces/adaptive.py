@@ -20,7 +20,12 @@ from ..tokenization.bpe import ByteBPE
 from ..training.language import LanguageOptions
 from ..training.teacher_updates import NativeTeacherMicroTrainer
 from ..teachers import TeacherDecisionEngine
-from ..orchestration.runner import EvaluationResult, InstructionalMaterial, LessonRunner
+from ..orchestration.runner import (
+    EvaluationResult,
+    InstructionalMaterial,
+    LessonRunner,
+    ProgressionVerifier,
+)
 from ..teachers.contracts import (
     AssistanceLevel,
     ConceptEvidence,
@@ -270,11 +275,15 @@ def build_native_lesson_runner(
     *,
     max_new_tokens: int = 48,
     seed: int = 42,
+    progression: ProgressionVerifier | None = None,
 ) -> LessonRunner:
     """Compose the real V2 student, authored evaluator, teacher and safe trainer.
 
-    The caller supplies the curriculum context to LessonRunner.run. This factory
-    does not start training, accept a candidate, or certify transfer/retention.
+    The caller supplies the curriculum context to LessonRunner.run. A caller may
+    inject a progression verifier configured with the sealed native probe
+    assessor from ``probes.py``; without one, progression fails closed. This
+    factory does not start training, accept a candidate, or itself certify
+    transfer/retention.
     """
     selected_ids = [
         identity
@@ -303,5 +312,5 @@ def build_native_lesson_runner(
     )
     return LessonRunner(
         TeacherDecisionEngine(), provider, student, evaluator,
-        CurriculumProgressionVerifier(), trainer,
+        progression or CurriculumProgressionVerifier(), trainer,
     )

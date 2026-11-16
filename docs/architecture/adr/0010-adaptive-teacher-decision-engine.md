@@ -39,6 +39,6 @@ The \`teachers\` subsystem was reserved. The project needs a testable decision b
 
 The teacher domain now has real typed contracts, a deterministic reference policy and validation tests. It can be exercised without a model or external provider. The current curriculum planner remains a V2 development acceptance ledger; orchestration must later supply the full \`CurriculumContext\` from an authoritative curriculum source.
 
-The decision engine is not evidence that the student has learned a skill. It only decides the next instructional action. Integration with the live lesson loop, provider-backed content generation and actual micro-update execution remain future work.
+The decision engine is not evidence that the student has learned a skill. It only decides the next instructional action. It is now integrated with the native V2 lesson loop and verified micro-update execution; provider-backed content generation and external teacher services remain future work. See [ADR 0011](0011-auditable-adaptive-lesson-orchestration.md).
 
 Rollback is limited to reverting the teacher-domain activation and associated documentation/registry changes. The student model, tokenizer, checkpoints and historical evidence are unaffected.

@@ -2,6 +2,7 @@ import pytest
 
 from mentra.teachers import (
     AssistanceLevel,
+    AssociationFirstTeacher,
     ConceptEvidence,
     ConceptObjective,
     ConceptStatus,
@@ -235,8 +236,28 @@ def test_teacher_targets_the_concept_of_a_prerequisite_response():
     decision = TeacherDecisionEngine().decide(
         TeacherContext(curriculum(), profile_for_words(ConceptStatus.UNKNOWN), response)
     )
-    assert decision.action is TeachingAction.INTRODUCE_CONCEPT
+    # The attempted concept is a known prerequisite of the active objective; a
+    # first procedural error gets limited support while still targeting that
+    # prerequisite concept rather than silently switching to "words".
+    assert decision.action is TeachingAction.GIVE_HINT
     assert decision.target_concept_id == "syllables"
+
+
+def test_same_curriculum_supports_two_valid_instructional_strategies():
+    profile = LearnerProfile(concepts=(
+        evidence("letters", ConceptStatus.TRANSFER_VERIFIED),
+        evidence("syllables", ConceptStatus.TRANSFER_VERIFIED),
+        evidence("words", ConceptStatus.ATTEMPTED, association_ids=("letters",)),
+    ))
+    response = StudentResponse("words", False, AssistanceLevel.NONE, 1, ErrorKind.PROCEDURAL)
+    context = TeacherContext(curriculum(), profile, response)
+    reference = TeacherDecisionEngine().decide(context)
+    association_first = TeacherDecisionEngine(AssociationFirstTeacher()).decide(context)
+    assert reference.action is TeachingAction.GIVE_HINT
+    assert association_first.action is TeachingAction.CHANGE_EXPLANATION
+    assert association_first.strategy is TeachingStrategy.FAMILIAR_ASSOCIATION
+    assert association_first.association_ids == ("letters",)
+    assert (reference.objective_id, association_first.objective_id) == ("words", "words")
 
 
 def test_pending_micro_sequence_cannot_mix_concepts():

@@ -21,16 +21,16 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits; F2 identity-copying lesson generator `copying.py` (preregistered, capacity-audited; not yet trained) |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch + exact **same-data** resume) | complete V2 new-lesson continuation and teacher-directed micro-update integration, parent/child lineage, old-skill retention |
+| Training | `training` | Implemented (scratch, exact **same-data** resume, new-lesson continuation and verified teacher-directed micro-updates) | independently measured old-skill retention and promotion after a real lesson |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
 | Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
-| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy) | external provider adapters and independently verified lesson generation; V2 TRAIN answer-key adapter is not a mastery evaluator |
+| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy, now wired into the native lesson runner) | external provider adapters and independently verified lesson generation; V2 TRAIN answer-key adapter is not a mastery evaluator |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
 | Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
-| Interfaces | `interfaces` | Implemented (CLI + local adaptive V2 lesson adapters) | durable session store, independent transfer/retention probe adapters, stable CLI workflow; HTTP API only after security and model readiness |
-| Orchestration | `orchestration` | Implemented (bounded coordinator wired through local V2 lesson adapters) | durable jobs, persisted session recovery, independent transfer/retention evaluation and failure visibility |
+| Interfaces | `interfaces` | Implemented (CLI + local adaptive V2 student, grading and sealed transfer/retention assessor adapters) | stable adaptive-lesson CLI workflow; HTTP API only after security and model readiness |
+| Orchestration | `orchestration` | Implemented (bounded coordinator, progress-gated progression and answer-free hash-chained session records) | durable jobs and persisted session recovery after a real lesson; failure visibility |
 | Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
 | Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |
 | Infrastructure | `infrastructure` | Implemented (doctor) | CPU/GPU environment diagnostics without hidden spending |

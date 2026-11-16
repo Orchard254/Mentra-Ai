@@ -147,4 +147,7 @@ def test_train_answer_key_evidence_cannot_satisfy_transfer_and_retention_mastery
             ),
         )),
     )
-    assert CurriculumProgressionVerifier().independently_qualifies(context) is False
+    # Without an independent assessor, TRAIN answer-key evidence cannot
+    # certify mastery. Progression is bound to the exact active checkpoint.
+    verifier = CurriculumProgressionVerifier()
+    assert verifier.independently_qualifies(context, "a" * 64) is False

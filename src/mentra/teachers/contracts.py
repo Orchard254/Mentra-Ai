@@ -251,6 +251,8 @@ class StudentResponse:
             or not isinstance(self.correct, bool)
         ):
             raise ValueError("student responses require a concept ID, boolean result and positive attempt number")
+        if not isinstance(self.assistance, AssistanceLevel):
+            raise ValueError("student response requires typed assistance")
         if self.missing_prerequisite_id and self.error_kind is not ErrorKind.MISSING_PREREQUISITE:
             raise ValueError("a missing prerequisite reference requires the matching error kind")
 

@@ -208,3 +208,41 @@ def test_progression_verifier_rejects_evidence_for_a_different_checkpoint():
     assert CurriculumProgressionVerifier(Assessor()).independently_qualifies(
         context(profile), "a" * 64,
     ) is False
+
+
+def test_session_records_are_answer_free_hash_chained_and_tamper_evident(tmp_path):
+    from mentra.orchestration.sessions import append_session_record, read_session_records, session_report
+
+    student = Student()
+    runner = LessonRunner(
+        TeacherDecisionEngine(), Provider(), student, Evaluator(), Progression(False),
+    )
+    result = runner.run(
+        "student-v2", context(), initial_checkpoint_sha256="a" * 64,
+        initial_weights_sha256="b" * 64, max_turns=1,
+    )
+    report = session_report(result)
+    assert "private raw student answer" not in repr(report)
+    assert report["objective_id"] == "numbers"
+    assert report["checkpoint_sha256"] == "a" * 64
+
+    log = tmp_path / "sessions.jsonl"
+    first = append_session_record(log, result)
+    second = append_session_record(log, result)
+    assert second["previous_record_sha256"] == first["record_sha256"]
+    records = read_session_records(log)
+    assert [row["record_sha256"] for row in records] == [
+        first["record_sha256"], second["record_sha256"],
+    ]
+    raw = log.read_bytes()
+    assert b"private raw student answer" not in raw
+    log.write_bytes(raw.replace(first["record_sha256"].encode(), b"f" * 64, 1))
+    with pytest.raises(ValueError, match="chain is broken"):
+        read_session_records(log)
+
+
+def test_session_records_reject_incomplete_or_typed_results():
+    from mentra.orchestration.sessions import session_report
+
+    with pytest.raises(TypeError, match="typed SessionResult"):
+        session_report({"student_id": "student-v2"})

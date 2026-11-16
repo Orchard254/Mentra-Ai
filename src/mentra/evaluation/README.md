@@ -7,7 +7,7 @@ The first maintained implementation is `metrics.py`. Contract test: `tests/unit/
 
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
 
-**Academy integration:** `academy.py` now loads hash-pinned sealed transfer/retention probe catalogs, rejects overlap with TRAIN/development prompts, fitted vocabulary and source families, scores complete exact responses per concept/category, and compares retention only on probes the parent checkpoint previously passed. A parent that never demonstrated a skill is reported as `not_previously_mastered`, never as forgetting. The helpers are read-only; orchestration wiring and curriculum-specific thresholds remain pending. Current byte metrics are not K0 letter mastery examinations.
+**Academy integration:** preregister unseen per-competency promotion tests, track new-skill acquisition and every previously accepted skill before and after each new lesson; explicitly block promotion on retention failure. Current byte metrics are not K0 letter mastery examinations.
 
 **Binding policy:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Do not claim this behavior is implemented until neural integration tests demonstrate it.
 

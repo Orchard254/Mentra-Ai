@@ -46,7 +46,10 @@ def test_runtime_imports_resolve_inside_this_checkout():
 
 def test_artifacts_ignore_rule_is_root_scoped():
     paths = ['src/mentra/artifacts/future_checkpoint_module.py', 'artifacts/local-checkpoint.json']
-    result = subprocess.run(['git', 'check-ignore', '--no-index', '--stdin'], input='\n'.join(paths) + '\n',
+    result = subprocess.run(['git', 'check-ignore', '--no-index', '-z', '--stdin'],
+                            input='\0'.join(paths) + '\0',
                             cwd=ROOT, text=True, capture_output=True, check=False)
     assert result.returncode == 0
-    assert result.stdout.splitlines() == [paths[1]]
+    # NUL-delimited output avoids git's quoting of CR on Windows checkouts with
+    # core.autocrlf=true; this checks the rule, not the platform newline style.
+    assert [path for path in result.stdout.split('\0') if path] == [paths[1]]

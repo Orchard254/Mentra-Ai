@@ -1,5 +1,5 @@
 """Adaptive, evidence-bounded teaching for Mentra."""
-from .adapter import RuleBasedTeacher, TeacherDecisionEngine
+from .adapter import AssociationFirstTeacher, RuleBasedTeacher, TeacherDecisionEngine
 from .contracts import (
     AssistanceLevel,
     ConceptEvidence,
@@ -21,6 +21,7 @@ from .contracts import (
 
 __all__ = [
     "AssistanceLevel",
+    "AssociationFirstTeacher",
     "ConceptEvidence",
     "ConceptObjective",
     "ConceptStatus",

@@ -1,16 +1,16 @@
-# Mentra Academy K0 — starter lesson data and exercise-based examinations
+# Mentra Academy K0 â€” starter lesson data and exercise-based examinations
 
 **Status (2026-11-12): candidate public developmental data and preregistration proposal.** This file does not establish model learning, an exam pass, a released dataset, or working integration with the maintained trainer. Related: [Academy contract](LEARNING_CONTRACT.md), [Issue #51](https://github.com/Orchard254/Mentra-Ai/issues/51). No neural training or hosted CI is authorized by this specification.
 
 ## The outcome we are teaching, not just measuring
 
 - **K0:** demonstrate usable *written* English-alphabet knowledge in six separately graded families: letter at alphabet position, case identification, case conversion, relative alphabetical order, immediate predecessor/successor, and missing letter in ordered sequences. Phonics, handwriting, seeing pictures, meanings and word construction are NOT K0 achievements.
-- **K1 (after verified K0):** reuse acquired symbol knowledge and learn ordered concatenation from varied examples (`m + a → ma`, `ma + ma → mama`, alternatives), then answer genuinely novel letter/syllable combinations. A correct demonstration example is not evidence of generalization.
+- **K1 (after verified K0):** reuse acquired symbol knowledge and learn ordered concatenation from varied examples (`m + a â†’ ma`, `ma + ma â†’ mama`, alternatives), then answer genuinely novel letter/syllable combinations. A correct demonstration example is not evidence of generalization.
 - The primary learner is **one native student checkpoint lineage**; matched scratch baselines are temporary scientific controls, not the Academy's replacement architecture.
 
 ## Public starter records
 
-The three `datasets/academy/k0/*.jsonl` files use one UTF-8 JSON record per exercise with: `id`, `lesson_id`, `skill_family`, `split`, `phase`, `prompt`, `expected_answer`, `teaching_hint`, `source`.
+The three `datasets/curricula/k0/*.jsonl` files use one UTF-8 JSON record per exercise with: `id`, `lesson_id`, `skill_family`, `split`, `phase`, `prompt`, `expected_answer`, `teaching_hint`, `source`.
 
 | Public file | Records | What it can be used for |
 |---|---:|---|
@@ -35,7 +35,7 @@ The records are **illustrative starter data**, not sufficient by themselves to c
 ## Proposed independent exam contract (requires preregistration before first run)
 
 - **Exam:** 100 independently generated questions per K0 skill family (600 total); stratify by letters/positions/case, yes/no balance where applicable, changed prompt format and length. The evaluator holds answer-generation code and a private sealed seed in an owner-authorized location and prevents access from training, prompting, diagnostics and hyperparameter tuning.
-- **Threshold:** ≥95% *exact response accuracy separately for each of the six families*, not just pooled average. Also report the exact count correct and a baseline; this is a proposed threshold, **not an observed score**.
+- **Threshold:** â‰¥95% *exact response accuracy separately for each of the six families*, not just pooled average. Also report the exact count correct and a baseline; this is a proposed threshold, **not an observed score**.
 - **Formatting:** unambiguous prompts with `Answer:` prefix, exactly one requested output (a letter, `yes`/`no`, `uppercase`/`lowercase` as appropriate). Use deterministic greedy decoding, stop at the first newline/explicit terminator and fix maximum output length. `MentraLM.generate` currently samples via `torch.multinomial`; do not use stochastic generation to score a high-stakes exam.
 - **Grading:** pure independent answer-function and strict type-aware equality. Whitespace trimming is permitted; case-sensitive checks for case-dependent answers. Missing, extra, echoed, multi-answer, or malformed outputs fail. There is **no external LLM-as-judge**, partial credit by impression, or training-loss-only pass.
 - **Leakage:** public files may share the 26 *symbols* by necessity; test whether the learner applies knowledge under **new full prompts, letter combinations and held-out templates/seed families**. Do not incorrectly require that individual alphabet letters be unseen. Avoid identical normalized prompt-answer episodes across public splits, disallow exact leaked final prompts, and audit generator lineage. The finite alphabet means passing this suite proves a bounded written-symbol competency, not open-ended reasoning.

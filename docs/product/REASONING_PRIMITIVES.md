@@ -29,14 +29,15 @@ that can only be passed by generalizing, not by memorizing.
 
 ## Lesson order (binding for this block)
 
-Contract mapping: this block *is* the F1â†’F4 curriculum stage content.
-The echo/copy lesson (`datasets/echo/teacher_repeat_*`) remains the F2 stage and is
-already in flight. Order: **F1 â†’ F2 â†’ F3 â†’ F4**, one continuing student.
+Contract mapping: this block *is* the F1→F4 curriculum stage content.
+The echo/copy line was **deleted at owner direction on 2026-11-17**; its
+content is recoverable from git history. Any future F2 attempt requires a
+preregistered amendment before training. Order: **F1 → F2 → F3 → F4**, one continuing student.
 
 | # | Lesson | `stage` | Contract stage | Train rows | Exam (never-trained) |
 |---|---|---|---|---|---|
 | 1 | Same or different? | `same_different` | **F1** input-dependent | 4,000 (3,999 SD) | dev + test_length (L4) |
-| 2 | Repeat-after-me *(existing echo work)* | echo | **F2** copying | see `datasets/echo/` | independent confirmation |
+| 2 | F2 lesson (deleted lineage) | echo | **F2** copying | deleted 2026-11-17 | requires preregistered F2 amendment + fresh run |
 | 3 | Find the match | `matching` | **F3** formal relations | 4,000 | dev + test_length (L4) |
 | 4 | Position in the line | `position` | **F3** | 4,000 | dev + test_length (L4) |
 | 5 | Count the items | `quantity` | **F3/F4** | 4,000 | dev + test_length (L4); **per-level minimums mandatory** |

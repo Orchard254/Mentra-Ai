@@ -1,8 +1,0 @@
-{
-  "schema": "mentra-numbers-echo-dataset-v1",
-  "documents_sha256": "8399918aef71688d284e42c37aa19ed7d9b7f2108e3b8ccaab88977a0936ebd8",
-  "transfer_sha256": "b750e62a3118f4a3432789275836a80609a0d1dd2ee9518a15c5ff0d86eb2aa3",
-  "retention_sha256": "47e5f4c9a067b59b143502e1a6181545f6ffff5ac1d2cff6dfc5183b83a18212",
-  "status": "disposable_experiment_only",
-  "license": "CC0-1.0"
-}

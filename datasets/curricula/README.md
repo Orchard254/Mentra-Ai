@@ -13,12 +13,14 @@ scratchpad. If it isn't a lesson sequence, it doesn't belong here.
 | `english/academy_native_v05/` | Native V2 Academy English corpus v0.5.0 — 216 records (184 TRAIN + 32 DEV) | Academy English line (prerequisite to the future KICD pathway) |
 | `english/academy_batch04_v0.6.0` … `academy_native_v11_copying` | Academy English staging batches, validated candidates and preregistered answer-masked lesson candidates | Academy English line, pre-curriculum/staging |
 | `english/academy_native_v12_copy_drill` … `v13_selection_drill` | Randomized copying/selection drill candidates (**untracked, in flight**) | Academy English line, candidates |
+| `k0/` | K0 alphabet lesson public DEVELOPMENT exercises — 255 teaching / 120 validation / 120 diagnostic | **K0** (staged) |
 | `english/editorial_kicd_alignment_2026-11-15`, `english/implicit_teaching_alternatives_v0.1.0` | KICD alignment audits and proposed (unapproved) alternatives — **not training data** | KICD alignment reviews |
 
 ## Rules (binding)
 
-1. **No experiments.** Disposable V2 experiments (echo/teacher-repeat, numbers-echo)
-   live in `datasets/echo/` and `datasets/numbers/`, never here.
+1. **No experiments.** Disposable V2 experiments were deleted at owner
+   direction on 2026-11-17; any new experiment requires a new lesson ID on
+   `docs/product/CURRICULUM_MAP.md` and never lands in `curricula/`.
 2. **No fixtures or smoke files.** `datasets/examples/` is infrastructure only.
 3. **No archived V1 material.** `datasets/academy/remediation/` is the V1 archive
    boundary — historical reference, never curriculum.
@@ -38,5 +40,5 @@ scratchpad. If it isn't a lesson sequence, it doesn't belong here.
 ## Relationship to `datasets/` as a whole
 
 `datasets/` is now split into two zones — the **curriculum** (this folder) and
-the **non-curriculum** (everything else; see `../README.md`). Both are invented
+the **non-curriculum** (everything else; see `../README.md`). Both are inventoried
 in the catalog: `docs/operations/DATASETS.md` and `dataset-catalog.json`.

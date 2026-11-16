@@ -226,3 +226,47 @@ def test_micro_update_cannot_mix_a_different_concept_into_the_target_batch():
         TeacherDecisionEngine(WrongConceptTeacher()).decide(
             TeacherContext(graph, profile, pending_verified_targets=targets)
         )
+
+
+def test_teacher_targets_the_concept_of_a_prerequisite_response():
+    response = StudentResponse("syllables", False, AssistanceLevel.NONE, 1, ErrorKind.PROCEDURAL)
+    decision = TeacherDecisionEngine().decide(
+        TeacherContext(curriculum(), profile_for_words(ConceptStatus.UNKNOWN), response)
+    )
+    assert decision.action is TeachingAction.GIVE_HINT
+    assert decision.target_concept_id == "syllables"
+
+
+def test_pending_micro_sequence_cannot_mix_concepts():
+    targets = (
+        VerifiedTeachingTarget("one", "words", "train/words/one", VerifierKind.DETERMINISTIC),
+        VerifiedTeachingTarget("two", "letters", "train/letters/two", VerifierKind.DETERMINISTIC),
+    )
+    with pytest.raises(ValueError, match="one concept"):
+        TeacherContext(curriculum(), profile_for_words(ConceptStatus.GUIDED), pending_verified_targets=targets)
+
+
+def test_weight_update_decision_does_not_carry_unrelated_association_payload():
+    graph = curriculum()
+    profile = LearnerProfile(concepts=(
+        evidence("letters", ConceptStatus.TRANSFER_VERIFIED),
+        evidence("syllables", ConceptStatus.TRANSFER_VERIFIED),
+        evidence("words", ConceptStatus.GUIDED, association_ids=("letters", "syllables")),
+    ))
+    targets = tuple(
+        VerifiedTeachingTarget(f"target-{i}", "words", f"train/words/{i}", VerifierKind.DETERMINISTIC)
+        for i in range(3)
+    )
+    decision = TeacherDecisionEngine().decide(TeacherContext(graph, profile, pending_verified_targets=targets))
+    assert decision.action is TeachingAction.REQUEST_WEIGHT_UPDATE
+    assert decision.association_ids == ()
+    assert decision.illustration_mode is IllustrationMode.NONE
+
+
+def test_teacher_contract_rejects_untyped_or_invalid_control_values():
+    with pytest.raises(ValueError, match="verifier kind"):
+        VerifiedTeachingTarget("target", "words", "train/words/target", "not-a-verifier")
+    with pytest.raises(ValueError, match="positive integer"):
+        TeacherContext(curriculum(), profile_for_words(), min_targets_per_update=1.5)
+    with pytest.raises(ValueError, match="typed assistance"):
+        StudentResponse("words", False, "none", 1)

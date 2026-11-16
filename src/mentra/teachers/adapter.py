@@ -37,8 +37,9 @@ class RuleBasedTeacher:
 
         if len(context.pending_verified_targets) >= context.min_targets_per_update:
             target_ids = tuple(item.target_id for item in context.pending_verified_targets)
+            update_concept_id = context.pending_verified_targets[0].concept_id
             return self._make(
-                context, TeachingAction.REQUEST_WEIGHT_UPDATE, active_id, TeachingStrategy.NONE,
+                context, TeachingAction.REQUEST_WEIGHT_UPDATE, update_concept_id, TeachingStrategy.NONE,
                 "Request a micro-update using only these independently verified target records.",
                 "The verified teaching sequence reached the configured threshold of "
                 f"{context.min_targets_per_update} targets.",
@@ -49,7 +50,7 @@ class RuleBasedTeacher:
         if response and not response.correct:
             if response.missing_prerequisite_id:
                 missing_status = curriculum.required_status_for(
-                    response.missing_prerequisite_id, active_id
+                    response.missing_prerequisite_id, response.concept_id
                 )
                 if missing_status and learner.status(response.missing_prerequisite_id) < missing_status:
                     return self._make(
@@ -60,13 +61,13 @@ class RuleBasedTeacher:
                     )
             if response.attempt_number == 1:
                 return self._make(
-                    context, TeachingAction.GIVE_HINT, active_id, TeachingStrategy.HINT,
+                    context, TeachingAction.GIVE_HINT, response.concept_id, TeachingStrategy.HINT,
                     "Give one small hint without revealing the answer; connect it to demonstrated knowledge.",
                     f"The first attempt was incorrect ({response.error_kind.value}); "
                     "provide limited support before changing strategy.",
                 )
             return self._make(
-                context, TeachingAction.CHANGE_EXPLANATION, active_id, TeachingStrategy.ALTERNATIVE_EXPLANATION,
+                context, TeachingAction.CHANGE_EXPLANATION, response.concept_id, TeachingStrategy.ALTERNATIVE_EXPLANATION,
                 "Change the explanation and example; do not repeat the same wording or expose an exam answer.",
                 f"The student remains incorrect after {response.attempt_number} attempts; "
                 "switch the teaching approach.",
@@ -74,7 +75,7 @@ class RuleBasedTeacher:
 
         if response and response.correct and response.assistance is not AssistanceLevel.NONE:
             return self._make(
-                context, TeachingAction.INDEPENDENT_ATTEMPT, active_id, TeachingStrategy.INDEPENDENT_PRACTICE,
+                context, TeachingAction.INDEPENDENT_ATTEMPT, response.concept_id, TeachingStrategy.INDEPENDENT_PRACTICE,
                 "Fade the assistance and ask for a fresh attempt without hints or a displayed answer.",
                 "The latest correct response required assistance, so independent capability is not yet established.",
             )
@@ -127,12 +128,20 @@ class RuleBasedTeacher:
         rationale: str,
         update_target_ids: tuple[str, ...] = (),
     ) -> TeachingDecision:
-        associations = context.learner.demonstrated_associations(target_id)
-        if strategy in (TeachingStrategy.WORKED_EXAMPLE, TeachingStrategy.HINT,
-                        TeachingStrategy.ALTERNATIVE_EXPLANATION) and associations:
+        association_strategies = (
+            TeachingStrategy.WORKED_EXAMPLE,
+            TeachingStrategy.HINT,
+            TeachingStrategy.ALTERNATIVE_EXPLANATION,
+            TeachingStrategy.FAMILIAR_ASSOCIATION,
+        )
+        associations = (
+            context.learner.demonstrated_associations(target_id)
+            if strategy in association_strategies
+            else ()
+        )
+        if strategy in association_strategies and associations:
             illustration = IllustrationMode.FAMILIAR_ASSOCIATION
-        elif strategy in (TeachingStrategy.WORKED_EXAMPLE, TeachingStrategy.HINT,
-                          TeachingStrategy.ALTERNATIVE_EXPLANATION):
+        elif strategy in association_strategies:
             illustration = IllustrationMode.SYMBOLIC
         else:
             illustration = IllustrationMode.NONE
@@ -175,14 +184,29 @@ class TeacherDecisionEngine:
         if not set(decision.association_ids).issubset(demonstrated):
             raise ValueError("teacher may only use associations backed by demonstrated learner knowledge")
         if decision.action is TeachingAction.TEACH_PREREQUISITE:
-            required = curriculum.required_status_for(decision.target_concept_id, active_id)
+            descendant_id = active_id
+            response = context.latest_response
+            if response and response.missing_prerequisite_id == decision.target_concept_id:
+                descendant_id = response.concept_id
+            required = curriculum.required_status_for(decision.target_concept_id, descendant_id)
             deepest_missing = curriculum.deepest_missing_prerequisite(context.learner)
             if required is None or context.learner.status(decision.target_concept_id) >= required:
                 raise ValueError("teacher cannot assign a prerequisite already satisfied by the learner")
             if decision.target_concept_id != deepest_missing:
                 raise ValueError("teacher must decompose to the deepest unmet prerequisite")
         elif decision.action is not TeachingAction.REQUEST_WEIGHT_UPDATE and decision.target_concept_id != active_id:
-            raise ValueError("non-prerequisite teaching actions must target the active objective")
+            response = context.latest_response
+            response_guidance = {
+                TeachingAction.GIVE_HINT,
+                TeachingAction.CHANGE_EXPLANATION,
+                TeachingAction.INDEPENDENT_ATTEMPT,
+            }
+            if (
+                not response
+                or decision.action not in response_guidance
+                or decision.target_concept_id != response.concept_id
+            ):
+                raise ValueError("teaching actions must target the active objective or latest response concept")
         if decision.illustration_mode is IllustrationMode.FAMILIAR_ASSOCIATION and not decision.association_ids:
             raise ValueError("familiar-association illustrations require demonstrated associations")
         if decision.association_ids and decision.illustration_mode is not IllustrationMode.FAMILIAR_ASSOCIATION:

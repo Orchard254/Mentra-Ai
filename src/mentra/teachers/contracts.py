@@ -82,6 +82,8 @@ class ConceptObjective:
     def __post_init__(self) -> None:
         if not self.concept_id.strip() or not self.learning_goal.strip():
             raise ValueError("concept objectives require an ID and learning goal")
+        if any(not isinstance(item, str) or not item.strip() for item in self.prerequisites):
+            raise ValueError("prerequisite IDs must be non-empty strings")
         if len(set(self.prerequisites)) != len(self.prerequisites) or self.concept_id in self.prerequisites:
             raise ValueError("concept prerequisites must be unique and cannot include the concept itself")
         if self.prerequisite_status < ConceptStatus.INDEPENDENT:
@@ -109,8 +111,10 @@ class ConceptEvidence:
         if not self.concept_id.strip():
             raise ValueError("concept evidence requires a concept ID")
         counts = (self.guided_attempts, self.independent_attempts, self.transfer_passes, self.retention_passes)
-        if any(value < 0 for value in counts):
-            raise ValueError("evidence counts cannot be negative")
+        if any(not isinstance(value, int) or isinstance(value, bool) or value < 0 for value in counts):
+            raise ValueError("evidence counts must be non-negative integers")
+        if any(not isinstance(item, str) or not item.strip() for item in self.association_ids):
+            raise ValueError("association IDs must be non-empty strings")
         if len(set(self.association_ids)) != len(self.association_ids):
             raise ValueError("association IDs must be unique")
         if self.status >= ConceptStatus.INDEPENDENT and self.independent_attempts < 1:
@@ -128,6 +132,8 @@ class LearnerProfile:
     concepts: tuple[ConceptEvidence, ...] = ()
 
     def __post_init__(self) -> None:
+        if any(not isinstance(item, ConceptEvidence) for item in self.concepts):
+            raise ValueError("learner profile requires typed concept evidence")
         ids = [item.concept_id for item in self.concepts]
         if len(set(ids)) != len(ids):
             raise ValueError("learner profile contains duplicate concept evidence")
@@ -227,8 +233,14 @@ class StudentResponse:
     missing_prerequisite_id: str | None = None
 
     def __post_init__(self) -> None:
-        if not self.concept_id.strip() or self.attempt_number < 1:
-            raise ValueError("student responses require a concept ID and positive attempt number")
+        if (
+            not self.concept_id.strip()
+            or not isinstance(self.attempt_number, int)
+            or isinstance(self.attempt_number, bool)
+            or self.attempt_number < 1
+            or not isinstance(self.correct, bool)
+        ):
+            raise ValueError("student responses require a concept ID, boolean result and positive attempt number")
         if self.missing_prerequisite_id and self.error_kind is not ErrorKind.MISSING_PREREQUISITE:
             raise ValueError("a missing prerequisite reference requires the matching error kind")
 
@@ -245,6 +257,8 @@ class VerifiedTeachingTarget:
     def __post_init__(self) -> None:
         if not all(value.strip() for value in (self.target_id, self.concept_id, self.source_ref)):
             raise ValueError("verified targets require an ID, concept and source reference")
+        if not isinstance(self.verifier, VerifierKind):
+            raise ValueError("verified targets require an approved verifier kind")
 
 
 @dataclass(frozen=True)
@@ -256,8 +270,18 @@ class TeacherContext:
     min_targets_per_update: int = 3
 
     def __post_init__(self) -> None:
-        if self.min_targets_per_update < 1:
-            raise ValueError("weight-update threshold must be positive")
+        if not isinstance(self.curriculum, CurriculumContext) or not isinstance(self.learner, LearnerProfile):
+            raise ValueError("teacher context requires typed curriculum and learner profile inputs")
+        if self.latest_response is not None and not isinstance(self.latest_response, StudentResponse):
+            raise ValueError("latest response must use the StudentResponse contract")
+        if any(not isinstance(item, VerifiedTeachingTarget) for item in self.pending_verified_targets):
+            raise ValueError("pending targets must use the VerifiedTeachingTarget contract")
+        if (
+            not isinstance(self.min_targets_per_update, int)
+            or isinstance(self.min_targets_per_update, bool)
+            or self.min_targets_per_update < 1
+        ):
+            raise ValueError("weight-update threshold must be a positive integer")
         target_scope = self.curriculum.ancestors(self.curriculum.active_concept_id) | {
             self.curriculum.active_concept_id
         }
@@ -273,6 +297,8 @@ class TeacherContext:
             raise ValueError("pending verified target IDs must be unique")
         if any(item.concept_id not in target_scope for item in self.pending_verified_targets):
             raise ValueError("verified target is outside the active curriculum path")
+        if len({item.concept_id for item in self.pending_verified_targets}) > 1:
+            raise ValueError("one pending micro-sequence may target only one concept")
 
 
 @dataclass(frozen=True)
@@ -292,6 +318,14 @@ class TeachingDecision:
             self.objective_id, self.target_concept_id, self.instructional_brief, self.rationale
         )):
             raise ValueError("teaching decisions require objective, target, brief and rationale")
+        if not isinstance(self.action, TeachingAction) or not isinstance(self.strategy, TeachingStrategy):
+            raise ValueError("teaching decisions require typed action and strategy values")
+        if not isinstance(self.illustration_mode, IllustrationMode):
+            raise ValueError("teaching decisions require a typed illustration mode")
+        if any(not isinstance(item, str) or not item.strip() for item in self.association_ids):
+            raise ValueError("decision association IDs must be non-empty strings")
+        if any(not isinstance(item, str) or not item.strip() for item in self.update_target_ids):
+            raise ValueError("weight-update target IDs must be non-empty strings")
         if len(set(self.association_ids)) != len(self.association_ids):
             raise ValueError("decision association IDs must be unique")
         if len(set(self.update_target_ids)) != len(self.update_target_ids):

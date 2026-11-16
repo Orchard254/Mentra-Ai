@@ -90,7 +90,12 @@ DISCOVERY = (
 
 def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list[int], int, int]:
     """Independent arithmetic oracle; unique wording and groups protect partitions."""
-    stage_id = STAGES.index(stage) if stage in STAGES else len(STAGES) + FOUNDATION_STAGES.index(stage)
+    if stage in STAGES:
+        stage_id = STAGES.index(stage)
+    elif stage in FOUNDATION_STAGES:
+        stage_id = len(STAGES) + FOUNDATION_STAGES.index(stage)
+    else:
+        stage_id = len(STAGES) + len(FOUNDATION_STAGES) + PROGRESSIVE_STAGES.index(stage)
     split_id = PARTITIONS.index(split)
     start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
     amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))

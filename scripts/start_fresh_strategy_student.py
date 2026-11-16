@@ -270,6 +270,8 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool, resume: bool,
         if not launch.exists():
             raise ValueError("cannot resume: original launch.json not found")
         existing = json.loads(launch.read_text(encoding="utf-8"))
+        if existing.get("prepare_only"):
+            raise ValueError("a preparation-only directory cannot be resumed as a training lineage")
         plan = Plan(**existing["plan"])
         plan.validate()
         manifest = Path(existing["manifest"])
@@ -280,8 +282,6 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool, resume: bool,
             raise ValueError("original Step 0 checkpoint changed")
         if prepare_only:
             raise ValueError("--prepare-only cannot be combined with --resume")
-        if existing["prepare_only"]:
-            raise ValueError("a preparation-only directory cannot be resumed as a training lineage")
     else:
         if out.exists():
             raise ValueError(f"fresh run output already exists: {out}")

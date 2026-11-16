@@ -236,13 +236,26 @@ class CurriculumAnswerKeyEvaluator:
 
 
 class CurriculumProgressionVerifier:
-    """Require the curriculum's complete mastery status and prerequisite evidence."""
+    """Fail closed unless an independent sealed-probe assessor verifies this checkpoint."""
 
-    def independently_qualifies(self, context: TeacherContext) -> bool:
-        objective = context.curriculum.objective_for(context.curriculum.active_concept_id)
-        if context.learner.status(objective.concept_id) < objective.mastery_status:
+    def __init__(self, assessor: Protocol | None = None) -> None:
+        self.assessor = assessor
+
+    def independently_qualifies(self, context: TeacherContext, checkpoint_sha256: str) -> bool:
+        if self.assessor is None or not re.fullmatch(r"[0-9a-f]{64}", checkpoint_sha256):
             return False
-        return context.curriculum.deepest_missing_prerequisite(context.learner) is None
+        objective = context.curriculum.objective_for(context.curriculum.active_concept_id)
+        if context.curriculum.deepest_missing_prerequisite(context.learner) is not None:
+            return False
+        result = self.assessor.assess(context, checkpoint_sha256)
+        if not isinstance(result, dict):
+            raise TypeError("independent assessor must return a structured evidence report")
+        if (result.get("checkpoint_sha256") != checkpoint_sha256
+            or result.get("concept_id") != objective.concept_id
+            or result.get("transfer_passed") is not True
+            or result.get("retention_passed") is not True):
+            return False
+        return context.learner.status(objective.concept_id) >= objective.mastery_status
 
 
 

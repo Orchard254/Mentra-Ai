@@ -59,6 +59,11 @@ def _batch(rows: list[tuple[torch.Tensor, torch.Tensor]], size: int):
     return batches
 
 
+def first_token_weight_for_example(training_config: dict, *, replay: bool) -> float:
+    """Keep a target-lesson decision weight off unrelated prior-skill replay."""
+    return 1.0 if replay else float(training_config.get("decision_token_weight", 1.0))
+
+
 def guided_supervision_for(method: str, step: int) -> bool:
     """Predeclared exposure schedule, not chosen from protected exam outcomes.
 
@@ -132,7 +137,7 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
     for step in range(start + 1, stop + 1):
         if totals["seconds"] + time.perf_counter() - started > cfg["max_seconds"]:
             raise RuntimeError("lesson runtime exhausted; recover last immutable step within original budget")
-        rows, new_count, old_count = [], 0, 0
+        rows, row_first_weights, new_count, old_count = [], [], 0, 0
 
         def consume(index: int, old: bool, quota: int | None = None):
             nonlocal new_count, old_count
@@ -161,6 +166,8 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
                     by_target[target] = by_target.get(target, 0) + count
             totals["examples"][e.id] = totals["examples"].get(e.id, 0) + 1
             rows.append((x, y))
+            if "decision_token_weight" in cfg:
+                row_first_weights.append(first_token_weight_for_example(cfg, replay=old))
 
         for slot in range(cfg["batch_size"] * cfg["gradient_accumulation"]):
             if strategy_contract:
@@ -178,8 +185,14 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
                 consume(int(torch.randint(len(replay), (), generator=session.rng)), True, required - old_count)
         before = [p.detach().clone() for p in student.model.parameters()]
         batches = _batch(rows, cfg["batch_size"])
-        metric = (session.update(batches, first_label_weight=cfg["decision_token_weight"])
-                  if "decision_token_weight" in cfg else session.update(batches))
+        if "decision_token_weight" in cfg:
+            weight_batches = [
+                torch.tensor(row_first_weights[start:start + cfg["batch_size"]], dtype=torch.float32)
+                for start in range(0, len(row_first_weights), cfg["batch_size"])
+            ]
+            metric = session.update(batches, first_label_weights=weight_batches)
+        else:
+            metric = session.update(batches)
         delta = math.sqrt(sum(float((p.detach() - b).double().square().sum())
                               for p, b in zip(student.model.parameters(), before)))
         if not math.isfinite(delta) or delta == 0:

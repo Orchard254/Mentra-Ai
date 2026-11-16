@@ -37,6 +37,10 @@ FOUNDATION_STAGES = (
 )
 PROGRAMS = {"original": STAGES, "foundation-first": FOUNDATION_STAGES}
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
+# More held-out cases make the 75% per-family gate measurable beyond 2 questions.
+FOUNDATION_SPLIT_COUNTS = {
+    "diagnostic": 8, "validation": 16, "transfer": 16, "examination": 16,
+}
 SOURCE = {
     "source": "Mentra original deterministic, arithmetic-verified engineering teaching",
     "license": "CC0-1.0", "verified": True, "authorized": True,
@@ -97,8 +101,8 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
                   "Compare their values instead of always picking one position.")
         family = "larger-first" if index % 2 == 0 else "larger-second"
     elif stage == "successor":
-        offsets = {"train": 0, "diagnostic": 30, "validation": 36,
-                   "transfer": 44, "examination": 52}
+        offsets = {"train": 0, "diagnostic": 30, "validation": 38,
+                   "transfer": 54, "examination": 70}
         number = 1 + index + offsets[split]
         problem = f"What whole number immediately follows {number} when counting by ones?"
         answer, evaluator = str(number + 1), "numeric"
@@ -143,17 +147,32 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     else:
         raise ValueError("unsupported stage")
     group = f"staged/{stage}/{split}/{kind}/{task}"
-    result = {
-        "id": f"{group}/{index}", "skill": f"strategy-{stage}",
-        "problem": problem, "answer": answer, "evaluator": evaluator,
-        "explanation": explanation,
-        "hints": [
+    foundation_hints = {
+        "quantity": ("Find the vertical bars.", "Count each bar once.",
+                     "Ignore the other symbols.", "Use the worked counting steps."),
+        "order": ("Read both values.", "Compare the values, not their positions.",
+                  "Find the larger quantity.", "Use the worked comparison steps."),
+        "successor": ("Read the starting number.", "Count forward one step.",
+                      "Find the number after it.", "Use the worked next-number steps."),
+    }
+    hints = (
+        [{"level": level, "text": hint} for level, hint in
+         enumerate(foundation_hints[stage], start=1)]
+        if stage in foundation_hints else
+        [
             {"level": 1, "text": "Read carefully."},
             {"level": 2, "text": "Compare values."},
             {"level": 3, "text": "Check a rule."},
             {"level": 4, "text": "Follow the worked method."},
-        ],
-        "worked_steps": list(worked), "illustration": values, "difficulty": 1.0,
+        ]
+    )
+    result = {
+        "id": f"{group}/{index}", "skill": f"strategy-{stage}",
+        "problem": problem, "answer": answer, "evaluator": evaluator,
+        "explanation": explanation,
+        "hints": hints,
+        "worked_steps": list(worked),
+        "illustration": values if stage in STAGES else problem, "difficulty": 1.0,
         "family": family, "template": group, "generation_group": group,
         "source_group": group, "language": "en", "subject": "mathematics",
         "concepts": ["attention", "comparison", "verification"],
@@ -169,11 +188,12 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     return result
 
 
-def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None) -> Path:
+def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None,
+                *, split_counts: dict[str, int] | None = None) -> Path:
     """Build immutable, split-disjoint candidate lessons with stage-specific gates."""
     root.mkdir(parents=True, exist_ok=False)
     for partition in PARTITIONS:
-        count = plan.train_cases if partition == "train" else SPLIT_COUNTS[partition]
+        count = plan.train_cases if partition == "train" else (split_counts or SPLIT_COUNTS)[partition]
         rows = []
         for index in range(count):
             kinds = (("add", "multiply") if stage in ("selection", "application") else
@@ -237,7 +257,9 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     previous = None
     lessons = []
     for stage in PROGRAMS[program]:
-        path = build_stage(out / "lessons" / stage, plan, stage, previous)
+        split_counts = FOUNDATION_SPLIT_COUNTS if program == "foundation-first" else SPLIT_COUNTS
+        path = build_stage(out / "lessons" / stage, plan, stage, previous,
+                           split_counts=split_counts)
         lessons.append((stage, path, Lesson.load(path)))
         previous = stage
     check_leakage([exercise for _, _, lesson in lessons for exercise in lesson.exercises])

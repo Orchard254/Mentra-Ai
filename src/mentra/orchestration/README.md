@@ -13,6 +13,6 @@
 
 ## Important integration gap
 
-The existing Academy stage trainer does not yet expose the safe within-lesson micro-update port required by the contract. Do not adapt it by chaining unaccepted candidate checkpoints through the accepted-parent registry. A native adapter must be designed and tested against verified V2 lesson sources before this runner can update the actual student.
+The native V2 adapter is implemented in training/teacher_updates.py and uses the V2 BPE/4096-token trainer, exact optimizer recovery and the 15% prior-lesson rehearsal policy. Each micro-update writes an immutable unaccepted candidate step descended from the original accepted parent. The accepted ledger remains read-only; final lesson acceptance still requires independent new-skill and prior-skill review. Do not substitute the legacy byte-model Academy stage trainer.
 
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`. Keep the domain below 400 physical lines, use injected ports, and introduce no import-time I/O, network access or training.

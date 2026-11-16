@@ -1,0 +1,41 @@
+"""Adaptive, evidence-bounded teaching for Mentra."""
+from .adapter import RuleBasedTeacher, TeacherDecisionEngine
+from .contracts import (
+    AssistanceLevel,
+    ConceptEvidence,
+    ConceptObjective,
+    ConceptStatus,
+    CurriculumContext,
+    ErrorKind,
+    IllustrationMode,
+    LearnerProfile,
+    StudentResponse,
+    TeacherAdapter,
+    TeacherContext,
+    TeachingAction,
+    TeachingDecision,
+    TeachingStrategy,
+    VerifiedTeachingTarget,
+    VerifierKind,
+)
+
+__all__ = [
+    "AssistanceLevel",
+    "ConceptEvidence",
+    "ConceptObjective",
+    "ConceptStatus",
+    "CurriculumContext",
+    "ErrorKind",
+    "IllustrationMode",
+    "LearnerProfile",
+    "RuleBasedTeacher",
+    "StudentResponse",
+    "TeacherAdapter",
+    "TeacherContext",
+    "TeacherDecisionEngine",
+    "TeachingAction",
+    "TeachingDecision",
+    "TeachingStrategy",
+    "VerifiedTeachingTarget",
+    "VerifierKind",
+]

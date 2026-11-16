@@ -78,11 +78,14 @@
       ]
     },
     "teachers": {
-      "responsibility": "Generate optional independently verified lesson candidates",
-      "status": "reserved",
+      "responsibility": "Choose adaptive instructional actions from curriculum objectives and learner evidence; decompose prerequisites, select demonstrated associations and illustrations, request verified micro-updates, and recommend progression without certifying mastery.",
+      "status": "active",
       "entry_module": "src/mentra/teachers/adapter.py",
       "test_module": "tests/unit/test_teachers.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "adapter.py",
+        "contracts.py"
+      ]
     },
     "concepts": {
       "responsibility": "Investigate reusable conceptual and relational representations",

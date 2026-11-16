@@ -22,6 +22,15 @@ See [ADR 0005](../architecture/adr/0005-foundation-lessons.md), [the foundation 
 
 **Develop one project-owned neural student which is progressively educated through small, prerequisite-based lessons, examined for genuine mastery, and then continues learning the next lesson from its existing weights while retaining and reusing earlier knowledge.**
 
+## Curriculum–teacher–student authority
+
+The curriculum guides both teacher and student by defining learning objectives, prerequisite relationships, and mastery criteria. The teacher is responsible for **how the student learns**: instructional method, concept decomposition, pacing, worked examples, illustrations, associations, hints, alternative explanations, and when a verified micro-sequence is ready for a weight update. The student develops capability through its own attempts and native weight updates.
+
+The teacher may adapt the route, but may not silently change the curriculum's destination or mastery criteria. The teacher can recommend an advance; the independent progression and evaluation mechanisms remain responsible for verifying mastery, transfer, retention, and checkpoint acceptance. Student mistakes are diagnostic evidence, never automatically correct training targets.
+
+The provider-neutral decision contract and current implementation boundary are defined in [the Curriculum–Teacher–Student Contract](TEACHER_CONTRACT.md).
+
+
 The educational design is inspired by the owner's experience in Kenya's 8-4-4 system: kindergarten letter recognition and uppercase/lowercase distinctions; combining letters (`m + a → ma`) and syllables (`ma + ma → mama`); connecting drawn objects and words; sentences and reasoning; and eventually composing original paragraphs by roughly Class 3. The **school structure is the product teaching method**, not a tentative comparison with conventional pretraining. School years/classes express illustrative competency stages, not elapsed model training time. Subjects may progress at different rates.
 
 It is normal to use PyTorch, backpropagation, continued pretraining, fine-tuning, adapters or curriculum-learning techniques. We are not obligated to invent weight updates from scratch. **The neural student itself must be project-owned, trained from its own initialization and independently runnable**; a teacher LLM must never silently replace the student at inference.
@@ -89,7 +98,7 @@ All lesson authors and teaching agents MUST implement:
 
 **Feedback and learning algorithms:** supervised learning uses independently verified correct targets and differentiable prediction loss. Reinforcement learning optimizes behavior against a reward signal; oral correction, writing practice or mathematical error penalties do **not** automatically imply reinforcement learning. No coercion, corporal punishment or anthropomorphic suffering analogies belong in the AI design. Reward-based training is optional, with explicit verifiable objectives and measured risk.
 
-**Data ownership:** agents own lesson dataset design/generation, examples, independent answer verifiers and strict train/diagnostic/validation/sealed-exam separation. Other LLMs may help propose educational material only when independently checked. An external teacher never substitutes for the student at inference, supplies unverified truths, or incurs paid API usage without owner approval.
+**Data ownership:** agents own lesson dataset design/generation, examples, independent answer verifiers and strict train/diagnostic/validation/sealed-exam separation. An optional teacher model may propose instructional decisions, explanations, illustrations and lesson candidates through the provider-neutral teacher interface. Its proposals must be checked against the active curriculum and learner evidence; any target used for training must have independent verification and provenance. A teacher never substitutes for the student at inference or directly changes student weights. Paid external services require owner approval.
 
 **Human-like forgetting insight:** regression is expected to be possible, but the learner must detect *material* forgetting and protect accepted checkpoint lineages. Track both old-skill performance and **time/examples to relearn** a weakened skill compared with its initial acquisition. Prefer natural reuse and targeted correction to unnecessary exhaustive rehearsal.
 

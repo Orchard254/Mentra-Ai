@@ -23,8 +23,8 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
 | Training | `training` | Implemented (scratch + exact **same-data** resume) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
-| Curriculum | `curriculum` | Reserved | per-subject lessons, prerequisite graph, K0 exam, diagnosis/remediation, competency-based promotion |
-| Teachers | `teachers` | Reserved | licensed adapters, independent verification, token/cost audit |
+| Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
+| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy) | external provider adapters, independently verified lesson generation and live orchestration integration |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
 | Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |

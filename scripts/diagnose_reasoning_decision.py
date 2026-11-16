@@ -122,8 +122,8 @@ def inspect_run(root: Path) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", nargs="+",
-                        default=["runs/reasoning-primitives-001",
-                                 "runs/reasoning-primitives-002"],
+                        default=[Path("runs/reasoning-primitives-001"),
+                                 Path("runs/reasoning-primitives-002")],
                         type=Path)
     args = parser.parse_args()
     for root in args.runs:

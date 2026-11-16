@@ -259,6 +259,56 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Fresh native strategy student — real training and replay-safe checkpoints
+
+Use this independent V2 engineering launcher to initialize **new neural weights**,
+freeze a tokenizer sourced from TRAIN examples only, teach discovery strategies,
+and assess solution/strategy transfer separately. It uses the existing native
+Transformer and controlled Academy runner, not a pretrained chatbot or an
+external inference service. All checkpoint roots, original lesson partitions,
+candidate weights and reports are stored under a fresh output directory; no
+existing accepted checkpoint or V1 file is changed.
+
+Preview the generated curriculum without training:
+
+```powershell
+python scripts/start_fresh_strategy_student.py --prepare-only --out runs/fresh-strategy-preview
+```
+
+Train a new student. The command prints the exact Step 0 checkpoint path and
+SHA-256, model shape, planned steps and live immutable checkpoint progress,
+followed by first/last loss, candidate checkpoint, raw train/transfer examples
+and separate solution/strategy metrics. It never treats synthetic public
+examinations as official independent graduation evidence.
+
+```powershell
+python scripts/start_fresh_strategy_student.py --out runs/fresh-strategy-001 --steps 300 --train-cases 12 --device cpu
+```
+
+For a short end-to-end machine check without pretending the student has learned
+the skill:
+
+```powershell
+python scripts/start_fresh_strategy_student.py --out runs/fresh-strategy-smoke-001 --steps 3 --train-cases 2 --width 32 --layers 1 --batch-size 2 --device cpu
+```
+
+For interrupted runs, rerun the *same immutable schedule*:
+
+```powershell
+python scripts/start_fresh_strategy_student.py --resume --out runs/fresh-strategy-001
+```
+
+Do not reuse an output directory to start a new student. Candidate rejection
+is a normal scientific result; the previous Step 0 checkpoint remains safe.
+The exercise corpus is programmatically checked, original **engineering data**
+with only addition and multiplication series. The strategy target includes
+selecting differences/ratios **and performing the first intermediate
+comparison**; teacher discovery phases enter guided training contexts while
+final answers remain the supervised targets. More diverse, independently
+verified lessons and controlled comparisons are needed before claiming
+reasoning or transferable strategy learning.
+
+
 ### Strategy learning: discover the rule
 
 Native V2 can now teach **two separate targets** within one lesson:

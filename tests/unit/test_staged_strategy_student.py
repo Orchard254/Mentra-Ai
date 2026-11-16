@@ -132,6 +132,36 @@ def test_foundational_arithmetic_and_balanced_order():
         assert families.count("larger-second") == 4
 
 
+def test_quantity_transfer_does_not_change_distractor_vocabulary():
+    """Counting transfer must not be a disguised punctuation-domain exam."""
+    symbols = {".", ":", "~", "-", "+"}
+    observed = {}
+    all_prompts = set()
+    limits = {
+        "train": 30, "diagnostic": 8, "validation": 16,
+        "transfer": 16, "examination": 16,
+    }
+    for split, limit in limits.items():
+        left_chars, right_chars, counts = set(), set(), set()
+        for index in range(limit):
+            example = teaching_record("quantity", split, index, "add", "answer")
+            assert example["problem"] not in all_prompts
+            all_prompts.add(example["problem"])
+            contents = example["problem"].split("[", 1)[1].split("]", 1)[0].split()
+            left, right = contents[0], contents[-1]
+            assert set(left) <= symbols and len(set(left)) == 1
+            assert set(right) <= symbols and len(set(right)) == 1
+            assert all(mark == "|" for mark in contents[1:-1])
+            assert len(contents) - 2 == int(example["answer"])
+            left_chars.add(left[0]); right_chars.add(right[0])
+            counts.add(int(example["answer"]))
+        observed[split] = (left_chars, right_chars, counts)
+    for split in ("train", "validation", "transfer", "examination"):
+        assert observed[split][0] == symbols
+        assert observed[split][1] == symbols
+        assert observed[split][2] == set(range(1, 10))
+
+
 def test_invalid_program_rejected_without_creating_files(tmp_path):
     out = tmp_path / "invalid"
     with pytest.raises(ValueError, match="unrecognized staged training program"):

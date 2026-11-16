@@ -24,7 +24,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Training | `training` | Implemented (scratch + exact **same-data** resume) | complete V2 new-lesson continuation and teacher-directed micro-update integration, parent/child lineage, old-skill retention |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
 | Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
-| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy) | external provider adapters, independently verified lesson generation and live orchestration integration |
+| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy) | live V2 inference/evaluator adapters, external provider adapters and independently verified lesson generation |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
 | Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |

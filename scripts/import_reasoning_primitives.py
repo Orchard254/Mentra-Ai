@@ -346,7 +346,8 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
     for stage in STAGES:
         train = balanced_select(
             rows["train"][stage], train_per_stage, plan.seed, stage,
-            excluded_signatures=frozenset(occupied))
+            excluded_signatures=frozenset(
+                occupied | excluded_signatures[stage]))
         train_signatures = {problem_signature(row["prompt"]) for row in train}
         dev = balanced_select(
             rows["dev"][stage], dev_per_stage, plan.seed, stage,

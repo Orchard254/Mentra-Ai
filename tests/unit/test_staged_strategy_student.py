@@ -9,7 +9,7 @@ import pytest
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from scripts.start_fresh_strategy_student import Plan
 from scripts.start_staged_strategy_student import (
-    FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_launch,
 )
 
@@ -198,6 +198,57 @@ def test_small_quantity_boards_are_distinct_across_partitions():
             assert min(counts.values()) >= 5
     for split in ("diagnostic", "validation", "transfer", "examination"):
         assert not boards_by_split["train"] & boards_by_split[split]
+
+
+def test_quantity_extension_stages_have_real_new_layouts_and_gates(tmp_path):
+    """Continue 1-4, then 1-5, then 1-6 without old-stage duplicates."""
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    lessons = []
+    prev = "quantity-small"
+    for limit, stage in enumerate(EXTENSION_STAGES, 4):
+        path = build_stage(
+            tmp_path / stage, plan, stage, prev,
+            split_counts=FOUNDATION_SPLIT_COUNTS,
+        )
+        lesson = Lesson.load(path)
+        assert lesson.manifest["prerequisites"] == [f"strategy-{prev}"]
+        assert lesson.manifest["graduation"]["transfer"] == .75
+        assert lesson.manifest["graduation"]["examination"] == .75
+        assert len(lesson.split("train")) == 30
+        assert len(lesson.split("transfer")) == 16
+        widths = set()
+        for split in PARTITIONS:
+            rows = lesson.split(split)
+            assert {int(e.answer) for e in rows} == set(range(1, limit + 1))
+            for e in rows:
+                assert e.problem.startswith("Count the bars inside [")
+                assert e.problem.endswith("]. How many?")
+                board = e.problem.split("[", 1)[1].split("]", 1)[0].split()
+                assert set(board) <= {"|", "."}
+                assert board.count("|") == int(e.answer)
+                assert len(board) >= 10 + 4 * (limit - 4)
+                widths.add(len(board))
+                assert e.family == f"count-plain-{e.answer}"
+        assert len(widths) >= 2
+        lessons.append(lesson)
+        prev = stage
+    check_leakage([e for lesson in lessons for e in lesson.exercises])
+
+
+def test_quantity_extension_fails_closed_without_accepted_source(tmp_path):
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    out = tmp_path / "extension"
+    with pytest.raises(ValueError, match="requires a verified source"):
+        prepare(out, plan, prepare_only=True, program="quantity-extension")
+    assert not out.exists()
+    with pytest.raises(ValueError, match="source launch.json missing"):
+        prepare(out, plan, prepare_only=True, program="quantity-extension",
+                continue_from=tmp_path / "missing")
+    assert not out.exists()
+    with pytest.raises(ValueError, match="requires a verified source"):
+        prepare(out, plan, prepare_only=True, program="original",
+                continue_from=tmp_path / "missing")
+    assert not out.exists()
 
 
 def test_foundational_arithmetic_and_balanced_order():

@@ -160,7 +160,7 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
             marks = "[" + " ".join(cells) + "]"
             problem = f"Count the bars inside {marks}. How many?"
         else:
-            stage_index = tuple(PLAIN_QUANTITY_STAGES).index(stage)
+            stage_index = {"quantity-growing": 1, "quantity-plain": 2}[stage]
             count = 1 + (source_index * 7 + stage_index) % limit
             frame = (source_index * 5 + stage_index) % len(PLAIN_QUANTITY_FRAMES)
             wrapper = (source_index * 3 + stage_index) % len(PLAIN_QUANTITY_WRAPPERS)

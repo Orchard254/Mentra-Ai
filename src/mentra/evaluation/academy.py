@@ -103,14 +103,19 @@ def load_adaptive_probes(
     if probe_type not in {"transfer", "retention"} or not concept_ids or len(set(concept_ids)) != len(concept_ids):
         raise ValueError("adaptive probes require a valid type and explicit unique concept scope")
     probes = load_probes(path, expected_sha256)
+    source_families = {row[field] for row in records for field in ("family", "template_family")}
     if any(
         row.get("probe_type") != probe_type
         or row.get("concept_id") not in concept_ids
         or not isinstance(row.get("category"), str)
         or not row["category"].strip()
+        or not isinstance(row.get("family"), str)
+        or not isinstance(row.get("template_family"), str)
+        or row["family"] in source_families
+        or row["template_family"] in source_families
         for row in probes
     ):
-        raise ValueError("probe type, concept or category is outside the preregistered catalog scope")
+        raise ValueError("probe type, concept, category or source family is outside the preregistered catalog scope")
     if set(row["concept_id"] for row in probes) != set(concept_ids):
         raise ValueError("every requested concept must have heldout probe coverage")
     assert_unseen(probes, records, tokenizer)
@@ -139,8 +144,9 @@ def score_transfer_report(
     if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
         raise ValueError("transfer policy requires a valid accuracy threshold and positive category size")
     items = report.get("items")
-    if report.get("probe_type") != "transfer" or not isinstance(items, list) or not items:
-        raise ValueError("transfer report contains no independently scored probes")
+    if (report.get("probe_type") != "transfer" or not isinstance(items, list) or not items
+        or not report.get("probe_sha256") or len({row.get("id") for row in items}) != len(items)):
+        raise ValueError("transfer report contains no uniquely identified, independently scored probes")
     categories = _probe_category_metrics(items)
     for category, metric in categories.items():
         metric["accuracy"] = metric["correct"] / metric["total"]
@@ -170,12 +176,15 @@ def compare_retention_reports(
     parent_items = parent_report.get("items")
     candidate_items = candidate_report.get("items")
     if (parent_report.get("probe_type") != "retention" or candidate_report.get("probe_type") != "retention"
+        or parent_report.get("probe_sha256") != candidate_report.get("probe_sha256")
         or not isinstance(parent_items, list) or not isinstance(candidate_items, list)):
         raise ValueError("retention comparison requires complete parent and candidate reports")
     parent_by_id = {row.get("id"): row for row in parent_items}
     candidate_by_id = {row.get("id"): row for row in candidate_items}
     if (not parent_by_id or len(parent_by_id) != len(parent_items)
-        or set(parent_by_id) != set(candidate_by_id)):
+        or len(candidate_by_id) != len(candidate_items)
+        or set(parent_by_id) != set(candidate_by_id)
+        or any(parent_by_id[key].get("category") != candidate_by_id[key].get("category") for key in parent_by_id)):
         raise ValueError("parent and candidate must be scored on the exact same unique retention probes")
     if any(not isinstance(row.get("correct"), bool) for row in parent_items + candidate_items):
         raise ValueError("retention reports require boolean correctness for every probe")

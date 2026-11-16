@@ -315,3 +315,51 @@ Drive is a mounted filesystem; OS rename/flush cannot guarantee remote upload be
 a Colab disconnect. After a passed stage, verify its `.sha256.json` against the `.pt`
 file on the restored mount. If latest bytes are missing/corrupt, use a verified
 previous passed checkpoint and a new run folder. Never overwrite accepted weights.
+
+To reproduce the authorized same/different lesson on letters and numerals, restore
+the original accepted V2 backup first, then run the command below with a new output
+folder. This driver requires the accepted file hash and acceptance record; it never
+initializes a replacement student or refits the tokenizer. It supervises answer
+tokens plus EOS while masking prompt labels, reuses native `Session`, includes 15%
+verified historical TRAIN rehearsal, and compares the parent, a fixed-budget
+correct-answer candidate, and an unrelated prior-TRAIN control. The default budget
+is 400 updates of 64 supervised labels per trained arm. Its 256 TRAIN and 128
+held-out questions use disjoint operand families; the held-out answers never update
+weights. It evaluates the same task wording, not broad instruction generalization.
+
+```bash
+python scripts/train_foundation_comparison.py --checkpoint output/v2/sentences/step-00000020.pt --parent-sha256 deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101 --parent-record output/v2/ledger/accepted.json --prior-corpus tests/fixtures/legacy/language/authored.jsonl --out runs/same-different-001
+```
+
+The historical corpus above is used only to verify checkpoint ancestry and rehearse
+that parent's actual TRAIN sources, not as a new production-curriculum release.
+The owner's single-lesson training authorization does not enable all preparation
+materials. `protocol.json` freezes criteria before evaluation; `report.json` keeps
+all raw outputs, TRAIN/held-out measurements, weight changes, retention losses and
+costs. Failed candidates remain separate, and the original accepted checkpoint is
+never overwritten. Runtime snapshots preserve completed updates but this bounded
+driver does not yet expose exact interrupted-run recovery; retain a stopped run
+as incomplete evidence rather than silently repeating its examination.
+
+Local CPU result for `same-different-001` (2026-11-16): **REJECTED**. Each trained
+arm completed 400 real neural updates and 25,600 supervised labels, including
+3,840 rehearsal labels (15%). The tokenizer and accepted parent were unchanged.
+
+| Exact generated answers | Parent | Candidate | Unrelated control |
+|---|---:|---:|---:|
+| TRAIN | 0/256 | 207/256 | 0/256 |
+| Unseen overall | 0/128 | 72/128 | 0/128 |
+| Unseen letters | 0/64 | 37/64 | 0/64 |
+| Unseen numerals | 0/64 | 35/64 | 0/64 |
+
+Candidate answer-format compliance was 100%, but unseen accuracy was only 56.25%
+(the balanced constant-label reference is 50%, and the predeclared requirement was
+80%). Earlier held-out LM losses increased from 7.998841 to 9.087881 for letters
+and from 8.079452 to 9.614797 for sentences, exceeding the 0.25 regression limit.
+A representative error was `SAME? V | V` -> `DIFFERENT`; another was
+`SAME? 8 | 5` -> `SAME`. Response readiness improved, but reliable comparison
+transfer and acceptable retention were not demonstrated. The accepted checkpoint
+remains `deaa56a12deb93b4e2944a97d5174e74963ecdd9aa1751f76c09db978dbb4101`;
+no next lesson is authorized by this failed run. No hosted CI or GPU execution
+was used. All raw responses and both final trained checkpoints were preserved
+separately from the accepted parent.

@@ -9,6 +9,7 @@ from mentra.interfaces.adaptive import (
 )
 from mentra.teachers.contracts import (
     AssistanceLevel,
+    IllustrationMode,
     ConceptObjective,
     ConceptStatus,
     CurriculumContext,
@@ -51,7 +52,7 @@ def make_decision(action):
         "counting", action, "counting",
         TeachingStrategy.WORKED_EXAMPLE if action is TeachingAction.INTRODUCE_CONCEPT
         else TeachingStrategy.INDEPENDENT_PRACTICE,
-        adaptive.IllustrationMode.NONE, (),
+        IllustrationMode.NONE, (),
         "Present one counting task.", "Test the authored counting objective.",
     )
 

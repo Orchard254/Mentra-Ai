@@ -1,0 +1,27 @@
+{
+  "schema": "mentra-foundation-evaluation-policy-v2",
+  "status": "DATA_POLICY_ONLY_NOT_A_TRAINING_AUTHORIZATION",
+  "dataset": "datasets/curricula/Foundation/",
+  "lesson_rule": "Train one declared lesson_id only. Foundation does not require agents to create later-stage datasets before using an available lesson.",
+  "public_development": {
+    "role": "prompt-form transfer diagnostic",
+    "minimum_exact_accuracy_per_skill": 0.95,
+    "not_a_promotion_exam": true
+  },
+  "sealed_source_derived_length_probe": {
+    "path_outside_repo": "C:/Users/orcha/AppData/Local/Temp/opencode/sealed/foundation-exam/sealed-exam.jsonl",
+    "sha256": "51ADC7FA7F540DC81F4CD5CEF382A91E817F4A2051FB3B3E56A448827E167930",
+    "items": 2400,
+    "composition": "400 level-4 records for each of same_different, matching, position, quantity, ordering, and relationships",
+    "status": "read-only diagnostic only; source-derived generator/template overlap means it cannot independently promote an Academy lesson"
+  },
+  "before_any_training": [
+    "Create a lesson-specific TRAIN/diagnostic/development/sealed plan with independently verified answers.",
+    "Provide a sealed exam with disjoint generator seeds and prompt/template families.",
+    "Set per-skill, per-class, and relevant per-level mastery thresholds; never rely on an aggregate score.",
+    "For a later lesson, declare the accepted parent, 15% prior-lesson rehearsal, retention exam, optimizer handling, and costs."
+  ],
+  "claim_boundary": "No Academy stage is earned by this package or this policy.",
+  "initial_candidate": "V2/Foundation/F1/same_different is the available initial candidate when and only when the owner authorizes training.",
+  "later_stage_boundary": "F2 copying, F4 transformations, K0, K1, and language meaning are future curriculum work only if and when directed by the owner."
+}

@@ -1,0 +1,134 @@
+{
+  "schema": "mentra-foundation-dataset-v2",
+  "name": "Foundation",
+  "purpose": "Prepared six-skill foundation lesson pool extracted from the owner-supplied reasoning archive; it is not a requirement to invent additional lessons before using an available slice.",
+  "source": {
+    "archive_name": "Mentra_Reasoning_GitHub_Upload_SAFE.zip / mentra_reasoning_primitives_v01.zip",
+    "archive_sha256": "1415d8f7cfc2fa17f70caa43671942471ab6bb647da7a7dc346b548fa14d915e",
+    "status": "owner-supplied; owner-authorized for this internal curriculum extraction",
+    "staged_source_deleted_after_extraction": true
+  },
+  "files": {
+    "documents.jsonl": {
+      "records": 23891,
+      "sha256": "2f0f21d24c00fcd784efad85bab6155e9a5751996a258e0e528ecc3acb474917",
+      "split": "train",
+      "skill_counts": {
+        "matching": 4000,
+        "ordering": 4000,
+        "position": 4000,
+        "quantity": 4000,
+        "relationships": 4000,
+        "same_different": 3891
+      }
+    },
+    "development.jsonl": {
+      "records": 2381,
+      "sha256": "543336b947d4d8ae3fc132ea8a9b621126dd7270ea07db4cbd1df0fb82c40e4d",
+      "split": "development",
+      "skill_counts": {
+        "matching": 400,
+        "ordering": 400,
+        "position": 400,
+        "quantity": 400,
+        "relationships": 400,
+        "same_different": 381
+      }
+    }
+  },
+  "lesson_catalog": [
+    {
+      "lesson_id": "V2/Foundation/F3/matching",
+      "skill_family": "matching",
+      "train_selector": {
+        "skill_family": "matching",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "matching",
+        "split": "development"
+      }
+    },
+    {
+      "lesson_id": "V2/Foundation/F3/ordering",
+      "skill_family": "ordering",
+      "train_selector": {
+        "skill_family": "ordering",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "ordering",
+        "split": "development"
+      }
+    },
+    {
+      "lesson_id": "V2/Foundation/F3/position",
+      "skill_family": "position",
+      "train_selector": {
+        "skill_family": "position",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "position",
+        "split": "development"
+      }
+    },
+    {
+      "lesson_id": "V2/Foundation/F3/quantity",
+      "skill_family": "quantity",
+      "train_selector": {
+        "skill_family": "quantity",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "quantity",
+        "split": "development"
+      }
+    },
+    {
+      "lesson_id": "V2/Foundation/F3/relationships",
+      "skill_family": "relationships",
+      "train_selector": {
+        "skill_family": "relationships",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "relationships",
+        "split": "development"
+      }
+    },
+    {
+      "lesson_id": "V2/Foundation/F1/same_different",
+      "skill_family": "same_different",
+      "train_selector": {
+        "skill_family": "same_different",
+        "split": "train"
+      },
+      "development_selector": {
+        "skill_family": "same_different",
+        "split": "development"
+      }
+    }
+  ],
+  "split_policy": {
+    "train": "original teaching prompts",
+    "development": "public prompt-form transfer only; it is not sealed and must not be used for tuning after a scored run",
+    "template_families": "grouped by skill and split so validation detects accidental cross-split family reuse",
+    "structural_generalization": "not supplied by this source package; an independently authored/generator-isolated sealed exam is required before any promotion"
+  },
+  "scope_limits": [
+    "Foundation contains the six lessons available in the owner-supplied source archive.",
+    "No additional F2 copying, F4 transformation, K0, K1, or language dataset is required for Foundation preparation or for a future authorized SAME/DIFFERENT lesson.",
+    "Those later curriculum stages may be authored only when the owner directs; their absence is not a Foundation data defect.",
+    "Train exactly one selected lesson_id at a time; do not combine all six as one first lesson."
+  ],
+  "claim_boundary": "Prepared data only; selecting a future authorized lesson still requires its own evaluation plan. No training, acceptance, Academy stage, or learning claim is made here.",
+  "available_lesson_order": [
+    "V2/Foundation/F1/same_different",
+    "V2/Foundation/F3/matching",
+    "V2/Foundation/F3/position",
+    "V2/Foundation/F3/quantity",
+    "V2/Foundation/F3/ordering",
+    "V2/Foundation/F3/relationships"
+  ]
+}

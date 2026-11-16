@@ -45,14 +45,14 @@ everything is *placed*, *quarantined* or *rejected* â€” visibly.
 | # | Lesson | Contract stage | Dataset (measured 2026-11-17) | State | Gate to advance |
 |---|---|---|---|---|---|
 | 0 | F0 readiness diagnostic | F0 | verification harness; no teaching data | engineering evidence only | exists (PR #74); never promoted |
-| 1 | Same or different? (RP-1) | **F1** | `datasets/curricula/mentra_reasoning_primitives_v01/` â€” train 3,999 SD / dev 401 / test_length 400 | **staged + verified; NOT trained** | â‰¥95% dev, â‰¥90% test_length, no F0 regression |
+| 1 | Same or different? (Foundation slice) | **F1 candidate** | `datasets/curricula/Foundation/` — 3,891 TRAIN / 381 public DEVELOPMENT | prepared; NOT trained | independently withheld input combinations, constant-response control, and termination |
 | 2 | Repeat-after-me (echo) | **F2** | teacher-repeat lineage was deleted on 2026-11-17 at owner direction; content remains recoverable from git history (commits `fc59caa`, `f6fc195`, `f8ff3c4`, `216875c`) and from the owner's local backup â€” nothing was learned from it | deleted per owner; regeneration requires rerunning the build pipeline | new preregistered amendment, then run fresh |
 | 2b | Copying drill | F2 | `datasets/curricula/english/academy_native_v12_copy_drill/` â€” 12,062 TRAIN items + 32 sealed transfer probes | **untracked, in flight** | same gate as lesson 2 after review |
-| 3 | Find the match (RP-3â†’) | **F3** | reasoning block `matching` â€” 4,000 train / 400 dev / 400 test_length | staged; NOT trained | â‰¥95% dev, â‰¥90% test_length |
-| 4 | Position in the line (RP-4) | **F3** | reasoning block `position` â€” 4,000/400/400 | staged; NOT trained | same |
-| 5 | Count the items (RP-5) | **F3/F4** | reasoning block `quantity` â€” 4,000/400/400 (train is level-3 skewed) | staged; NOT trained | same **plus per-level â‰¥90%** |
-| 6 | Sort the sequence (RP-6) | **F4** | reasoning block `ordering` â€” 4,000/400/400 | staged; NOT trained | â‰¥95% dev, â‰¥90% test_length |
-| 7 | Who is oldest? (RP-7) | **F4** | reasoning block `relationships` â€” 4,000/400/400 | staged; NOT trained | â‰¥95% dev, â‰¥90% test_length |
+| 3 | Find the match (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — matching: 4,000 TRAIN / 400 public DEVELOPMENT | prepared source pool; NOT trained | lesson-specific preregistration + isolated sealed exam + retention |
+| 4 | Position in the line (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — position: 4,000 / 400 | prepared source pool; NOT trained | lesson-specific preregistration + isolated sealed exam + retention |
+| 5 | Count the items (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — quantity: 4,000 / 400; level-3 skew remains | prepared source pool; NOT trained | per-level thresholds + isolated sealed exam + retention |
+| 6 | Sort the sequence (Foundation source slice) | **F3 candidate** | `datasets/curricula/Foundation/` — ordering: 4,000 / 400 | prepared source pool; NOT trained | lesson-specific design must establish whether it qualifies as F3 or F4 |
+| 7 | Who is oldest? (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — relationships: 4,000 / 400 | prepared source pool; NOT trained | lesson-specific preregistration + isolated sealed exam + retention |
 | 8 | K0 alphabet | **K0** | `datasets/curricula/k0/` (255/120/120 public dev, alphabet) + Academy English `letters` stage in v05/candidates (v05: 9 train + 1 dev; candidates carry 17/3) | present but **not assembled into a K0 lesson**; public validation only | preregistered â‰¥95% per skill family + sealed confirmation |
 | 9 | K1 blending (m+a â†’ ma) | **K1** | **MISSING â€” nothing exists.** Must be authored + verified before K1 | gap | novel combinations + F1â€“F4/K0 retention |
 | 10 | K2 meanings and relations | **K2** | **MISSING** | gap | unseen entities + all prior retention |
@@ -69,14 +69,18 @@ everything is *placed*, *quarantined* or *rejected* â€” visibly.
 | `academy_native_v07â€“v11_*` | preregistered answer-masked lesson candidates (interaction â†’ copying) | staged candidates; v11/v12 copying are the live F2 line |
 | `academy_native_v12_copy_drill`, `v13_selection_drill` | randomized drills, 13k / 20k items, untracked | **in-flight; owner/other-agent custody** â€” do not disturb |
 | `implicit_teaching_alternatives_v0.1.0`, `editorial_kicd_alignment_2026-11-15` | KICD alignment audit + unapproved proposals | **not training data**; KICD-pathway inputs only |
-| `datasets/academy/remediation/` | F-series V1 remediation, manifest-pinned | **DELETED 2026-11-17 by owner; archive boundary overruled by owner act; recoverable from git history** |
-| `datasets/examples/`, `datasets/language/` | smoke fixtures / V2 dev corpus | **DELETED 2026-11-17 by owner; recoverable from git history** |
+| `datasets/academy/remediation/` | F-series V1 remediation, manifest-pinned | **archived V1** â€” historical reference; untouchable |
+| `datasets/examples/`, `datasets/language/` | smoke fixtures / V2 dev corpus | infrastructure + development corpus â€” not curriculum |
 
 ## End-state folder shape (decided and executed 2026-11-17)
 
-- `datasets/` contains only: `curricula/` (all lesson packages on this map) and `README.md` (index).
-- `datasets/echo/`, `datasets/numbers/`, `datasets/language/`, `datasets/examples/` and `datasets/academy/` were deleted at owner direction (2026-11-17); every deleted unit is recoverable from git history.
-- `datasets/curricula/k0/` holds the K0 alphabet exercises (moved with history from `datasets/academy/k0/`).
+- `datasets/` contains only: `curricula/` (all lesson packages on this map),
+  `examples/` (smoke fixtures), `language/` (V2 dev corpus), `README.md`
+  (two-zone index) and `academy/remediation/` (V1 archive, pinned).
+- `datasets/echo/` and `datasets/numbers/` were deleted at owner direction;
+  every deleted unit is recoverable from git history.
+- `datasets/curricula/k0/` holds the K0 alphabet exercises (moved with history
+  from `datasets/academy/k0/`).
 - Nothing was lost that git did not record; the deletions are committed.
 
 ## Honest status of Mentra right now
@@ -98,7 +102,10 @@ K1/K2 gaps above must be filled before any KICD material is legal to teach.
    development-accepted student or a fresh V2 foundation root) â€” or keep V2
    explicitly in development-only mode with no official Academy progression.
    Without one of these, "we start teaching" cannot be said truthfully.
-2. Deletions executed 2026-11-17: `datasets/language/` (V2 tokenizer corpus) and `datasets/examples/` (smoke fixture). V2 CLI docs and the quickstart fixture now reference the Academy English corpus (`datasets/curricula/english/academy_native_v05/documents.jsonl`). Any residual `datasets/language/` or `datasets/examples/` references in docs should be reported, not reintroduced.
+2. Confirm whether to remove the two remaining kept dependencies:
+   `datasets/language/` (29-document V2 tokenizer corpus â€” deleting breaks the
+   V2 CLI docs and four tests) and `datasets/examples/` (quickstart smoke
+   fixture). Until you confirm, both stay.
 3. Next concrete step: preregister the V2 foundation qualification
    (examination, seeds, controls, retention bars) **before** any training run.
    No training starts before that preregistration exists and you approve it.

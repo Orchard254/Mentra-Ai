@@ -43,7 +43,7 @@ class Student:
     def __init__(self):
         self.calls = 0
 
-    def attempt(self, student_id, material):
+    def attempt(self, student_id, checkpoint_sha256, material):
         self.calls += 1
         return "private raw student answer"
 

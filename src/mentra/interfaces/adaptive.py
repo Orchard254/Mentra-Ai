@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from dataclasses import replace
 from typing import Protocol
 
 from ..artifacts.checkpoints import file_sha256
@@ -256,12 +257,7 @@ def build_native_lesson_runner(
         raise ValueError("each curriculum concept must have an explicit stage")
     if any(stage not in options.stages for stage in stage_by_concept.values()):
         raise ValueError("lesson source stage is outside the preregistered V2 training stages")
-    lesson_options = LanguageOptions(
-        **{
-            **options.__dict__,
-            "training_ids": tuple(sorted(selected_ids)),
-        }
-    )
+    lesson_options = replace(options, training_ids=tuple(sorted(selected_ids)))
     corpus = AcademyCorpus(records)
     catalog = build_verified_target_catalog(corpus, identities_by_concept, stage_by_concept)
     trainer = NativeTeacherMicroTrainer(

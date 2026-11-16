@@ -139,7 +139,7 @@ class AuthoredPracticeProvider:
         content = ""
         sources = self.materials.get(decision.target_concept_id, ())
         explanations = [row["explanation"] for row in sources if row["explanation"]]
-        examples = [example for row in sources for example in row["examples"]]
+        examples = [\n            example for row in sources for example in row["examples"]\n            if not re.match(r"^(?:question|q|answer|a|worked answer):", example.strip(), re.IGNORECASE)\n        ]
         if decision.action is TeachingAction.GIVE_HINT:
             first = explanations[0].split(".")[0].strip() if explanations else ""
             content = "Hint: " + first if first else ""

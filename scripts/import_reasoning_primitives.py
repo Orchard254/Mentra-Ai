@@ -283,7 +283,14 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
             allowed = {record["id"] for record in rows["dev"][stage]}
             if not set(ids) <= allowed:
                 raise ValueError(f"excluded DEV identifiers are not from original source: {stage}")
-            excluded[stage].update(ids)
+            # The previous launch prepared all six lessons, but the runner
+            # stops at the first rejected stage. Reserve DEV examples only
+            # for stages that actually opened a neural run. Unattempted
+            # lessons did not expose any evaluation answers and may reuse
+            # their scarce original DEV records (especially quantity L1).
+            attempted = old_run / "runs" / stage / "contract.json"
+            if attempted.is_file():
+                excluded[stage].update(ids)
         excluded_launches[str(old_launch_path)] = file_sha256(old_launch_path)
     source_ledger = accepted_counting_parent(source) if source else None
     if not prepare_only and not source_ledger:

@@ -259,6 +259,68 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Reasoning Primitives v0.1 — V2 staged learning quickstart
+
+The owner-provided, checksum-verified **28,800-example** pack is committed at
+`data/curricula/mentra_reasoning_primitives_v01/` (source commit
+`7f640351`). The V2 adapter is
+`scripts/import_reasoning_primitives.py`; it creates new native
+attempt-first lessons without modifying the original JSONL, V1 code, or any
+previously accepted neural checkpoint.
+
+Stage order: **same_different → matching → position → quantity → ordering →
+relationships**. The importer preserves original IDs, prompts, answers and
+levels, independently checks all 28,800 source labels, and validates exact
+file hashes before writing output. The initial CPU pilot selects **30 TRAIN
+questions** and **80 DEV questions** per skill, balanced by difficulty level
+where available; SAME/DIFFERENT is explicitly balanced by label.
+
+The 80 selected DEV questions are split into 8 diagnostic, 24 validation,
+24 transfer and 24 engineering examination questions. These groups are
+disjoint and are never used for neural weight updates or coached attempts.
+The original 2,400-record, level-4 `test_length` split is **never
+included in supervised training or graduation** and remains available only
+for a future separate generalization probe. The published DEV data are not
+sealed independent exams. The quantity source has only 21 beginner-level
+TRAIN examples and very few beginner DEV examples; the adapter cannot
+manufacture stronger Level 1 coverage from this pack.
+
+Original licensing status remains
+`original_programmatic_owner_review`, authorized here for the
+owner-requested private engineering use, not for wider publication.
+
+The optional neural run must continue from the accepted counting 1–6 lineage
+at `runs/quantity-stratified-002`. It clones the verified evidence
+into a **new** ledger, continues from the accepted weights and replays only
+prior accepted TRAIN examples. Each new stage is gated on 75% transfer,
+examination, and retention with a maximum 10-percentage-point retention
+drop. A rejected candidate never replaces the safe checkpoint.
+
+From branch `experiment/attempt-first-learning`, run:
+
+```powershell
+git pull --ff-only
+python -m pytest -q tests/unit/test_reasoning_primitives_import.py tests/unit/test_staged_strategy_student.py
+python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-001
+```
+
+Preparation does not initialize weights or change lineage. When the tests
+and preparation succeed, explicitly start training with:
+
+```powershell
+python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-001 --continue-from runs/quantity-stratified-002 --steps-per-stage 300 --device cpu
+```
+
+For an interrupted run, preserve the original launch and recover using:
+
+```powershell
+python scripts/import_reasoning_primitives.py --resume --out runs/reasoning-primitives-001
+```
+
+Monitor per-family answer accuracy and the complete prior-skill retention
+results, not only falling training loss. Public synthetic graduation remains
+engineering-only evidence, never proof of independent general reasoning.
+
 ### Split-stratified counting (V2 engineering only)
 
 The first `quantity-consolidation-001` run failed at 40% transfer, despite

@@ -3,14 +3,16 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from dataclasses import asdict
 
 import pytest
 
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
-from scripts.start_fresh_strategy_student import Plan
+from mentra.modeling.language import LanguageConfig
+from scripts.start_fresh_strategy_student import Plan, model_config
 from scripts.start_staged_strategy_student import (
     EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
-    teaching_record, verify_launch,
+    teaching_record, verify_continuation_architecture, verify_launch,
 )
 
 
@@ -198,6 +200,23 @@ def test_small_quantity_boards_are_distinct_across_partitions():
             assert min(counts.values()) >= 5
     for split in ("diagnostic", "validation", "transfer", "examination"):
         assert not boards_by_split["train"] & boards_by_split[split]
+
+
+def test_continuation_checkpoint_compares_full_native_config():
+    """Native checkpoints include config defaults omitted from model_config."""
+    plan = Plan(steps=300, train_cases=30, width=64, layers=2)
+    minimal = model_config(plan)
+    saved = asdict(LanguageConfig(**minimal))
+    assert set(saved) > set(minimal)
+    assert saved["dropout"] == 0.0
+    assert saved["norm_eps"] == 1e-5
+    assert saved["rope_base"] == 10000.0
+    assert verify_continuation_architecture(saved, plan) is None
+    with pytest.raises(ValueError, match="architecture differs"):
+        verify_continuation_architecture(saved, Plan(width=96, layers=2))
+    changed = {**saved, "rope_base": 8000.0}
+    with pytest.raises(ValueError, match="architecture differs"):
+        verify_continuation_architecture(changed, plan)
 
 
 def test_quantity_extension_stages_have_real_new_layouts_and_gates(tmp_path):

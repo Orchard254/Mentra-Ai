@@ -156,6 +156,9 @@ optional practice, not required foundations or prerequisites for required lesson
 `required_lesson_order`: 49 required competencies plus four preserved optional
 copying cards. These are V2 material IDs, not a revival of V1 qualification.
 This selection changes no student weights and does not enable training.
+Same/different practice includes letters and whole-number numerals (including zero
+and multi-digit items). Numeric examples assess written numeral identity, not
+counting, magnitude, arithmetic or equivalence between alternative notations.
 
 **Data location policy (2026-11-15):** `data/curricula/` is the single source of truth for V2 teaching materials and native training corpora. `tests/fixtures/legacy/` stores historical Academy exercises, public remediation evidence, and disposable V2 test corpora, not approved production training data. The former top-level `datasets/` was retired. Historical evidence from earlier Git revisions retains its original paths. V1 student code and lesson code are unchanged.
 

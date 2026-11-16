@@ -112,5 +112,9 @@
     "P3-05",
     "P3-06"
   ],
-  "curriculum_policy": "Copying and exact text reproduction are optional practice, never prerequisites for the required V2 foundation path. The required_lesson_order is the active order; first_release_stages lists inventory coverage only."
+  "curriculum_policy": "Copying and exact text reproduction are optional practice, never prerequisites for the required V2 foundation path. The required_lesson_order is the active order; first_release_stages lists inventory coverage only.",
+  "foundation_entry_domains": [
+    "letter_strings",
+    "whole_number_numerals"
+  ]
 }

@@ -110,8 +110,10 @@ def verified_source(root: Path = DATASET) -> tuple[dict, dict, dict]:
     return manifest, hashes, all_rows
 
 
-def balanced_select(rows: list[dict], count: int, seed: int, stage: str) -> list[dict]:
-    """Deterministic quotas across levels and SAME/DIFFERENT labels."""
+def balanced_select(rows: list[dict], count: int, seed: int, stage: str, *,
+                    excluded_ids: frozenset[str] = frozenset()) -> list[dict]:
+    """Deterministic quotas across levels and SAME/DIFFERENT; exclude used DEV."""
+    rows = [row for row in rows if row["id"] not in excluded_ids]
     if not 1 <= count <= len(rows):
         raise ValueError("requested sample exceeds the original source partition")
     buckets = defaultdict(list)
@@ -253,15 +255,36 @@ def accepted_counting_parent(source: Path) -> dict:
 
 def prepare(out: Path, plan: Plan, *, source: Path | None,
             prepare_only: bool, train_per_stage: int, dev_per_stage: int,
-            dataset: Path = DATASET) -> dict:
+            dataset: Path = DATASET,
+            exclude_dev_from: tuple[Path, ...] = ()) -> dict:
     """Freeze verified source, selected IDs, lesson hashes and accepted parent."""
     out = Path(out).resolve()
     if out.exists():
         raise ValueError(f"output already exists: {out}")
     plan.validate()
-    if not 2 <= train_per_stage <= 30 or dev_per_stage < 40 or dev_per_stage % 10:
-        raise ValueError("train-per-stage must be 2..30; dev-per-stage multiple of ten >=40")
+    if not 2 <= train_per_stage <= 240 or dev_per_stage < 40 or dev_per_stage % 10:
+        raise ValueError("train-per-stage must be 2..240; dev-per-stage multiple of ten >=40")
     manifest, hashes, rows = verified_source(dataset)
+    excluded = {stage: set() for stage in STAGES}
+    excluded_launches = {}
+    for old_run in exclude_dev_from:
+        old_run = Path(old_run).resolve()
+        old_launch_path = old_run / "launch.json"
+        old = json.loads(old_launch_path.read_text(encoding="utf-8"))
+        if (old.get("schema") != SCHEMA or old.get("version") != manifest["version"]
+                or old.get("source_hashes") != hashes
+                or Path(old["source"]).resolve() != Path(dataset).resolve()
+                or set(old.get("selected", {})) != set(STAGES)):
+            raise ValueError(f"excluded run is not the same verified dataset: {old_run}")
+        for stage in STAGES:
+            ids = old["selected"][stage]["dev"]
+            if not isinstance(ids, list) or len(ids) != len(set(ids)):
+                raise ValueError(f"invalid excluded DEV identifiers: {stage}")
+            allowed = {record["id"] for record in rows["dev"][stage]}
+            if not set(ids) <= allowed:
+                raise ValueError(f"excluded DEV identifiers are not from original source: {stage}")
+            excluded[stage].update(ids)
+        excluded_launches[str(old_launch_path)] = file_sha256(old_launch_path)
     source_ledger = accepted_counting_parent(source) if source else None
     if not prepare_only and not source_ledger:
         raise ValueError("training must continue from the accepted counting lineage")
@@ -279,7 +302,9 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
     previous = None
     for stage in STAGES:
         train = balanced_select(rows["train"][stage], train_per_stage, plan.seed, stage)
-        dev = balanced_select(rows["dev"][stage], dev_per_stage, plan.seed, stage)
+        dev = balanced_select(
+            rows["dev"][stage], dev_per_stage, plan.seed, stage,
+            excluded_ids=frozenset(excluded[stage]))
         path = build_stage(out / "lessons" / stage, stage, previous,
                            train=train, dev=dev, plan=plan)
         lesson = Lesson.load(path)
@@ -315,6 +340,8 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
         "initial": source_ledger["safe_checkpoint"] if source_ledger else None,
         "prepare_only": prepare_only, "plan": asdict(plan),
         "selected": selected,
+        "excluded_previous_runs": excluded_launches,
+        "excluded_dev_counts": {stage: len(excluded[stage]) for stage in STAGES},
         "lessons": [{"stage": stage, "manifest": str(path), "hash": lesson.sha256}
                     for stage, path, lesson in lessons],
     }
@@ -327,6 +354,9 @@ def verify_launch(out: Path, launch: dict) -> None:
     if launch.get("schema") != SCHEMA or launch.get("prepare_only"):
         raise ValueError("not an executable reasoning-primitives launch")
     source = Path(launch["source"])
+    for old_path, digest in launch.get("excluded_previous_runs", {}).items():
+        if file_sha256(old_path) != digest:
+            raise ValueError("excluded previous run metadata changed after launch")
     for name, sha in launch["source_hashes"].items():
         if file_sha256(source / name) != sha:
             raise ValueError(f"reasoning source changed: {name}")
@@ -346,13 +376,15 @@ def verify_launch(out: Path, launch: dict) -> None:
 
 def execute(out: Path, plan: Plan, *, source: Path | None, resume: bool = False,
             prepare_only: bool = False, train_per_stage: int = 30,
-            dev_per_stage: int = 80) -> dict:
+            dev_per_stage: int = 80,
+            exclude_dev_from: tuple[Path, ...] = ()) -> dict:
     out = Path(out).resolve()
     if resume:
         launch = json.loads((out / "launch.json").read_text(encoding="utf-8"))
     else:
         launch = prepare(out, plan, source=source, prepare_only=prepare_only,
-                         train_per_stage=train_per_stage, dev_per_stage=dev_per_stage)
+                         train_per_stage=train_per_stage, dev_per_stage=dev_per_stage,
+                         exclude_dev_from=exclude_dev_from)
     if prepare_only:
         return {"status": "prepared", "stages": list(STAGES),
                 "selected_train_per_stage": train_per_stage,
@@ -405,21 +437,27 @@ def main() -> None:
     parser.add_argument("--prepare-only", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--train-per-stage", type=int, default=30)
+    parser.add_argument("--exclude-dev-from", type=Path, action="append", default=[],
+                        help="exclude all DEV examples of earlier reasoning runs, including used exams")
     parser.add_argument("--dev-per-stage", type=int, default=80)
     parser.add_argument("--steps-per-stage", type=int, default=300)
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
     args = parser.parse_args()
-    if args.resume and (args.continue_from or args.prepare_only or
+    if args.resume and (args.continue_from or args.prepare_only or args.exclude_dev_from or
                         args.steps_per_stage != 300 or args.train_per_stage != 30 or
                         args.dev_per_stage != 80 or args.device != "cpu"):
         parser.error("resume uses immutable launch settings; supply only --resume and --out")
     if not args.resume and not args.prepare_only and not args.continue_from:
         parser.error("training requires --continue-from with a trusted accepted counting run")
-    plan = Plan(steps=args.steps_per_stage, device=args.device, train_cases=args.train_per_stage)
+    # The Plan train_cases cap controls synthetic lesson generation, not
+    # the size of externally verified, separately selected TRAIN data.
+    plan = Plan(steps=args.steps_per_stage, device=args.device,
+                train_cases=min(args.train_per_stage, 30))
     try:
         result = execute(args.out, plan, source=args.continue_from, resume=args.resume,
                          prepare_only=args.prepare_only,
-                         train_per_stage=args.train_per_stage, dev_per_stage=args.dev_per_stage)
+                         train_per_stage=args.train_per_stage, dev_per_stage=args.dev_per_stage,
+                         exclude_dev_from=tuple(args.exclude_dev_from))
     except (ValueError, FileNotFoundError, KeyError, ImportError) as error:
         parser.exit(2, f"Reasoning dataset import stopped safely: {error}\n")
     print(json.dumps(result, indent=2))

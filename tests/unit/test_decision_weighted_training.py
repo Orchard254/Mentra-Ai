@@ -48,6 +48,49 @@ def test_exact_first_label_weight_with_padding_and_full_answer_suffix():
     assert torch.count_nonzero(logits.grad[0, 2:]) > 0  # suffix still supervised
 
 
+def test_per_row_weight_keeps_replay_first_tokens_unweighted():
+    logits = torch.zeros((2, 6, 260), dtype=torch.float32, requires_grad=True)
+    y = torch.tensor([
+        [0, 87, 69, 81, 73, 2],  # New SAME row
+        [0, 72, 77, 0, 0, 0],    # Prior-skill replay row (partial target)
+    ], dtype=torch.long)
+    loss, effective = first_label_weighted_loss(
+        logits, y, torch.tensor([16.0, 1.0])
+    )
+    assert effective == 22.0  # (16 + 4) + (1 + 1)
+    loss.backward()
+    assert torch.allclose(logits.grad[0, 1, 87], 16 * logits.grad[0, 2, 69],
+                          rtol=1e-5, atol=1e-6)
+    assert torch.allclose(logits.grad[1, 1, 72], logits.grad[1, 2, 77],
+                          rtol=1e-5, atol=1e-6)
+
+
+def test_per_row_weighted_native_update_logs_new_and_replay_rows_separately():
+    torch.set_num_threads(1)
+    tokenizer = ByteBPE((), (("fixture", "0" * 64),))
+    student = Student(small_options(), tokenizer)
+    same = record("same")
+    same["answer"] = "SAME"
+    same["problem"] = "A compared with A"
+    replay = record("replay")
+    replay["answer"] = "DIFFERENT"
+    replay["problem"] = "A compared with B"
+    rows = [
+        supervised(Exercise.parse(same, "train"), tokenizer, 256),
+        supervised(Exercise.parse(replay, "train"), tokenizer, 256),
+    ]
+    metric = student.session.update(
+        _batch(rows, 2),
+        first_label_weights=[torch.tensor([16.0, 1.0])],
+    )
+    assert metric["labels"] == 15
+    assert metric["weighted_labels"] == 30.0  # (5 + 15) + 10
+    assert metric["first_label_weight"] == 16.0
+    assert metric["first_label_weighted_rows"] == 1
+    assert metric["first_label_unweighted_rows"] == 1
+    assert math.isfinite(metric["loss"])
+
+
 def test_weighted_native_update_changes_parameters_without_changing_token_counts():
     torch.set_num_threads(1)
     tokenizer = ByteBPE((), (("fixture", "0" * 64),))

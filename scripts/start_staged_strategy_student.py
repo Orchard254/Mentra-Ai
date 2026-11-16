@@ -478,6 +478,20 @@ def verify_launch(out: Path, launch: dict) -> tuple[Plan, Path]:
     for item in launch["stages"]:
         if Lesson.load(item["manifest"]).sha256 != item["hash"]:
             raise ValueError("immutable curriculum source files changed")
+    source = launch.get("continue_from")
+    if program == "quantity-extension":
+        if not source or not launch.get("source_ledger_digest"):
+            raise ValueError("missing trusted continuation source")
+        _, previous = accepted_quantity_source(Path(source))
+        if previous["digest"] != launch["source_ledger_digest"]:
+            raise ValueError("source accepted evidence changed after launch")
+        if previous["safe_checkpoint"]["sha256"] != launch["initial_sha256"]:
+            raise ValueError("source checkpoint changed after launch")
+        current = read_ledger(out / "lineage" / "ledger.json")
+        if current["competencies"].get("strategy-quantity-small") != previous["competencies"]["strategy-quantity-small"]:
+            raise ValueError("continuation lost accepted prerequisite evidence")
+    elif source:
+        raise ValueError("unexpected source on fresh training program")
     return plan, initial
 
 
@@ -501,14 +515,16 @@ def report_stage(report: dict) -> dict:
 
 
 def execute(out: Path, plan: Plan, *, prepare_only: bool = False,
-            resume: bool = False, program: str = "original") -> dict:
+            resume: bool = False, program: str = "original",
+            continue_from: Path | None = None) -> dict:
     out = out.resolve()
     if resume:
         if not (out / "launch.json").is_file():
             raise ValueError("cannot resume: immutable launch.json not found")
         launch = json.loads((out / "launch.json").read_text(encoding="utf-8"))
     else:
-        launch = prepare(out, plan, prepare_only=prepare_only, program=program)
+        launch = prepare(out, plan, prepare_only=prepare_only, program=program,
+                         continue_from=continue_from)
     if prepare_only:
         return {
             "status": "prepared only; no neural student or checkpoint initialized",
@@ -518,7 +534,8 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool = False,
         }
     plan, initial = verify_launch(out, launch)
     stage_order = PROGRAMS[launch.get("program", "original")]
-    print(f"Fresh student Step 0: {initial}", flush=True)
+    print(f"Accepted parent checkpoint: {initial}" if launch.get("continue_from") else
+          f"Fresh student Step 0: {initial}", flush=True)
     print(f"Architecture: {model_config(plan)}", flush=True)
     print(f"Stage order: {', '.join(stage_order)}; {plan.steps} updates/stage", flush=True)
     ledger = out / "lineage" / "ledger.json"
@@ -556,6 +573,7 @@ def execute(out: Path, plan: Plan, *, prepare_only: bool = False,
         "status": status, "engineering_only": True,
         "initial_checkpoint": str(initial),
         "initial_sha256": launch["initial_sha256"],
+        "continued_from": launch.get("continue_from"),
         "stage_order": list(stage_order), "stages": results,
         "completed_prerequisites": sum(row.get("decision") == "accepted_engineering" for row in results),
         "safe_ledger": str(ledger),
@@ -587,6 +605,8 @@ def main() -> int:
                    help="start with quantity relationships, omitting copying as a prerequisite")
     p.add_argument("--progressive-quantities", action="store_true",
                    help="teach plain groups of 1-3, then 1-6, then 1-9 before distractors")
+    p.add_argument("--continue-quantities-from", type=Path,
+                   help="extend the accepted quantity-small checkpoint in a new lineage")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -598,9 +618,11 @@ def main() -> int:
         a.max_seconds != 3600.0 or a.device != "cpu"
     ):
         p.error("resume uses the original frozen run; do not override hyperparameters")
-    if sum((a.with_number_foundations, a.relationships_first, a.progressive_quantities)) > 1:
+    if sum((a.with_number_foundations, a.relationships_first, a.progressive_quantities,
+            a.continue_quantities_from is not None)) > 1:
         p.error("choose only one stage-selection flag")
-    if a.resume and (a.with_number_foundations or a.relationships_first or a.progressive_quantities):
+    if a.resume and (a.with_number_foundations or a.relationships_first or
+                     a.progressive_quantities or a.continue_quantities_from is not None):
         p.error("resume follows the frozen launch program; omit stage-selection flags")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
@@ -610,7 +632,9 @@ def main() -> int:
     try:
         answer = execute(
             out, plan, prepare_only=a.prepare_only, resume=a.resume,
+            continue_from=a.continue_quantities_from,
             program=(
+                "quantity-extension" if a.continue_quantities_from is not None else
                 "progressive-quantities" if a.progressive_quantities else
                 "relationships-first" if a.relationships_first else
                 "foundation-first" if a.with_number_foundations else "original"

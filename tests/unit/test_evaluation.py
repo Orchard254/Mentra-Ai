@@ -463,18 +463,18 @@ def test_transfer_gate_checks_every_category_and_minimum_coverage():
         "probe_type": "transfer",
         "probe_sha256": "a" * 64,
         "items": [
-            {"id": "a", "category": "successor", "correct": True},
-            {"id": "b", "category": "successor", "correct": True},
-            {"id": "c", "category": "predecessor", "correct": False},
-            {"id": "d", "category": "predecessor", "correct": True},
+            {"id": "a", "concept_id": "sequence", "category": "successor", "correct": True},
+            {"id": "b", "concept_id": "sequence", "category": "successor", "correct": True},
+            {"id": "c", "concept_id": "sequence", "category": "predecessor", "correct": False},
+            {"id": "d", "concept_id": "sequence", "category": "predecessor", "correct": True},
         ],
     }
     result = score_transfer_report(report, minimum_accuracy=0.75, minimum_items_per_category=2)
     assert result["passed"] is False
-    assert result["categories"]["successor"]["passed"] is True
-    assert result["categories"]["predecessor"]["passed"] is False
+    assert result["categories"]["sequence:successor"]["passed"] is True
+    assert result["categories"]["sequence:predecessor"]["passed"] is False
     thin = score_transfer_report(
-        {"probe_type": "transfer", "probe_sha256": "a" * 64, "items": [{"id": "a", "category": "one", "correct": True}]},
+        {"probe_type": "transfer", "probe_sha256": "a" * 64, "items": [{"id": "a", "concept_id": "sequence", "category": "one", "correct": True}]},
         minimum_accuracy=1.0, minimum_items_per_category=2,
     )
     assert thin["passed"] is False
@@ -486,17 +486,17 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
     parent = {
         "probe_type": "retention", "probe_sha256": "b" * 64,
         "items": [
-            {"id": "a", "category": "copy", "correct": True},
-            {"id": "b", "category": "copy", "correct": True},
-            {"id": "c", "category": "copy", "correct": False},
+            {"id": "a", "concept_id": "copying", "category": "copy", "correct": True},
+            {"id": "b", "concept_id": "copying", "category": "copy", "correct": True},
+            {"id": "c", "concept_id": "copying", "category": "copy", "correct": False},
         ],
     }
     candidate = {
         "probe_type": "retention", "probe_sha256": "b" * 64,
         "items": [
-            {"id": "a", "category": "copy", "correct": True},
-            {"id": "b", "category": "copy", "correct": False},
-            {"id": "c", "category": "copy", "correct": False},
+            {"id": "a", "concept_id": "copying", "category": "copy", "correct": True},
+            {"id": "b", "concept_id": "copying", "category": "copy", "correct": False},
+            {"id": "c", "concept_id": "copying", "category": "copy", "correct": False},
         ],
     }
     result = compare_retention_reports(
@@ -508,8 +508,8 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
     assert result["passed"] is False
 
     unlearned = compare_retention_reports(
-        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "category": "copy", "correct": False}]},
-        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "category": "copy", "correct": False}]},
+        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "concept_id": "copying", "category": "copy", "correct": False}]},
+        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "concept_id": "copying", "category": "copy", "correct": False}]},
         minimum_accuracy=0.95, minimum_items_per_category=1,
     )
     assert unlearned["status"] == "not_previously_mastered"
@@ -521,7 +521,7 @@ def test_retention_requires_exact_same_probe_ids_in_parent_and_candidate():
 
     with pytest.raises(ValueError, match="exact same"):
         compare_retention_reports(
-            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "a", "correct": True, "category": "x"}]},
-            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "b", "correct": True, "category": "x"}]},
+            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "a", "concept_id": "copying", "correct": True, "category": "x"}]},
+            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "b", "concept_id": "copying", "correct": True, "category": "x"}]},
             minimum_accuracy=0.95, minimum_items_per_category=1,
         )

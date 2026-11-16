@@ -204,8 +204,16 @@ class LessonRunner:
                 if len({item.concept_id for item in targets}) != 1:
                     raise ValueError("micro-update cannot mix concept targets")
                 update = self._trainer.apply_update(student_id, current_checkpoint, current_weights, targets)
-                if not isinstance(update, MicroUpdateResult):
-                    raise TypeError("training port must return MicroUpdateResult evidence")
+                required_update_fields = (
+                    "student_id", "applied_target_ids", "parent_checkpoint_sha256",
+                    "child_checkpoint_sha256", "parent_weights_sha256",
+                    "child_weights_sha256", "optimizer_steps",
+                )
+                if any(not hasattr(update, field) for field in required_update_fields):
+                    raise TypeError("training port must return complete micro-update evidence")
+                if (not isinstance(update.optimizer_steps, int) or isinstance(update.optimizer_steps, bool)
+                    or update.optimizer_steps < 1):
+                    raise ValueError("training port must report positive optimizer-step evidence")
                 if update.student_id != student_id:
                     raise ValueError("training port changed the student identity")
                 if update.parent_checkpoint_sha256 != current_checkpoint:

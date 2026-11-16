@@ -27,7 +27,7 @@ def load_probes(path: str | Path, expected_sha256: str) -> list[dict]:
 
 
 def assert_unseen(probes: list[dict], records: list[dict], tokenizer) -> None:
-    texts = [' '.join(d['text'].casefold().split()) for d in records if d['split'] == 'train']
+    texts = [' '.join(d['text'].casefold().split()) for d in records if d['split'] in {'train', 'development'}]
     # Fitting a vocabulary on a prompt would also undermine the unseen claim.
     pieces = [value.decode('utf-8', errors='ignore').casefold() for value in tokenizer.vocabulary[4:]]
     for probe in probes:
@@ -186,8 +186,13 @@ def compare_retention_reports(
         or set(parent_by_id) != set(candidate_by_id)
         or any(parent_by_id[key].get("category") != candidate_by_id[key].get("category") for key in parent_by_id)):
         raise ValueError("parent and candidate must be scored on the exact same unique retention probes")
-    if any(not isinstance(row.get("correct"), bool) for row in parent_items + candidate_items):
-        raise ValueError("retention reports require boolean correctness for every probe")
+    if any(
+        not isinstance(row.get("correct"), bool)
+        or not isinstance(row.get("category"), str)
+        or not row["category"].strip()
+        for row in parent_items + candidate_items
+    ):
+        raise ValueError("retention reports require category and boolean correctness for every probe")
     previously_mastered = [row for row in parent_items if row["correct"]]
     if not previously_mastered:
         return {

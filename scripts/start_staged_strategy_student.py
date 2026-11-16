@@ -409,7 +409,7 @@ def accepted_quantity_source(source: Path) -> tuple[dict, dict]:
 
 def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "original",
             continue_from: Path | None = None) -> dict:
-    """Create fresh original source data, and optionally immutable Step 0 weights."""
+    """Create original lessons; inherit accepted weights only for verified continuations."""
     if out.exists():
         raise ValueError(f"output directory already exists: {out}")
     plan.validate()
@@ -450,9 +450,12 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
         for example in lesson.split("train"):
             level = lesson.manifest["hint_policy"]["max_level"]
             supervised(example, tokenizer, 512, assistance=guidance(example, level))
-    initial = (None if prepare_only else
-               Path(source_ledger["safe_checkpoint"]["path"]) if source_ledger else
-               make_initial_checkpoint(first, plan, out))
+    if prepare_only:
+        initial = None
+    elif source_ledger:
+        initial = Path(source_ledger["safe_checkpoint"]["path"])
+    else:
+        initial = make_initial_checkpoint(first, plan, out)
     if source_ledger and not prepare_only:
         # Clone accepted history into a new ledger, never mutate old run data.
         write_ledger(out / "lineage" / "ledger.json", source_ledger)

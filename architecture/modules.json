@@ -123,14 +123,15 @@
       ]
     },
     "interfaces": {
-      "responsibility": "Expose stable CLI and future versioned service adapters",
+      "responsibility": "Expose stable CLI and local adaptive-lesson adapters for native V2 inference, authored TRAIN grading and safe checkpoint resolution",
       "status": "active",
       "entry_module": "src/mentra/interfaces/cli.py",
       "test_module": "tests/unit/test_interfaces.py",
       "allowed_initial_py": [
         "cli.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "adaptive.py"
       ]
     },
     "orchestration": {

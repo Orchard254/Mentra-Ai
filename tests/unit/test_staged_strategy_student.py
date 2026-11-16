@@ -78,6 +78,14 @@ def test_foundation_first_prepares_all_prerequisites_without_training(tmp_path):
         assert lesson.manifest["prerequisites"] == expected
         assert lesson.manifest["graduation"]["transfer"] == .75
     check_leakage([e for lesson in lessons for e in lesson.exercises])
+    difference = lessons[FOUNDATION_STAGES.index("difference")]
+    counts = Counter(e.family for e in difference.split("transfer"))
+    assert len(difference.split("transfer")) == 16
+    assert counts == {f"increase-{n}": 4 for n in range(2, 6)}
+    for stage in ("quantity", "order", "successor"):
+        lesson = lessons[FOUNDATION_STAGES.index(stage)]
+        assert all(e.illustration == e.problem for e in lesson.split("train"))
+        assert all(e.hints[0][1] != "Read carefully." for e in lesson.split("train"))
     assert not list(out.rglob("*.pt"))
 
 

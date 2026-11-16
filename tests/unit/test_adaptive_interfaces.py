@@ -127,6 +127,6 @@ def test_native_student_uses_the_checkpoint_supplied_by_the_runner(monkeypatch):
     assert calls[0] == ("resolve", "a" * 64)
     assert calls[1][0:3] == (
         "generate", "verified-candidate.pt",
-        "Count forward.\\n\\nQuestion: What comes after one?",
+        "Count forward.\n\nQuestion: What comes after one?",
     )
     assert calls[1][3] == {"max_new_tokens": 12, "seed": 7, "greedy": True}

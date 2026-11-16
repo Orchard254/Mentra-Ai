@@ -117,15 +117,26 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
         if stage == "quantity-small":
-            # A balanced 3-count x 10-layout TRAIN factorial. The same wording
-            # and bracket type are used in every partition. Each new held-out
-            # layout presents unfamiliar spacing, not a new English instruction.
-            # The 11-step permutation covers all 1..6 padding widths in TRAIN.
+            # Space-only layouts become identical under check_leakage's
+            # whitespace normalization. Instead represent distinct boards
+            # with 6..9 positions, where "." is an empty position and "|"
+            # is one item. Wording and vocabulary stay fixed in every split.
+            # 6+7+8+9 = 30 unique board layouts for EACH of 1, 2 and 3 bars.
+            # Each group of three consecutive source indices contrasts all
+            # three quantities on the same board layout. The coprime mapping
+            # cycles 30 layouts without repeating a prompt across partitions.
             count = 1 + source_index % 3
-            layout = (11 * (source_index // 3) + 7) % 36
-            left = 1 + layout % 6
-            right = 1 + layout // 6
-            marks = "[" + " " * left + " ".join("|" for _ in range(count)) + " " * right + "]"
+            layout = (7 * (source_index // 3)) % 30
+            boundaries = (0, 6, 13, 21, 30)
+            width = next(
+                6 + k for k in range(4)
+                if boundaries[k] <= layout < boundaries[k + 1]
+            )
+            first = layout - boundaries[width - 6]
+            cells = ["."] * width
+            for bar in range(count):
+                cells[(first + bar) % width] = "|"
+            marks = "[" + " ".join(cells) + "]"
             problem = f"Count the bars inside {marks}. How many?"
         else:
             stage_index = tuple(PLAIN_QUANTITY_STAGES).index(stage)

@@ -376,6 +376,13 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None,
 
 
 
+def verify_continuation_architecture(saved_config: dict, plan: Plan) -> None:
+    """Compare full saved native config with validated requested model shape."""
+    expected = asdict(LanguageConfig(**model_config(plan)))
+    if saved_config != expected:
+        raise ValueError("continuation model architecture differs from accepted checkpoint")
+
+
 def accepted_quantity_source(source: Path) -> tuple[dict, dict]:
     """Verify an accepted Stage 1 checkpoint before continuing in a new ledger."""
     source = source.resolve()
@@ -426,8 +433,7 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     if source_ledger:
         parent = source_ledger["safe_checkpoint"]
         snapshot = load(parent["path"], expected_sha256=parent["sha256"])
-        if snapshot["config"] != asdict(LanguageConfig(**model_config(plan))):
-            raise ValueError("continuation model architecture differs from accepted checkpoint")
+        verify_continuation_architecture(snapshot["config"], plan)
     out.mkdir(parents=True, exist_ok=False)
     previous = "quantity-small" if source else None
     lessons = []

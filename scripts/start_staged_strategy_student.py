@@ -1,0 +1,365 @@
+"""Teach a genuinely fresh Mentra V2 student in verified prerequisite stages.
+
+Do not confuse training-loss decrease, familiar examples or a constant label with
+transfer of a discovered rule. All gates are predefined; failed stages stop and
+preserve the previous safe checkpoint. Original synthetic fixtures are engineering
+only, not official curriculum qualifications or sealed third-party examinations.
+
+Usage:
+    python scripts/start_staged_strategy_student.py --out runs/staged-001 --steps-per-stage 300
+    python scripts/start_staged_strategy_student.py --resume --out runs/staged-001
+    python scripts/start_staged_strategy_student.py --prepare-only --out runs/staged-preview
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+from mentra.artifacts.checkpoints import file_sha256
+from mentra.artifacts.language import atomic_json, load
+from mentra.curriculum.coaching import guidance
+from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
+from mentra.orchestration.runner import run_lesson
+from mentra.tokenization.bpe import ByteBPE
+from mentra.training.exercises import supervised
+
+from scripts.start_fresh_strategy_student import Plan, make_initial_checkpoint, model_config
+
+STAGES = ("copy", "difference", "ratio", "selection", "application")
+SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
+SOURCE = {
+    "source": "Mentra original deterministic, arithmetic-verified engineering teaching",
+    "license": "CC0-1.0", "verified": True, "authorized": True,
+}
+DISCOVERY = (
+    ("notice", "Read the observations."),
+    ("compare", "Find neighboring changes."),
+    ("hypothesize", "Propose one rule."),
+    ("verify", "Check every transition."),
+    ("apply", "Use the verified rule."),
+)
+
+
+def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list[int], int, int]:
+    """Independent arithmetic oracle; unique wording and groups protect partitions."""
+    stage_id = STAGES.index(stage)
+    split_id = PARTITIONS.index(split)
+    start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
+    amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))
+    if kind == "add":
+        terms = [start + i * amount for i in range(4)]
+        return terms, start + 4 * amount, amount
+    if kind == "multiply":
+        terms = [start * amount**i for i in range(4)]
+        return terms, start * amount**4, amount
+    raise ValueError("unsupported numeric relationship")
+
+
+def teaching_record(stage: str, split: str, index: int, kind: str, task: str) -> dict:
+    """Verified targets for copy, numeric comparisons, strategy choice and transfer."""
+    terms, next_value, amount = numeric_pattern(kind, stage, split, index)
+    values = ", ".join(str(n) for n in terms)
+    if stage == "copy":
+        digit = str((7 * index + 3 * PARTITIONS.index(split)) % 10)
+        problem = f"Echo the digit [{digit}]. Example {PARTITIONS.index(split)}-{index}."
+        answer, evaluator = digit, "exact"
+        explanation = "Read the digit in brackets. Repeat only that digit."
+        worked = ("Locate the bracketed digit.", "Copy it without changing it.")
+        family = "echo"
+    elif stage == "difference":
+        problem = f"Numbers {terms[0]}, {terms[1]}. What is the increase?"
+        answer, evaluator = str(amount), "numeric"
+        explanation = "Compare neighbors by subtraction: second minus first."
+        worked = (f"Read {terms[0]} and {terms[1]}.", "Subtract the first from the second.")
+        family = f"increase-{amount}"
+    elif stage == "ratio":
+        problem = f"Numbers {terms[0]}, {terms[1]}. What is the multiplier?"
+        answer, evaluator = str(amount), "numeric"
+        explanation = "Compare neighbors by division: second divided by first."
+        worked = (f"Read {terms[0]} and {terms[1]}.", "Divide the second by the first.")
+        family = f"multiplier-{amount}"
+    elif stage == "selection":
+        problem = f"Pattern {values}. Which stays constant: differences or ratios?"
+        answer, evaluator = ("differences" if kind == "add" else "ratios"), "casefold"
+        explanation = "Compare gaps and multipliers; test what stays constant."
+        worked = ("Compare each pair of neighbors.", "Choose the consistent comparison.")
+        family = f"choose-{kind}"
+    elif stage == "application":
+        if task == "solution":
+            problem = f"Sequence {values}. What comes next?"
+            answer, evaluator = str(next_value), "numeric"
+        elif task == "select":
+            problem = f"Sequence {values}. Should you check differences or ratios?"
+            answer, evaluator = ("differences" if kind == "add" else "ratios"), "casefold"
+        elif task == "measure":
+            operation = "difference" if kind == "add" else "ratio"
+            problem = f"Sequence {values}. First neighbor {operation}?"
+            answer, evaluator = str(amount), "numeric"
+        else:
+            raise ValueError("unexpected application task")
+        explanation = "Check which relation persists, then use that relation."
+        worked = ("Compare adjacent terms.", "Test all pairs.", "Apply the verified rule.")
+        family = f"apply-{kind}-{task}"
+    else:
+        raise ValueError("unsupported stage")
+    group = f"staged/{stage}/{split}/{kind}/{task}"
+    result = {
+        "id": f"{group}/{index}", "skill": f"strategy-{stage}",
+        "problem": problem, "answer": answer, "evaluator": evaluator,
+        "explanation": explanation,
+        "hints": [
+            {"level": 1, "text": "Read carefully."},
+            {"level": 2, "text": "Compare values."},
+            {"level": 3, "text": "Check a rule."},
+            {"level": 4, "text": "Follow the worked method."},
+        ],
+        "worked_steps": list(worked), "illustration": values, "difficulty": 1.0,
+        "family": family, "template": group, "generation_group": group,
+        "source_group": group, "language": "en", "subject": "mathematics",
+        "concepts": ["attention", "comparison", "verification"],
+        "provenance": SOURCE,
+    }
+    if stage == "application":
+        result["strategy"] = {
+            "id": "compare-test-predict",
+            "target": "solution" if task == "solution" else "strategy",
+            "steps": [{"phase": phase, "text": value} for phase, value in DISCOVERY],
+            "review_phase": "verify" if task == "solution" else "compare",
+        }
+    return result
+
+
+def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None) -> Path:
+    """Build immutable, split-disjoint candidate lessons with stage-specific gates."""
+    root.mkdir(parents=True, exist_ok=False)
+    for partition in PARTITIONS:
+        count = plan.train_cases if partition == "train" else SPLIT_COUNTS[partition]
+        rows = []
+        for index in range(count):
+            kinds = ("add", "multiply") if stage in ("selection", "application") else ("add",)
+            tasks = ("solution", "select", "measure") if stage == "application" else ("answer",)
+            for kind in kinds:
+                for task in tasks:
+                    rows.append(teaching_record(stage, partition, index, kind, task))
+        (root / f"{partition}.jsonl").write_text(
+            "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows), encoding="utf-8"
+        )
+    family_threshold = .75
+    manifest = {
+        "schema": "mentra-exercise-lesson-v1",
+        "id": f"engineering/staged-strategy/{stage}", "version": 1,
+        "title": f"Strategy prerequisite: {stage}", "stage": stage, "grade": "engineering",
+        "subject": "mathematics", "language": "en", "skill": f"strategy-{stage}",
+        "objectives": [f"Learn {stage} before the next strategy prerequisite"],
+        "prerequisites": [f"strategy-{prerequisite}"] if prerequisite else [],
+        "concept": f"Independent practice and evidence for {stage}",
+        "modality": "text", "input_format": "original short teaching prompts",
+        "answer_format": "one exact number or name of a comparison",
+        "data": {partition: f"{partition}.jsonl" for partition in PARTITIONS},
+        "training": {
+            "steps": plan.steps, "batch_size": plan.batch_size, "gradient_accumulation": 1,
+            "learning_rate": plan.learning_rate, "clip_norm": 1.0, "optimizer_policy": "reset",
+            "max_seconds": plan.max_seconds,
+        },
+        "hint_policy": {
+            "max_level": 4, "attempts_per_level": 1, "max_attempts": 6,
+            "diagnostic_feedback": False,
+        },
+        "replay": {"fraction": .15}, "evaluation": {"max_new_tokens": 16},
+        "graduation": {
+            "transfer": family_threshold, "examination": family_threshold,
+            "retention": family_threshold, "max_retention_drop": .10,
+            "per_family": {},
+        },
+        "provenance": SOURCE, "engineering_only": True,
+    }
+    if stage == "application":
+        manifest["strategy_learning"] = {
+            "id": "compare-test-predict", "required_targets": ["solution", "strategy"],
+            "minimum_transfer": .75, "minimum_examination": .75,
+        }
+    path = root / "manifest.json"
+    path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    Lesson.load(path)
+    return path
+
+
+def prepare(out: Path, plan: Plan, *, prepare_only: bool) -> dict:
+    """Create fresh original source data, and optionally immutable Step 0 weights."""
+    if out.exists():
+        raise ValueError(f"output directory already exists: {out}")
+    plan.validate()
+    out.mkdir(parents=True, exist_ok=False)
+    previous = None
+    lessons = []
+    for stage in STAGES:
+        path = build_stage(out / "lessons" / stage, plan, stage, previous)
+        lessons.append((stage, path, Lesson.load(path)))
+        previous = stage
+    check_leakage([exercise for _, _, lesson in lessons for exercise in lesson.exercises])
+    # Check all guided prompts against the shared 512-token native student context
+    # BEFORE opening any checkpoint/ledger or consuming an assessment.
+    first = lessons[0][2]
+    tokenizer = ByteBPE((), tuple((e.id, e.fingerprint) for e in first.split("train")))
+    for _, _, lesson in lessons:
+        for example in lesson.split("train"):
+            supervised(example, tokenizer, 512, assistance=guidance(example, 4))
+    initial = None if prepare_only else make_initial_checkpoint(first, plan, out)
+    launch = {
+        "schema": "mentra-staged-strategy-launch-v1",
+        "plan": vars(plan), "prepare_only": prepare_only,
+        "stages": [{ "name": stage, "manifest": str(path),
+                     "hash": lesson.sha256} for stage, path, lesson in lessons],
+        "initial": str(initial) if initial else None,
+        "initial_sha256": file_sha256(initial) if initial else None,
+    }
+    atomic_json(launch, out / "launch.json")
+    return launch
+
+
+def verify_launch(out: Path, launch: dict) -> tuple[Plan, Path]:
+    """Fail closed on changed plans, learning files and the starting neural weights."""
+    if launch.get("schema") != "mentra-staged-strategy-launch-v1":
+        raise ValueError("unrecognized staged strategy run")
+    if launch.get("prepare_only"):
+        raise ValueError("a preparation-only run cannot be resumed as neural training")
+    plan = Plan(**launch["plan"])
+    plan.validate()
+    initial = Path(launch["initial"])
+    if not initial.is_file() or file_sha256(initial) != launch["initial_sha256"]:
+        raise ValueError("original immutable Step 0 checkpoint is missing or changed")
+    if [s["name"] for s in launch["stages"]] != list(STAGES):
+        raise ValueError("stage contract has changed")
+    for item in launch["stages"]:
+        if Lesson.load(item["manifest"]).sha256 != item["hash"]:
+            raise ValueError("immutable curriculum source files changed")
+    return plan, initial
+
+
+def report_stage(report: dict) -> dict:
+    """Separate each failure mode so a constant reply cannot look like strategy learning."""
+    result = report["assessments"]["transfer"]
+    predictions = Counter(row["response"]["continuation"] for row in result["raw"])
+    history = report["training"]["loss_history"]
+    return {
+        "stage": report["lesson"]["stage"], "decision": report["decision"]["status"],
+        "reasons": report["decision"]["reasons"],
+        "updates": report["training"]["costs"]["updates"],
+        "loss_first": history[0]["loss"], "loss_last": history[-1]["loss"],
+        "transfer_accuracy": result["accuracy"], "family_accuracy": result["by_family"],
+        "target_accuracy": result.get("by_learning_target", {}),
+        "most_common_responses": predictions.most_common(3),
+        "rehearsed_prior_examples": len(report["replay_ids"]),
+        "parent_checkpoint": report["parent"]["path"],
+        "candidate_checkpoint": report["candidate"]["path"],
+    }
+
+
+def execute(out: Path, plan: Plan, *, prepare_only: bool = False, resume: bool = False) -> dict:
+    out = out.resolve()
+    if resume:
+        if not (out / "launch.json").is_file():
+            raise ValueError("cannot resume: immutable launch.json not found")
+        launch = json.loads((out / "launch.json").read_text(encoding="utf-8"))
+    else:
+        launch = prepare(out, plan, prepare_only=prepare_only)
+    if prepare_only:
+        return {
+            "status": "prepared only; no neural student or checkpoint initialized",
+            "stages": [s["name"] for s in launch["stages"]],
+            "source": "original engineering teaching examples",
+            "path": str(out / "launch.json"),
+        }
+    plan, initial = verify_launch(out, launch)
+    print(f"Fresh student Step 0: {initial}", flush=True)
+    print(f"Architecture: {model_config(plan)}", flush=True)
+    print(f"Stage order: {', '.join(STAGES)}; {plan.steps} updates/stage", flush=True)
+    ledger = out / "lineage" / "ledger.json"
+    results = []
+    status = "complete"
+    for index, item in enumerate(launch["stages"]):
+        name = item["name"]
+        run_dir = out / "runs" / name
+        recovery = (run_dir / "contract.json").exists()
+        print(f"STAGE {index+1}/{len(STAGES)}: {name}", flush=True)
+        report = run_lesson(
+            item["manifest"], run_dir, ledger,
+            checkpoint=initial if index == 0 else None,
+            checkpoint_sha256=launch["initial_sha256"] if index == 0 else None,
+            experiment=True, seed=plan.seed, device=plan.device,
+            method="attempt-first", resume=recovery,
+        )
+        if report.get("status") == "interrupted_for_recovery":
+            status = "interrupted"
+            results.append({"stage": name, "status": "checkpoint_saved",
+                            "updates": report["training"]["costs"]["updates"]})
+            break
+        metric = report_stage(report)
+        results.append(metric)
+        print(f"  Transfer {metric['transfer_accuracy']:.1%}; "
+              f"loss {metric['loss_first']:.3f} -> {metric['loss_last']:.3f}; "
+              f"decision {metric['decision']}", flush=True)
+        print(f"  Families: {metric['family_accuracy']}; "
+              f"frequent predictions: {metric['most_common_responses']}", flush=True)
+        if metric["decision"] != "accepted_engineering":
+            status = "stopped_on_unmet_prerequisite"
+            print("STOP: previous safe checkpoint preserved. No later lesson was trained.", flush=True)
+            break
+    summary = {
+        "status": status, "engineering_only": True,
+        "initial_checkpoint": str(initial),
+        "initial_sha256": launch["initial_sha256"],
+        "stage_order": list(STAGES), "stages": results,
+        "completed_prerequisites": sum(row.get("decision") == "accepted_engineering" for row in results),
+        "safe_ledger": str(ledger),
+        "limitations": [
+            "Synthetic public evaluation is not an independent Academy exam.",
+            "Training success requires held-out evidence, not low loss or a popular answer.",
+            "New student learns via neural gradient updates; explanatory text alone is not understanding.",
+        ],
+    }
+    atomic_json(summary, out / "stage-summary.json")
+    return summary
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--out", type=Path)
+    p.add_argument("--steps-per-stage", type=int, default=300)
+    p.add_argument("--train-cases", type=int, default=12)
+    p.add_argument("--batch-size", type=int, default=4)
+    p.add_argument("--width", type=int, default=64)
+    p.add_argument("--layers", type=int, default=2)
+    p.add_argument("--seed", type=int, default=42)
+    p.add_argument("--learning-rate", type=float, default=.001)
+    p.add_argument("--max-seconds", type=float, default=3600.0)
+    p.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cpu")
+    p.add_argument("--prepare-only", action="store_true")
+    p.add_argument("--resume", action="store_true")
+    a = p.parse_args()
+    if a.resume and (not a.out or a.prepare_only):
+        p.error("--resume requires --out and excludes --prepare-only")
+    if a.resume and (
+        a.steps_per_stage != 300 or a.train_cases != 12 or a.batch_size != 4 or
+        a.width != 64 or a.layers != 2 or a.seed != 42 or a.learning_rate != .001 or
+        a.max_seconds != 3600.0 or a.device != "cpu"
+    ):
+        p.error("resume uses the original frozen run; do not override hyperparameters")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    out = a.out or Path("runs") / f"staged-strategy-{stamp}"
+    plan = Plan(seed=a.seed, steps=a.steps_per_stage, train_cases=a.train_cases,
+                batch_size=a.batch_size, width=a.width, layers=a.layers,
+                learning_rate=a.learning_rate, max_seconds=a.max_seconds, device=a.device)
+    try:
+        answer = execute(out, plan, prepare_only=a.prepare_only, resume=a.resume)
+    except (ValueError, RuntimeError, OSError) as error:
+        p.exit(2, f"Staged strategy student stopped safely: {error}\n")
+    print(json.dumps(answer, indent=2), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

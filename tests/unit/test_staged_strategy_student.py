@@ -1,0 +1,120 @@
+"""Staged strategy experiment: balanced relationships, gates, clean weights and recovery."""
+from __future__ import annotations
+
+import json
+from collections import Counter
+
+import pytest
+
+from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
+from scripts.start_fresh_strategy_student import Plan
+from scripts.start_staged_strategy_student import (
+    STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    teaching_record, verify_launch,
+)
+
+
+def test_balanced_strategy_choices_not_one_constant_answer():
+    for part in PARTITIONS:
+        for index in range(8):
+            add = teaching_record("selection", part, index, "add", "answer")
+            multiply = teaching_record("selection", part, index, "multiply", "answer")
+            assert add["answer"] == "differences"
+            assert multiply["answer"] == "ratios"
+            assert add["problem"] != multiply["problem"]
+
+
+def test_comparison_and_prediction_arithmetic_matches_oracle():
+    for stage in ("difference", "ratio", "application"):
+        for partition in PARTITIONS:
+            for index in range(3):
+                for kind in ("add", "multiply"):
+                    terms, next_number, amount = numeric_pattern(kind, stage, partition, index)
+                    if kind == "add":
+                        assert all(right - left == amount for left, right in zip(terms, terms[1:]))
+                    else:
+                        assert all(right == left * amount for left, right in zip(terms, terms[1:]))
+                    if stage == "application":
+                        answers = {task: teaching_record(
+                            stage, partition, index, kind, task
+                        )["answer"] for task in ("solution", "select", "measure")}
+                        assert answers["solution"] == str(next_number)
+                        assert answers["select"] == ("differences" if kind == "add" else "ratios")
+                        assert answers["measure"] == str(amount)
+
+
+def test_stage_manifests_in_order_and_no_cross_stage_leakage(tmp_path):
+    plan = Plan(steps=2, train_cases=3, batch_size=2, width=32, layers=1)
+    launch = prepare(tmp_path / "prepared", plan, prepare_only=True)
+    assert [s["name"] for s in launch["stages"]] == list(STAGES)
+    lessons = [Lesson.load(s["manifest"]) for s in launch["stages"]]
+    assert all(lesson.manifest["engineering_only"] for lesson in lessons)
+    assert all(lesson.manifest["graduation"]["transfer"] > 0 for lesson in lessons)
+    assert all(lesson.manifest["graduation"]["retention"] > 0 for lesson in lessons)
+    for index, lesson in enumerate(lessons):
+        prereq = [] if index == 0 else [f"strategy-{STAGES[index-1]}"]
+        assert lesson.manifest["prerequisites"] == prereq
+    assert lessons[-1].manifest["strategy_learning"]["required_targets"] == ["solution", "strategy"]
+    check_leakage([row for lesson in lessons for row in lesson.exercises])
+    assert not list((tmp_path / "prepared").rglob("*.pt"))
+
+
+def test_preparation_does_not_train_or_qualify(tmp_path):
+    out = tmp_path / "staged"
+    result = execute(out, Plan(steps=2, train_cases=2, batch_size=2, width=32, layers=1),
+                     prepare_only=True)
+    assert result["status"].startswith("prepared only")
+    with pytest.raises(ValueError, match="preparation-only"):
+        verify_launch(out, json.loads((out / "launch.json").read_text()))
+    with pytest.raises(ValueError, match="already exists"):
+        prepare(out, Plan(), prepare_only=True)
+
+
+def test_frozen_manifests_refuse_modification(tmp_path):
+    out = tmp_path / "staged"
+    launch = prepare(out, Plan(steps=2, train_cases=2, batch_size=2,
+                               width=32, layers=1), prepare_only=True)
+    launch["prepare_only"] = False
+    launch["initial"] = str(out / "nonexistent.pt")
+    launch["initial_sha256"] = "0" * 64
+    with pytest.raises(ValueError, match="Step 0 checkpoint"):
+        verify_launch(out, launch)
+
+
+def test_strategy_metrics_expose_constant_answer_bias():
+    report = {
+        "lesson": {"stage": "selection"},
+        "decision": {"status": "rejected", "reasons": ["selection threshold not met"]},
+        "assessments": {"transfer": {
+            "accuracy": .5, "by_family": {"choose-add": {"count": 2, "accuracy": 0},
+                                         "choose-multiply": {"count": 2, "accuracy": 1}},
+            "by_learning_target": {"solution": {"count": 4, "accuracy": .5}},
+            "raw": [{"response": {"continuation": "ratios"}} for _ in range(4)],
+        }},
+        "training": {"loss_history": [{"loss": 3.0}, {"loss": .3}],
+                     "costs": {"updates": 5}},
+        "replay_ids": [],
+        "parent": {"path": "parent"},
+        "candidate": {"path": "candidate"},
+    }
+    metric = report_stage(report)
+    assert metric["most_common_responses"] == [("ratios", 4)]
+    assert metric["family_accuracy"]["choose-add"]["accuracy"] == 0
+    assert metric["decision"] == "rejected"
+
+
+def test_neural_rejection_halts_subsequent_stages(tmp_path):
+    plan = Plan(steps=2, train_cases=2, batch_size=2, width=32, layers=1, max_seconds=240)
+    out = tmp_path / "live"
+    result = execute(out, plan)
+    assert result["engineering_only"]
+    assert result["stage_order"] == list(STAGES)
+    assert len(result["stages"]) == 1
+    assert result["stages"][0]["decision"] == "rejected"
+    assert not (out / "runs" / "difference").exists()
+    assert (out / "initialization" / "step-00000000.pt").exists()
+    assert (out / "runs" / "copy" / "report.json").exists()
+    assert result["stages"][0]["parent_checkpoint"] == str(out / "initialization" / "step-00000000.pt")
+    recovered = execute(out, Plan(), resume=True)
+    assert recovered["status"] == result["status"]
+    assert recovered["stages"][0]["candidate_checkpoint"] == result["stages"][0]["candidate_checkpoint"]

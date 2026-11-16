@@ -3,6 +3,7 @@ import hashlib
 from mentra.data.academy import AcademyCorpus
 from mentra.interfaces.adaptive import (
     AuthoredPracticeProvider,
+    CurriculumProgressionVerifier,
     NativeV2Student,
     CurriculumAnswerKeyEvaluator,
     build_verified_target_catalog,
@@ -130,3 +131,18 @@ def test_native_student_uses_the_checkpoint_supplied_by_the_runner(monkeypatch):
         "Count forward.\n\nQuestion: What comes after one?",
     )
     assert calls[1][3] == {"max_new_tokens": 12, "seed": 7, "greedy": True}
+
+
+
+def test_train_answer_key_evidence_cannot_satisfy_transfer_and_retention_mastery():
+    objective = ConceptObjective("counting", "Count in order")
+    context = TeacherContext(
+        CurriculumContext((objective,), "counting"),
+        LearnerProfile(concepts=(
+            ConceptEvidence(
+                "counting", ConceptStatus.INDEPENDENT,
+                attempts=2, independent_attempts=2,
+            ),
+        )),
+    )
+    assert CurriculumProgressionVerifier().independently_qualifies(context) is False

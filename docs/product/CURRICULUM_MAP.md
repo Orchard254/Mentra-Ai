@@ -1,14 +1,37 @@
 # Mentra Training Map — the lesson plan (2026-11-17)
 
-**Status: binding arrangement for V2 preparation.** This file is the single
-answer to "what does Mentra learn next, in what order, from what data, with
-what gate". It replaces folder-driven improvisation. Authority:
-[LEARNING_CONTRACT.md](LEARNING_CONTRACT.md) (binding stage order
-F0 → F1 → F2 → F3 → F4 → K0 → K1 → K2), this document, and the owner.
+**Status (2026-11-17, corrected): this map is a DEVELOPMENT arrangement, not an
+officially accredited Academy progression.** It is the single answer to "what
+does Mentra learn next, in what order, from what data, with what gate" for the
+V2 development track — but read it against the official record before treating
+any lesson here as earned. Authority: [LEARNING_CONTRACT.md](LEARNING_CONTRACT.md)
+and [agents/tasks/NEXT.md](../../agents/tasks/NEXT.md).
 
 **Owner decision (2026-11-17):** Mentra is still *in preparation*. No lesson
 here authorizes or claims Academy graduation. KICD-aligned material comes
 only after the foundation block passes.
+
+## Official record (verified 2026-11-17 against agents/tasks/NEXT.md and research/f2-qualification/REPORT.md)
+
+- **F0** readiness diagnostic — complete (engineering evidence only, PR #74); never promotes.
+- **F1 input-dependent learning — OFFICIALLY ACCEPTED** (archived V1 track; issue #80 / PR #79; `F1/CODE-20261112`, digest `26dfe6a9…`). V1 is archived; this acceptance stays pinned and cannot be extended or converted into a V2 foundation.
+- **F2 copying — EXECUTED 2026-11-12, NOT QUALIFIED** (issue #82 / PR #83, open): all 3 replay arms pass F1-retention (1.0000/1120) and termination but fail the preregistered `length:5 ≥ 0.95` bar (.9325 / .9250 / .8825); 0 of 3 seeds pass; F1 collapses to 0/1120 without 12.5% replay. **No frozen F2 confirmation may be opened on this evidence; any reworked F2 attempt requires a newly preregistered amendment or design review before training; the 0.95 bar and that examination may never be weakened or re-used.**
+- **F3, F4, K0, K1, K2 — never run.** Blocked behind F2.
+- **V2 development track (active):** a separately retrained V2 lineage consumed interaction → identity → copying development lessons; `accepted_development` only (scope: "development continuation only; not V1/F2/K0 or sentence mastery"), review = owner-authorized self-review, and public-development loss **degraded** across the accepted sequence (letters 7.459→7.543, sentences 7.470→7.580, tolerance `max_loss_increase 0.25`). **It is not a curriculum credential and no official lesson has been earned on V2.**
+- The verified-accepted V2 checkpoint exists only as a development continuation point; the official continuing-student lineage required by the contract does not yet exist on V2.
+
+## Consequences for this map
+
+- Nothing in the table below may be labelled a completed or passed Academy
+  lesson. All gates listed are **development** gates until an owner-authorized,
+  preregistered foundation qualification runs on the continuing V2 student.
+- The reasoning block is staged, verified data — it is not an official F1
+  qualification (the V2 lineage has not passed one).
+- F2 as a *contract stage* is blocked pending a new preregistered amendment; the
+  V2 echo/copy development lines here are experiments toward such an amendment,
+  not F2.
+
+
 
 ## The binding rule that stops dataset piles
 
@@ -62,15 +85,26 @@ everything is *placed*, *quarantined* or *rejected* — visibly.
 
 ## Honest status of Mentra right now
 
-Trained on one disposable fresh-root echo lesson (16/16 on its own exam,
-**0/24 on the independent confirmation**) — i.e., **no Academy stage has been
-earned yet**, reasoning block and English line are staged but untrained, and
-the K1/K2 gaps above must be filled before any KICD material is legal to teach.
+**No Academy stage is earned anywhere in the active track.** Officially, the
+archived V1 lineage reached F1 (accepted); F2 failed at development and blocks
+everything after it. The V2 development lineage has only
+`accepted_development` continuation evidence (with degraded public-development
+loss and a self-review, not an independent confirmation). The numbers-echo
+experiment was rejected; the teacher-repeat lesson passed only its own exam.
+The reasoning block and the English line are staged but untrained, and the
+K1/K2 gaps above must be filled before any KICD material is legal to teach.
 
 ## Decisions requested from the owner
 
-1. Approve this map as the binding lesson order (amend by owner direction only).
+1. **Product decision:** authorize a **V2 foundation qualification** (a
+   preregistered F1-equivalent for the continuing V2 lineage, e.g. Route the
+   same CODE-style protocol or an owner-designed equivalent, on the current
+   development-accepted student or a fresh V2 foundation root) — or keep V2
+   explicitly in development-only mode with no official Academy progression.
+   Without one of these, "we start teaching" cannot be said truthfully.
 2. Create `datasets/experiments/` quarantine and move the echo/letter/numbers
    lines into it (moves only, no deletions, V1 archive untouched) — yes/no.
-3. Next action: **train RP-1** (lesson 1) from the current development-accepted
-   student, **or** author the missing **K1 blending** lesson first — your call.
+3. Next concrete step once (1) is authorized: preregister the V2 foundation
+   qualification (examination, seeds, controls, retention bars) **before** any
+   training run. No training starts before that preregistration exists and you
+   approve it.

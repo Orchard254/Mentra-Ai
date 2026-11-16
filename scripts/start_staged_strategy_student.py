@@ -127,7 +127,7 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         explanation = "Each vertical bar counts as one item; count every bar exactly once."
         worked = ("Locate the vertical bar symbols.", "Count each bar once.",
                   "Say the final quantity, not the first or last guess.")
-        family = "count-plain"
+        family = f"count-plain-{count}"
     elif stage == "copy":
         digit = str((7 * index + 3 * PARTITIONS.index(split)) % 10)
         problem = f"Echo the digit [{digit}]. Example {PARTITIONS.index(split)}-{index}."

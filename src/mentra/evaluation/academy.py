@@ -126,9 +126,13 @@ def _probe_category_metrics(items: list[dict]) -> dict:
     categories = {}
     for row in items:
         category = row.get("category")
-        if not isinstance(category, str) or not category.strip() or not isinstance(row.get("correct"), bool):
-            raise ValueError("probe results require a category and boolean correctness")
-        metric = categories.setdefault(category, {"correct": 0, "total": 0})
+        concept_id = row.get("concept_id")
+        if (not isinstance(category, str) or not category.strip()
+            or not isinstance(concept_id, str) or not concept_id.strip()
+            or not isinstance(row.get("correct"), bool)):
+            raise ValueError("probe results require a concept, category and boolean correctness")
+        key = f"{concept_id}:{category}"
+        metric = categories.setdefault(key, {"concept_id": concept_id, "category": category, "correct": 0, "total": 0})
         metric["correct"] += int(row["correct"])
         metric["total"] += 1
     return categories
@@ -141,7 +145,8 @@ def score_transfer_report(
     minimum_items_per_category: int,
 ) -> dict:
     """Qualify unseen transfer only when every preregistered category meets its gate."""
-    if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
+    if (not 0.0 <= minimum_accuracy <= 1.0 or not isinstance(minimum_items_per_category, int)
+        or isinstance(minimum_items_per_category, bool) or minimum_items_per_category < 1):
         raise ValueError("transfer policy requires a valid accuracy threshold and positive category size")
     items = report.get("items")
     if (report.get("probe_type") != "transfer" or not isinstance(items, list) or not items
@@ -213,7 +218,8 @@ def compare_retention_reports(
     regressed_ids = sorted(row["id"] for row in previously_mastered if row["id"] not in retained_ids)
     by_category = {}
     for row in previously_mastered:
-        metric = by_category.setdefault(row["category"], {"retained": 0, "baseline_mastered": 0})
+        key = f'{row["concept_id"]}:{row["category"]}'
+        metric = by_category.setdefault(key, {"concept_id": row["concept_id"], "category": row["category"], "retained": 0, "baseline_mastered": 0})
         metric["baseline_mastered"] += 1
         metric["retained"] += int(row["id"] in retained_ids)
     for category, metric in by_category.items():

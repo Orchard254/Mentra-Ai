@@ -85,6 +85,24 @@ class NativeV2Student:
         return result["continuation"]
 
 
+def build_verified_target_catalog(
+    corpus: AcademyCorpus,
+    identities_by_concept: dict[str, tuple[str, ...]],
+    stage_by_concept: dict[str, str],
+) -> tuple[VerifiedTeachingTarget, ...]:
+    """Build immutable verifier records from exact authored TRAIN answer-key rows."""
+    targets = []
+    for concept_id, identities in identities_by_concept.items():
+        for item in corpus.practice(identities, stage_by_concept[concept_id]):
+            if item["concept_id"] == concept_id:
+                targets.append(VerifiedTeachingTarget(
+                    item["id"], concept_id, item["source_id"], VerifierKind.CURRICULUM_ANSWER_KEY,
+                ))
+    if not targets or len({item.target_id for item in targets}) != len(targets):
+        raise ValueError("lesson requires unique authored TRAIN answer-key targets")
+    return tuple(targets)
+
+
 class AuthoredPracticeProvider:
     """Select unique authored TRAIN practice items without exposing their answer key."""
 
@@ -101,11 +119,8 @@ class AuthoredPracticeProvider:
             if not rows:
                 raise ValueError("each lesson concept needs authored TRAIN question/answer pairs")
             self.items[concept_id] = rows
-            self.materials[concept_id] = [
-                corpus.materials(identity)["explanation"]
-                for identity in identities
-                if corpus.materials(identity)["explanation"]
-            ]
+            explanations = [corpus.materials(identity)["explanation"] for identity in identities]
+            self.materials[concept_id] = [value for value in explanations if value]
 
     def provide(self, decision: TeachingDecision) -> InstructionalMaterial:
         if decision.action in {TeachingAction.ASSESS_TRANSFER, TeachingAction.ASSESS_RETENTION}:
@@ -139,7 +154,6 @@ class CurriculumAnswerKeyEvaluator:
                     if item["prompt"] in self.answers:
                         raise ValueError("duplicate authored practice prompt")
                     self.answers[item["prompt"]] = item
-        self.targets = {item.source_ref + ":" + item.target_id: item for item in verified_target_catalog}
         self.target_by_practice = {item.target_id: item for item in verified_target_catalog}
         if len(self.target_by_practice) != len(verified_target_catalog):
             raise ValueError("verified answer-key catalog contains duplicate target IDs")
@@ -194,7 +208,7 @@ class CurriculumAnswerKeyEvaluator:
         targets = (target,) if correct and target is not None else ()
         response = StudentResponse(
             concept_id, correct, assistance, attempt_number,
-            ErrorKind.UNKNOWN if not correct else ErrorKind.UNKNOWN,
+            ErrorKind.UNKNOWN,
         )
         return EvaluationResult(response, LearnerProfile(tuple(profile_rows)), targets)
 

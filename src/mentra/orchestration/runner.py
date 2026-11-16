@@ -128,6 +128,8 @@ class SessionResult:
     context: TeacherContext
     trace: tuple[TraceEvent, ...]
     turns: int
+    checkpoint_sha256: str
+    weights_sha256: str
 
 
 class LessonRunner:
@@ -150,7 +152,8 @@ class LessonRunner:
         self._trainer = trainer
 
     def run(
-        self, student_id: str, context: TeacherContext, *, max_turns: int = 32,
+        self, student_id: str, context: TeacherContext, *,
+        initial_checkpoint_sha256: str, initial_weights_sha256: str, max_turns: int = 32,
     ) -> SessionResult:
         if not student_id.strip():
             raise ValueError("a stable student ID is required")
@@ -158,7 +161,11 @@ class LessonRunner:
             raise TypeError("lesson runner requires a typed TeacherContext")
         if not isinstance(max_turns, int) or isinstance(max_turns, bool) or max_turns < 1:
             raise ValueError("max_turns must be a positive integer")
+        if not _SHA256.fullmatch(initial_checkpoint_sha256) or not _SHA256.fullmatch(initial_weights_sha256):
+            raise ValueError("session must start from a verified checkpoint and weight fingerprint")
 
+        current_checkpoint = initial_checkpoint_sha256
+        current_weights = initial_weights_sha256
         trace: list[TraceEvent] = []
         for turn in range(1, max_turns + 1):
             decision = self._teacher.decide(context)
@@ -173,12 +180,18 @@ class LessonRunner:
                         trace, "progression_blocked", context, decision.target_concept_id,
                         "Teacher recommended advancement, but independent progression criteria did not pass.",
                     ))
-                    return SessionResult(student_id, "progression_blocked", context, tuple(trace), turn)
+                    return SessionResult(
+                        student_id, "progression_blocked", context, tuple(trace), turn,
+                        current_checkpoint, current_weights,
+                    )
                 trace.append(self._event(
                     trace, "progression_verified", context, decision.target_concept_id,
                     "Independent progression verifier confirmed curriculum-owned mastery criteria.",
                 ))
-                return SessionResult(student_id, "advance_verified", context, tuple(trace), turn)
+                return SessionResult(
+                    student_id, "advance_verified", context, tuple(trace), turn,
+                    current_checkpoint, current_weights,
+                )
 
             if decision.action is TeachingAction.REQUEST_WEIGHT_UPDATE:
                 if self._trainer is None:
@@ -194,6 +207,10 @@ class LessonRunner:
                     raise TypeError("training port must return MicroUpdateResult evidence")
                 if update.student_id != student_id:
                     raise ValueError("training port changed the student identity")
+                if update.parent_checkpoint_sha256 != current_checkpoint:
+                    raise ValueError("micro-update parent checkpoint breaks the active student lineage")
+                if update.parent_weights_sha256 != current_weights:
+                    raise ValueError("micro-update parent weights break the active student lineage")
                 if set(update.applied_target_ids) != set(decision.update_target_ids):
                     raise ValueError("training port applied a different target set than requested")
                 remaining = tuple(
@@ -201,6 +218,8 @@ class LessonRunner:
                     if item.target_id not in set(update.applied_target_ids)
                 )
                 context = replace(context, pending_verified_targets=remaining, latest_response=None)
+                current_checkpoint = update.child_checkpoint_sha256
+                current_weights = update.child_weights_sha256
                 trace.append(self._event(
                     trace, "micro_update_applied", context, decision.target_concept_id,
                     f"Applied {len(update.applied_target_ids)} verified targets in {update.optimizer_steps} steps; "
@@ -243,7 +262,10 @@ class LessonRunner:
                 f"verified_targets={len(evaluated.verified_targets)}.",
             ))
 
-        return SessionResult(student_id, "turn_limit_reached", context, tuple(trace), max_turns)
+        return SessionResult(
+            student_id, "turn_limit_reached", context, tuple(trace), max_turns,
+            current_checkpoint, current_weights,
+        )
 
     @staticmethod
     def _event(

@@ -438,7 +438,7 @@ def test_adaptive_probe_catalog_is_hash_pinned_sealed_and_unseen(tmp_path):
     raw = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows).encode()
     path.write_bytes(raw)
     tokenizer = SimpleNamespace(vocabulary=[b"", b"", b"", b""])
-    train = [{"split": "train", "text": "Teaching examples about symbols."}]
+    train = [{"split": "train", "text": "Teaching examples about symbols.", "family": "train-family", "template_family": "train-template"}]
     loaded = load_adaptive_probes(
         path, hashlib.sha256(raw).hexdigest(), train, tokenizer,
         probe_type="transfer", concept_ids=("sequence",),
@@ -484,7 +484,7 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
     from mentra.evaluation.academy import compare_retention_reports
 
     parent = {
-        "probe_type": "retention",
+        "probe_type": "retention", "probe_sha256": "b" * 64,
         "items": [
             {"id": "a", "category": "copy", "correct": True},
             {"id": "b", "category": "copy", "correct": True},
@@ -492,7 +492,7 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
         ],
     }
     candidate = {
-        "probe_type": "retention",
+        "probe_type": "retention", "probe_sha256": "b" * 64,
         "items": [
             {"id": "a", "category": "copy", "correct": True},
             {"id": "b", "category": "copy", "correct": False},
@@ -508,7 +508,7 @@ def test_retention_counts_only_skills_the_parent_previously_demonstrated():
     assert result["passed"] is False
 
     unlearned = compare_retention_reports(
-        {"probe_type": "retention", "items": [{"id": "x", "category": "copy", "correct": False}]},
+        {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "x", "category": "copy", "correct": False}]},
         {"probe_type": "retention", "items": [{"id": "x", "category": "copy", "correct": False}]},
         minimum_accuracy=0.95, minimum_items_per_category=1,
     )
@@ -521,7 +521,7 @@ def test_retention_requires_exact_same_probe_ids_in_parent_and_candidate():
 
     with pytest.raises(ValueError, match="exact same"):
         compare_retention_reports(
-            {"probe_type": "retention", "items": [{"id": "a", "correct": True, "category": "x"}]},
-            {"probe_type": "retention", "items": [{"id": "b", "correct": True, "category": "x"}]},
+            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "a", "correct": True, "category": "x"}]},
+            {"probe_type": "retention", "probe_sha256": "b" * 64, "items": [{"id": "b", "correct": True, "category": "x"}]},
             minimum_accuracy=0.95, minimum_items_per_category=1,
         )

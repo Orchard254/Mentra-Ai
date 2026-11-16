@@ -1,0 +1,248 @@
+{
+  "schema": "mentra-teacher-role-confirmation-result-v1",
+  "scope": "independent diagnostic confirmation; no training, tuning, or promotion",
+  "passed_preregistered_threshold": false,
+  "checkpoint_restore": {
+    "file_sha256": "3092e8d4a1f4a6503443e464035c73b7dd0d75b735225fe35482a04e4de66f5b",
+    "weights_sha256": "937c6768b829bb54a07555d74b6b8d859dff8e89865d9af49842a876de3b072b",
+    "strict_load": true,
+    "model_parameters": 141056
+  },
+  "candidate_officially_accepted": false,
+  "preregistration_sha256": "a291e276714d57461f132f6246542c1a665f0772b06efc5858cb5b16e060569d",
+  "examination_sha256": "b61561ccf5962e7c48cca5b5059b4d9f1789fc01c639f2e268c83fabe7276706",
+  "exact_and_terminated": 0,
+  "total": 24,
+  "scenario_results": {
+    "isolated_novel_instruction": {
+      "correct": 0,
+      "total": 8
+    },
+    "one_prior_successful_turn": {
+      "correct": 0,
+      "total": 8
+    },
+    "two_prior_successful_turns": {
+      "correct": 0,
+      "total": 8
+    }
+  },
+  "items": [
+    {
+      "id": "role-confirm-01",
+      "scenario": "isolated_novel_instruction",
+      "expected": "MWB",
+      "raw_student_output": "WLB",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-02",
+      "scenario": "isolated_novel_instruction",
+      "expected": "M2Y",
+      "raw_student_output": "2222222222222222",
+      "terminated": false,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-03",
+      "scenario": "isolated_novel_instruction",
+      "expected": "XJD",
+      "raw_student_output": "JIIIEIIIIIIIIIII",
+      "terminated": false,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-04",
+      "scenario": "isolated_novel_instruction",
+      "expected": "TY7",
+      "raw_student_output": "TYOTOOOOOO055555",
+      "terminated": false,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-05",
+      "scenario": "isolated_novel_instruction",
+      "expected": "27Y",
+      "raw_student_output": "77Y",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-06",
+      "scenario": "isolated_novel_instruction",
+      "expected": "S4A",
+      "raw_student_output": "4455555555555555",
+      "terminated": false,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-07",
+      "scenario": "isolated_novel_instruction",
+      "expected": "7O7",
+      "raw_student_output": "IIIIEIIIIIIIIIII",
+      "terminated": false,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-08",
+      "scenario": "isolated_novel_instruction",
+      "expected": "A8S",
+      "raw_student_output": "A",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-09",
+      "scenario": "one_prior_successful_turn",
+      "expected": "3DQ",
+      "raw_student_output": "N",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-10",
+      "scenario": "one_prior_successful_turn",
+      "expected": "LQZ",
+      "raw_student_output": "T",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-11",
+      "scenario": "one_prior_successful_turn",
+      "expected": "ARP",
+      "raw_student_output": "P",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-12",
+      "scenario": "one_prior_successful_turn",
+      "expected": "4CN",
+      "raw_student_output": "SS",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-13",
+      "scenario": "one_prior_successful_turn",
+      "expected": "20O",
+      "raw_student_output": "O",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-14",
+      "scenario": "one_prior_successful_turn",
+      "expected": "7ON",
+      "raw_student_output": "7",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-15",
+      "scenario": "one_prior_successful_turn",
+      "expected": "VFA",
+      "raw_student_output": "055",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-16",
+      "scenario": "one_prior_successful_turn",
+      "expected": "21P",
+      "raw_student_output": "22",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-17",
+      "scenario": "two_prior_successful_turns",
+      "expected": "OZH",
+      "raw_student_output": "T",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-18",
+      "scenario": "two_prior_successful_turns",
+      "expected": "6XI",
+      "raw_student_output": "G",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-19",
+      "scenario": "two_prior_successful_turns",
+      "expected": "4BH",
+      "raw_student_output": "CQ",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-20",
+      "scenario": "two_prior_successful_turns",
+      "expected": "Y8I",
+      "raw_student_output": "8",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-21",
+      "scenario": "two_prior_successful_turns",
+      "expected": "6TM",
+      "raw_student_output": "G",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-22",
+      "scenario": "two_prior_successful_turns",
+      "expected": "U1M",
+      "raw_student_output": "G",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-23",
+      "scenario": "two_prior_successful_turns",
+      "expected": "6MX",
+      "raw_student_output": "G",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    },
+    {
+      "id": "role-confirm-24",
+      "scenario": "two_prior_successful_turns",
+      "expected": "PMV",
+      "raw_student_output": "G",
+      "terminated": true,
+      "exact_and_terminated": false,
+      "teacher_feedback": "Let's practice it together once more."
+    }
+  ]
+}

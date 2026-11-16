@@ -15,7 +15,7 @@ from mentra.data.corpus import load_exercises, reject_exercise_overlap
 
 
 def test_k0_exercise_files_have_verified_public_splits():
-    root = Path(__file__).resolve().parents[2] / "datasets" / "academy" / "k0"
+    root = Path(__file__).resolve().parents[2] / "datasets" / "curricula" / "k0"
     train = load_exercises(root / "teaching_examples.jsonl", lesson_id="K0", split="train")
     diagnostic = load_exercises(root / "diagnostic_examples.jsonl", lesson_id="K0", split="diagnostic")
     val = load_exercises(root / "validation_examples.jsonl", lesson_id="K0", split="validation")

@@ -2,7 +2,7 @@
 
 **Mission authority:** [Mentra Academy](../product/LEARNING_CONTRACT.md). All 16 responsibilities serve ONE native student that is progressively taught using lesson datasets and assessed for earlier-skill retention. These domains are not alternative school years or independently trained student copies. A README-only reserved mechanism cannot be called working.
 
-The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Nine have working initial code, seven are reserved for the approved research/product roadmap.
+The **machine-readable source of truth** is [`architecture/modules.json`](../../architecture/modules.json). **Exactly 16 stable subsystem boundaries** are reserved by architecture; this is not a claim that all 16 are implemented. Twelve have working initial code, four remain reserved for the approved research/product roadmap.
 
 ## Design principles
 

@@ -1,0 +1,10 @@
+{
+ "README.md": "ebb3b310e44c59c09ac4441c3a63b4f3f76d437a45da58d2bb938e18b5f5fbbe",
+ "dev/reasoning_drills.jsonl": "ff6235b2d34866369773a49e36aa0f50e9815363dc522a0c06dc6b71bc61fe6e",
+ "generator/generate.py": "0cb37ca072e381b6d20b2bdf1b40fc9df7506e5a81fd9f666824bfda3d597978",
+ "generator/verify.py": "8d04a12c1b5dc634bc507b770cadde5f27ac0e2deddfeeefeb08a2d14162c098",
+ "manifest.json": "6c53a8f5bf38689746e751874ac993f82ca776115d391b6a728315ea0423ffae",
+ "metadata/samples.md": "f10cb272f7a42c2ba4d129028990b9a8af77c279c80bc80867f3e380c71a399e",
+ "test_length/reasoning_drills.jsonl": "0648ab7d7812dd4f85c46951701f89d79b0732e766bc839df291f1d0aba0374c",
+ "train/reasoning_drills.jsonl": "5cdbfaffe52099e2e5fa11952836cc46d6ff02b80c132c53baa72c1b500a01d2"
+}

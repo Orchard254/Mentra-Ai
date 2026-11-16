@@ -156,6 +156,51 @@ def test_progressive_quantity_preparation_with_distinct_splits_and_gates(tmp_pat
     assert not list(out.rglob("*.pt"))
 
 
+def test_small_quantity_factorial_teaches_count_not_wrapper_or_wording():
+    """TRAIN has ten layouts for each count; held-out layouts change only spacing."""
+    counts_by_split, padding_by_split = {}, {}
+    limits = {
+        "train": 30, "diagnostic": 8, "validation": 16,
+        "transfer": 16, "examination": 16,
+    }
+    for split, limit in limits.items():
+        counts = Counter()
+        layouts = {}
+        all_prompts = set()
+        for index in range(limit):
+            example = teaching_record("quantity-small", split, index, "add", "answer")
+            prompt = example["problem"]
+            assert prompt.startswith("Count the bars inside [")
+            assert prompt.endswith("]. How many?")
+            assert prompt.count("|") == int(example["answer"])
+            assert prompt not in all_prompts
+            all_prompts.add(prompt)
+            within = prompt.split("[", 1)[1].split("]", 1)[0]
+            leading = len(within) - len(within.lstrip(" "))
+            trailing = len(within) - len(within.rstrip(" "))
+            assert 1 <= leading <= 6 and 1 <= trailing <= 6
+            assert within.strip() == " ".join("|" for _ in range(int(example["answer"])))
+            layout = (leading, trailing)
+            layouts.setdefault(layout, set()).add(int(example["answer"]))
+            counts[int(example["answer"])] += 1
+            assert example["family"] == f"count-plain-{example['answer']}"
+        counts_by_split[split], padding_by_split[split] = counts, set(layouts)
+        assert set(counts) == {1, 2, 3}
+        if split == "train":
+            assert counts == {1: 10, 2: 10, 3: 10}
+            assert len(layouts) == 10
+            assert all(values == {1, 2, 3} for values in layouts.values())
+            assert {left for left, _ in layouts} == set(range(1, 7))
+            assert {right for _, right in layouts} == set(range(1, 7))
+        if split in {"validation", "transfer", "examination"}:
+            assert min(counts.values()) >= 5
+    # Every held-out set uses unseen padding *combinations*, never a new
+    # punctuation class or previously unseen padding width.
+    for earlier_index, earlier in enumerate(limits):
+        for later in list(limits)[earlier_index + 1:]:
+            assert not padding_by_split[earlier] & padding_by_split[later]
+
+
 def test_foundational_arithmetic_and_balanced_order():
     for split in PARTITIONS:
         families = []

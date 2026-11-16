@@ -371,15 +371,54 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None,
     return path
 
 
-def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "original") -> dict:
+
+def accepted_quantity_source(source: Path) -> tuple[dict, dict]:
+    """Verify an accepted Stage 1 checkpoint before continuing in a new ledger."""
+    source = source.resolve()
+    path = source / "launch.json"
+    if not path.is_file():
+        raise ValueError("continuation source launch.json missing")
+    launch = json.loads(path.read_text(encoding="utf-8"))
+    if launch.get("program") != "progressive-quantities" or launch.get("prepare_only"):
+        raise ValueError("continuation requires a neural progressive-quantities run")
+    verify_launch(source, launch)
+    ledger = read_ledger(source / "lineage" / "ledger.json")
+    if not ledger["engineering_only"] or ledger.get("active"):
+        raise ValueError("continuation requires an inactive engineering-only lineage")
+    if set(ledger["competencies"]) != {"strategy-quantity-small"}:
+        raise ValueError("continuation requires exactly one accepted quantity-small skill")
+    accepted = ledger["competencies"]["strategy-quantity-small"]
+    if accepted.get("status") != "completed":
+        raise ValueError("small-count prerequisite was not accepted")
+    evidence = [row for row in ledger["history"]
+                if row.get("run_id") == accepted.get("run_id")
+                and row.get("skill") == "strategy-quantity-small"
+                and row.get("status") == "accepted_engineering"]
+    if len(evidence) != 1 or ledger["safe_checkpoint"]["sha256"] != evidence[0]["candidate"]["sha256"]:
+        raise ValueError("accepted checkpoint differs from lineage evidence")
+    source_manifest = Path(launch["stages"][0]["manifest"]).resolve()
+    if Path(accepted["manifest"]).resolve() != source_manifest:
+        raise ValueError("accepted lesson differs from source launch")
+    if accepted["dataset_sha256"] != Lesson.load(source_manifest).sha256:
+        raise ValueError("accepted lesson data changed")
+    accepted_lessons(ledger)
+    return launch, ledger
+
+
+def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "original",
+            continue_from: Path | None = None) -> dict:
     """Create fresh original source data, and optionally immutable Step 0 weights."""
     if out.exists():
         raise ValueError(f"output directory already exists: {out}")
     plan.validate()
     if program not in PROGRAMS:
         raise ValueError(f"unrecognized staged training program: {program}")
+    if (program == "quantity-extension") != (continue_from is not None):
+        raise ValueError("quantity extension requires a verified source run")
+    source = continue_from.resolve() if continue_from else None
+    source_ledger = accepted_quantity_source(source)[1] if source else None
     out.mkdir(parents=True, exist_ok=False)
-    previous = None
+    previous = "quantity-small" if source else None
     lessons = []
     for stage in PROGRAMS[program]:
         split_counts = (
@@ -389,7 +428,11 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
                            split_counts=split_counts)
         lessons.append((stage, path, Lesson.load(path)))
         previous = stage
-    check_leakage([exercise for _, _, lesson in lessons for exercise in lesson.exercises])
+    earlier = ([e for prior in accepted_lessons(source_ledger) for e in prior.exercises]
+               if source_ledger else [])
+    check_leakage(earlier + [
+        exercise for _, _, lesson in lessons for exercise in lesson.exercises
+    ])
     # Check all guided prompts against the shared 512-token native student context
     # BEFORE opening any checkpoint/ledger or consuming an assessment.
     first = lessons[0][2]
@@ -398,7 +441,12 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
         for example in lesson.split("train"):
             level = lesson.manifest["hint_policy"]["max_level"]
             supervised(example, tokenizer, 512, assistance=guidance(example, level))
-    initial = None if prepare_only else make_initial_checkpoint(first, plan, out)
+    initial = (None if prepare_only else
+               Path(source_ledger["safe_checkpoint"]["path"]) if source_ledger else
+               make_initial_checkpoint(first, plan, out))
+    if source_ledger and not prepare_only:
+        # Clone accepted history into a new ledger, never mutate old run data.
+        write_ledger(out / "lineage" / "ledger.json", source_ledger)
     launch = {
         "schema": "mentra-staged-strategy-launch-v1",
         "program": program, "plan": vars(plan), "prepare_only": prepare_only,
@@ -406,6 +454,8 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
                      "hash": lesson.sha256} for stage, path, lesson in lessons],
         "initial": str(initial) if initial else None,
         "initial_sha256": file_sha256(initial) if initial else None,
+        "continue_from": str(source) if source else None,
+        "source_ledger_digest": source_ledger["digest"] if source_ledger else None,
     }
     atomic_json(launch, out / "launch.json")
     return launch

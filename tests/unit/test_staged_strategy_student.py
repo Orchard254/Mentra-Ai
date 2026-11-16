@@ -152,21 +152,27 @@ def test_progressive_quantity_preparation_with_distinct_splits_and_gates(tmp_pat
                 end_char = {"[": "]", "(": ")", "{": "}", "<": ">", "«": "»"}[e.problem[start]]
                 end = e.problem.index(end_char, start + 1)
                 group = e.problem[start + 1:end]
-                assert group.replace(" ", "") == "|" * int(e.answer)
+                if stage == "quantity-small":
+                    cells = group.split()
+                    assert 6 <= len(cells) <= 9
+                    assert set(cells) <= {".", "|"}
+                    assert cells.count("|") == int(e.answer)
+                else:
+                    assert group.replace(" ", "") == "|" * int(e.answer)
     assert not list(out.rglob("*.pt"))
 
 
-def test_small_quantity_factorial_teaches_count_not_wrapper_or_wording():
-    """TRAIN has ten layouts for each count; held-out layouts change only spacing."""
-    counts_by_split, padding_by_split = {}, {}
+def test_small_quantity_boards_are_distinct_across_partitions():
+    """One instruction, count-balanced TRAIN, and genuinely novel bar placements."""
+    counts_by_split, boards_by_split = {}, {}
     limits = {
         "train": 30, "diagnostic": 8, "validation": 16,
         "transfer": 16, "examination": 16,
     }
+    all_prompts = set()
     for split, limit in limits.items():
         counts = Counter()
-        layouts = {}
-        all_prompts = set()
+        boards = set()
         for index in range(limit):
             example = teaching_record("quantity-small", split, index, "add", "answer")
             prompt = example["problem"]
@@ -175,29 +181,23 @@ def test_small_quantity_factorial_teaches_count_not_wrapper_or_wording():
             assert prompt.count("|") == int(example["answer"])
             assert prompt not in all_prompts
             all_prompts.add(prompt)
-            within = prompt.split("[", 1)[1].split("]", 1)[0]
-            leading = len(within) - len(within.lstrip(" "))
-            trailing = len(within) - len(within.rstrip(" "))
-            assert 1 <= leading <= 6 and 1 <= trailing <= 6
-            assert within.strip() == " ".join("|" for _ in range(int(example["answer"])))
-            layout = (leading, trailing)
-            layouts.setdefault(layout, set()).add(int(example["answer"]))
-            counts[int(example["answer"])] += 1
+            cells = prompt.split("[", 1)[1].split("]", 1)[0].split()
+            assert 6 <= len(cells) <= 9
+            assert set(cells) <= {".", "|"}
+            assert cells.count("|") == int(example["answer"])
             assert example["family"] == f"count-plain-{example['answer']}"
-        counts_by_split[split], padding_by_split[split] = counts, set(layouts)
+            counts[int(example["answer"])] += 1
+            boards.add(tuple(cells))
+        counts_by_split[split], boards_by_split[split] = counts, boards
         assert set(counts) == {1, 2, 3}
+        assert len(boards) == limit
         if split == "train":
             assert counts == {1: 10, 2: 10, 3: 10}
-            assert len(layouts) == 10
-            assert all(values == {1, 2, 3} for values in layouts.values())
-            assert {left for left, _ in layouts} == set(range(1, 7))
-            assert {right for _, right in layouts} == set(range(1, 7))
+            assert {len(cells) for cells in boards} == {6, 7, 8, 9}
         if split in {"validation", "transfer", "examination"}:
             assert min(counts.values()) >= 5
-    # Every assessment uses padding *combinations* absent from TRAIN.
-    # Different assessments may share a layout but never the same full prompt.
     for split in ("diagnostic", "validation", "transfer", "examination"):
-        assert not padding_by_split["train"] & padding_by_split[split]
+        assert not boards_by_split["train"] & boards_by_split[split]
 
 
 def test_foundational_arithmetic_and_balanced_order():

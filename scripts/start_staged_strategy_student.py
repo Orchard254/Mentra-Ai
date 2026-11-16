@@ -116,13 +116,25 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     if stage in PLAIN_QUANTITY_STAGES:
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
-        stage_index = tuple(PLAIN_QUANTITY_STAGES).index(stage)
-        count = 1 + (source_index * 7 + stage_index) % limit
-        frame = (source_index * 5 + stage_index) % len(PLAIN_QUANTITY_FRAMES)
-        wrapper = (source_index * 3 + stage_index) % len(PLAIN_QUANTITY_WRAPPERS)
-        opening, closing = PLAIN_QUANTITY_WRAPPERS[wrapper]
-        marks = opening + " ".join("|" for _ in range(count)) + closing
-        problem = prefix + PLAIN_QUANTITY_FRAMES[frame].format(marks)
+        if stage == "quantity-small":
+            # A balanced 3-count x 10-layout TRAIN factorial. The same wording
+            # and bracket type are used in every partition. Each new held-out
+            # layout presents unfamiliar spacing, not a new English instruction.
+            # The 11-step permutation covers all 1..6 padding widths in TRAIN.
+            count = 1 + source_index % 3
+            layout = (11 * (source_index // 3) + 7) % 36
+            left = 1 + layout % 6
+            right = 1 + layout // 6
+            marks = "[" + " " * left + " ".join("|" for _ in range(count)) + " " * right + "]"
+            problem = f"Count the bars inside {marks}. How many?"
+        else:
+            stage_index = tuple(PLAIN_QUANTITY_STAGES).index(stage)
+            count = 1 + (source_index * 7 + stage_index) % limit
+            frame = (source_index * 5 + stage_index) % len(PLAIN_QUANTITY_FRAMES)
+            wrapper = (source_index * 3 + stage_index) % len(PLAIN_QUANTITY_WRAPPERS)
+            opening, closing = PLAIN_QUANTITY_WRAPPERS[wrapper]
+            marks = opening + " ".join("|" for _ in range(count)) + closing
+            problem = prefix + PLAIN_QUANTITY_FRAMES[frame].format(marks)
         answer, evaluator = str(count), "numeric"
         explanation = "Each vertical bar counts as one item; count every bar exactly once."
         worked = ("Locate the vertical bar symbols.", "Count each bar once.",

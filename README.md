@@ -393,3 +393,31 @@ unedited. The earlier failed comparison examination is excluded from new teachin
 and scoring. `--prepare-only` validates and records the contract; repeat the same
 command with `--resume` to continue a registered run. Native optimizer/RNG recovery
 occurs from the latest immutable snapshot, without reinitializing the student.
+
+Local CPU result for `relational-objectives-002` (2026-11-16): **REJECTED**. The
+primary paired model failed private accuracy, per-class coverage, strict length
+transfer and retention. No original accepted checkpoint was overwritten.
+
+| Actual generated answers | Uniform answer loss | Decision-focused | Paired |
+|---|---:|---:|---:|
+| Fresh private test | 77/128 (60.16%) | 71/128 (55.47%) | 74/128 (57.81%) |
+| Supplied DEV subset | 61/128 | 68/128 | 73/128 |
+| Supplied level-4 subset | 60/128 | 68/128 | 65/128 |
+| Strictly longer subset | 137/253 | 155/253 | 124/253 |
+
+Parent and unrelated-control private accuracy were both 0/128. The private
+constant-label reference is 50%. Decision weighting did not beat uniform loss;
+the paired term added only 2.34 points over decision-only, below the predeclared
+5-point mechanism-benefit threshold, and also remained below uniform loss.
+The paired model answered all 32 different-number cases correctly but only 4/32
+same-number cases, showing a label bias rather than reliable numerical comparison.
+Old letters/sentences held-out losses rose from 7.998841/8.079452 to
+11.243176/12.489198 for the paired model. The 0.25 retention limit was exceeded.
+
+All three lesson conditions used identical sample schedules, constant learning
+rate 0.0003, 340 actual updates, 24,000 supervised labels, 3,600 rehearsal labels
+and 85,710 input tokens. The unrelated control used the same update/label budgets
+but 27,200 input tokens. No data, criterion or loss setting was tuned from these
+held-out results. This is a single-seed bounded comparison, not a universal claim
+about the objectives or the model architecture. Local and fresh-checkout suites
+each passed 300 tests with 3 CUDA tests skipped; no hosted CI or GPU execution.

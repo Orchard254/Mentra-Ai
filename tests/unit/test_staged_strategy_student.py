@@ -11,7 +11,7 @@ from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from mentra.modeling.language import LanguageConfig
 from scripts.start_fresh_strategy_student import Plan, model_config
 from scripts.start_staged_strategy_student import (
-    EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    CONSOLIDATION_STAGES, EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_continuation_architecture, verify_launch,
 )
 
@@ -258,6 +258,60 @@ def test_quantity_extension_stages_have_real_new_layouts_and_gates(tmp_path):
         lessons.append(lesson)
         prev = stage
     check_leakage([e for lesson in lessons for e in lesson.exercises])
+
+
+def test_consolidation_preserves_mastery_gates_and_uses_novel_board_evidence(tmp_path):
+    """New quantity-five exam may not reuse an inspected rejected exam."""
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    lessons = []
+    previous = "quantity-four"
+    consumed = {
+        e.problem for e in Lesson.load(build_stage(
+            tmp_path / "old-five", plan, "quantity-five", "quantity-four",
+            split_counts=FOUNDATION_SPLIT_COUNTS,
+        )).exercises
+    }
+    for limit, stage in ((5, CONSOLIDATION_STAGES[0]),
+                         (6, CONSOLIDATION_STAGES[1])):
+        lesson = Lesson.load(build_stage(
+            tmp_path / stage, plan, stage, previous,
+            split_counts=FOUNDATION_SPLIT_COUNTS,
+        ))
+        assert lesson.manifest["prerequisites"] == [f"strategy-{previous}"]
+        assert lesson.manifest["replay"]["fraction"] == .40
+        assert lesson.manifest["graduation"]["transfer"] == .75
+        assert lesson.manifest["graduation"]["examination"] == .75
+        assert lesson.manifest["graduation"]["retention"] == .75
+        assert lesson.manifest["graduation"]["max_retention_drop"] == .10
+        for split in PARTITIONS:
+            rows = lesson.split(split)
+            assert {int(e.answer) for e in rows} == set(range(1, limit + 1))
+            widths = set()
+            for e in rows:
+                board = e.problem.split("[", 1)[1].split("]", 1)[0].split()
+                assert set(board) <= {"|", "."}
+                assert board.count("|") == int(e.answer)
+                assert e.family == f"count-plain-{e.answer}"
+                assert e.problem not in consumed
+                widths.add(len(board))
+            if split in ("train", "validation", "transfer", "examination"):
+                assert widths == set(range(17 if limit == 5 else 21,
+                                           20 if limit == 5 else 24))
+        lessons.append(lesson)
+        previous = stage
+    check_leakage([e for lesson in lessons for e in lesson.exercises])
+
+
+def test_consolidation_requires_accepted_source_and_does_not_create_output(tmp_path):
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    out = tmp_path / "candidate"
+    with pytest.raises(ValueError, match="requires a verified source"):
+        prepare(out, plan, prepare_only=True, program="quantity-consolidation")
+    assert not out.exists()
+    with pytest.raises(ValueError, match="source launch.json missing"):
+        prepare(out, plan, prepare_only=True, program="quantity-consolidation",
+                continue_from=tmp_path / "missing")
+    assert not out.exists()
 
 
 def test_quantity_extension_fails_closed_without_accepted_source(tmp_path):

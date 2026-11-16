@@ -9,7 +9,7 @@ import pytest
 from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from scripts.start_fresh_strategy_student import Plan
 from scripts.start_staged_strategy_student import (
-    FOUNDATION_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    FOUNDATION_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_launch,
 )
 
@@ -87,6 +87,29 @@ def test_foundation_first_prepares_all_prerequisites_without_training(tmp_path):
         assert all(e.illustration == e.problem for e in lesson.split("train"))
         assert all(e.hints[0][1] != "Read carefully." for e in lesson.split("train"))
     assert not list(out.rglob("*.pt"))
+
+
+def test_relationships_first_removes_copy_gate_without_changing_original(tmp_path):
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    launch = prepare(
+        tmp_path / "relationships", plan,
+        prepare_only=True, program="relationships-first",
+    )
+    assert launch["program"] == "relationships-first"
+    assert [row["name"] for row in launch["stages"]] == list(RELATIONSHIP_STAGES)
+    lessons = [Lesson.load(row["manifest"]) for row in launch["stages"]]
+    assert len(lessons) == 7
+    assert lessons[0].manifest["skill"] == "strategy-quantity"
+    assert lessons[0].manifest["prerequisites"] == []
+    assert "strategy-copy" not in {
+        dependency for lesson in lessons for dependency in lesson.manifest["prerequisites"]
+    }
+    for i, lesson in enumerate(lessons[1:], 1):
+        assert lesson.manifest["prerequisites"] == [f"strategy-{RELATIONSHIP_STAGES[i - 1]}"]
+    assert len(lessons[0].split("transfer")) == 16
+    assert all(lesson.manifest["graduation"]["transfer"] >= .75 for lesson in lessons)
+    check_leakage([record for lesson in lessons for record in lesson.exercises])
+    assert not list((tmp_path / "relationships").rglob("*.pt"))
 
 
 def test_foundational_arithmetic_and_balanced_order():

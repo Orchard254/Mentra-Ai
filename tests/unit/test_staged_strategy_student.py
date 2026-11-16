@@ -11,7 +11,7 @@ from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from mentra.modeling.language import LanguageConfig
 from scripts.start_fresh_strategy_student import Plan, model_config
 from scripts.start_staged_strategy_student import (
-    CONSOLIDATION_STAGES, EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    CONSOLIDATION_SPLIT_COUNTS, CONSOLIDATION_STAGES, EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
     teaching_record, verify_continuation_architecture, verify_launch,
 )
 
@@ -275,7 +275,7 @@ def test_consolidation_preserves_mastery_gates_and_uses_novel_board_evidence(tmp
                          (6, CONSOLIDATION_STAGES[1])):
         lesson = Lesson.load(build_stage(
             tmp_path / stage, plan, stage, previous,
-            split_counts=FOUNDATION_SPLIT_COUNTS,
+            split_counts=CONSOLIDATION_SPLIT_COUNTS,
         ))
         assert lesson.manifest["prerequisites"] == [f"strategy-{previous}"]
         assert lesson.manifest["replay"]["fraction"] == .40
@@ -286,6 +286,11 @@ def test_consolidation_preserves_mastery_gates_and_uses_novel_board_evidence(tmp
         for split in PARTITIONS:
             rows = lesson.split(split)
             assert {int(e.answer) for e in rows} == set(range(1, limit + 1))
+            if split in ("validation", "transfer", "examination"):
+                assert len(rows) == 30
+                assert Counter(e.answer for e in rows) == {
+                    str(n): 30 // limit for n in range(1, limit + 1)
+                }
             widths = set()
             for e in rows:
                 board = e.problem.split("[", 1)[1].split("]", 1)[0].split()

@@ -35,3 +35,14 @@ The teacher decision engine and bounded lesson coordinator are implemented. The 
 The orchestration domain remains provider-neutral and delegates native training to the training subsystem. The native adapter applies teacher-directed updates to the actual V2 Transformer and preserves the optimizer across candidate steps. The local student/evaluator adapters now close the inference and authored-practice loop. TRAIN answer-key reproduction is deliberately not treated as transfer or retention; no candidate is accepted and no mastery is certified by this integration.
 
 The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`; the native trainer adapter is `src/mentra/training/teacher_updates.py`; and local V2 lesson composition is `src/mentra/interfaces/adaptive.py`. Focused contract tests cover authored grading, verified targets, checkpoint binding and fail-closed transfer/retention behavior. The issue remains open for separate independent transfer/retention probes, durable session records, full regression verification and final lesson qualification/promotion workflow.
+
+## Independent assessment follow-up
+
+The evaluation domain now provides hash-pinned sealed adaptive probe loading and report-level transfer/retention gates in `evaluation/academy.py`:
+
+- Transfer catalogs must be explicitly scoped by concept and probe type, use the sealed examination split, include category and source-family provenance, and be disjoint from TRAIN/development source families and fitted tokenizer vocabulary.
+- Transfer qualification is category-level and requires caller-supplied minimum accuracy and minimum category coverage; no arbitrary universal threshold is silently chosen.
+- Retention compares parent and candidate reports against the exact same hashed probe catalog. Only items the parent answered correctly count as previously demonstrated; if the parent demonstrated none, the result is `not_previously_mastered`, not forgetting.
+- These helpers are read-only and do not train, mutate checkpoints or promote a candidate.
+
+The report-level evaluators are not yet wired into `LessonRunner` progression. That integration must evaluate the accepted parent and unaccepted candidate on the same prior-skill retention catalog, apply curriculum-owned thresholds, and block progression/promotion on a measured regression. No learning claim follows from the helper tests alone.

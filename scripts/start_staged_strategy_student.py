@@ -139,7 +139,8 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None) ->
         count = plan.train_cases if partition == "train" else SPLIT_COUNTS[partition]
         rows = []
         for index in range(count):
-            kinds = ("add", "multiply") if stage in ("selection", "application") else ("add",)
+            kinds = (("add", "multiply") if stage in ("selection", "application") else
+                     ("multiply",) if stage == "ratio" else ("add",))
             tasks = ("solution", "select", "measure") if stage == "application" else ("answer",)
             for kind in kinds:
                 for task in tasks:

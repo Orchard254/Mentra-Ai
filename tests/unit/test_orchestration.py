@@ -87,7 +87,7 @@ def test_runner_orders_instruction_attempt_and_independent_evaluation_without_lo
         TeacherDecisionEngine(RuleBasedTeacher()), Provider(), student, evaluator,
         Progression(False),
     )
-    result = runner.run("student-v2", context(), max_turns=2)
+    result = runner.run("student-v2", context(), initial_checkpoint_sha256="a" * 64, initial_weights_sha256="b" * 64, max_turns=2)
 
     assert result.status == "turn_limit_reached"
     assert student.calls == evaluator.calls == 2
@@ -112,7 +112,7 @@ def test_teacher_cannot_self_certify_progression():
         TeacherDecisionEngine(), Provider(), Student(), Evaluator(),
         Progression(False),
     )
-    result = runner.run("student-v2", context(profile), max_turns=2)
+    result = runner.run("student-v2", context(profile), initial_checkpoint_sha256="a" * 64, initial_weights_sha256="b" * 64, max_turns=2)
 
     assert result.status == "progression_blocked"
     assert result.trace[-1].kind == "progression_blocked"
@@ -145,7 +145,7 @@ def test_update_request_fails_closed_without_training_port():
         Progression(False), trainer=None,
     )
     with pytest.raises(RuntimeError, match="no safe training port"):
-        runner.run("student-v2", context(profile, targets=targets), max_turns=1)
+        runner.run("student-v2", context(profile, targets=targets), initial_checkpoint_sha256="a" * 64, initial_weights_sha256="b" * 64, max_turns=1)
 
 
 def test_runner_rejects_instruction_provider_changing_teacher_target():
@@ -157,4 +157,4 @@ def test_runner_rejects_instruction_provider_changing_teacher_target():
         TeacherDecisionEngine(), WrongProvider(), Student(), Evaluator(), Progression(False),
     )
     with pytest.raises(ValueError, match="changed the teacher-selected concept"):
-        runner.run("student-v2", context(), max_turns=1)
+        runner.run("student-v2", context(), initial_checkpoint_sha256="a" * 64, initial_weights_sha256="b" * 64, max_turns=1)

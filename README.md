@@ -259,6 +259,43 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Progressive quantity scaffold (V2 engineering only)
+
+The initial relationship-first public run (`runs/relationships-001`) passed only
+5/16 transfer counting questions; its TRAIN result was 19/30. The diagnostic
+suggested that some labels were memorized while several counts were not yet
+generalized. The old generator also used different distractor punctuation
+across data partitions; that confound was corrected in later fresh experiments.
+
+The opt-in `--progressive-quantities` mode tests a more incremental curriculum
+without changing previous runs or weakening graduation thresholds:
+
+1. Count 1–3 plain bars.
+2. Count 1–6 plain bars.
+3. Count 1–9 plain bars.
+4. Count 1–9 bars while ignoring punctuation distractors.
+5. Compare numbers, find successors, calculate differences, ratios, choose
+   strategies, and apply them to unfamiliar number sequences.
+
+The same native student continues between accepted stages, rehearses earlier
+TRAIN examples and stops on transfer or retention failure. The plain-count
+exercises use diverse phrasings and wrappers across all partitions; their
+answer targets are generated from the actual number of bars. This is still
+engineering-only evidence, not independent Academy qualification.
+
+From `experiment/attempt-first-learning`, start with a new directory:
+
+```powershell
+python -m pytest -q tests/unit/test_staged_strategy_student.py
+python scripts/start_staged_strategy_student.py --progressive-quantities --prepare-only --out runs/quantities-preview-001 --train-cases 30
+python scripts/start_staged_strategy_student.py --progressive-quantities --out runs/quantities-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+Run the next command only if the previous one succeeded. To recover an
+interrupted original run, use `--resume --out runs/quantities-001` without
+the stage-selection flag. A failure is preserved as evidence; do not tune
+against the public examination repeatedly.
+
 ### Relationship-first training (V2 engineering only)
 
 A failed public copying assessment must not automatically block unrelated

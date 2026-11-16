@@ -76,7 +76,8 @@ class Progression:
     def __init__(self, qualifies):
         self.qualifies = qualifies
 
-    def independently_qualifies(self, context):
+    def independently_qualifies(self, context, checkpoint_sha256):
+        self.checkpoint_sha256 = checkpoint_sha256
         return self.qualifies
 
 
@@ -158,3 +159,52 @@ def test_runner_rejects_instruction_provider_changing_teacher_target():
     )
     with pytest.raises(ValueError, match="changed the teacher-selected concept"):
         runner.run("student-v2", context(), initial_checkpoint_sha256="a" * 64, initial_weights_sha256="b" * 64, max_turns=1)
+
+
+
+def test_progression_verifier_requires_checkpoint_bound_transfer_and_retention_evidence():
+    from mentra.interfaces.adaptive import CurriculumProgressionVerifier
+
+    class Assessor:
+        def assess(self, teacher_context, checkpoint_sha256):
+            return {
+                "checkpoint_sha256": checkpoint_sha256,
+                "concept_id": "numbers",
+                "transfer_passed": True,
+                "retention_passed": False,
+            }
+
+    profile = LearnerProfile(concepts=(
+        ConceptEvidence(
+            "numbers", ConceptStatus.RETENTION_VERIFIED, attempts=3,
+            guided_attempts=1, independent_attempts=1, transfer_passes=1,
+            retention_passes=1,
+        ),
+    ))
+    verifier = CurriculumProgressionVerifier(Assessor())
+    assert verifier.independently_qualifies(context(profile), "a" * 64) is False
+    assert CurriculumProgressionVerifier().independently_qualifies(context(profile), "a" * 64) is False
+
+
+def test_progression_verifier_rejects_evidence_for_a_different_checkpoint():
+    from mentra.interfaces.adaptive import CurriculumProgressionVerifier
+
+    class Assessor:
+        def assess(self, teacher_context, checkpoint_sha256):
+            return {
+                "checkpoint_sha256": "b" * 64,
+                "concept_id": "numbers",
+                "transfer_passed": True,
+                "retention_passed": True,
+            }
+
+    profile = LearnerProfile(concepts=(
+        ConceptEvidence(
+            "numbers", ConceptStatus.RETENTION_VERIFIED, attempts=3,
+            guided_attempts=1, independent_attempts=1, transfer_passes=1,
+            retention_passes=1,
+        ),
+    ))
+    assert CurriculumProgressionVerifier(Assessor()).independently_qualifies(
+        context(profile), "a" * 64,
+    ) is False

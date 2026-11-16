@@ -1,6 +1,6 @@
 # ADR 0011 — Auditable adaptive lesson orchestration
 
-**Status:** implemented as a bounded coordinator with a native V2 micro-update adapter; live student/evaluator wiring and promotion review remain pending  
+**Status:** native V2 student and authored-answer evaluator wired; independent transfer/retention probes and promotion review remain pending  
 **Issue:** [#180](https://github.com/Orchard254/Mentra-Ai/issues/180)  
 **Scope:** coordinate curriculum, teacher decisions, student interaction, independent evaluation and safe training requests; no neural architecture change
 
@@ -8,7 +8,7 @@
 
 The Curriculum–Teacher–Student Contract (ADR 0010 and `docs/product/TEACHER_CONTRACT.md`) defines the authority boundary: the curriculum owns objectives and mastery criteria, the teacher adapts instruction, the student develops capability, and independent evidence determines progress.
 
-The teacher decision engine and bounded lesson coordinator are implemented. The V2 language trainer supports teacher-selected TRAIN source subsets and exact candidate recovery. The new adapter must preserve that V2 path and must not substitute the legacy byte-model Academy stage trainer.
+The teacher decision engine and bounded lesson coordinator are implemented. The V2 language trainer supports teacher-selected TRAIN source subsets and exact candidate recovery. The local interface adapter now resolves the exact accepted/candidate checkpoint for native V2 inference, presents authored TRAIN practice, and grades only against its exact authored answer key. It cannot certify transfer, retention or mastery; those operations fail closed until independent probe catalogs and evaluators exist.
 
 ## Decision
 
@@ -18,7 +18,7 @@ The teacher decision engine and bounded lesson coordinator are implemented. The 
 4. The raw student answer is passed only to the independent evaluator and is never placed in the teacher context or a training target. A training target must be a separately verified source record with concept, source reference and verifier provenance.
 5. Teacher requests for weight updates are requests, not authority to train. The training port must validate every selected target against the verified-target store, enforce one-concept batches, preserve the same student lineage and return auditable update evidence. The native adapter opens from the hash-verified accepted V2 ledger, uses the existing 15% prior-lesson rehearsal policy, resumes each immutable candidate step with its exact optimizer state, and leaves the accepted ledger untouched. If any provenance or lineage check fails, the session fails closed.
 6. Transfer and retention assessments are independent evaluator operations. A teacher `ADVANCE` decision is a recommendation only; progression is permitted only after curriculum-owned criteria are independently satisfied.
-7. Session traces are append-only in-memory values returned to the caller. Persistence, hosted jobs, provider integrations and observability backends are outside this first implementation.
+7. Session traces are append-only in-memory values returned to the caller. Persistence, hosted jobs, provider integrations and observability backends are outside this first implementation. The local V2 adapter composes the real model-only inference API with exact SHA-256 checkpoint resolution and a TRAIN-only authored answer evaluator.
 8. Unit tests use deterministic fakes to test orchestration behavior. Passing fake-port tests is not evidence that the neural student learned a skill.
 
 ## Explicit non-goals
@@ -32,6 +32,6 @@ The teacher decision engine and bounded lesson coordinator are implemented. The 
 
 ## Consequences
 
-The orchestration domain remains provider-neutral and delegates native training to the training subsystem. The native adapter now applies teacher-directed updates to the actual V2 Transformer and preserves the optimizer across candidate steps. It does not evaluate mastery or promote candidates; the lesson still needs independent new-skill and prior-skill review before acceptance.
+The orchestration domain remains provider-neutral and delegates native training to the training subsystem. The native adapter applies teacher-directed updates to the actual V2 Transformer and preserves the optimizer across candidate steps. The local student/evaluator adapters now close the inference and authored-practice loop. TRAIN answer-key reproduction is deliberately not treated as transfer or retention; no candidate is accepted and no mastery is certified by this integration.
 
-The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`; the native adapter is `src/mentra/training/teacher_updates.py`. Focused unit/integration tests and architecture boundaries cover both. The issue remains open for full live V2 student/evaluator integration and final lesson qualification/promotion workflow.
+The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`; the native trainer adapter is `src/mentra/training/teacher_updates.py`; and local V2 lesson composition is `src/mentra/interfaces/adaptive.py`. Focused contract tests cover authored grading, verified targets, checkpoint binding and fail-closed transfer/retention behavior. The issue remains open for separate independent transfer/retention probes, durable session records, full regression verification and final lesson qualification/promotion workflow.

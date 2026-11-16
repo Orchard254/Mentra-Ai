@@ -11,8 +11,8 @@ from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
 from mentra.modeling.language import LanguageConfig
 from scripts.start_fresh_strategy_student import Plan, model_config
 from scripts.start_staged_strategy_student import (
-    CONSOLIDATION_SPLIT_COUNTS, CONSOLIDATION_STAGES, EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
-    teaching_record, verify_continuation_architecture, verify_launch,
+    CONSOLIDATION_SPLIT_COUNTS, CONSOLIDATION_STAGES, STRATIFIED_STAGES, EXTENSION_STAGES, FOUNDATION_SPLIT_COUNTS, FOUNDATION_STAGES, PROGRESSIVE_STAGES, RELATIONSHIP_STAGES, STAGES, build_stage, execute, numeric_pattern, prepare, report_stage,
+    teaching_record, previously_examined_five_prompts, stratified_count_board, verify_continuation_architecture, verify_launch,
 )
 
 
@@ -305,6 +305,73 @@ def test_consolidation_preserves_mastery_gates_and_uses_novel_board_evidence(tmp
         lessons.append(lesson)
         previous = stage
     check_leakage([e for lesson in lessons for e in lesson.exercises])
+
+
+def test_stratified_boards_do_not_confuse_position_shift_with_counting(tmp_path):
+    """All splits have the same position/width ranges, distinct prompts and counts."""
+    plan = Plan(steps=2, train_cases=30, batch_size=2, width=32, layers=1)
+    old = previously_examined_five_prompts()
+    lessons, previous = [], "quantity-four"
+    for stage, limit in zip(STRATIFIED_STAGES, (5, 6)):
+        lesson = Lesson.load(build_stage(
+            tmp_path / stage, plan, stage, previous,
+            split_counts=CONSOLIDATION_SPLIT_COUNTS,
+        ))
+        assert lesson.manifest["prerequisites"] == [f"strategy-{previous}"]
+        assert lesson.manifest["replay"]["fraction"] == .40
+        assert lesson.manifest["graduation"]["transfer"] == .75
+        assert lesson.manifest["graduation"]["examination"] == .75
+        assert lesson.manifest["graduation"]["retention"] == .75
+        assert lesson.manifest["graduation"]["max_retention_drop"] == .10
+        positions = {}
+        for split in PARTITIONS:
+            records = lesson.split(split)
+            expected = {str(n): 30 // limit for n in range(1, limit + 1)}
+            if split in ("train", "validation", "transfer", "examination"):
+                assert Counter(e.answer for e in records) == expected
+            by_count, widths = {}, set()
+            for i, exercise in enumerate(records):
+                count, cells = stratified_count_board(stage, split, i)
+                assert exercise.answer == str(count)
+                assert exercise.problem == (
+                    f"Count the bars inside [{' '.join(cells)}]. How many?"
+                )
+                assert exercise.family == f"count-plain-{count}"
+                assert count == cells.count("|")
+                assert set(cells) <= {"|", "."}
+                assert exercise.problem not in old
+                width = len(cells)
+                widths.add(width)
+                assert width in (range(13, 19) if limit == 5 else range(19, 22))
+                by_count.setdefault(count, []).append(cells.index("|"))
+            positions[split] = by_count
+            if split in ("train", "validation", "transfer", "examination"):
+                assert widths == (
+                    set(range(13, 19)) if limit == 5 else set(range(19, 22))
+                )
+        for count in range(1, limit + 1):
+            # An unseen count should never be separable merely because bars
+            # start farther to the right than EVERY training example.
+            lo, hi = min(positions["train"][count]), max(positions["train"][count])
+            transfer_lo = min(positions["transfer"][count])
+            transfer_hi = max(positions["transfer"][count])
+            assert transfer_lo <= hi
+            assert transfer_hi >= lo
+        lessons.append(lesson)
+        previous = stage
+    check_leakage([e for lesson in lessons for e in lesson.exercises])
+
+
+def test_stratified_uses_accepted_four_parent_only(tmp_path):
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    out = tmp_path / "stratified"
+    with pytest.raises(ValueError, match="requires a verified source"):
+        prepare(out, plan, prepare_only=True, program="quantity-stratified")
+    assert not out.exists()
+    with pytest.raises(ValueError, match="source launch.json missing"):
+        prepare(out, plan, prepare_only=True, program="quantity-stratified",
+                continue_from=tmp_path / "missing")
+    assert not out.exists()
 
 
 def test_consolidation_requires_accepted_source_and_does_not_create_output(tmp_path):

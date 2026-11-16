@@ -21,7 +21,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits; F2 identity-copying lesson generator `copying.py` (preregistered, capacity-audited; not yet trained) |
 | Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
 | Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch + exact **same-data** resume) | add separate K0→K1 *new-lesson* update on same weights, parent/child lineage, old-skill retention |
+| Training | `training` | Implemented (scratch + exact **same-data** resume) | complete V2 new-lesson continuation and teacher-directed micro-update integration, parent/child lineage, old-skill retention |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
 | Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
 | Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy) | external provider adapters, independently verified lesson generation and live orchestration integration |
@@ -30,7 +30,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
 | Interfaces | `interfaces` | Implemented (CLI) | stable CLI; HTTP API only after security and model readiness |
-| Orchestration | `orchestration` | Implemented (bounded, dependency-injected lesson coordinator) | native verified micro-update adapter, durable jobs, resume and failure visibility |
+| Orchestration | `orchestration` | Implemented (bounded, dependency-injected lesson coordinator) | durable jobs, live V2 student/evaluator integration, resume and failure visibility |
 | Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
 | Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |
 | Infrastructure | `infrastructure` | Implemented (doctor) | CPU/GPU environment diagnostics without hidden spending |

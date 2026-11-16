@@ -282,8 +282,11 @@ The original 2,400-record, level-4 `test_length` split is **never
 included in supervised training or graduation** and remains available only
 for a future separate generalization probe. The published DEV data are not
 sealed independent exams. The quantity source has only 21 beginner-level
-TRAIN examples and very few beginner DEV examples; the adapter cannot
-manufacture stronger Level 1 coverage from this pack.
+TRAIN examples and just two beginner DEV examples; the adapter reserves
+one for transfer and one for examination. All three level families are
+required at the same 75% threshold, but a one-question beginner assessment
+remains weak evidence; the adapter cannot manufacture stronger Level 1
+coverage from this pack.
 
 Original licensing status remains
 `original_programmatic_owner_review`, authorized here for the

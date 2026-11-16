@@ -40,6 +40,7 @@ FOUNDATION_STAGES = (
 )
 RELATIONSHIP_STAGES = FOUNDATION_STAGES[1:]
 EXTENSION_STAGES = ("quantity-four", "quantity-five", "quantity-six")
+CONSOLIDATION_STAGES = ("quantity-five-consolidated", "quantity-six-consolidated")
 PROGRESSIVE_STAGES = (
     "quantity-small", "quantity-growing", "quantity-plain",
     *RELATIONSHIP_STAGES,
@@ -50,6 +51,7 @@ PROGRAMS = {
     "relationships-first": RELATIONSHIP_STAGES,
     "progressive-quantities": PROGRESSIVE_STAGES,
     "quantity-extension": EXTENSION_STAGES,
+    "quantity-consolidation": CONSOLIDATION_STAGES,
 }
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 # More held-out cases make the 75% per-family gate measurable beyond 2 questions.
@@ -67,6 +69,8 @@ PLAIN_QUANTITY_STAGES = {
     "quantity-four": (4, ""),
     "quantity-five": (5, ""),
     "quantity-six": (6, ""),
+    "quantity-five-consolidated": (5, ""),
+    "quantity-six-consolidated": (6, ""),
     "quantity-growing": (6, "Growing set: "),
     "quantity-plain": (9, "Full set: "),
 }
@@ -104,8 +108,11 @@ def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list
         stage_id = len(STAGES) + FOUNDATION_STAGES.index(stage)
     elif stage in PROGRESSIVE_STAGES:
         stage_id = len(STAGES) + len(FOUNDATION_STAGES) + PROGRESSIVE_STAGES.index(stage)
-    else:
+    elif stage in EXTENSION_STAGES:
         stage_id = len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) + EXTENSION_STAGES.index(stage)
+    else:
+        stage_id = (len(STAGES) + len(FOUNDATION_STAGES) + len(PROGRESSIVE_STAGES) +
+                    len(EXTENSION_STAGES) + CONSOLIDATION_STAGES.index(stage))
     split_id = PARTITIONS.index(split)
     start = 2 + ((index * 7 + split_id * 11 + stage_id * 13) % 43)
     amount = 2 + ((index + split_id) % (4 if kind == "add" else 3))
@@ -126,7 +133,20 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     if stage in PLAIN_QUANTITY_STAGES:
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
-        if stage in EXTENSION_STAGES:
+        if stage in CONSOLIDATION_STAGES:
+            # New stage IDs and novel board layouts: no reuse of previously
+            # examined quantity-five fixtures. Keep the dot/bar vocabulary and
+            # question wording, testing consolidation of the old 1-4 skill.
+            count = 1 + source_index % limit
+            layout = source_index // limit
+            width = (17 if limit == 5 else 21) + layout % 3
+            first = layout // 3
+            cells = ["."] * width
+            for bar in range(count):
+                cells[(first + bar) % width] = "|"
+            marks = "[" + " ".join(cells) + "]"
+            problem = f"Count the bars inside {marks}. How many?"
+        elif stage in EXTENSION_STAGES:
             # Keep the accepted Stage 1 board representation, adding one
             # quantity per stage. Wider boards separate new questions from
             # accepted Stage 1 fixtures; unique positions separate splits.
@@ -271,6 +291,12 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         "quantity-six": (
             "Look only at vertical bars.", "One bar means one item.",
             "Count all the bars, including a sixth.", "Use the worked counting steps."),
+        "quantity-five-consolidated": (
+            "Count only bars.", "One | is one item.",
+            "Count the full set, including five.", "Use worked counting steps."),
+        "quantity-six-consolidated": (
+            "Count only bars.", "One | is one item.",
+            "Count the full set, including six.", "Use worked counting steps."),
         "quantity-growing": (
             "Look only at the vertical bars.", "Count each bar exactly once.",
             "Continue counting past three as needed.", "Use the worked counting steps."),
@@ -356,7 +382,8 @@ def build_stage(root: Path, plan: Plan, stage: str, prerequisite: str | None,
             "attempts_per_level": 1, "max_attempts": 6,
             "diagnostic_feedback": False,
         },
-        "replay": {"fraction": .15}, "evaluation": {"max_new_tokens": 16},
+        "replay": {"fraction": .40 if stage in CONSOLIDATION_STAGES else .15},
+        "evaluation": {"max_new_tokens": 16},
         "graduation": {
             "transfer": family_threshold, "examination": family_threshold,
             "retention": family_threshold, "max_retention_drop": .10,

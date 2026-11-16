@@ -1,0 +1,2600 @@
+{
+  "schema": "mentra-dataset-catalog-v1",
+  "generated": "2026-11-17",
+  "generated_by": "manual inventory run (read-only); see docs/operations/DATASETS.md for method and policy",
+  "scope": "every dataset unit under data/ and datasets/ in the working tree at generation time; output/, runs/, checkpoints/, dist/ are excluded (generated artifacts, git-ignored)",
+  "policy": {
+    "v1_archive": "Archived V1 / F-series material (datasets/academy/remediation) is historical reference only; do not extend with new V1 qualification work.",
+    "sealed_exam": "Files with role sealed-exam are read-only protected examination/probe catalogs. They must never be used as training input or for adaptive tuning decisions (docs/operations/SECURITY.md).",
+    "untracked_wti": "Untracked or modified entries are in-flight working-tree snapshots (as of 2026-11-17), not accepted/committed datasets; their hashes change without notice.",
+    "canonical_corpus": "The only canonical Academy English training input is data/curricula/english/academy_native_v05/documents.jsonl per its README; staging batches and candidates are not to be added ad hoc.",
+    "frozen_tokenizer": "No catalog operation may refit the frozen 4096-token tokenizer; bulk corpus changes invalidate V2 lineage claims.",
+    "no_claim_inflation": "Presence, hashes or parsing success imply nothing about learned capability; K0 public data and development splits are not graduation exams.",
+    "kicd": "KICD documents were used as topic references only; no KICD/OER text is reproduced in any dataset listed here (per unit provenance notes)."
+  },
+  "totals": {
+    "units": 31,
+    "files": 137,
+    "bytes": 12525158,
+    "units_fully_tracked": 18,
+    "units_with_untracked": 12,
+    "units_with_modified": 1,
+    "sealed_exam_files": 24,
+    "jsonl_files_checked": 84,
+    "jsonl_parse_errors": 0
+  },
+  "sealed_exam_files": [
+    "data/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
+    "data/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
+    "data/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
+    "data/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
+    "datasets/echo/letter_v0.1.0/probes.jsonl",
+    "datasets/echo/letter_v0.2.0/probes.jsonl",
+    "datasets/echo/letter_v0.3.0/probes.jsonl",
+    "datasets/echo/letter_v0.4.0/probes.jsonl",
+    "datasets/echo/teacher_repeat_v0.5.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v0.6.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v0.7.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v0.8.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v0.9.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v1.0.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v1.1.0/examination.jsonl",
+    "datasets/echo/teacher_repeat_v1.2.0/examination.jsonl",
+    "datasets/echo/teacher_role_confirmation_v0.1.0/examination.jsonl",
+    "datasets/numbers/echo_v0.1.0/diagnostic_one_digit/probes.jsonl",
+    "datasets/numbers/echo_v0.1.0/probes/base_generation.jsonl",
+    "datasets/numbers/echo_v0.1.0/probes/retention.jsonl",
+    "datasets/numbers/echo_v0.1.0/probes/transfer.jsonl"
+  ],
+  "status_legend": {
+    "v2-active": "Directly used by the current V2 development track",
+    "infrastructure-fixture": "Smoke fixtures only; not training data",
+    "v2-curriculum-canonical": "Canonical Academy English corpus (v0.5.0)",
+    "v2-curriculum-candidate": "Validated but non-canonical Academy union candidate",
+    "v2-curriculum-staging": "Source batch staged for a one-time verified union; do not train directly",
+    "v2-lesson-candidate": "Pre-registered answer-masked lesson candidate (V2); no mastery claim",
+    "v2-experiment": "Disposable V2 learning experiment; see unit notes for verdicts",
+    "academy-k0-public-dev": "K0 public development exercises; not graduation evidence",
+    "archived-v1": "V1/F-series historical reference; archive boundary applies",
+    "audit-artifact": "Review/audit record; not training data",
+    "proposal-artifact": "Unapproved proposals; approved_for_training=false",
+    "junk-candidate": "Non-dataset debris; deletion requires owner confirmation"
+  },
+  "entries": [
+    {
+      "id": "datasets/academy/k0",
+      "path": "datasets/academy/k0/",
+      "group": "academy",
+      "status": "academy-k0-public-dev",
+      "purpose": "K0 alphabet lesson public DEVELOPMENT exercise data: 255 teaching / 120 validation / 120 diagnostic (prompt -> expected_answer with skill_family, split, phase).",
+      "provenance": "Mentra-authored public exercise content (see docs/product/K0_LESSON_EXERCISES.md).",
+      "protection": "Public developmental data and public validation only; the public validation split must not be used as a final graduation exam.",
+      "notes": "Candidate developmental data; NOT evidence of K0 mastery. English K0 training currently requires explicit --research-only.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 137775,
+      "files": [
+        {
+          "path": "datasets/academy/k0/diagnostic_examples.jsonl",
+          "bytes": 32939,
+          "sha256": "2a83237f086627885dc7db7328027b4d099e91929973677d8da13cf8723e62a1",
+          "lines": 120,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "expected_answer",
+            "id",
+            "lesson_id",
+            "phase",
+            "prompt",
+            "skill_family",
+            "source",
+            "split",
+            "teaching_hint"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/academy/k0/teaching_examples.jsonl",
+          "bytes": 73143,
+          "sha256": "52526e311a23dfcca8afb9bbc6fea29b61f07c141bd3bb71fb5f5225ea200f37",
+          "lines": 255,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "expected_answer",
+            "id",
+            "lesson_id",
+            "phase",
+            "prompt",
+            "skill_family",
+            "source",
+            "split",
+            "teaching_hint"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/k0/validation_examples.jsonl",
+          "bytes": 31693,
+          "sha256": "8aee433241156d7836a9b808909260713a48f4d9eebb4f5e608fd90261d16d40",
+          "lines": 120,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "expected_answer",
+            "id",
+            "lesson_id",
+            "phase",
+            "prompt",
+            "skill_family",
+            "source",
+            "split",
+            "teaching_hint"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/academy/remediation",
+      "path": "datasets/academy/remediation/",
+      "group": "academy",
+      "status": "archived-v1",
+      "purpose": "Legacy F-series remediation data for the SAME/copy position tasks (position1-3, same, copy_sequence, copy_symbol, symbol-reproduction, engine-*) with a pinned manifest.json (source baseline 39f252d2…, public teaching/validation scope).",
+      "provenance": "Local handoff package; manifest.json records per-file rows/hashes/source paths and a candidate (not accepted) checkpoint reference.",
+      "protection": "Public teaching/validation and historical regression only; no reserved confirmation examples included; archived under the V1 boundary - do not extend with new V1 qualification work.",
+      "notes": "2,030 rows total per manifest. Historical V1 evidence; retained intact per the archive boundary, not a V2 prerequisite.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 18,
+      "total_bytes": 92910,
+      "files": [
+        {
+          "path": "datasets/academy/remediation/combine-reproduction.jsonl",
+          "bytes": 320,
+          "sha256": "29c7fdbc07c7af94dea9b7d6fd81becbaedfe4ac149d14d6794fff097511d032",
+          "lines": 8,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/academy/remediation/copy_sequence-train.jsonl",
+          "bytes": 20940,
+          "sha256": "462bb966d7863febb7e7788dd59779f09a42aa40bca3a38dfb4317f4293c53e9",
+          "lines": 512,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/copy_sequence-validation.jsonl",
+          "bytes": 5232,
+          "sha256": "b4e6c34a4560bb48830e41560c7f3c372e59ea2ec1e1939d7ac5d02e0e002dbc",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/copy_symbol-train.jsonl",
+          "bytes": 592,
+          "sha256": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/copy_symbol-validation.jsonl",
+          "bytes": 592,
+          "sha256": "6ca77f3cdc63b04e94b96574e2e6b635f79d11d57316aff0d7e2b91bff16f37f",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/engine-train.jsonl",
+          "bytes": 108,
+          "sha256": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+          "lines": 3,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/engine-validation.jsonl",
+          "bytes": 108,
+          "sha256": "9c8f80fe64e7de1fdf4b7d317f58f161b42160915ce88e7adac3cee98d907020",
+          "lines": 3,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/legacy-same-validation.jsonl",
+          "bytes": 5504,
+          "sha256": "6b59f6267daac771369f48fe826385afd7ba783b20080e3b3b72c6c8ebe30c64",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/manifest.json",
+          "bytes": 8250,
+          "sha256": "39e81f743977d834cd0ce411d61d929b4ab1728a1a784a419578fff50fcff64b",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/academy/remediation/position1-train.jsonl",
+          "bytes": 5504,
+          "sha256": "0a736a8347c1d579951360c85c8ff1bfe64af11d8114e257a6925fa4cc34d7f1",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/position1-validation.jsonl",
+          "bytes": 2752,
+          "sha256": "73a4889659d7f317fbc2a8d2506922cc98732296c0436f14cd206abc10a40d56",
+          "lines": 64,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/position2-train.jsonl",
+          "bytes": 5504,
+          "sha256": "f9296189934370b26da5c1181097430ef489fa6604b843bf844cdfcc492bab1e",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/position2-validation.jsonl",
+          "bytes": 2752,
+          "sha256": "8b7c09c943f07cae8a4aa3b2e9b7cdbf38aa405b1e6aad395ee6d1d31bf97afc",
+          "lines": 64,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/position3-train.jsonl",
+          "bytes": 5504,
+          "sha256": "896a510f81624ba27fadf89d2f37356fa9e474e04694244b15361638678ded81",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/position3-validation.jsonl",
+          "bytes": 2752,
+          "sha256": "44f1188b9e57431bc9619bb2fca88d11d7d8db51a58a1baea2614640c2f8c029",
+          "lines": 64,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/same-train.jsonl",
+          "bytes": 11008,
+          "sha256": "c8c29a09200c26ce8e6938cf9b3e1b5ba4a05f9a77b5606c8b902bc58882ea43",
+          "lines": 256,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/academy/remediation/same-validation.jsonl",
+          "bytes": 5504,
+          "sha256": "3ce1cd7780a4fef08d8bb21d8a70ccf2b80fd517fe2dd4df14c3e3894ec06bfa",
+          "lines": 128,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "validation"
+        },
+        {
+          "path": "datasets/academy/remediation/symbol-reproduction.jsonl",
+          "bytes": 9984,
+          "sha256": "a17244155392b923b5ca5d04ddb369f1f36a861ee2fa7391968de1ed64e2bfd9",
+          "lines": 256,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "prompt"
+          ],
+          "role": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/editorial_kicd_alignment_2026-11-15",
+      "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/",
+      "group": "academy-english",
+      "status": "audit-artifact",
+      "purpose": "Editorial screening record (2026-11-15): flags 53 source documents with formal word-class terminology inappropriate for KICD early-years implicits; records 72 unmapped experimental S0-S3 records (no certified grade mapping).",
+      "provenance": "Assistant-side editorial screening against official KICD 2024 Grade 1-3 English Activities; no KICD text reproduced.",
+      "protection": "Not training data. Never an input corpus.",
+      "notes": "Review artifacts only; does not certify grade alignment and must not be silently applied to fix documents; human educator review required.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 49033,
+      "files": [
+        {
+          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/audit_summary.json",
+          "bytes": 1071,
+          "sha256": "2b914f07ba396ca7fec775ae199acf48832f9ec4d9f1eb889d6f3d94efa9e9b5",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/grade_alignment_flags.jsonl",
+          "bytes": 32239,
+          "sha256": "880ac7b1fa9df51a653017afa2dd0ad5e98f719fe7a07c28d5222a0b516f5c5c",
+          "lines": 53,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "educational_level",
+            "evidence_excerpt",
+            "id",
+            "native_stage",
+            "review_priority",
+            "source_batch",
+            "source_path",
+            "source_pr",
+            "strong_formal_terms",
+            "suggested_action",
+            "terms"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/README.md",
+          "bytes": 3195,
+          "sha256": "4bc0c61b727183cb6913834a0db597185f313d7c0d4be08c17a1e3732c781869",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/editorial_kicd_alignment_2026-11-15/unmapped_pilot_records.jsonl",
+          "bytes": 12528,
+          "sha256": "4c475dfd47e187fcd03c4cedefd347322d30f28a2b7c17c7ab7234c3f373b0df",
+          "lines": 72,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "action",
+            "id",
+            "original_stage",
+            "source_pr"
+          ],
+          "role": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "datasets/examples",
+      "path": "datasets/examples/",
+      "group": "examples",
+      "status": "infrastructure-fixture",
+      "purpose": "Tiny explicit train/validation smoke fixtures (8/6 lines) used by mentra doctor/demo flows and tests.",
+      "provenance": "Mentra example text; committed as smoke fixtures.",
+      "protection": "none; infrastructure only.",
+      "notes": "NOT training data for a useful language model (README). Never promote to curriculum status.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 2,
+      "total_bytes": 718,
+      "files": [
+        {
+          "path": "datasets/examples/train.txt",
+          "bytes": 400,
+          "sha256": "40c4ed7b01b64d82ab16a1c91cd99781ae671a089a46dafd1400b7a03a51094a",
+          "lines": 8,
+          "role": "train"
+        },
+        {
+          "path": "datasets/examples/val.txt",
+          "bytes": 318,
+          "sha256": "126b704ece4bd7f35302baa733c199df2087d15415277cb8361bba540918ff02",
+          "lines": 6,
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/mentra_reasoning_primitives_v01",
+      "path": "data/curricula/mentra_reasoning_primitives_v01/",
+      "group": "reasoning-primitives",
+      "status": "junk-candidate",
+      "purpose": "Empty staging folder for a reasoning-primitives generator; only git-ignored bytecode (generator/__pycache__/verify.cpython-314.pyc) remains on disk.",
+      "provenance": "none on disk",
+      "protection": "n/a",
+      "notes": "Git-ignored debris; deletion candidate pending owner confirmation. No dataset present.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 1,
+      "total_bytes": 8390,
+      "files": [
+        {
+          "path": "data/curricula/mentra_reasoning_primitives_v01/generator/__pycache__/verify.cpython-314.pyc",
+          "junk": true,
+          "bytes": 8390,
+          "role": "junk"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/implicit_teaching_alternatives_v0.1.0",
+      "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/",
+      "group": "academy-english",
+      "status": "proposal-artifact",
+      "purpose": "12 author-created alternative passages for flagged early-years lessons (implicit grammar; no formal word-class labels).",
+      "provenance": "Original Mentra proposals replaces_original_id/sha256 references; approved_for_training:false in every record.",
+      "protection": "Not in any canonical corpus; never for training as-is.",
+      "notes": "Pedagogical proposals only; require editorial + educator acceptance before any corpus integration.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 21591,
+      "files": [
+        {
+          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/alternatives.jsonl",
+          "bytes": 18127,
+          "sha256": "64a2a5ef9299414c4694198582f6f4e524b14dda1b87e8d106f8f2d6e41c5fd4",
+          "lines": 12,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved_for_training",
+            "authoring_type",
+            "curriculum_reference_type",
+            "eligible_to_silently_replace_source",
+            "id",
+            "new_title",
+            "no_external_KICD_excerpt",
+            "not_part_of_accepted_canonical_corpus",
+            "original_educational_level",
+            "original_native_stage",
+            "original_split",
+            "proposed_text",
+            "replaces_original_id",
+            "replaces_original_sha256",
+            "review_status",
+            "same_skill_goal",
+            "source_text_preserved"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/editorial_checks.json",
+          "bytes": 692,
+          "sha256": "89004e919085fddb10229429bd93a6493da8c127c95e05d470b6f4a5556a8d2f",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/implicit_teaching_alternatives_v0.1.0/README.md",
+          "bytes": 2772,
+          "sha256": "15916a7de8141d9bc5304491260159073672f6daff8325bfa8392985eb922cd2",
+          "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "datasets/language",
+      "path": "datasets/language/",
+      "group": "language",
+      "status": "v2-active",
+      "purpose": "Offline V2 development corpus: 29 original fictional CC0 documents (authored.jsonl) with per-document provenance and fixed mentra-v2-split-42 train/development assignment; the corpus referenced throughout docs/operations/V2_LANGUAGE.md.",
+      "provenance": "Mentra-authored 2026-11-15, CC0-1.0 dedication for the dataset; every record carries SHA-256, family, stage, source.",
+      "protection": "Public development sources only; no sealed final exam supplied; final certification needs separately withheld material.",
+      "notes": "Small plumbing/development corpus - not evidence of sentence competence; fit tokenizer on TRAIN records only before weight initialization.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 2,
+      "total_bytes": 36508,
+      "files": [
+        {
+          "path": "datasets/language/authored.jsonl",
+          "bytes": 34592,
+          "sha256": "c7e86f5e051374232e56d3dd756be6ba214b41a006cf1310dace6761977b8f43",
+          "lines": 29,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/language/README.md",
+          "bytes": 1916,
+          "sha256": "307440de66dc58cbea81a0becdbe510b58d6aa9f8093eb3e460a510056fb24c0",
+          "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v06_candidate",
+      "path": "data/curricula/english/academy_native_v06_candidate/",
+      "group": "academy-english",
+      "status": "v2-curriculum-candidate",
+      "purpose": "Non-canonical candidate union of v05 + Batch04/05/06: 284 records (237 TRAIN + 47 DEVELOPMENT); letters root subset 17 TRAIN + 3 DEVELOPMENT.",
+      "provenance": "Source texts/metadata copied unchanged from v05 and the three batches; validation_report.json holds fingerprints.",
+      "protection": "DEVELOPMENT records are diagnostics, not sealed exams.",
+      "notes": "NOT canonical; not an accepted curriculum; tokenizer unchanged; structural validation only, no semantic/educator certification.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 522973,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v06_candidate/documents.jsonl",
+          "bytes": 519690,
+          "sha256": "5f2faef61f7db39e71ea621608f129db4e68f2ee7a409f415d76b941e7e7284d",
+          "lines": 284,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v06_candidate/README.md",
+          "bytes": 1082,
+          "sha256": "c10c7dfca4ba29138deda73beb3a518ec2f375f90b85dc21066a1a6a2a663ff5",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v06_candidate/validation_report.json",
+          "bytes": 2201,
+          "sha256": "5dab855dc6b9baada1e7096dd1874c65e4fe658d6f5880b4acdf11f1e8c2cada",
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v05",
+      "path": "data/curricula/english/academy_native_v05/",
+      "group": "academy-english",
+      "status": "v2-curriculum-canonical",
+      "purpose": "Canonical Academy native V2 corpus v0.5.0: 216 records (184 TRAIN + 32 DEVELOPMENT); the only canonical training input for the Academy English corpus per its README.",
+      "provenance": "Text copied unchanged from PRs #153/#157/#158/#159; per-record SHA-256, source commit/file/line in source_manifest.jsonl; license=owner-authorized, consent limited to Mentra training; KICD content not reproduced.",
+      "protection": "DEVELOPMENT split is a public diagnostic, not a sealed exam. No sealed final exam is supplied.",
+      "notes": "Frozen 4096-token tokenizer unchanged; never concatenate the per-PR source files as extra training sources; run native-loader tests before any merge.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 504690,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v05/documents.jsonl",
+          "bytes": 412150,
+          "sha256": "5e6d34dae36aacdabeae9cd5e68a6fd15d9f4ee3bb3764926fe5526df27cbdd5",
+          "lines": 216,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v05/README.md",
+          "bytes": 3739,
+          "sha256": "44bf3eea3aebf863365cc812d0c8a426efd7307bb4d39928958189e5fe0894e2",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v05/source_manifest.jsonl",
+          "bytes": 86627,
+          "sha256": "f69b9bc4b3042750f2e4c9cb48b98d20fe1f849692dac41609faf9cfaea61dc9",
+          "lines": 216,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "id",
+            "source_batch",
+            "source_commit",
+            "source_file",
+            "source_line",
+            "source_text_sha256",
+            "split",
+            "stage",
+            "stage_mapping_rule"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v05/validation.json",
+          "bytes": 2174,
+          "sha256": "6fa164c8aeb466e6698311f8d221d83672ae0f81fa63e05eb0e15efefe35e898",
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_batch04_v0.6.0",
+      "path": "data/curricula/english/academy_batch04_v0.6.0/",
+      "group": "academy-english",
+      "status": "v2-curriculum-staging",
+      "purpose": "Academy English early-literacy source batch v0.6.0 (2026-11-15): 40 records (32 TRAIN + 8 DEVELOPMENT), KICD-2024-referenced topic alignment with fully original Mentra writing; authored as a staging source for a one-time verified union into the canonical Academy corpus.",
+      "provenance": "Original Mentra writing; owner-authorized consent limited to Mentra training; KICD 2024 PP1/PP2/G1-3 English as topic reference only (not reproduced).",
+      "protection": "lesson_graph.jsonl carries a sealed_exam_location field; no exam answers are present. Not a sealed exam itself.",
+      "notes": "Do NOT train on this directly or ingest twice; union requires compatibility checks and integration-supervisor acceptance (README). Includes editorial_change_receipt.json for the 2026-11-15 grade-flagged rewrites.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 8,
+      "total_bytes": 86267,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/documents.jsonl",
+          "bytes": 63429,
+          "sha256": "b0b595e12ccdbebbe432a961e843e5de9cd4ef6a0c228c87605640103eb524e8",
+          "lines": 40,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "copyright_note",
+            "curriculum_reference",
+            "educational_level",
+            "family",
+            "id",
+            "kind",
+            "language",
+            "license",
+            "pedagogy_scope",
+            "provenance",
+            "sha256",
+            "skill",
+            "source_batch",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/editorial_change_receipt.json",
+          "bytes": 3684,
+          "sha256": "d0cdde693910cedf743aba38e353e60bd2b5ba25ffd696fcfcda8f209c4d1001",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/EDITORIAL_REVISION.md",
+          "bytes": 1834,
+          "sha256": "7a83c79f3f5bf496c4c5affc88a688b64afe3b1f3efd673d3f5987ac63d51c46",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/lesson_graph.jsonl",
+          "bytes": 10385,
+          "sha256": "60cc1075db737fb24ce6207ecb5a6fd37244d070342122d7ca3a972555f8e951",
+          "lines": 20,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "educational_level",
+            "graduation_status",
+            "objective",
+            "prerequisites",
+            "scope",
+            "sealed_exam_location",
+            "sequence",
+            "skill_id",
+            "stage",
+            "teacher_content_status",
+            "teaching_document_id",
+            "threshold_policy"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/LESSON_SEQUENCE.md",
+          "bytes": 1251,
+          "sha256": "f6f0852922921ec54447bb941d10b0e2085f70757d41970d35c4d6f7f3b0e4e3",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/quality_report.json",
+          "bytes": 1546,
+          "sha256": "ecda5e434d69f019117b99683a630d507683ae4f1dbe779cfd5b0785089aceac",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/README.md",
+          "bytes": 3000,
+          "sha256": "cdbacc935026655125b79b4b85a14babc7c2a956be22bf4b47c99568a73b0260",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_batch04_v0.6.0/SOURCES.md",
+          "bytes": 1138,
+          "sha256": "0b711abe7e8630d5c353e3893c2d8081f461f369f4efb8ac0864c9c324361194",
+          "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_batch05_v0.7.0",
+      "path": "data/curricula/english/academy_batch05_v0.7.0/",
+      "group": "academy-english",
+      "status": "v2-curriculum-staging",
+      "purpose": "Academy Batch 05 v0.7.0: 12 TRAIN + 4 DEVELOPMENT contextual written-English passages plus 24 TRAIN-only guided questions (public_guided_questions.jsonl).",
+      "provenance": "Original Mentra writing; KICD 2024 Grade 1-3 English Activities as broad topic reference only.",
+      "protection": "DEVELOPMENT passages are public diagnostics, not sealed graduation exams. Guided questions are not automatically part of the LM corpus.",
+      "notes": "Same staging boundary as Batch 04 (README). Zero exact normalized duplicates vs the 216 prior records (author audit); semantic review pending.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 5,
+      "total_bytes": 38345,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_batch05_v0.7.0/CURRICULUM_SOURCES.md",
+          "bytes": 1684,
+          "sha256": "98edab853ec4379dd57e273026fa2d2ee8aee615306375f0e93549cbf3a11bba",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_batch05_v0.7.0/documents.jsonl",
+          "bytes": 26475,
+          "sha256": "07e3eabb9450c33a8e38f789a3623261a5df502351389fbdf79d3425e9728b11",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "curriculum_reference",
+            "educational_level",
+            "family",
+            "id",
+            "language",
+            "learning_mode",
+            "license",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_batch05_v0.7.0/public_guided_questions.jsonl",
+          "bytes": 6731,
+          "sha256": "29f103d8cb6ceaed2bfccae21f3ef003dfffdb62853f7ebef26d1fc7b76e099c",
+          "lines": 24,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "included_in_canonical_lm_corpus",
+            "public_status",
+            "question",
+            "train_document_id"
+          ],
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch05_v0.7.0/quality_report.json",
+          "bytes": 1404,
+          "sha256": "110fc9db85817a5138da78cad3dc60e5b193e839c0811d6b8c325151f1ce2dcd",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch05_v0.7.0/README.md",
+          "bytes": 2051,
+          "sha256": "e2695f77a85006447ff2461a4b2542e05d2270467fe7a3265282c0ca94ddb1c4",
+          "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0",
+      "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/",
+      "group": "academy-english",
+      "status": "v2-curriculum-staging",
+      "purpose": "Academy Batch 06 v0.8.0: 9 TRAIN + 3 DEVELOPMENT narrative-comprehension stories (G1/G2/G3 editorial levels) plus 27 TRAIN-only guided questions (train_guided_questions.jsonl, answers quoted literally in evidence_quote).",
+      "provenance": "Original Mentra fictional stories; KICD as broad reference only.",
+      "protection": "No DEVELOPMENT guided questions and no final exams. Must not enter any already-preregistered E-BLANK-001 train arms.",
+      "notes": "Later-stage comprehension data; use only after earlier Academy prerequisites and retention gates (README).",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 40406,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/documents.jsonl",
+          "bytes": 17627,
+          "sha256": "049ee5879aa32bed6042fcbcd0d3b89532bb61042b16e9e1812748f715bedf12",
+          "lines": 12,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "curriculum_reference",
+            "educational_level",
+            "family",
+            "id",
+            "language",
+            "learning_mode",
+            "license",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/quality_report.json",
+          "bytes": 944,
+          "sha256": "6b03292ef5df0ecc28ae7698267f28ab96b4aaffe861201e443334b481a5d9cd",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/README.md",
+          "bytes": 2228,
+          "sha256": "8ebb7e728f514fca3b80fab28aac6300b966ad57350d70401f7c8e1e2fdff585",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_batch06_grounded_reading_v0.8.0/train_guided_questions.jsonl",
+          "bytes": 19607,
+          "sha256": "3890d673d8b89b00c9c123262d56b93abcbbc68e98a2f5ff01f5ce879766c77e",
+          "lines": 27,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "approved_for_supervised_training",
+            "evidence_quote",
+            "id",
+            "included_in_canonical_lm_corpus",
+            "model_response_observed",
+            "not_an_examination",
+            "public_status",
+            "question",
+            "question_source",
+            "question_type",
+            "split",
+            "teacher_note",
+            "train_document_id",
+            "train_document_sha256"
+          ],
+          "role": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/letter_v0.1.0",
+      "path": "datasets/echo/letter_v0.1.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Earliest teacher-led letter-echo diagnostic candidate (23 documents; 4 hash-pinned probes; schema mentra-interactive-echo-diagnostic-v2).",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "probes.jsonl is a sealed probe catalog: read-only, never training input.",
+      "notes": "Untracked in git as of 2026-11-17 (work in progress on feat/teacher-repeat-dialogue); superseded in the lineage by the teacher_repeat series; treat as historical experiment.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 15223,
+      "files": [
+        {
+          "path": "datasets/echo/letter_v0.1.0/documents.jsonl",
+          "bytes": 12962,
+          "sha256": "c4f043ee414d9b6d369ac91ee3a8a0bc77eb1482a6a643f15085471a2d205337",
+          "lines": 23,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/echo/letter_v0.1.0/PREREGISTRATION.json",
+          "bytes": 937,
+          "sha256": "ec897e08625420fd282ad66eefcd2bbad99a482c86e4d0487ebde8ed12ac291f",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/letter_v0.1.0/probes.jsonl",
+          "bytes": 1324,
+          "sha256": "7ecc7729a0417c8a176b760cb03bc2c69981df3f3a493f92cf858beb3b7e11b8",
+          "lines": 4,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/letter_v0.2.0",
+      "path": "datasets/echo/letter_v0.2.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Letter-echo diagnostic candidate v0.2.0 (27 documents; 4 hash-pinned probes).",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "probes.jsonl is a sealed probe catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; historical experiment in the teacher-repeat lineage.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 17742,
+      "files": [
+        {
+          "path": "datasets/echo/letter_v0.2.0/documents.jsonl",
+          "bytes": 15210,
+          "sha256": "2c08e408a7abffb473737df5978e49cf74a7fb66876afad3cc97a2b0907ba7e4",
+          "lines": 27,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/echo/letter_v0.2.0/PREREGISTRATION.json",
+          "bytes": 1180,
+          "sha256": "4db4c6d9417d54434c35aa79c4cff6d2897babd9b6e75b768877dde93a052f77",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/letter_v0.2.0/probes.jsonl",
+          "bytes": 1352,
+          "sha256": "2c0b80387f4386ca5401065a5790553edcc059e4e0636ba452c5f223ab93e73a",
+          "lines": 4,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/letter_v0.3.0",
+      "path": "datasets/echo/letter_v0.3.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Letter-echo diagnostic candidate v0.3.0 (181 documents; 4 hash-pinned probes).",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "probes.jsonl is a sealed probe catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; historical experiment in the teacher-repeat lineage.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 115538,
+      "files": [
+        {
+          "path": "datasets/echo/letter_v0.3.0/documents.jsonl",
+          "bytes": 112174,
+          "sha256": "6495b4206f0b70886cd2682a572efc8351700c3a834014fb3c6d220b771d8fe2",
+          "lines": 181,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/echo/letter_v0.3.0/PREREGISTRATION.json",
+          "bytes": 1880,
+          "sha256": "feccaa67cf60daee9b91024d586b6e4bbccb98995b905324b6a1a735e9bfe23d",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/letter_v0.3.0/probes.jsonl",
+          "bytes": 1484,
+          "sha256": "311e6f0f4dee7b58eee83d52da69c753dc119afba5a3e9ff2cdb659687501b3f",
+          "lines": 4,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/letter_v0.4.0",
+      "path": "datasets/echo/letter_v0.4.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Letter-echo diagnostic candidate v0.4.0 (285 documents; 4 hash-pinned probes).",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "probes.jsonl is a sealed probe catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; latest letter-lineage iteration; superseded by teacher_repeat for the current echo lesson work.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 179021,
+      "files": [
+        {
+          "path": "datasets/echo/letter_v0.4.0/documents.jsonl",
+          "bytes": 175648,
+          "sha256": "d1a715862e3682d0a0ef97948e763a997e028fdf004bf83ebcff5d03b310dd08",
+          "lines": 285,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/echo/letter_v0.4.0/PREREGISTRATION.json",
+          "bytes": 1889,
+          "sha256": "9a36bc338f09d43b5efe41d53d925b3127c9ecb536c7bdd57d427723ca31fbdb",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/letter_v0.4.0/probes.jsonl",
+          "bytes": 1484,
+          "sha256": "311e6f0f4dee7b58eee83d52da69c753dc119afba5a3e9ff2cdb659687501b3f",
+          "lines": 4,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v0.5.0",
+      "path": "datasets/echo/teacher_repeat_v0.5.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v0.5.0 (schema mentra-teacher-repeat-answer-masked-v1): 1561 TRAIN / 32 validation / 16 examination; single-turn repeat-after-me format.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 237405,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v0.5.0/examination.jsonl",
+          "bytes": 2136,
+          "sha256": "d522b75f3983bf22dfe5cb643b718e389e5321b675ffcd140d44e8a87950cc2f",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "prompt",
+            "split"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.5.0/PREREGISTRATION.json",
+          "bytes": 2356,
+          "sha256": "d357f2225159944a73c12e712dd53bd43a0efdf90ec220b0d4c9c71684e2409c",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.5.0/train.jsonl",
+          "bytes": 228465,
+          "sha256": "ddcb53a9f48cd86947090c8d48c9e225455a59bb8c57ff4572aa3c0328f953ca",
+          "lines": 1561,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "prompt",
+            "split"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.5.0/validation.jsonl",
+          "bytes": 4448,
+          "sha256": "7646a0e6251795115ff24fec73b0ede8ff09e18bf58e1c8118fa424c9946b525",
+          "lines": 32,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "prompt",
+            "split"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v0.6.0",
+      "path": "datasets/echo/teacher_repeat_v0.6.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v0.6.0 (history_turns dialogue format): 1561 TRAIN / 32 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 648024,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v0.6.0/examination.jsonl",
+          "bytes": 5988,
+          "sha256": "f7a6e321788f977c9646880168c694e6cd417505415130c4e0662250b69e1bf4",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.6.0/PREREGISTRATION.json",
+          "bytes": 2707,
+          "sha256": "8dbe7b1e8ac03d318c40db1ab73ea0049b4eea19f04ae147dbfd379ca4b14d52",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.6.0/train.jsonl",
+          "bytes": 627169,
+          "sha256": "b0f2a4119d397be6f003ea494e6fefe21a765504f9c811ffe3f51f9f8479d340",
+          "lines": 1561,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.6.0/validation.jsonl",
+          "bytes": 12160,
+          "sha256": "2f155cd8071c0e1dc33536fe614cd050bc799d019dcc8e4a5b933d7f3a80852a",
+          "lines": 32,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v0.7.0",
+      "path": "datasets/echo/teacher_repeat_v0.7.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v0.7.0 (dialogue format): 1561 TRAIN / 32 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 586742,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v0.7.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.7.0/PREREGISTRATION.json",
+          "bytes": 2610,
+          "sha256": "17e7ec22c9793a400f090b745352f4d0b88a33e56f2f6b6f498dba060d08922d",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.7.0/train.jsonl",
+          "bytes": 569365,
+          "sha256": "488430938e2365f7bf2289977b4eff564e7ad9d05f295bf9a9616233ad1e9bd6",
+          "lines": 1561,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.7.0/validation.jsonl",
+          "bytes": 11083,
+          "sha256": "1a4b94333ec7708dc049cb18b8ed6d76f0c98eeb0285ff3af3d72f695d10eac0",
+          "lines": 32,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v0.8.0",
+      "path": "datasets/echo/teacher_repeat_v0.8.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v0.8.0 (dialogue format): 1561 TRAIN / 32 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 589997,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v0.8.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.8.0/PREREGISTRATION.json",
+          "bytes": 2677,
+          "sha256": "86097130dd93264f7712ba51e03f648557c7e2000eedc5fb75bc637a45ea521b",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.8.0/train.jsonl",
+          "bytes": 572487,
+          "sha256": "84b16384298dd13428b0c46d751d775662cbb4ee10c697d259eb85009ec3a317",
+          "lines": 1561,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.8.0/validation.jsonl",
+          "bytes": 11149,
+          "sha256": "52a53898a3435e1de016e09c9d4a93e85964facee8d69df15727c554fe0a9282",
+          "lines": 32,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v0.9.0",
+      "path": "datasets/echo/teacher_repeat_v0.9.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v0.9.0 (expanded): 2813 TRAIN / 96 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 1044961,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v0.9.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.9.0/PREREGISTRATION.json",
+          "bytes": 2790,
+          "sha256": "98a8334d6584e7baa3cefc4b0a353d4a0d1607baedf20775a950a4331b02baf8",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.9.0/train.jsonl",
+          "bytes": 1004987,
+          "sha256": "9109b57900499f3fa9865671c49b60fdf6f2be202819277d16b2559b5ca4244e",
+          "lines": 2813,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v0.9.0/validation.jsonl",
+          "bytes": 33500,
+          "sha256": "9baf06f8d6c3a75de0864e7226cd019c5bf0257716c3deae620518c61946b770",
+          "lines": 96,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v1.0.0",
+      "path": "datasets/echo/teacher_repeat_v1.0.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v1.0.0: 2813 TRAIN / 96 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 976790,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v1.0.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.0.0/PREREGISTRATION.json",
+          "bytes": 2853,
+          "sha256": "7639bf530d089b86f35af2a7b52e6ad29578ce212b686191277d6df5529176bf",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.0.0/train.jsonl",
+          "bytes": 936753,
+          "sha256": "965c5efb0ae84bd3f1cf9df973346942284e8d8a9a867de25bfd537a8fdfef0c",
+          "lines": 2813,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.0.0/validation.jsonl",
+          "bytes": 33500,
+          "sha256": "9baf06f8d6c3a75de0864e7226cd019c5bf0257716c3deae620518c61946b770",
+          "lines": 96,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v1.1.0",
+      "path": "datasets/echo/teacher_repeat_v1.1.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v1.1.0: 2813 TRAIN / 96 validation / 16 examination.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Untracked as of 2026-11-17; versioned lesson iteration; likely basis of the pending v1.2.0 result work.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 931800,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v1.1.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.1.0/PREREGISTRATION.json",
+          "bytes": 2961,
+          "sha256": "f1754daf27d6233a05f4ca373e60e7c8a5df8724c022ae76aa4c4f2f950c4e67",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.1.0/train.jsonl",
+          "bytes": 891655,
+          "sha256": "0ce160100b06c349464878e67032686b27105f2d54e3599eb49d890b51655080",
+          "lines": 2813,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.1.0/validation.jsonl",
+          "bytes": 33500,
+          "sha256": "9baf06f8d6c3a75de0864e7226cd019c5bf0257716c3deae620518c61946b770",
+          "lines": 96,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_repeat_v1.2.0",
+      "path": "datasets/echo/teacher_repeat_v1.2.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Teacher-repeat answer-masked lesson v1.2.0 (schema mentra-teacher-repeat-answer-masked-v8): 2885 TRAIN / 160 validation / 16 examination; RESULT.json records the measured outcome (see file).",
+      "provenance": "Mentra-authored; PREREGISTRATION.json; frozen tokenizer reused.",
+      "protection": "examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Tracked in git. Read RESULT.json before drawing any learning claim; exam items never enter TRAIN.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 5,
+      "total_bytes": 1055642,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_repeat_v1.2.0/examination.jsonl",
+          "bytes": 3684,
+          "sha256": "2ff9122d91d175810d77d4ee2dc91c747a37f29b988714636b1c35fbcbde5299",
+          "lines": 16,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.2.0/PREREGISTRATION.json",
+          "bytes": 3353,
+          "sha256": "05126679dfcd9e2b2cef3067e4ae923870b88e3b97f7de4f7a75bfd4070ddef4",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.2.0/RESULT.json",
+          "bytes": 69168,
+          "sha256": "eade1ac1b4f0ba435d9628ac19423a0739cbb6ece365b84349425444a266b510",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.2.0/train.jsonl",
+          "bytes": 919917,
+          "sha256": "6cae7279ac27ac48457960723769d6579928d7a9bbdb3b13d1e61d27e82d612c",
+          "lines": 2885,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "train"
+        },
+        {
+          "path": "datasets/echo/teacher_repeat_v1.2.0/validation.jsonl",
+          "bytes": 59520,
+          "sha256": "197f0a0288a7ddc0b7a8076b340a812b3fbe5d4a55887bc9ec6850b7205df4e7",
+          "lines": 160,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "history_turns",
+            "id",
+            "prompt",
+            "split",
+            "teacher_turn"
+          ],
+          "role": "validation"
+        }
+      ]
+    },
+    {
+      "id": "datasets/echo/teacher_role_confirmation_v0.1.0",
+      "path": "datasets/echo/teacher_role_confirmation_v0.1.0/",
+      "group": "echo",
+      "status": "v2-experiment",
+      "purpose": "Independent teacher-role confirmation diagnostic (24 scenarios; source checkpoint teacher-repeat-answer-masked-v8); no training, tuning or promotion involved.",
+      "provenance": "Mentra-authored; PREREGISTRATION.json pins candidate checkpoint hashes; RESULT.json present.",
+      "protection": "examination.jsonl is a sealed diagnostic catalog: read-only; scenario content never used for training.",
+      "notes": "Tracked in git. Confirmation probe, not a lesson dataset.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 3,
+      "total_bytes": 16804,
+      "files": [
+        {
+          "path": "datasets/echo/teacher_role_confirmation_v0.1.0/examination.jsonl",
+          "bytes": 7906,
+          "sha256": "b61561ccf5962e7c48cca5b5059b4d9f1789fc01c639f2e268c83fabe7276706",
+          "lines": 24,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "id",
+            "prompt",
+            "scenario",
+            "split"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/echo/teacher_role_confirmation_v0.1.0/PREREGISTRATION.json",
+          "bytes": 1110,
+          "sha256": "a291e276714d57461f132f6246542c1a665f0772b06efc5858cb5b16e060569d",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/echo/teacher_role_confirmation_v0.1.0/RESULT.json",
+          "bytes": 7788,
+          "sha256": "c6f5fd2e8ab1f57d2e09ab5faeb282d3ba5ab85464b717ecc1586382a08f51f3",
+          "role": "metadata"
+        }
+      ]
+    },
+    {
+      "id": "datasets/numbers/echo_v0.1.0",
+      "path": "datasets/numbers/echo_v0.1.0/",
+      "group": "numbers",
+      "status": "v2-experiment",
+      "purpose": "Disposable numbers-echo experiment v0.1.0: 38 CC0 documents (15 letters-TRAIN numbers-base, 20 sentences-TRAIN numbers-sequence, 3 development) + hash-pinned transfer (10) / retention (10) / base_generation (8) probes and a one-digit diagnostic.",
+      "provenance": "Mentra-authored CC0; scripts/build_numbers_echo_dataset.py; MANIFEST.json pins SHA-256 of data files.",
+      "protection": "probes/*.jsonl and diagnostic_one_digit/probes.jsonl are sealed probe catalogs: read-only, never training input.",
+      "notes": "Untracked (diagnostic_one_digit/, base_generation.jsonl) and modified (MANIFEST.json, lesson_config.json, probes/retention.jsonl, probes/transfer.jsonl) in the working tree as of 2026-11-17 - in-flight V2 experiment work; hashes in this catalog are snapshots. Measured result was REJECTED (development_did_not_improve; retention_failed:letters); no checkpoint promoted.",
+      "git": {
+        "fully_tracked": false,
+        "has_untracked": true,
+        "has_modified": true
+      },
+      "file_count": 10,
+      "total_bytes": 120470,
+      "files": [
+        {
+          "path": "datasets/numbers/echo_v0.1.0/diagnostic_one_digit/documents.jsonl",
+          "bytes": 65885,
+          "sha256": "6d47f8cc3f488d853b9b4c65d373ae5a8fc81b53ac3092a8e460b2080224b530",
+          "lines": 91,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/diagnostic_one_digit/PREREGISTRATION.json",
+          "bytes": 833,
+          "sha256": "cfa21e7f328e49c813ee5e3dae84b2c5c13f52eab2b0e2881a2ad852d852ede6",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/diagnostic_one_digit/probes.jsonl",
+          "bytes": 1388,
+          "sha256": "9a713f1c27b50efb820bf5843117372f76891ae5594366553ea19c3e4aa68c5a",
+          "lines": 4,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/documents.jsonl",
+          "bytes": 33665,
+          "sha256": "8399918aef71688d284e42c37aa19ed7d9b7f2108e3b8ccaab88977a0936ebd8",
+          "lines": 38,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "concept_id",
+            "family",
+            "id",
+            "language",
+            "license",
+            "provenance",
+            "sha256",
+            "split",
+            "stage",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/lesson_config.json",
+          "bytes": 3763,
+          "sha256": "1ca877fdc0470d23cb70d3ff3c37da625975f1eb8bdff9c6488861a8ff315c61",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/MANIFEST.json",
+          "bytes": 489,
+          "sha256": "9905eeae7150f6afd8961781109fddc8d68b68f32da333c8d3a37a2143e742dd",
+          "role": "metadata"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/probes/base_generation.jsonl",
+          "bytes": 3092,
+          "sha256": "52b711a6698ae6bb7791bd19078655841f27d3564408b1db927349ff999d651e",
+          "lines": 8,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/probes/retention.jsonl",
+          "bytes": 3760,
+          "sha256": "8c65b6e21fc476b621049e82b15489ad0968b39d4503c94b26714a7efacb3de0",
+          "lines": 10,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/probes/transfer.jsonl",
+          "bytes": 3880,
+          "sha256": "6237545382c83ac854d995fc9b16bdd61fea4cc94c4cb5bf6151caa3f885452e",
+          "lines": 10,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "category",
+            "choices",
+            "concept_id",
+            "correct_choice_index",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "datasets/numbers/echo_v0.1.0/README.md",
+          "bytes": 3715,
+          "sha256": "7540ada135a290a885fa8a658769b54d4041782475b3088ca63922f23ff5eac3",
+          "role": "readme/notes"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v07_interaction_candidate",
+      "path": "data/curricula/english/academy_native_v07_interaction_candidate/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Teacher-emphasis interaction lesson candidate: 316 native-corpus lines (documents.jsonl) plus hash-pinned preregistered transfer (12) and retention (8) examination catalogs.",
+      "provenance": "Original Mentra dialogue content; PREREGISTRATION.json scopes gates; frozen tokenizer reused unchanged.",
+      "protection": "transfer-examination.jsonl and retention-examination.jsonl are sealed examination catalogs: read-only, never training input, never used for adaptive tuning.",
+      "notes": "Committed in 216875c (2026-11-17). No result or mastery claim is implied by presence.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 5,
+      "total_bytes": 558150,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v07_interaction_candidate/documents.jsonl",
+          "bytes": 547340,
+          "sha256": "043cf272b9b1f3cd8ba2e2f75bdedacd8d035385e704293ef468a4777cc4a88c",
+          "lines": 316,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v07_interaction_candidate/PREREGISTRATION.json",
+          "bytes": 1917,
+          "sha256": "edb763567a311cbbcefba2b70aabe34f3782e60e7a7d82439795d10ee40008d6",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v07_interaction_candidate/README.md",
+          "bytes": 293,
+          "sha256": "26a6450763a47c8acfc2dcf4239ca25ef1948b68f20215dcd0db0f78cc65ef61",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v07_interaction_candidate/retention-examination.jsonl",
+          "bytes": 3052,
+          "sha256": "36bdc0a512a42c0949559399bafdce97efcaa66bffac2f3811aa9d40500ce4ed",
+          "lines": 8,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v07_interaction_candidate/transfer-examination.jsonl",
+          "bytes": 5548,
+          "sha256": "519ce3903ec5af06ca6ff69050c69b5a20b91d0f6d1b912a6cd640a22020baca",
+          "lines": 12,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v08_identity_dialogue",
+      "path": "data/curricula/english/academy_native_v08_identity_dialogue/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Answer-masked identity-and-dialogue lesson candidate: 368 corpus lines, hash-pinned transfer (15) and retention (8) examination catalogs; preregistered.",
+      "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
+      "protection": "transfer/retention-examination.jsonl are sealed examination catalogs: read-only, never training input.",
+      "notes": "Committed in 216875c (2026-11-17). No mastery claim.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 5,
+      "total_bytes": 599588,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v08_identity_dialogue/documents.jsonl",
+          "bytes": 588473,
+          "sha256": "5d3700d34afcae9a33652845df90ed4d582ae4ee26d21ca9fadb66cd1a26c6de",
+          "lines": 368,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v08_identity_dialogue/PREREGISTRATION.json",
+          "bytes": 2754,
+          "sha256": "a79362247fa719ea59132f481293f4d4ff27e54dec423dbb1248a9d5f7086556",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v08_identity_dialogue/README.md",
+          "bytes": 132,
+          "sha256": "76a10fb4f5eac53ef994d554a34529fa5c85658ba7ccc0a65fc708242d3592c1",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v08_identity_dialogue/retention-examination.jsonl",
+          "bytes": 2384,
+          "sha256": "c99065f70834b0450858310ccf7c35611d930822e2f881b522180b01b4a96177",
+          "lines": 8,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v08_identity_dialogue/transfer-examination.jsonl",
+          "bytes": 5845,
+          "sha256": "964a0c76e5b1d5407fbc3ef4e5e2107933412e2755a40e43f22068ba5ca1df41",
+          "lines": 15,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v09_selection",
+      "path": "data/curricula/english/academy_native_v09_selection/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Answer-masked selection lesson candidate: 422 corpus lines, hash-pinned transfer examination catalog (9); preregistered.",
+      "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
+      "protection": "transfer-examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Committed in 216875c (2026-11-17). No mastery claim.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 633669,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v09_selection/documents.jsonl",
+          "bytes": 627461,
+          "sha256": "7c4cf63afefb110fc732f765b7e76266c94b89fefac602953fffa00d7eb8ba04",
+          "lines": 422,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v09_selection/PREREGISTRATION.json",
+          "bytes": 2413,
+          "sha256": "dceaf09538fd8ae48f0c865f8fab45fa7d712dd032ddc8d276f2ce0e0ca90fb5",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v09_selection/README.md",
+          "bytes": 121,
+          "sha256": "14c9adedb89842c1c4eb686735674a972489c3513f97cc6af231fb907765f066",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v09_selection/transfer-examination.jsonl",
+          "bytes": 3674,
+          "sha256": "23fe49568610b2e2390838bd7420da23702bfa34a126a664ebf7582684598737",
+          "lines": 9,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v10_selection_large",
+      "path": "data/curricula/english/academy_native_v10_selection_large/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Answer-masked selection lesson, large recombination candidate: 1102 corpus lines, hash-pinned transfer examination catalog (9); preregistered (detailed preregistration, 14 KB).",
+      "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
+      "protection": "transfer-examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Committed in 216875c (2026-11-17). No mastery claim.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 1120775,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v10_selection_large/documents.jsonl",
+          "bytes": 1102312,
+          "sha256": "9b771aae19a7896a71e3d3c5498446395954dbe57281e8d7d70420946d567ebc",
+          "lines": 1102,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v10_selection_large/PREREGISTRATION.json",
+          "bytes": 14926,
+          "sha256": "5dc2ee7e4611b4160bd479c389393f25ffceb38dc36dae62faa2a6551f9cde29",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v10_selection_large/README.md",
+          "bytes": 97,
+          "sha256": "bd16b7a765e3850fb676ae07d03a42108b813e7d865dda84b07ca70f392bf1c4",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v10_selection_large/transfer-examination.jsonl",
+          "bytes": 3440,
+          "sha256": "2cae141b3338aa8e45040cca51b63d5fee99ed63790886ef1e5a62242316b172",
+          "lines": 9,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    },
+    {
+      "id": "data/curricula/english/academy_native_v11_copying",
+      "path": "data/curricula/english/academy_native_v11_copying/",
+      "group": "academy-english",
+      "status": "v2-lesson-candidate",
+      "purpose": "Answer-masked copying lesson candidate: 1718 corpus lines, hash-pinned transfer examination catalog (12); preregistered (detailed preregistration, 31 KB).",
+      "provenance": "Original Mentra content; PREREGISTRATION.json; frozen tokenizer reused.",
+      "protection": "transfer-examination.jsonl is a sealed examination catalog: read-only, never training input.",
+      "notes": "Committed in 216875c (2026-11-17). No mastery claim.",
+      "git": {
+        "fully_tracked": true,
+        "has_untracked": false,
+        "has_modified": false
+      },
+      "file_count": 4,
+      "total_bytes": 1537211,
+      "files": [
+        {
+          "path": "data/curricula/english/academy_native_v11_copying/documents.jsonl",
+          "bytes": 1501629,
+          "sha256": "ac88603a9879cdb6e39c951bf6100071f6c0ae6338c2f7c7d7fe5272f0bc1eb7",
+          "lines": 1718,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "approved",
+            "consent",
+            "family",
+            "id",
+            "language",
+            "license",
+            "original_grade",
+            "original_id",
+            "original_license_notice",
+            "original_stage",
+            "provenance",
+            "sha256",
+            "source_batch",
+            "source_branch_commit",
+            "source_file",
+            "source_kind",
+            "source_line",
+            "split",
+            "stage",
+            "stage_mapping_reason",
+            "storage_location",
+            "template_family",
+            "text",
+            "title",
+            "version"
+          ],
+          "role": "corpus"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v11_copying/PREREGISTRATION.json",
+          "bytes": 31386,
+          "sha256": "981452c6bcfd417fd245eb9d742d18fc5e851eb6d3e4afe4c6c564130dbc4655",
+          "role": "metadata"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v11_copying/README.md",
+          "bytes": 73,
+          "sha256": "e2c29775809155c0040842ad79ee4d741ab01acdca20484f824dde6798db3a70",
+          "role": "readme/notes"
+        },
+        {
+          "path": "data/curricula/english/academy_native_v11_copying/transfer-examination.jsonl",
+          "bytes": 4123,
+          "sha256": "5655cde2874fc7fa3737f6bc1e1c169a8e451245e9c56652f5e28bacbc6fc9e4",
+          "lines": 12,
+          "jsonl_parse_errors": 0,
+          "first_record_keys": [
+            "answer",
+            "answer_prefix",
+            "category",
+            "choices",
+            "concept_id",
+            "family",
+            "id",
+            "probe_type",
+            "prompt",
+            "split",
+            "template_family"
+          ],
+          "role": "sealed-exam"
+        }
+      ]
+    }
+  ]
+}

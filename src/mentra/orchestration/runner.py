@@ -111,7 +111,9 @@ class MicroTrainer(Protocol):
 
 
 class ProgressionVerifier(Protocol):
-    def independently_qualifies(self, context: TeacherContext) -> bool: ...
+    def independently_qualifies(
+        self, context: TeacherContext, checkpoint_sha256: str,
+    ) -> bool: ...
 
 
 @dataclass(frozen=True)
@@ -177,7 +179,7 @@ class LessonRunner:
             ))
 
             if decision.action is TeachingAction.ADVANCE:
-                if not self._progression.independently_qualifies(context):
+                if not self._progression.independently_qualifies(context, current_checkpoint):
                     trace.append(self._event(
                         trace, "progression_blocked", context, decision.target_concept_id,
                         "Teacher recommended advancement, but independent progression criteria did not pass.",

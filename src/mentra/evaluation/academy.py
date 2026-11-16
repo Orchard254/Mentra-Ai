@@ -129,11 +129,11 @@ def _probe_category_metrics(items: list[dict]) -> dict:
         concept_id = row.get("concept_id")
         if (not isinstance(category, str) or not category.strip()
             or not isinstance(concept_id, str) or not concept_id.strip()
-            or not isinstance(row.get("correct"), bool)):
+            or not isinstance(row.get("full_response_exact"), bool)):
             raise ValueError("probe results require a concept, category and boolean correctness")
         key = f"{concept_id}:{category}"
         metric = categories.setdefault(key, {"concept_id": concept_id, "category": category, "correct": 0, "total": 0})
-        metric["correct"] += int(row["correct"])
+        metric["correct"] += int(row["full_response_exact"])
         metric["total"] += 1
     return categories
 
@@ -196,7 +196,7 @@ def compare_retention_reports(
                (candidate_by_id[key].get("concept_id"), candidate_by_id[key].get("category")) for key in parent_by_id)):
         raise ValueError("parent and candidate must be scored on the exact same unique retention probes")
     if any(
-        not isinstance(row.get("correct"), bool)
+        not isinstance(row.get("full_response_exact"), bool)
         or not isinstance(row.get("category"), str)
         or not row["category"].strip()
         or not isinstance(row.get("concept_id"), str)
@@ -204,7 +204,7 @@ def compare_retention_reports(
         for row in parent_items + candidate_items
     ):
         raise ValueError("retention reports require category and boolean correctness for every probe")
-    previously_mastered = [row for row in parent_items if row["correct"]]
+    previously_mastered = [row for row in parent_items if row["full_response_exact"]]
     if not previously_mastered:
         return {
             "probe_type": "retention",
@@ -217,7 +217,7 @@ def compare_retention_reports(
         }
     retained_ids = {
         row["id"] for row in previously_mastered
-        if candidate_by_id[row["id"]]["correct"]
+        if candidate_by_id[row["id"]]["full_response_exact"]
     }
     regressed_ids = sorted(row["id"] for row in previously_mastered if row["id"] not in retained_ids)
     by_category = {}

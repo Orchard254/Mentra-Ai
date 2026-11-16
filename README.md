@@ -259,6 +259,48 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Consolidate quantity five without losing accepted counting (V2 engineering only)
+
+The first `quantity-extension-002` attempt accepted **quantity-four** at
+16/16 transfer, then rejected **quantity-five** despite 16/16 transfer and
+15/16 examination. One four-bar exam family scored 2/3, below the 75%
+per-family threshold. Previous `quantity-four` validation dropped from
+16/16 to 12/16, violating the 10-percentage-point maximum retention drop.
+The accepted `quantity-small` validation improved from 12/16 to 16/16.
+This is localized interference, not evidence of complete forgetting.
+
+The opt-in `--consolidate-quantities-from` follows the *accepted*
+quantity-four checkpoint and carries its verified quantity-small and
+quantity-four evidence to a separate new ledger. It does not use the rejected
+quantity-five weights or reuse that failed lesson's examination examples.
+The new program has two new skill contracts:
+
+1. `quantity-five-consolidated`: quantities 1–5 on new boards (17–19
+   positions), with the same dot/bar vocabulary and fixed question wording.
+2. `quantity-six-consolidated`: quantities 1–6 on new boards (21–23
+   positions), only after quantity-five-consolidated is accepted.
+
+**Rehearsal target increases from 15% to 40% of supervised answer tokens**
+for these two lessons. Replay uses only accepted earlier TRAIN examples, not
+validation/transfer/examination. The same 75% transfer, examination,
+per-family, retention, and 10-point maximum drop gates remain active.
+This is a new public engineering experiment with two simultaneously changed
+factors (boards and rehearsal strength), not an isolated causal test.
+
+From branch `experiment/attempt-first-learning`, use **new** directories:
+
+```powershell
+python -m pytest -q tests/unit/test_staged_strategy_student.py
+python scripts/start_staged_strategy_student.py --consolidate-quantities-from runs/quantity-extension-002 --prepare-only --out runs/quantity-consolidation-preview-001 --train-cases 30
+python scripts/start_staged_strategy_student.py --consolidate-quantities-from runs/quantity-extension-002 --out runs/quantity-consolidation-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+Only proceed after the previous step succeeds. To recover an interrupted
+training run, use `--resume --out runs/quantity-consolidation-001` without
+source or stage-selection flags. The source ledger and its immutable failed
+candidate remain untouched. Engineering graduation does not prove independent
+understanding.
+
 ### Continue accepted counting weights (V2 engineering only)
 
 In `runs/quantities-003`, Stage 1 counting (1–3 bars) was

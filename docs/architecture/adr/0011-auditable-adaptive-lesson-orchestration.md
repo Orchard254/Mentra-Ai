@@ -1,6 +1,6 @@
 # ADR 0011 — Auditable adaptive lesson orchestration
 
-**Status:** proposed for implementation on `feat/adaptive-teacher-decision-engine`  
+**Status:** implemented as a bounded coordinator; native micro-update adapter pending  
 **Issue:** [#180](https://github.com/Orchard254/Mentra-Ai/issues/180)  
 **Scope:** coordinate curriculum, teacher decisions, student interaction, independent evaluation and safe training requests; no neural architecture change
 
@@ -34,4 +34,4 @@ The teacher decision engine is implemented, but it is not connected to a live le
 
 The orchestration domain becomes testable without coupling the teacher policy to PyTorch or a provider. It provides a safe coordination boundary and exposes the remaining integration gap honestly: a native training adapter must be implemented against verified V2 lesson sources before teacher-requested updates can modify student weights. Until then, update requests must fail closed rather than silently degrade to no-ops or unsafe candidate chaining.
 
-Activation requires `src/mentra/orchestration/runner.py`, focused unit and integration tests, an architecture boundary test, and a registry update.
+The bounded coordinator is implemented in `src/mentra/orchestration/runner.py`, with focused unit/integration tests, an architecture boundary test and an active registry entry. The issue remains open until the native training adapter and live V2 integration are implemented and verified.

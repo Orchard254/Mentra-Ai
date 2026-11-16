@@ -60,7 +60,7 @@ def test_lesson_runner_executes_native_v2_micro_update_before_next_student_attem
             profile="smoke", stages=("sentences",), lesson_id="V2/sentences-runner",
             total_steps=1, eval_every=1, sequence_length=16,
         ),
-        ledger,
+        ledger, targets,
     )
 
     class Teacher:

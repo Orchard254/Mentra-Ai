@@ -259,6 +259,30 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Relationship-first training (V2 engineering only)
+
+A failed public copying assessment must not automatically block unrelated
+number-relationship learning. Use `--relationships-first` for a fresh,
+seven-stage student: quantity → order → successor → difference → ratio →
+selection → application. Copy remains available in the original and
+foundation-first programs as an independent diagnostic, not a required
+prerequisite in this mode. The initial stage has **no copy prerequisite**.
+Transfer, public examination, and earlier-skill retention gates remain active;
+no thresholds are weakened.
+
+These commands do not reuse or overwrite the prior rejected runs:
+
+```powershell
+python -m pytest -q tests/unit/test_staged_strategy_student.py
+python scripts/start_staged_strategy_student.py --relationships-first --prepare-only --out runs/relationships-preview-001 --train-cases 30
+python scripts/start_staged_strategy_student.py --relationships-first --out runs/relationships-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+Only proceed to the neural command after tests and lesson preparation succeed.
+To resume an interrupted run, use `--resume --out runs/relationships-001`
+without the program flag. This is original public engineering teaching;
+a pass would not establish independent Academy mastery or general reasoning.
+
 ### Optional foundation-first number training (V2 engineering only)
 
 The original five-stage strategy experiment remains available and its saved runs

@@ -58,6 +58,14 @@ SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 
 FOUNDATION_SPLIT_COUNTS = {
     "diagnostic": 8, "validation": 16, "transfer": 16, "examination": 16,
 }
+# 6 held-out cases for each 1..5 label, 5 for 1..6, at the same .75 gate.
+CONSOLIDATION_SPLIT_COUNTS = {
+    "diagnostic": 8, "validation": 30, "transfer": 30, "examination": 30,
+}
+CONSOLIDATION_OFFSETS = {
+    "train": 0, "diagnostic": 30, "validation": 40,
+    "transfer": 80, "examination": 120,
+}
 SOURCE = {
     "source": "Mentra original deterministic, arithmetic-verified engineering teaching",
     "license": "CC0-1.0", "verified": True, "authorized": True,
@@ -134,6 +142,7 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         limit, prefix = PLAIN_QUANTITY_STAGES[stage]
         source_index = PLAIN_QUANTITY_OFFSETS[split] + index
         if stage in CONSOLIDATION_STAGES:
+            source_index = CONSOLIDATION_OFFSETS[split] + index
             # New stage IDs and novel board layouts: no reuse of previously
             # examined quantity-five fixtures. Keep the dot/bar vocabulary and
             # question wording, testing consolidation of the old 1-4 skill.
@@ -478,6 +487,7 @@ def prepare(out: Path, plan: Plan, *, prepare_only: bool, program: str = "origin
     lessons = []
     for stage in PROGRAMS[program]:
         split_counts = (
+            CONSOLIDATION_SPLIT_COUNTS if program == "quantity-consolidation" else
             FOUNDATION_SPLIT_COUNTS if program != "original" else SPLIT_COUNTS
         )
         path = build_stage(out / "lessons" / stage, plan, stage, previous,

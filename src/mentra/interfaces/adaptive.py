@@ -19,6 +19,7 @@ from ..inference.language import generate
 from ..tokenization.bpe import ByteBPE
 from ..training.language import LanguageOptions
 from ..training.teacher_updates import NativeTeacherMicroTrainer
+from ..teachers import TeacherDecisionEngine
 from ..orchestration.runner import EvaluationResult, InstructionalMaterial, LessonRunner
 from ..teachers.contracts import (
     AssistanceLevel,
@@ -29,7 +30,6 @@ from ..teachers.contracts import (
     StudentResponse,
     TeachingAction,
     TeachingDecision,
-    TeacherDecisionEngine,
     VerifiedTeachingTarget,
     VerifierKind,
 )

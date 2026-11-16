@@ -47,9 +47,22 @@ def completion_log_probability(model, tokenizer, prompt: str, answer: str) -> fl
     return float(F.log_softmax(logits[positions], dim=-1).gather(1, torch.tensor(completion)[:, None]).sum())
 
 
+_ANSWER_PREFIX = re.compile(
+    r'^\s*(?:worked answer|answer|a)\s*:\s*', re.IGNORECASE
+)
+
+
 def first_answer(text: str) -> str:
-    words = text.strip().split()
-    return words[0].strip('"\'.,:;!?()[]').casefold() if words else ''
+    """Extract the authored answer component, not merely the first word.
+
+    Multi-token answers such as ``1 9 9`` must be compared as a component.
+    A leading ``Worked answer:`` marker is teaching-format boilerplate and is
+    removed before comparison; the raw continuation remains available in the
+    report for exact-response scoring.
+    """
+    line = text.strip().split('\n', 1)[0]
+    line = _ANSWER_PREFIX.sub('', line)
+    return re.sub(r'\s+', ' ', line).strip('"\'.,:;!?()[]').casefold()
 
 
 def evaluate_probes(model, tokenizer, probes: list[dict], probe_sha256: str,
@@ -63,10 +76,18 @@ def evaluate_probes(model, tokenizer, probes: list[dict], probe_sha256: str,
             scores = {choice: completion_log_probability(model, tokenizer, probe['prompt'], choice)
                       for choice in probe['choices']}
             choice = max(scores, key=scores.get)
-            items.append({**probe, 'output': output, 'first_answer': first_answer(output['continuation']),
-                          'correct': first_answer(output['continuation']) == probe['answer'].casefold(),
-                          'full_response_exact': output['continuation'].strip().casefold() == probe['answer'].casefold(),
-                          'choice': choice, 'choice_correct': choice == probe['answer'], 'choice_log_probabilities': scores})
+            expected = probe['answer'].casefold()
+            extracted = first_answer(output['continuation'])
+            distractors = [value for key, value in scores.items() if key != probe['answer']]
+            margin = scores[probe['answer']] - max(distractors) if distractors else float('inf')
+            items.append({
+                **probe, 'output': output, 'first_answer': extracted,
+                'correct': extracted == expected,
+                'full_response_exact': output['continuation'].strip().casefold() == expected,
+                'choice': choice, 'choice_correct': choice == probe['answer'],
+                'choice_log_probabilities': scores,
+                'correct_answer_logp_margin': margin,
+            })
     finally:
         model.train(was_training)
     probe_types = {row.get('probe_type') for row in probes}
@@ -75,6 +96,7 @@ def evaluate_probes(model, tokenizer, probes: list[dict], probe_sha256: str,
             'first_answer_accuracy': sum(row['correct'] for row in items) / len(items),
             'full_response_exact_accuracy': sum(row['full_response_exact'] for row in items) / len(items),
             'choice_accuracy': sum(row['choice_correct'] for row in items) / len(items),
+            'mean_correct_answer_logp_margin': sum(row['correct_answer_logp_margin'] for row in items) / len(items),
             'choice_scoring': 'logP(space + authored candidate + newline | separately encoded prompt); no EOS',
             'scope': 'raw model outputs; first-answer scoring does not certify complete grammatical responses'}
 

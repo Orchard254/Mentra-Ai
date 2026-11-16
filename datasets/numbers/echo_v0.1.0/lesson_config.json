@@ -95,7 +95,7 @@
       {
         "concept_id": "numbers-sequence",
         "path": "datasets/numbers/echo_v0.1.0/probes/transfer.jsonl",
-        "sha256": "f67aa3f28ed2a62aea392f22bd1ae8898ec24404aaa2ee603012bc4b81623ffb",
+        "sha256": "b750e62a3118f4a3432789275836a80609a0d1dd2ee9518a15c5ff0d86eb2aa3",
         "minimum_accuracy": 0.75,
         "minimum_items_per_category": 3
       }
@@ -104,7 +104,7 @@
       {
         "concept_id": "numbers-base",
         "path": "datasets/numbers/echo_v0.1.0/probes/retention.jsonl",
-        "sha256": "f153399ecf7e83290c3584dfbfb643992a17f59133ea54f9004bdc90b7a067d8",
+        "sha256": "47e5f4c9a067b59b143502e1a6181545f6ffff5ac1d2cff6dfc5183b83a18212",
         "minimum_accuracy": 0.75,
         "minimum_items_per_category": 3
       }

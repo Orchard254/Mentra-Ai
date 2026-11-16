@@ -11,6 +11,37 @@ from ..modeling.language import LanguageModel
 from ..tokenization.bpe import ByteBPE
 
 
+def _utf8_continuation_needed(tokenizer: ByteBPE, generated: list[int]) -> bool:
+    """True when a raw UTF-8 continuation byte is the only valid next byte token.
+
+    Byte BPE keeps raw 0x80-0xBF tokens for multilingual fallback. Emitting one
+    without a preceding lead byte produces an invalid standalone byte, which a
+    small model can otherwise select under greedy argmax. Merge tokens carry
+    their own complete byte sequences and are unaffected.
+    """
+    raw = bytearray()
+    for token_id in generated:
+        if 0 <= token_id < len(tokenizer.vocabulary):
+            raw.extend(tokenizer.vocabulary[token_id])
+    index = len(raw) - 1
+    continuation = 0
+    while index >= 0 and 0x80 <= raw[index] <= 0xBF:
+        continuation += 1
+        index -= 1
+    if index < 0:
+        return False
+    lead = raw[index]
+    if 0xC2 <= lead <= 0xDF:
+        expected = 1
+    elif 0xE0 <= lead <= 0xEF:
+        expected = 2
+    elif 0xF0 <= lead <= 0xF4:
+        expected = 3
+    else:
+        return False
+    return continuation < expected
+
+
 @torch.no_grad()
 def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
            seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
@@ -27,6 +58,10 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
             logits = model(tokens)[0][0, -1].clone()
             logits[[0, 1, 3]] = -torch.inf
             logits[tokenizer.vocab_size:] = -torch.inf
+            if not _utf8_continuation_needed(tokenizer, generated):
+                # Raw UTF-8 continuation bytes are invalid as a first byte.
+                continuation_ids = [4 + byte for byte in range(0x80, 0xC0)]
+                logits[continuation_ids] = -torch.inf
             next_id = int(logits.argmax()) if greedy else int(torch.multinomial(
                 torch.softmax(logits / temperature, dim=-1), 1, generator=rng))
             generated.append(next_id)

@@ -26,33 +26,46 @@ from all teaching families. The generator is
 `scripts/build_numbers_echo_dataset.py`; the experiment runner is
 `scripts/experiment_numbers_echo.py`.
 
-## First experiment result (2026-11-16)
+## Experiment and corrected diagnostic (2026-11-16)
 
 A disposable smoke-profile CPU run trained a fresh root on `numbers-base`, then
-continued one lesson on `numbers-sequence` from the accepted root weights:
+continued one lesson on `numbers-sequence` from the accepted root weights. No
+checkpoint was promoted. Training loss fell from about 8.35 to 0.17, but public
+development loss was 6.05 before and 7.31 after continuation, so the run was
+**rejected** (`development_did_not_improve`, `retention_failed:letters`).
 
-- training loss fell from about 8.35 to 0.17;
-- the continuation's automated development/retention decision was **rejected**
-  (`development_did_not_improve`, `retention_failed:letters`);
-- **choice accuracy on unseen transfer and retention probes was 1.00/10 for both
-  parent and candidate** — the student assigns higher log-likelihood to the
-  authored echo than to the control string;
-- **full-response exact generation was 0.00/10** — greedy decoding produced
-  invalid byte tokens or repeated fragments rather than the answer.
+The first probe version had two measurement defects: the expected answer
+repeated the `Worked answer:` marker already present in the prompt, and the only
+distractor was `0 0`. That produced a misleading 1.00 choice score. The probes
+were corrected to expect only the digits and to use three plausible
+one-digit-different distractors per item. The scorer now also extracts the full
+answer component and reports a per-item log-probability margin.
 
-## Interpretation and needed adjustments
+`scripts/diagnose_numbers_echo.py` re-scores the **already-trained** checkpoints
+with the corrected probes; it does not train or use constrained decoding as its
+primary result:
 
-This is a distributional learning signal, not mastery. The model ranks the
-correct answer above the control on unseen strings, so the association is
-present in its probabilities. Free generation is not yet usable: the tiny smoke
-BPE leaves untrained byte tokens competitive under greedy argmax, and the answer
-format drifts.
+| Metric | Parent | Candidate |
+|---|---:|---:|
+| transfer first-answer accuracy | 0.00 | 0.00 |
+| transfer exact-response accuracy | 0.00 | 0.00 |
+| transfer choice accuracy | 0.00 | 0.10 |
+| transfer mean correct-vs-distractor logP margin | -2.28 | -6.17 |
+| retention choice accuracy | 0.00 | 0.50 |
+| retention mean logP margin | -0.92 | -0.22 |
 
-Before treating this as a learning result, adjust one of:
+## Interpretation
 
-1. constrain generation to trained/valid tokens (or otherwise fix decoding) and
-   rerun the full-response exact exam; or
-2. use target-profile lineage with the frozen 4096-ID tokenizer; or
-3. rebuild the task with a shorter, single-token answer format.
+After correcting the task boundary and using plausible distractors, **there is
+no demonstrated learning**: free generation does not produce the digits, and the
+correct answer is not ranked above plausible wrong digits on unseen transfer
+items. The earlier 1.00 result was a measurement artifact.
+
+`src/mentra/inference/language.py` now suppresses standalone UTF-8 continuation
+bytes during greedy decoding. That is a decoding-safety fix only; it removed
+invalid replacement characters but did **not** create a learning signal and is
+not counted as one.
 
 Do not promote a checkpoint or claim an Academy skill from this experiment.
+The next step is a small, diagnostic task/training adjustment with a corrected
+scorer, not a claim of success.

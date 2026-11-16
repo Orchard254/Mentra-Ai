@@ -456,6 +456,53 @@ def test_adaptive_probe_catalog_is_hash_pinned_sealed_and_unseen(tmp_path):
         )
 
 
+def test_first_answer_extracts_full_multi_token_answer_component():
+    from mentra.evaluation.academy import first_answer
+
+    assert first_answer('Worked answer: 1 9 9') == '1 9 9'
+    assert first_answer('Answer: 2 4') == '2 4'
+    assert first_answer('1 9 9\nQuestion: next') == '1 9 9'
+    assert first_answer('a') == 'a'
+
+
+def test_evaluate_probes_separates_component_exact_and_likelihood_margin(monkeypatch):
+    from mentra.evaluation.academy import evaluate_probes
+
+    expected = '1 9 9'
+    probe = {
+        'id': 'p1', 'prompt': 'Question: Repeat after me: 1 9 9\nWorked answer:',
+        'answer': expected, 'choices': [expected, '2 9 9', '1 8 9', '1 9 8'],
+        'split': 'examination', 'probe_type': 'transfer', 'concept_id': 'numbers-sequence',
+        'category': 'exact_echo', 'family': 'sealed', 'template_family': 'sealed-template',
+    }
+    monkeypatch.setattr(
+        'mentra.evaluation.academy.sample',
+        lambda model, tokenizer, prompt, **kwargs: {'continuation': 'Worked answer: 1 9 9'},
+    )
+    monkeypatch.setattr(
+        'mentra.evaluation.academy.completion_log_probability',
+        lambda model, tokenizer, prompt, answer: 0.0 if answer == expected else -3.0,
+    )
+    class FakeModel:
+        training = False
+
+        def eval(self):
+            self.training = False
+
+        def train(self, mode):
+            self.training = bool(mode)
+
+    report = evaluate_probes(FakeModel(), object(), [probe], 'a' * 64, max_new_tokens=8)
+    item = report['items'][0]
+    assert item['correct'] is True
+    assert item['full_response_exact'] is False  # raw continuation had format boilerplate
+    assert item['choice_correct'] is True
+    assert item['correct_answer_logp_margin'] == 3.0
+    assert report['first_answer_accuracy'] == 1.0
+    assert report['full_response_exact_accuracy'] == 0.0
+    assert report['mean_correct_answer_logp_margin'] == 3.0
+
+
 def test_transfer_gate_checks_every_category_and_minimum_coverage():
     from mentra.evaluation.academy import score_transfer_report
 

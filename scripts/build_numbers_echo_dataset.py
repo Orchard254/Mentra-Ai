@@ -104,15 +104,32 @@ def build_documents():
     return base + sequence, retention, transfer
 
 
+def _distractors(answer):
+    """Three plausible wrong echoes that differ from the answer in one digit."""
+    parts = answer.split()
+    result = []
+    for position in range(len(parts)):
+        for digit in "123456789":
+            if digit == parts[position]:
+                continue
+            candidate = list(parts)
+            candidate[position] = digit
+            value = " ".join(candidate)
+            if value != answer and value not in result:
+                result.append(value)
+                if len(result) == 3:
+                    return result
+    raise ValueError(f"not enough distractors for {answer}")
+
+
 def _probe_rows(probe_type, concept_id, answers, family):
     rows = []
     for index, answer in enumerate(answers, 1):
-        full_answer = f"Worked answer: {answer}"
         rows.append({
             "id": f"ne-{probe_type}-{index:02d}",
             "prompt": f"Question: Repeat after me: {answer}\nWorked answer:",
-            "answer": full_answer,
-            "choices": [full_answer, "Worked answer: 0 0"],
+            "answer": answer,
+            "choices": [answer, *_distractors(answer)],
             "split": "examination",
             "probe_type": probe_type,
             "concept_id": concept_id,

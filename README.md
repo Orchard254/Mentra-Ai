@@ -324,6 +324,40 @@ Monitor per-family answer accuracy and the complete prior-skill retention
 results, not only falling training loss. Public synthetic graduation remains
 engineering-only evidence, never proof of independent general reasoning.
 
+### Reasoning retry after SAME-only bias (engineering only)
+
+The first owner-provided pilot in `runs/reasoning-primitives-001`
+was **rejected**: SAME 12/12, DIFFERENT 3/12, transfer 15/24 = 62.5%.
+Its candidate checkpoint did not graduate. The accepted quantity 1–6
+parent remains untouched. Do not repeat the old DEV questions or
+relax the per-label mastery gate.
+
+The importer now permits 120, rather than 30, TRAIN questions per skill
+(maximum 240), selected deterministically from the **same original
+TRAIN** split. This uses 60 SAME and 60 DIFFERENT examples for the
+first skill. A separate retry, at the same 300 optimizer steps, uses
+`--exclude-dev-from runs/reasoning-primitives-001` to discard all 80
+DEV examples prepared for each **attempted** skill. Because the runner
+stopped at Same/Different, unattempted stages keep their original DEV
+availability, especially the two scarce level-1 quantity questions.
+All previous run launch hashes are frozen for the retry and reverified
+on recovery. The published `test_length` split stays untouched.
+
+```powershell
+git pull --ff-only
+python -m pytest -q tests/unit/test_reasoning_primitives_import.py tests/unit/test_staged_strategy_student.py
+python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001
+python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-002 --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --steps-per-stage 300 --device cpu
+```
+
+Run each line only after the preceding line has passed. A fresh retry
+is an **experiment**, not proof that more examples will fix label bias:
+review false DIFFERENT predictions, new held-out per-family accuracy,
+and all old counting retention before making any learning claim.
+Avoid repeating the consumed former examination or promoting rejected
+weights. On interruption, resume with
+`python scripts/import_reasoning_primitives.py --resume --out runs/reasoning-primitives-002`.
+
 ### Split-stratified counting (V2 engineering only)
 
 The first `quantity-consolidation-001` run failed at 40% transfer, despite

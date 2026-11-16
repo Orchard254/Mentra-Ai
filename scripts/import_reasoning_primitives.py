@@ -254,8 +254,7 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
             raise ValueError("continuation model architecture differs from accepted checkpoint")
         tokenizer = tokenizer_from_state(snapshot)
     else:
-        from mentra.tokenization.bpe import ByteBPE
-        tokenizer = ByteBPE((), ())
+        tokenizer = None  # Prepare-only tokenizer must have actual TRAIN receipts.
     out.mkdir(parents=True)
     lessons = []
     selected = {}
@@ -272,6 +271,11 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
             "unused_length_test": len(rows["test_length"][stage]),
         }
         previous = stage
+    if tokenizer is None:
+        from mentra.tokenization.bpe import ByteBPE
+        tokenizer = ByteBPE(
+            (), tuple((ex.id, ex.fingerprint) for ex in lessons[0][2].split("train"))
+        )
     prior = [e for old in accepted_lessons(source_ledger) for e in old.exercises] if source_ledger else []
     check_leakage(prior + [e for _, _, lesson in lessons for e in lesson.exercises])
     for _, _, lesson in lessons:

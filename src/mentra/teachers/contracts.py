@@ -100,6 +100,7 @@ class ConceptEvidence:
 
     concept_id: str
     status: ConceptStatus = ConceptStatus.UNKNOWN
+    attempts: int = 0
     guided_attempts: int = 0
     independent_attempts: int = 0
     transfer_passes: int = 0
@@ -110,13 +111,22 @@ class ConceptEvidence:
     def __post_init__(self) -> None:
         if not self.concept_id.strip():
             raise ValueError("concept evidence requires a concept ID")
-        counts = (self.guided_attempts, self.independent_attempts, self.transfer_passes, self.retention_passes)
+        counts = (
+            self.attempts, self.guided_attempts, self.independent_attempts,
+            self.transfer_passes, self.retention_passes,
+        )
         if any(not isinstance(value, int) or isinstance(value, bool) or value < 0 for value in counts):
             raise ValueError("evidence counts must be non-negative integers")
         if any(not isinstance(item, str) or not item.strip() for item in self.association_ids):
             raise ValueError("association IDs must be non-empty strings")
         if len(set(self.association_ids)) != len(self.association_ids):
             raise ValueError("association IDs must be unique")
+        if self.guided_attempts > self.attempts or self.independent_attempts > self.attempts:
+            raise ValueError("guided and independent attempts cannot exceed total attempts")
+        if self.status >= ConceptStatus.ATTEMPTED and self.attempts < 1:
+            raise ValueError("attempted status requires recorded attempt evidence")
+        if self.status is ConceptStatus.GUIDED and self.guided_attempts < 1:
+            raise ValueError("guided status requires recorded guided-attempt evidence")
         if self.status >= ConceptStatus.INDEPENDENT and self.independent_attempts < 1:
             raise ValueError("independent status requires independent-attempt evidence")
         if self.status >= ConceptStatus.TRANSFER_VERIFIED and self.transfer_passes < 1:

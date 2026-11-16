@@ -33,6 +33,8 @@ def curriculum():
 
 def evidence(concept_id, status, **kwargs):
     counts = {
+        "attempts": int(status >= ConceptStatus.ATTEMPTED),
+        "guided_attempts": int(status is ConceptStatus.GUIDED),
         "independent_attempts": int(status >= ConceptStatus.INDEPENDENT),
         "transfer_passes": int(status >= ConceptStatus.TRANSFER_VERIFIED),
         "retention_passes": int(status >= ConceptStatus.RETENTION_VERIFIED),
@@ -279,3 +281,10 @@ def test_response_cannot_claim_an_unrelated_missing_prerequisite():
     )
     with pytest.raises(ValueError, match="not a prerequisite of the response concept"):
         TeacherContext(curriculum(), profile_for_words(), response)
+
+
+def test_learner_profile_cannot_claim_attempted_or_guided_without_evidence():
+    with pytest.raises(ValueError, match="attempt evidence"):
+        ConceptEvidence("concept", status=ConceptStatus.ATTEMPTED)
+    with pytest.raises(ValueError, match="guided-attempt evidence"):
+        ConceptEvidence("concept", status=ConceptStatus.GUIDED, attempts=1)

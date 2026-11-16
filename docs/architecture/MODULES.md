@@ -24,12 +24,12 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Training | `training` | Implemented (scratch, exact **same-data** resume, new-lesson continuation and verified teacher-directed micro-updates) | independently measured old-skill retention and promotion after a real lesson |
 | Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
 | Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
-| Teachers | `teachers` | Implemented (provider-neutral decision engine; deterministic local policy, now wired into the native lesson runner) | external provider adapters and independently verified lesson generation; V2 TRAIN answer-key adapter is not a mastery evaluator |
+| Teachers | `teachers` | Implemented (provider-neutral decision engine; two deterministic local policies, wired into the native lesson runner) | independently verified new lesson catalogs and real retention evidence after training; external paid provider adapters require owner approval; V2 TRAIN answer-key adapter is not a mastery evaluator |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
 | Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
-| Interfaces | `interfaces` | Implemented (CLI + local adaptive V2 student, grading and sealed transfer/retention assessor adapters) | stable adaptive-lesson CLI workflow; HTTP API only after security and model readiness |
+| Interfaces | `interfaces` | Implemented (CLI with config-driven `v2 adaptive-lesson`, local V2 student, grading and sealed transfer/retention assessor adapters) | HTTP API only after security and model readiness |
 | Orchestration | `orchestration` | Implemented (bounded coordinator, progress-gated progression and answer-free hash-chained session records) | durable jobs and persisted session recovery after a real lesson; failure visibility |
 | Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
 | Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |

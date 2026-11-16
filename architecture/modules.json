@@ -132,7 +132,8 @@
         "language.py",
         "academy.py",
         "adaptive.py",
-        "probes.py"
+        "probes.py",
+        "lesson_config.py"
       ]
     },
     "orchestration": {

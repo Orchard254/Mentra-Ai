@@ -24,6 +24,7 @@ from ..orchestration.runner import (
     EvaluationResult,
     InstructionalMaterial,
     LessonRunner,
+    MicroTrainer,
     ProgressionVerifier,
 )
 from ..teachers.contracts import (
@@ -245,6 +246,7 @@ class CurriculumProgressionVerifier:
 
     def __init__(self, assessor: Protocol | None = None) -> None:
         self.assessor = assessor
+        self.last_evidence: dict | None = None
 
     def independently_qualifies(self, context: TeacherContext, checkpoint_sha256: str) -> bool:
         if self.assessor is None or not re.fullmatch(r"[0-9a-f]{64}", checkpoint_sha256):
@@ -255,6 +257,7 @@ class CurriculumProgressionVerifier:
         result = self.assessor.assess(context, checkpoint_sha256)
         if not isinstance(result, dict):
             raise TypeError("independent assessor must return a structured evidence report")
+        self.last_evidence = result
         if (result.get("checkpoint_sha256") != checkpoint_sha256
             or result.get("concept_id") != objective.concept_id
             or result.get("transfer_passed") is not True
@@ -276,12 +279,14 @@ def build_native_lesson_runner(
     max_new_tokens: int = 48,
     seed: int = 42,
     progression: ProgressionVerifier | None = None,
+    trainer: MicroTrainer | None = None,
 ) -> LessonRunner:
     """Compose the real V2 student, authored evaluator, teacher and safe trainer.
 
     The caller supplies the curriculum context to LessonRunner.run. A caller may
     inject a progression verifier configured with the sealed native probe
-    assessor from ``probes.py``; without one, progression fails closed. This
+    assessor from ``probes.py`` and an already-constructed native trainer sharing
+    the same output lineage; without a verifier, progression fails closed. This
     factory does not start training, accept a candidate, or itself certify
     transfer/retention.
     """
@@ -301,10 +306,10 @@ def build_native_lesson_runner(
     lesson_options = replace(options, training_ids=tuple(sorted(selected_ids)))
     corpus = AcademyCorpus(records)
     catalog = build_verified_target_catalog(corpus, identities_by_concept, stage_by_concept)
-    trainer = NativeTeacherMicroTrainer(
+    lesson_trainer = trainer or NativeTeacherMicroTrainer(
         records, tokenizer, output, lesson_options, ledger, catalog,
     )
-    resolver = NativeCheckpointResolver(ledger, trainer)
+    resolver = NativeCheckpointResolver(ledger, lesson_trainer)
     student = NativeV2Student(resolver, max_new_tokens=max_new_tokens, seed=seed)
     provider = AuthoredPracticeProvider(corpus, identities_by_concept, stage_by_concept)
     evaluator = CurriculumAnswerKeyEvaluator(
@@ -312,5 +317,5 @@ def build_native_lesson_runner(
     )
     return LessonRunner(
         TeacherDecisionEngine(), provider, student, evaluator,
-        progression or CurriculumProgressionVerifier(), trainer,
+        progression or CurriculumProgressionVerifier(), lesson_trainer,
     )

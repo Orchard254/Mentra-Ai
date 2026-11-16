@@ -18,6 +18,8 @@ def add_commands(sub) -> None:
     root = sub.add_parser('v2', help='native V2 development; separate from accepted V1')
     root.add_argument('--threads', type=int, default=1)
     commands = root.add_subparsers(dest='operation', required=True)
+    lesson = commands.add_parser('adaptive-lesson', help='config-driven native V2 adaptive session')
+    lesson.add_argument('--config', type=Path, required=True)
     from .academy import add_commands as add_academy
     add_academy(commands)
     commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
@@ -84,6 +86,9 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation.startswith('academy-'):
         from .academy import execute as execute_academy
         return execute_academy(args)
+    if args.operation == 'adaptive-lesson':
+        from .lesson_config import execute_lesson
+        return execute_lesson(args.config)
     if args.operation == 'restore-ledger':
         from ..curriculum.planner import restore_ledger
         return restore_ledger(args.record, args.checkpoint, args.ledger)

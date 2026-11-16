@@ -6,14 +6,14 @@
 {"id":"F1-03-train_guided-2","lesson_id":"F1-03","split":"train_guided","prompt":"Rule: surround with ( ). Input: ok","teacher_answer":"(ok)","approved_for_neural_training":false}
 {"id":"F1-04-train_guided-1","lesson_id":"F1-04","split":"train_guided","prompt":"Value=moon. Reply as ANS:value","teacher_answer":"ANS:moon","approved_for_neural_training":false}
 {"id":"F1-04-train_guided-2","lesson_id":"F1-04","split":"train_guided","prompt":"Value=18. Reply as VALUE=value","teacher_answer":"VALUE=18","approved_for_neural_training":false}
-{"id":"F2-01-train_guided-1","lesson_id":"F2-01","split":"train_guided","prompt":"COPY H","teacher_answer":"H","approved_for_neural_training":false}
-{"id":"F2-01-train_guided-2","lesson_id":"F2-01","split":"train_guided","prompt":"COPY p","teacher_answer":"p","approved_for_neural_training":false}
-{"id":"F2-02-train_guided-1","lesson_id":"F2-02","split":"train_guided","prompt":"COPY QTT","teacher_answer":"QTT","approved_for_neural_training":false}
-{"id":"F2-02-train_guided-2","lesson_id":"F2-02","split":"train_guided","prompt":"COPY bBb","teacher_answer":"bBb","approved_for_neural_training":false}
-{"id":"F2-03-train_guided-1","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE <rQp>","teacher_answer":"rQp","approved_for_neural_training":false}
-{"id":"F2-03-train_guided-2","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE [M2n]","teacher_answer":"M2n","approved_for_neural_training":false}
-{"id":"F2-04-train_guided-1","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: x y z","teacher_answer":"x y z","approved_for_neural_training":false}
-{"id":"F2-04-train_guided-2","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: Hi?","teacher_answer":"Hi?","approved_for_neural_training":false}
+{"id":"F2-01-train_guided-1","lesson_id":"F2-01","split":"train_guided","prompt":"COPY H","teacher_answer":"H","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-01-train_guided-2","lesson_id":"F2-01","split":"train_guided","prompt":"COPY p","teacher_answer":"p","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-train_guided-1","lesson_id":"F2-02","split":"train_guided","prompt":"COPY QTT","teacher_answer":"QTT","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-train_guided-2","lesson_id":"F2-02","split":"train_guided","prompt":"COPY bBb","teacher_answer":"bBb","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-train_guided-1","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE <rQp>","teacher_answer":"rQp","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-train_guided-2","lesson_id":"F2-03","split":"train_guided","prompt":"COPY INSIDE [M2n]","teacher_answer":"M2n","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-train_guided-1","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: x y z","teacher_answer":"x y z","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-train_guided-2","lesson_id":"F2-04","split":"train_guided","prompt":"COPY TEXT: Hi?","teacher_answer":"Hi?","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
 {"id":"F3-01-train_guided-1","lesson_id":"F3-01","split":"train_guided","prompt":"SAME? Cc | CC","teacher_answer":"DIFFERENT","approved_for_neural_training":false}
 {"id":"F3-01-train_guided-2","lesson_id":"F3-01","split":"train_guided","prompt":"SAME? xy | xy","teacher_answer":"SAME","approved_for_neural_training":false}
 {"id":"F3-02-train_guided-1","lesson_id":"F3-02","split":"train_guided","prompt":"FIRST IN QMN","teacher_answer":"Q","approved_for_neural_training":false}

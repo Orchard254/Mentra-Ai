@@ -6,14 +6,14 @@
 {"id":"F1-03-DEV-2","lesson_id":"F1-03","split":"public_development","prompt":"Rule: prefix R. Input: tY","answer_key_published":false,"is_sealed_exam":false}
 {"id":"F1-04-DEV-1","lesson_id":"F1-04","split":"public_development","prompt":"Value=lamp. Reply as ANS:value","answer_key_published":false,"is_sealed_exam":false}
 {"id":"F1-04-DEV-2","lesson_id":"F1-04","split":"public_development","prompt":"Value=52. Reply as VALUE=value","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-01-DEV-1","lesson_id":"F2-01","split":"public_development","prompt":"COPY N","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-01-DEV-2","lesson_id":"F2-01","split":"public_development","prompt":"COPY q","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-02-DEV-1","lesson_id":"F2-02","split":"public_development","prompt":"COPY nNn","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-02-DEV-2","lesson_id":"F2-02","split":"public_development","prompt":"COPY PSR","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-03-DEV-1","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE <tyT>","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-03-DEV-2","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE [4Xy]","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-04-DEV-1","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: A - B","answer_key_published":false,"is_sealed_exam":false}
-{"id":"F2-04-DEV-2","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: M? N!","answer_key_published":false,"is_sealed_exam":false}
+{"id":"F2-01-DEV-1","lesson_id":"F2-01","split":"public_development","prompt":"COPY N","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-01-DEV-2","lesson_id":"F2-01","split":"public_development","prompt":"COPY q","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-DEV-1","lesson_id":"F2-02","split":"public_development","prompt":"COPY nNn","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-DEV-2","lesson_id":"F2-02","split":"public_development","prompt":"COPY PSR","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-DEV-1","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE <tyT>","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-DEV-2","lesson_id":"F2-03","split":"public_development","prompt":"COPY INSIDE [4Xy]","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-DEV-1","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: A - B","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-DEV-2","lesson_id":"F2-04","split":"public_development","prompt":"COPY TEXT: M? N!","answer_key_published":false,"is_sealed_exam":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
 {"id":"F3-01-DEV-1","lesson_id":"F3-01","split":"public_development","prompt":"SAME? Mm | mM","answer_key_published":false,"is_sealed_exam":false}
 {"id":"F3-01-DEV-2","lesson_id":"F3-01","split":"public_development","prompt":"SAME? pqZ | pqZ","answer_key_published":false,"is_sealed_exam":false}
 {"id":"F3-02-DEV-1","lesson_id":"F3-02","split":"public_development","prompt":"FIRST IN uKW","answer_key_published":false,"is_sealed_exam":false}

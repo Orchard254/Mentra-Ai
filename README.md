@@ -149,6 +149,14 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+The active V2 materials path starts with **same and different** (`F3-01` in the
+Academy inventory). Copying/text-reproduction cards (`F2-01` through `F2-04`) are
+optional practice, not required foundations or prerequisites for required lessons.
+`scope.json` in `data/curricula/academy_materials_v1/` records the active
+`required_lesson_order`: 49 required competencies plus four preserved optional
+copying cards. These are V2 material IDs, not a revival of V1 qualification.
+This selection changes no student weights and does not enable training.
+
 **Data location policy (2026-11-15):** `data/curricula/` is the single source of truth for V2 teaching materials and native training corpora. `tests/fixtures/legacy/` stores historical Academy exercises, public remediation evidence, and disposable V2 test corpora, not approved production training data. The former top-level `datasets/` was retired. Historical evidence from earlier Git revisions retains its original paths. V1 student code and lesson code are unchanged.
 
 

@@ -6,14 +6,14 @@
 {"id":"F1-03-train_independent-2","lesson_id":"F1-03","split":"train_independent","prompt":"Rule: append END. Input: ab","teacher_answer":"abEND","approved_for_neural_training":false}
 {"id":"F1-04-train_independent-1","lesson_id":"F1-04","split":"train_independent","prompt":"Value=river. Reply as ANS:value","teacher_answer":"ANS:river","approved_for_neural_training":false}
 {"id":"F1-04-train_independent-2","lesson_id":"F1-04","split":"train_independent","prompt":"Value=36. Reply as VALUE=value","teacher_answer":"VALUE=36","approved_for_neural_training":false}
-{"id":"F2-01-train_independent-1","lesson_id":"F2-01","split":"train_independent","prompt":"COPY M","teacher_answer":"M","approved_for_neural_training":false}
-{"id":"F2-01-train_independent-2","lesson_id":"F2-01","split":"train_independent","prompt":"COPY r","teacher_answer":"r","approved_for_neural_training":false}
-{"id":"F2-02-train_independent-1","lesson_id":"F2-02","split":"train_independent","prompt":"COPY XYX","teacher_answer":"XYX","approved_for_neural_training":false}
-{"id":"F2-02-train_independent-2","lesson_id":"F2-02","split":"train_independent","prompt":"COPY xaz","teacher_answer":"xaz","approved_for_neural_training":false}
-{"id":"F2-03-train_independent-1","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE <aZc>","teacher_answer":"aZc","approved_for_neural_training":false}
-{"id":"F2-03-train_independent-2","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE [pqP]","teacher_answer":"pqP","approved_for_neural_training":false}
-{"id":"F2-04-train_independent-1","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: Q  R","teacher_answer":"Q  R","approved_for_neural_training":false}
-{"id":"F2-04-train_independent-2","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: a,b","teacher_answer":"a,b","approved_for_neural_training":false}
+{"id":"F2-01-train_independent-1","lesson_id":"F2-01","split":"train_independent","prompt":"COPY M","teacher_answer":"M","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-01-train_independent-2","lesson_id":"F2-01","split":"train_independent","prompt":"COPY r","teacher_answer":"r","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-train_independent-1","lesson_id":"F2-02","split":"train_independent","prompt":"COPY XYX","teacher_answer":"XYX","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-02-train_independent-2","lesson_id":"F2-02","split":"train_independent","prompt":"COPY xaz","teacher_answer":"xaz","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-train_independent-1","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE <aZc>","teacher_answer":"aZc","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-03-train_independent-2","lesson_id":"F2-03","split":"train_independent","prompt":"COPY INSIDE [pqP]","teacher_answer":"pqP","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-train_independent-1","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: Q  R","teacher_answer":"Q  R","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
+{"id":"F2-04-train_independent-2","lesson_id":"F2-04","split":"train_independent","prompt":"COPY TEXT: a,b","teacher_answer":"a,b","approved_for_neural_training":false,"curriculum_role":"optional_text_skill","required_for_foundation":false}
 {"id":"F3-01-train_independent-1","lesson_id":"F3-01","split":"train_independent","prompt":"SAME? rR | Rr","teacher_answer":"DIFFERENT","approved_for_neural_training":false}
 {"id":"F3-01-train_independent-2","lesson_id":"F3-01","split":"train_independent","prompt":"SAME? kk2 | kk2","teacher_answer":"SAME","approved_for_neural_training":false}
 {"id":"F3-02-train_independent-1","lesson_id":"F3-02","split":"train_independent","prompt":"FIRST IN Zaa","teacher_answer":"Z","approved_for_neural_training":false}

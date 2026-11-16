@@ -87,10 +87,19 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         worked = ("Locate the bracketed digit.", "Copy it without changing it.")
         family = "echo"
     elif stage == "quantity":
-        count = 1 + (index * 5 + split_id * 7) % 9
-        distractor = (".", ":", "~", "-", "+")[split_id] * (1 + (index + split_id) % 4)
+        # Every partition shares the same distractor vocabulary. Previously
+        # punctuation uniquely identified the partition (train always ".",
+        # transfer always "-"), confounding measurement of counting transfer.
+        # A fixed bijection gives distinct question layouts without a split cue.
+        source_index = {"train": 0, "diagnostic": 30, "validation": 38,
+                        "transfer": 54, "examination": 70}[split] + index
+        layout = (source_index * 997 + 17) % 3600
+        count = 1 + layout % 9
+        symbols = (".", ":", "~", "-", "+")
+        left = symbols[(layout // 9) % 5] * (1 + (layout // 225) % 4)
+        right = symbols[(layout // 45) % 5] * (1 + (layout // 900) % 4)
         marks = " ".join("|" for _ in range(count))
-        problem = f"Count only the vertical bars in [{distractor} {marks} {distractor}]. How many bars?"
+        problem = f"Count only the vertical bars in [{left} {marks} {right}]. How many bars?"
         answer, evaluator = str(count), "numeric"
         explanation = "Each vertical bar represents one item. Ignore the other symbols."
         worked = ("Find each | symbol.", "Count the bars one at a time.", "Report the total.")

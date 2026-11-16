@@ -270,18 +270,25 @@ prerequisite in this mode. The initial stage has **no copy prerequisite**.
 Transfer, public examination, and earlier-skill retention gates remain active;
 no thresholds are weakened.
 
-These commands do not reuse or overwrite the prior rejected runs:
+The first public run (relationships-001) rejected quantity transfer at 5/16.
+Its generator used one punctuation character throughout TRAIN and a different
+character throughout TRANSFER. That confounded presentation change with counting
+generalization. The revised generator samples the same distractor vocabulary in
+every partition and gives each example a distinct layout. The old run remains
+unchanged. These commands use new directories:
 
 ```powershell
 python -m pytest -q tests/unit/test_staged_strategy_student.py
-python scripts/start_staged_strategy_student.py --relationships-first --prepare-only --out runs/relationships-preview-001 --train-cases 30
-python scripts/start_staged_strategy_student.py --relationships-first --out runs/relationships-001 --steps-per-stage 300 --train-cases 30 --device cpu
+python scripts/start_staged_strategy_student.py --relationships-first --prepare-only --out runs/relationships-preview-002 --train-cases 30
+python scripts/start_staged_strategy_student.py --relationships-first --out runs/relationships-002 --steps-per-stage 300 --train-cases 30 --device cpu
 ```
 
 Only proceed to the neural command after tests and lesson preparation succeed.
-To resume an interrupted run, use `--resume --out runs/relationships-001`
-without the program flag. This is original public engineering teaching;
-a pass would not establish independent Academy mastery or general reasoning.
+To resume an interrupted run, use `--resume --out runs/relationships-002`
+without the program flag. Changing the lesson generator changes the study data,
+so earlier and new runs are not controlled architecture comparisons. This is
+original public engineering teaching; a pass does not establish independent
+Academy mastery or general reasoning.
 
 ### Optional foundation-first number training (V2 engineering only)
 

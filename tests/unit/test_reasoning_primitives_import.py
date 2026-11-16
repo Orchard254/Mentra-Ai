@@ -6,7 +6,7 @@ from collections import Counter
 
 import pytest
 
-from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
+from mentra.data.lessons import Lesson, PARTITIONS, check_leakage, problem_signature
 from scripts.start_fresh_strategy_student import Plan
 from scripts.import_reasoning_primitives import (
     DATASET, STAGES, balanced_select, build_stage, exercise, prepare, verified_source,
@@ -179,3 +179,74 @@ def test_balanced_same_different_retry_after_excluding_80_examples(verified):
     assert Counter(row["answer"] for row in after) == {
         "SAME": 40, "DIFFERENT": 40,
     }
+
+
+
+def test_casefold_collision_is_excluded_instead_of_weakening_leakage(verified):
+    """The exact records that blocked the third attempt differ only by case."""
+    _, _, source = verified
+    train = next(r for r in source["train"]["same_different"]
+                 if r["id"] == "SD-train-00991")
+    dev = next(r for r in source["dev"]["same_different"]
+               if r["id"] == "SD-dev-00189")
+    assert train["prompt"] == "b compared with U"
+    assert dev["prompt"] == "B compared with u"
+    assert problem_signature(train["prompt"]) == problem_signature(dev["prompt"])
+    with pytest.raises(ValueError, match="unique unreserved"):
+        balanced_select([dev], 1, 42, "same_different",
+                        excluded_signatures=frozenset(
+                            {problem_signature(train["prompt"])}))
+    assert train["answer"] == dev["answer"] == "DIFFERENT"
+
+
+def test_third_attempt_uses_disjoint_normalized_questions_and_preserves_length_test(verified):
+    """Reproduce the failed 120/80 retry while reserving all prior DEV signatures."""
+    _, _, source = verified
+    train_source = source["train"]["same_different"]
+    dev_source = source["dev"]["same_different"]
+    length_signatures = {
+        problem_signature(record["prompt"])
+        for stage_rows in source["test_length"].values()
+        for record in stage_rows
+    }
+    # Reconstruct the original deterministic ID-only DEV reservations.
+    first_dev = balanced_select(dev_source, 80, 42, "same_different")
+    second_dev = balanced_select(dev_source, 80, 42, "same_different",
+                                 excluded_ids=frozenset(r["id"] for r in first_dev))
+    used_dev_ids = frozenset(r["id"] for r in first_dev + second_dev)
+    used_dev_signatures = {
+        problem_signature(r["prompt"]) for r in first_dev + second_dev
+    }
+    train = balanced_select(train_source, 120, 42, "same_different",
+                            excluded_signatures=frozenset(length_signatures))
+    train_signatures = {problem_signature(r["prompt"]) for r in train}
+    dev = balanced_select(
+        dev_source, 80, 42, "same_different",
+        excluded_ids=used_dev_ids,
+        excluded_signatures=frozenset(
+            length_signatures | used_dev_signatures | train_signatures),
+    )
+    dev_signatures = {problem_signature(r["prompt"]) for r in dev}
+    assert len(train_signatures) == 120
+    assert len(dev_signatures) == 80
+    assert not train_signatures & dev_signatures
+    assert not dev_signatures & used_dev_signatures
+    assert not length_signatures & (train_signatures | dev_signatures)
+    assert Counter(r["answer"] for r in train) == {
+        "DIFFERENT": 60, "SAME": 60,
+    }
+    assert Counter(r["answer"] for r in dev) == {
+        "DIFFERENT": 40, "SAME": 40,
+    }
+    assert all(r["level"] in (1, 2, 3) for r in train + dev)
+    # The native guard still validates the final converted lesson without
+    # any change to its strict cross-partition comparison.
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    from tempfile import TemporaryDirectory
+    with TemporaryDirectory() as directory:
+        path = build_stage(
+            __import__("pathlib").Path(directory) / "same_different",
+            "same_different", None, train=train, dev=dev, plan=plan)
+        lesson = Lesson.load(path)
+        assert len(lesson.split("train")) == 120
+        assert len(lesson.split("examination")) == 24

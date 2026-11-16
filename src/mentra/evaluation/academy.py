@@ -69,7 +69,9 @@ def evaluate_probes(model, tokenizer, probes: list[dict], probe_sha256: str,
                           'choice': choice, 'choice_correct': choice == probe['answer'], 'choice_log_probabilities': scores})
     finally:
         model.train(was_training)
-    return {'probe_sha256': probe_sha256, 'items': items, 'count': len(items),
+    probe_types = {row.get('probe_type') for row in probes}
+    probe_type = next(iter(probe_types)) if len(probe_types) == 1 else None
+    return {'probe_sha256': probe_sha256, 'probe_type': probe_type, 'items': items, 'count': len(items),
             'first_answer_accuracy': sum(row['correct'] for row in items) / len(items),
             'full_response_exact_accuracy': sum(row['full_response_exact'] for row in items) / len(items),
             'choice_accuracy': sum(row['choice_correct'] for row in items) / len(items),
@@ -137,7 +139,7 @@ def score_transfer_report(
     if not 0.0 <= minimum_accuracy <= 1.0 or minimum_items_per_category < 1:
         raise ValueError("transfer policy requires a valid accuracy threshold and positive category size")
     items = report.get("items")
-    if not isinstance(items, list) or not items:
+    if report.get("probe_type") != "transfer" or not isinstance(items, list) or not items:
         raise ValueError("transfer report contains no independently scored probes")
     categories = _probe_category_metrics(items)
     for category, metric in categories.items():
@@ -167,7 +169,8 @@ def compare_retention_reports(
         raise ValueError("retention policy requires a valid accuracy threshold and positive category size")
     parent_items = parent_report.get("items")
     candidate_items = candidate_report.get("items")
-    if not isinstance(parent_items, list) or not isinstance(candidate_items, list):
+    if (parent_report.get("probe_type") != "retention" or candidate_report.get("probe_type") != "retention"
+        or not isinstance(parent_items, list) or not isinstance(candidate_items, list)):
         raise ValueError("retention comparison requires complete parent and candidate reports")
     parent_by_id = {row.get("id"): row for row in parent_items}
     candidate_by_id = {row.get("id"): row for row in candidate_items}

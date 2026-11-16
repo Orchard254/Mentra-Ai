@@ -324,6 +324,39 @@ Monitor per-family answer accuracy and the complete prior-skill retention
 results, not only falling training loss. Public synthetic graduation remains
 engineering-only evidence, never proof of independent general reasoning.
 
+### Normalized split isolation — third attempt preparation fix
+
+The first decision-weighted third attempt **never trained**: all 389 tests
+passed (3 CUDA tests skipped), but preparation failed because
+`SD-train-00991` (`b compared with U`) and `SD-dev-00189`
+(`B compared with u`) normalize to the same prompt. The original generator
+guaranteed literal string uniqueness, but the trusted lesson validator
+also casefolds and removes terminal punctuation. **Do not relax that guard.**
+
+The importer now chooses each train/dev question using the trusted
+`problem_signature` rule. It reserves the normalized prompts from the full
+`test_length` split, earlier accepted lessons, and previously consumed DEV
+questions from both rejected reasoning runs. Each newly chosen TRAIN/DEV
+question must be normalized-unique against every other selected question.
+The original JSONL, accepted counting checkpoint, and rejected run artifacts
+are unchanged. A complete synthetic retry-preparation regression test
+covers all six lessons, and verifies the rare level-1 quantity DEV examples
+remain available for transfer and examination.
+
+Because the old `runs/reasoning-primitives-preview-003` directory may
+contain partial preparation files, **do not reuse or overwrite it**.
+Use fresh names for the corrected attempt:
+
+```powershell
+git pull --ff-only
+python -m pytest -q
+python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-003b --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002
+python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-003b --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --steps-per-stage 300 --device cpu
+```
+
+Only start the neural training command after the tests and preparation
+return successfully. Training remains opt-in, stops at a rejected lesson,
+and cannot promote the two old rejected candidates.
 ### Decision-weighted Same/Different learning (third attempt)
 
 After the two rejected runs, the read-only diagnostic demonstrated that

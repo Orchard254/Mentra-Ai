@@ -13,3 +13,10 @@
 Contract tests: `tests/unit/test_interfaces.py` and `tests/unit/test_adaptive_interfaces.py`.
 
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+
+
+## Progression verification boundary
+
+The lesson runner passes the exact active candidate checkpoint SHA-256 to the progression verifier. The default `CurriculumProgressionVerifier` fails closed: without a configured independent assessor it cannot advance. A configured assessor must return evidence bound to that same checkpoint and active concept, with both unseen transfer and parent-relative retention passing. The verifier also checks curriculum prerequisite evidence and the curriculum-owned mastery status.
+
+The sealed-probe scoring helpers exist in `evaluation/academy.py`, but a native assessor that resolves and scores the accepted parent and candidate checkpoints against curriculum-selected catalogs is not yet configured by `build_native_lesson_runner`. Therefore the standard factory intentionally cannot certify progression yet.

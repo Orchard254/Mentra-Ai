@@ -259,6 +259,49 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Continue accepted counting weights (V2 engineering only)
+
+In `runs/quantities-003`, Stage 1 counting (1–3 bars) was
+`accepted_engineering`: 14/16 on transfer, with every quantity family
+at least 75% on transfer. Stage 2 learned 1–3 perfectly in TRAIN but scored
+2/5, 2/5, and 0/5 on quantities 4, 5, and 6 respectively, with no correct
+4–6 transfer answers. Previous-skill validation retention moved from 68.75%
+to 75%; this run did **not** show a catastrophic-forgetting failure.
+
+The new optional `--continue-quantities-from` mode **reuses the accepted
+Stage 1 neural checkpoint** and verified original competency ledger,
+without retraining Stage 1 or altering its rejected Stage 2 evidence. It
+creates a separate, immutable new run with three added stages:
+
+1. 1–4 bars in a fixed board instruction and shared dot/bar vocabulary.
+2. 1–5 bars in the same board format.
+3. 1–6 bars in the same board format.
+
+Each new stage uses balanced TRAIN quantities and distinct held-out boards;
+passing requires the unchanged transfer, examination, per-family and prior-skill
+retention gates. Earlier TRAIN exercises are rehearsed. The program stops
+after 1–6: changing question formats can be a later, independently tested task.
+This is a new teaching hypothesis, not proof of conceptual understanding.
+
+The entrypoint verifies the original launch and accepted ledger, hashes
+the source checkpoint and lesson data, requires compatible model architecture,
+rejects output paths nested within the source, and copies history into a
+**new** ledger. Neither the earlier run nor the accepted checkpoint is overwritten.
+
+Use separate output directories from `experiment/attempt-first-learning`:
+
+```powershell
+python -m pytest -q tests/unit/test_staged_strategy_student.py
+python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --prepare-only --out runs/quantity-extension-preview-001 --train-cases 30
+python scripts/start_staged_strategy_student.py --continue-quantities-from runs/quantities-003 --out runs/quantity-extension-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+Only continue when the preceding command succeeds. To resume an interrupted
+continuation use `--resume --out runs/quantity-extension-001` without
+the `--continue-quantities-from` option. Never retry a rejected run against
+its consumed examination; use a new, separately versioned lesson plan.
+All assessments remain public engineering fixtures, not Academy certifications.
+
 ### Progressive quantity scaffold (V2 engineering only)
 
 The first progressive quantity run (`runs/quantities-001`) scored 27/30 TRAIN

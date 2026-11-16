@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from collections import Counter
 
 import pytest
@@ -218,7 +219,7 @@ def test_third_attempt_uses_disjoint_normalized_questions_and_preserves_length_t
         problem_signature(r["prompt"]) for r in first_dev + second_dev
     }
     train = balanced_select(train_source, 120, 42, "same_different",
-                            excluded_signatures=frozenset(length_signatures))
+                            excluded_signatures=frozenset(length_signatures | used_dev_signatures))
     train_signatures = {problem_signature(r["prompt"]) for r in train}
     dev = balanced_select(
         dev_source, 80, 42, "same_different",
@@ -231,6 +232,7 @@ def test_third_attempt_uses_disjoint_normalized_questions_and_preserves_length_t
     assert len(dev_signatures) == 80
     assert not train_signatures & dev_signatures
     assert not dev_signatures & used_dev_signatures
+    assert not train_signatures & used_dev_signatures
     assert not length_signatures & (train_signatures | dev_signatures)
     assert Counter(r["answer"] for r in train) == {
         "DIFFERENT": 60, "SAME": 60,
@@ -245,7 +247,7 @@ def test_third_attempt_uses_disjoint_normalized_questions_and_preserves_length_t
     from tempfile import TemporaryDirectory
     with TemporaryDirectory() as directory:
         path = build_stage(
-            __import__("pathlib").Path(directory) / "same_different",
+            Path(directory) / "same_different",
             "same_different", None, train=train, dev=dev, plan=plan)
         lesson = Lesson.load(path)
         assert len(lesson.split("train")) == 120

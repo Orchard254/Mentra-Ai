@@ -31,15 +31,18 @@ def test_native_teacher_micro_updates_preserve_one_v2_student_optimizer_and_acce
         profile="smoke", stages=("sentences",), lesson_id="V2/sentences-teacher-micro",
         total_steps=2, eval_every=1, sequence_length=16,
     )
-    trainer = NativeTeacherMicroTrainer(docs, tokenizer, tmp_path / "micro-candidate", options, ledger,\n        targets_for(docs, "sentence-construction", "guided") +\n        targets_for(docs, "sentence-construction", "independent"),\n    )
+    first_targets = targets_for(docs, "sentence-construction", "guided")
+    second_targets = targets_for(docs, "sentence-construction", "independent")
+    trainer = NativeTeacherMicroTrainer(
+        docs, tokenizer, tmp_path / "micro-candidate", options, ledger,
+        first_targets + second_targets,
+    )
 
     first = trainer.apply_update(
-        "native-student", parent["checkpoint_sha256"], parent["weights_sha256"],
-        targets_for(docs, "sentence-construction", "guided"),
+        "native-student", parent["checkpoint_sha256"], parent["weights_sha256"], first_targets,
     )
     second = trainer.apply_update(
-        "native-student", first.child_checkpoint_sha256, first.child_weights_sha256,
-        targets_for(docs, "sentence-construction", "independent"),
+        "native-student", first.child_checkpoint_sha256, first.child_weights_sha256, second_targets,
     )
 
     candidate = load(trainer.checkpoint_path)
@@ -50,7 +53,9 @@ def test_native_teacher_micro_updates_preserve_one_v2_student_optimizer_and_acce
     assert candidate["initial_weights_sha256"] == parent["weights_sha256"]
     assert [item["sequence"] for item in candidate["instructional_updates"]] == [1, 2]
     assert candidate["instructional_updates"][0]["target_ids"] == ["guided-0", "guided-1", "guided-2"]
-    assert candidate["instructional_updates"][1]["target_ids"] == ["independent-0", "independent-1", "independent-2"]
+    assert candidate["instructional_updates"][1]["target_ids"] == [
+        "independent-0", "independent-1", "independent-2",
+    ]
     assert candidate["replay_policy_percent"] == 15
     assert candidate["replay_presented"] > 0
     assert candidate["optimizer"]["state"]
@@ -71,18 +76,20 @@ def test_native_teacher_micro_trainer_rejects_wrong_lineage_and_unverified_sourc
             row["concept_id"] = "sentence-construction"
     ledger = tmp_path / "ledger"
     parent = register_root(root["checkpoint"], ledger)
-    trainer = NativeTeacherMicroTrainer(
-        docs, tokenizer, tmp_path / "candidate",
-        LanguageOptions(profile="smoke", stages=("sentences",), lesson_id="V2/sentences-unsafe",
-                        total_steps=1, eval_every=1, sequence_length=16),
-        ledger,
-    )
     target = targets_for(docs, "sentence-construction", "target")[0]
-    with pytest.raises(ValueError, match="active candidate lineage"):
-        trainer.apply_update("student", "f" * 64, parent["weights_sha256"], (target,))
     bad = VerifiedTeachingTarget(
         "outside", "sentence-construction", "not-a-train-source", VerifierKind.CURRICULUM_ANSWER_KEY,
     )
+    trainer = NativeTeacherMicroTrainer(
+        docs, tokenizer, tmp_path / "candidate",
+        LanguageOptions(
+            profile="smoke", stages=("sentences",), lesson_id="V2/sentences-unsafe",
+            total_steps=1, eval_every=1, sequence_length=16,
+        ),
+        ledger, (target, bad),
+    )
+    with pytest.raises(ValueError, match="active candidate lineage"):
+        trainer.apply_update("student", "f" * 64, parent["weights_sha256"], (target,))
     with pytest.raises(ValueError, match="authorized current-lesson TRAIN"):
         trainer.apply_update("student", parent["checkpoint_sha256"], parent["weights_sha256"], (bad,))
     assert accepted(ledger)["digest"] == parent["digest"]

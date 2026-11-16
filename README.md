@@ -259,6 +259,36 @@ Selective position checks also require off-target-positive and distractor-negati
 
 ## Staged training quickstart
 
+### Optional foundation-first number training (V2 engineering only)
+
+The original five-stage strategy experiment remains available and its saved runs
+are immutable. For a new experiment, use `--with-number-foundations` to insert
+three separately gated prerequisites after copying: count visible bars while
+ignoring distractors, choose the larger of two numbers (both answer positions),
+and name the next whole number when counting forward. Only after these pass
+does the student attempt numeric differences, ratios, strategy selection, and
+application. Each successful stage reuses the accepted student weights and
+rehearses earlier TRAIN examples; failures preserve the prior safe checkpoint.
+The test-only examinations are public engineering fixtures, not Academy exams.
+
+First generate and validate the lessons without training:
+
+```powershell
+python scripts/start_staged_strategy_student.py --with-number-foundations --prepare-only --out runs/number-foundations-preview-001 --train-cases 30
+pytest -q tests/unit/test_staged_strategy_student.py
+```
+
+Then start one new neural run under a fresh directory:
+
+```powershell
+python scripts/start_staged_strategy_student.py --with-number-foundations --out runs/number-foundations-001 --steps-per-stage 300 --train-cases 30 --device cpu
+```
+
+If interrupted, resume with `--resume --out runs/number-foundations-001`
+without the flag; the frozen launch file retains the selected program. Results
+are in `stage-summary.json`. This sequence is a new hypothesis to test, not
+evidence that Mentra understands numbers.
+
 ### Prerequisite-gated strategy training (engineering-only)
 
 The original 300-update fresh experiment predicted `ratios` for *all* method

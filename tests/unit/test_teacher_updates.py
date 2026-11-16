@@ -44,7 +44,7 @@ def test_native_teacher_micro_updates_preserve_one_v2_student_optimizer_and_acce
 
     candidate = load(trainer.checkpoint_path)
     assert candidate["step"] == 2
-    assert candidate["global_step"] == root["global_step"] + 2
+    assert candidate["global_step"] == load(root["checkpoint"])["global_step"] + 2
     assert candidate["weights_sha256"] == second.child_weights_sha256
     assert candidate["parent"]["sha256"] == parent["checkpoint_sha256"]
     assert candidate["initial_weights_sha256"] == parent["weights_sha256"]

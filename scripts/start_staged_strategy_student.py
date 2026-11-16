@@ -130,8 +130,10 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
             # accepted Stage 1 fixtures; unique positions separate splits.
             count = 1 + source_index % limit
             layout = source_index // limit
-            width = 10 + 4 * (limit - 4) + layout // 10
-            first = layout % width
+            # All partitions see the same three board widths; the
+            # (width, position) pair is unique for each layout index.
+            width = 10 + 4 * (limit - 4) + layout % 3
+            first = layout // 3
             cells = ["."] * width
             for bar in range(count):
                 cells[(first + bar) % width] = "|"

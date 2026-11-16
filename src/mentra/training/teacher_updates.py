@@ -39,6 +39,7 @@ class NativeTeacherMicroTrainer:
         output: str | Path,
         options: LanguageOptions,
         ledger: str | Path,
+        verified_target_catalog: tuple[VerifiedTeachingTarget, ...],
     ) -> None:
         self.records = validate_documents(records)
         self.tokenizer = tokenizer
@@ -73,7 +74,15 @@ class NativeTeacherMicroTrainer:
         if (not current_ids or not current_ids.issubset(eligible) or
             current_ids.intersection(old_ids) or not old_ids or not retention_ids):
             raise ValueError("new lesson needs distinct authorized TRAIN sources and prior retention coverage")
+        if options.training_ids and len(options.training_ids) != len(set(options.training_ids)):
+            raise ValueError("current lesson TRAIN source IDs must be unique")
         self.options = replace(options, training_ids=tuple(sorted(current_ids)))
+        if any(not isinstance(item, VerifiedTeachingTarget) for item in verified_target_catalog):
+            raise ValueError("verified target catalog must contain typed verifier records")
+        catalog_ids = [item.target_id for item in verified_target_catalog]
+        if len(set(catalog_ids)) != len(catalog_ids):
+            raise ValueError("verified target catalog contains duplicate IDs")
+        self.verified_target_catalog = {item.target_id: item for item in verified_target_catalog}
         self.training_by_id = {
             row["id"]: row for row in self.records
             if row["id"] in current_ids and row["split"] == "train"
@@ -135,6 +144,8 @@ class NativeTeacherMicroTrainer:
 
         source_ids: list[str] = []
         for target in targets:
+            if self.verified_target_catalog.get(target.target_id) != target:
+                raise ValueError("teacher target is not present in the independent verifier catalog")
             source_id = target.source_ref
             source = self.training_by_id.get(source_id)
             if source is None:

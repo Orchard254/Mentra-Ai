@@ -177,7 +177,9 @@ def train_exercises(student, lesson: Lesson, output: str | Path, *, replay: tupl
             while old_count < required:
                 consume(int(torch.randint(len(replay), (), generator=session.rng)), True, required - old_count)
         before = [p.detach().clone() for p in student.model.parameters()]
-        metric = session.update(_batch(rows, cfg["batch_size"]))
+        batches = _batch(rows, cfg["batch_size"])
+        metric = (session.update(batches, first_label_weight=cfg["decision_token_weight"])
+                  if "decision_token_weight" in cfg else session.update(batches))
         delta = math.sqrt(sum(float((p.detach() - b).double().square().sum())
                               for p, b in zip(student.model.parameters(), before)))
         if not math.isfinite(delta) or delta == 0:

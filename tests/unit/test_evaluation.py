@@ -431,7 +431,8 @@ def test_adaptive_probe_catalog_is_hash_pinned_sealed_and_unseen(tmp_path):
     rows = [{
         "id": "transfer-1", "prompt": "Novel sequence: A B C. Next?",
         "answer": "D", "choices": ["D", "X"], "split": "examination",
-        "probe_type": "transfer", "concept_id": "sequence", "category": "successor",\n        "family": "heldout-sequence-family", "template_family": "heldout-successor-template",
+        "probe_type": "transfer", "concept_id": "sequence", "category": "successor",
+        "family": "heldout-sequence-family", "template_family": "heldout-successor-template",
     }]
     path = tmp_path / "probes.jsonl"
     raw = "".join(json.dumps(row, sort_keys=True) + "\n" for row in rows).encode()

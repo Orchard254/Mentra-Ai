@@ -15,6 +15,15 @@ class AcademyCorpus:
         validate_documents(records)
         if any(d['split'] not in {'train', 'development'} for d in records):
             raise ValueError('Academy teaching must not contain sealed examination records')
+        for doc in records:
+            concept_id = doc.get('concept_id', doc['id'])
+            prerequisites = doc.get('prerequisites', ())
+            if not isinstance(concept_id, str) or not concept_id.strip():
+                raise ValueError('Academy concept IDs must be non-empty strings')
+            if (not isinstance(prerequisites, (list, tuple)) or
+                any(not isinstance(item, str) or not item.strip() for item in prerequisites) or
+                len(set(prerequisites)) != len(prerequisites) or concept_id in prerequisites):
+                raise ValueError('Academy prerequisite metadata must contain unique non-self concept IDs')
         self.records = records
         self.sha256 = source_digest(records)
         self.by_id = {d['id']: d for d in records}
@@ -48,9 +57,39 @@ class AcademyCorpus:
                     result.append({'id': f"{doc['id']}:practice:{sum(r['source_id'] == doc['id'] for r in result) + 1}",
                                    'prompt': 'Question: ' + pending + '\nWorked answer:',
                                    'answer': answer.group(1), 'source_id': doc['id'],
-                                   'source_sha256': doc['sha256'], 'split': 'train'})
+                                   'source_sha256': doc['sha256'],
+                                   'concept_id': doc.get('concept_id', doc['id']), 'split': 'train'})
                     pending = None
         return result
+
+    def materials(self, identity: str) -> dict:
+        """Expose authored explanation/examples from a canonical TRAIN document only."""
+        doc = self.by_id.get(identity)
+        if doc is None or doc['split'] != 'train':
+            raise ValueError('teaching materials must come from canonical TRAIN documents')
+        sections = {'explanation': [], 'examples': [], 'teacher_note': []}
+        headings = {
+            'explanation:': 'explanation',
+            'examples:': 'examples',
+            'teacher note:': 'teacher_note',
+            'guided practice and worked answers:': None,
+        }
+        active = None
+        for line in doc['text'].splitlines():
+            heading = headings.get(line.strip().casefold(), 'not_a_heading')
+            if heading != 'not_a_heading':
+                active = heading
+                continue
+            if active and line.strip():
+                sections[active].append(line.strip())
+        return {
+            'source_id': identity,
+            'source_sha256': doc['sha256'],
+            'title': doc.get('title', identity),
+            'explanation': ' '.join(sections['explanation']),
+            'examples': tuple(sections['examples']),
+            'teacher_note': ' '.join(sections['teacher_note']),
+        }
 
     def correction_sources(self, report: dict, eligible_practice: tuple[str, ...],
                            identities: tuple[str, ...], stage: str) -> tuple[str, ...]:

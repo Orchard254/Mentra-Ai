@@ -49,3 +49,68 @@ def test_schedule_and_options():
     assert learning_rate(2, options) == 3e-4
     assert learning_rate(100, options) == pytest.approx(3e-5)
     with pytest.raises(ValueError): LanguageOptions(learning_rate=.01)
+
+
+def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer_state(language_fixture, tmp_path):
+    docs, tokenizer = language_fixture
+    from mentra.artifacts.language import load
+    train_docs = [row for row in docs if row['split'] == 'train' and row['stage'] == 'letters']
+    assert len(train_docs) >= 2
+    first_id, second_id = (row['id'] for row in train_docs[:2])
+    origin_run = train(docs, tokenizer, tmp_path / 'parent', LanguageOptions(
+        profile='smoke', sequence_length=16, total_steps=1, eval_every=1
+    ))
+    origin = load(origin_run['checkpoint'])
+    origin['replay_ids'] = ()
+    origin['retention_ids'] = ()
+    origin['parent'] = {'sha256': 'a' * 64, 'weights_sha256': origin['weights_sha256'],
+                        'lesson_id': origin['lesson_id'], 'path': origin_run['checkpoint']}
+    options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=2, eval_every=2,
+                              training_ids=(first_id, second_id), lesson_id='V2/Teacher/micro-smoke')
+    first_update = {
+        'sequence': 1, 'action': 'request_weight_update', 'concept_id': first_id,
+        'target_ids': ['target-1'], 'source_ids': [first_id],
+        'source_sha256': {first_id: next(row['sha256'] for row in train_docs if row['id'] == first_id)},
+        'optimizer_step_start': 1, 'optimizer_step_end': 1,
+    }
+    first = train(docs, tokenizer, tmp_path / 'micro', options, stop_after=1,
+                  _continuation=origin, _micro_training_ids=(first_id,), _teacher_update=first_update)
+    second_update = {
+        'sequence': 2, 'action': 'request_weight_update', 'concept_id': second_id,
+        'target_ids': ['target-2'], 'source_ids': [second_id],
+        'source_sha256': {second_id: next(row['sha256'] for row in train_docs if row['id'] == second_id)},
+        'optimizer_step_start': 2, 'optimizer_step_end': 2,
+    }
+    second = train(docs, tokenizer, tmp_path / 'micro', options, resume_from=first['checkpoint'],
+                   stop_after=2, _micro_training_ids=(second_id,), _teacher_update=second_update)
+    state = load(second['checkpoint'])
+    assert state['step'] == 2
+    assert [item['source_ids'] for item in state['instructional_updates']] == [[first_id], [second_id]]
+    assert state['instructional_updates'][1]['sequence'] == 2
+    assert second['weights_sha256'] != origin['weights_sha256']
+    with pytest.raises(ValueError, match='next recorded teacher update'):
+        train(docs, tokenizer, tmp_path / 'bad-resume', options, resume_from=first['checkpoint'], stop_after=2)
+
+
+def test_teacher_micro_update_rejects_sources_outside_lesson_scope(language_fixture, tmp_path):
+    docs, tokenizer = language_fixture
+    from mentra.artifacts.language import load
+    train_docs = [row for row in docs if row['split'] == 'train' and row['stage'] == 'letters']
+    first_id, outside_id = train_docs[0]['id'], train_docs[1]['id']
+    options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=1, eval_every=1,
+                              training_ids=(first_id,), lesson_id='V2/Teacher/unsafe-smoke')
+    origin_run = train(docs, tokenizer, tmp_path / 'parent', LanguageOptions(
+        profile='smoke', sequence_length=16, total_steps=1, eval_every=1
+    ))
+    origin = load(origin_run['checkpoint'])
+    origin['replay_ids'] = ()
+    origin['retention_ids'] = ()
+    bad = {
+        'sequence': 1, 'action': 'request_weight_update', 'concept_id': first_id,
+        'target_ids': ['target'], 'source_ids': [outside_id],
+        'source_sha256': {outside_id: next(row['sha256'] for row in train_docs if row['id'] == outside_id)},
+        'optimizer_step_start': 1, 'optimizer_step_end': 1,
+    }
+    with pytest.raises(ValueError, match='inside the fixed current TRAIN lesson'):
+        train(docs, tokenizer, tmp_path / 'unsafe', options, _continuation=origin,
+              _micro_training_ids=(outside_id,), _teacher_update=bad)

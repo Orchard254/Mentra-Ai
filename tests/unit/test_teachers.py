@@ -133,7 +133,7 @@ def test_unverified_student_response_cannot_be_used_as_a_training_target():
     graph = curriculum()
     response = StudentResponse("words", False, AssistanceLevel.NONE, 1, ErrorKind.UNKNOWN)
     decision = TeacherDecisionEngine().decide(TeacherContext(graph, profile_for_words(), response))
-    assert decision.action is TeachingAction.GIVE_HINT
+    assert decision.action is TeachingAction.INTRODUCE_CONCEPT
     assert decision.update_target_ids == ()
 
 
@@ -235,7 +235,7 @@ def test_teacher_targets_the_concept_of_a_prerequisite_response():
     decision = TeacherDecisionEngine().decide(
         TeacherContext(curriculum(), profile_for_words(ConceptStatus.UNKNOWN), response)
     )
-    assert decision.action is TeachingAction.GIVE_HINT
+    assert decision.action is TeachingAction.INTRODUCE_CONCEPT
     assert decision.target_concept_id == "syllables"
 
 
@@ -288,3 +288,33 @@ def test_learner_profile_cannot_claim_attempted_or_guided_without_evidence():
         ConceptEvidence("concept", status=ConceptStatus.ATTEMPTED)
     with pytest.raises(ValueError, match="guided-attempt evidence"):
         ConceptEvidence("concept", status=ConceptStatus.GUIDED, attempts=1)
+
+
+def test_first_wrong_attempt_introduces_unknown_concept_before_hint():
+    response = StudentResponse("words", False, AssistanceLevel.NONE, 1, ErrorKind.UNKNOWN)
+    decision = TeacherDecisionEngine().decide(
+        TeacherContext(curriculum(), profile_for_words(ConceptStatus.UNKNOWN), response)
+    )
+    assert decision.action is TeachingAction.INTRODUCE_CONCEPT
+    assert decision.strategy is TeachingStrategy.WORKED_EXAMPLE
+
+
+def test_one_unassisted_success_requests_a_fresh_independent_attempt():
+    response = StudentResponse("words", True, AssistanceLevel.NONE, 1)
+    decision = TeacherDecisionEngine().decide(
+        TeacherContext(curriculum(), profile_for_words(ConceptStatus.ATTEMPTED), response)
+    )
+    assert decision.action is TeachingAction.INDEPENDENT_ATTEMPT
+
+
+def test_teacher_addresses_an_error_before_requesting_a_micro_update():
+    response = StudentResponse("words", False, AssistanceLevel.NONE, 1, ErrorKind.PROCEDURAL)
+    targets = tuple(
+        VerifiedTeachingTarget(f"target-{i}", "words", f"train/words/{i}", VerifierKind.DETERMINISTIC)
+        for i in range(3)
+    )
+    decision = TeacherDecisionEngine().decide(
+        TeacherContext(curriculum(), profile_for_words(ConceptStatus.UNKNOWN), response, targets)
+    )
+    assert decision.action is TeachingAction.INTRODUCE_CONCEPT
+    assert decision.update_target_ids == ()

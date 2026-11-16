@@ -72,8 +72,9 @@ def learning_rate(step: int, options: LanguageOptions) -> float:
 
 def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
           *, resume_from: str | Path | None = None, stop_after: int | None = None,
-          _continuation: dict | None = None) -> dict:
-    """Recovery enforces all protocol/data/tokenizer identity; lessons use a separate API."""
+          _continuation: dict | None = None, _micro_training_ids: tuple[str, ...] | None = None,
+          _teacher_update: dict | None = None) -> dict:
+    """Train a fixed lesson source scope; optional teacher micro-updates select a verified subset."""
     output = Path(output)
     cfg = LanguageConfig.smoke() if options.profile == 'smoke' else LanguageConfig()
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
@@ -86,6 +87,19 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     development = select(records, 'development', options.stages)
     if not training or not development:
         raise ValueError('lesson requires both training and development documents')
+    training_by_id = {row['id']: row for row in training}
+    if _micro_training_ids is None:
+        if _teacher_update is not None:
+            raise ValueError('teacher update metadata requires a selected micro-training source set')
+        micro_training = training
+    else:
+        if not _micro_training_ids or len(set(_micro_training_ids)) != len(_micro_training_ids):
+            raise ValueError('micro-training sources must be non-empty and unique')
+        if not set(_micro_training_ids).issubset(training_by_id):
+            raise ValueError('micro-training sources must be inside the fixed current TRAIN lesson')
+        if not isinstance(_teacher_update, dict):
+            raise ValueError('micro-training requires a validated teacher weight-update decision')
+        micro_training = [training_by_id[identity] for identity in _micro_training_ids]
     if {d['sha256'] for d in development} & {s[1] for s in tokenizer.sources}:
         raise ValueError('development source leaked into tokenizer fitting')
     # New lessons may contain new text, but only when continuing existing weights.
@@ -95,6 +109,29 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         raise ValueError('initial teaching sources absent from tokenizer fitting receipts')
     saved = load(resume_from) if resume_from else None
     origin = saved or _continuation or {}
+    instructional_updates = [] if _continuation else list(origin.get('instructional_updates', ()))
+    if _teacher_update is None and saved and instructional_updates:
+        raise ValueError('teacher-guided recovery requires the next recorded teacher update')
+    if _teacher_update is not None:
+        required = {'sequence', 'action', 'concept_id', 'target_ids', 'source_ids',
+                    'source_sha256', 'optimizer_step_start', 'optimizer_step_end'}
+        if not required.issubset(_teacher_update):
+            raise ValueError('incomplete teacher micro-update provenance')
+        targets = _teacher_update['target_ids']
+        source_ids = _teacher_update['source_ids']
+        hashes = _teacher_update['source_sha256']
+        if (type(_teacher_update['sequence']) is not int or
+            _teacher_update['sequence'] != len(instructional_updates) + 1 or
+            _teacher_update['action'] != 'request_weight_update' or
+            not isinstance(_teacher_update['concept_id'], str) or not _teacher_update['concept_id'].strip() or
+            not isinstance(targets, (list, tuple)) or not targets or
+            any(not isinstance(value, str) or not value.strip() for value in targets) or
+            len(set(targets)) != len(targets) or
+            not isinstance(source_ids, (list, tuple)) or
+            tuple(source_ids) != tuple(_micro_training_ids or ()) or
+            not isinstance(hashes, dict) or set(hashes) != set(source_ids) or
+            any(hashes[key] != training_by_id[key]['sha256'] for key in source_ids)):
+            raise ValueError('invalid teacher update target/source provenance')
     replay_ids = tuple(origin.get('replay_ids', ()))
     retention_ids = tuple(origin.get('retention_ids', ()))
     replay = [d for d in records if d['id'] in replay_ids]
@@ -145,6 +182,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
     train_data = windows(training, tokenizer, options.sequence_length, split='train')
+    micro_train_data = windows(micro_training, tokenizer, options.sequence_length, split='train')
+    if not len(micro_train_data.inputs):
+        raise ValueError('teacher micro-update has no usable TRAIN windows')
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     dev_data = windows(development, tokenizer, options.sequence_length, split='development')
     if not history:
@@ -153,6 +193,13 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     stop = stop_after or options.total_steps
     if start >= stop:
         raise ValueError('no remaining optimizer steps in requested run')
+    if _teacher_update is not None and (
+        type(_teacher_update['optimizer_step_start']) is not int or
+        type(_teacher_update['optimizer_step_end']) is not int or
+        _teacher_update['optimizer_step_start'] != start + 1 or
+        _teacher_update['optimizer_step_end'] != stop
+    ):
+        raise ValueError('teacher update step range does not match the optimizer segment')
     started = time.perf_counter()
     replay_presented = state.get('replay_presented', 0) if saved else 0
     new_presented = state.get('new_presented', 0) if saved else 0
@@ -163,7 +210,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         budget = options.batch_size * options.sequence_length
         old_budget = (step * budget * 15 // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
-        x, y = sample_tokens(train_data, new_budget, rng)
+        x, y = sample_tokens(micro_train_data, new_budget, rng)
         if old_budget:
             old_x, old_y = sample_tokens(replay_data, old_budget, rng)
             width = max(x.shape[1], old_x.shape[1])
@@ -191,7 +238,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             history.append({'step': step, 'batch_loss': float(loss.detach()), 'grad_norm': float(norm),
                             'learning_rate': optimizer.param_groups[0]['lr'],
                             'train': next_token_metrics(model, train_data),
-                            'development': next_token_metrics(model, dev_data)})
+                            'development': next_token_metrics(model, dev_data),
+                            **({'teacher_update': _teacher_update} if _teacher_update else {})})
+            current_updates = [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
@@ -205,11 +254,13 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'max_new_tokens': 40, 'prompt': 'The'}, 'replay_presented': replay_presented,
                           'new_presented': new_presented, 'replay_ids': replay_ids,
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
-                          bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0}
+                          bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0,
+                          'instructional_updates': current_updates}
             last_checkpoint = save(checkpoint, output)
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
-              'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started}
+              'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started,
+              'instructional_updates': [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]}
     atomic_json(report, output / 'run.json')
     return report

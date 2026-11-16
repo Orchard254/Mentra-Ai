@@ -35,17 +35,6 @@ class RuleBasedTeacher:
                 "its required evidence is not present.",
             )
 
-        if len(context.pending_verified_targets) >= context.min_targets_per_update:
-            target_ids = tuple(item.target_id for item in context.pending_verified_targets)
-            update_concept_id = context.pending_verified_targets[0].concept_id
-            return self._make(
-                context, TeachingAction.REQUEST_WEIGHT_UPDATE, update_concept_id, TeachingStrategy.NONE,
-                "Request a micro-update using only these independently verified target records.",
-                "The verified teaching sequence reached the configured threshold of "
-                f"{context.min_targets_per_update} targets.",
-                update_target_ids=target_ids,
-            )
-
         response = context.latest_response
         if response and not response.correct:
             if response.missing_prerequisite_id:
@@ -59,6 +48,13 @@ class RuleBasedTeacher:
                         "Teach the identified missing prerequisite, then reassess it independently.",
                         "The evaluated error identifies a prerequisite gap that the learner has not yet cleared.",
                     )
+            if learner.status(response.concept_id) is ConceptStatus.UNKNOWN:
+                return self._make(
+                    context, TeachingAction.INTRODUCE_CONCEPT, response.concept_id,
+                    TeachingStrategy.WORKED_EXAMPLE,
+                    "Introduce the concept with its explanation and one different worked example.",
+                    "The first independent attempt exposed an unfamiliar concept; begin with a verified worked example.",
+                )
             if response.attempt_number == 1:
                 return self._make(
                     context, TeachingAction.GIVE_HINT, response.concept_id, TeachingStrategy.HINT,
@@ -78,6 +74,25 @@ class RuleBasedTeacher:
                 context, TeachingAction.INDEPENDENT_ATTEMPT, response.concept_id, TeachingStrategy.INDEPENDENT_PRACTICE,
                 "Fade the assistance and ask for a fresh attempt without hints or a displayed answer.",
                 "The latest correct response required assistance, so independent capability is not yet established.",
+            )
+        if response and response.correct and response.assistance is AssistanceLevel.NONE:
+            if learner.status(response.concept_id) < ConceptStatus.INDEPENDENT:
+                return self._make(
+                    context, TeachingAction.INDEPENDENT_ATTEMPT, response.concept_id,
+                    TeachingStrategy.INDEPENDENT_PRACTICE,
+                    "Ask for another fresh unassisted example before treating the concept as independent.",
+                    "One correct unassisted response is evidence, but not enough repeated evidence for independence.",
+                )
+
+        if len(context.pending_verified_targets) >= context.min_targets_per_update:
+            target_ids = tuple(item.target_id for item in context.pending_verified_targets)
+            update_concept_id = context.pending_verified_targets[0].concept_id
+            return self._make(
+                context, TeachingAction.REQUEST_WEIGHT_UPDATE, update_concept_id, TeachingStrategy.NONE,
+                "Request a micro-update using only these curriculum-verified target records.",
+                "The verified teaching sequence reached the configured threshold of "
+                f"{context.min_targets_per_update} targets after the latest response was addressed.",
+                update_target_ids=target_ids,
             )
 
         status = learner.status(active_id)
@@ -197,6 +212,7 @@ class TeacherDecisionEngine:
         elif decision.action is not TeachingAction.REQUEST_WEIGHT_UPDATE and decision.target_concept_id != active_id:
             response = context.latest_response
             response_guidance = {
+                TeachingAction.INTRODUCE_CONCEPT,
                 TeachingAction.GIVE_HINT,
                 TeachingAction.CHANGE_EXPLANATION,
                 TeachingAction.INDEPENDENT_ATTEMPT,

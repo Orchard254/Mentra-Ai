@@ -19,7 +19,7 @@ from mentra.artifacts.checkpoints import file_sha256
 from mentra.artifacts.language import atomic_json, load, tokenizer_from_state
 from mentra.curriculum.coaching import guidance
 from mentra.curriculum.progression import accepted_lessons, read_ledger, write_ledger
-from mentra.data.lessons import Lesson, PARTITIONS, check_leakage
+from mentra.data.lessons import Lesson, PARTITIONS, check_leakage, problem_signature
 from mentra.inference.student import problem_prompt
 from mentra.modeling.language import LanguageConfig
 from mentra.orchestration.runner import run_lesson
@@ -111,8 +111,15 @@ def verified_source(root: Path = DATASET) -> tuple[dict, dict, dict]:
 
 
 def balanced_select(rows: list[dict], count: int, seed: int, stage: str, *,
-                    excluded_ids: frozenset[str] = frozenset()) -> list[dict]:
-    """Deterministic quotas across levels and SAME/DIFFERENT; exclude used DEV."""
+                    excluded_ids: frozenset[str] = frozenset(),
+                    excluded_signatures: frozenset[str] = frozenset()) -> list[dict]:
+    """Select balanced, normalized-unique questions without using reserved prompts.
+
+    The source corpus is literal-prompt unique, but the native Lesson guard
+    normalizes case/terminal punctuation. Skip candidates whose normalized
+    question matches any selected item or a reserved TRAIN, DEV, earlier
+    examination, or length-test question. Never weaken the native guard.
+    """
     rows = [row for row in rows if row["id"] not in excluded_ids]
     if not 1 <= count <= len(rows):
         raise ValueError("requested sample exceeds the original source partition")
@@ -124,18 +131,30 @@ def balanced_select(rows: list[dict], count: int, seed: int, stage: str, *,
         buckets[key].sort(key=lambda item: hashlib.sha256(
             f"{seed}/{stage}/{item['id']}".encode("utf-8")).hexdigest())
     selected = []
+    occupied = set(excluded_signatures)
     answers = ("DIFFERENT", "SAME") if stage == "same_different" else ("",)
-    keys_by_answer = {answer: sorted(k for k in buckets if k[0] == answer) for answer in answers}
+    keys_by_answer = {answer: sorted(k for k in buckets if k[0] == answer)
+                      for answer in answers}
     while len(selected) < count:
         for answer in answers:
             candidates = keys_by_answer[answer]
-            if not any(buckets[k] for k in candidates):
-                raise ValueError(f"source cannot balance requested {stage} sample")
-            # Advance within each answer class so a rare level cannot make the
-            # SAME/DIFFERENT label distribution diverge across held-out splits.
-            key = next((k for k in candidates if buckets[k]), None)
-            selected.append(buckets[key].pop(0))
-            candidates.append(candidates.pop(candidates.index(key)))
+            chosen_key = None
+            for key in candidates:
+                # Deterministically discard normalized duplicates, without
+                # exposing protected DEV/EXAM questions as supervision.
+                while buckets[key] and problem_signature(buckets[key][0]["prompt"]) in occupied:
+                    buckets[key].pop(0)
+                if buckets[key]:
+                    chosen_key = key
+                    break
+            if chosen_key is None:
+                raise ValueError(
+                    f"not enough unique unreserved {stage}/{answer} questions for {count} examples"
+                )
+            item = buckets[chosen_key].pop(0)
+            occupied.add(problem_signature(item["prompt"]))
+            selected.append(item)
+            candidates.append(candidates.pop(candidates.index(chosen_key)))
             if len(selected) == count:
                 break
     return selected
@@ -267,6 +286,9 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
         raise ValueError("train-per-stage must be 2..240; dev-per-stage multiple of ten >=40")
     manifest, hashes, rows = verified_source(dataset)
     excluded = {stage: set() for stage in STAGES}
+    excluded_signatures = {stage: set() for stage in STAGES}
+    dev_index = {stage: {row["id"]: row for row in rows["dev"][stage]}
+                 for stage in STAGES}
     excluded_launches = {}
     for old_run in exclude_dev_from:
         old_run = Path(old_run).resolve()
@@ -292,6 +314,10 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
             attempted = old_run / "runs" / stage / "contract.json"
             if attempted.is_file():
                 excluded[stage].update(ids)
+                excluded_signatures[stage].update(
+                    problem_signature(dev_index[stage][identity]["prompt"])
+                    for identity in ids
+                )
         excluded_launches[str(old_launch_path)] = file_sha256(old_launch_path)
     source_ledger = accepted_counting_parent(source) if source else None
     if not prepare_only and not source_ledger:
@@ -304,15 +330,31 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
         tokenizer = tokenizer_from_state(snapshot)
     else:
         tokenizer = None  # Prepare-only tokenizer must have actual TRAIN receipts.
+    # The corpus's literal-prompt uniqueness does not imply uniqueness
+    # under Lesson.problem_signature (casefold and terminal punctuation).
+    # Protect the entirety of length_test; do not train against its
+    # case/punctuation-equivalent variants either.
+    protected = {problem_signature(row["prompt"])
+                 for stage_rows in rows["test_length"].values() for row in stage_rows}
+    prior = [ex for lesson in accepted_lessons(source_ledger)
+             for ex in lesson.exercises] if source_ledger else []
+    occupied = protected | {problem_signature(ex.problem) for ex in prior}
     out.mkdir(parents=True)
     lessons = []
     selected = {}
     previous = None
     for stage in STAGES:
-        train = balanced_select(rows["train"][stage], train_per_stage, plan.seed, stage)
+        train = balanced_select(
+            rows["train"][stage], train_per_stage, plan.seed, stage,
+            excluded_signatures=frozenset(occupied))
+        train_signatures = {problem_signature(row["prompt"]) for row in train}
         dev = balanced_select(
             rows["dev"][stage], dev_per_stage, plan.seed, stage,
-            excluded_ids=frozenset(excluded[stage]))
+            excluded_ids=frozenset(excluded[stage]),
+            excluded_signatures=frozenset(
+                occupied | train_signatures | excluded_signatures[stage]))
+        occupied.update(train_signatures)
+        occupied.update(problem_signature(row["prompt"]) for row in dev)
         path = build_stage(out / "lessons" / stage, stage, previous,
                            train=train, dev=dev, plan=plan)
         lesson = Lesson.load(path)
@@ -327,7 +369,6 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
         tokenizer = ByteBPE(
             (), tuple((ex.id, ex.fingerprint) for ex in lessons[0][2].split("train"))
         )
-    prior = [e for old in accepted_lessons(source_ledger) for e in old.exercises] if source_ledger else []
     check_leakage(prior + [e for _, _, lesson in lessons for e in lesson.exercises])
     for _, _, lesson in lessons:
         for ex in lesson.split("train"):
@@ -350,6 +391,7 @@ def prepare(out: Path, plan: Plan, *, source: Path | None,
         "selected": selected,
         "excluded_previous_runs": excluded_launches,
         "excluded_dev_counts": {stage: len(excluded[stage]) for stage in STAGES},
+        "normalized_signature_isolation": True,
         "lessons": [{"stage": stage, "manifest": str(path), "hash": lesson.sha256}
                     for stage, path, lesson in lessons],
     }

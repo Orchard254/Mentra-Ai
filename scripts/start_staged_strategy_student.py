@@ -36,10 +36,15 @@ FOUNDATION_STAGES = (
     "copy", "quantity", "order", "successor", "difference", "ratio", "selection", "application"
 )
 RELATIONSHIP_STAGES = FOUNDATION_STAGES[1:]
+PROGRESSIVE_STAGES = (
+    "quantity-small", "quantity-growing", "quantity-plain",
+    *RELATIONSHIP_STAGES,
+)
 PROGRAMS = {
     "original": STAGES,
     "foundation-first": FOUNDATION_STAGES,
     "relationships-first": RELATIONSHIP_STAGES,
+    "progressive-quantities": PROGRESSIVE_STAGES,
 }
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}
 # More held-out cases make the 75% per-family gate measurable beyond 2 questions.
@@ -49,6 +54,30 @@ FOUNDATION_SPLIT_COUNTS = {
 SOURCE = {
     "source": "Mentra original deterministic, arithmetic-verified engineering teaching",
     "license": "CC0-1.0", "verified": True, "authorized": True,
+}
+# All plain-counting stages use the same prompt families in every partition.
+# The stage descriptions mark a learning objective, never the numeric answer.
+PLAIN_QUANTITY_STAGES = {
+    "quantity-small": (3, "Small set: "),
+    "quantity-growing": (6, "Growing set: "),
+    "quantity-plain": (9, "Full set: "),
+}
+PLAIN_QUANTITY_FRAMES = (
+    "How many vertical bars are in {}?",
+    "Count the bars in {}. Give the number.",
+    "Find the total bars in {}.",
+    "Read {}. How many bars?",
+    "How many | marks are inside {}?",
+    "Count each vertical mark in {}.",
+    "Give the bar count for {}.",
+    "How many separate | symbols are in {}?",
+)
+PLAIN_QUANTITY_WRAPPERS = (
+    ("[", "]"), ("(", ")"), ("{", "}"), ("<", ">"), ("«", "»"),
+)
+PLAIN_QUANTITY_OFFSETS = {
+    "train": 0, "diagnostic": 30, "validation": 38,
+    "transfer": 54, "examination": 70,
 }
 DISCOVERY = (
     ("notice", "Read the observations."),
@@ -79,7 +108,22 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     terms, next_value, amount = numeric_pattern(kind, stage, split, index)
     split_id = PARTITIONS.index(split)
     values = ", ".join(str(n) for n in terms)
-    if stage == "copy":
+    if stage in PLAIN_QUANTITY_STAGES:
+        limit, prefix = PLAIN_QUANTITY_STAGES[stage]
+        source_index = PLAIN_QUANTITY_OFFSETS[split] + index
+        stage_index = tuple(PLAIN_QUANTITY_STAGES).index(stage)
+        count = 1 + (source_index * 7 + stage_index) % limit
+        frame = (source_index * 5 + stage_index) % len(PLAIN_QUANTITY_FRAMES)
+        wrapper = (source_index * 3 + stage_index) % len(PLAIN_QUANTITY_WRAPPERS)
+        opening, closing = PLAIN_QUANTITY_WRAPPERS[wrapper]
+        marks = opening + " ".join("|" for _ in range(count)) + closing
+        problem = prefix + PLAIN_QUANTITY_FRAMES[frame].format(marks)
+        answer, evaluator = str(count), "numeric"
+        explanation = "Each vertical bar counts as one item; count every bar exactly once."
+        worked = ("Locate the vertical bar symbols.", "Count each bar once.",
+                  "Say the final quantity, not the first or last guess.")
+        family = "count-plain"
+    elif stage == "copy":
         digit = str((7 * index + 3 * PARTITIONS.index(split)) % 10)
         problem = f"Echo the digit [{digit}]. Example {PARTITIONS.index(split)}-{index}."
         answer, evaluator = digit, "exact"
@@ -162,6 +206,15 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
         raise ValueError("unsupported stage")
     group = f"staged/{stage}/{split}/{kind}/{task}"
     foundation_hints = {
+        "quantity-small": (
+            "Look only at the vertical bars.", "Each | is one item.",
+            "Count one, then two, then three as needed.", "Use the worked counting steps."),
+        "quantity-growing": (
+            "Look only at the vertical bars.", "Count each bar exactly once.",
+            "Continue counting past three as needed.", "Use the worked counting steps."),
+        "quantity-plain": (
+            "Look only at the vertical bars.", "Count each bar exactly once.",
+            "Continue counting up to nine as needed.", "Use the worked counting steps."),
         "quantity": ("Find the vertical bars.", "Count each bar once.",
                      "Ignore the other symbols.", "Use the worked counting steps."),
         "order": ("Read both values.", "Compare the values, not their positions.",
@@ -424,6 +477,8 @@ def main() -> int:
                    help="add quantity, comparison, and successor prerequisites; old runs stay compatible")
     p.add_argument("--relationships-first", action="store_true",
                    help="start with quantity relationships, omitting copying as a prerequisite")
+    p.add_argument("--progressive-quantities", action="store_true",
+                   help="teach plain groups of 1-3, then 1-6, then 1-9 before distractors")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -435,9 +490,9 @@ def main() -> int:
         a.max_seconds != 3600.0 or a.device != "cpu"
     ):
         p.error("resume uses the original frozen run; do not override hyperparameters")
-    if a.with_number_foundations and a.relationships_first:
-        p.error("choose only one of --with-number-foundations and --relationships-first")
-    if a.resume and (a.with_number_foundations or a.relationships_first):
+    if sum((a.with_number_foundations, a.relationships_first, a.progressive_quantities)) > 1:
+        p.error("choose only one stage-selection flag")
+    if a.resume and (a.with_number_foundations or a.relationships_first or a.progressive_quantities):
         p.error("resume follows the frozen launch program; omit stage-selection flags")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
@@ -448,6 +503,7 @@ def main() -> int:
         answer = execute(
             out, plan, prepare_only=a.prepare_only, resume=a.resume,
             program=(
+                "progressive-quantities" if a.progressive_quantities else
                 "relationships-first" if a.relationships_first else
                 "foundation-first" if a.with_number_foundations else "original"
             ),

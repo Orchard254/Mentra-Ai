@@ -68,6 +68,7 @@ def numeric_pattern(kind: str, stage: str, split: str, index: int) -> tuple[list
 def teaching_record(stage: str, split: str, index: int, kind: str, task: str) -> dict:
     """Verified targets for copy, numeric comparisons, strategy choice and transfer."""
     terms, next_value, amount = numeric_pattern(kind, stage, split, index)
+    split_id = PARTITIONS.index(split)
     values = ", ".join(str(n) for n in terms)
     if stage == "copy":
         digit = str((7 * index + 3 * PARTITIONS.index(split)) % 10)

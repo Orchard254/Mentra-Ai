@@ -668,6 +668,8 @@ def main() -> int:
                    help="teach plain groups of 1-3, then 1-6, then 1-9 before distractors")
     p.add_argument("--continue-quantities-from", type=Path,
                    help="extend the accepted quantity-small checkpoint in a new lineage")
+    p.add_argument("--consolidate-quantities-from", type=Path,
+                   help="consolidate counting from the accepted quantity-four checkpoint")
     p.add_argument("--prepare-only", action="store_true")
     p.add_argument("--resume", action="store_true")
     a = p.parse_args()
@@ -680,10 +682,12 @@ def main() -> int:
     ):
         p.error("resume uses the original frozen run; do not override hyperparameters")
     if sum((a.with_number_foundations, a.relationships_first, a.progressive_quantities,
-            a.continue_quantities_from is not None)) > 1:
+            a.continue_quantities_from is not None,
+            a.consolidate_quantities_from is not None)) > 1:
         p.error("choose only one stage-selection flag")
     if a.resume and (a.with_number_foundations or a.relationships_first or
-                     a.progressive_quantities or a.continue_quantities_from is not None):
+                     a.progressive_quantities or a.continue_quantities_from is not None
+                     or a.consolidate_quantities_from is not None):
         p.error("resume follows the frozen launch program; omit stage-selection flags")
     stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
     out = a.out or Path("runs") / f"staged-strategy-{stamp}"
@@ -693,8 +697,9 @@ def main() -> int:
     try:
         answer = execute(
             out, plan, prepare_only=a.prepare_only, resume=a.resume,
-            continue_from=a.continue_quantities_from,
+            continue_from=a.consolidate_quantities_from or a.continue_quantities_from,
             program=(
+                "quantity-consolidation" if a.consolidate_quantities_from is not None else
                 "quantity-extension" if a.continue_quantities_from is not None else
                 "progressive-quantities" if a.progressive_quantities else
                 "relationships-first" if a.relationships_first else

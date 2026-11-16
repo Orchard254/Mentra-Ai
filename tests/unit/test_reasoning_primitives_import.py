@@ -252,3 +252,70 @@ def test_third_attempt_uses_disjoint_normalized_questions_and_preserves_length_t
         lesson = Lesson.load(path)
         assert len(lesson.split("train")) == 120
         assert len(lesson.split("examination")) == 24
+
+
+
+def test_full_third_attempt_preparation_excludes_prior_exams_and_stays_read_only(
+    tmp_path, verified
+):
+    """Regression for failed preview-003 with two separately consumed DEV sets."""
+    _, _, data = verified
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    old_runs = []
+    for index in (1, 2):
+        old_dir = tmp_path / f"previous-{index}"
+        prepare(
+            old_dir, plan, source=None, prepare_only=True,
+            train_per_stage=30 if index == 1 else 120,
+            dev_per_stage=80, exclude_dev_from=tuple(old_runs),
+        )
+        # Only Same/Different was attempted, so other lessons retain
+        # their two scarce level-1 quantity DEV examples.
+        attempted = old_dir / "runs" / "same_different"
+        attempted.mkdir(parents=True)
+        (attempted / "contract.json").write_text("{}", encoding="utf-8")
+        old_runs.append(old_dir)
+
+    out = tmp_path / "fixed-third-preparation"
+    result = prepare(
+        out, plan, source=None, prepare_only=True,
+        train_per_stage=120, dev_per_stage=80, exclude_dev_from=tuple(old_runs),
+    )
+    assert result["normalized_signature_isolation"] is True
+    assert result["excluded_dev_counts"]["same_different"] == 160
+    assert result["excluded_dev_counts"]["quantity"] == 0
+    assert not list(out.rglob("*.pt"))
+    assert not (out / "lineage").exists()
+
+    protected = {
+        problem_signature(record["prompt"])
+        for records in data["test_length"].values() for record in records
+    }
+    old_dev = set()
+    for old in old_runs:
+        lesson = Lesson.load(old / "lessons" / "same_different" / "manifest.json")
+        old_dev.update(
+            problem_signature(e.problem)
+            for part in ("diagnostic", "validation", "transfer", "examination")
+            for e in lesson.split(part)
+        )
+
+    all_selected = []
+    for stage in STAGES:
+        lesson = Lesson.load(out / "lessons" / stage / "manifest.json")
+        all_selected.extend(lesson.exercises)
+        assert len(lesson.split("train")) == 120
+        assert len(lesson.split("examination")) == 24
+        if stage == "same_different":
+            selected = {problem_signature(e.problem) for e in lesson.exercises}
+            assert not selected & old_dev
+            assert Counter(e.answer for e in lesson.split("train")) == {
+                "DIFFERENT": 60, "SAME": 60,
+            }
+        if stage == "quantity":
+            for part in ("transfer", "examination"):
+                assert sum(e.family == "level-1" for e in lesson.split(part)) == 1
+    check_leakage(all_selected)
+    signatures = [problem_signature(e.problem) for e in all_selected]
+    assert len(signatures) == len(set(signatures))
+    assert not protected & set(signatures)

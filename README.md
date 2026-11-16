@@ -324,6 +324,45 @@ Monitor per-family answer accuracy and the complete prior-skill retention
 results, not only falling training loss. Public synthetic graduation remains
 engineering-only evidence, never proof of independent general reasoning.
 
+### Decision-weighted Same/Different learning (third attempt)
+
+After the two rejected runs, the read-only diagnostic demonstrated that
+teacher-forced answer suffix accuracy was 100%, while first-token decisions
+were at chance. An isolated in-memory, first-token-only optimizer probe
+subsequently fitted four A/B examples and four novel C/D comparisons (4/4
+each), without modifying the accepted 1–6 counting checkpoint.
+
+New V2 engineering Same/Different lessons now preregister a
+`decision_token_weight` of **16.0**. The native training session assigns 16
+times the standard loss weight to the first supervised answer token, while
+**all other answer letters and EOS remain supervised at weight 1**. Each
+microbatch is normalized by the sum of weighted labels. The first token of
+prior accepted TRAIN replay is treated consistently, to avoid hiding prior
+skills from the decision gradient. All other V2 lessons use their exact
+original unweighted objective; V1 has not been changed.
+
+This is a controlled engineering intervention, **not** a guarantee of
+success. The third attempt holds train size (120), optimizer steps (300),
+and parent checkpoint fixed relative to the second attempt. It uses a new
+set of DEV questions for Same/Different, excluding the already consumed
+questions from **both** previous rejected runs. No original
+`test_length` data can be used for training or graduation. The
+same 75% per-family transfer/examination and retention gates remain in
+force; a rejection stops all later stages.
+
+```powershell
+git pull --ff-only
+python -m pytest -q tests/unit/test_decision_weighted_training.py tests/unit/test_reasoning_primitives_import.py tests/unit/test_exercise_training.py tests/unit/test_exercise_safety.py tests/unit/test_first_decision_learning_probe.py
+python scripts/import_reasoning_primitives.py --prepare-only --out runs/reasoning-primitives-preview-003 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002
+python scripts/import_reasoning_primitives.py --out runs/reasoning-primitives-003 --continue-from runs/quantity-stratified-002 --train-per-stage 120 --exclude-dev-from runs/reasoning-primitives-001 --exclude-dev-from runs/reasoning-primitives-002 --steps-per-stage 300 --device cpu
+```
+
+Run the first three preflight commands successfully before starting the
+fourth. Do not run if the output directory already exists. Existing
+rejected reports and their checkpoints must be retained unchanged. A
+failed new candidate remains rejected and does not advance the safe
+checkpoint. A future full-pack evaluation must use untouched, independent
+questions rather than repeatedly selecting against failed examinations.
 ### First decision learning check (no checkpoint writes)
 
 The two rejected Same/Different checkpoints show **100% teacher-forced

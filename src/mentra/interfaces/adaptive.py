@@ -15,7 +15,10 @@ from ..artifacts.language import load
 from ..curriculum.planner import accepted
 from ..data.academy import AcademyCorpus
 from ..inference.language import generate
-from ..orchestration.runner import EvaluationResult, InstructionalMaterial
+from ..tokenization.bpe import ByteBPE
+from ..training.language import LanguageOptions
+from ..training.teacher_updates import NativeTeacherMicroTrainer
+from ..orchestration.runner import EvaluationResult, InstructionalMaterial, LessonRunner
 from ..teachers.contracts import (
     AssistanceLevel,
     ConceptEvidence,
@@ -25,6 +28,7 @@ from ..teachers.contracts import (
     StudentResponse,
     TeachingAction,
     TeachingDecision,
+    TeacherDecisionEngine,
     VerifiedTeachingTarget,
     VerifierKind,
 )
@@ -221,3 +225,55 @@ class CurriculumProgressionVerifier:
         if context.learner.status(objective.concept_id) < objective.mastery_status:
             return False
         return context.curriculum.deepest_missing_prerequisite(context.learner) is None
+
+
+
+def build_native_lesson_runner(
+    records: list[dict],
+    tokenizer: ByteBPE,
+    output: str | Path,
+    options: LanguageOptions,
+    ledger: str | Path,
+    identities_by_concept: dict[str, tuple[str, ...]],
+    stage_by_concept: dict[str, str],
+    *,
+    max_new_tokens: int = 48,
+    seed: int = 42,
+) -> LessonRunner:
+    """Compose the real V2 student, authored evaluator, teacher and safe trainer.
+
+    The caller supplies the curriculum context to LessonRunner.run. This factory
+    does not start training, accept a candidate, or certify transfer/retention.
+    """
+    selected_ids = [
+        identity
+        for identities in identities_by_concept.values()
+        for identity in identities
+    ]
+    if not selected_ids or len(set(selected_ids)) != len(selected_ids):
+        raise ValueError("native lesson requires unique explicit TRAIN source IDs")
+    if set(stage_by_concept) != set(identities_by_concept):
+        raise ValueError("each curriculum concept must have an explicit stage")
+    if any(stage not in options.stages for stage in stage_by_concept.values()):
+        raise ValueError("lesson source stage is outside the preregistered V2 training stages")
+    lesson_options = LanguageOptions(
+        **{
+            **options.__dict__,
+            "training_ids": tuple(sorted(selected_ids)),
+        }
+    )
+    corpus = AcademyCorpus(records)
+    catalog = build_verified_target_catalog(corpus, identities_by_concept, stage_by_concept)
+    trainer = NativeTeacherMicroTrainer(
+        records, tokenizer, output, lesson_options, ledger, catalog,
+    )
+    resolver = NativeCheckpointResolver(ledger, trainer)
+    student = NativeV2Student(resolver, max_new_tokens=max_new_tokens, seed=seed)
+    provider = AuthoredPracticeProvider(corpus, identities_by_concept, stage_by_concept)
+    evaluator = CurriculumAnswerKeyEvaluator(
+        corpus, identities_by_concept, stage_by_concept, catalog,
+    )
+    return LessonRunner(
+        TeacherDecisionEngine(), provider, student, evaluator,
+        CurriculumProgressionVerifier(), trainer,
+    )

@@ -268,6 +268,11 @@ positions 0–1, TRANSFER began at 5–7, and EXAMINATION at 8–9. The test
 therefore mixed counting with extrapolation to unseen bar positions. Neither
 a low loss nor a low transfer score alone diagnoses a rehearsal effect.
 
+The first attempted stratification preparation stopped at a test before
+creating a new run: the six-count lesson was still allowed to reuse previously
+inspected 1–5 prompts. Commit `bf23c27` now excludes those prompts from
+**both** stratified stages. Do not weaken the overlap check.
+
 The opt-in `--stratify-quantities-from` program uses the accepted 1–4
 checkpoint from `runs/quantity-extension-002`, not either rejected
 quantity-five candidate, with **new** `quantity-five-stratified` and
@@ -289,15 +294,15 @@ From `experiment/attempt-first-learning`, use fresh output paths:
 
 ```powershell
 python -m pytest -q tests/unit/test_staged_strategy_student.py
-python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --prepare-only --out runs/quantity-stratified-preview-001 --train-cases 30
-python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --out runs/quantity-stratified-001 --steps-per-stage 300 --train-cases 30 --device cpu
+python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --prepare-only --out runs/quantity-stratified-preview-002 --train-cases 30
+python scripts/start_staged_strategy_student.py --stratify-quantities-from runs/quantity-extension-002 --out runs/quantity-stratified-002 --steps-per-stage 300 --train-cases 30 --device cpu
 ```
 
 Only run the subsequent command if the prior one passes. The existing
 `quantity-consolidation-001` and `quantity-extension-002` artifacts remain
 unchanged; never reattempt their consumed exams or replace their accepted
 checkpoint. Resume an interrupted new run using
-`--resume --out runs/quantity-stratified-001` with default options.
+`--resume --out runs/quantity-stratified-002` with default options.
 
 ### Consolidate quantity five without losing accepted counting (V2 engineering only)
 

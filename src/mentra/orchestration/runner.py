@@ -220,6 +220,15 @@ class LessonRunner:
                     raise ValueError("micro-update parent checkpoint breaks the active student lineage")
                 if update.parent_weights_sha256 != current_weights:
                     raise ValueError("micro-update parent weights break the active student lineage")
+                hashes = (
+                    update.parent_checkpoint_sha256, update.child_checkpoint_sha256,
+                    update.parent_weights_sha256, update.child_weights_sha256,
+                )
+                if any(not isinstance(value, str) or not _SHA256.fullmatch(value) for value in hashes):
+                    raise ValueError("training port returned invalid checkpoint or weight fingerprints")
+                if (update.child_checkpoint_sha256 == current_checkpoint or
+                    update.child_weights_sha256 == current_weights):
+                    raise ValueError("micro-update must produce a distinct checkpoint and changed weights")
                 if set(update.applied_target_ids) != set(decision.update_target_ids):
                     raise ValueError("training port applied a different target set than requested")
                 remaining = tuple(

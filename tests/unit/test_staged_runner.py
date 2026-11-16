@@ -164,6 +164,7 @@ def test_partial_epoch_budget_and_optimizer_reset(tmp_path):
 @pytest.mark.parametrize('limit', [2., 4.])
 def test_runtime_limit_survives_checkpoints_and_stage_boundaries(tmp_path, monkeypatch, limit):
     from types import SimpleNamespace
+
     import mentra.training.staged as engine
 
     torch.set_num_threads(1)

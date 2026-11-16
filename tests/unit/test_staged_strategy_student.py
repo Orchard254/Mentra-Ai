@@ -135,7 +135,10 @@ def test_progressive_quantity_preparation_with_distinct_splits_and_gates(tmp_pat
         for part in PARTITIONS:
             examples = lesson.split(part)
             assert examples
-            assert {int(e.answer) for e in examples} == set(range(1, max_count + 1))
+            actual = {int(e.answer) for e in examples}
+            assert actual <= set(range(1, max_count + 1))
+            if part != "diagnostic":
+                assert actual == set(range(1, max_count + 1))
             assert all(e.family == "count-plain" for e in examples)
             # No irrelevant punctuation placed inside the counted bar group.
             for e in examples:

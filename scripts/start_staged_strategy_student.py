@@ -147,17 +147,32 @@ def teaching_record(stage: str, split: str, index: int, kind: str, task: str) ->
     else:
         raise ValueError("unsupported stage")
     group = f"staged/{stage}/{split}/{kind}/{task}"
-    result = {
-        "id": f"{group}/{index}", "skill": f"strategy-{stage}",
-        "problem": problem, "answer": answer, "evaluator": evaluator,
-        "explanation": explanation,
-        "hints": [
+    foundation_hints = {
+        "quantity": ("Find the vertical bars.", "Count each bar once.",
+                     "Ignore the other symbols.", "Use the worked counting steps."),
+        "order": ("Read both values.", "Compare the values, not their positions.",
+                  "Find the larger quantity.", "Use the worked comparison steps."),
+        "successor": ("Read the starting number.", "Count forward one step.",
+                      "Find the number after it.", "Use the worked next-number steps."),
+    }
+    hints = (
+        [{"level": level, "text": hint} for level, hint in
+         enumerate(foundation_hints[stage], start=1)]
+        if stage in foundation_hints else
+        [
             {"level": 1, "text": "Read carefully."},
             {"level": 2, "text": "Compare values."},
             {"level": 3, "text": "Check a rule."},
             {"level": 4, "text": "Follow the worked method."},
-        ],
-        "worked_steps": list(worked), "illustration": values, "difficulty": 1.0,
+        ]
+    )
+    result = {
+        "id": f"{group}/{index}", "skill": f"strategy-{stage}",
+        "problem": problem, "answer": answer, "evaluator": evaluator,
+        "explanation": explanation,
+        "hints": hints,
+        "worked_steps": list(worked),
+        "illustration": values if stage in STAGES else problem, "difficulty": 1.0,
         "family": family, "template": group, "generation_group": group,
         "source_group": group, "language": "en", "subject": "mathematics",
         "concepts": ["attention", "comparison", "verification"],

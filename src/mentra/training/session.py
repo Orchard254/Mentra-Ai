@@ -121,7 +121,8 @@ class Session:
             row_weight_values = [float(first_label_weight)] * sum(y.shape[0] for _, y in batches)
         else:
             effective_total += sum(
-                float(((weights.float() - 1) * (y != 0).any(dim=1).float()).sum().item())
+                float(((weights.detach().to(device=y.device, dtype=torch.float32) - 1) *
+                       (y != 0).any(dim=1).float()).sum().item())
                 for (_, y), weights in zip(batches, first_label_weights)
             )
             row_weight_values = [float(value) for weights in first_label_weights for value in weights.tolist()]

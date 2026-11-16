@@ -120,3 +120,59 @@ def test_checksum_tampering_fails_closed_before_any_conversion(tmp_path):
         (DATASET / "metadata" / "sha256_manifest.json").read_bytes())
     with pytest.raises(ValueError, match="checksum mismatch"):
         verified_source(broken)
+
+
+def test_retry_excludes_only_consumed_stage_evaluations(tmp_path):
+    """A rejected first skill burns its DEV prompts, not unattempted lessons."""
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    first = tmp_path / "rejected_attempt"
+    previous = prepare(first, plan, source=None, prepare_only=True,
+                       train_per_stage=30, dev_per_stage=80)
+    attempted = first / "runs" / "same_different"
+    attempted.mkdir(parents=True)
+    (attempted / "contract.json").write_text("{}", encoding="utf-8")
+
+    second = prepare(tmp_path / "fresh_retry", plan, source=None, prepare_only=True,
+                     train_per_stage=120, dev_per_stage=80,
+                     exclude_dev_from=(first,))
+    assert second["excluded_dev_counts"]["same_different"] == 80
+    assert second["excluded_dev_counts"]["quantity"] == 0
+    assert {s: len(second["selected"][s]["train"]) for s in STAGES} == {
+        stage: 120 for stage in STAGES
+    }
+    for stage in STAGES:
+        old_dev = set(previous["selected"][stage]["dev"])
+        new_dev = set(second["selected"][stage]["dev"])
+        if stage == "same_different":
+            assert not (old_dev & new_dev)
+        else:
+            # The old run never attempted this stage, so its public DEV
+            # items are neither burned nor accidentally exhausted.
+            assert old_dev == new_dev
+    assert (tmp_path / "fresh_retry" / "launch.json").is_file()
+
+
+def test_earlier_attempt_source_is_integrity_checked(tmp_path):
+    """Refuse a fabricated or unrelated earlier launch before creating data."""
+    plan = Plan(steps=2, train_cases=30, width=32, layers=1)
+    old = tmp_path / "corrupt"
+    old.mkdir()
+    (old / "launch.json").write_text(
+        json.dumps({"schema": "wrong", "selected": {}}), encoding="utf-8")
+    out = tmp_path / "new"
+    with pytest.raises(ValueError, match="not the same verified dataset"):
+        prepare(out, plan, source=None, prepare_only=True,
+                train_per_stage=120, dev_per_stage=80, exclude_dev_from=(old,))
+    assert not out.exists()
+
+
+def test_balanced_same_different_retry_after_excluding_80_examples(verified):
+    _, _, rows = verified
+    before = balanced_select(rows["dev"]["same_different"], 80, 42, "same_different")
+    after = balanced_select(
+        rows["dev"]["same_different"], 80, 42, "same_different",
+        excluded_ids=frozenset(row["id"] for row in before))
+    assert not ({row["id"] for row in before} & {row["id"] for row in after})
+    assert Counter(row["answer"] for row in after) == {
+        "SAME": 40, "DIFFERENT": 40,
+    }

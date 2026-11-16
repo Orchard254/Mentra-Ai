@@ -1,14 +1,40 @@
 """Shared V2 experiment session: real updates, accumulation, AMP and portable native state."""
 from __future__ import annotations
 
+import math
 import random
 from dataclasses import asdict
 
 import torch
+import torch.nn.functional as F
 
 from ..artifacts.language import SCHEMA, restore_model, weights_digest
 from ..infrastructure.runtime import Runtime
 from ..modeling.language import LanguageModel
+
+
+def first_label_weighted_loss(logits: torch.Tensor, targets: torch.Tensor, weight: float
+                              ) -> tuple[torch.Tensor, float]:
+    """Full-answer CE, with the first non-PAD answer token emphasized per row.
+
+    Crucially, suffix/EOS targets remain supervised. Normalization uses the
+    *weighted* label count; it cannot be diluted by longer spelled labels.
+    PAD and prompt tokens always have zero contribution. This helper never
+    sees evaluation records (the lesson trainer supplies TRAIN/replay only).
+    """
+    if not isinstance(weight, (int, float)) or isinstance(weight, bool) or not math.isfinite(weight) or not 1 < weight <= 32:
+        raise ValueError("first-label weight must be finite in (1, 32]")
+    if logits.shape[:-1] != targets.shape or targets.dtype != torch.long:
+        raise ValueError("logits/targets shape mismatch")
+    active = targets != 0
+    if not bool(active.any()):
+        raise ValueError("weighted loss requires supervised labels")
+    first = active & (active.long().cumsum(dim=-1) == 1)
+    token_weights = active.float() + (weight - 1) * first.float()
+    nll = F.cross_entropy(logits.float().reshape(-1, logits.shape[-1]),
+                          targets.reshape(-1), ignore_index=0, reduction="none").reshape_as(targets)
+    effective = float(token_weights.sum().item())
+    return (nll * token_weights).sum() / effective, effective
 
 
 class Session:
@@ -57,10 +83,22 @@ class Session:
         self.optimizer = self.new_optimizer(rate)
         self.optimizer_steps = 0
 
-    def update(self, batches):
-        """One optimizer update; weight microbatch losses by actual non-PAD labels."""
+    def update(self, batches, *, first_label_weight: float = 1.0):
+        """One update; optionally emphasize first answer tokens, keeping full answers.
+
+        The default path remains *exactly* the original native update. Weighted
+        training uses an effective weighted label count across microbatches.
+        First-token emphasis also applies to TRAIN-only replay rows, so prior
+        skills keep comparable decision-level gradient emphasis.
+        """
+        if not isinstance(first_label_weight, (int, float)) or isinstance(first_label_weight, bool) or not math.isfinite(first_label_weight) or not 1 <= first_label_weight <= 32:
+            raise ValueError("first-label weight must be finite in [1, 32]")
         total = sum(int((y != 0).sum()) for _, y in batches)
         if total < 1: raise ValueError('update requires labels')
+        weighted = first_label_weight != 1
+        effective_total = (sum(int((y != 0).sum()) +
+                               (first_label_weight - 1) * int((y != 0).any(dim=1).sum())
+                               for _, y in batches) if weighted else total)
         model, optimizer, scaler = self.model, self.optimizer, self.runtime.scaler
         model.train()
         for attempt in range(10):
@@ -69,10 +107,16 @@ class Session:
                 count = int((y != 0).sum())
                 if not count: continue
                 x, y = x.to(self.runtime.device), y.to(self.runtime.device)
-                with self.runtime.autocast(): _, loss = model(x, y)
+                with self.runtime.autocast():
+                    if weighted:
+                        logits, _ = model(x)
+                        loss, contribution = first_label_weighted_loss(logits, y, first_label_weight)
+                    else:
+                        _, loss = model(x, y)
+                        contribution = count
                 if not bool(torch.isfinite(loss)): raise RuntimeError('nonfinite experiment loss')
-                measured += float(loss.detach()) * count / total
-                scaler.scale(loss * (count / total)).backward()
+                measured += float(loss.detach()) * contribution / effective_total
+                scaler.scale(loss * (contribution / effective_total)).backward()
             scaler.unscale_(optimizer)
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), self.options.clip_norm)
             if bool(torch.isfinite(norm)):
@@ -81,7 +125,9 @@ class Session:
             scaler.step(optimizer); scaler.update()
         else: raise RuntimeError('FP16 overflow did not recover; use bf16/fp32')
         self.optimizer_steps += 1; self.global_step += 1; self.tokens += total
-        return {'loss': measured, 'grad_norm': float(norm), 'labels': total, 'overflow_retries': attempt,
+        return {'loss': measured, 'grad_norm': float(norm), 'labels': total,
+                'first_label_weight': first_label_weight,
+                'weighted_labels': effective_total, 'overflow_retries': attempt,
                 'input_tokens': sum(int((x != 0).sum()) for x, _ in batches),
                 'model_device':str(next(model.parameters()).device),'input_device':str(x.device),
                 'optimizer_device':str(next(iter(optimizer.state.values()))['exp_avg'].device)}

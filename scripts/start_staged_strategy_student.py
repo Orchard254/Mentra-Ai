@@ -26,7 +26,10 @@ from mentra.orchestration.runner import run_lesson
 from mentra.tokenization.bpe import ByteBPE
 from mentra.training.exercises import supervised
 
-from scripts.start_fresh_strategy_student import Plan, make_initial_checkpoint, model_config
+if __package__:
+    from .start_fresh_strategy_student import Plan, make_initial_checkpoint, model_config
+else:
+    from start_fresh_strategy_student import Plan, make_initial_checkpoint, model_config
 
 STAGES = ("copy", "difference", "ratio", "selection", "application")
 SPLIT_COUNTS = {"diagnostic": 6, "validation": 8, "transfer": 8, "examination": 8}

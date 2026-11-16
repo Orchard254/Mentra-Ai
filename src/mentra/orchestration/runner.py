@@ -230,8 +230,11 @@ class LessonRunner:
                 if (update.child_checkpoint_sha256 == current_checkpoint or
                     update.child_weights_sha256 == current_weights):
                     raise ValueError("micro-update must produce a distinct checkpoint and changed weights")
-                if set(update.applied_target_ids) != set(decision.update_target_ids):
-                    raise ValueError("training port applied a different target set than requested")
+                if (not isinstance(update.applied_target_ids, (tuple, list)) or
+                    any(not isinstance(item, str) or not item.strip() for item in update.applied_target_ids) or
+                    len(set(update.applied_target_ids)) != len(update.applied_target_ids) or
+                    set(update.applied_target_ids) != set(decision.update_target_ids)):
+                    raise ValueError("training port applied a different or malformed target set")
                 remaining = tuple(
                     item for item in context.pending_verified_targets
                     if item.target_id not in set(update.applied_target_ids)

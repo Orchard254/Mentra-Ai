@@ -33,7 +33,7 @@ LEDGER = Path("output/foundation-complete/ledger")
 DATA = Path("output/foundation-complete/data")
 OUTPUT = Path("output/foundation-complete")
 
-SKILL_ORDER = ["same_different", "matching", "position", "quantity", "ordering", "relationships"]
+SKILL_ORDER = ["same_different", "matching", "position", "quantity", "ordering", "relationships", "meaning"]
 
 WORDS = ("lion goat hen bird cow frog zebra apple grape plum guava lemon mango pawpaw banana date fig "
          "cup hat pen road chair lamp milk shoe tree sun rain book door bag star fish camel donkey "
@@ -181,6 +181,27 @@ def build_skill(skill: str, n: int, hold: int, seed: int):
         dv = [it for it in mk(hold * 8) if it not in set(tr)][:hold]
         items = [(tr, dv)]
         def fmt(it, t): return t.format(a=it[0], b=it[1], c=it[2], ans=it[3])
+    elif skill == "meaning":
+        # K2 meaning: in-context symbol->object lookup. The pairing is defined
+        # in each row and varies, so the model must read the current key rather
+        # than memorize a global table. Train/dev share vocabulary, disjoint pairs.
+        templates = [
+            "In this lesson, {sym} means {obj}. Name the object {sym}.\nStudent: {obj}",
+            "The symbol {sym} stands for {obj}. What is {sym}?\nStudent: {obj}",
+            "Meaning key - {sym}: {obj}. Give the meaning of {sym}.\nStudent: {obj}",
+            "Here {sym} denotes {obj}. Which object is {sym}?\nStudent: {obj}",
+        ]
+        syms = list("ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz")[:40]
+        objs = WORDS[:80]
+        all_pairs = [(s, o) for s in syms for o in objs]
+        rng.shuffle(all_pairs)
+        n_train = min(n, len(all_pairs) - hold)
+        tr_pairs = all_pairs[:n_train]
+        dv_pairs = all_pairs[n_train:n_train + hold]
+        if set(tr_pairs) & set(dv_pairs) or len(dv_pairs) < hold:
+            raise SystemExit("meaning train/dev pair split failed")
+        items = [(tr_pairs, dv_pairs)]
+        def fmt(it, t): return t.format(sym=it[0], obj=it[1])
     else:
         raise SystemExit(f"unknown skill {skill}")
 
@@ -242,7 +263,12 @@ def main() -> None:
     (DATA / f"{args.skill}_train.jsonl").write_text("\n".join(json.dumps(r) for r in train_rows) + "\n", encoding="utf-8")
     (DATA / f"{args.skill}_development.jsonl").write_text("\n".join(json.dumps(r) for r in dev_rows) + "\n", encoding="utf-8")
 
-    lesson_id = f"V2/Academy/F1/{args.skill}" if args.skill == "same_different" else f"V2/Academy/F3/{args.skill}"
+    if args.skill == "same_different":
+        lesson_id = "V2/Academy/F1/same_different"
+    elif args.skill == "meaning":
+        lesson_id = "V2/Academy/K2/meaning"
+    else:
+        lesson_id = f"V2/Academy/F3/{args.skill}"
     plan = {"schema": "mentra-academy-qualification-plan-v1", "lesson_id": lesson_id,
             "skill": args.skill, "threshold": args.threshold, "steps": args.steps,
             "profile": "foundation", "answer_masked": True,

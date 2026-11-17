@@ -5,18 +5,42 @@
 
 **Owner clarification, 2026-11-17:** Mentra is deliberately NOT trained like a frontier model on a large undifferentiated corpus. Learning must come from the authored curriculum, one verified lesson at a time, on the continuing student. Broad self-supervised pretraining on large external text is not part of this approach and must not be substituted for a curriculum lesson or presented as evidence of learning.
 
-**Owner decision, 2026-11-12. Status: binding product/training requirements, NOT evidence of an implemented learner.**
-Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority; an ADR and explicit owner decision are required to change the mission.
+### Resolution note (2026-11-15 decision) — read before the historical sections below
 
-## Owner-approved foundation-first curriculum (2026-11-12)
+The 2026-11-15 decision at the top of this file governs which track is active:
+**V2 is the only active development track.** Everything below that sets out the
+F0–F4 / K0–K2 "official Academy progression" or the G00–G08 delivery gates is the
+**archived V1 program (2026-11-12)**, preserved as historical reference and as
+the statement of the learning-integrity method — not as an active gate sequence.
 
-**Binding order for official Academy progression:** **F0 learning readiness (engineering diagnostic) → F1 input-dependent learning → F2 identity and copying → F3 formal comparisons and relationships → F4 rules and transformations → K0 alphabet → K1 blending → K2 meanings and semantic relations → sentences and paragraphs.** These are **curriculum stages**, not replacements for delivery gates G00–G08. Earlier directions to start immediately at K0 are superseded.
+- V1 F-series status (for example "F1 accepted, F2 not qualified") and G00–G08
+  gate status are **historical records**. They do not block, gate or sequence V2
+  dataset or lesson work.
+- The *method* those stages express — one continuing student, bounded lessons,
+  held-out examinations, prior-skill retention, immutable checkpoint lineage and
+  honest cost reporting — **remains in force for V2** (restated in
+  [`AGENTS.md`](../../AGENTS.md)).
+- Where body text below says a V1 stage or gate is "binding," a "mission lock,"
+  "not passed," "not qualified" or "required before K0," read that as the
+  historical V1 program status, not a current blocker for V2.
+- No research verdict, evidence hash or failed/inconclusive result has been
+  changed; only the active/archived framing is clarified here.
+
+**Owner decision, 2026-11-12 (V1 — archived for track selection by the
+2026-11-15 decision above). Status: binding product/training requirements for the
+V1 program, NOT evidence of an implemented learner. Its learning-integrity
+method remains in force for V2.**
+Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority *for product intent and learning-integrity method*; an ADR and explicit owner decision are required to change the mission. Track selection (V2 active, V1 archived) is governed by the 2026-11-15 decision and [`AGENTS.md`](../../AGENTS.md).
+
+## Owner-approved foundation-first curriculum (2026-11-12, V1 — archived)
+
+**Historical V1 official Academy progression:** **F0 learning readiness (engineering diagnostic) → F1 input-dependent learning → F2 identity and copying → F3 formal comparisons and relationships → F4 rules and transformations → K0 alphabet → K1 blending → K2 meanings and semantic relations → sentences and paragraphs.** These are **curriculum stages**, not replacements for delivery gates G00–G08. Earlier directions to start immediately at K0 are superseded *within the V1 program*. For V2, this sequence is reference only; the active track and its lesson selection are governed by [`AGENTS.md`](../../AGENTS.md) and the current owner task.
 
 - **F0 is a diagnostic, not a promotable Academy skill.** Verify output generation and termination, real optimizer updates, a bounded input-conditioned mapping and detection of failed training versus memorization. PR #74 provides this scoped engineering evidence but **does not certify F1 or any other curriculum stage**.
 - **F1–F4 are learning stages.** Each requires preregistered, independently withheld exams for new combinations and appropriate counterexamples; measure per-skill/per-class accuracy, task input-dependence, and retention of previously accepted skills.
 - **One continuing student:** after a foundational checkpoint is independently accepted, each next lesson updates those same accepted weights. Record immutable parent/child hashes and data fingerprints. Failed mastery or retention means no promotion, no silent reset, and a bounded remediation or design review.
-- **Research can explore later stages**, but experimental passes and publicly tuned candidate checkpoints cannot skip prerequisites or graduate an Academy stage. Existing COPY/SAME/POS/routing experiments are developmental findings, not accepted F2/F3 certificates.
-- **K0/K1/K2 remain required** after the foundations. F3 formal symbol comparisons are distinct from K2 semantic relationships between concepts.
+- **Research can explore later stages**, but experimental passes and publicly tuned candidate checkpoints cannot skip prerequisites or graduate an Academy stage. Existing COPY/SAME/POS/routing experiments are developmental findings, not accepted F2/F3 certificates. *(V1 historical; the integrity principle — no research pass graduates a stage — still applies to V2.)*
+- **K0/K1/K2 remained required after the foundations** in the V1 program. In V2, the K0/K1/K2 *method* (bounded prerequisites, reuse, retention) still applies, but the specific stage sequence is reference only. F3 formal symbol comparisons are distinct from K2 semantic relationships between concepts.
 
 See [ADR 0005](../architecture/adr/0005-foundation-lessons.md), [the foundation task](../../agents/tasks/FOUNDATIONS.md), [the readiness report](../../research/learning-readiness/REVIEW.md) and [the active queue](../../agents/tasks/NEXT.md).
 
@@ -63,9 +87,11 @@ Use the owner's letter-combination example precisely:
 6. **Accept, repair or roll back.** On pass, promote the candidate child checkpoint and record its immutable parent/child hashes, lesson ID, data split hashes, mastery record and cost. On fail, keep the last accepted checkpoint safe, diagnose the fault, and retry within a bounded budget; do not falsify a pass, weaken tests post hoc or erase the negative result.
 7. **Advance only by competence.** Move to the next prerequisite-respecting lesson; repeat indefinitely as an aspiration, not a claim of unlimited retention.
 
-**A recovery resume is not a new lesson.** Currently `src/mentra/training/trainer.py` supports exact same-corpus optimizer resumption and rejects changed dataset hashes. This is sound recovery behavior, but does **not** implement the sequential-new-dataset transition. G01.2 must add a *separately named, auditable* continued-learning path; never weaken exact-resume integrity checks to achieve it.
+**A recovery resume is not a new lesson.** Same-corpus optimizer resumption (which rejects changed dataset hashes) is sound recovery behavior, but does **not** implement the sequential-new-dataset transition. V2 implements a separately named, auditable new-lesson continuation path (see [`AGENTS.md`](../../AGENTS.md) and the V2 continuation code/tests). Never weaken exact-resume integrity checks to achieve it. The archived V1 requirement for this was tracked as G01.2.
 
-## Curriculum progression (first implemented milestones)
+## Curriculum progression (V1 stages — first implemented milestones, archived)
+
+The table below records the historical V1 stages and their evidence requirements. It is preserved as reference and as the statement of the learning-integrity method; it is not an active V2 gate sequence.
 
 | Stage | Teaching aim | Minimum evidence before promotion |
 |---|---|---|
@@ -129,13 +155,15 @@ See [research/INDEX.md](../../research/INDEX.md) and its fixed archive `606169f4
 
 ## Science is an evaluation standard, not permission to delay the product
 
-- **Mandatory engineering:** actually train the same student on new lesson datasets and measure new acquisition, transfer and old-skill retention from the first accepted foundational lesson onward, including K0. Fix weaknesses as lessons progress; do not postpone the entire learner until the G05 research track.
+- **Mandatory engineering:** actually train the same student on new lesson datasets and measure new acquisition, transfer and old-skill retention from lesson to lesson. Fix weaknesses as lessons progress; do not postpone the learner until research tracks complete.
 - **Separate scientific claims:** learning *more efficiently than strong baselines*, retention without old labeled replay across ≥5 skills/2 families, and broad transfer must still be demonstrated using preregistration, matched total costs, independent seeds and hidden exams. Passing one lesson does not establish them.
-- **G00:** safe authorized agent execution + supervised PR testing. **G01:** native weights AND first actual K0→K1 new-dataset transition/retention (same-corpus resume alone is insufficient). **G02/G03:** expand language/relations through sequential lessons. **G04:** improve targeted teaching. **G05/G08:** qualify stronger cross-skill retention and efficiency. **G06/G07:** develop useful general capabilities and a standalone product.
-- No false 'breakthrough' declarations, no pretending the model already passes K0, and no rewriting old official scientific verdicts.
+- **Archived V1 delivery gates (historical reference only):** **G00:** safe authorized agent execution + supervised PR testing. **G01:** native weights AND first actual K0→K1 new-dataset transition/retention. **G02/G03:** expand language/relations through sequential lessons. **G04:** improve targeted teaching. **G05/G08:** qualify stronger cross-skill retention and efficiency. **G06/G07:** develop useful general capabilities and a standalone product. These do not gate V2 work.
+- No false 'breakthrough' declarations, no pretending the model has mastered a skill it was not examined on, and no rewriting old official scientific verdicts.
 
 ## Concrete next work for agents
 
-Before K0 alphabet training: diagnose the previous foundation/relationship failures with the readiness instrument, independently qualify F1–F4 in order and implement auditable **new-lesson continuation** preserving accepted weights and prior-skill retention. Once those prerequisites are met, implement and independently examine K0 followed by K0→K1 new-dataset continuation and retention. Do not treat F0 or public foundation-development passes as graduation. Preserve existing G01 requirements and hosted-CI limitations. Pre-register criteria and record results. Retain architecture ownership under the existing `data`, `curriculum`, `training`, `evaluation`, `artifacts` and `memory` domains; avoid version-number or task-number source filenames. Trusted local agent-runner logs plus independent review may substitute for credit-blocked hosted CI, but never misrepresent hosted checks as passing.
+Active V2 lesson work is selected from verified, authorized V2 TRAIN data on the continuing V2 student, following [`AGENTS.md`](../../AGENTS.md) and the current owner task. Each lesson must still use auditable new-lesson continuation preserving accepted weights and prior-skill retention, with preregistered criteria and recorded results; do not treat development passes as graduation. Retain architecture ownership under the existing `data`, `curriculum`, `training`, `evaluation`, `artifacts` and `memory` domains; avoid version-number or task-number source filenames. Trusted local agent-runner logs plus independent review may substitute for credit-blocked hosted CI, but never misrepresent hosted checks as passing.
+
+**Archived V1 prerequisite plan (historical, not active):** before K0 alphabet training the V1 program called for diagnosing prior foundation/relationship failures with the readiness instrument, independently qualifying F1–F4 in order, and implementing auditable new-lesson continuation; then independently examining K0 and K0→K1 retention. This sequence is retained only as historical reference and as the statement of the integrity method; it is not a current gate on V2.
 
 **Authority:** owner-approved product intent, not an externally published education standard or proof that human pedagogy produces a particular AI capability.

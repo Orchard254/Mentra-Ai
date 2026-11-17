@@ -1,0 +1,47 @@
+{
+  "dataset_name": "kicd_g11_english_language_activities_v1.0.0",
+  "version": "1.0.0",
+  "description": "KICD-aligned G11 English Language Activities curriculum dataset",
+  "source_reference": {
+    "kicd_page": "https://kicd.ac.ke/cbc-materials/"
+  },
+  "created": "2026-11-17",
+  "status": "staged_for_review",
+  "license": "owner-authorized",
+  "total_records": 515,
+  "splits": {
+    "train": 390,
+    "development": 125
+  },
+  "level": "G11",
+  "themes": [
+    "General"
+  ],
+  "strands": {
+    "language_use": {
+      "sub_strands": 3,
+      "lessons": 15
+    },
+    "listening_speaking": {
+      "sub_strands": 3,
+      "lessons": 15
+    },
+    "reading": {
+      "sub_strands": 3,
+      "lessons": 15
+    },
+    "writing": {
+      "sub_strands": 4,
+      "lessons": 20
+    }
+  },
+  "schema": "src/mentra/data/documents.py",
+  "kicd_strand_to_mentra_stage": {
+    "listening_speaking": "sentences",
+    "reading": "letters",
+    "language_use": "sentences",
+    "writing": "letters"
+  },
+  "generation": "procedural_from_encoded_kicd_teaching_procedures",
+  "notes": "Original Mentra-authored content aligned to KICD competency framework. No KICD text copied. Curriculum direction only. Each sub-strand folder contains train.jsonl, development.jsonl, and metadata.json. Do not train unless explicitly authorized by owner; dataset acceptance in Mentra is a per-lesson model gate, not a dataset property."
+}

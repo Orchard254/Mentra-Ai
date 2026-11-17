@@ -7,9 +7,9 @@ PowerShell or a shell after installing the project from its repository checkout.
 
 ## Current measured status
 
-The foundation path works: approved text â†’ frozen BPE â†’ native gradients â†’ atomic
-checkpoint â†’ independent generation â†’ different lesson on the same weights â†’
-retention checks and rollback. A bounded canonical lettersâ†’sentences development
+The foundation path works: approved text → frozen BPE → native gradients → atomic
+checkpoint → independent generation → different lesson on the same weights →
+retention checks and rollback. A bounded canonical letters→sentences development
 lineage passed its declared loss-based continuation checks. A subsequent story
 candidate failed new-stage heldout improvement and was rejected. The accepted
 pointer remains on sentences. None of this certifies official Academy skills.
@@ -41,7 +41,7 @@ CPU; Windows has not been executed in this environment.
 ## Prepare the frozen tokenizer
 
 ```
-mentra v2 fit-tokenizer --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --output output/my-v2/tokenizer.json
+mentra v2 fit-tokenizer --corpus datasets/language/authored.jsonl --output output/my-v2/tokenizer.json
 ```
 
 The loader requires explicit rights, provenance, source version/hash, language and
@@ -55,8 +55,8 @@ model text. Existing frozen tokenizer files cannot be overwritten with new bytes
 ## Train once, then recover exactly
 
 ```
-mentra v2 train --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/letters --steps 40 --eval-every 10 --stop-after 20 --stage letters --lesson-id V2/letters-001 --max-runtime 600
-mentra v2 recover --checkpoint output/my-v2/letters/step-00000020.pt --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/letters
+mentra v2 train --corpus datasets/language/authored.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/letters --steps 40 --eval-every 10 --stop-after 20 --stage letters --lesson-id V2/letters-001 --max-runtime 600
+mentra v2 recover --checkpoint output/my-v2/letters/step-00000020.pt --corpus datasets/language/authored.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/letters
 ```
 
 `--steps` fixes the full LR schedule before training. `--stop-after` interrupts at
@@ -78,7 +78,7 @@ a reason to accept an unknown source's checkpoint or private-data upload.
 
 ```
 mentra v2 accept-root --checkpoint output/my-v2/letters/step-00000040.pt --ledger output/my-v2/ledger
-mentra v2 continue --ledger output/my-v2/ledger --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/sentences --stage sentences --lesson-id V2/sentences-001 --steps 40 --max-runtime 600
+mentra v2 continue --ledger output/my-v2/ledger --corpus datasets/language/authored.jsonl --tokenizer output/my-v2/tokenizer.json --output output/my-v2/sentences --stage sentences --lesson-id V2/sentences-001 --steps 40 --max-runtime 600
 ```
 
 `accept-root` is a separate, explicit DEVELOPMENT decision: initial letters/words,
@@ -103,7 +103,7 @@ If a new lesson is interrupted, `v2 recover` resumes that candidate exactly. Whe
 its full budget finishes, review it without reinitializing or retraining:
 
 ```
-mentra v2 review-candidate --checkpoint output/my-v2/sentences/step-00000040.pt --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --tokenizer output/my-v2/tokenizer.json --ledger output/my-v2/ledger
+mentra v2 review-candidate --checkpoint output/my-v2/sentences/step-00000040.pt --corpus datasets/language/authored.jsonl --tokenizer output/my-v2/tokenizer.json --ledger output/my-v2/ledger
 ```
 
 The current accepted parent and candidate parent hash must still agree. An old
@@ -115,14 +115,14 @@ silently promoted. Legacy V1 acceptance files are never used as V2 ledgers.
 ```
 mentra v2 generate --checkpoint output/my-v2/sentences/step-00000040.pt --prompt "The" --max-new-tokens 40
 mentra v2 generate --checkpoint output/my-v2/sentences/step-00000040.pt --prompt "A small bird" --sample --seed 42 --temperature 1 --max-new-tokens 40
-mentra v2 evaluate --checkpoint output/my-v2/sentences/step-00000040.pt --corpus datasets/curricula/english/academy_native_v05/documents.jsonl --stage sentences --prompt "The" --prompt "In the morning" --max-new-tokens 40 --output output/my-v2/evaluation.json
+mentra v2 evaluate --checkpoint output/my-v2/sentences/step-00000040.pt --corpus datasets/language/authored.jsonl --stage sentences --prompt "The" --prompt "In the morning" --max-new-tokens 40 --output output/my-v2/evaluation.json
 ```
 
 Generation is greedy by default, seeded sampling when requested. Output is unedited;
 raw token IDs preserve evidence when malformed UTF-8 requires replacement characters.
 Reports contain token-weighted heldout loss/perplexity, character/word repetition,
 a punctuation-only sentence completion heuristic, earlier-stage retention and a
-0â€“2 grammar/completeness/coherence/topic rubric. Human review starts as null, never
+0–2 grammar/completeness/coherence/topic rubric. Human review starts as null, never
 an automatic pass. Parent-based retention is explicitly unavailable if its artifact
 is missing; use `evaluate --parent-checkpoint PATH` with a hash-matching copied
 parent when needed. An evaluation beyond recorded teaching exposure is rejected:

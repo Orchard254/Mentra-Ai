@@ -1,0 +1,53 @@
+{
+  "dataset_name": "kicd_g2_english_language_activities_v1.0.0",
+  "version": "1.0.0",
+  "description": "KICD-aligned G2 English Language Activities curriculum dataset",
+  "source_reference": {
+    "kicd_page": "https://kicd.ac.ke/cbc-materials/"
+  },
+  "created": "2026-11-17",
+  "status": "staged_for_review",
+  "license": "owner-authorized",
+  "total_records": 1680,
+  "splits": {
+    "train": 1304,
+    "development": 376
+  },
+  "level": "G2",
+  "themes": [
+    "School",
+    "Home",
+    "Time",
+    "Weather",
+    "Animals",
+    "Transport",
+    "Market",
+    "Environment"
+  ],
+  "strands": {
+    "listening_speaking": {
+      "sub_strands": 1,
+      "lessons": 60
+    },
+    "reading": {
+      "sub_strands": 2,
+      "lessons": 35
+    },
+    "language_use": {
+      "sub_strands": 5,
+      "lessons": 65
+    },
+    "writing": {
+      "sub_strands": 4,
+      "lessons": 50
+    }
+  },
+  "schema": "src/mentra/data/documents.py",
+  "kicd_strand_to_mentra_stage": {
+    "listening_speaking": "sentences",
+    "reading": "letters",
+    "language_use": "sentences",
+    "writing": "letters"
+  },
+  "notes": "Original Mentra-authored content aligned to KICD competency framework. No KICD text copied. Curriculum direction only. Each sub-strand folder contains train.jsonl, development.jsonl (when \u22652 lessons), and metadata.json. Do not train unless explicitly authorized by owner."
+}

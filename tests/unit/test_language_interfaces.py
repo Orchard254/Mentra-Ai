@@ -14,7 +14,7 @@ def test_v2_cli_generation_and_legacy_doctor(trained_language, capsys):
 def test_cli_development_evaluation(trained_language, capsys):
     from pathlib import Path
     _docs, _, report = trained_language
-    corpus = Path(__file__).resolve().parents[2] / 'datasets/curricula/english/academy_native_v05/documents.jsonl'
+    corpus = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'
     assert main(['v2', 'evaluate', '--checkpoint', report['checkpoint'], '--corpus', str(corpus),
                  '--stage', 'letters', '--prompt', 'A', '--max-new-tokens', '2']) == 0
     result = json.loads(capsys.readouterr().out)

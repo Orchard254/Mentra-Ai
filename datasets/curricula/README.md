@@ -10,11 +10,11 @@ scratchpad. If it isn't a lesson sequence, it doesn't belong here.
 | Path | Curriculum | Stage mapping |
 |---|---|---|
 | `Foundation/` | Owner-authorized six-skill lesson pool: 23,891 TRAIN + 2,381 public DEVELOPMENT records; metadata requires one selected skill slice at a time | Available initial **F1** SAME/DIFFERENT candidate; later slices remain available when directed |
-| `english/academy_native_v05/` | Native V2 Academy English corpus v0.5.0 â€” 216 records (184 TRAIN + 32 DEV) | Academy English line (prerequisite to the future KICD pathway) |
-| `english/academy_batch04_v0.6.0` â€¦ `academy_native_v11_copying` | Academy English staging batches, validated candidates and preregistered answer-masked lesson candidates | Academy English line, pre-curriculum/staging |
+| `english/pp1_g3_mixed_english_source_v0.5.0/` | Mixed/ungraded pilot plus PP1â€“G3 English source v0.5.0 â€” 216 records (184 TRAIN + 32 DEV) | Academy English line (prerequisite to the future KICD pathway) |
+| `english/pp1_pp2_foundational_literacy_v0.6.0/` â€¦ `english/pp1_g3_copying_snapshot_v0.11.0_candidate/` | PP1/PP2 and G1â€“G3 staging batches, cumulative snapshots and preregistered answer-masked lesson candidates | Academy English line, pre-curriculum/staging |
 | `english/academy_native_v12_copy_drill` â€¦ `v13_selection_drill` | Randomized copying/selection drill candidates (**untracked, in flight**) | Academy English line, candidates |
 | `k0/` | K0 alphabet lesson public DEVELOPMENT exercises â€” 255 teaching / 120 validation / 120 diagnostic | **K0** (staged) |
-| `english/editorial_kicd_alignment_2026-11-15`, `english/implicit_teaching_alternatives_v0.1.0` | KICD alignment audits and proposed (unapproved) alternatives â€” **not training data** | KICD alignment reviews |
+| `english/kicd_alignment_editorial_2026-11-15`, `english/unapproved_implicit_teaching_alternatives_v0.1.0` | KICD alignment audits and proposed (unapproved) alternatives â€” **not training data** | KICD alignment reviews |
 
 ## Rules (binding)
 

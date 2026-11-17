@@ -3,6 +3,8 @@
 **Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
 
 
+**Owner clarification, 2026-11-17:** Mentra is deliberately NOT trained like a frontier model on a large undifferentiated corpus. Learning must come from the authored curriculum, one verified lesson at a time, on the continuing student. Broad self-supervised pretraining on large external text is not part of this approach and must not be substituted for a curriculum lesson or presented as evidence of learning.
+
 **Owner decision, 2026-11-12. Status: binding product/training requirements, NOT evidence of an implemented learner.**
 Read with [the product vision](VISION.md), [the architecture registry](../../architecture/modules.json), [the machine-readable gates](../../agents/program.json) and [the immutable research index](../../research/INDEX.md). If old task wording conflicts, this owner-approved curriculum contract takes priority; an ADR and explicit owner decision are required to change the mission.
 

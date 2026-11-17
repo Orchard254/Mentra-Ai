@@ -1,0 +1,51 @@
+{
+  "dataset_name": "kicd_g8_english_language_activities_v1.0.0",
+  "version": "1.0.0",
+  "description": "KICD-aligned G8 English Language Activities curriculum dataset",
+  "source_reference": {
+    "kicd_page": "https://kicd.ac.ke/cbc-materials/"
+  },
+  "created": "2026-11-17",
+  "status": "staged_for_review",
+  "license": "owner-authorized",
+  "total_records": 1590,
+  "splits": {
+    "train": 1212,
+    "development": 378
+  },
+  "level": "G8",
+  "themes": [
+    "Home and School Life",
+    "Social Issues",
+    "Environment and Conservation",
+    "Health and Wellness",
+    "Technology and Innovation",
+    "Culture and Heritage"
+  ],
+  "strands": {
+    "listening_speaking": {
+      "sub_strands": 3,
+      "lessons": 70
+    },
+    "reading": {
+      "sub_strands": 3,
+      "lessons": 60
+    },
+    "language_use": {
+      "sub_strands": 3,
+      "lessons": 70
+    },
+    "writing": {
+      "sub_strands": 4,
+      "lessons": 65
+    }
+  },
+  "schema": "src/mentra/data/documents.py",
+  "kicd_strand_to_mentra_stage": {
+    "listening_speaking": "sentences",
+    "reading": "letters",
+    "language_use": "sentences",
+    "writing": "letters"
+  },
+  "notes": "Original Mentra-authored content aligned to KICD competency framework. No KICD text copied. Curriculum direction only. Each sub-strand folder contains train.jsonl, development.jsonl (when \u22652 lessons), and metadata.json. Do not train unless explicitly authorized by owner."
+}

@@ -58,12 +58,6 @@ def committed_operands() -> set:
         if len(parts) == 3 and all(set(part) <= set(ALPHABET) for part in parts[1:]):
             used.add(parts[1])
             used.add(parts[2])
-    if not DATA.exists():
-        # The remediation folder was deleted at owner direction on 2026-11-17;
-        # this frozen set was generated with its operands excluded. Pin it so
-        # the archived exam stays reproducible without restoring deleted data.
-        used.update(json.loads((REPO / 'research' / 'failure-diagnosis'
-                                / 'historical-operands.json').read_text(encoding='utf-8')))
     return used
 
 

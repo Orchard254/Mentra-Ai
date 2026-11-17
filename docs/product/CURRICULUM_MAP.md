@@ -53,11 +53,11 @@ everything is *placed*, *quarantined* or *rejected* â€” visibly.
 | 5 | Count the items (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — quantity: 4,000 / 400; level-3 skew remains | prepared source pool; NOT trained | per-level thresholds + isolated sealed exam + retention |
 | 6 | Sort the sequence (Foundation source slice) | **F3 candidate** | `datasets/curricula/Foundation/` — ordering: 4,000 / 400 | prepared source pool; NOT trained | lesson-specific design must establish whether it qualifies as F3 or F4 |
 | 7 | Who is oldest? (Foundation source slice) | **F3** | `datasets/curricula/Foundation/` — relationships: 4,000 / 400 | prepared source pool; NOT trained | lesson-specific preregistration + isolated sealed exam + retention |
-| 8 | K0 alphabet | **K0** | `datasets/curricula/k0/` (255/120/120 public dev, alphabet) + Academy English `letters` stage in v05/candidates (v05: 9 train + 1 dev; candidates carry 17/3) | present but **not assembled into a K0 lesson**; public validation only | preregistered â‰¥95% per skill family + sealed confirmation |
+| 8 | K0 alphabet | **K0** | `datasets/curricula/k0/` (255/120/120 public dev, alphabet) + Academy English `letters` stage in `pp1_g3_mixed_english_source_v0.5.0`/candidates (v0.5.0: 9 train + 1 dev; candidates carry 17/3) | present but **not assembled into a K0 lesson**; public validation only | preregistered â‰¥95% per skill family + sealed confirmation |
 | 9 | K1 blending (m+a â†’ ma) | **K1** | **MISSING â€” nothing exists.** Must be authored + verified before K1 | gap | novel combinations + F1â€“F4/K0 retention |
 | 10 | K2 meanings and relations | **K2** | **MISSING** | gap | unseen entities + all prior retention |
-| 11 | Sentences and connected thought | **P1/P2** | Academy English v05: `sentences` 91+9 dev; batch05 (12+4), batch06 (9+3) staged; `stories` 52+15, `paragraphs` 32+7 | present; pre-KICD | unseen combos + prior retention |
-| 12 | KICD-aligned pathway | later stages | v05 family, batch04/05/06 staging, KICD audit + implicit-teaching proposals (`approved_for_training:false`) | **not started; owner-gated** | only after 1â€“10 pass |
+| 11 | Sentences and connected thought | **P1/P2** | Academy English v0.5.0 mixed source: `sentences` 91+9 dev; G1–G3 contextual reading (12+4), G1–G3 grounded narrative reading (9+3) staged; `stories` 52+15, `paragraphs` 32+7 | present; pre-KICD | unseen combos + prior retention |
+| 12 | KICD-aligned pathway | later stages | v0.5.0 mixed source family, PP1/PP2 foundational literacy plus G1–G3 reading staging, KICD audit + unapproved implicit-teaching proposals (`approved_for_training:false`) | **not started; owner-gated** | only after 1â€“10 pass |
 
 ## What the piles actually contain (and where they go)
 
@@ -65,10 +65,10 @@ everything is *placed*, *quarantined* or *rejected* â€” visibly.
 |---|---|---|
 | `datasets/echo/` (all versions) | early letter/teacher-repeat lineages, 26 units, untracked iterations | **DELETED 2026-11-17 at owner direction; regenerable via the build pipeline; recoverable from git history (`fc59caa`â€¦`216875c`)** |
 | `datasets/numbers/echo_v0.1.0` | numbers-echo experiment; measured verdict **rejected** | **DELETED 2026-11-17 at owner direction; recoverable via git + `build_numbers_echo_dataset.py`; rejection verdict recorded in git history** |
-| `academy_native_v06_candidate` | validated union (284 records) | candidate â€” usable later, never direct training input |
-| `academy_native_v07â€“v11_*` | preregistered answer-masked lesson candidates (interaction â†’ copying) | staged candidates; v11/v12 copying are the live F2 line |
+| `pp1_g3_cumulative_snapshot_v0.6.0_candidate` | validated union (284 records) | candidate â€” usable later, never direct training input |
+| `pp1_g3_*_snapshot_v0.7.0_candidate` â€¦ `pp1_g3_copying_snapshot_v0.11.0_candidate` | preregistered answer-masked lesson candidates (interaction â†’ copying) | staged candidates; the v0.11/v12 copying candidates are the live F2 line |
 | `academy_native_v12_copy_drill`, `v13_selection_drill` | randomized drills, 13k / 20k items, untracked | **in-flight; owner/other-agent custody** â€” do not disturb |
-| `implicit_teaching_alternatives_v0.1.0`, `editorial_kicd_alignment_2026-11-15` | KICD alignment audit + unapproved proposals | **not training data**; KICD-pathway inputs only |
+| `unapproved_implicit_teaching_alternatives_v0.1.0`, `kicd_alignment_editorial_2026-11-15` | KICD alignment audit + unapproved proposals | **not training data**; KICD-pathway inputs only |
 | `datasets/academy/remediation/` | F-series V1 remediation, manifest-pinned | **archived V1** â€” historical reference; untouchable |
 | `datasets/examples/`, `datasets/language/` | smoke fixtures / V2 dev corpus | infrastructure + development corpus â€” not curriculum |
 

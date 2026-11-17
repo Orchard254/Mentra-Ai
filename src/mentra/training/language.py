@@ -43,7 +43,7 @@ class LanguageOptions:
 
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 1024
-        if self.profile not in {'target', 'smoke'} or not 2 <= self.sequence_length <= limit:
+        if self.profile not in {'target', 'smoke', 'foundation'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
@@ -55,8 +55,12 @@ class LanguageOptions:
             raise ValueError('frozen-tokenizer source policy must be boolean')
         if type(self.answer_masked) is not bool:
             raise ValueError('answer-mask policy must be boolean')
-        if (self.learning_rate, self.betas, self.epsilon, self.weight_decay, self.clip_norm,
-            self.warmup_fraction, self.final_lr_ratio, self.seed) != (3e-4, (.9, .95), 1e-8, .1, 1., .02, .1, 42):
+        # The learning rate may be raised for bounded foundation warm-up runs;
+        # all other optimizer settings remain on the locked V2 baseline.
+        if not 1e-4 <= self.learning_rate <= 3e-3:
+            raise ValueError('learning rate outside authorized foundation range')
+        if (self.betas, self.epsilon, self.weight_decay, self.clip_norm,
+            self.warmup_fraction, self.final_lr_ratio, self.seed) != ((.9, .95), 1e-8, .1, 1., .02, .1, 42):
             raise ValueError('optimizer differs from locked V2 baseline')
 
 
@@ -83,7 +87,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
           _teacher_update: dict | None = None) -> dict:
     """Train a fixed lesson source scope; optional teacher micro-updates select a verified subset."""
     output = Path(output)
-    cfg = LanguageConfig.smoke() if options.profile == 'smoke' else LanguageConfig()
+    cfg = (LanguageConfig.smoke() if options.profile == 'smoke' else
+           LanguageConfig.foundation() if options.profile == 'foundation' else LanguageConfig())
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
         raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)

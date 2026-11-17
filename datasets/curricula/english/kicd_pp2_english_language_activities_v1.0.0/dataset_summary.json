@@ -1,0 +1,50 @@
+{
+  "dataset_name": "kicd_pp2_english_language_activities_v1.0.0",
+  "version": "1.0.0",
+  "description": "KICD-aligned PP2 English Language Activities curriculum dataset",
+  "source_reference": {
+    "kicd_page": "https://kicd.ac.ke/cbc-materials/"
+  },
+  "created": "2026-11-17",
+  "status": "staged_for_review",
+  "license": "owner-authorized",
+  "total_records": 105,
+  "splits": {
+    "train": 61,
+    "development": 44
+  },
+  "level": "PP2",
+  "themes": [
+    "Greetings and Farewell",
+    "Our Neighbourhood",
+    "Our School",
+    "Our Market",
+    "Animals",
+    "Weather Conditions",
+    "Water",
+    "Time",
+    "Transport"
+  ],
+  "strands": {
+    "listening_speaking": {
+      "sub_strands": 18,
+      "lessons": 37
+    },
+    "reading": {
+      "sub_strands": 14,
+      "lessons": 40
+    },
+    "writing": {
+      "sub_strands": 12,
+      "lessons": 28
+    }
+  },
+  "schema": "src/mentra/data/documents.py",
+  "kicd_strand_to_mentra_stage": {
+    "listening_speaking": "sentences",
+    "reading": "letters",
+    "language_use": "sentences",
+    "writing": "letters"
+  },
+  "notes": "Original Mentra-authored content aligned to KICD competency framework. No KICD text copied. Curriculum direction only. Each sub-strand folder contains train.jsonl, development.jsonl (when \u22652 lessons), and metadata.json. Do not train unless explicitly authorized by owner."
+}

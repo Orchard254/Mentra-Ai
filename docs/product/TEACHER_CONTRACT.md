@@ -66,7 +66,7 @@ It returns a structured teaching decision containing:
 - A brief describing the intended teaching action and its rationale.
 - Verified target IDs only when requesting a weight update.
 
-The provider-neutral interface permits a future larger teacher model to propose decisions. Every proposal must pass the same decision validation. The local reference policy is deterministic and requires no external service.
+The teacher is a deterministic local pipeline, not a larger model. It selects instructional actions from the curriculum and verified learner evidence; it never generates the student's answer and never substitutes for the student at inference. The coding agent authors the datasets and the pipeline, but is not a teacher model connected to the student. Every decision passes the same local validation, and no external service or larger model is used or required.
 
 ## 6. Adaptive teaching behavior
 
@@ -82,7 +82,7 @@ The initial reference policy follows this evidence-led sequence:
 8. After transfer evidence, assess retention separately.
 9. Recommend advancement only when the curriculum's mastery status and prerequisite requirements are met.
 
-These are default local policy decisions, not restrictions on future teacher providers. The curriculum's objectives and criteria remain authoritative.
+These are the current local policy decisions. They do not change the curriculum's objectives or criteria, which remain authoritative. No larger or external teacher is assumed.
 
 ## 7. Associations and illustrations
 

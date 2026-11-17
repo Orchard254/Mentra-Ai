@@ -1,9 +1,0 @@
-# Batch 04 early-years language refinement — 15 November 2026
-
-This author revision addresses the **nine PP1/PP2 terminology flags** in historical audit [PR #162](https://github.com/Orchard254/Mentra-Ai/pull/162): **3 high and 6 medium**. Every revised text retains its original source ID, native stage, split, lesson graph identity and intended skill, with original/new SHA256 documented in `editorial_change_receipt.json`. Original language remains recoverable from the previous PR head `e0d1e9df99452e667ea9cac50c065877c2fb56bb`.
-
-The corrections avoid formal noun/verb/pronoun/subject labels in early-years teaching while preserving actual content skills: pattern changes in words, introductions, family descriptions, naming things at school, location words, who did what, written word construction, one-versus-many and reference resolution.
-
-Author-side checks before this commit: the **current main 244 native documents plus 40 Batch 04 records make 284 unique source records (237 TRAIN, 47 DEVELOPMENT)**; every text SHA256 matches, required native rights/provenance/split fields are valid, normalized full texts and IDs are unique, no families cross splits and zero common 12-word sequences occur between TRAIN and DEVELOPMENT. The 20-node skill graph is unchanged.
-
-**Limitations:** 44 additional terminology flags belong to the existing 216-document corpus and are **not** fixed here. Educational levels PP1/PP2 are provisional and lack independent educator certification. Hosted CI was unavailable; added native-loader test code has not yet been run on a fresh Python checkout. Merging only stages source content on main; does NOT activate model training, change frozen tokenizer/accepted weights, approve school-grade teaching or establish mastery. Batch05/06 guided questions remain separate from the native LM corpus.

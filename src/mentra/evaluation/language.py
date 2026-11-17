@@ -10,12 +10,21 @@ from ..modeling.language import LanguageModel
 
 
 @torch.no_grad()
-def next_token_metrics(model: LanguageModel, data: Windows) -> dict:
+def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | None = 256) -> dict:
     total_loss, count = 0.0, 0
+    inputs, targets = data.inputs, data.targets
+    scope = 'public development, not sealed qualification'
+    if max_rows is not None:
+        if max_rows < 1:
+            raise ValueError('evaluation sample must be positive')
+        if len(inputs) > max_rows:
+            index = torch.linspace(0, len(inputs) - 1, max_rows, dtype=torch.long)
+            inputs, targets = inputs[index], targets[index]
+            scope += '; bounded deterministic row sample'
     was_training = model.training
     model.eval()
     try:
-        for x, y in zip(data.inputs, data.targets):
+        for x, y in zip(inputs, targets):
             _, loss = model(x[None], y[None])
             tokens = int((y != 0).sum())
             total_loss += float(loss) * tokens
@@ -26,7 +35,7 @@ def next_token_metrics(model: LanguageModel, data: Windows) -> dict:
         raise ValueError('no evaluation labels')
     loss = total_loss / count
     return {'loss': loss, 'perplexity': math.exp(min(loss, 80)), 'tokens': count,
-            'source_sha256': data.source_sha256, 'scope': 'public development, not sealed qualification'}
+            'source_sha256': data.source_sha256, 'scope': scope}
 
 
 def surface_metrics(text: str) -> dict:

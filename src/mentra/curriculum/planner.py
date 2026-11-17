@@ -113,14 +113,15 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
 
 
 def register_root(checkpoint: str | Path, directory: str | Path,
-                  policy: RetentionPolicy | None = None) -> dict:
+                  policy: RetentionPolicy | None = None, qualification: dict | None = None) -> dict:
     policy = policy or RetentionPolicy()
     state = load(checkpoint)
     if tuple(state['protocol']['stages']) != ('letters',):
         raise ValueError('development root must begin with the letters/words stage')
     restore_model(state)  # validate tied weights, strict shapes and measured weight digest
     with ledger_lock(directory) as path:
-        return record_decision(path, checkpoint, state, before={}, after={}, policy=policy, parent=None)
+        return record_decision(path, checkpoint, state, before={}, after={}, policy=policy,
+                               parent=None, qualification=qualification)
 
 
 def restore_ledger(record_file: str | Path, checkpoint: str | Path, directory: str | Path) -> dict:

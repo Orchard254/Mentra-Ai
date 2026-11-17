@@ -24,15 +24,24 @@ class LanguageConfig:
 
     def __post_init__(self) -> None:
         shape = (self.vocab_size, self.context_size, self.n_layers, self.d_model, self.n_heads, self.intermediate)
-        expected = {"target": (4096, 1024, 6, 384, 6, 1024), "smoke": (4096, 128, 2, 128, 4, 352)}
+        expected = {
+            "target": (4096, 1024, 6, 384, 6, 1024),
+            "smoke": (4096, 128, 2, 128, 4, 352),
+            "foundation": (4096, 512, 4, 256, 4, 768),
+        }
         if self.profile not in expected or shape != expected[self.profile]:
-            raise ValueError("configuration differs from locked V2 target/smoke shape")
+            raise ValueError("configuration differs from locked V2 profile shape")
         if self.dropout != 0.0 or self.norm_eps != 1e-5 or self.rope_base != 10000.0:
             raise ValueError("configuration differs from V2 numerical contract")
 
     @classmethod
     def smoke(cls) -> LanguageConfig:
         return cls(profile="smoke", context_size=128, n_layers=2, d_model=128, n_heads=4, intermediate=352)
+
+    @classmethod
+    def foundation(cls) -> LanguageConfig:
+        return cls(profile="foundation", context_size=512, n_layers=4, d_model=256,
+                   n_heads=4, intermediate=768)
 
 
 class RMSNorm(nn.Module):

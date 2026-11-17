@@ -5897,5 +5897,4305 @@
         "G8:1.1"
       ]
     }
+  ],
+  "G10": [
+    {
+      "sub_strand_code": "1.a",
+      "sub_strand_name": "Extensive listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner listens to extended texts for gist, main ideas, and specific details",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "listening_for_gist",
+          "content": "Teacher: 'Listen to this 3-minute talk. What is the main message?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "gist_listening",
+          "content": "Student listens to 3 texts, states main idea in one sentence",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "listening_for_details",
+          "content": "Teacher: 'Listen again. Note 3 specific details: names, numbers, places.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "detail_listening",
+          "content": "Student answers 5 detail questions from a 4-min audio",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "check_comprehension",
+          "content": "If missed: 'Listen again for the part about ___.'",
+          "success_criteria": null,
+          "correction_rule": "replay_targeted_segment"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_extensive_listening",
+          "content": "Student: main idea + 4/5 details from 3 new passages",
+          "success_criteria": "main idea + 4/5 details per passage",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "identifies main idea and 4/5 details from extended listening texts",
+      "prerequisites": [
+        "G9:1.1"
+      ]
+    },
+    {
+      "sub_strand_code": "1.b",
+      "sub_strand_name": "Etiquette",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner uses appropriate etiquette in formal and informal communication",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "formal_greetings",
+          "content": "Teacher: 'Good morning, Sir/Madam. How may I assist you?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "greeting_practice",
+          "content": "Student greets teacher, principal, visitor, peer appropriately",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "turn_taking",
+          "content": "Teacher: 'Excuse me, may I add? Thank you for listening.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "conversation_etiquette",
+          "content": "Student practices: interrupting politely, disagreeing respectfully",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "correct_etiquette",
+          "content": "If too direct: 'Try: Could I suggest... instead of You're wrong.'",
+          "success_criteria": null,
+          "correction_rule": "polite_reformulation"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_etiquette",
+          "content": "Student uses appropriate register in 5 role-plays",
+          "success_criteria": "5/5 appropriate register choices",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "uses appropriate etiquette in formal and informal contexts",
+      "prerequisites": [
+        "G9:1.1"
+      ]
+    },
+    {
+      "sub_strand_code": "1.c",
+      "sub_strand_name": "Critical listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner evaluates speaker's purpose, bias, and evidence in oral texts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "bias_detection",
+          "content": "Teacher: 'Listen: Is the speaker presenting facts or opinions? What is their stance?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "bias_identification",
+          "content": "Student listens to 2 speeches, identifies speaker bias and evidence",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "fact_vs_opinion",
+          "content": "Teacher: 'Fact: verifiable. Opinion: belief. Listen and classify.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "fact_opinion_sort",
+          "content": "Student classifies 10 statements from audio as fact or opinion",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "evidence_check",
+          "content": "If opinion stated as fact: 'What evidence supports that?'",
+          "success_criteria": null,
+          "correction_rule": "evidence_request"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_critical_listening",
+          "content": "Student evaluates 2 speeches: purpose + bias + 2 evidence quotes",
+          "success_criteria": "purpose + bias + 2 quotes per speech",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "evaluates speaker purpose, bias, and evidence in oral texts",
+      "prerequisites": [
+        "G9:1.1"
+      ]
+    },
+    {
+      "sub_strand_code": "1.d",
+      "sub_strand_name": "Pronunciation and conversational skills",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner pronounces words accurately and uses conversational strategies",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "minimal_pairs",
+          "content": "Teacher: 'Ship/sheep, bit/beat. Listen and repeat.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "minimal_pair_drill",
+          "content": "Student distinguishes 20 minimal pairs",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "conversation_strategies",
+          "content": "Teacher: 'Use fillers: Well..., Let me see... to gain thinking time.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "conversation_practice",
+          "content": "Student: 3-min conversation using 3 fillers naturally",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "pronunciation_correction",
+          "content": "If /θ/ → /t/: 'Tongue between teeth. Th-ink.'",
+          "success_criteria": null,
+          "correction_rule": "articulatory_modeling"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_pronunciation",
+          "content": "Student reads 50 words with target sounds at 90% accuracy",
+          "success_criteria": "45/50 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "pronounces target sounds accurately; uses conversational strategies",
+      "prerequisites": [
+        "G9:1.1"
+      ]
+    },
+    {
+      "sub_strand_code": "1.e",
+      "sub_strand_name": "Intensive listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner extracts specific information from detailed oral texts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "detail_listening",
+          "content": "Teacher: 'Listen for: who, what, where, when, why, how.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "detail_extraction",
+          "content": "Student completes table: who/what/where/when/why/how from 5-min talk",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "correct_detail",
+          "content": "If wrong: 'Replay 2:30-3:00. What did the speaker say about...?'",
+          "success_criteria": null,
+          "correction_rule": "targeted_replay"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "note_taking",
+          "content": "Student takes structured notes during 5-min lecture",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_intensive_listening",
+          "content": "Student answers 10 detail questions from 5-min lecture",
+          "success_criteria": "8/10 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "extracts specific details from extended oral texts",
+      "prerequisites": [
+        "G10:1.c"
+      ]
+    },
+    {
+      "sub_strand_code": "1.f",
+      "sub_strand_name": "Non-verbal cues",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner interprets and uses non-verbal communication effectively",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "body_language",
+          "content": "Teacher demonstrates: eye contact, posture, gestures, facial expressions",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "interpret_cues",
+          "content": "Student watches silent video, describes speaker's attitude from cues",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "paralinguistic_features",
+          "content": "Teacher: 'Tone, pace, volume, pause. What do they tell us?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "tone_analysis",
+          "content": "Student identifies emotion from tone in 10 audio clips",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "cue_awareness",
+          "content": "If missed: 'Watch the eyebrows. What do they signal?'",
+          "success_criteria": null,
+          "correction_rule": "visual_cue_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_nonverbal",
+          "content": "Student interprets 10 non-verbal cues correctly",
+          "success_criteria": "8/10 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "interprets and uses non-verbal cues appropriately",
+      "prerequisites": [
+        "G10:1.d"
+      ]
+    },
+    {
+      "sub_strand_code": "1.g",
+      "sub_strand_name": "Selective listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner filters relevant information from extended oral input",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "filtering",
+          "content": "Teacher: 'Listen for key words: names, dates, numbers, locations.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "keyword_listening",
+          "content": "Student ticks off key words from 5-min news broadcast",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "correct_filtering",
+          "content": "If missed: 'The name was mentioned after the pause.'",
+          "success_criteria": null,
+          "correction_rule": "replay_with_focus"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "selective_note_taking",
+          "content": "Student notes only key info from 5-min talk",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_selective_listening",
+          "content": "Student extracts 8/10 target items from 5-min input",
+          "success_criteria": "8/10 target items captured",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "filters and extracts target information from extended input",
+      "prerequisites": [
+        "G10:1.e"
+      ]
+    },
+    {
+      "sub_strand_code": "1.h",
+      "sub_strand_name": "Pronunciation and syllabic stress",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner applies correct syllabic stress in multi-syllabic words",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "stress_patterns",
+          "content": "Teacher: 'PHOtograph, phoTOgrapher, photoGRAPHic. Stress shifts.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "stress_drill",
+          "content": "Student marks stress on 30 words, reads aloud",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "stress_correction",
+          "content": "If wrong: 'Start at top. Watch me. Top down.'",
+          "success_criteria": null,
+          "correction_rule": "top_down_modeling"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "read_syllable_cards",
+          "content": "Student reads: ba, bu, da, du, ma, mu, ta, tu",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_stress",
+          "content": "Student reads 30 multi-syllabic words with correct stress",
+          "success_criteria": "25/30 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "applies correct syllabic stress in multi-syllabic words",
+      "prerequisites": [
+        "G10:1.d"
+      ]
+    },
+    {
+      "sub_strand_code": "1.i",
+      "sub_strand_name": "Interactive listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner participates actively in extended conversations and discussions",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "turn_taking",
+          "content": "Teacher: 'Signal to speak: Excuse me... May I add...?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "group_discussion",
+          "content": "Student participates in 10-min group discussion with 4 turns",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "interaction_quality",
+          "content": "If dominates: 'Invite others. What do you think, [name]?'",
+          "success_criteria": null,
+          "correction_rule": "turn_allocation_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "collaborative_task",
+          "content": "Group solves problem in 10 min, each member contributes",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_interaction",
+          "content": "Student takes 3+ turns, builds on others' ideas, respects turns",
+          "success_criteria": "3+ turns, builds on ideas, respects protocol",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "participates effectively in extended collaborative discussions",
+      "prerequisites": [
+        "G10:1.f"
+      ]
+    },
+    {
+      "sub_strand_code": "1.j",
+      "sub_strand_name": "Pronunciation and conducting meetings",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner conducts and participates in formal meetings with correct pronunciation",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "meeting_protocols",
+          "content": "Teacher: 'Agenda, chair, minutes. Opening: Good morning. Item 1...'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "chair_meeting",
+          "content": "Student chairs 10-min meeting: agenda, discussion, decisions, AOB",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "procedure_check",
+          "content": "If no agenda: 'Agenda first. Then discussion.'",
+          "success_criteria": null,
+          "correction_rule": "structure_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "participate_meeting",
+          "content": "Student: makes motion, seconds, votes, sums up action points",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_meeting_skills",
+          "content": "Student chairs/participates in 15-min meeting with correct protocol",
+          "success_criteria": "follows protocol, clear pronunciation, records decisions",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "conducts and participates in formal meetings with correct protocol",
+      "prerequisites": [
+        "G10:1.j"
+      ]
+    },
+    {
+      "sub_strand_code": "1.k",
+      "sub_strand_name": "Responsive listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner responds appropriately to varied oral input in real time",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "response_strategies",
+          "content": "Teacher: 'Acknowledge, clarify, question, agree/disagree, summarize.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "response_practice",
+          "content": "Student responds to 10 prompts: agree, disagree, clarify, summarize",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "response_quality",
+          "content": "If vague: 'Be specific. Which part? Why?'",
+          "success_criteria": null,
+          "correction_rule": "specificity_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "real_time_response",
+          "content": "Student responds in real-time to 5-min speaker without pausing",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_responsive_listening",
+          "content": "Student responds appropriately to 10 varied prompts in real time",
+          "success_criteria": "8/10 appropriate real-time responses",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "responds appropriately to varied oral input in real time",
+      "prerequisites": [
+        "G10:1.k"
+      ]
+    },
+    {
+      "sub_strand_code": "1.l",
+      "sub_strand_name": "Pronunciation and Emphatic Stress",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner uses emphatic stress to highlight key information",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "emphatic_stress",
+          "content": "Teacher: 'I didn't say HE did it. (Someone else). I didn't say he DID it. (Maybe he didn't.)'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "stress_shift",
+          "content": "Student reads 10 sentences, shifting stress to change meaning",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "meaning_check",
+          "content": "If same meaning: 'Shift stress. How does meaning change?'",
+          "success_criteria": null,
+          "correction_rule": "meaning_contrast"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "contextual_stress",
+          "content": "Student reads dialogue, applies emphatic stress appropriately",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_emphatic_stress",
+          "content": "Student uses emphatic stress to convey 5 different meanings",
+          "success_criteria": "5/5 meaning distinctions clear",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "uses emphatic stress to convey intended meaning",
+      "prerequisites": [
+        "G10:1.h"
+      ]
+    },
+    {
+      "sub_strand_code": "1.m",
+      "sub_strand_name": "Intensive listening/Viewing",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner analyzes audio-visual content for detail and inference",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "multimodal_analysis",
+          "content": "Teacher: 'Watch: What visual cues support the audio? Any contradictions?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "audiovisual_analysis",
+          "content": "Student watches 5-min clip, notes: audio-visual match/contradiction",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "modality_check",
+          "content": "If mismatch: 'Audio says happy. Face shows sad. Which do you believe?'",
+          "success_criteria": null,
+          "correction_rule": "modality_contrast"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "inference_from_media",
+          "content": "Student makes 3 inferences from audio-visual clip",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_multimodal",
+          "content": "Student identifies 3 audio-visual matches/contradictions + 2 inferences",
+          "success_criteria": "3 matches/contradictions + 2 valid inferences",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "analyzes audio-visual content for detail, contradiction, and inference",
+      "prerequisites": [
+        "G10:1.e"
+      ]
+    },
+    {
+      "sub_strand_code": "1.p",
+      "sub_strand_name": "Speaking fluency",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner speaks fluently on familiar and abstract topics",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "fluency_features",
+          "content": "Teacher: 'Pace, pausing, self-correction, fillers. Not speed.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "timed_speaking",
+          "content": "Student speaks 2 min on topic: target 100+ words, <3 pauses/min",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "fluency_feedback",
+          "content": "If hesitant: 'Use fillers: Well, let me think... not silence.'",
+          "success_criteria": null,
+          "correction_rule": "filler_modeling"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "extended_speaking",
+          "content": "Student speaks 3 min on abstract topic: environment, technology, ethics",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_fluency",
+          "content": "Student speaks 3 min: >100 wpm, <2 pauses/min, coherent",
+          "success_criteria": "3 min, >100 wpm, <2 pauses/min, coherent",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "speaks fluently on abstract topics at 100+ wpm with minimal pausing",
+      "prerequisites": [
+        "G10:1.p"
+      ]
+    },
+    {
+      "sub_strand_code": "1.q",
+      "sub_strand_name": "Selective listening",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner filters information for specific purposes from extended input",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "purposeful_listening",
+          "content": "Teacher: 'Set purpose: main idea? specific fact? speaker attitude?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "purposeful_listening",
+          "content": "Student listens to 3 texts with different purposes: gist, detail, attitude",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "purpose_check",
+          "content": "If wrong focus: 'Your purpose was details. What was the main idea?'",
+          "success_criteria": null,
+          "correction_rule": "purpose_reminder"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "multi_purpose_listening",
+          "content": "Student listens once, answers: gist + 2 details + speaker attitude",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_selective_listening",
+          "content": "Student extracts correct info for 3 different purposes from 1 text",
+          "success_criteria": "3/3 purposes fulfilled from single listening",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "filters information for different purposes from single input",
+      "prerequisites": [
+        "G10:1.g"
+      ]
+    },
+    {
+      "sub_strand_code": "1.r",
+      "sub_strand_name": "Speaking fluency",
+      "grade": "G10",
+      "strand": "listening_speaking",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner sustains fluent, coherent speech on abstract topics",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "extended_speaking",
+          "content": "Teacher: 'Structure: introduction, 3 points with evidence, conclusion.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "structured_speech",
+          "content": "Student delivers 3-min speech: intro, 3 points, conclusion",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "structure_check",
+          "content": "If rambling: 'What are your 3 points? Signal them: First... Second...'",
+          "success_criteria": null,
+          "correction_rule": "signposting_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "impromptu_speech",
+          "content": "Student: 2-min impromptu speech on unseen topic with 1-min prep",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_extended_speaking",
+          "content": "Student delivers 3-min coherent speech with clear structure",
+          "success_criteria": "3-min coherent speech, clear structure, appropriate vocab",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "sustains coherent, structured speech on abstract topics for 3+ minutes",
+      "prerequisites": [
+        "G10:1.p"
+      ]
+    },
+    {
+      "sub_strand_code": "2.a",
+      "sub_strand_name": "Reading fluency",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads grade-level texts fluently with accuracy and expression",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "fluent_reading",
+          "content": "Teacher reads passage: 100 wpm, phrasing, expression, 98% accuracy",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "repeated_reading",
+          "content": "Student reads same passage 3x: 1st decode, 2nd smooth, 3rd express",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "coach_fluency",
+          "content": "If monotone: 'Read with feeling. The dog is happy!' (excited tone)",
+          "success_criteria": null,
+          "correction_rule": "prosody_modeling"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "timed_reading",
+          "content": "Student reads new passage 1 min: target 100 wpm",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_fluency",
+          "content": "Cold read: 100 wpm @ 96% acc + expression",
+          "success_criteria": "100 wpm @ 96% acc + expression, 2 passages",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "reads unfamiliar text at 100 wpm, 96% accuracy, with expression",
+      "prerequisites": [
+        "G9:2.3"
+      ]
+    },
+    {
+      "sub_strand_code": "2.b",
+      "sub_strand_name": "Extensive reading",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads a variety of texts independently for pleasure and information",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "book_selection",
+          "content": "Teacher: 'Choose a book at your level. Read the blurb. Look at pictures.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "independent_reading",
+          "content": "Student reads self-selected book for 20 minutes daily",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "turn_page",
+          "content": "Teacher: 'Turn the page carefully.' Student: (turns page carefully)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "reading_response",
+          "content": "Student: writes summary, draws favorite scene, recommends to peer",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_extensive_reading",
+          "content": "Student reads 6+ books per term, completes logs, retells stories",
+          "success_criteria": "6+ books/term, complete logs",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "reads 6+ books per term independently with comprehension",
+      "prerequisites": [
+        "G9:2.b"
+      ]
+    },
+    {
+      "sub_strand_code": "2.c",
+      "sub_strand_name": "Intensive reading",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner analyzes texts closely for deep comprehension and inference",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "close_reading",
+          "content": "Teacher: 'Read 3x: 1) gist 2) detail 3) author craft.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "annotation",
+          "content": "Student annotates: ? for questions, ! for surprise, * for key point",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "inference",
+          "content": "Teacher: 'Text says X. What does it imply? Evidence?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "inference_practice",
+          "content": "Student makes inferences supported by text evidence",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "evidence_check",
+          "content": "If unsupported: 'Where in text? Quote the words.'",
+          "success_criteria": null,
+          "correction_rule": "evidence_requirement"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_intensive_reading",
+          "content": "Student answers literal + inferential + evaluative questions on text",
+          "success_criteria": "literal + inferential + evaluative accuracy >80%",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "analyzes texts closely for deep comprehension and inference",
+      "prerequisites": [
+        "G10:2.b"
+      ]
+    },
+    {
+      "sub_strand_code": "2.d",
+      "sub_strand_name": "Study skills",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner applies study skills for academic reading and research",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "note_taking_systems",
+          "content": "Teacher: 'Cornell notes, mind maps, annotation, summarizing.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "note_taking_practice",
+          "content": "Student takes Cornell notes from textbook chapter",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "summarizing",
+          "content": "Teacher: 'Main idea + 3 key details = summary. Delete trivial.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "summarizing_practice",
+          "content": "Student writes 50-word summaries of 5 textbook sections",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "summarizing_feedback",
+          "content": "If too long: 'Cut to 50 words. Main idea + 3 key details only.'",
+          "success_criteria": null,
+          "correction_rule": "conciseness_constraint"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_study_skills",
+          "content": "Student takes notes + writes 3 accurate summaries from textbook",
+          "success_criteria": "accurate notes + 3 concise summaries",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "applies note-taking, summarizing, and research skills for academic reading",
+      "prerequisites": [
+        "G10:2.b"
+      ]
+    },
+    {
+      "sub_strand_code": "2.e",
+      "sub_strand_name": "Intensive reading",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner analyzes texts closely for deep comprehension and inference",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "close_reading",
+          "content": "Teacher: 'Read 3x: 1) gist 2) detail 3) author craft.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "close_reading",
+          "content": "Student annotates text: ? for questions, ! for surprise, * for key point",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "inference",
+          "content": "Teacher: 'Text says X. What does it imply? Evidence?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "inference_practice",
+          "content": "Student makes inferences supported by text evidence",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "evidence_check",
+          "content": "If unsupported: 'Where in text? Quote the words.'",
+          "success_criteria": null,
+          "correction_rule": "evidence_requirement"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_intensive_reading",
+          "content": "Student answers literal + inferential + evaluative questions on text",
+          "success_criteria": "literal + inferential + evaluative accuracy >80%",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "analyzes texts closely for deep comprehension and inference",
+      "prerequisites": [
+        "G10:2.c"
+      ]
+    },
+    {
+      "sub_strand_code": "2.f",
+      "sub_strand_name": "Fluency",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads grade-level text at 100 wpm with 96% accuracy and expression",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "fluent_reading",
+          "content": "Teacher reads passage: appropriate pace, pauses at commas, expression",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "repeated_reading",
+          "content": "Student reads same passage 3x: 1st decode, 2nd smooth, 3rd express",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "coach_fluency",
+          "content": "If monotone: 'Read with feeling. The dog is happy!' (excited tone)",
+          "success_criteria": null,
+          "correction_rule": "prosody_modeling"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "timed_reading",
+          "content": "Student reads new passage 1 min: target 100 wpm",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_fluency",
+          "content": "Cold read: 100 wpm @ 96% acc + expression",
+          "success_criteria": "100 wpm @ 96% acc + expression, 2 passages",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "reads unfamiliar text at 100 wpm, 96% accuracy, with expression",
+      "prerequisites": [
+        "G9:2.3"
+      ]
+    },
+    {
+      "sub_strand_code": "2.g",
+      "sub_strand_name": "Extensive reading (advanced)",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads widely across genres, analyzes themes, and responds critically",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "genre_exploration",
+          "content": "Teacher: 'Explore fiction, non-fiction, poetry, drama. Compare themes across texts.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "wide_reading",
+          "content": "Student reads 10+ books/term across genres, maintains analytical journal",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "literary_analysis",
+          "content": "Teacher: 'Identify theme, author purpose, point of view, literary devices.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "literary_response",
+          "content": "Student writes analytical responses: theme, author craft, personal response",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_extensive_reading_mastery",
+          "content": "Student reads 10+ books/term, writes analytical responses for 5+ books",
+          "success_criteria": "10+ books/term, 5+ analytical responses",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "reads 10+ books/term across genres with analytical responses",
+      "prerequisites": [
+        "G10:2.b"
+      ]
+    },
+    {
+      "sub_strand_code": "2.h",
+      "sub_strand_name": "Extensive listening",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner comprehends extended oral texts as reading support",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "listening_reading_link",
+          "content": "Teacher: 'Listen first, then read. Compare: what did you hear vs read?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "listen_then_read",
+          "content": "Student listens to passage, then reads it, notes differences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "modalities_compare",
+          "content": "If mismatch: 'Audio had pauses. Text has commas. Both show pauses.'",
+          "success_criteria": null,
+          "correction_rule": "modality_compare"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "compare_modalities",
+          "content": "Student compares audio vs text of same passage",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_listening_reading",
+          "content": "Student identifies 5 similarities/differences between audio and text",
+          "success_criteria": "5 accurate comparisons",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "integrates listening and reading for deeper comprehension",
+      "prerequisites": [
+        "G10:2.a"
+      ]
+    },
+    {
+      "sub_strand_code": "2.i",
+      "sub_strand_name": "Critical reading",
+      "grade": "G10",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner evaluates texts critically for bias, credibility, and argument quality",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "critical_lens",
+          "content": "Teacher: 'Author's purpose? Evidence? Bias? Logical fallacies?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "critical_analysis",
+          "content": "Student evaluates: claim, evidence, reasoning, counterarguments",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "source_evaluation",
+          "content": "Teacher: 'Authority, currency, accuracy, purpose, bias (CRAAP test).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "source_eval",
+          "content": "Student evaluates 3 sources on same topic using CRAAP",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "credibility_check",
+          "content": "If accepts uncritically: 'Who wrote this? Why? What's missing?'",
+          "success_criteria": null,
+          "correction_rule": "craap_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_critical_reading",
+          "content": "Student evaluates 3 sources: claim, evidence, bias, credibility",
+          "success_criteria": "3 sources evaluated with CRAAP criteria",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "evaluates texts for bias, credibility, argument quality using criteria",
+      "prerequisites": [
+        "G10:2.e"
+      ]
+    },
+    {
+      "sub_strand_code": "3.a",
+      "sub_strand_name": "Word classes",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner identifies and uses all word classes with nuanced subcategories",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "explicit_nouns",
+          "content": "Teacher: 'Nouns name people, places, things, ideas. Concrete/abstract, count/noncount.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "noun_classification",
+          "content": "Student classifies 30 nouns into subcategories",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "explicit_verbs",
+          "content": "Teacher: 'Verbs show action or state. Transitive/intransitive, linking, auxiliary.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "verb_identification",
+          "content": "Student identifies verbs + type in 20 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "explicit_adjectives",
+          "content": "Teacher: 'Adjectives describe nouns. Comparative/superlative, coordinate, cumulative.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "adjective_analysis",
+          "content": "Student classifies adjectives by type, position, degree",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "explicit_adverbs",
+          "content": "Teacher: 'Adverbs tell how/when/where/degree. Manner, place, time, degree, frequency.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "adverb_analysis",
+          "content": "Student identifies adverbs by type, position, function",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "function_words",
+          "content": "Teacher: 'Pronouns, prepositions, conjunctions, determiners, interjections.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "function_word_id",
+          "content": "Student identifies function words in 10 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_word_classes",
+          "content": "Student classifies 50 words into all classes/subcategories correctly",
+          "success_criteria": "48/50 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "identifies and classifies all word classes with subcategories",
+      "prerequisites": [
+        "G9:3.2"
+      ]
+    },
+    {
+      "sub_strand_code": "3.b",
+      "sub_strand_name": "Word classes (advanced application)",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner applies word class knowledge in varied contexts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "word_class_application",
+          "content": "Teacher: 'Identify word class in context. The *run* (noun) vs He will *run* (verb).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "contextual_classification",
+          "content": "Student classifies 30 words by class in context",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "ambiguity_resolution",
+          "content": "If ambiguous: 'Test: can it take -s? -ed? -ly? the __?'",
+          "success_criteria": null,
+          "correction_rule": "morphological_tests"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "conversion",
+          "content": "Student converts: verb→noun (decide→decision), noun→verb (email→email)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_application",
+          "content": "Student applies word class knowledge in 30 contextual items",
+          "success_criteria": "28/30 correct in context",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "applies word class knowledge flexibly in context",
+      "prerequisites": [
+        "G10:3.a"
+      ]
+    },
+    {
+      "sub_strand_code": "3.c",
+      "sub_strand_name": "Word classes (consolidation)",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner consolidates word class knowledge across contexts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "mixed_practice",
+          "content": "Teacher: 'Identify all word classes in this paragraph. Justify each.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "comprehensive_analysis",
+          "content": "Student analyzes 200-word text: identifies every word class",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "error_analysis",
+          "content": "If errors: 'Why did you tag X as Y? What test confirms?'",
+          "success_criteria": null,
+          "correction_rule": "justification_requirement"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "peer_review",
+          "content": "Students exchange analyses, discuss discrepancies",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_consolidation",
+          "content": "Student analyzes 200-word text: 95% word class accuracy",
+          "success_criteria": "95% word class accuracy in extended text",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "applies word class knowledge consistently across extended texts",
+      "prerequisites": [
+        "G10:3.b"
+      ]
+    },
+    {
+      "sub_strand_code": "3.d",
+      "sub_strand_name": "Phrases",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner identifies and constructs noun, verb, adjective, adverb, prepositional phrases",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "phrase_types",
+          "content": "Teacher: 'NP: the big red car. VP: has been waiting. PP: in the morning. AdjP: very happy.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "phrase_identification",
+          "content": "Student identifies 5 phrase types in 10 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "phrase_structure",
+          "content": "Teacher: 'Head + modifiers. NP = Det + Adj* + N + PP*. VP = Aux* + V + NP/PP.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "phrase_structure",
+          "content": "Student diagrams structure of 10 phrases",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "phrase_function",
+          "content": "Teacher: 'NP = subject/object. VP = predicate. PP = adverbial/adjectival.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "function_identification",
+          "content": "Student identifies function of 20 phrases in context",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_phrases",
+          "content": "Student identifies and analyzes 30 phrases: type, structure, function",
+          "success_criteria": "25/30 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "identifies, analyzes, and uses phrases with correct structure and function",
+      "prerequisites": [
+        "G10:3.a"
+      ]
+    },
+    {
+      "sub_strand_code": "3.e",
+      "sub_strand_name": "Phrases (advanced)",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner constructs and manipulates complex phrases",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "complex_np",
+          "content": "Teacher: 'NP with multiple embeddings: The [very old] [man [who lived here]].'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "complex_np_construction",
+          "content": "Student builds 10 complex NPs with multiple embeddings",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "vp_complexity",
+          "content": "Teacher: 'VP chains: might have been being repaired. Modal + perf + prog + pass.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "vp_construction",
+          "content": "Student builds 10 complex VPs with auxiliary chains",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_complex_phrases",
+          "content": "Student constructs 10 complex NPs and 10 complex VPs correctly",
+          "success_criteria": "15/20 complex phrases correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "constructs and analyzes complex noun and verb phrases",
+      "prerequisites": [
+        "G10:3.d"
+      ]
+    },
+    {
+      "sub_strand_code": "3.f",
+      "sub_strand_name": "Clauses",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner identifies and uses independent and dependent clauses",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "clause_types",
+          "content": "Teacher: 'Independent: subject + verb. Dependent: subordinator + subject + verb.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "clause_identification",
+          "content": "Student identifies main and subordinate clauses in 20 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "subordinate_types",
+          "content": "Teacher: 'Adverbial (when, because), relative (who, which), noun (that, whether).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "subordinate_classification",
+          "content": "Student classifies 20 subordinate clauses by type",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "clause_combining",
+          "content": "Teacher: 'Coordination (and, but, or). Subordination (because, although, if).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "clause_combining",
+          "content": "Student combines 10 pairs of simple sentences into complex",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_clauses",
+          "content": "Student identifies, classifies, and combines clauses correctly (20/25)",
+          "success_criteria": "20/25 correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "identifies, classifies, and combines clauses correctly",
+      "prerequisites": [
+        "G10:3.d"
+      ]
+    },
+    {
+      "sub_strand_code": "3.g",
+      "sub_strand_name": "Clauses (advanced)",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner constructs and analyzes complex clause structures",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "complex_clauses",
+          "content": "Teacher: 'Non-finite clauses (-ing, -ed, to). Reduced relative clauses. Elliptical clauses.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "non_finite_clauses",
+          "content": "Student converts 10 finite clauses to non-finite",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "clause_embedding",
+          "content": "Teacher: 'Multi-level embedding: He said [that she thought [that it was late]].'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "embedding_practice",
+          "content": "Student writes 5 sentences with 3+ levels of embedding",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_advanced_clauses",
+          "content": "Student analyzes/writes sentences with 3+ levels of embedding",
+          "success_criteria": "5/5 sentences with 3+ embedding levels correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "constructs and analyzes sentences with multiple levels of clause embedding",
+      "prerequisites": [
+        "G10:3.f"
+      ]
+    },
+    {
+      "sub_strand_code": "3.h",
+      "sub_strand_name": "Sentence structure",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner analyzes and constructs varied sentence structures",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "sentence_types",
+          "content": "Teacher: 'Simple, compound, complex, compound-complex. By structure and purpose.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "sentence_classification",
+          "content": "Student classifies 20 sentences by structure and purpose",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "sentence_variety",
+          "content": "Teacher: 'Combine: coordination (and, but). Subordination (because, although).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "sentence_combining",
+          "content": "Student combines 10 pairs of simple sentences into complex",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "syntactic_complexity",
+          "content": "Teacher: 'Embedding, coordination, subordination for complexity.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "complexity_practice",
+          "content": "Student writes 10 sentences with varied structures",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_sentence_structure",
+          "content": "Student writes 10 sentences: 4 types, 3+ openings, varied complexity",
+          "success_criteria": "10 sentences: 4 types, 3+ openings, varied complexity",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "constructs varied sentence structures with syntactic complexity",
+      "prerequisites": [
+        "G10:3.g"
+      ]
+    },
+    {
+      "sub_strand_code": "3.i",
+      "sub_strand_name": "Sentences",
+      "grade": "G10",
+      "strand": "language_use",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner constructs grammatically correct, varied, and effective sentences",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "sentence_correctness",
+          "content": "Teacher: 'Subject-verb agreement, tense consistency, parallelism, no fragments/run-ons.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "error_correction",
+          "content": "Student corrects 20 sentences with agreement, tense, parallelism errors",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "sentence_effectiveness",
+          "content": "Teacher: 'Conciseness, clarity, emphasis, rhythm. Avoid wordiness.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "revision_practice",
+          "content": "Student revises 5 wordy sentences for conciseness and clarity",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_sentence_quality",
+          "content": "Student writes 10 error-free, varied, effective sentences",
+          "success_criteria": "10 sentences: error-free, varied structure, clear",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "writes grammatically correct, varied, and effective sentences",
+      "prerequisites": [
+        "G10:3.h"
+      ]
+    },
+    {
+      "sub_strand_code": "4.a",
+      "sub_strand_name": "Sentence fluency",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner writes fluent, rhythmic sentences with varied structure",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "rhythm_flow",
+          "content": "Teacher: 'Vary length. Short for impact. Long for flow. Read aloud to hear rhythm.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "rhythm_practice",
+          "content": "Student writes paragraph, reads aloud, revises for rhythm",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "transition_flow",
+          "content": "Teacher: 'Transitions: however, moreover, consequently, similarly, in contrast.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "transition_practice",
+          "content": "Student writes paragraph with 5+ varied transitions",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "flow_feedback",
+          "content": "If choppy: 'Combine. Use transition. Read aloud.'",
+          "success_criteria": null,
+          "correction_rule": "oral_auditing"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_fluency",
+          "content": "Student writes 200-word text: varied length, smooth transitions, readable aloud",
+          "success_criteria": "200 words: varied length, smooth transitions, reads smoothly",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "writes fluent, rhythmic text with effective transitions",
+      "prerequisites": [
+        "G10:3.i"
+      ]
+    },
+    {
+      "sub_strand_code": "4.b",
+      "sub_strand_name": "Mechanics of writing: Spelling",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner spells accurately using rules, patterns, and strategies",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "spelling_rules",
+          "content": "Teacher: 'i before e except after c. Drop e + ing. Double consonant: run→running.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "rule_application",
+          "content": "Student applies 10 spelling rules to 50 words",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "morphological_spelling",
+          "content": "Teacher: 'Prefixes (un-, re-), roots (port, struct), suffixes (-tion, -able).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "morphological_spelling",
+          "content": "Student spells 20 words using morphological analysis",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "homophone_homograph",
+          "content": "Teacher: 'their/there/they're. affect/effect. principle/principal.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "confusable_words",
+          "content": "Student writes 20 sentences with target confusable words",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_spelling",
+          "content": "Student spells 50 words in context: 95% accuracy",
+          "success_criteria": "48/50 correct in context",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "spells accurately using rules, morphology, and context",
+      "prerequisites": [
+        "G10:4.a"
+      ]
+    },
+    {
+      "sub_strand_code": "4.c",
+      "sub_strand_name": "Elements of effective writing",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner applies elements of effective writing: unity, coherence, emphasis, clarity",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "unity_coherence",
+          "content": "Teacher: 'Unity: one main idea per paragraph. Coherence: logical flow, transitions.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "unity_coherence_check",
+          "content": "Student evaluates 5 paragraphs for unity and coherence",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "emphasis_clarity",
+          "content": "Teacher: 'Emphasis: position (start/end), repetition, parallelism. Clarity: precise words, active voice.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "emphasis_clarity_practice",
+          "content": "Student revises 5 paragraphs for emphasis and clarity",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "conciseness_precision",
+          "content": "Teacher: 'Cut deadwood: due to the fact that → because. Active > passive.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "conciseness_practice",
+          "content": "Student revises 5 wordy sentences for conciseness",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_elements",
+          "content": "Student writes 300-word text: unified, coherent, emphatic, clear, concise",
+          "success_criteria": "300 words: unified, coherent, emphatic, clear, concise",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "writes unified, coherent, emphatic, clear, concise prose",
+      "prerequisites": [
+        "G10:4.b"
+      ]
+    },
+    {
+      "sub_strand_code": "4.d",
+      "sub_strand_name": "Mechanics of Writing: Punctuation",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner applies punctuation marks correctly for clarity and effect",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "comma_rules",
+          "content": "Teacher: 'Series, introductory elements, compound sentences, nonrestrictive clauses, appositives.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "comma_practice",
+          "content": "Student punctuates 20 sentences with commas correctly",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "semicolon_colon",
+          "content": "Teacher: 'Semicolon: related independent clauses. Colon: list, explanation, quote.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "semicolon_colon_practice",
+          "content": "Student uses semicolons/colons correctly in 10 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "apostrophe_quotation",
+          "content": "Teacher: 'Possession (dog's), contraction (it's). Quotes: direct speech, titles.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "apostrophe_quote_practice",
+          "content": "Student punctuates 10 sentences with apostrophes and quotes",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "dash_parentheses",
+          "content": "Teacher: 'Dash: emphasis, interruption. Parentheses: aside, clarification.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "dash_paren_practice",
+          "content": "Student uses dashes and parentheses in 5 sentences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_punctuation",
+          "content": "Student punctuates 500-word text with 95% accuracy",
+          "success_criteria": "95% punctuation accuracy in 500-word text",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "uses all punctuation marks correctly for clarity and effect",
+      "prerequisites": [
+        "G10:4.c"
+      ]
+    },
+    {
+      "sub_strand_code": "4.e",
+      "sub_strand_name": "The Writing Process",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner applies the writing process: prewriting, drafting, revising, editing, publishing",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "prewriting",
+          "content": "Teacher: 'Brainstorm, mind map, outline. Thesis statement. Audience, purpose.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "prewriting",
+          "content": "Student: brainstorms, mind maps, writes thesis, outlines 300-word essay",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "drafting",
+          "content": "Teacher: 'Write fast. Don't edit. Get ideas down. Follow outline.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "drafting",
+          "content": "Student writes first draft following outline (300 words)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "revising",
+          "content": "Teacher: 'ARMS: Add, Remove, Move, Substitute. Big picture first.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "revising",
+          "content": "Student revises draft: ARMS checklist, peer feedback",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "editing",
+          "content": "Teacher: 'CUPS: Capitalization, Usage, Punctuation, Spelling.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "editing",
+          "content": "Student self-edits with CUPS, peer edits, teacher conferences",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "publishing",
+          "content": "Teacher: 'Final format: typed, formatted, illustrated, shared.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "publishing",
+          "content": "Student produces final polished piece with formatting",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_process",
+          "content": "Student completes full process: plan → draft → revise → edit → publish",
+          "success_criteria": "complete portfolio: plan, draft, revisions, edits, final copy",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "executes full writing process independently for extended composition",
+      "prerequisites": [
+        "G10:4.d"
+      ]
+    },
+    {
+      "sub_strand_code": "4.f",
+      "sub_strand_name": "Creative writing",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner writes original imaginative texts with literary techniques",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "narrative_elements",
+          "content": "Teacher: 'Plot: exposition, rising action, climax, falling action, resolution.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "plot_design",
+          "content": "Student designs story arc: exposition, rising action, climax, resolution",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "characterization",
+          "content": "Teacher: 'Show, don't tell. Dialogue, action, internal monologue, foil characters.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "character_development",
+          "content": "Student writes character sketch with dialogue, action, internal monologue",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "descriptive_language",
+          "content": "Teacher: 'Show, don't tell. Sensory details. Figurative language. Sensory imagery.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "descriptive_writing",
+          "content": "Student writes descriptive paragraph using 5 senses + figurative language",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "literary_devices",
+          "content": "Teacher: 'Metaphor, simile, personification, irony, foreshadowing, symbolism.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "device_practice",
+          "content": "Student writes paragraph with 3+ literary devices",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "complete_story",
+          "content": "Student writes 800-word story: plot, character, setting, devices",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "creative_feedback",
+          "content": "Teacher: 'Engaging opening? Consistent POV? Satisfying resolution? Devices effective?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "final_polish",
+          "content": "Student revises story: structure, character, setting, devices, conventions",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_creative",
+          "content": "Student writes 1000-word story: plot, character, setting, devices, conventions",
+          "success_criteria": "1000-word story: coherent plot, developed characters, vivid setting, devices, conventions",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "writes original narrative with plot, character, setting, literary devices, conventions",
+      "prerequisites": [
+        "G10:4.c"
+      ]
+    },
+    {
+      "sub_strand_code": "4.g",
+      "sub_strand_name": "Functional writing",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner writes practical texts for real-world purposes and audiences",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "formal_letter",
+          "content": "Teacher: 'Block format: sender addr, date, recipient addr, subject, salutation, body, close, sig.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "formal_letter",
+          "content": "Student writes: complaint letter to business, request letter to principal",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "report_writing",
+          "content": "Teacher: 'Title, intro, methodology, findings, conclusion, recommendations.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "report_writing",
+          "content": "Student writes report on school event with headings and bullet points",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "guided_composition",
+          "content": "Teacher provides outline. Student writes 3-paragraph essay with thesis.",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "guided_essay",
+          "content": "Student writes 5-paragraph essay using outline",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "summary_writing",
+          "content": "Teacher: 'Main idea + key details. No opinion. Own words. 1/3 original length.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "summary_writing",
+          "content": "Student summarizes 300-word text in 100 words",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_functional",
+          "content": "Student writes: formal letter, report, summary - all correct format",
+          "success_criteria": "3 functional texts: correct format, appropriate tone, error-free",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces functional texts: letters, reports, summaries with correct format",
+      "prerequisites": [
+        "G10:4.c"
+      ]
+    },
+    {
+      "sub_strand_code": "4.h",
+      "sub_strand_name": "Functional writing (advanced)",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner writes complex functional texts for academic and professional contexts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "argumentative_essay",
+          "content": "Teacher: 'Thesis, evidence, counterargument, rebuttal. Logical structure.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "argument_essay",
+          "content": "Student writes 800-word argumentative essay with thesis, evidence, counterclaim",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "research_report",
+          "content": "Teacher: 'Introduction, literature review, methodology, results, discussion, conclusion.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "research_report",
+          "content": "Student writes 1000-word research report with citations",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "proposal_writing",
+          "content": "Teacher: 'Problem, objectives, methodology, timeline, budget, evaluation.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "proposal_writing",
+          "content": "Student writes project proposal for school improvement",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "minutes_agenda",
+          "content": "Teacher: 'Agenda: items, time, owner. Minutes: present, apologies, matters arising, actions.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "minutes_practice",
+          "content": "Student writes minutes of mock meeting with action items",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_advanced_functional",
+          "content": "Student produces: argumentative essay + research report + minutes - all professional",
+          "success_criteria": "3 advanced functional texts: correct format, persuasive, error-free",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces advanced functional texts: essays, reports, minutes professionally",
+      "prerequisites": [
+        "G10:4.g"
+      ]
+    },
+    {
+      "sub_strand_code": "4.i",
+      "sub_strand_name": "Functional writing (consolidation)",
+      "grade": "G10",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner independently selects and produces appropriate functional text for given context",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "context_analysis",
+          "content": "Teacher: 'Analyze: purpose, audience, format, tone. Then choose form.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "form_selection",
+          "content": "Student: given 5 scenarios, selects and justifies appropriate text type",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "independent_production",
+          "content": "Student: given brief, plans, drafts, revises, edits, publishes appropriate text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "holistic_feedback",
+          "content": "Teacher evaluates: form, content, language, conventions, audience awareness",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_independent_functional",
+          "content": "Student independently produces 3 appropriate functional texts for varied briefs",
+          "success_criteria": "3 texts: appropriate form, content, language, conventions",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "independently selects and produces appropriate functional texts for varied contexts",
+      "prerequisites": [
+        "G10:4.h"
+      ]
+    }
+  ],
+  "G11": [
+    {
+      "sub_strand_code": "1.1",
+      "sub_strand_name": "Critical Listening and Analysis",
+      "grade": "G11",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner evaluates complex oral texts for rhetorical strategies, bias, and credibility",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "rhetorical_analysis",
+          "content": "Teacher: 'Identify: ethos, pathos, logos. What is the speaker's purpose? Audience?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "rhetorical_analysis",
+          "content": "Student analyzes 3 speeches: identifies appeals, fallacies, audience adaptation",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "deepen_analysis",
+          "content": "If surface-level: 'What assumptions underlie this argument? What's omitted?'",
+          "success_criteria": null,
+          "correction_rule": "probe_assumptions"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "comparative_analysis",
+          "content": "Student compares 2 speeches on same topic: different rhetorical strategies",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_rhetorical_analysis",
+          "content": "Student analyzes new speech: 3 rhetorical strategies + effect on audience",
+          "success_criteria": "3 strategies identified + effect explained",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "analyzes rhetorical strategies and their effects in complex oral texts",
+      "prerequisites": [
+        "G10:1.c"
+      ]
+    },
+    {
+      "sub_strand_code": "1.2",
+      "sub_strand_name": "Speaking Fluency and Expression (advanced)",
+      "grade": "G11",
+      "strand": "listening_speaking",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner delivers sustained, coherent speech with rhetorical sophistication",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "rhetorical_speaking",
+          "content": "Teacher: 'Use anaphora, antithesis, parallelism. Pace for impact.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "rhetorical_speech",
+          "content": "Student delivers 5-min speech using 3+ rhetorical devices",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "rhetoric_feedback",
+          "content": "If flat: 'Where is the climax? Build to it. Use anaphora for emphasis.'",
+          "success_criteria": null,
+          "correction_rule": "rhetorical_device_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "impromptu_advanced",
+          "content": "Student: 3-min impromptu speech on complex topic with 2-min prep",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_advanced_speaking",
+          "content": "Student: 5-min speech with 3+ rhetorical devices, clear structure, audience awareness",
+          "success_criteria": "5-min speech: 3+ devices, clear structure, audience awareness",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "delivers sophisticated speeches with rhetorical control and audience awareness",
+      "prerequisites": [
+        "G10:1.r"
+      ]
+    },
+    {
+      "sub_strand_code": "1.3",
+      "sub_strand_name": "Pronunciation and Prosodic Control (mastery)",
+      "grade": "G11",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner masters prosodic features for communicative effect",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "prosodic_mastery",
+          "content": "Teacher: 'Intonation contours: declarative fall, question rise, continuation rise.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "intonation_contours",
+          "content": "Student reads 10 sentences with specified intonation patterns",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "prosody_correction",
+          "content": "If monotone: 'Map the pitch. Where does it rise? fall? stay level?'",
+          "success_criteria": null,
+          "correction_rule": "pitch_mapping"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "prosodic_variation",
+          "content": "Student reads same text 3 ways: neutral, persuasive, skeptical",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_prosodic_control",
+          "content": "Student reads text 3 ways with distinct, appropriate prosody",
+          "success_criteria": "3 distinct, appropriate prosodic realizations",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "controls intonation, stress, rhythm for intended communicative effect",
+      "prerequisites": [
+        "G10:1.l"
+      ]
+    },
+    {
+      "sub_strand_code": "2.1",
+      "sub_strand_name": "Intensive reading (critical analysis)",
+      "grade": "G11",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner performs close reading with attention to authorial craft and ideology",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "ideological_analysis",
+          "content": "Teacher: 'What values does the text promote? Whose perspective is centered?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "ideological_analysis",
+          "content": "Student identifies implicit values, assumptions, power dynamics in text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "intertextuality",
+          "content": "Teacher: 'How does this text reference, echo, or subvert other texts?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "intertextual_analysis",
+          "content": "Student traces allusions, parodies, adaptations in a literary text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "critical_depth",
+          "content": "If surface-level: 'What social/historical context shapes this text?'",
+          "success_criteria": null,
+          "correction_rule": "contextualization_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_critical_reading",
+          "content": "Student: ideology + intertextuality + authorial choice analysis of new text",
+          "success_criteria": "ideology + intertextuality + 3 authorial choices identified",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "performs ideological and intertextual analysis of complex texts",
+      "prerequisites": [
+        "G10:2.i"
+      ]
+    },
+    {
+      "sub_strand_code": "2.2",
+      "sub_strand_name": "Extensive reading (independent research)",
+      "grade": "G11",
+      "strand": "reading",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner designs and executes independent reading inquiry",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "inquiry_design",
+          "content": "Teacher: 'Form research question. Select 5+ sources. Plan analysis method.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "research_design",
+          "content": "Student: question, 5+ sources, analysis plan, timeline",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "independent_reading",
+          "content": "Student reads 8+ sources, maintains annotated bibliography",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "progress_check",
+          "content": "Weekly: 'What patterns emerge? What gaps remain? Revise question?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "synthesis_paper",
+          "content": "Student writes 2000-word synthesis with argument from sources",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_research_reading",
+          "content": "Student: 2500-word synthesis with thesis, evidence, synthesis, citations",
+          "success_criteria": "coherent thesis, 8+ sources synthesized, accurate citations",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "conducts independent reading inquiry producing synthesized research paper",
+      "prerequisites": [
+        "G10:2.g"
+      ]
+    },
+    {
+      "sub_strand_code": "2.3",
+      "sub_strand_name": "Fluency and comprehension (mastery)",
+      "grade": "G11",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads complex academic texts at 120 wpm with 98% accuracy and critical engagement",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "academic_fluency",
+          "content": "Teacher reads academic abstract: 130 wpm, precise prosody, no regressions",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "academic_fluency",
+          "content": "Student reads 3 academic abstracts: 120+ wpm, 98% acc, appropriate prosody",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "academic_prosody",
+          "content": "If halting: 'Group by syntactic units. The subject... verb... object.'",
+          "success_criteria": null,
+          "correction_rule": "syntactic_chunking"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "comprehension_check",
+          "content": "Student answers 10 inferential questions on unfamiliar academic text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_academic_fluency",
+          "content": "Cold read: 120 wpm @ 98% acc + 8/10 inferential questions correct",
+          "success_criteria": "120 wpm @ 98% + 8/10 inferential correct",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "reads academic texts at 120 wpm, 98% accuracy, with deep comprehension",
+      "prerequisites": [
+        "G10:2.f"
+      ]
+    },
+    {
+      "sub_strand_code": "3.1",
+      "sub_strand_name": "Grammar in Context (advanced syntax)",
+      "grade": "G11",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner manipulates complex syntactic structures for rhetorical effect",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "syntactic_manipulation",
+          "content": "Teacher: 'Fronting: Never have I seen... Cleft: It was John who... Inversion: Rarely do I...'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "syntactic_manipulation",
+          "content": "Student rewrites 10 sentences using: fronting, cleft, inversion, extraposition",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "information_structure",
+          "content": "Teacher: 'Given-new, theme-rheme, focus. End-weight principle.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "information_packaging",
+          "content": "Student rewrites 5 paragraphs optimizing given-new flow",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "flow_feedback",
+          "content": "If disjointed: 'Old info first. New info at end. Check theme-rheme.'",
+          "success_criteria": null,
+          "correction_rule": "theme_rheme_check"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_discourse_grammar",
+          "content": "Student writes 500-word text: cohesive, coherent, appropriate information structure",
+          "success_criteria": "cohesive, coherent, optimal information structure throughout",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "manipulates syntax for rhetorical effect and optimal information flow",
+      "prerequisites": [
+        "G10:3.h"
+      ]
+    },
+    {
+      "sub_strand_code": "3.2",
+      "sub_strand_name": "Advanced Verb Systems",
+      "grade": "G11",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner masters complex verb forms and their discourse functions",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "modal_nuance",
+          "content": "Teacher: 'Epistemic vs deontic: must (certainty vs obligation). Futurity: will vs be going to.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "modality_analysis",
+          "content": "Student identifies modal type and force in 20 examples",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "aspect_perfection",
+          "content": "Teacher: 'Perfective vs imperfective. Progressive: temporary vs permanent.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "aspect_analysis",
+          "content": "Student explains aspect choice in 10 authentic texts",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "voice_alternation",
+          "content": "Teacher: 'Passive for focus shift. Get-passive vs be-passive. Causative get/have.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "voice_manipulation",
+          "content": "Student transforms 10 active→passive, chooses focus appropriately",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_advanced_verbs",
+          "content": "Student: 20 items covering modality, aspect, voice with 90% accuracy",
+          "success_criteria": "18/20 correct across all verb systems",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "controls complex verb systems for precise meaning",
+      "prerequisites": [
+        "G10:3.g"
+      ]
+    },
+    {
+      "sub_strand_code": "3.3",
+      "sub_strand_name": "Cohesion and Coherence (discourse grammar)",
+      "grade": "G11",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner creates and analyzes cohesive, coherent extended discourse",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "cohesive_devices",
+          "content": "Teacher: 'Reference, substitution, ellipsis, conjunction, lexical cohesion.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "cohesion_analysis",
+          "content": "Student maps cohesive chains in 1000-word text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "coherence_relations",
+          "content": "Teacher: 'Elaboration, extension, enhancement. Logical vs temporal vs causal.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "coherence_mapping",
+          "content": "Student maps coherence relations in 500-word text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "coherence_feedback",
+          "content": "If gap: 'Reader needs bridge here. Add: For example / As a result / In contrast.'",
+          "success_criteria": null,
+          "correction_rule": "relation_explicitness"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_discourse_grammar",
+          "content": "Student writes 500-word text: cohesive chains + logical coherence throughout",
+          "success_criteria": "dense cohesive chains + logical coherence throughout",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces extended discourse with dense cohesion and logical coherence",
+      "prerequisites": [
+        "G11:3.1"
+      ]
+    },
+    {
+      "sub_strand_code": "4.1",
+      "sub_strand_name": "Academic Writing (research and argument)",
+      "grade": "G11",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner produces substantial academic writing with scholarly conventions",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "research_paper_structure",
+          "content": "Teacher: 'Abstract, introduction (CARS model), lit review, method, results, discussion, refs.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "research_paper",
+          "content": "Student writes 2500-word research paper: IMRaD + abstract + refs",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "argumentation",
+          "content": "Teacher: 'Toulmin model: claim, grounds, warrant, backing, qualifier, rebuttal.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "argument_construction",
+          "content": "Student writes 2000-word argument with full Toulmin structure",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "academic_rigor",
+          "content": "If weak warrant: 'How does evidence support claim? Add backing.'",
+          "success_criteria": null,
+          "correction_rule": "warrant_check"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_academic_writing",
+          "content": "Student produces 3000-word research paper: IMRaD, citations, argument",
+          "success_criteria": "3000-word paper: IMRaD, cited sources, coherent argument",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces publication-ready academic research paper with full scholarly apparatus",
+      "prerequisites": [
+        "G10:4.f"
+      ]
+    },
+    {
+      "sub_strand_code": "4.2",
+      "sub_strand_name": "Professional and Technical Writing",
+      "grade": "G11",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner produces professional documents for workplace and civic contexts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "professional_genres",
+          "content": "Teacher: 'Memo, proposal, feasibility study, policy brief, executive summary.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "professional_portfolio",
+          "content": "Student produces: memo + proposal + executive summary (each 500 words)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "digital_writing",
+          "content": "Teacher: 'Web writing: scannable, inverted pyramid, hyperlinks, accessibility.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "digital_content",
+          "content": "Student writes: blog post + webpage + email newsletter (each 300 words)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "audience_adaptation",
+          "content": "If too academic: 'Who reads this? Adjust jargon, tone, structure.'",
+          "success_criteria": null,
+          "correction_rule": "audience_analysis"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_professional_writing",
+          "content": "Student produces 4 professional documents for distinct audiences/purposes",
+          "success_criteria": "4 documents: appropriate genre, tone, format for each audience",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces polished professional documents for diverse real-world contexts",
+      "prerequisites": [
+        "G10:4.h"
+      ]
+    },
+    {
+      "sub_strand_code": "4.3",
+      "sub_strand_name": "Literary Analysis and Creative Writing (advanced)",
+      "grade": "G11",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner produces sophisticated literary analysis and original creative work",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "literary_analysis",
+          "content": "Teacher: 'Theory lenses: feminist, postcolonial, psychoanalytic, ecocritical.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "theoretical_analysis",
+          "content": "Student writes 1500-word analysis applying 2 theoretical lenses",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "creative_craft",
+          "content": "Teacher: 'Metafiction, unreliable narrator, fragmentation, intertextuality.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "experimental_writing",
+          "content": "Student writes 2000-word story using 2+ experimental techniques",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "craft_feedback",
+          "content": "If derivative: 'What's your twist? Subvert the trope. Make it strange.'",
+          "success_criteria": null,
+          "correction_rule": "innovation_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_advanced_creative",
+          "content": "Student: 2000-word analysis + 2000-word creative piece, both publication-ready",
+          "success_criteria": "analysis: theoretical depth; creative: innovation, craft",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces sophisticated literary criticism and innovative creative writing",
+      "prerequisites": [
+        "G10:4.f"
+      ]
+    },
+    {
+      "sub_strand_code": "4.4",
+      "sub_strand_name": "Writing for Digital and Multimodal Contexts",
+      "grade": "G11",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner composes effective multimodal texts for digital platforms",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "multimodal_composition",
+          "content": "Teacher: 'Text + image + audio + video + hypertext. Design for scroll, scan, click.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "multimodal_project",
+          "content": "Student creates: webpage / blog post / video script / podcast script (choose 2)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "digital_rhetoric",
+          "content": "Teacher: 'Affordances: hyperlink, embed, comment, share. Rhetoric for scan-readers.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "rhetorical_design",
+          "content": "Student annotates own work: rhetorical choices for digital affordances",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "usability_feedback",
+          "content": "If cluttered: 'Cognitive load. White space. Hierarchy. Scan test: 5 sec.'",
+          "success_criteria": null,
+          "correction_rule": "usability_heuristics"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_multimodal",
+          "content": "Student produces 2 publishable multimodal pieces with rhetorical rationale",
+          "success_criteria": "2 pieces: effective multimodal rhetoric, usability, accessibility",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "creates effective multimodal compositions for digital platforms",
+      "prerequisites": [
+        "G10:4.f"
+      ]
+    }
+  ],
+  "G12": [
+    {
+      "sub_strand_code": "1.1",
+      "sub_strand_name": "Critical Discourse Analysis",
+      "grade": "G12",
+      "strand": "listening_speaking",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner analyzes complex spoken discourse for ideology, power, and social context",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "critical_discourse_analysis",
+          "content": "Teacher: 'CDA: text, discursive practice, social practice. Power relations in language.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "cda_practice",
+          "content": "Student analyzes political speech / media discourse: power, ideology, resistance",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "deepen_cda",
+          "content": "If descriptive: 'What social structures does this reproduce? Who benefits?'",
+          "success_criteria": null,
+          "correction_rule": "power_analysis_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "comparative_cda",
+          "content": "Student compares 2 discourses on same issue: dominant vs counter-discourse",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_cda",
+          "content": "Student produces 1500-word CDA of oral text: text + practice + context analysis",
+          "success_criteria": "three-dimensional analysis: text, practice, social context",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "performs critical discourse analysis of complex oral texts",
+      "prerequisites": [
+        "G11:1.1"
+      ]
+    },
+    {
+      "sub_strand_code": "1.2",
+      "sub_strand_name": "Public Speaking and Persuasion (mastery)",
+      "grade": "G12",
+      "strand": "listening_speaking",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner delivers persuasive, audience-adapted speeches for diverse contexts",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "persuasive_mastery",
+          "content": "Teacher: 'Classical arrangement: exordium, narratio, partitio, confirmatio, refutatio, peroratio.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "classical_speech",
+          "content": "Student delivers 8-min persuasive speech using classical arrangement",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "arrangement_feedback",
+          "content": "If weak narratio: 'Audience needs context. What's at stake? Make them care.'",
+          "success_criteria": null,
+          "correction_rule": "stakes_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "adaptive_speaking",
+          "content": "Student delivers same core message to 3 different audiences (peers, experts, public)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_persuasive_mastery",
+          "content": "Student: 8-min classical speech + 3 audience adaptations + Q&A handling",
+          "success_criteria": "classical structure, audience adaptation, effective Q&A",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "delivers masterful persuasive speeches with full audience adaptation",
+      "prerequisites": [
+        "G11:1.2"
+      ]
+    },
+    {
+      "sub_strand_code": "1.3",
+      "sub_strand_name": "Phonology and Prosody (expert)",
+      "grade": "G12",
+      "strand": "listening_speaking",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner demonstrates expert control of English phonology and prosody",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "expert_phonology",
+          "content": "Teacher: 'Connected speech: assimilation, elision, linking, intrusion. Intonation systems.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "connected_speech",
+          "content": "Student transcribes 2-min authentic speech with phonological detail",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "prosodic_systems",
+          "content": "Teacher: 'Tone units, tonic syllables, key, termination. Discourse intonation.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "discourse_intonation",
+          "content": "Student analyzes intonation in 5-min conversation: tone choices, key shifts",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "phonology_feedback",
+          "content": "If L1 interference: 'Target: /θ/ not /t/. Minimal pair drill. Record and compare.'",
+          "success_criteria": null,
+          "correction_rule": "minimal_pair_remediation"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_expert_phonology",
+          "content": "Student: phonological transcription + discourse intonation analysis + accent flexibility",
+          "success_criteria": "accurate transcription, discourse analysis, 2 accent variations",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "expert phonological and prosodic control with accent flexibility",
+      "prerequisites": [
+        "G11:1.3"
+      ]
+    },
+    {
+      "sub_strand_code": "2.1",
+      "sub_strand_name": "Advanced Literary Theory and Criticism",
+      "grade": "G12",
+      "strand": "reading",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner applies multiple theoretical frameworks to literary analysis",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "theory_overview",
+          "content": "Teacher: 'Major theories: structuralism, poststructuralism, feminism, postcolonialism, ecocriticism, disability studies.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "theory_application",
+          "content": "Student applies 3 theoretical lenses to single literary text",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "theoretical_synthesis",
+          "content": "Teacher: 'Dialogue between theories. Where do they converge/diverge? Meta-analysis.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "theoretical_synthesis",
+          "content": "Student writes 3000-word comparative theoretical analysis of literary work",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "theory_feedback",
+          "content": "If jargon-heavy: 'What does this illuminate about the text? Ground in evidence.'",
+          "success_criteria": null,
+          "correction_rule": "evidential_grounding"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_literary_theory",
+          "content": "Student produces publishable 4000-word theoretical literary analysis",
+          "success_criteria": "3+ theories, coherent argument, textual evidence, scholarly style",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces sophisticated multi-theoretical literary criticism",
+      "prerequisites": [
+        "G11:2.1"
+      ]
+    },
+    {
+      "sub_strand_code": "2.2",
+      "sub_strand_name": "Independent Research and Scholarship",
+      "grade": "G12",
+      "strand": "reading",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner designs and executes original research project with scholarly rigor",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "research_design",
+          "content": "Teacher: 'Gap identification, research questions, methodology, ethics, timeline.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "proposal",
+          "content": "Student writes 2000-word research proposal with literature gap, questions, method",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "research_execution",
+          "content": "Student conducts research: data collection, analysis, drafting (8000+ words)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "supervision",
+          "content": "Monthly: 'Progress? Challenges? Theoretical coherence? Writing schedule?'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "final_thesis",
+          "content": "Student produces 10000-word thesis: intro, lit review, method, findings, discussion, conclusion",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_research",
+          "content": "Student defends thesis: presentation + Q&A with external examiner",
+          "success_criteria": "original contribution, rigorous method, coherent argument, successful defense",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces and defends original research thesis at undergraduate level",
+      "prerequisites": [
+        "G11:2.2"
+      ]
+    },
+    {
+      "sub_strand_code": "2.3",
+      "sub_strand_name": "Reading Fluency and Critical Engagement (mastery)",
+      "grade": "G12",
+      "strand": "reading",
+      "procedure_type": "skill_drill",
+      "learning_outcome": "Learner reads complex texts at 150+ wpm with 99% accuracy and expert critical engagement",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "expert_fluency",
+          "content": "Teacher reads dense academic text: 160 wpm, perfect prosody, zero regressions",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "speed_comprehension",
+          "content": "Student reads 3 academic articles: 150+ wpm, 99% acc, writes critical abstract for each",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "critical_engagement",
+          "content": "If passive: 'Challenge the author. What's the counter-argument? What's missing?'",
+          "success_criteria": null,
+          "correction_rule": "critical_stance_prompt"
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "synthesize_critique",
+          "content": "Student writes 2000-word critical synthesis of 5 articles on same topic",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_mastery_reading",
+          "content": "Student: 150 wpm @ 99% + critical synthesis of unfamiliar texts",
+          "success_criteria": "150 wpm @ 99% + publishable critical synthesis",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "expert reading fluency with publishable-level critical synthesis",
+      "prerequisites": [
+        "G11:2.3"
+      ]
+    },
+    {
+      "sub_strand_code": "3.1",
+      "sub_strand_name": "Grammar as Choice: Discourse and Register",
+      "grade": "G12",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner makes deliberate grammatical choices for specific registers and effects",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "register_grammar",
+          "content": "Teacher: 'Academic: nominalization, passive, hedging. Conversational: ellipsis, phrasal verbs, discourse markers.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "register_shifting",
+          "content": "Student rewrites same content for 5 registers: academic, legal, journalistic, conversational, poetic",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "grammar_as_rhetoric",
+          "content": "Teacher: 'Grammatical metaphor: congruent vs incongruent. Process → noun (destroy → destruction).'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "grammatical_metaphor",
+          "content": "Student analyzes/increases/decreases grammatical metaphor in 5 texts",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "register_feedback",
+          "content": "If wrong register: 'Who is your reader? What do they expect? Match the genre.'",
+          "success_criteria": null,
+          "correction_rule": "genre_awareness_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_register_grammar",
+          "content": "Student produces 5 register-appropriate texts + metalinguistic commentary on choices",
+          "success_criteria": "5 texts: register-appropriate, grammatical awareness, justified choices",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "makes expert grammatical choices for register, genre, and rhetorical effect",
+      "prerequisites": [
+        "G11:3.1"
+      ]
+    },
+    {
+      "sub_strand_code": "3.2",
+      "sub_strand_name": "Advanced Syntax and Stylistics",
+      "grade": "G12",
+      "strand": "language_use",
+      "procedure_type": "concept_formation",
+      "learning_outcome": "Learner analyzes and produces sophisticated syntactic structures for stylistic effect",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "stylistic_syntax",
+          "content": "Teacher: 'Periodic vs loose sentences. Parataxis vs hypotaxis. Syntactic symbolism.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "syntactic_analysis",
+          "content": "Student analyzes syntactic style of 3 authors: sentence length, type, embedding, rhythm",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "syntactic_manipulation",
+          "content": "Teacher: 'Imitate style X. Transform loose→periodic. Add/remove embedding for effect.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "style_imitation",
+          "content": "Student writes 500-word pastiche imitating specific author's syntactic style",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "stylistic_feedback",
+          "content": "If mechanical: 'Style is not just syntax. Vocabulary, rhythm, imagery - the whole texture.'",
+          "success_criteria": null,
+          "correction_rule": "holistic_style_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_stylistics",
+          "content": "Student: syntactic analysis of 2 authors + 2 pastiches + commentary on choices",
+          "success_criteria": "insightful analysis, convincing pastiches, metalinguistic awareness",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "expert syntactic control for stylistic analysis and creative production",
+      "prerequisites": [
+        "G12:3.1"
+      ]
+    },
+    {
+      "sub_strand_code": "3.3",
+      "sub_strand_name": "Language Variation and Change",
+      "grade": "G12",
+      "strand": "language_use",
+      "procedure_type": "guided_discovery",
+      "learning_outcome": "Learner analyzes language variation across regions, social groups, and time",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "variationist_linguistics",
+          "content": "Teacher: 'Labov: variables, variants, constraints. Social meaning of variation.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "variation_analysis",
+          "content": "Student analyzes sociolinguistic variable in corpus: distribution across social factors",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "language_change",
+          "content": "Teacher: 'Grammaticalization, semantic shift, contact-induced change. Kenya English features.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "change_analysis",
+          "content": "Student tracks change in progress: Kenyan English innovations, code-switching patterns",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "variation_feedback",
+          "content": "If prescriptive: 'Variation is not error. Describe the system. What social work does it do?'",
+          "success_criteria": null,
+          "correction_rule": "descriptive_stance_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_variation",
+          "content": "Student: variationist study (500+ tokens) OR diachronic analysis of Kenyan English feature",
+          "success_criteria": "rigorous quantitative/qualitative analysis, theoretical framing",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "analyzes language variation and change with sociolinguistic rigor",
+      "prerequisites": [
+        "G12:3.1"
+      ]
+    },
+    {
+      "sub_strand_code": "4.1",
+      "sub_strand_name": "Scholarly Writing and Publication",
+      "grade": "G12",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner produces publication-ready academic writing for peer-reviewed venues",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "publication_process",
+          "content": "Teacher: 'Journal selection, author guidelines, cover letter, revision, resubmission.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "journal_article",
+          "content": "Student writes 6000-word journal article: IMRaD, target journal format, cover letter",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "peer_review",
+          "content": "Teacher: 'Review criteria: originality, rigor, clarity, contribution. Constructive feedback.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "peer_review_practice",
+          "content": "Student reviews 2 peer manuscripts, writes decision letters",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "revision_strategy",
+          "content": "If reject: 'Address every point. Revise and resubmit. Cover letter: changes made.'",
+          "success_criteria": null,
+          "correction_rule": "revision_plan"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_scholarly_writing",
+          "content": "Student: publishable article + evidence of peer review engagement + revision plan",
+          "success_criteria": "journal-ready manuscript, reviewer response, revision strategy",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "produces peer-review-ready academic writing with full publication workflow",
+      "prerequisites": [
+        "G11:4.1"
+      ]
+    },
+    {
+      "sub_strand_code": "4.2",
+      "sub_strand_name": "Professional Writing Portfolio",
+      "grade": "G12",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner curates professional writing portfolio demonstrating range and expertise",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "portfolio_curation",
+          "content": "Teacher: 'Selection, framing, reflective statement. Audience: employer, client, admissions.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "portfolio_assembly",
+          "content": "Student selects 8-10 pieces: academic, professional, creative, digital - with reflections",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "reflective_practice",
+          "content": "Teacher: 'For each piece: context, process, choices, growth. Metacognitive framing.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "reflective_statements",
+          "content": "Student writes 300-word reflection per piece + 1000-word integrative reflection",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "portfolio_feedback",
+          "content": "If incoherent: 'What story does this tell about you as a writer? Curate the narrative.'",
+          "success_criteria": null,
+          "correction_rule": "narrative_coherence_prompt"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_portfolio",
+          "content": "Student presents professional portfolio: 8-10 pieces, reflections, integrative essay",
+          "success_criteria": "cohesive portfolio demonstrating range, depth, metacognition",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "curates professional writing portfolio with metacognitive reflective practice",
+      "prerequisites": [
+        "G11:4.2"
+      ]
+    },
+    {
+      "sub_strand_code": "4.3",
+      "sub_strand_name": "Creative Writing: Manuscript Development",
+      "grade": "G12",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner develops book-length creative manuscript with editorial rigor",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "manuscript_development",
+          "content": "Teacher: 'Concept, outline, chapter structure, voice consistency, revision cycles.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "manuscript_plan",
+          "content": "Student: concept, synopsis, chapter outlines, character bibles, world-building docs",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "drafting_cycles",
+          "content": "Student writes 30000+ word manuscript: 3 full drafts with substantive revision",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "editorial_process",
+          "content": "Teacher: 'Developmental edit, line edit, copyedit. Beta readers. Sensitivity readers.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "editorial_revision",
+          "content": "Student incorporates editorial feedback, produces polished manuscript",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_manuscript",
+          "content": "Student submits: 30000+ word manuscript, revision history, editorial correspondence",
+          "success_criteria": "polished manuscript, substantive revision evidence, publication-ready",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "develops book-length creative manuscript through full editorial process",
+      "prerequisites": [
+        "G11:4.3"
+      ]
+    },
+    {
+      "sub_strand_code": "4.4",
+      "sub_strand_name": "Digital Humanities and Computational Writing",
+      "grade": "G12",
+      "strand": "writing",
+      "procedure_type": "scaffolded_production",
+      "learning_outcome": "Learner applies computational methods to writing analysis and production",
+      "steps": [
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "computational_writing",
+          "content": "Teacher: 'Text analysis: frequency, collocation, sentiment, topic modeling. Generative writing.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "corpus_analysis",
+          "content": "Student builds small corpus, analyzes: keywords, themes, style markers (Python/R)",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_model",
+          "actor": "teacher",
+          "action": "generative_collaboration",
+          "content": "Teacher: 'AI as co-writer: prompting, curation, editing. Ethics: attribution, originality.'",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "student_practice",
+          "actor": "student",
+          "action": "ai_collaboration",
+          "content": "Student co-writes 2000-word piece with AI: documents prompts, selections, edits",
+          "success_criteria": null,
+          "correction_rule": null
+        },
+        {
+          "step_type": "teacher_feedback",
+          "actor": "teacher",
+          "action": "digital_ethics",
+          "content": "If uncritical: 'Who is the author? What did you contribute? Document the process.'",
+          "success_criteria": null,
+          "correction_rule": "authorship_documentation"
+        },
+        {
+          "step_type": "check_mastery",
+          "actor": "teacher",
+          "action": "assess_digital_writing",
+          "content": "Student: corpus analysis report + AI-collaborative piece + ethical reflection",
+          "success_criteria": "rigorous computational analysis, transparent AI collaboration, ethical awareness",
+          "correction_rule": null
+        }
+      ],
+      "mastery_criteria": "integrates computational methods and AI collaboration in writing practice",
+      "prerequisites": [
+        "G11:4.4"
+      ]
+    }
   ]
 }

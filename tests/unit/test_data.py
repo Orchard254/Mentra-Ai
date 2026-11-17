@@ -15,10 +15,10 @@ from mentra.data.corpus import load_exercises, reject_exercise_overlap
 
 
 def test_k0_exercise_files_have_verified_public_splits():
-    root = Path(__file__).resolve().parents[2] / "datasets" / "curricula" / "k0"
-    train = load_exercises(root / "teaching_examples.jsonl", lesson_id="K0", split="train")
-    diagnostic = load_exercises(root / "diagnostic_examples.jsonl", lesson_id="K0", split="diagnostic")
-    val = load_exercises(root / "validation_examples.jsonl", lesson_id="K0", split="validation")
+    root = Path(__file__).resolve().parents[1] / "fixtures"
+    train = load_exercises(root / "k0_teaching_examples.jsonl", lesson_id="K0", split="train")
+    diagnostic = load_exercises(root / "k0_diagnostic_examples.jsonl", lesson_id="K0", split="diagnostic")
+    val = load_exercises(root / "k0_validation_examples.jsonl", lesson_id="K0", split="validation")
     assert (len(train), len(diagnostic), len(val)) == (255, 120, 120)
     assert len({x.id for x in train + diagnostic + val}) == 495
     assert len({x.prompt for x in train + diagnostic + val}) == 495

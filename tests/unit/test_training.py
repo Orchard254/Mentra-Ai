@@ -27,9 +27,9 @@ def test_academy_batch_masks_question_and_hint():
 
 def test_k0_training_creates_unaccepted_native_candidate(tmp_path: Path):
     torch.set_num_threads(1)
-    root = Path(__file__).resolve().parents[2] / "datasets" / "curricula" / "k0"
-    train = root / "teaching_examples.jsonl"
-    val = root / "validation_examples.jsonl"
+    root = Path(__file__).resolve().parents[1] / "fixtures"
+    train = root / "k0_teaching_examples.jsonl"
+    val = root / "k0_validation_examples.jsonl"
     output = tmp_path / "candidate"
     report = train_academy_k0(AcademyTrainOptions(research_only=True, train_exercises=train, val_exercises=val,
                                                   output_dir=output, max_steps=2, eval_every=1,

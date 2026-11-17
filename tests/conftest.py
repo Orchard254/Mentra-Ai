@@ -10,7 +10,7 @@ from mentra.training.language import LanguageOptions, train
 
 @pytest.fixture
 def language_fixture():
-    records = load_documents(Path(__file__).resolve().parents[1] / 'datasets/language/authored.jsonl')
+    records = load_documents(Path(__file__).resolve().parent / 'fixtures/authored.jsonl')
     tokenizer = ByteBPE.fit(select(records, 'train'), vocab_size=270)
     return records, tokenizer
 

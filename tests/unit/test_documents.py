@@ -8,7 +8,7 @@ from mentra.data.documents import (answer_windows, assigned_split, load_document
                                    sample_tokens, select, validate_documents, windows)
 from mentra.tokenization.bpe import ByteBPE
 
-PATH = Path(__file__).resolve().parents[2] / 'datasets/language/authored.jsonl'
+PATH = Path(__file__).resolve().parents[1] / 'fixtures/authored.jsonl'
 
 
 def test_corpus_rights_splits_and_training_only_tokenizer():

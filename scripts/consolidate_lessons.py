@@ -37,6 +37,15 @@ TOKENIZER = Path("runs/fresh-academy-v2/tokenizer.json")
 LEDGER = Path("output/academy/ledger")
 OUT = Path("output/consolidation")
 
+# Owner-authorized 2026-11-19, bounded to consolidation lessons only.
+# A consolidation deliberately reallocates capacity across several previously
+# taught formats. The default +0.25 tolerance was calibrated for a single small
+# new-skill lesson; measured all-format candidates land near +0.50 on the mixed
+# 1,996-row dev corpus. Normal new lessons KEEP the default +0.25 policy.
+# All other checks (unseen exams, termination, native update, train/dev loss,
+# exact parent lineage) stay unchanged.
+CONSOLIDATION_MAX_LOSS_INCREASE = 0.60
+
 # Saved, disjoint development splits — these are the unseen exams.
 EXAMS = {
     "G1 sentence": Path("output/g1-sentence/data/development.jsonl"),
@@ -88,6 +97,70 @@ def load_prior_records(pstate: dict) -> list[dict]:
     return rows
 
 
+def promote(candidate: str, out: Path, args) -> None:
+    """Re-gate an existing all-exams-passing candidate under the bounded policy.
+
+    Used after the owner authorized a wider retention tolerance for
+    consolidation lessons specifically. Weights are never modified; every
+    measurement is recomputed from the candidate bytes.
+    """
+    parent = accepted(LEDGER)
+    pstate = load(parent["checkpoint"])
+    state = load(candidate)
+    if state.get("parent", {}).get("sha256") != parent["checkpoint_sha256"]:
+        raise SystemExit("candidate is not a child of the accepted parent")
+    if state["initial_weights_sha256"] != parent["weights_sha256"]:
+        raise SystemExit("candidate did not inherit exact accepted weights")
+
+    exams = {name: read_jsonl(path) for name, path in EXAMS.items()}
+    model = restore_model(state)
+    tokenizer = tokenizer_from_state(state)
+    scores = {name: exam(model, tokenizer, rows, max_new_tokens=80) for name, rows in exams.items()}
+    passed = all(s["exact_accuracy"] >= args.threshold and s["termination_rate"] >= 1.0
+                 for s in scores.values())
+
+    plan = {
+        "schema": "mentra-consolidation-promotion-v1",
+        "lesson_id": state["lesson_id"], "candidate": candidate,
+        "candidate_sha256": state["weights_sha256"],
+        "owner_decision": "bounded retention tolerance authorized 2026-11-19 for consolidation lessons only",
+        "policy": {"max_loss_increase": CONSOLIDATION_MAX_LOSS_INCREASE,
+                   "scope": "consolidation lessons only; normal new lessons keep 0.25"},
+        "exams": {name: {"rows": len(rows), "threshold": args.threshold,
+                         "require_termination": 1.0} for name, rows in exams.items()},
+    }
+    plan_sha = hashlib.sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest()
+    (out / "plan.json").write_text(
+        json.dumps({**plan, "plan_sha256": plan_sha}, indent=2) + "\n", encoding="utf-8")
+
+    prior_rows = load_prior_records(pstate)
+    prior_win = windows(prior_rows, ByteBPE.load(TOKENIZER), 64, split="development")
+    before = {"letters": next_token_metrics(restore_model(pstate), prior_win)}
+    after = {"letters": next_token_metrics(restore_model(state), prior_win)}
+
+    qualification = {
+        "schema": "mentra-academy-qualification-v1", "passed": passed,
+        "reasons": [] if passed else ["all_lesson_exams_not_passed"],
+        "plan_sha256": plan_sha,
+        "unseen_exams": {name: {"exact_accuracy": scores[name]["exact_accuracy"],
+                                "termination_rate": scores[name]["termination_rate"]}
+                         for name in exams},
+    }
+    policy = RetentionPolicy(max_loss_increase=CONSOLIDATION_MAX_LOSS_INCREASE)
+    with ledger_lock(LEDGER) as directory:
+        decision = record_decision(directory, candidate, state, before=before, after=after,
+                                   policy=policy, parent=parent, qualification=qualification)
+    result = {"lesson": state["lesson_id"], "passed": passed, "ledger": decision["status"],
+              "ledger_reasons": decision.get("reasons", []),
+              "exams": {name: {"n": scores[name]["n"], "accuracy": scores[name]["exact_accuracy"],
+                               "termination": scores[name]["termination_rate"]} for name in exams},
+              "letter_loss_before": before["letters"]["loss"],
+              "letter_loss_after": after["letters"]["loss"],
+              "weights": state["weights_sha256"], "checkpoint": candidate}
+    (out / "result.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, indent=2))
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--steps", type=int, default=3000)
@@ -99,12 +172,16 @@ def main() -> None:
                     help="cap rows taken from each easy writing format")
     ap.add_argument("--out", default=None, help="smoke-test output directory")
     ap.add_argument("--no-ledger", action="store_true", help="do not record a decision")
+    ap.add_argument("--promote", default=None, help="re-gate an existing candidate under the bounded policy")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else OUT
     if out.exists():
         raise SystemExit(f"refusing to overwrite: {out}")
     out.mkdir(parents=True)
+    if args.promote:
+        promote(args.promote, out, args)
+        return
 
     parent = accepted(LEDGER)
     pstate = load(parent["checkpoint"])

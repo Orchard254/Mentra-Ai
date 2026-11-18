@@ -278,7 +278,14 @@ def main():
         moved = False
         for i, r in enumerate(k2tr):
             if r.get("theme") == cat:
-                k2dv.append(k2tr.pop(i))
+                r = k2tr.pop(i)
+                # rewrite all split-bearing metadata so file and record agree
+                r["split"] = "development"
+                r["family"] = r["family"].replace(":train:", ":development:")
+                r["template_family"] = r["template_family"].replace(":train:", ":development:")
+                r["storage_location"] = r["storage_location"].replace("train.jsonl", "development.jsonl")
+                r["id"] = r["id"].replace("-train-", "-devmove-")
+                k2dv.append(r)
                 moved = True
                 break
         if not moved:
@@ -307,6 +314,9 @@ def main():
         check(f"{level}_text_disjoint", not (tr_norm & dv_norm), str(len(tr_norm & dv_norm)))
         check(f"{level}_ids_unique",
               len({r["id"] for r in tr + dv}) == len(tr + dv))
+        check(f"{level}_split_metadata_consistency",
+              all(r["split"] == "train" and ":train:" in r["family"] for r in tr) and
+              all(r["split"] == "development" and ":development:" in r["family"] for r in dv))
         for r in tr + dv:
             lines = r["text"].splitlines()
             check(f"{level}_two_lines_{r['id']}", len(lines) == 2)

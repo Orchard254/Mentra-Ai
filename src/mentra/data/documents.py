@@ -101,8 +101,9 @@ def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, spli
     A blank student cannot learn turn behavior from full-dialogue next-token
     loss: that objective also rewards predicting the teacher's own words. Each
     row keeps the complete dialogue as context but masks every label before the
-    final ``Student:`` answer. This is a loss-mask change only; the model and
-    frozen tokenizer are untouched.
+    final answer. A row may declare its own ``answer_prefix``; an empty string
+    means the answer follows the request with no cue at all. This is a loss-mask
+    change only; the model and frozen tokenizer are untouched.
     """
     if length < 2 or not records or split not in {'train', 'development'}:
         raise ValueError('invalid answer-masked window request')
@@ -112,12 +113,21 @@ def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, spli
     rows, labels, identities = [], [], []
     for doc in records:
         lines = doc['text'].splitlines()
-        if not lines or not lines[-1].strip().startswith(answer_prefix):
+        cue = doc.get('answer_prefix', answer_prefix)
+        if not isinstance(cue, str):
+            raise ValueError('answer prefix must be a string: ' + doc['id'])
+        if not lines or not lines[-1].strip():
             raise ValueError('answer-masked source must end with a student turn: ' + doc['id'])
-        answer = lines[-1].strip().split(':', 1)[1].strip()
-        if not answer:
-            raise ValueError('empty student answer in ' + doc['id'])
-        prompt = '\n'.join(lines[:-1]) + '\n' + answer_prefix
+        last = lines[-1].strip()
+        if cue:
+            if not last.startswith(cue) or ':' not in last:
+                raise ValueError('answer-masked source must end with a student turn: ' + doc['id'])
+            answer = last.split(':', 1)[1].strip()
+            prompt = '\n'.join(lines[:-1]) + '\n' + cue
+        else:
+            # Cue-free row: the entire final line is the supervised answer.
+            answer = last
+            prompt = '\n'.join(lines[:-1]) + '\n'
         prompt_ids = tokenizer.encode(prompt)
         answer_ids = tokenizer.encode(answer)
         full = [1, *prompt_ids, *answer_ids, 2]

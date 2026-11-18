@@ -99,7 +99,8 @@ def k2_fmt(item, template):
 
 
 @torch.no_grad()
-def exam(model, tok, rows, max_new_tokens=16):
+def exam(model, tok, rows, max_new_tokens=16, cue: str = "Student: "):
+    """Exact-match exam. Rows may declare ``answer_prefix``; empty means cue-free."""
     was = model.training
     model.eval()
     hits = term = 0
@@ -107,8 +108,13 @@ def exam(model, tok, rows, max_new_tokens=16):
     try:
         for r in rows:
             lines = r["text"].splitlines()
-            prompt = "\n".join(lines[:-1]) + "\nStudent: "
-            expected = lines[-1].split(":", 1)[1].strip()
+            prefix = r.get("answer_prefix", cue)
+            if prefix:
+                prompt = "\n".join(lines[:-1]) + "\n" + prefix
+                expected = lines[-1].split(":", 1)[1].strip()
+            else:
+                prompt = "\n".join(lines[:-1]) + "\n"
+                expected = lines[-1].strip()
             out = sample(model, tok, prompt, max_new_tokens=max_new_tokens, greedy=True)
             ids = list(out["token_ids"])
             if 2 in ids:

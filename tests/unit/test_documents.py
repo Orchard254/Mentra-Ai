@@ -70,6 +70,34 @@ def test_answer_windows_supervise_only_student_reply_and_terminator():
     assert all(torch.equal(x, y) for x, y in zip(a, b))
 
 
+def test_answer_windows_support_cue_free_rows_and_per_row_prefix():
+    import hashlib
+    base = dict(load_documents(PATH)[0])
+    base['split'] = 'train'
+    base['approved'] = True
+    examples = (
+        ('Make a sentence with cat and mat.\nStudent: The cat is on the mat.', 'Student: '),
+        ('Make a sentence with dog and pen.\nThe dog is on the pen.', ''),
+    )
+    docs = []
+    for index, (text, prefix) in enumerate(examples):
+        row = dict(base)
+        row.update({
+            'id': f'cue-free-{index}', 'text': text, 'answer_prefix': prefix,
+            'family': f'cue-free-family-{index}', 'template_family': f'cue-free-tpl-{index}',
+        })
+        row['sha256'] = hashlib.sha256(text.encode()).hexdigest()
+        docs.append(row)
+    tokenizer = ByteBPE.fit(docs, vocab_size=270)
+    data = answer_windows(docs, tokenizer, 32, split='train')
+    assert len(data.inputs) == len(docs)
+    for row, doc in enumerate(docs):
+        labels = [int(t) for t in data.targets[row] if int(t)]
+        answer = (doc['text'].splitlines()[-1].split(':', 1)[1].strip()
+                  if doc['answer_prefix'] else doc['text'].splitlines()[-1].strip())
+        assert labels == [*tokenizer.encode(answer), 2]
+
+
 @pytest.mark.parametrize('fault', ['hash', 'rights', 'duplicate', 'template'])
 def test_invalid_sources_and_leakage_fail(fault):
     docs = deepcopy(load_documents(PATH))

@@ -1,0 +1,20 @@
+{
+  "checkpoint": "mentra-final.pt",
+  "checkpoint_sha256": "e64bf5dfe01b29e2f566b036178aff9a8869fa9f71af322084ca2dfc2d8c474a",
+  "prompt_suffix": "\nStudent: ",
+  "prompts": [
+    "Write a short SMS to mother about cat.",
+    "Write a short SMS to father about rain.",
+    "Write a short SMS to sister about book.",
+    "Write a short SMS to teacher about water.",
+    "Write a short SMS to brother about dog."
+  ],
+  "max_new_tokens": 60,
+  "greedy": true,
+  "seed": 42,
+  "model": {
+    "architecture": "native V2 causal Transformer (4 layers, 256 dim)",
+    "tokenizer": "frozen 4096-ID byte BPE (embedded in checkpoint)",
+    "profile": "foundation"
+  }
+}

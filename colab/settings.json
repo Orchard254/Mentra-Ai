@@ -16,5 +16,6 @@
     "architecture": "native V2 causal Transformer (4 layers, 256 dim)",
     "tokenizer": "frozen 4096-ID byte BPE (embedded in checkpoint)",
     "profile": "foundation"
-  }
+  },
+  "stable_weights_sha256": "a5e7aeab648c6be2c1988f7e7692d3996800bf8ba387e6c4a346edb8f8525336"
 }

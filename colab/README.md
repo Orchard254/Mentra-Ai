@@ -35,8 +35,14 @@ Next cell:
 ```
 Run it. You'll see:
 - the model file's SHA-256 (a security check — it must match `settings.json`),
+- a **stable weight digest** (also checked against `settings.json`; unlike the
+  old hash this works on any PyTorch version),
 - the weights ID and lesson name,
 - each question and Mentra's answer.
+
+If you see `FILE SHA MISMATCH`, you uploaded the wrong file. If you see
+`WEIGHT DIGEST MISMATCH`, the file is corrupt. Both mean re-upload
+`mentra-final.pt` from `output/handoff/`.
 
 That's it. You are done.
 

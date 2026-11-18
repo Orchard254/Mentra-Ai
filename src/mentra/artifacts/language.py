@@ -30,6 +30,23 @@ def weights_digest(model: LanguageModel) -> str:
     return hashlib.sha256(stream.getvalue()).hexdigest()
 
 
+def stable_weights_digest(tensors: dict) -> str:
+    """Version-independent digest of tensors: name, shape, dtype and raw bytes.
+
+    Unlike ``torch.save`` serialization, raw tensor bytes are identical across
+    PyTorch versions, so a checkpoint can be verified on a different machine.
+    Used by portable handoffs; does not replace the legacy V2 digest.
+    """
+    h = hashlib.sha256()
+    for name, tensor in sorted(tensors.items()):
+        cpu = tensor.detach().cpu()
+        h.update(name.encode("utf-8"))
+        h.update(str(tuple(cpu.shape)).encode("ascii"))
+        h.update(str(cpu.dtype).encode("ascii"))
+        h.update(cpu.numpy().tobytes())
+    return h.hexdigest()
+
+
 def atomic_json(obj: dict, path: str | Path) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)

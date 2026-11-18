@@ -41,6 +41,21 @@ def load_prior(stage):
     return rows
 
 
+def load_parent_receipt_records(parent_state):
+    """Load all sources referenced by the accepted parent so replay/retention resolve."""
+    needed = {i for i, h, s in parent_state["sources"]["receipts"]}
+    rows, seen = [], set()
+    for f in Path("output/kicd-lineage").rglob("*.jsonl"):
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            d = json.loads(line)
+            if d.get("id") in needed and d["id"] not in seen:
+                seen.add(d["id"])
+                rows.append(d)
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True, choices=["k0", "k1", "k2"])
@@ -62,7 +77,24 @@ def main():
     if not tr or not dv:
         raise SystemExit("empty train/dev for stage")
     prior = load_prior(args.stage)
-    records = prior + tr + dv
+    parent_records = load_parent_receipt_records(pstate)
+    # Dedup by normalized text. Parent receipt records are authoritative (they
+    # must stay present for receipt checks); drop any NEW record that collides
+    # with them, then dedup the remainder.
+    import unicodedata
+    def nkey(t):
+        return " ".join(unicodedata.normalize("NFKC", t).casefold().split())
+    parent_keys = {nkey(r["text"]) for r in parent_records + prior}
+    tr = [r for r in tr if nkey(r["text"]) not in parent_keys]
+    dv = [r for r in dv if nkey(r["text"]) not in parent_keys]
+    seen = set()
+    deduped = []
+    for r in parent_records + prior + tr + dv:
+        k = nkey(r["text"])
+        if k not in seen:
+            seen.add(k)
+            deduped.append(r)
+    records = deduped
 
     old_ids = tuple(sorted({i for i, h, s in pstate["sources"]["receipts"] if s == "train"}))
     retention_ids = tuple(sorted({i for i, h, s in pstate["sources"]["receipts"] if s == "development"}))

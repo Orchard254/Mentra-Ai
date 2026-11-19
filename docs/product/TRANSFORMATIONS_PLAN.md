@@ -30,3 +30,11 @@ Same architecture and frozen tokenizer, deterministic local labels, no teacher
 model, no exam data in gradients. Rehearse all accepted skills plus early letter
 rows. Fresh AdamW, steps and LR written to `plan.json`. Honest scope: learned
 sentence-shape rules, not general grammatical understanding.
+
+## Outcome (2026-11-19)
+
+Accepted: `V2/meaning/transformations`, weights `73614c15…`, transformations
+**95.33%** on 600 held-out combinations; word classes, roles, greetings and
+G1/G2/G4 100%, cue-free 99.6%, G3 97.4%; retention +0.357 inside +0.40 scope.
+A first candidate at 2,000 steps reached 84.7% and was rejected; the accepted
+run used 2,800 steps with the same pre-registered bars.

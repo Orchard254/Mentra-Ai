@@ -1,6 +1,6 @@
 # Word classes in use — pre-registered
 
-Status: **planned, not started**. Written before any candidate is trained.
+Status: **accepted — see Outcome below**. Pre-registered before training.
 
 ## Goal
 

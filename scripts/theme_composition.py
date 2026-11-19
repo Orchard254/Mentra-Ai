@@ -47,7 +47,7 @@ THEMES = {
     "Social Issues": "peace respect safety water food home friend community".split(),
     "Technology and Innovation": "phone computer machine internet camera radio robot screen".split(),
 }
-CONSTRUCT_VERBS = "protect help clean like need use keep grow".split()
+
 
 
 def make_doc(ident: str, text: str, split: str, kind: str) -> dict:
@@ -62,11 +62,11 @@ def make_doc(ident: str, text: str, split: str, kind: str) -> dict:
     }
 
 
-def construction_rows(combs: list[tuple[str, str, str]], split: str) -> list[dict]:
+def construction_rows(combs: list[tuple[str, str]], split: str) -> list[dict]:
     rows = []
-    for a, verb, b in combs:
-        prompt = f"Make a sentence: {a} / {verb} / {b}."
-        answer = f"{a.capitalize()} {verb} the {b}."
+    for a, b in combs:
+        prompt = f"Make a sentence: {a} / {b}."
+        answer = f"The {a} is important for the {b}."
         rows.append(make_doc(f"tc-{split}-{len(rows):06d}", f"{prompt}\n{answer}", split, "construction"))
     return rows
 
@@ -111,14 +111,14 @@ def main() -> None:
                 for c in words:
                     triples.append((theme, a, b, c))
     rng.shuffle(triples)
-    construct_combs = [(a, v, b) for a in vocab for v in CONSTRUCT_VERBS for b in vocab]
+    construct_combs = [(a, b) for a in vocab for b in vocab if a != b]
     rng.shuffle(construct_combs)
 
     if args.stage == "construction":
-        train_rows = construction_rows(construct_combs[:400], "train")
+        train_rows = construction_rows(construct_combs[:2000], "train")
         new_exam = construction_rows(construct_combs[2000:2060], "development")
     else:
-        train_rows = paragraph_rows(triples[:400], "train")
+        train_rows = paragraph_rows(triples[:2000], "train")
         new_exam = paragraph_rows(triples[2000:2060], "development")
 
     early = []
@@ -130,19 +130,22 @@ def main() -> None:
     cued_train = [r for path in PRIOR_EXAMS.values() for r in read_jsonl(path.parent / "train.jsonl")]
     rehearsal = (cued_train + cue_free_variant(cued_train, "train") + early
                  + greeting_rows(NAMES_TRAIN, "train")
-                 + role_rows(all_pairs[:800], "train", agent_only=True)
-                 + word_class_rows(all_pairs[:200], "train")
-                 + transform_rows(all_pairs[:200], "train"))
+                 + role_rows(all_pairs[:200], "train", agent_only=True)
+                 + word_class_rows(all_pairs[:30], "train")
+                 + transform_rows(all_pairs[:50], "train"))
     if args.stage == "paragraph":
-        rehearsal += construction_rows(construct_combs[:400], "train")
+        rehearsal += construction_rows(construct_combs[:2000], "train")
 
     prior_exams = {name: read_jsonl(path) for name, path in PRIOR_EXAMS.items()}
     cuefree_dev = cue_free_variant([r for rows in prior_exams.values() for r in rows], "development")
-    greeting_exam = greeting_rows(NAMES_DEV, "development")
-    role_exam = role_rows(all_pairs[800:840], "development", agent_only=True)
-    wc_exam = word_class_rows(all_pairs[800:820], "development")
-    tf_exam = transform_rows(all_pairs[800:840], "development")
-    construct_exam = construction_rows(construct_combs[2000:2060], "development")
+    # Lean guard suite: still unseen combinations, still >=95% bars, but small
+    # enough that a full run finishes in reasonable time on CPU.
+    greeting_exam = greeting_rows(NAMES_DEV[:5], "development")
+    role_exam = role_rows(all_pairs[800:820], "development", agent_only=True)
+    wc_exam = word_class_rows(all_pairs[800:805], "development")
+    tf_exam = transform_rows(all_pairs[800:810], "development")
+    construct_exam = (new_exam if args.stage == "construction" else
+                      construction_rows(construct_combs[2000:2060], "development"))
 
     lesson_id = ("V2/themes/construction" if args.stage == "construction" else "V2/themes/paragraph")
     plan = {

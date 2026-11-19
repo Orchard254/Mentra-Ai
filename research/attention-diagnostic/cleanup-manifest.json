@@ -1,0 +1,1006 @@
+{
+  "schema": "mentra-checkpoint-cleanup-v1",
+  "reason": "disk space; unreferenced candidate binaries only",
+  "kept_binaries": 68,
+  "deleted_binaries": 249,
+  "bytes_freed": 13742330867,
+  "evidence": "all plan.json/result.json/ledger decisions preserved",
+  "deleted": [
+    {
+      "path": "output\\consolidation\\step-00000250.pt",
+      "bytes": 54237195
+    },
+    {
+      "path": "output\\consolidation\\step-00000500.pt",
+      "bytes": 54237451
+    },
+    {
+      "path": "output\\consolidation\\step-00000750.pt",
+      "bytes": 54237707
+    },
+    {
+      "path": "output\\consolidation\\step-00001000.pt",
+      "bytes": 54238027
+    },
+    {
+      "path": "output\\consolidation\\step-00001250.pt",
+      "bytes": 54238283
+    },
+    {
+      "path": "output\\consolidation\\step-00001500.pt",
+      "bytes": 54238539
+    },
+    {
+      "path": "output\\consolidation\\step-00001750.pt",
+      "bytes": 54238859
+    },
+    {
+      "path": "output\\consolidation2\\step-00000250.pt",
+      "bytes": 54298123
+    },
+    {
+      "path": "output\\consolidation2\\step-00000500.pt",
+      "bytes": 54298379
+    },
+    {
+      "path": "output\\consolidation3\\step-00000250.pt",
+      "bytes": 54376779
+    },
+    {
+      "path": "output\\consolidation3\\step-00000500.pt",
+      "bytes": 54377099
+    },
+    {
+      "path": "output\\consolidation4\\step-00000250.pt",
+      "bytes": 54359307
+    },
+    {
+      "path": "output\\consolidation4\\step-00000500.pt",
+      "bytes": 54359563
+    },
+    {
+      "path": "output\\consolidation5\\step-00000300.pt",
+      "bytes": 54792011
+    },
+    {
+      "path": "output\\consolidation5\\step-00000600.pt",
+      "bytes": 54792331
+    },
+    {
+      "path": "output\\consolidation5\\step-00000900.pt",
+      "bytes": 54792587
+    },
+    {
+      "path": "output\\consolidation5\\step-00001200.pt",
+      "bytes": 54792843
+    },
+    {
+      "path": "output\\consolidation5\\step-00001500.pt",
+      "bytes": 54793163
+    },
+    {
+      "path": "output\\consolidation5\\step-00001800.pt",
+      "bytes": 54793419
+    },
+    {
+      "path": "output\\consolidation5\\step-00002100.pt",
+      "bytes": 54793739
+    },
+    {
+      "path": "output\\consolidation5\\step-00002400.pt",
+      "bytes": 54793995
+    },
+    {
+      "path": "output\\consolidation5\\step-00002700.pt",
+      "bytes": 54794251
+    },
+    {
+      "path": "output\\context-facts\\step-00000250.pt",
+      "bytes": 55370763
+    },
+    {
+      "path": "output\\context-facts\\step-00000500.pt",
+      "bytes": 55371019
+    },
+    {
+      "path": "output\\context-facts\\step-00000750.pt",
+      "bytes": 55371275
+    },
+    {
+      "path": "output\\context-facts\\step-00001000.pt",
+      "bytes": 55371595
+    },
+    {
+      "path": "output\\context-facts\\step-00001250.pt",
+      "bytes": 55371851
+    },
+    {
+      "path": "output\\context-facts\\step-00001500.pt",
+      "bytes": 55372107
+    },
+    {
+      "path": "output\\context-facts\\step-00001750.pt",
+      "bytes": 55372427
+    },
+    {
+      "path": "output\\context-facts\\step-00002000.pt",
+      "bytes": 55372683
+    },
+    {
+      "path": "output\\context-facts\\step-00002250.pt",
+      "bytes": 55372939
+    },
+    {
+      "path": "output\\context-passages\\step-00000250.pt",
+      "bytes": 55509259
+    },
+    {
+      "path": "output\\context-passages\\step-00000500.pt",
+      "bytes": 55509515
+    },
+    {
+      "path": "output\\context-passages\\step-00000750.pt",
+      "bytes": 55509771
+    },
+    {
+      "path": "output\\context-passages\\step-00001000.pt",
+      "bytes": 55510091
+    },
+    {
+      "path": "output\\context-passages\\step-00001250.pt",
+      "bytes": 55510347
+    },
+    {
+      "path": "output\\context-passages\\step-00001500.pt",
+      "bytes": 55510603
+    },
+    {
+      "path": "output\\context-passages\\step-00001750.pt",
+      "bytes": 55510923
+    },
+    {
+      "path": "output\\context-passages\\step-00002000.pt",
+      "bytes": 55511179
+    },
+    {
+      "path": "output\\context-passages\\step-00002250.pt",
+      "bytes": 55511499
+    },
+    {
+      "path": "output\\cue-free-lesson\\step-00000250.pt",
+      "bytes": 54670411
+    },
+    {
+      "path": "output\\cue-free-lesson2\\step-00000250.pt",
+      "bytes": 54670411
+    },
+    {
+      "path": "output\\g1-match\\step-00000200.pt",
+      "bytes": 55195403
+    },
+    {
+      "path": "output\\g1-match\\step-00000400.pt",
+      "bytes": 55195787
+    },
+    {
+      "path": "output\\g1-match\\step-00000600.pt",
+      "bytes": 55196107
+    },
+    {
+      "path": "output\\g1-match\\step-00000800.pt",
+      "bytes": 55196491
+    },
+    {
+      "path": "output\\g1-match\\step-00001000.pt",
+      "bytes": 55196875
+    },
+    {
+      "path": "output\\g1-match\\step-00001200.pt",
+      "bytes": 55197195
+    },
+    {
+      "path": "output\\g1-match\\step-00001400.pt",
+      "bytes": 55197579
+    },
+    {
+      "path": "output\\g1-match\\step-00001600.pt",
+      "bytes": 55197899
+    },
+    {
+      "path": "output\\g1-match\\step-00001800.pt",
+      "bytes": 55198283
+    },
+    {
+      "path": "output\\g1-sentence\\step-00000300.pt",
+      "bytes": 54864267
+    },
+    {
+      "path": "output\\g1-sentence\\step-00000600.pt",
+      "bytes": 54864523
+    },
+    {
+      "path": "output\\g1-sentence\\step-00000900.pt",
+      "bytes": 54864779
+    },
+    {
+      "path": "output\\g1-sentence\\step-00001200.pt",
+      "bytes": 54865099
+    },
+    {
+      "path": "output\\g1-sentence\\step-00001500.pt",
+      "bytes": 54865355
+    },
+    {
+      "path": "output\\g1-sentence\\step-00001800.pt",
+      "bytes": 54865611
+    },
+    {
+      "path": "output\\g1-sentence\\step-00002100.pt",
+      "bytes": 54865931
+    },
+    {
+      "path": "output\\g1-sentence\\step-00002400.pt",
+      "bytes": 54866187
+    },
+    {
+      "path": "output\\g1-sentence\\step-00002700.pt",
+      "bytes": 54866507
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00000300.pt",
+      "bytes": 55325771
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00000600.pt",
+      "bytes": 55326091
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00000900.pt",
+      "bytes": 55326347
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00001200.pt",
+      "bytes": 55326603
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00001500.pt",
+      "bytes": 55326923
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00001800.pt",
+      "bytes": 55327179
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00002100.pt",
+      "bytes": 55327435
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00002400.pt",
+      "bytes": 55327755
+    },
+    {
+      "path": "output\\g2-paragraph\\step-00002700.pt",
+      "bytes": 55328011
+    },
+    {
+      "path": "output\\g3-composition\\step-00000300.pt",
+      "bytes": 55359627
+    },
+    {
+      "path": "output\\g3-composition\\step-00000600.pt",
+      "bytes": 55359819
+    },
+    {
+      "path": "output\\g3-composition\\step-00000900.pt",
+      "bytes": 55360011
+    },
+    {
+      "path": "output\\g3-composition\\step-00001200.pt",
+      "bytes": 55360203
+    },
+    {
+      "path": "output\\g3-composition\\step-00001500.pt",
+      "bytes": 55360395
+    },
+    {
+      "path": "output\\g3-composition\\step-00001800.pt",
+      "bytes": 55360587
+    },
+    {
+      "path": "output\\g3-composition\\step-00002100.pt",
+      "bytes": 55360779
+    },
+    {
+      "path": "output\\g3-composition\\step-00002400.pt",
+      "bytes": 55360971
+    },
+    {
+      "path": "output\\g3-composition\\step-00002700.pt",
+      "bytes": 55361163
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00000300.pt",
+      "bytes": 55403339
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00000600.pt",
+      "bytes": 55403531
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00000900.pt",
+      "bytes": 55403723
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00001200.pt",
+      "bytes": 55403915
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00001500.pt",
+      "bytes": 55404107
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00001800.pt",
+      "bytes": 55404299
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00002100.pt",
+      "bytes": 55404491
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00002400.pt",
+      "bytes": 55404683
+    },
+    {
+      "path": "output\\g4-purposeful\\step-00002700.pt",
+      "bytes": 55404875
+    },
+    {
+      "path": "output\\greetings\\step-00000250.pt",
+      "bytes": 54669067
+    },
+    {
+      "path": "output\\greetings\\step-00000500.pt",
+      "bytes": 54669387
+    },
+    {
+      "path": "output\\greetings\\step-00000750.pt",
+      "bytes": 54669643
+    },
+    {
+      "path": "output\\greetings2\\step-00000250.pt",
+      "bytes": 55045515
+    },
+    {
+      "path": "output\\greetings2\\step-00000500.pt",
+      "bytes": 55045771
+    },
+    {
+      "path": "output\\greetings2\\step-00000750.pt",
+      "bytes": 55046027
+    },
+    {
+      "path": "output\\greetings3\\step-00000250.pt",
+      "bytes": 54730955
+    },
+    {
+      "path": "output\\greetings3\\step-00000500.pt",
+      "bytes": 54731211
+    },
+    {
+      "path": "output\\greetings3\\step-00000750.pt",
+      "bytes": 54731467
+    },
+    {
+      "path": "output\\greetings3\\step-00001000.pt",
+      "bytes": 54731787
+    },
+    {
+      "path": "output\\greetings3\\step-00001250.pt",
+      "bytes": 54732043
+    },
+    {
+      "path": "output\\greetings4\\step-00000250.pt",
+      "bytes": 54730955
+    },
+    {
+      "path": "output\\greetings4\\step-00000500.pt",
+      "bytes": 54731211
+    },
+    {
+      "path": "output\\greetings4\\step-00000750.pt",
+      "bytes": 54731467
+    },
+    {
+      "path": "output\\greetings4\\step-00001000.pt",
+      "bytes": 54731787
+    },
+    {
+      "path": "output\\greetings4\\step-00001250.pt",
+      "bytes": 54732043
+    },
+    {
+      "path": "output\\greetings5\\step-00000250.pt",
+      "bytes": 54669067
+    },
+    {
+      "path": "output\\greetings5\\step-00000500.pt",
+      "bytes": 54669387
+    },
+    {
+      "path": "output\\greetings5\\step-00000750.pt",
+      "bytes": 54669643
+    },
+    {
+      "path": "output\\greetings5\\step-00001000.pt",
+      "bytes": 54669899
+    },
+    {
+      "path": "output\\semantic-roles\\step-00000250.pt",
+      "bytes": 54997643
+    },
+    {
+      "path": "output\\semantic-roles\\step-00000500.pt",
+      "bytes": 54998027
+    },
+    {
+      "path": "output\\semantic-roles\\step-00000750.pt",
+      "bytes": 54998347
+    },
+    {
+      "path": "output\\semantic-roles\\step-00001000.pt",
+      "bytes": 54998731
+    },
+    {
+      "path": "output\\semantic-roles2\\step-00000250.pt",
+      "bytes": 54854731
+    },
+    {
+      "path": "output\\semantic-roles2\\step-00000500.pt",
+      "bytes": 54854987
+    },
+    {
+      "path": "output\\semantic-roles2\\step-00000750.pt",
+      "bytes": 54855307
+    },
+    {
+      "path": "output\\semantic-roles2\\step-00001000.pt",
+      "bytes": 54855563
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00000250.pt",
+      "bytes": 55208715
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00000500.pt",
+      "bytes": 55209035
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00000750.pt",
+      "bytes": 55209291
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00001000.pt",
+      "bytes": 55209547
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00001250.pt",
+      "bytes": 55209867
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00001500.pt",
+      "bytes": 55210123
+    },
+    {
+      "path": "output\\semantic-roles3\\step-00001750.pt",
+      "bytes": 55210379
+    },
+    {
+      "path": "output\\semantic-roles4\\step-00000250.pt",
+      "bytes": 55208203
+    },
+    {
+      "path": "output\\semantic-roles4\\step-00000500.pt",
+      "bytes": 55208459
+    },
+    {
+      "path": "output\\semantic-roles4\\step-00000750.pt",
+      "bytes": 55208779
+    },
+    {
+      "path": "output\\semantic-roles4\\step-00001000.pt",
+      "bytes": 55209035
+    },
+    {
+      "path": "output\\semantic-roles5\\step-00000250.pt",
+      "bytes": 55208203
+    },
+    {
+      "path": "output\\semantic-roles5\\step-00000500.pt",
+      "bytes": 55208459
+    },
+    {
+      "path": "output\\semantic-roles5\\step-00000750.pt",
+      "bytes": 55208779
+    },
+    {
+      "path": "output\\semantic-roles5\\step-00001000.pt",
+      "bytes": 55209035
+    },
+    {
+      "path": "output\\semantic-roles5\\step-00001250.pt",
+      "bytes": 55209291
+    },
+    {
+      "path": "output\\smoke-consolidation\\step-00000060.pt",
+      "bytes": 54237195
+    },
+    {
+      "path": "output\\smoke-cuefree\\step-00000060.pt",
+      "bytes": 54670411
+    },
+    {
+      "path": "output\\smoke-greetings\\step-00000060.pt",
+      "bytes": 54634187
+    },
+    {
+      "path": "output\\smoke-roles\\step-00000060.pt",
+      "bytes": 54997643
+    },
+    {
+      "path": "output\\smoke-surface\\step-00000060.pt",
+      "bytes": 55009163
+    },
+    {
+      "path": "output\\smoke-surface2\\step-00000030.pt",
+      "bytes": 55115019
+    },
+    {
+      "path": "output\\smoke-wordclasses\\step-00000060.pt",
+      "bytes": 55691915
+    },
+    {
+      "path": "output\\surface-form\\step-00000250.pt",
+      "bytes": 55009163
+    },
+    {
+      "path": "output\\surface-form\\step-00000500.pt",
+      "bytes": 55009483
+    },
+    {
+      "path": "output\\surface-form\\step-00000750.pt",
+      "bytes": 55009739
+    },
+    {
+      "path": "output\\surface-form\\step-00001000.pt",
+      "bytes": 55010059
+    },
+    {
+      "path": "output\\surface-form\\step-00001250.pt",
+      "bytes": 55010315
+    },
+    {
+      "path": "output\\surface-form2\\step-00000250.pt",
+      "bytes": 55115019
+    },
+    {
+      "path": "output\\surface-form2\\step-00000500.pt",
+      "bytes": 55115275
+    },
+    {
+      "path": "output\\surface-form2\\step-00000750.pt",
+      "bytes": 55115531
+    },
+    {
+      "path": "output\\surface-form2\\step-00001000.pt",
+      "bytes": 55115851
+    },
+    {
+      "path": "output\\theme-construction\\step-00000300.pt",
+      "bytes": 55222923
+    },
+    {
+      "path": "output\\theme-construction\\step-00000600.pt",
+      "bytes": 55223179
+    },
+    {
+      "path": "output\\theme-construction\\step-00000900.pt",
+      "bytes": 55223435
+    },
+    {
+      "path": "output\\theme-construction\\step-00001200.pt",
+      "bytes": 55223755
+    },
+    {
+      "path": "output\\theme-construction\\step-00001500.pt",
+      "bytes": 55224011
+    },
+    {
+      "path": "output\\theme-construction\\step-00002100.pt",
+      "bytes": 55224587
+    },
+    {
+      "path": "output\\theme-construction\\step-00002400.pt",
+      "bytes": 55224843
+    },
+    {
+      "path": "output\\theme-construction\\step-00002700.pt",
+      "bytes": 55225163
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00000300.pt",
+      "bytes": 55452875
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00000600.pt",
+      "bytes": 55453195
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00000900.pt",
+      "bytes": 55453451
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00001200.pt",
+      "bytes": 55453771
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00001500.pt",
+      "bytes": 55454027
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00001800.pt",
+      "bytes": 55454283
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00002100.pt",
+      "bytes": 55454603
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00002400.pt",
+      "bytes": 55454859
+    },
+    {
+      "path": "output\\theme-paragraph\\step-00002700.pt",
+      "bytes": 55455115
+    },
+    {
+      "path": "output\\transformations\\step-00000250.pt",
+      "bytes": 56061131
+    },
+    {
+      "path": "output\\transformations\\step-00000500.pt",
+      "bytes": 56061515
+    },
+    {
+      "path": "output\\transformations\\step-00000750.pt",
+      "bytes": 56061835
+    },
+    {
+      "path": "output\\transformations\\step-00001000.pt",
+      "bytes": 56062219
+    },
+    {
+      "path": "output\\transformations\\step-00001250.pt",
+      "bytes": 56062603
+    },
+    {
+      "path": "output\\transformations\\step-00001500.pt",
+      "bytes": 56062923
+    },
+    {
+      "path": "output\\transformations\\step-00001750.pt",
+      "bytes": 56063307
+    },
+    {
+      "path": "output\\transformations2\\step-00000280.pt",
+      "bytes": 56061131
+    },
+    {
+      "path": "output\\transformations2\\step-00000560.pt",
+      "bytes": 56061515
+    },
+    {
+      "path": "output\\transformations2\\step-00000840.pt",
+      "bytes": 56061835
+    },
+    {
+      "path": "output\\transformations2\\step-00001120.pt",
+      "bytes": 56062219
+    },
+    {
+      "path": "output\\transformations2\\step-00001400.pt",
+      "bytes": 56062603
+    },
+    {
+      "path": "output\\transformations2\\step-00001680.pt",
+      "bytes": 56062923
+    },
+    {
+      "path": "output\\transformations2\\step-00001960.pt",
+      "bytes": 56063307
+    },
+    {
+      "path": "output\\transformations2\\step-00002240.pt",
+      "bytes": 56063691
+    },
+    {
+      "path": "output\\transformations2\\step-00002520.pt",
+      "bytes": 56064011
+    },
+    {
+      "path": "output\\word-classes\\step-00000250.pt",
+      "bytes": 55691915
+    },
+    {
+      "path": "output\\word-classes\\step-00000500.pt",
+      "bytes": 55692299
+    },
+    {
+      "path": "output\\word-classes\\step-00000750.pt",
+      "bytes": 55692619
+    },
+    {
+      "path": "output\\word-classes\\step-00001000.pt",
+      "bytes": 55693003
+    },
+    {
+      "path": "output\\word-classes\\step-00001250.pt",
+      "bytes": 55693387
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00000300.pt",
+      "bytes": 54909707
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00000600.pt",
+      "bytes": 54910027
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00000900.pt",
+      "bytes": 54910411
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00001200.pt",
+      "bytes": 54910795
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00001500.pt",
+      "bytes": 54911115
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00001800.pt",
+      "bytes": 54911499
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00002100.pt",
+      "bytes": 54911883
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00002400.pt",
+      "bytes": 54912203
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00002700.pt",
+      "bytes": 54912587
+    },
+    {
+      "path": "output\\byte-k0\\g1\\step-00003000.pt",
+      "bytes": 54912971
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00000300.pt",
+      "bytes": 54947147
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00000600.pt",
+      "bytes": 54947467
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00000900.pt",
+      "bytes": 54947723
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00001200.pt",
+      "bytes": 54947979
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00001500.pt",
+      "bytes": 54948299
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00001800.pt",
+      "bytes": 54948555
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00002100.pt",
+      "bytes": 54948875
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00002400.pt",
+      "bytes": 54949131
+    },
+    {
+      "path": "output\\academy\\k0-scaffold\\step-00002700.pt",
+      "bytes": 54949387
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00000300.pt",
+      "bytes": 56410699
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00000600.pt",
+      "bytes": 56411083
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00000900.pt",
+      "bytes": 56411467
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00001200.pt",
+      "bytes": 56411787
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00001500.pt",
+      "bytes": 56412171
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00001800.pt",
+      "bytes": 56412555
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00002100.pt",
+      "bytes": 56412875
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00002400.pt",
+      "bytes": 56413259
+    },
+    {
+      "path": "output\\academy\\lessons\\k0\\step-00002700.pt",
+      "bytes": 56413643
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00000300.pt",
+      "bytes": 54849291
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00000600.pt",
+      "bytes": 54849547
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00000900.pt",
+      "bytes": 54849867
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00001200.pt",
+      "bytes": 54850123
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00001500.pt",
+      "bytes": 54850379
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00001800.pt",
+      "bytes": 54850699
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00002100.pt",
+      "bytes": 54850955
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00002400.pt",
+      "bytes": 54851275
+    },
+    {
+      "path": "output\\academy\\lessons\\k1\\step-00002700.pt",
+      "bytes": 54851531
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00000200.pt",
+      "bytes": 54908939
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00000400.pt",
+      "bytes": 54909131
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00000600.pt",
+      "bytes": 54909323
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00000800.pt",
+      "bytes": 54909515
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00001000.pt",
+      "bytes": 54909771
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00001200.pt",
+      "bytes": 54909963
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00001400.pt",
+      "bytes": 54910155
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00001600.pt",
+      "bytes": 54910347
+    },
+    {
+      "path": "output\\academy\\lessons\\k2\\step-00001800.pt",
+      "bytes": 54910539
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00000600.pt",
+      "bytes": 56240395
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00001200.pt",
+      "bytes": 56240715
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00001800.pt",
+      "bytes": 56241099
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00002400.pt",
+      "bytes": 56241483
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00003600.pt",
+      "bytes": 56242187
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00004200.pt",
+      "bytes": 56242571
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00004800.pt",
+      "bytes": 56242891
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\g1\\step-00005400.pt",
+      "bytes": 56243275
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp1\\step-00000200.pt",
+      "bytes": 54730315
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp1\\step-00000400.pt",
+      "bytes": 54730507
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp1\\step-00000600.pt",
+      "bytes": 54730699
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp1\\step-00000800.pt",
+      "bytes": 54730891
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp1\\step-00001000.pt",
+      "bytes": 54731083
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp2\\step-00000200.pt",
+      "bytes": 54780491
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp2\\step-00000400.pt",
+      "bytes": 54780683
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp2\\step-00000600.pt",
+      "bytes": 54780875
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp2\\step-00000800.pt",
+      "bytes": 54781067
+    },
+    {
+      "path": "output\\academy\\grades\\k0\\pp2\\step-00001000.pt",
+      "bytes": 54781259
+    }
+  ]
+}

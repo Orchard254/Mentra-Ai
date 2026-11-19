@@ -1,0 +1,343 @@
+{
+  "baseline_lesson": "V2/comprehension/facts",
+  "n_layers": 4,
+  "n_heads_per_layer": 4,
+  "global_head_index": "layer*H + head",
+  "head_dim": 64,
+  "intervention": "forward pre-hook on block.attention.output input, zeroing that layer/head channels",
+  "sets": {
+    "select": 66,
+    "validate": 66
+  },
+  "baseline": {
+    "select": {
+      "accuracy": 1.0,
+      "logprob": -11010.61
+    },
+    "validate": {
+      "accuracy": 1.0,
+      "logprob": -10955.79
+    }
+  },
+  "per_global_head": {
+    "0": {
+      "layer": 0,
+      "head": 0,
+      "select": {
+        "accuracy": 0.8333,
+        "logprob": -10494.91
+      },
+      "acc_drop": 0.1667,
+      "lp_drop": -515.7
+    },
+    "1": {
+      "layer": 0,
+      "head": 1,
+      "select": {
+        "accuracy": 0.2121,
+        "logprob": -7872.57
+      },
+      "acc_drop": 0.7879,
+      "lp_drop": -3138.04
+    },
+    "2": {
+      "layer": 0,
+      "head": 2,
+      "select": {
+        "accuracy": 0.0,
+        "logprob": -6887.53
+      },
+      "acc_drop": 1.0,
+      "lp_drop": -4123.08
+    },
+    "3": {
+      "layer": 0,
+      "head": 3,
+      "select": {
+        "accuracy": 0.3939,
+        "logprob": -8377.54
+      },
+      "acc_drop": 0.6061,
+      "lp_drop": -2633.07
+    },
+    "4": {
+      "layer": 1,
+      "head": 0,
+      "select": {
+        "accuracy": 0.8939,
+        "logprob": -10773.6
+      },
+      "acc_drop": 0.1061,
+      "lp_drop": -237.01
+    },
+    "5": {
+      "layer": 1,
+      "head": 1,
+      "select": {
+        "accuracy": 0.9848,
+        "logprob": -10679.52
+      },
+      "acc_drop": 0.0152,
+      "lp_drop": -331.09
+    },
+    "6": {
+      "layer": 1,
+      "head": 2,
+      "select": {
+        "accuracy": 0.9394,
+        "logprob": -10691.0
+      },
+      "acc_drop": 0.0606,
+      "lp_drop": -319.61
+    },
+    "7": {
+      "layer": 1,
+      "head": 3,
+      "select": {
+        "accuracy": 0.9848,
+        "logprob": -10932.69
+      },
+      "acc_drop": 0.0152,
+      "lp_drop": -77.92
+    },
+    "8": {
+      "layer": 2,
+      "head": 0,
+      "select": {
+        "accuracy": 0.697,
+        "logprob": -10313.78
+      },
+      "acc_drop": 0.303,
+      "lp_drop": -696.83
+    },
+    "9": {
+      "layer": 2,
+      "head": 1,
+      "select": {
+        "accuracy": 1.0,
+        "logprob": -10806.65
+      },
+      "acc_drop": 0.0,
+      "lp_drop": -203.96
+    },
+    "10": {
+      "layer": 2,
+      "head": 2,
+      "select": {
+        "accuracy": 0.9697,
+        "logprob": -10897.36
+      },
+      "acc_drop": 0.0303,
+      "lp_drop": -113.25
+    },
+    "11": {
+      "layer": 2,
+      "head": 3,
+      "select": {
+        "accuracy": 0.9697,
+        "logprob": -10774.31
+      },
+      "acc_drop": 0.0303,
+      "lp_drop": -236.3
+    },
+    "12": {
+      "layer": 3,
+      "head": 0,
+      "select": {
+        "accuracy": 0.9545,
+        "logprob": -10726.71
+      },
+      "acc_drop": 0.0455,
+      "lp_drop": -283.9
+    },
+    "13": {
+      "layer": 3,
+      "head": 1,
+      "select": {
+        "accuracy": 0.1667,
+        "logprob": -9778.7
+      },
+      "acc_drop": 0.8333,
+      "lp_drop": -1231.91
+    },
+    "14": {
+      "layer": 3,
+      "head": 2,
+      "select": {
+        "accuracy": 0.7727,
+        "logprob": -10471.45
+      },
+      "acc_drop": 0.2273,
+      "lp_drop": -539.16
+    },
+    "15": {
+      "layer": 3,
+      "head": 3,
+      "select": {
+        "accuracy": 0.9697,
+        "logprob": -10923.63
+      },
+      "acc_drop": 0.0303,
+      "lp_drop": -86.98
+    }
+  },
+  "rank": [
+    "2",
+    "13",
+    "1",
+    "3",
+    "8",
+    "14",
+    "0",
+    "4",
+    "6",
+    "12",
+    "10",
+    "11",
+    "15",
+    "5",
+    "7",
+    "9"
+  ],
+  "controls": {
+    "random1": {
+      "heads": [
+        10
+      ],
+      "select": {
+        "accuracy": 0.9697,
+        "logprob": -10897.36
+      },
+      "validate": {
+        "accuracy": 1.0,
+        "logprob": -10852.67
+      },
+      "acc_drop_validate": 0.0,
+      "lp_drop_validate": -103.12
+    },
+    "top2": {
+      "heads": [
+        2,
+        13
+      ],
+      "select": {
+        "accuracy": 0.0,
+        "logprob": -6613.54
+      },
+      "validate": {
+        "accuracy": 0.0,
+        "logprob": -6570.72
+      },
+      "acc_drop_validate": 1.0,
+      "lp_drop_validate": -4385.07
+    },
+    "top4": {
+      "heads": [
+        2,
+        13,
+        1,
+        3
+      ],
+      "select": {
+        "accuracy": 0.0,
+        "logprob": -4784.23
+      },
+      "validate": {
+        "accuracy": 0.0,
+        "logprob": -4754.69
+      },
+      "acc_drop_validate": 1.0,
+      "lp_drop_validate": -6201.1
+    },
+    "layer0_all4": {
+      "heads": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "select": {
+        "accuracy": 0.0,
+        "logprob": -3407.19
+      },
+      "validate": {
+        "accuracy": 0.0,
+        "logprob": -3393.05
+      },
+      "acc_drop_validate": 1.0,
+      "lp_drop_validate": -7562.74
+    },
+    "layer1_all4": {
+      "heads": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "select": {
+        "accuracy": 0.4242,
+        "logprob": -9511.42
+      },
+      "validate": {
+        "accuracy": 0.3788,
+        "logprob": -9569.5
+      },
+      "acc_drop_validate": 0.6212,
+      "lp_drop_validate": -1386.29
+    },
+    "layer2_all4": {
+      "heads": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "select": {
+        "accuracy": 0.3788,
+        "logprob": -9692.2
+      },
+      "validate": {
+        "accuracy": 0.3485,
+        "logprob": -9543.15
+      },
+      "acc_drop_validate": 0.6515,
+      "lp_drop_validate": -1412.64
+    },
+    "layer3_all4": {
+      "heads": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "select": {
+        "accuracy": 0.0909,
+        "logprob": -9196.0
+      },
+      "validate": {
+        "accuracy": 0.1061,
+        "logprob": -9113.36
+      },
+      "acc_drop_validate": 0.8939,
+      "lp_drop_validate": -1842.43
+    },
+    "random4_scattered": {
+      "heads": [
+        4,
+        6,
+        10,
+        0
+      ],
+      "select": {
+        "accuracy": 0.5,
+        "logprob": -9711.11
+      },
+      "validate": {
+        "accuracy": 0.5909,
+        "logprob": -9561.64
+      },
+      "acc_drop_validate": 0.4091,
+      "lp_drop_validate": -1394.15
+    }
+  }
+}

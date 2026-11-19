@@ -13,11 +13,22 @@ active V2 ledger (`output/academy/ledger/accepted.json`), currently
 lessons (greetings → roles → word classes → transformations → construction →
 paragraph → context facts). This assessment uses that real baseline.
 
+**Profile correction (verified from checkpoint, not source defaults).** The
+accepted checkpoint's own `config` is `profile: foundation`, `n_layers: 4`,
+`n_heads: 4`, `d_model: 256`, `context_size: 512`; its tensors are four
+`blocks.*.attention.qkv.weight` of shape `(768, 256)` and four
+`blocks.*.attention.output.weight` of shape `(256, 256)`. Therefore the active
+student has **16 attention-head instances (4 layers × 4 heads)**. The
+canonical V2 **target** profile is 6 × 6 = 36 instances; the earlier statement
+of "16 heads" was correct for the active checkpoint but wrong as a claim about
+the architecture generally. Any experiment must read `config` from the actual
+checkpoint: 16 instances here, 36 if a target-profile student is used later.
+
 ## A. Existing architecture mapping (verified in source)
 
 | Responsibility | Actual component | Evidence |
 |---|---|---|
-| Representations | `modeling/language.py`: `LanguageConfig` L12–44, `Attention` L68–86, `LanguageBlock` L89–102, `LanguageModel` L105–142, `parameter_count()` L141 | 4 layers × 4 heads = 16 candidate groups; RoPE, RMSNorm, SwiGLU |
+| Representations | `modeling/language.py`: `LanguageConfig` L12–44, `Attention` L68–86, `LanguageBlock` L89–102, `LanguageModel` L105–142, `parameter_count()` L141 | Canonical **target** profile is 6 layers × 6 heads = 36 head instances; the **active accepted checkpoint** uses the **foundation** profile (verified below): 4 × 4 = 16. RoPE, RMSNorm, SwiGLU |
 | Contextual updates | `data/documents.py:answer_windows()` L97–150; `training/language.py` L209–220, L241–256; `inference/language.py:sample()` L45–76 | answer-mask is a loss-mask only; sampling clamps to context |
 | Learning | `training/language.py:train()` L84–310, `LanguageOptions` L21–64, `learning_rate()` L75–81; `training/continuation.py:continue_lesson()` L24–72; `training/teacher_updates.py` L44–232 | AdamW on all params; fresh optimizer on continuation; 15% replay; verified micro-updates |
 | Memory/retention | `artifacts/language.py:save/load/restore_model` L142–218; `curriculum/planner.py:RetentionPolicy/verdict/record_decision` L16–112; `evaluation/language.py:assess()` L57–117 | parent pointers, hash chain, before/after dev loss; no dedicated memory module |
@@ -55,7 +66,8 @@ DEN (arXiv:1708.01547); Progressive Networks (arXiv:1606.04671).
 | DEN / Progressive Nets | immutable parent chain, branching checkpoints | dynamic growth / lateral adapters | checkpoint lineage | new columns or units | high; breaks fixed config, needs owner direction |
 
 **Interpretation.** The cheapest credible test is the first row pair: inference
-gating plus gradient masking over the existing 16 heads, with availability
+gating plus gradient masking over the active checkpoint's 16 head instances
+(4 × 4; 36 if a target-profile student is used), with availability
 scalars persisted in the checkpoint state. It matches the paper's core
 distinction (reuse vs modification) without adopting its hand-crafted context
 signal or neuron-wide consolidation. Importance-based methods (EWC/SI/MAS) are
@@ -71,7 +83,8 @@ No paper here proves a specific combination will work for this student.
 
 ## C. Minimal proposed architecture (not implemented)
 
-Operationalise "representation groups" as the **existing 16 attention heads** —
+Operationalise "representation groups" as the **active checkpoint's 16
+attention-head instances (4 layers × 4 heads, verified from its config)** —
 no new parameters, no new modules, no shape change. Test two independent
 controls over those groups:
 
@@ -119,7 +132,8 @@ after saturation plus documented rationale and explicit owner direction.
 ## E. Risks and unresolved questions
 
 - "Representation group" and "availability" are **not defined** in the repo;
-  the 16-head interpretation is an assumption to confirm.
+  the head-grouping choice is an assumption; the active checkpoint is verified
+  as 4 × 4 = 16 instances, while a target-profile checkpoint would have 6 × 6 = 36.
 - Head-to-skill attribution may be unstable; a cue confound could fake a gain.
 - Gradient similarity is local update compatibility, **not** semantic similarity.
 - Replay drift and the +0.40 pathway tolerance complicate retention attribution.

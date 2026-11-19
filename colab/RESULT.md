@@ -5,30 +5,35 @@ examples it had never seen. A lesson was kept only if it passed its unseen test.
 
 ## Final accepted student
 
-`mentra-final.pt` — lesson `V2/KICD/consolidation/all-lessons`, weights `268e2418…`.
-File SHA-256: `56b8f9d58d0c29061f237dd0388f6128012d67e63074dc0722238476c0da3b0a`.
-Stable weight digest: `54e7b40c98b89f3ca920e0a76f9716415ea34a47cca8568ab7eff4c4a74ebc19`.
+`mentra-final.pt` — lesson `V2/KICD/surface-form/cue-free`, weights `b9205039…`.
+File SHA-256: `e3c3ea02ca860bc8ab0ed53a98c52cb858b4fb06e2faa3bc9c7d440ba16802d5`.
+Stable weight digest: `0f5eebd73ae56943241fa51d374e684b6839a2b98f789588c2f2eb2f8c3686a8`.
 
-| Stage | What Mentra learned | Unseen test on the final model | Result |
-|---|---|---:|---|
-| G1 | write a simple sentence | 100% | PASS |
-| G2 | write a short paragraph | 100% | PASS |
-| G3 | write a short composition | 97.4% | PASS |
-| G4 | write a short SMS message | 100% | PASS |
+| Check | Unseen test on the final model | Result |
+|---|---:|---|
+| Answer **without** the `Student:` cue (four formats, new words) | 98.5% | PASS |
+| G1 — simple sentence (cued) | 100% | PASS |
+| G2 — short paragraph (cued) | 100% | PASS |
+| G3 — short composition (cued) | 97.4% | PASS |
+| G4 — short SMS (cued) | 100% | PASS |
 
-Before consolidation, the final G4-only model scored **0% / 0% / 0% / 100%** on
-those same four exams: the last lesson had overridden the earlier formats.
-Consolidation restored them in one student, verified on unseen examples.
+The model now answers from a plain request plus a newline. The runner's
+`prompt_suffix` is just `"\n"` — the `Student:` cue is no longer needed.
+
+Earlier this year the accepted model could only answer with the cue, and a
+re-exam showed it had forgotten three of the four writing formats (0% / 0% /
+0% / 100%). Consolidation restored all four; this lesson removed the cue.
 
 ## Honest boundaries
 
-- These are **fixed-format answers** (a specific sentence/message pattern with new words filled in). Mentra generalizes the pattern to words it never saw — that is real learning — but it does not write freely.
-- It answers cleanly when the request matches a format it was taught. A request in an unfamiliar format produces a wrong or mixed answer.
-- **Retention cost:** teaching all four formats together raised the early-letter development loss from 1.04 to 1.54. The owner authorized a bounded retention tolerance of +0.60 for consolidation lessons only (normal lessons keep +0.25). This regression is recorded in the acceptance ledger, not hidden.
-- No larger model was used. No broad internet text was used. Training was done locally, one verified lesson at a time.
+- These are **fixed-format answers** (a specific pattern with new words filled in). Mentra generalizes to words it never saw — real learning — but does not write freely.
+- It answers cleanly only in the formats it was taught, and only when the prompt ends with a newline. A completely bare prompt with no trailing newline can produce an empty answer.
+- Broader surface-form independence (arbitrary rewordings and argument shapes) was attempted twice and **failed**; both candidates were rejected by the ledger and are kept as evidence. The student still binds some phrasings to specific answers.
+- **Retention cost:** this lesson raised early-letter development loss by 0.16, inside the +0.25 policy. The earlier consolidation used an owner-authorized +0.60 tolerance for consolidation lessons only; normal lessons still use +0.25.
+- No larger model was used. No broad internet text was used. Training was local, one verified lesson at a time.
 
 ## What was tried and failed (kept as honest record)
 
 - First/last-character identification: rejected (could not generalize).
-- Free-form generation from a bare prompt: messy — the model needs the `Student:` answer cue.
-- Several consolidation candidates failed the unchanged +0.25 retention gate; each was rejected by the ledger and the accepted model was preserved.
+- Two broad surface-form lessons: rejected (wording generalization stalled at ~65–68%; one also broke retention).
+- Free-form generation from a bare prompt: messy — but a trailing newline is now enough, with no `Student:` cue.

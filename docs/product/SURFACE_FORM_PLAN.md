@@ -51,3 +51,34 @@ A candidate failing any criterion is rejected; the accepted student is preserved
 Passing this plan would show generalization across *surface form* on the taught
 operations. It would **not** establish open-ended language understanding,
 conversation, or comprehension. That boundary stays in the result sheet.
+
+## Outcome of the broad attempt (recorded 2026-11-19)
+
+Two candidates were trained under the criteria above and both were rejected by
+the ledger. Best results: unseen wording 68%, argument count 92%, cue-free 90%,
+retention +4.35 (first run) / +0.16 (second run with letter rehearsal). The
+accepted student was never replaced. Diagnosis: the small model binds wording to
+answer rather than abstracting the operation, and more wording diversity diluted
+learning without fixing it.
+
+## Narrowed follow-up: cue-free only (pre-registered before training)
+
+Because cue-free answering is both explicitly requested and achievable, a
+narrower candidate is registered here with the same integrity rules:
+
+| Criterion | Bar |
+|---|---|
+| Cue-free exact match on the four existing held-out exams, unseen words | >= 95% each |
+| The four existing cued exams — no regression | >= 95% each |
+| Retention | default +0.25 |
+| Native update, full budget, exact parent lineage | required |
+
+Training uses cued + cue-free variants of the four known formats plus letter
+rehearsal. The two rejected broad attempts remain as the honest record; this
+follow-up does not change their verdicts or move their bars.
+
+### Verdict (2026-11-19)
+`V2/KICD/surface-form/cue-free` was **accepted** by the ledger: cue-free 98.5%,
+cued exams 100% / 100% / 97.4% / 100%, retention +0.164 (inside +0.25). Weights
+`b9205039…`. The `Student:` cue is no longer required; a trailing newline is.
+The broad surface-form goal remains unmet and is recorded as such.

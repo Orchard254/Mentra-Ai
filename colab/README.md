@@ -52,6 +52,7 @@ taught. The example questions are "Write a short SMS to <person> about <thing>."
 and it replies "Hello <person>, the <thing> is good. Thank you." It fills in new
 names and topics it never saw — that is the learning that was verified.
 
+It now answers from a plain request plus a newline — no `Student:` cue is added.
 If you ask something in a different format, it may give a mixed or wrong answer.
 That is a known limit, written down in `RESULT.md` — not a mistake in your setup.
 

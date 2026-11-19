@@ -109,6 +109,16 @@ was changed in producing this record. One metric defect was identified and
 documented; no code was altered to fix it (the diagnostic script lives outside
 the repository).
 
+## 9a. Gradient-interference measurement (executed after this record)
+
+`research/attention-diagnostic/gradient_interference.json`: overall cosine
+**0.0402** between averaged gradients of a multi-fact passage lesson and replay
+on the accepted parent; per-group values near zero (embedding 0.008, layers 0–3
+between −0.003 and 0.032), with 10 small negative tensors. No meaningful
+destructive interference was detected. This confirms the adjudication: no
+interference-control or head-availability mechanism is justified; the remaining
+passage gap is a curriculum/data-share problem.
+
 ## 9. Verification evidence and model progression
 
 - Accepted ledger: `V2/comprehension/facts`, weights `3092a6e1…`, file present.

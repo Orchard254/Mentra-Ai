@@ -44,3 +44,22 @@ forms are balanced.
 Verifying a stated fact within a short provided passage — not open-world truth
 checking, contradiction reasoning across documents, or knowledge revision from
 new evidence. Those remain deferred research themes.
+
+## Outcome and iteration (2026-11-20)
+
+The original two-fact version was trained and **rejected**: verification 53.3%
+(essentially guessing — 60% on `yes`, 47% on `no`) while guards held. Diagnosis:
+the model could not bind the candidate subject to the correct clause across two
+facts, consistent with the transfer probe showing role-selection failures.
+
+Smallest evidence-supported change: verify against **one stated fact** per
+passage, removing the binding problem while keeping the same ≥95% bar and all
+guards. Accepted: `V2/comprehension/verify`, weights `cb0ab895…`, verification
+**98.3%** on 60 held-out yes/no cases; passages 98.3%, facts 100%,
+construction 100%, paragraph 98.3%, transformations/word classes/roles 100%,
+greetings 96.3%, cue-free 99.6%, G1–G4 100/100/97.4/100; retention −0.01.
+Verified live: matching fact → `yes.`, mismatched purpose → `no.`; the previous
+two-fact question still answers correctly.
+
+**Boundary:** two-fact contradiction detection remains unproven and is recorded
+as a failure, not silently dropped. This lesson is single-fact verification only.

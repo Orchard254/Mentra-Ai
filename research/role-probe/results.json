@@ -1,0 +1,68 @@
+{
+  "baseline_lesson": "V2/comprehension/role-generalization",
+  "note": "balanced agent position; full-token mean embeddings; shuffled-label control",
+  "train_examples": 900,
+  "heldout_examples": 200,
+  "layers": {
+    "0": {
+      "clean": {
+        "train_acc": 0.9767,
+        "heldout_acc": 0.76,
+        "final_loss": 0.2054
+      },
+      "shuffled_control": {
+        "train_acc": 0.5378,
+        "heldout_acc": 0.53,
+        "final_loss": 0.502
+      }
+    },
+    "1": {
+      "clean": {
+        "train_acc": 0.9967,
+        "heldout_acc": 0.82,
+        "final_loss": 0.1101
+      },
+      "shuffled_control": {
+        "train_acc": 0.4511,
+        "heldout_acc": 0.48,
+        "final_loss": 0.3697
+      }
+    },
+    "2": {
+      "clean": {
+        "train_acc": 0.9989,
+        "heldout_acc": 0.82,
+        "final_loss": 0.051
+      },
+      "shuffled_control": {
+        "train_acc": 0.5144,
+        "heldout_acc": 0.475,
+        "final_loss": 0.3312
+      }
+    },
+    "3": {
+      "clean": {
+        "train_acc": 1.0,
+        "heldout_acc": 0.74,
+        "final_loss": 0.0258
+      },
+      "shuffled_control": {
+        "train_acc": 0.5589,
+        "heldout_acc": 0.495,
+        "final_loss": 0.2362
+      }
+    },
+    "final": {
+      "clean": {
+        "train_acc": 1.0,
+        "heldout_acc": 0.705,
+        "final_loss": 0.03
+      },
+      "shuffled_control": {
+        "train_acc": 0.4711,
+        "heldout_acc": 0.55,
+        "final_loss": 0.2095
+      }
+    }
+  }
+}

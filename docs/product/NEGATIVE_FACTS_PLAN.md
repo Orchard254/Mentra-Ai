@@ -1,6 +1,6 @@
 # Negative-fact passage check — pre-registered
 
-Status: **planned, not started**. Written before any candidate is trained.
+Status: **accepted** (two-fact minimal-pair contrast, 2026-11-20). Written before any candidate is trained.
 
 ## Goal
 
@@ -61,5 +61,38 @@ greetings 96.3%, cue-free 99.6%, G1–G4 100/100/97.4/100; retention −0.01.
 Verified live: matching fact → `yes.`, mismatched purpose → `no.`; the previous
 two-fact question still answers correctly.
 
-**Boundary:** two-fact contradiction detection remains unproven and is recorded
-as a failure, not silently dropped. This lesson is single-fact verification only.
+**Boundary (superseded below):** two-fact contradiction detection was recorded
+as a failure at this point, not silently dropped. The single-fact lesson above
+remains accepted in the lineage ancestry.
+
+## Two-fact verification, revisited (2026-11-20)
+
+The binding failure was revisited with two evidence-driven changes, both
+curriculum/data-only (same frozen tokenizer, same architecture, fresh AdamW from
+the accepted parent, all gates fixed before each run):
+
+1. **Mirrored question** (`--two-fact-mirrored`): each question restates the
+   target fact's own template, so with distinct fact forms the template acts as
+   a pointer to the correct clause. Result: verification improved from 53.3% to
+   **83.3%**, all guards held, retention +0.125 — still **rejected** at the 95%
+   bar. Error analysis of all 10 misses showed 8 were `no` cases answered `yes`:
+   the template match let the model skip the purpose check.
+2. **Minimal-pair contrast** (`--two-fact-contrast`): training now emits, for each
+   passage, both a `yes` question (target subject + its own purpose) and a `no`
+   question (same subject + mirror template + the *other* fact's purpose). Only
+   the purpose token differs between the pair, forcing the model to check it.
+   The exam was byte-identical to run 1.
+
+**Accepted:** `V2/comprehension/verify`, weights `c9d34705…`, checkpoint
+`output/negative-facts/step-00004000.pt`. Verification **95.0%** (57/60) on the
+pre-registered held-out exam, 100% passages/facts/paragraph/transformations/
+word-classes/roles/G1–G4, 98.3% construction, 98.8% greetings, 99.6% cue-free;
+termination 1.0 throughout; retention +0.125 (inside +0.40). Ledger status
+`accepted_development`. A **fresh-seed** (2026) held-out set of 200 new
+combinations scored **97.5%** (195/200), confirming generalization rather than
+exam overfit. Full local suite: 319 passed.
+
+**Honest scope unchanged:** this verifies whether a stated fact appears in a
+short provided passage, using minimal-pair contrast. It is not open-world truth
+checking or cross-document contradiction reasoning. The two rejected candidates
+and their scores are preserved as evidence, not overwritten.

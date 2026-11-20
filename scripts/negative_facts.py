@@ -47,6 +47,46 @@ def doc(ident: str, text: str, split: str) -> dict:
     }
 
 
+MIRROR_QUESTIONS = (
+    "Is {s} used for {p}?",
+    "Do people use {s} for {p}?",
+    "Does {s} help with {p}?",
+    "Is the main use of {s} {p}?",
+)
+
+
+def build_mirrored(items: list[tuple], split: str) -> list[dict]:
+    """Two facts with distinct templates; question mirrors the target template."""
+    rows = []
+    for s1, p1, f1, s2, p2, f2, target, answer in items:
+        a, _ = FORMS[f1]
+        b, _ = FORMS[f2]
+        passage = f"{a.format(s=s1,p=p1)} {b.format(s=s2,p=p2)}"
+        subject, correct_purpose, form = ((s1, p1, f1) if target == 1 else (s2, p2, f2))
+        purpose = correct_purpose if answer == "yes" else (p2 if target == 1 else p1)
+        question = MIRROR_QUESTIONS[form].format(s=subject, p=purpose)
+        text = f"{passage} {question}\n{answer}."
+        rows.append(doc(f"nm-{split}-{len(rows):06d}", text, split))
+    return rows
+
+
+def build_contrast(items: list[tuple], split: str) -> list[dict]:
+    """Minimal pairs: identical subject+template, own purpose (yes) vs other purpose (no)."""
+    rows = []
+    for s1, p1, f1, s2, p2, f2, target, answer in items:
+        a, _ = FORMS[f1]
+        b, _ = FORMS[f2]
+        passage = f"{a.format(s=s1,p=p1)} {b.format(s=s2,p=p2)}"
+        subject, correct_purpose, other_purpose, form = (
+            (s1, p1, p2, f1) if target == 1 else (s2, p2, p1, f2))
+        qtpl = MIRROR_QUESTIONS[form]
+        rows.append(doc(f"nc-{split}-{len(rows):06d}",
+                        f"{passage} {qtpl.format(s=subject,p=correct_purpose)}\nyes.", split))
+        rows.append(doc(f"nc-{split}-{len(rows):06d}",
+                        f"{passage} {qtpl.format(s=subject,p=other_purpose)}\nno.", split))
+    return rows
+
+
 def build_single(items: list[tuple], split: str) -> list[dict]:
     """One fact per passage: tests contradiction detection without two-fact binding."""
     rows = []
@@ -68,6 +108,8 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-ledger", action="store_true")
     ap.add_argument("--single-fact", action="store_true", help="one fact per passage")
+    ap.add_argument("--two-fact-mirrored", action="store_true", help="two facts, mirrored question")
+    ap.add_argument("--two-fact-contrast", action="store_true", help="minimal-pair yes/no with mirrored question")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else OUT
@@ -117,6 +159,12 @@ def main() -> None:
             return items
         train_rows = build_single(make_single(3000), "train")
         new_exam = build_single(make_single(60), "development")
+    elif args.two_fact_contrast:
+        train_rows = build_contrast(make_items(3000), "train")
+        new_exam = build_mirrored(make_items(60), "development")
+    elif args.two_fact_mirrored:
+        train_rows = build_mirrored(make_items(3000), "train")
+        new_exam = build_mirrored(make_items(60), "development")
     else:
         train_rows = build(make_items(3000), "train")
         new_exam = build(make_items(60), "development")

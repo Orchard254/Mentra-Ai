@@ -66,3 +66,27 @@ Candidate experiment, to be pre-registered before any run:
 This is a training-policy change on an accepted lineage, so it needs explicit
 owner authorisation under the current governance before it is run. Stop here
 pending that decision.
+
+## Attempted readout experiment (authorised by the active goal) — rejected
+
+`scripts/readout_train_update.py` used the native `_teacher_update` contract
+(the same mechanism as `NativeTeacherMicroTrainer`) from the accepted parent,
+with no new parameters. `NativeTeacherMicroTrainer` itself was blocked because
+it requires all 17,501 historical receipts and only 4,518 are recoverable from
+saved files; the direct `train()` contract was used with resolvable replay and
+retention sets instead.
+
+| Configuration | Role | Cue-free | G1/G2/G3/G4 | Retention |
+|---|---:|---:|---|---:|
+| 20 verified steps, lr 5e-4 | 1.7% | 70% | 89.6/84.3/51.3/85.5 | −0.06 |
+| 20 verified steps, lr 1e-4 | 1.7% | 99.6% | 100/100/94.9/100 | −0.065 |
+| 500 verified steps in one update, lr 1e-4 | 5.8% | 2.7% | 60.9/80.4/28.2/98.2 | −0.825 |
+
+All three were rejected; the accepted student was not promoted. Conclusion:
+**updating whole-model parameters on role examples does not transfer the
+probe-demonstrated role information into greedy readout**, and at higher budget
+it damages existing skills. The readout bottleneck is not fixable by simply
+training harder on the same data. Any next mechanism must change *how* the
+existing representation is read (e.g. a readout-specific parameter update or
+adapter), which is an architecture/training-policy change requiring owner
+authorisation. No such change was made.

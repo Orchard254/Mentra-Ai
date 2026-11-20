@@ -37,7 +37,14 @@ CONSENT = "Owner-authorized original deterministic exercises 2026-11-20."
 
 EXTRA = ("caterpillar somewhere basket ladder window mirror cushion blanket "
          "sandwich garden market village river mountain valley ocean desert "
-         "engine bicycle blanket pencil eraser notebook envelope parcel ladder").split()
+         "engine bicycle pencil eraser notebook envelope parcel "
+         "elephant giraffe zebra leopard turtle parrot eagle shark whale "
+         "dragon dolphin octopus penguin flamingo peacock ostrich kangaroo "
+         "squirrel hedgehog beaver otter raccoon fox wolf bear deer moose "
+         "camel donkey rabbit monkey goat hen crow sparrow pigeon swallow "
+         "orchid rose lily daisy tulip sunflower maple oak pine willow "
+         "bicycle motorbike train airplane helicopter boat ship truck bus "
+         "hammer screwdriver wrench saw drill pliers shovel rake broom").split()
 NOUNS = sorted(set(TRAIN_NOUNS) | {w for ws in THEMES.values() for w in ws} | set(EXTRA))
 TRAIN_WORDS, DEV_WORDS = NOUNS[:100], NOUNS[100:120]
 
@@ -108,6 +115,7 @@ def main() -> None:
     ap.add_argument("--abstain-only", action="store_true", help="abstention only")
     ap.add_argument("--role-only", action="store_true", help="role transfer only")
     ap.add_argument("--capital-agent", action="store_true", help="force capitalised agent")
+    ap.add_argument("--lowercase-only", action="store_true", help="force lowercase plain agents")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else OUT
@@ -123,7 +131,7 @@ def main() -> None:
         out_items = []
         while len(out_items) < n:
             a, b = rng.sample(words, 2)
-            ma = 1 if args.capital_agent else rng.randrange(3)
+            ma = 1 if args.capital_agent else (0 if args.lowercase_only else rng.randrange(3))
             out_items.append((a, b, ma, rng.randrange(3)))
         return out_items
 

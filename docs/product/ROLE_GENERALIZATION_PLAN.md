@@ -97,3 +97,37 @@ from its parent by deterministic re-run: reproduced SHA `cacd3aa5…` matched th
 ledger's recorded hash, the ledger record was restored from backup, and the file
 was returned to its recorded path. `accepted()` verification passed afterwards.
 No weights or lineage were altered.
+
+### Lowercase-only arm — curriculum hypothesis closed (2026-11-20)
+
+With 184 nouns (100 train / 20 held-out), lowercase plain agents only and 5,000
+steps: role exam **30.8%** on held-out nouns, retention **+0.477** (over the
++0.40 budget) — rejected. Combined with the mixed-form (28.3%) and capital-only
+(0%) arms, three curriculum variants at different pools, step counts and surface
+forms all failed below 31%. The remaining role-selection gap is therefore
+**representational/coordination-level**, not a data-coverage issue.
+
+## Next experiment — read-only representation probe (pre-registered, not started)
+
+Purpose: decide whether the agent identity is already encoded in the accepted
+student's hidden states but not read out, or whether the representation lacks
+the information. This is a *read-only* diagnostic on the accepted checkpoint —
+no source, checkpoint, config or ledger change.
+
+- Build role examples on trained nouns and held-out nouns (disjoint, same schema
+  as this lesson's exam).
+- At each of the 4 layers, capture the final-token hidden state for every
+  example. Fit a small linear probe on **trained nouns only** to predict the
+  agent token; evaluate on **held-out nouns**.
+- Also measure layer-wise linear separability of agent identity and of the
+  agent-vs-patient distinction (role reversal).
+- Decision rule:
+  - Probe generalises to held-out nouns → information exists; readout is the
+    bottleneck → propose the smallest readout/coordination change for owner
+    authorization.
+  - Probe fails on held-out nouns → representation lacks reusable role features
+    → propose the smallest role-binding mechanism for owner authorization.
+- Controls: probe on shuffled labels; probe at earlier layers; no exam data in
+  any gradient update that touches the model (the probe is trained separately).
+- Stop after the probe and its report. Do not implement any mechanism without
+  explicit owner authorization, since architecture changes are owner-controlled.

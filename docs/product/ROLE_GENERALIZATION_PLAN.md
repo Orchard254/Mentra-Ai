@@ -71,3 +71,29 @@ open and are recorded as unresolved, not fixed by this lesson.
 (familiar words, absent subject) still returned `The cat.` instead of
 `I do not know.` — abstention is reliable for held-out-word cases in the exam
 distribution but not for every familiar-word combination.
+
+### Isolated role-transfer arms (2026-11-20)
+
+- **Wider-pool role arm** (3,000 role rows, mixed plain/capital/plural, no
+  abstention): held-out-noun exam **28.3%** — rejected.
+- Per-form breakdown of that arm: agent capitalised **0/36**, plain **20/41**,
+  plural **14/40**. So plain and plural agents partially transfer; capitalised
+  agents do not.
+- **Capital-only arm** (all agents capitalised throughout training): held-out
+  capitalised exam **0%** — rejected. Even exclusive training on capitalised
+  agents does not produce transfer to unseen capitalised words.
+
+**Conclusion:** the capitalised-agent failure is **representational**, not a
+coverage problem. This is the first measured evidence that meets the adjudication's
+trigger for considering role-binding/representation research — but no architecture
+change is authorized here, so the limit is recorded and the accepted student is
+unchanged.
+
+### Checkpoint recovery incident (disclosed)
+
+While launching the role arm I deleted `output/role-generalization`, which held
+the accepted abstention checkpoint. The file was reproduced **bit-identically**
+from its parent by deterministic re-run: reproduced SHA `cacd3aa5…` matched the
+ledger's recorded hash, the ledger record was restored from backup, and the file
+was returned to its recorded path. `accepted()` verification passed afterwards.
+No weights or lineage were altered.

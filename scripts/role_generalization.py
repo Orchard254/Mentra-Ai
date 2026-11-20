@@ -106,6 +106,8 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-ledger", action="store_true")
     ap.add_argument("--abstain-only", action="store_true", help="abstention only")
+    ap.add_argument("--role-only", action="store_true", help="role transfer only")
+    ap.add_argument("--capital-agent", action="store_true", help="force capitalised agent")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else OUT
@@ -121,7 +123,8 @@ def main() -> None:
         out_items = []
         while len(out_items) < n:
             a, b = rng.sample(words, 2)
-            out_items.append((a, b, rng.randrange(3), rng.randrange(3)))
+            ma = 1 if args.capital_agent else rng.randrange(3)
+            out_items.append((a, b, ma, rng.randrange(3)))
         return out_items
 
     def gen_abstain(words: list[str], n: int) -> list[tuple]:
@@ -131,7 +134,10 @@ def main() -> None:
             out_items.append((a, b, z, rng.randrange(3), rng.randrange(3)))
         return out_items
 
-    if args.abstain_only:
+    if args.role_only:
+        train_rows = role_gen_rows(gen_pairs(TRAIN_WORDS, 3000), "train")
+        new_exam = role_gen_rows(gen_pairs(DEV_WORDS, 120), "development")
+    elif args.abstain_only:
         train_rows = abstain_rows(gen_abstain(TRAIN_WORDS, 2400), "train")
         new_exam = abstain_rows(gen_abstain(DEV_WORDS, 60), "development")
     else:
@@ -175,6 +181,8 @@ def main() -> None:
                  + passage_rows(passage_items[:400], "train")
                  + verify_rows(800, "train", "rvt")
                  + abstain_rows(gen_abstain(TRAIN_WORDS, 200), "train", tag="rar"))
+    if args.role_only:
+        rehearsal = rehearsal + role_gen_rows(gen_pairs(TRAIN_WORDS, 400), "train", tag="rgr")
 
     prior_exams = {name: read_jsonl(path) for name, path in PRIOR_EXAMS.items()}
     cuefree_dev = cue_free_variant([r for rows in prior_exams.values() for r in rows], "development")

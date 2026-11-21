@@ -109,8 +109,19 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 - Arm B (`B_scratch`, fresh foundation) still running at last check.
 - Output: `output/positive-transfer/result.json` when done.
 - Zero-shot check: accepted student scores only 0.133 on the transfer target exam
-  (14/105, deduped) — target is genuinely novel, so the acquisition curve is
-  meaningful. Arm A curve at 07:36 reached step 2000 of 2000; arm B at step 400.
+  (14/105, deduped) — target is genuinely novel.
+- **Curve preview (decisive, read-only from checkpoints):**
+  - Arm A (accepted student): 0.248 → 0.162 → 0.124 → 0.114 → 0.114 → 0.048 →
+    0.067 → 0.067 → 0.038 → 0.019 (steps 200…2000). ACCURACY DECREASES.
+  - Arm B (fresh): 0.000 at every step (cannot produce format).
+  - Neither reaches 95%. So the standard lesson paradigm (fixed answer vocab +
+    fresh AdamW on answer-masked targets) CANNOT teach novel-noun role selection;
+    training actively strengthens the role→trained-noun mapping and suppresses
+    never-reinforced held-out nouns. Same prior mechanism, caught in the act.
+  - This is a NEGATIVE result for positive transfer AS DESIGNED, and it validates
+    the NOVEL_TOKEN composition hypothesis: the training paradigm, not just data
+    volume, is the cause. Do NOT claim positive transfer. Interpret with the
+    recorded scratch-arm confound. Await final result.json for the formal verdict.
 - **On completion**: read `result.json`. Compare `A_curve` vs `B_curve`,
   `steps_to_95`, `positive_transfer` flag. IMPORTANT caveat already recorded in
   plan: a fresh student emits `????...` and cannot produce the answer format, so

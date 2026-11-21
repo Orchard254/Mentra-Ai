@@ -61,8 +61,17 @@ job with no accepted-student benefit.
 
 ## Status
 
-Matched control not started. The FIRST (fresh-scratch) test has now completed and
-is recorded below.
+Matched control **DESIGN INVALIDATED before running** (2026-11-21). Read-only
+probe of the proposed control `V2/KICD/surface-form/cue-free` shows it emits
+`Student: f` for the role target format, not `The {noun}.` — it is NOT
+format-competent for the target. The plan's premise (SMS cue-free format
+competence transfers to the role answer format) was wrong. Running it would have
+reproduced the same format confound as the fresh-scratch arm. Do NOT run as
+designed. A valid control needs a checkpoint that can emit `The {noun}.` but
+lacks the specific prior under test — no such checkpoint exists in the linear
+lineage (format competence and role skill co-occur). Rigorous transfer therefore
+needs a matched-cost control trained separately, which is out of scope here.
+Preserved as a design failure. The FIRST (fresh-scratch) test result is below.
 
 ## First test result (2026-11-21) — negative
 

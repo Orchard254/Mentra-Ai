@@ -64,9 +64,14 @@ fresh scratch model; if held-out emission rises above ~0.8, that mechanism is wo
 full new-lineage curriculum; otherwise it is not.
 
 ## FINAL VERDICTS (2026-11-21, agents complete) — DATA SCALE, NOT ARCHITECTURE
-- **Scaling sweep (ses_e01c23cf):** N=50k distinct strings -> held exact 0.73 final /
-  0.86 peak, teacher-forced 0.95-0.98. Held-out emission RISES with scale and approaches
-  usable levels. Strict "<0.6 plateau" ceiling is RULED OUT.
+- **Scaling sweep (ses_e01c23cf FINAL):** N=2k/8k/20k/50k -> held exact 0.48/0.31/
+  0.44/0.86 peak (0.73 final at 50k), tf 0.88/0.93/0.94/0.98. Strict "<0.6 plateau"
+  ceiling RULED OUT — architecture can emit novel byte strings. BUT rise is non-monotonic
+  at fixed 1500 steps, and best exact 0.86 is STILL BELOW 0.95; weak extrapolation needs
+  ~1e5-1e6 distinct strings to approach 0.9-0.95 exact. So data scale is necessary but
+  may be insufficient for the 0.95 gate; 8000 drills likely too few. A curriculum would
+  need many distinct strings + sufficient steps + checkpoint selection, and may still
+  fall short — in which case the ceiling must be recorded honestly.
 - **Mechanism test (ses_e01cf4a8c):** all 4 arms (tied foundation, untied head, target
   6x6, untied+target) valid (train 1.00) but ALL held 0.00 in the 30-word regime; untied
   and larger even LOWER teacher-forced. Head-tying and capacity are NOT the bottleneck.

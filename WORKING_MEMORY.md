@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8m. POINTER MECHANISM FAILED PRE-TEST; CAPACITY TEST RUNNING
+Architect designed candidate B (zero-param pointer readout on attention). R1 PASSED
+(attention argmax identifies source 60/60, pointer_readout.py) but R2 FAILED decisively:
+simulated pointer decode 0/120 at every gate, garbled multi-byte output (pointer_decode
+_test.py). Candidate B rejected; no source change. research/role-probe/POINTER_PLAN.md.
+Both data/method arms AND zero-param pointer are exhausted. Launched read-only capacity
+test agent (ses_e01f14be8...) training a TINY SCRATCH foundation model on PURE byte-
+emission of held-out novel nouns (temp dir, no repo changes) to answer: is the limit
+architectural/tokenizer, or multi-task prior competition? This decides whether to invest
+in A (untie head) / D (expansion) new lineage. Accepted 98cec6c3 intact, git 35c10358.
+
 ## 8l. BYTE-DECOMPOSITION REJECTED — EMISSION CEILING CONFIRMED
 V2/comprehension/byte-decomposition (2d12f91c) REJECTED: role_novel 0.8625, guards
 ok, retention +0.046. Six data/method arms all plateau 63-88% from 15% baseline.

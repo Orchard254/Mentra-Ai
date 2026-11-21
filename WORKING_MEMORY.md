@@ -163,6 +163,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8e. READOUT-ALIGNMENT AUX LOSS EXPERIMENT (in progress)
+Attention-to-source HIGH and equal for success/fail (layer3 0.619/0.562) → output
+readout is the bottleneck (COPY_MECHANISM.md). With full owner authorization,
+implemented an OPT-IN readout_alignment auxiliary loss in src/mentra/training/
+language.py (forward hook on model.norm pulls final hidden state toward target
+token embedding; no new params; default 0.0 inert). Unit tests pass (opt-in
+bounded), file 334<400 lines. Pre-registered: research/role-probe/
+READOUT_ALIGNMENT_PLAN.md. Experiment scripts/readout_alignment_lesson.py
+(λ default 0.1) smoke test running (sh_1fd927bb800184nGSFOls0Im8W). On verdict:
+record; if pass promote + re-probe cos/attention; if fail record ceiling. Source
+change + plan need commit after smoke confirms.
+
 ## 8d. UNCERTAINTY LOOP HAS ACCEPTED EVIDENCE
 `V2/comprehension/uncertainty-repair` (98cec6c3, accepted_development) IS the
 self-selecting uncertainty-guided loop: student's own errors (300 false

@@ -47,8 +47,31 @@ This directly trains the failing decision (select the rare byte token given its
 prefix), while full-answer rows keep inference behaviour. The exam never uses
 scaffolds. No new parameters, no tokenizer or architecture change.
 
-Experiment `scripts/novel_token_roles.py --scaffold` is running from the accepted
-parent `98cec6c3…` under fixed ≥95% gates. Result to be recorded here.
+Experiment `scripts/novel_token_roles.py --scaffold` ran from the accepted parent
+`98cec6c3…` under fixed ≥95% gates. **Result: rejected.** `role_novel` = **0.8833**
+(n=240), retention +0.296, all guards ≥95%, termination 1.0. The scaffolded
+partial-answer method that directly trains the exact failing byte-pair decision
+did not break the ~88% plateau (data arms were 85%/86%/88%). Ledger status
+`rejected`; accepted student unchanged. Weights `29a97963…`,
+`output/novel-token-scaffold/step-00003500.pt`.
+
+**Attention-vs-readout (read-only, scaffold checkpoint, 92 success / 28 fail):**
+attention mass from the answer position to the source agent tokens is HIGH and
+nearly identical for successes and failures — layer 0: 0.060/0.047, layer 1:
+0.311/0.297, layer 2: 0.123/0.094, layer 3: 0.619/0.562. So **attention locates
+the source byte-pair in both cases**; the failure is exclusively in the output
+pathway reading it into the tied head. Together with cos(h,e_correct)=0.168 <
+cos(h,e_winner)=0.241, the bottleneck is localized to the final-state →
+tied-head readout, not attention and not embeddings.
+
+**Conclusion:** the ceiling is not fixable by data variation OR by a training
+method that targets the decision point. It is a readout-alignment limitation:
+the final hidden state is not steered toward the correct token embedding.
+Per the owner's full authorization, a minimal lineage-compatible fix is a
+**readout-alignment auxiliary loss** (pull final hidden states toward correct
+answer-token embeddings) — no new parameters, no architecture/tokenizer change.
+Pre-registered in `READOUT_ALIGNMENT_PLAN.md`; not yet run. All four negative
+data/method arms are preserved as evidence.
 
 ## Decision rule
 

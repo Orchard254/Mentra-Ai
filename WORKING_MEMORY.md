@@ -108,6 +108,9 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 - Arm A (`A_prior`, accepted student) finished all 10 checkpoints by 07:31.
 - Arm B (`B_scratch`, fresh foundation) still running at last check.
 - Output: `output/positive-transfer/result.json` when done.
+- Zero-shot check: accepted student scores only 0.133 on the transfer target exam
+  (14/105, deduped) — target is genuinely novel, so the acquisition curve is
+  meaningful. Arm A curve at 07:36 reached step 2000 of 2000; arm B at step 400.
 - **On completion**: read `result.json`. Compare `A_curve` vs `B_curve`,
   `steps_to_95`, `positive_transfer` flag. IMPORTANT caveat already recorded in
   plan: a fresh student emits `????...` and cannot produce the answer format, so

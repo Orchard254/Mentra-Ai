@@ -1,0 +1,54 @@
+# Training-time composition signal — pre-registered (2026-11-21)
+
+Status: **pre-registered, not started**. This is the next genuinely different mechanism
+after eight avenues failed (data arms, byte-decomp, staged curriculum, pointer, head/size,
+tokenizer, scale, decoding — see CAPACITY_TEST_RESULT.md).
+
+## Evidence that motivates a TRAINING-TIME signal (not inference)
+- N=100k scratch: teacher-forced 0.96 vs greedy 0.81 (strict) — knowledge present,
+  generation selection fails. Decoding rules (no-repeat, penalties, EOS-bias, even
+  embedding subtraction) all failed or hurt → not an inference fix.
+- Error taxonomy (19 strict errors): 14 repetition-attractor incl. lag-2 copies
+  (`nbtntb→nntbbb`), 5 substitutions, 0 EOS-timing.
+- Conclusion: the model never learned to RECOVER from its own wrong prefix, and can't
+  distinguish the correct byte at a position given a self-generated (drifted) context.
+  This is exposure bias — a training-distribution problem.
+
+## The signal (smallest change): scheduled sampling + prefix-recovery
+At answer positions, instead of always teacher-forcing the gold prefix:
+1. **Scheduled sampling**: with probability p (schedule 0→0.5 over training), feed the
+   model's OWN previously-generated token (detached) as context for the next position,
+   so it learns to predict correctly under its own errors.
+2. **Prefix-recovery contrast**: when the generated prefix diverges from gold, present
+   the drifted context and supervise the correct next byte (teach recovery), plus the
+   gold-context example (don't lose the correct path).
+This is a LOSS/TRAINING-SIGNAL change on the same parameters — no new params, no
+architecture, no tokenizer change. Implemented via a runtime wrapper/option that defaults
+OFF (existing lessons byte-identical); the fingerprinted source files are NOT edited
+(use the same fingerprint-safe wrapper pattern as byte_decomposition_lesson.py, or an
+opt-in field added in a non-hashed module).
+
+## TWO-STAGE decision (prove the idea before the expensive run)
+### Stage 1 — cheap scratch discriminator (READ-ONLY, temp dir)
+Train the N=100k scratch setup with the new signal; compare GREEDY held exact to the
+recorded 0.81 baseline on the SAME 100 held words. PASS = held exact ≥0.90 (a clear
+jump toward the gate). FAIL = ≤0.85 → the signal doesn't close the gap; record negative
+and design another signal. Do NOT proceed to Stage 2 on a FAIL.
+
+### Stage 2 — in-lineage curriculum (only if Stage 1 PASS)
+From accepted parent `98cec6c3…`, fresh AdamW, 15% replay, full rehearsal, fixed gates:
+| Gate | Bar |
+|---|---|
+| natural_novel (novel_exam.py, official exam, both directions) | ≥0.95 |
+| every existing guard (verify, patient, abstain, passages, facts, construction, paragraph, transformations, word classes, roles, greetings, cue-free, G1–G4) | each ≥0.95 |
+| termination | 1.0 every exam |
+| retention | inside +0.40 |
+| lineage | exact parent, accepted student protected |
+
+## Governance
+Owner granted full authorization for improvements; engineering safety still applies:
+fingerprint-safe implementation, accepted student protected, gates fixed before runs,
+negatives preserved. If both stages fail, record the honest ceiling and stop guessing.
+
+## Status
+Pre-registered before any run so gates cannot move. Stage 1 about to run.

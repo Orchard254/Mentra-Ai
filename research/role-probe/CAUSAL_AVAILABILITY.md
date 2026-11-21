@@ -24,14 +24,20 @@ head-readable form, even though attention mass to the source is high (0.62).
 The copy signal is located by attention but does not propagate into the
 answer-position state that the head reads.
 
-This **qualifies** the readout-alignment auxiliary loss under test: it trains the
-final state toward the target embedding, but if the correct identity is absent at
-that state, the loss can still teach it (via gradients through earlier layers) —
-which is precisely what the experiment will determine. The causal probe says the
-mechanism is deeper than a final-layer readout fix: it is a
-coordination/availability failure in how the passage identity reaches the answer
-state. This is exactly research direction 8 (separate retrieval vs learning
-availability) and direction 2 (contextual coordination) from the conceptual model.
+This **qualifies but does not invalidate** the readout-alignment auxiliary loss.
+The aux loss is applied at answer positions with gradients flowing through ALL
+layers, so it does not merely nudge the final state at inference — it can teach
+the network to route the located source identity INTO the answer-position state
+during training. The causal probe only shows a *late inference-time injection*
+cannot fix it; it does not show the network cannot learn the routing. So the
+experiment remains a valid test: if it raises unseen-noun role to ≥95%, the learned
+mechanism is "availability routing," not "late readout correction."
+
+If it fails, the causal evidence says the next intervention belongs at the
+coordination layer (propagate the attended source identity into the answer state),
+not another final-layer tweak. This is exactly research direction 8 (separate
+retrieval vs learning availability) and direction 2 (contextual coordination)
+from the conceptual model.
 
 ## Governance
 No weight change from these probes. The readout-alignment experiment continues

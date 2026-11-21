@@ -24,7 +24,7 @@ from context_facts import FORMS, PURPOSES, fact_rows
 from context_passages import passage_rows
 from greetings_lesson import NAMES_DEV, NAMES_TRAIN, greeting_rows
 from kicd_stage_qualified import exam
-from semantic_roles import TRAIN_NOUNS, role_rows
+from semantic_roles import NOUNS as SR_NOUNS, TRAIN_NOUNS, role_rows
 from surface_form import PRIOR_EXAMS, cue_free_variant
 from theme_composition import THEMES, construction_rows, paragraph_rows
 from transformations import transform_rows
@@ -88,6 +88,29 @@ def abstain_rows(items: list[tuple], split: str, tag: str = "ra") -> list[dict]:
     return rows
 
 
+def abstain_contrast_rows(items: list[tuple], split: str, tag: str = "rac") -> list[dict]:
+    """Minimal pairs: same passage and question frame; queried noun in passage vs absent."""
+    rows = []
+    for a, b, z, ma, mb in items:
+        A, B, Z = variant(a, ma), variant(b, mb), variant(z, 0)
+        passage = f"The {A} chased the {B}."
+        rows.append(make_doc(f"{tag}-{split}-{len(rows):06d}",
+                             f"{passage} Who chased the {B}?\nThe {A}.", split, "agent"))
+        rows.append(make_doc(f"{tag}-{split}-{len(rows):06d}",
+                             f"{passage} Who chased the {Z}?\nI do not know.", split, "abstain"))
+    return rows
+
+
+def abstain_exam_rows(words: list[str], n: int, split: str, tag: str, seed: int) -> list[dict]:
+    """Held-out exam of answerable + unanswerable minimal pairs from `words`."""
+    local = random.Random(seed)
+    items = []
+    while len(items) < n:
+        a, b, z = local.sample(words, 3)
+        items.append((a, b, z, 0, 0))  # plain forms isolate the membership decision
+    return abstain_contrast_rows(items, split, tag)
+
+
 def verify_rows(n: int, split: str, tag: str) -> list[dict]:
     local = random.Random(7)
     rows = []
@@ -113,6 +136,8 @@ def main() -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--no-ledger", action="store_true")
     ap.add_argument("--abstain-only", action="store_true", help="abstention only")
+    ap.add_argument("--abstain-contrast", action="store_true", help="minimal-pair abstention contrast")
+    ap.add_argument("--abstain-pairs", type=int, default=2000, help="distinct contrast pairs")
     ap.add_argument("--role-only", action="store_true", help="role transfer only")
     ap.add_argument("--capital-agent", action="store_true", help="force capitalised agent")
     ap.add_argument("--lowercase-only", action="store_true", help="force lowercase plain agents")
@@ -142,7 +167,20 @@ def main() -> None:
             out_items.append((a, b, z, rng.randrange(3), rng.randrange(3)))
         return out_items
 
-    if args.role_only:
+    familiar_exam = []
+    if args.abstain_contrast:
+        # Train and test on the vocabulary the student learned role selection on.
+        # Plain forms keep the contrast about passage membership, not surface form.
+        def gen_abstain_sr(n):
+            items = []
+            while len(items) < n:
+                a, b, z = rng.sample(SR_NOUNS, 3)
+                items.append((a, b, z, 0, 0))
+            return items
+        train_rows = abstain_contrast_rows(gen_abstain_sr(args.abstain_pairs), "train")
+        new_exam = abstain_exam_rows(SR_NOUNS, 60, "development", "rad", 101)
+        familiar_exam = abstain_exam_rows(SR_NOUNS, 60, "development", "rat", 202)
+    elif args.role_only:
         train_rows = role_gen_rows(gen_pairs(TRAIN_WORDS, 3000), "train")
         new_exam = role_gen_rows(gen_pairs(DEV_WORDS, 120), "development")
     elif args.abstain_only:
@@ -218,11 +256,17 @@ def main() -> None:
         return rows
     verify_exam = verify_single(60, "development")
 
+    lesson_id = ("V2/comprehension/abstention-contrast" if args.abstain_contrast
+                 else "V2/comprehension/role-generalization")
     plan = {
-        "schema": "mentra-role-generalization-plan-v1", "lesson_id": "V2/comprehension/role-generalization",
+        "schema": "mentra-role-generalization-plan-v1", "lesson_id": lesson_id,
         "parent_lesson": parent["lesson_id"],
         "words": {"train": len(TRAIN_WORDS), "held_out": len(DEV_WORDS), "disjoint": True},
-        "exams": {"role_generalization": len(new_exam), "verify": len(verify_exam),
+        "abstention_pairs": args.abstain_pairs if args.abstain_contrast else 0,
+        "exams": {**({"abstain_contrast": len(new_exam),
+                      "abstain_familiar": len(familiar_exam)} if args.abstain_contrast
+                     else {"role_generalization": len(new_exam)}),
+                  "verify": len(verify_exam),
                   "passages": len(passage_exam), "facts": len(fact_exam),
                   "construction": len(construct_exam), "paragraph": len(paragraph_exam),
                   "transformations": len(tf_exam), "word_classes": len(wc_exam),
@@ -268,8 +312,13 @@ def main() -> None:
     report = train(records, ByteBPE.load(TOKENIZER), out, opts, _continuation=origin)
     state = load(report["checkpoint"])
     model, tokenizer = restore_model(state), tokenizer_from_state(state)
-    scores = {
-        "role_generalization": exam(model, tokenizer, new_exam, max_new_tokens=40),
+    scores = {}
+    if args.abstain_contrast:
+        scores["abstain_contrast"] = exam(model, tokenizer, new_exam, max_new_tokens=40)
+        scores["abstain_familiar"] = exam(model, tokenizer, familiar_exam, max_new_tokens=40)
+    else:
+        scores["role_generalization"] = exam(model, tokenizer, new_exam, max_new_tokens=40)
+    scores.update({
         "verify": exam(model, tokenizer, verify_exam, max_new_tokens=20),
         "passages": exam(model, tokenizer, passage_exam, max_new_tokens=40),
         "facts": exam(model, tokenizer, fact_exam, max_new_tokens=30),
@@ -281,7 +330,7 @@ def main() -> None:
         "greetings": exam(model, tokenizer, greeting_exam, max_new_tokens=40),
         "cue_free": exam(model, tokenizer, cuefree_dev, max_new_tokens=80),
         **{name: exam(model, tokenizer, rows, max_new_tokens=80) for name, rows in prior_exams.items()},
-    }
+    })
     passed = all(s["exact_accuracy"] >= args.threshold and s["termination_rate"] >= 1.0
                  for s in scores.values())
     reasons = [] if passed else [n + "_below_threshold" for n, s in scores.items()

@@ -163,6 +163,28 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8i. BUG HUNT OUTCOME + MAIN-GOAL REFOCUS (2026-11-21)
+7 agents found critical bugs; acted on all:
+- REVERTED unsound readout_alignment aux loss (detach bug = only moved tied
+  embedding; engine_fingerprint regression broke exact recovery). Source + test
+  back to c91cf717. Commit dee76c23. Aux-loss experiment RETRACTED.
+- Patient-exam leak (13 passages overlap probe pool that fed TRAIN in the ACCEPTED
+  uncertainty-repair): re-verified on CLEAN 120-pair disjoint exam = 0.9917
+  (119/120), term 1.0. Outcome unchanged; skill genuine, caveat documented.
+- syllable-contrast arm invalid (55/120 exam agents leaked into TRAIN) — it was
+  REJECTED, no ledger impact. Script fix delegated.
+- Causal-availability probe CONFOUNDED; its "coordination failure" conclusion
+  RETRACTED. Repo's corrected measurement (READOUT_THEORY.md:30-41) shows tied
+  head already ranks correct>patient 0.79-0.86 for unseen nouns.
+- All 3 accepted passes are held-out by COMBINATION not vocab/template; verify
+  new skill exactly 0.95 (57/60) zero margin; self-review. Documented.
+MAIN GOAL REFOCUS: root cause = frequent-token prior at output argmax (byte-pair
+substitution), NOT missing identity or attention. Pre-registered byte-decomposition
+answer supervision (BYTE_DECOMPOSITION_PLAN.md): supervise unfamiliar nouns as
+single-byte token sequences (IDs 4-259, round-trip) via fingerprint-safe script-
+level mechanism. Delegated: fingerprint-safe hook research + script leak fixes +
+docs retraction. Accepted student 98cec6c3 intact.
+
 ## 8h. PARALLEL BUG HUNT (7 read-only agents launched 2026-11-21)
 Owner asked to use agents to hunt bugs/map project. Launched:
 1. ses_e02442... cg-reviewer: engine_fingerprint regression from editing training/language.py
@@ -176,7 +198,44 @@ All READ-ONLY, no edits/training. Await their reports before acting on findings.
 CRITICAL self-suspicion: editing training/language.py likely invalidates engine_fingerprint
 for all old checkpoints (exact recovery may be broken) — agent #1 verifying.
 
+## 8i. BUG HUNT OUTCOMES (2026-11-21) — confirmed defects recorded
+Full record: `docs/engineering/BUG_HUNT_2026_11_21.md`. Key points:
+- **Aux-loss experiment RETRACTED.** The readout_alignment aux loss (commit b17756f9)
+  captured `h` with `.detach()`, so it only moved the tied embedding, never upstream
+  layers — unsound. The earlier "sanity" note (embedding grad norm 23.4, 8e-update
+  below) confirmed only the bug, not soundness. Lead reverted
+  `src/mentra/training/language.py` + `tests/unit/test_teacher_updates.py` to
+  `c91cf717`; smoke run killed; no candidate promoted. Plan marked RETRACTED.
+- **HIGH FIXED:** that source edit also broke `engine_fingerprint` (it hashes
+  training/language.py source, src/mentra/training/language.py:67-72, check at :174)
+  and added a protocol field — exact recovery of all old checkpoints would fail.
+  Fixed by the same revert. Audit: fingerprint tests build checkpoints in-session,
+  no committed .pt fixtures, so the suite gave false assurance.
+- **MAIN GOAL STILL OPEN:** unfamiliar-word generalization (unseen-noun role 15%,
+  capital 0%, plural 0%) is NOT resolved. The **readout-vs-coordination question is
+  UNRESOLVED** — both instruments that claimed to answer it are invalid (retracted
+  aux loss + confounded causal probe below). Do not claim this mechanism is settled.
+- **CAUSAL probe CONFOUNDED:** `research/role-probe/CAUSAL_AVAILABILITY.md` conclusion
+  "coordination failure not late readout" is UNSUPPORTED (tied-head shared embedding
+  direction + position-alignment inconsistencies). Marked at top; raw numbers
+  unreliable. Do not use it to rule out a readout mechanism.
+- **PATIENT re-verified OK:** the accepted exam had 13 passages overlapping the
+  seed-101 probe pool that fed TRAIN (seed-606 exam; scripts/uncertainty_guided_lesson.py
+  :119-121,:186-188) — accepted 0.99 was optimistically biased. Lead re-scored on a
+  CLEAN 120-pair exam disjoint from the probe pool: **0.9917 (119/120), termination
+  1.0**. Outcome unchanged; skill genuine; accepted student `98cec6c3` intact.
+  Script NOT edited here (separate task).
+- **REJECTED arm invalid:** `--syllable-contrast` (novel_token_roles.py:114) chose
+  contrast agents (a,b2) that were dev_combos → 55/120 exam agents leaked into
+  TRAIN; the 86.2% arm verdict is invalid. Rejected anyway → no ledger impact.
+  Script NOT edited here (someone else's task).
+- **Evidence caveat:** all 3 accepted passes held out by COMBINATION, not
+  vocabulary/template; new skill hit gate exactly 0.95 (57/60, zero margin,
+  NEGATIVE_FACTS_PLAN.md:87); self-reviewed. Record honestly, do not overclaim.
+
 ## 8e-update: aux-loss path sanity-verified (fast, non-overlapping)
+**SUPERSEDED — see 8i:** this only confirmed the tied embedding moved (the detach
+bug), not that upstream layers trained; the aux-loss experiment is retracted.
 aux_sanity.py: loaded accepted parent, ran readout_alignment=0.1 path — total loss
 finite, embedding grad nonzero (norm 23.4). Smoke slowness is the 1710-row greedy
 exam phase + competing backend.main service, NOT a bug. Accepted student intact.

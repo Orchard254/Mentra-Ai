@@ -7,16 +7,6 @@ from mentra.training.language import LanguageOptions
 from mentra.training.teacher_updates import NativeTeacherMicroTrainer
 
 
-def test_readout_alignment_is_opt_in_and_bounded():
-    # Default keeps the locked V2 objective unchanged.
-    assert LanguageOptions().readout_alignment == 0.0
-    assert LanguageOptions(readout_alignment=0.1).readout_alignment == 0.1
-    with pytest.raises(ValueError, match="readout alignment"):
-        LanguageOptions(readout_alignment=-0.1)
-    with pytest.raises(ValueError, match="readout alignment"):
-        LanguageOptions(readout_alignment=1.5)
-
-
 def targets_for(docs, concept, prefix):
     rows = [row for row in docs if row["stage"] == "sentences" and row["split"] == "train"][:3]
     assert len(rows) == 3

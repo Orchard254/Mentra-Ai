@@ -40,9 +40,6 @@ class LanguageOptions:
     allow_new_sources_with_frozen_tokenizer: bool = False
     answer_masked: bool = False
     development_ids: tuple[str, ...] = ()
-    # Opt-in auxiliary loss: pull final hidden states toward the target-token
-    # embedding at supervised positions. 0.0 keeps the locked V2 objective.
-    readout_alignment: float = 0.0
 
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 1024
@@ -58,8 +55,6 @@ class LanguageOptions:
             raise ValueError('frozen-tokenizer source policy must be boolean')
         if type(self.answer_masked) is not bool:
             raise ValueError('answer-mask policy must be boolean')
-        if not 0.0 <= self.readout_alignment <= 1.0 or not math.isfinite(self.readout_alignment):
-            raise ValueError('readout alignment weight must be finite in [0, 1]')
         # The learning rate may be raised for bounded foundation warm-up runs;
         # all other optimizer settings remain on the locked V2 baseline.
         if not 1e-4 <= self.learning_rate <= 3e-3:
@@ -196,12 +191,6 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if _continuation and _continuation['config'] != asdict(cfg):
         raise ValueError('new lesson cannot change target/smoke lineage shape')
     model = restore_model(origin) if origin else LanguageModel(cfg)
-    # Optional readout-alignment hook: capture final hidden states (pre-head) so
-    # an auxiliary loss can steer them toward target-token embeddings. Read-only
-    # hook; no parameter or shape change. Default weight 0.0 leaves this inert.
-    _hidden: dict[str, torch.Tensor] = {}
-    _hook = model.norm.register_forward_hook(
-        lambda module, inputs, output: _hidden.__setitem__('h', output.detach())) if options.readout_alignment else None
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
@@ -272,17 +261,6 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         _, loss = model(x, y)
         if not bool(torch.isfinite(loss)):
             raise RuntimeError('nonfinite training loss')
-        if options.readout_alignment:
-            # Pull final hidden states toward the embedding of each supervised
-            # target token. Uses the tied embedding (already the output head), so
-            # no new parameters. Masked positions (label 0) are excluded.
-            h = _hidden['h']  # [batch, seq, d_model]
-            mask = y != 0
-            hs = h[mask]
-            te = model.embedding(y[mask])
-            cos = torch.nn.functional.cosine_embedding_loss(
-                hs, te, torch.ones(hs.shape[0], device=hs.device), reduction='mean')
-            loss = loss + options.readout_alignment * (1.0 - cos)
         loss.backward()
         norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
         optimizer.step()
@@ -316,8 +294,6 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0,
                           'instructional_updates': current_updates}
             last_checkpoint = save(checkpoint, output)
-    if _hook is not None:
-        _hook.remove()
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,

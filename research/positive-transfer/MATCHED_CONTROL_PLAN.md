@@ -1,0 +1,66 @@
+# Format-matched positive transfer — pre-registered, not started
+
+## Why the first transfer test was inconclusive
+
+`scripts/positive_transfer_test.py` compared the accepted student (Arm A) to a
+fresh foundation model (Arm B). Arm B cannot produce the answer format
+(`????...`), so beating it is necessary but not sufficient for positive transfer.
+Curve preview confirmed arm A also fails: held-out target accuracy *decreases*
+0.248 → 0.019 over 2000 steps, because training on a fixed answer vocabulary
+suppresses never-reinforced held-out nouns. So the first test measured the
+novel-vocabulary weakness, not transfer. It is preserved as a negative result.
+
+## Rigorous design — hold format competence constant
+
+Two checkpoints that are both cue-free format-competent but differ in the
+relevant prior skill (verified read-only):
+
+| Arm | Checkpoint | Role binding | Cue-free format |
+|---|---|---|---|
+| A (prior) | accepted `98cec6c3…` | yes (`The cat.`) | yes |
+| B (control) | `V2/KICD/surface-form/cue-free` `b9205039…` | no (`Student: s`) | yes (`Hello mother, the cat is good.`) |
+
+Both can emit the target answer format; only A has the role-binding prior. If A
+acquires a **new role-like operation on known nouns** faster than B, the
+difference is attributable to the prior skill, not to basic format competence.
+
+## Target skill (new operation, known nouns)
+
+Use a role frame with a **new verb** not in the accepted student's taught set
+(e.g. `carried`/`pushed`), with nouns drawn from the shared taught vocabulary so
+the answer tokens are already in both students' emit repertoire. Passage
+`The {A} {verb} the {B}. Who {verb} the {B}?` → `The {A}.` Train/dev split by
+noun combination (disjoint), same frame. This isolates "learn a new relational
+frame" while removing the novel-token-composition confound.
+
+## Gates (fixed before any run)
+
+| Check | Bar |
+|---|---:|
+| New-verb role exam, held-out noun combinations | ≥ 95% for Arm A |
+| Steps-to-95 Arm A < Arm B | required for positive transfer |
+| Both arms: termination 1.0 | required |
+| Accepted student protected; neither arm promoted | required |
+
+## Residual confound (must be reported)
+
+Arm B is from an earlier lineage with less total training, not a matched-cost
+control. A win for A could partly reflect greater total learning, not just the
+role prior. The contract (§74, §142) requires matched total costs for a strong
+claim. This design therefore establishes a *necessary* condition (format-matched
+transfer) and must be labelled as suggestive, not conclusive. A fully rigorous
+test needs retraining a matched-cost control — deferred, since it is a large CPU
+job with no accepted-student benefit.
+
+## Decision rule
+
+- If A reaches 95% and B does not (or A much earlier): suggestive positive
+  transfer; record with the cost caveat. Do not claim a breakthrough.
+- If both or neither reach 95%: no transfer signal; record negative.
+- In all cases preserve the first test's negative result and the curve data.
+
+## Status
+
+Not started. Awaits the first transfer run's final `result.json`. Pre-registered
+so gates cannot move after seeing results. No parameters, architecture or
+tokenizer change; diagnostic only, no promotion.

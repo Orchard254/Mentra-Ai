@@ -163,6 +163,14 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8n-update: all 3 capacity arms complete + mechanism test launched
+Capacity test run2 DONE: all 3 arms train 1.00 / held 0.00 / held_tf 0.27-0.45
+(A byte-answer, B canonical, C byte-prompt). Architectural limit fully confirmed.
+Launched mechanism-selection scratch test (ses_e01cf4a8c): baseline vs untied head
+vs target 6x6/d384 vs both, same isolated emission task, train>=0.95 validity. If any
+arm held-out>=0.8 -> that mechanism merits a full new lineage; if all ~0 -> new lineage
+bad bet without tokenizer change. Cheapest gate before any architecture commitment.
+
 ## 8n. CAPACITY TEST DECISIVE — EMISSION LIMIT IS ARCHITECTURAL (2026-11-21)
 `research/CAPACITY_TEST_RESULT.md`. Fresh scratch foundation students trained ONLY
 on pure novel-word emission (no role/prior/rehearsal confounds): train acc 1.00

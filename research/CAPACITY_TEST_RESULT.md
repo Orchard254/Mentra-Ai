@@ -16,7 +16,9 @@ encoding): A canonical-prompt+byte-answer, B canonical+canonical, C byte+byte.
 |---|---:|---:|---:|
 | A canonical prompt / byte answer | **1.00** (loss 0.0004) | **0.00** | 0.29 |
 | B canonical prompt / canonical answer | **1.00** (loss 0.0005) | **0.00** | 0.27 |
-| C byte prompt / byte answer | 1.00 (in progress) | 0.00 (so far) | ~0.42 so far |
+| C byte prompt / byte answer | **1.00** (loss 0.0004) | **0.00** | 0.45 |
+
+All three arms COMPLETE (run2 "DONE"): train 1.00, held 0.00, held_tf 0.27-0.45.
 
 The model perfectly memorizes all 30 TRAIN words (loss → 0.0004, exact 1.00) but
 scores 0.00 on 10 held-out words even after 1500 steps, in every encoding. Teacher-
@@ -60,6 +62,15 @@ current one cannot. The cheapest next validation would be to repeat the isolated
 capacity test with a candidate mechanism (e.g. untied head or target profile) on a
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
+
+## Mechanism-selection test (in progress)
+Before committing to a new lineage, an isolated scratch test is running
+(ses_e01cf4a8c...) comparing: (1) tied-head baseline, (2) untied head,
+(3) target 6×6/d384 profile, (4) untied+target — same pure-emission task, train
+must reach ≥0.95 for validity. If any arm lifts held-out emission ≥0.8, that
+mechanism merits a full new-lineage curriculum; if all stay ~0.00, even these
+changes don't fix composition and a new lineage is a bad bet without a tokenizer
+change. This is the cheapest decision gate before any architecture commitment.
 
 ## Governance
 Owner granted full authorization for improvements, but a new lineage is a material

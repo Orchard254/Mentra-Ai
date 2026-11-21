@@ -66,13 +66,19 @@ full new-lineage curriculum; otherwise it is not.
 ## Arm D — data-scarcity control (in progress, IMPORTANT correction)
 The 40-word test (30 TRAIN) may have failed from too FEW distinct examples, not a
 hard architectural ceiling. Arm D (capacity_test3.py) trains the SAME fresh tied-head
-foundation model on 2000 random byte strings (200 held out). Early result at step 200:
-train 0.07, held 0.08, **teacher-forced held 0.68** — far above the 0.29-0.45 seen with
-30 words. This suggests the model CAN learn byte composition from data; the earlier
-0.00 held-out was substantially a DATA-SCARCITY artifact. AWAITING the full curve
-(train>=0.95, held-out exact). If held-out exact rises materially, the ceiling is not
-architectural and a LARGER/ more varied byte-emission curriculum within the current
-lineage may be viable — this must be reconciled before any new-lineage decision.
+foundation model on 2000 random byte strings (200 held out). Curve (in progress):
+- step 200: train 0.07, held 0.08, teacher-forced held 0.68
+- step 400: train 0.46, held **0.37**, tf 0.86
+- step 600: train 0.51, held **0.42**, tf 0.87
+Held-out EXACT is climbing (0.00 → 0.42) with more distinct examples; tf 0.87 means
+the model knows the correct next byte for an unseen string given the gold prefix.
+This strongly indicates the earlier 0.00 was substantially a DATA-SCARCITY artifact,
+NOT a hard architectural ceiling. The model CAN learn byte composition from enough
+distinct examples. AWAITING completion (train>=0.95, final held-out exact). If held-out
+reaches a useful level, the viable path is a LARGER/more-varied byte-emission curriculum
+within the CURRENT lineage (or at least without concluding architecture is the limit) —
+this MUST be reconciled before any new-lineage decision. The "architectural ceiling"
+verdict above is therefore PRELIMINARY and possibly wrong.
 
 ## Mechanism-selection test (in progress)
 Before committing to a new lineage, an isolated scratch test is running

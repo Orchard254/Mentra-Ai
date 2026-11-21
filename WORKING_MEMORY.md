@@ -163,6 +163,11 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8e-update: aux-loss path sanity-verified (fast, non-overlapping)
+aux_sanity.py: loaded accepted parent, ran readout_alignment=0.1 path — total loss
+finite, embedding grad nonzero (norm 23.4). Smoke slowness is the 1710-row greedy
+exam phase + competing backend.main service, NOT a bug. Accepted student intact.
+
 ## 8g. CAUSAL AVAILABILITY PROBE — refines readout theory
 `research/role-probe/CAUSAL_AVAILABILITY.md`: injecting correct token embedding at
 FINAL position barely helps (0/28 -> 3/28, rank ~115->96). 19/28 failures diverge

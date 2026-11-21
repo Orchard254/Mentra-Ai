@@ -72,6 +72,13 @@ break-on-EOS 0.810 — metric correct.
   HURTS. So the "repeats" in errors are often legitimate; the repetition-attractor
   hypothesis is falsified as the dominant cause.
 - All combines ≤0.780. NO strategy reaches 0.95.
+Mechanism detail: of 19 strict errors, 14 are repetition-attractor (incl. LAG-2 copies,
+nbtntb->nntbbb, fpfbsq->ffbbsq), 5 substitutions, 0 EOS-timing. Even directly subtracting
+the just-emitted token's embedding component from the residual stream (the most literal
+"hot embedding" test) did NOT help (0.80-0.70 vs 0.81 baseline). So the gap is structural:
+closing it needs a training-time composition signal (scheduled sampling / prefix-position
+discrimination / explicit copy-vs-compose objective), not inference rules.
+
 VERDICT: the teacher-forced 0.96 vs greedy 0.81 gap is NOT a simple decoding bug — no
 neural-guided decoding rule closes it. The residual errors are single-byte substitutions
 (gpnlaf->ghnlaf, rvszyk->rzsyyk) that require better next-byte knowledge, not decoding.

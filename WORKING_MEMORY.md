@@ -163,6 +163,19 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8o-verdicts-partial (2026-11-21 16:37) — all 3 tests STILL RUNNING
+Mechanism test (scarce 30-word regime): arm1 tied train1.00/held0.00/tf0.29; arm2
+untied train1.00/held0.00/tf0.23 (worse); arm3 target train1.00/held0.00/tf0.28;
+arm4 untied+target just started. VERDICT so far: no mechanism change helps in the
+scarce regime — held stays 0.00, teacher-forced does not improve. New-lineage-via
+architecture change is NOT supported by scarce-regime evidence.
+Arm E (literal spec canonical prompt->byte, 2000 strings): climbing tf 0.08->0.44->
+0.53->0.61 (s600), held exact still ~0.05 — consistent with data-scarcity + slow
+composition learning.
+Sweep (N=2k/8k/20k/50k): 4 workers running min-steps 1500; result JSONs are LIVE
+interim snapshots (N=2000 at s250 train0.20/held0.18/tf0.75; N=8000 at s1). NOT final
+— do not draw conclusions until workers complete. Stop polling; await notifications.
+
 ## 8o-update2: three decisive tests running + exam builder delegated
 All three tests confirmed running with numerical-equivalence checks (sweep generator
 bit-identical to Arm D, loss diff ~1e-6). Delegated reusable natural-novel role exam

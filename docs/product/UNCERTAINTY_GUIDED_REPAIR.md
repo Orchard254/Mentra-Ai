@@ -1,6 +1,6 @@
 # Uncertainty-guided retention repair — pre-registered
 
-Status: **planned, not started**. Written before any candidate is trained.
+Status: **accepted** (2026-11-21, `V2/comprehension/uncertainty-repair`, `98cec6c3…`). Written before any candidate was trained.
 
 ## Evidence (read-only probe of the accepted student)
 
@@ -51,6 +51,32 @@ evidence, addressed here at the curriculum level, with no architecture change.
 | Termination | 1.0 on every exam |
 | Retention | inside +0.40 (pathway scope) |
 | Native update, full budget, exact parent lineage | required |
+
+## Outcome (2026-11-21)
+
+**Accepted:** `V2/comprehension/uncertainty-repair`, weights `98cec6c3…`,
+checkpoint `output/uncertainty-guided/step-00003500.pt`, ledger
+`accepted_development`. The student's own answers selected the lesson: 300
+patient false-abstentions and 108 two-fact errors from the parent probe. The
+first run (error-selected rows only) was rejected — verify 83.3% because 108
+items were too few to carry the two-fact skill. The accepted run added a full
+3,000-item two-fact contrast rehearsal while keeping the error selection.
+
+| Check | Before (parent) | After |
+|---|---:|---:|
+| Patient questions | 0% | **99%** (exam), 100% full battery |
+| Two-fact verification | 76–79% | **100%** (exam and battery) |
+| Abstention | 97.5% | 97.5% retained |
+| All other guards | ≥95% | ≥95% |
+| Retention | — | −0.049 (improved) |
+
+Full-battery `diagnose_checkpoint.py` on the accepted student confirms both
+regressions are gone. The unseen-noun role gap remains open (15%) with the
+specific-token prior intact (correct top-1 0%, top-5 6%) — addressed next by
+the pre-registered frequency-crossed experiment.
+
+No parameters, tokenizer, config or architecture were changed; the accepted
+student is protected and the lineage is exact.
 
 ## Method constraints and honest scope
 

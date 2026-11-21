@@ -163,6 +163,12 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8j-update: fingerprint verified for byte-decomposition
+engine_fingerprint() current = 5653f5e9... = accepted checkpoint's stored FP.
+Runtime wrapper changes no hashed source bytes, so the candidate checkpoint is
+lineage-compatible and recoverable. (Contrast: the reverted aux-loss edit had
+changed this fingerprint — that regression is gone.)
+
 ## 8j. BYTE-DECOMPOSITION EXPERIMENT RUNNING
 scripts/byte_decomposition_lesson.py implemented (runtime wrapper on
 mentra.training.language.answer_windows, byte-encodes unfamiliar-noun TRAIN answers

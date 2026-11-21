@@ -163,6 +163,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8m-update: adversarial review of ceiling (ses_e01dfbf48) + corrections
+Ceiling direction SOUND but composed-syllable numbers OVERSTATED. H2: "85% role_novel"
+arms used composed CV syllables with TRAINED syllables; ~50% of exam rows are easy
+(frequent-patient); net novel-emission ~70%. Accepted parent = 0/120 on those same
+questions. Byte-decomp "solved" syllables 86% but 0/8 natural novel words -> no
+transfer. H1 stimulus artifact REJECTED (natural words fail harder, official exam 0/8).
+H3 wrapper REJECTED. H4 pointer harness bug found; FIXED and R2 re-verified: still
+0/120 at all gates; official exam agrees. Scratch capacity test train acc only 0.30-
+0.40 (undertrained) -> its verdict unusable until train >=0.95 (agent re-running).
+Bottom line: do NOT commit to new lineage yet; wait for a properly-trained capacity
+test. research/role-probe/EMISSION_CEILING.md + POINTER_PLAN.md updated.
+
 ## 8m. POINTER MECHANISM FAILED PRE-TEST; CAPACITY TEST RUNNING
 Architect designed candidate B (zero-param pointer readout on attention). R1 PASSED
 (attention argmax identifies source 60/60, pointer_readout.py) but R2 FAILED decisively:

@@ -63,6 +63,19 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Exposure-bias / repetition mechanism (2026-11-21) — DECODING TEST RUNNING
+Failure samples at N=100k reveal the dominant greedy error is a LOCAL REPETITION
+ATTRACTOR: gpnlaf->ggnlaf, iewfhc->iiwfhc, nepqcb->nnpqcb, ivnd->iivn (2nd byte
+repeats the 1st), plus single-byte substitutions and EOS-timing (dropped/extra bytes).
+This explains teacher-forced 0.96 vs greedy 0.71: right after emitting token X, X's
+embedding is hot in the residual stream, so the tied head repeats it. NOT missing
+knowledge. Launched decoding-robustness discriminator (ses_e00a23760ffeGH2Eea7TYbn4dt):
+train ONE N=100k scratch model, save weights, test baseline / no-immediate-repeat /
+repetition-penalty (θ=1.5,2.0) / EOS-bias / combined on the same 100 held words. Baseline
+sanity must reproduce ~0.7 before other strategies are valid. If any strategy >=0.95,
+it is a candidate for in-lineage integration (decoding change, neural-guided, preserving
+sample() contract); else record honest ceiling. Accepted 98cec6c3 protected.
+
 ## Scaled discriminator N=100k — RESULT: ceiling confirmed, gate NOT reached
 Correct metric (fidelity-verified sweep harness), N=100000 distinct strings, 3000 steps
 (result_100000.json): peak held exact **0.71** (step 2750), peak teacher-forced 0.962,

@@ -63,6 +63,18 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+### Integration plan IF decoding fix passes (recorded before result)
+Clean integration point: `src/mentra/inference/language.py::sample()` lines 58-66 (logits
+→ argmax). A no-immediate-repeat / repetition-penalty is a few lines there, as an OPT-IN
+parameter defaulting OFF so all existing exams/inference behavior is unchanged (critical:
+the official `exam()` gates every lesson via `sample()` defaults — a global change would
+alter accepted scores). `inference/language.py` is NOT in engine_fingerprint()'s hashed
+files (training/language.py, data/documents.py, modeling/language.py, tokenization/bpe.py)
+— verified via inspect — so an inference-only decoding change does NOT break checkpoint
+recovery. If the discriminator passes, gate a NEW exam path with the opt-in flag, keep
+all accepted exams on defaults, and only then consider a curriculum. Decoding must stay
+neural-guided (penalize just-emitted token), never a hardcoded answer list.
+
 ## Exposure-bias / repetition mechanism (2026-11-21) — DECODING TEST RUNNING
 Failure samples at N=100k reveal the dominant greedy error is a LOCAL REPETITION
 ATTRACTOR: gpnlaf->ggnlaf, iewfhc->iiwfhc, nepqcb->nnpqcb, ivnd->iivn (2nd byte

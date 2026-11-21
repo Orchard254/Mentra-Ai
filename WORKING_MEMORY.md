@@ -83,6 +83,12 @@ Full battery (`python scripts/diagnose_checkpoint.py --prior`) on accepted:
   frequent-noun wins 0.33→0.02 (theory confirmed), but byte-fragment wins stuck
   0.38. Rejected only on role_heldout <95%; all guards held, retention +0.15.
   **Do not promote.** See `research/role-probe/READOUT_MECHANISM_PLAN.md`.
+- Refined: "byte-fragment wins 0.38" is partly a measurement artifact. Generation
+  trace shows complete familiar nouns emitted (otter→tree, parrot→boat, octopus→
+  otieno); familiar multi-token words (nurse, mother) succeed. Real bottleneck:
+  student never learned to compose a NOVEL multi-token noun from the frozen byte
+  BPE — it snaps to nearest known whole word. Contract §68–75 (teach operation
+  through varied operands) is the direct guide. Data-design fix, pre-register.
 
 ---
 

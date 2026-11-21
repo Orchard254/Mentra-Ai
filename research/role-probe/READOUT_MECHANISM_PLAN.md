@@ -62,7 +62,52 @@ improve. No new parameters, no architecture change.
 - In all cases, measure the top-5 at the noun position again after training: if
   the prior is genuinely suppressed, uncommon nouns should enter the top-5.
 
-## Status
+## Result (2026-11-21) — rejected, mechanism partially confirmed
 
-Not started. Shares CPU with the running retention-repair experiment; must not
-run concurrently. Pre-registered so the gate cannot move after seeing results.
+`V2/comprehension/frequency-crossed`, weights `020bcf87…`, checkpoint
+`output/frequency-crossed/step-00003500.pt`, ledger **rejected**.
+
+| Signal | Parent | Candidate |
+|---|---:|---:|
+| role_heldout exam | 15% | **63.3%** |
+| roles_unseen_noun (battery) | 0.15 | **0.65** |
+| frequent-noun wins | 0.33 | **0.02** |
+| single-char byte wins | 0.43 | 0.38 |
+| correct in top-1 / top-5 | 0.00 / 0.06 | 0.07 / 0.13 |
+
+All guards held ≥95% (verify 100%, abstain 95.8%, roles 99.5%, G1–G4 100%),
+termination 1.0, retention +0.15 inside +0.40. No regression; rejected only
+because role_heldout 63.3% < 95%.
+
+**Interpretation:** frequency-crossing did what the theory predicted — it
+removed the specific-token frequent-noun prior (0.33 → 0.02) and nearly
+quadrupled unseen-noun accuracy (15% → 65%). So that prior was a real cause.
+It was not the only cause: byte-fragment fallback (0.38) is now the dominant
+remaining failure, with correct-in-top-5 still only 0.13. The model still
+cannot reliably land the full noun token for an unfamiliar word.
+
+**Next justified step:** do NOT widen the gate or promote this candidate. The
+accepted student is unchanged. Either (a) add a second contrast that suppresses
+byte-fragment fallback (train full-token completion for unfamiliar nouns), or
+(b) measure positive transfer first (the contract's central unmeasured claim)
+and return with that evidence. Both are data/curriculum changes; no parameters
+added. The negative result and its mechanism numbers are preserved.
+
+### Refined mechanism (read-only generation trace, 2026-11-21)
+
+The "single-char wins 0.38" figure conflated two things. Greedy generation from
+this checkpoint shows it emits **complete familiar nouns**, not literal fragments:
+`otter`→`The tree.`, `parrot`→`The boat.`/`The markett.`, `octopus`→`The otieno.`,
+`pencil`→`The friend.`, `mountain`→`The man.`. Words that are already familiar as
+whole tokens (even multi-token: `nurse`=[114,365,373]→correct, `mother`=[1738,598]→correct)
+succeed. So the single-char top-1 at the noun position is the *first byte token* of
+an unknown word, and greedy decoding then follows its most likely completion into
+a known word.
+
+**The real bottleneck:** the student was never taught to compose a novel multi-token
+noun from the frozen byte-BPE tokenizer — it snaps to the nearest known whole word.
+This is exactly the contract's defining principle (§68–75: teach the operation
+through varied operands so it becomes reusable, not a lookup table). A fix is a
+data-design change: train emission of full token sequences for unfamiliar nouns
+with varied operands, then verify on withheld nouns. No architecture change. Do
+not claim this works until pre-registered and gated.

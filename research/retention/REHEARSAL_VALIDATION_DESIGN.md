@@ -30,13 +30,16 @@ allow_new_sources_frozen_tokenizer). 15% floor met as a MIX floor (600 anchors v
 new ≈29%); do NOT switch to replay_ids — that fixes new-exposure/step and erases the
 steps-to-target signal.
 
-## New skill (baseline probe pending)
+## New skill (baseline CONFIRMED viable, 2026-11-21)
 Three-argument dative "gave" frame: `The A gave the B to the C.` with 3 cue-free prompts
 (Who gave the B to the C? / What did the A give to the C? / Who did the A give the B to?)
 → The A. / The B. / The C. Genuinely new (gave/to not in any generator; taught verbs are
-chased/kicked/pushed/followed/helped). A baseline agent is probing whether the parent is
-≤0.80 on this (must be, or fallback to passive "Who was helped by the X?"). ~1500 TRAIN
-triples, 60 exam triples.
+chased/kicked/pushed/followed/helped). Baseline probe on accepted parent: overall
+**0.183** (agent direction 0.55, theme 0.00, recipient 0.00); 0.15 on unseen DEV nouns;
+2-arg "gave" already 1.0 (so the word is processable — the deficit is the 3-arg mapping).
+Viable: far below 0.80/0.95. Hold out ALL THREE directions in the exam — an agent-only
+exam would be trivially reachable at ~0.55 via the positional shortcut. Require ≥0.95 on
+the full 3-direction exam. ~1500 TRAIN triples, 60 exam triples.
 
 ## Leak avoidance
 Partition triples (A,B,C) disjoint TRAIN/EXAM by combination (share nouns, never reuse a

@@ -163,6 +163,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8q. FINAL: generalization goal UNMET — honest ceiling recorded
+Every avenue exhausted and recorded in CAPACITY_TEST_RESULT.md:
+- 6 data arms 63-88% rejected; byte-decomp 0.86 rejected; staged in-lineage 34k rows
+  -> natural_novel 0.03 rejected; pointer 0/120; untied head/6x6 no help; zero-merge
+  tokenizer train1.00/held0.00; N=100k scratch discriminator peak held exact 0.71,
+  never 0.95, unstable, train never 0.95. DECISION: do NOT run staged curriculum.
+Formal conclusion: this tokenizer + curriculum + small architecture cannot compose
+novel multi-token answers to 0.95; no in-lineage OR simple arch/tokenizer fix works.
+No gate widened, no new lineage started. Accepted student 98cec6c3 intact (verified).
+4 sub-capabilities accepted (two-fact verify, abstention, retention repair, uncertainty
+selection). Generalization/faster-learning remain open. git d3e298af.
+
 ## 8p-smoke: wrapper optimized + full-run plan
 make_byte_wrapper in byte_decomposition_lesson.py optimized: batched ALL non-byte
 docs in ONE answer_windows call (was O(n) tiny calls, 30min setup) with identity-map

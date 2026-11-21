@@ -63,11 +63,23 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
-Decoding test progress (21:55): training N=100k scratch model, step 2250, held baseline
-0.10-0.64 across steps (best 0.64@1325), tf up to 0.962 — BASELINE SANITY HOLDING
-(reproduces the ~0.7 range, metric correct). Decoding strategies (no-repeat, repetition
-penalty, EOS-bias, combined) not yet evaluated — agent will report when train.py finishes
-and decode.py runs. No verdict yet.
+### Decoding-robustness discriminator — RESULT: NO FIX (2026-11-21)
+All strategies on the SAME N=100k scratch weights (train step 2925, tf 0.961), 100 held
+words. BASELINE SANITY OK: harness 0.740 (bit-identical to fastops 0.740), strict
+break-on-EOS 0.810 — metric correct.
+- BASELINE 0.810 strict (BEST); EOS_BIAS 0.5-3.0 all 0.810 (no gain).
+- NO_IMMEDIATE_REPEAT 0.700, REPEAT_PENALTY_1.5 0.720, 2.0 0.570 — anti-repetition
+  HURTS. So the "repeats" in errors are often legitimate; the repetition-attractor
+  hypothesis is falsified as the dominant cause.
+- All combines ≤0.780. NO strategy reaches 0.95.
+VERDICT: the teacher-forced 0.96 vs greedy 0.81 gap is NOT a simple decoding bug — no
+neural-guided decoding rule closes it. The residual errors are single-byte substitutions
+(gpnlaf->ghnlaf, rvszyk->rzsyyk) that require better next-byte knowledge, not decoding.
+So the opt-in sample() change is NOT justified; no in-lineage curriculum from it. This
+closes the last cheap avenue. The honest ceiling stands: generalization to unfamiliar
+words is unmet by data, head, size, tokenizer, scale, pointer, curriculum, AND decoding.
+A genuinely different composition learning signal would be needed. Accepted 98cec6c3
+protected. Artifacts: byte_cap_decoding/{report.md,results.json,model.pt}.
 
 ### Integration plan IF decoding fix passes (recorded before result)
 Clean integration point: `src/mentra/inference/language.py::sample()` lines 58-66 (logits

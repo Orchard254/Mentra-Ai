@@ -163,6 +163,13 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8o-update: running experiments + CPU benchmark
+3 CPU-heavy jobs active: mechanism test (11684, arms tied/untied/target/both),
+Arm E (3180, literal-spec canonical-prompt->byte-answer 2000/200), sweep agent
+(ses_e01c23cf) building fastops.py + verify.py after benchmarking: threads=4 ->
+516ms/step (3000 steps ~1548s). So a 4-arm scaling sweep is ~2h CPU — agent is
+optimizing before running. Do NOT launch more CPU work until these finish.
+
 ## 8o. Arm D final trajectory + scaled curriculum design
 Arm D (capacity_test3) held-out exact: 0.08(s200)->0.37(s400)->0.42(s600)->0.48(s800)
 ->0.39(s1000), tf 0.87-0.88. Peaks ~0.48 then plateaus below clean solution even with

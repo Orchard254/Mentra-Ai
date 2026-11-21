@@ -70,6 +70,14 @@ foundation model on 2000 random byte strings (200 held out). Curve (in progress)
 - step 200: train 0.07, held 0.08, teacher-forced held 0.68
 - step 400: train 0.46, held **0.37**, tf 0.86
 - step 600: train 0.51, held **0.42**, tf 0.87
+Arm D FINAL (run complete): held exact 0.08(s200)→0.37(s400)→0.42(s600)→0.48(s800)
+→0.39(s1000)→0.40(s1200)→0.46(s1400); tf 0.87-0.88 throughout. So held exact
+PLATEAUS ~0.40-0.48 even with 2000 distinct strings. Data scarcity explains the jump
+from 0.00 (30 words) to ~0.45, but there is ALSO a composition/decoding ceiling well
+below 0.95. A scratch SCALING SWEEP (N=2k/8k/20k/50k, ses_e01c23cf...) is running to
+decide if held-exact keeps rising toward a usable level or flattens — the decisive
+gate before any in-lineage curriculum or new-lineage decision.
+
 Held-out EXACT is climbing (0.00 → 0.42) with more distinct examples; tf 0.87 means
 the model knows the correct next byte for an unseen string given the gold prefix.
 This strongly indicates the earlier 0.00 was substantially a DATA-SCARCITY artifact,

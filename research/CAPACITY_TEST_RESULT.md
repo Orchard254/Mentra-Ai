@@ -63,6 +63,23 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## FINAL VERDICTS (2026-11-21, agents complete) — DATA SCALE, NOT ARCHITECTURE
+- **Scaling sweep (ses_e01c23cf):** N=50k distinct strings -> held exact 0.73 final /
+  0.86 peak, teacher-forced 0.95-0.98. Held-out emission RISES with scale and approaches
+  usable levels. Strict "<0.6 plateau" ceiling is RULED OUT.
+- **Mechanism test (ses_e01cf4a8c):** all 4 arms (tied foundation, untied head, target
+  6x6, untied+target) valid (train 1.00) but ALL held 0.00 in the 30-word regime; untied
+  and larger even LOWER teacher-forced. Head-tying and capacity are NOT the bottleneck.
+  New lineage via untie/expansion is NOT justified.
+- **Capacity test (ses_e01f14be8 FINAL_REPORT.md):** 30-word -> 0/10 held (memorization);
+  2000 distinct strings -> 46% held exact / 89% teacher-forced. Architecture CAN emit
+  novel byte strings; earlier ceiling was data scarcity. Residual greedy-vs-TF gap
+  (0.46 vs 0.89) = exposure bias, not missing knowledge.
+CONCLUSION: generalize-to-unfamiliar-words failure is substantially a DATA-SCALE /
+CURRICULUM problem, addressable IN-LINEAGE with a large varied byte-composition
+curriculum. No new lineage justified. The staged_byte_curriculum.py experiment is
+the direct test. Accepted student 98cec6c3 protected.
+
 ## Arm D — data-scarcity control (in progress, IMPORTANT correction)
 The 40-word test (30 TRAIN) may have failed from too FEW distinct examples, not a
 hard architectural ceiling. Arm D (capacity_test3.py) trains the SAME fresh tied-head

@@ -163,6 +163,14 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8j. BYTE-DECOMPOSITION EXPERIMENT RUNNING
+scripts/byte_decomposition_lesson.py implemented (runtime wrapper on
+mentra.training.language.answer_windows, byte-encodes unfamiliar-noun TRAIN answers
+to IDs 4-259; no fingerprint/source change; verified byte round-trip, window build,
+2-step train integration, wrapper restore). Full gated run launched in background
+shell sh_1fdcef52d001vCRt7MYjcDzwlg (output/byte-decomposition). Commit d36ab76a.
+Bug-hunt docs/retractions + novel_token_roles leak fix committed at 3b1139e2.
+
 ## 8i. BUG HUNT OUTCOME + MAIN-GOAL REFOCUS (2026-11-21)
 7 agents found critical bugs; acted on all:
 - REVERTED unsound readout_alignment aux loss (detach bug = only moved tied

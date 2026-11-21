@@ -63,6 +63,15 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Zero-merge tokenizer discriminator — IN PROGRESS, first run INVALID
+First run (byte_v1_discriminator.py, vocab-260 tokenizer) reported train 0.000/held
+0.000, BUT training loss fell to 0.0003 — the model learned; the exact-match metric was
+malformed (it fed the full padded teacher-forced window as the generation prompt instead
+of just `[1] + encode("Word: w\n")`). So 0.000 is a MEASUREMENT bug, not a result — do
+NOT use it to accept/reject a tokenizer change. A corrected debug run (byte_v1_debug.py)
+is inspecting raw generations with the proper prompt. Await that verdict. This is the
+same class of tokenization/position bug that invalidated earlier probes — recorded.
+
 ## Staged in-lineage curriculum — REJECTED (2026-11-21, the direct test)
 `V2/comprehension/staged-byte-curriculum` (4c7e36e4), 34200 byte-encoded TRAIN rows
 (30000 random drills + natural role + rehearsal), 6000 steps from 98cec6c3. Ledger

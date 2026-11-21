@@ -163,6 +163,21 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8n. CAPACITY TEST DECISIVE — EMISSION LIMIT IS ARCHITECTURAL (2026-11-21)
+`research/CAPACITY_TEST_RESULT.md`. Fresh scratch foundation students trained ONLY
+on pure novel-word emission (no role/prior/rehearsal confounds): train acc 1.00
+(loss 0.0004) but held-out 0.00 in ALL 3 encodings after 1500 steps; teacher-forced
+held ~0.27-0.42. Architecture memorizes trained byte strings, cannot emit unseen
+words. This EXPLAINS the whole session: role plateau 63-88% = syllable memorization;
+byte-decomp 0.8625 syllables -> 0/8 natural; constrained/pointer garble; output-
+vocab-bound. NO in-lineage data/method fix remains. Breaking it needs a MECHANISM
+change = NEW LINEAGE (fresh init + full re-train + gates): D expansion 6x6/d384,
+A untie head (~1.05M params), or tokenizer change (frozen 4096 -> zero-merge byte
+vocab 260) — all need explicit owner direction; none started. Accepted 98cec6c3
+intact. Cheapest next validation: repeat ISOLATED capacity test with a candidate
+mechanism on scratch; if held-out emission >0.8, that mechanism merits a full new
+lineage. git fd8e1de6.
+
 ## 8m-update: adversarial review of ceiling (ses_e01dfbf48) + corrections
 Ceiling direction SOUND but composed-syllable numbers OVERSTATED. H2: "85% role_novel"
 arms used composed CV syllables with TRAINED syllables; ~50% of exam rows are easy

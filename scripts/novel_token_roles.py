@@ -102,6 +102,10 @@ def build_split(combos: list[tuple], n: int, split: str, tag: str, seed: int,
     rows = []
     common = sorted(FREQUENT)
     syllables = sorted({s for combo in combos for s in combo})
+    # This is the TRAIN set passed in; composed_pairs() partitions ALL CVxCV pairs,
+    # so a pair NOT here is a held-out dev combination. Never draw a contrast
+    # partner from those or a dev agent leaks into TRAIN.
+    combo_set = set(combos)
     for i in range(n):
         a, b = combos[i % len(combos)]
         patient = rng.choice(common)  # common patient keeps the prior suppressed
@@ -111,8 +115,12 @@ def build_split(combos: list[tuple], n: int, split: str, tag: str, seed: int,
             # patient and frame. The only difference is the second-syllable agent
             # token, forcing the model to read it rather than default to a
             # frequent ending. Both members are correct answers in their own row.
-            b2 = rng.choice([s for s in syllables if s != b and (a, s) not in combos])
-            rows.extend(role_rows_from((a, b2), patient, split, tag + "c", i))
+            # Require (a, b2) to be a TRAIN combination too: (a, s) not in combos
+            # would be a held-out dev combination, leaking a dev agent into TRAIN.
+            candidates = [s for s in syllables if s != b and (a, s) in combo_set]
+            if candidates:
+                b2 = rng.choice(candidates)
+                rows.extend(role_rows_from((a, b2), patient, split, tag + "c", i))
     return rows
 
 

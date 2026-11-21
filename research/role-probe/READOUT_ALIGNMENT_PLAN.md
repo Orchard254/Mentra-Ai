@@ -1,4 +1,21 @@
-# Readout-alignment auxiliary loss — pre-registered, not started
+# Readout-alignment auxiliary loss — RETRACTED
+
+> ## ⚠️ RETRACTION (2026-11-21)
+>
+> **Status: RETRACTED — aux loss unsound (detach bug) and source edit reverted to
+> `c91cf717`; experiment never validly run.**
+>
+> The opt-in implementation (commit `b17756f9`) captured the final hidden state
+> with `.detach()` in the forward hook, so the auxiliary cosine loss had no
+> gradient path upstream — it could only move the tied embedding, never the layers
+> that produce `h`. The mechanism below ("gradients flowing through ALL layers")
+> was therefore never true. The earlier sanity note (embedding grad norm 23.4,
+> `WORKING_MEMORY.md` §8e-update) only confirmed the embedding moved, i.e. the bug.
+> `src/mentra/training/language.py` and `tests/unit/test_teacher_updates.py` were
+> reverted to `c91cf717`; the smoke run was killed; no candidate was promoted.
+> See `docs/engineering/BUG_HUNT_2026_11_21.md` §1. The evidence chain below is
+> preserved verbatim as historical context but is **not a valid basis for this
+> experiment**.
 
 ## Evidence chain (all read-only, no weight changes)
 
@@ -55,6 +72,9 @@ checkpoint strictly.
 
 ## Status
 
-Not started. Pre-registered before implementation so gates cannot move after
-results. Owner has granted full authorization for improvements; engineering
-safety (lineage, retention, honest measurement, negatives preserved) still holds.
+RETRACTED — aux loss unsound (detach bug) and source edit reverted to c91cf717;
+experiment never validly run. (Previously: "Not started. Pre-registered before
+implementation so gates cannot move after results. Owner has granted full
+authorization for improvements; engineering safety (lineage, retention, honest
+measurement, negatives preserved) still holds.") See retraction note at top and
+`docs/engineering/BUG_HUNT_2026_11_21.md` §1.

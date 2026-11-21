@@ -64,6 +64,25 @@ pathway reading it into the tied head. Together with cos(h,e_correct)=0.168 <
 cos(h,e_winner)=0.241, the bottleneck is localized to the final-state →
 tied-head readout, not attention and not embeddings.
 
+### Why the readout loses the copied token (first-principles)
+
+For a tied-head transformer, `logits = h @ Eᵀ`, so token `t` wins iff `h·E[t]`
+is largest. To COPY a source token, an attention head must read the source's
+embedding as its **value** (`v = W_v·E[source]`) and write it into the residual
+stream. But `W_v` is learned with no constraint that the written vector remain
+in the head-readable basis `E`. So the copied identity can be present in the
+residual stream yet *rotated* into a subspace the head cannot decode — attention
+mass is high (0.62) while `cos(h, E[correct])` is low (0.168). This reconciles
+the two measurements and localizes the defect precisely: not attention, not
+embedding magnitude, but the final-state→head basis alignment.
+
+The readout-alignment loss pulls `h` toward `E[target]` at supervised positions,
+directly increasing `h·E[target]` — it teaches the residual stream to carry the
+copied token in a head-readable basis. Because the head *is* the embedding, no
+new parameters are needed. Control: the novel-token-roles arm used the SAME
+composed-noun TRAIN data with λ=0 and reached 85%; the alignment arm uses λ=0.1
+on identical data, isolating the loss as the cause of any gain.
+
 **Conclusion:** the ceiling is not fixable by data variation OR by a training
 method that targets the decision point. It is a readout-alignment limitation:
 the final hidden state is not steered toward the correct token embedding.

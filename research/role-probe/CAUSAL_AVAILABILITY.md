@@ -1,4 +1,18 @@
-# Causal availability probe (2026-11-21) — refines the readout theory
+# Causal availability probe (2026-11-21) — CONFOUNDED, conclusion unsupported
+
+> ## ⚠️ AGENT REVIEW NOTE (2026-11-21)
+>
+> The 7-agent bug hunt found this causal probe **CONFOUNDED**; its conclusion —
+> "coordination failure, not late readout" (§Interpretation below) — is
+> **UNSUPPORTED**. Do **not** use it to rule out a readout / late-decode mechanism.
+> Two confounds: (1) the injected "correct token embedding" lies along the
+> **tied-head shared embedding direction**, so any top-1 change conflates readout
+> alignment with head-embedding geometry; (2) **position-alignment inconsistencies
+> across scripts** (the "The " vs "The" tokenization / answer-index choice that
+> §Method says was "fixed earlier") make the injection position unreliable across
+> the experiments being compared. The raw numbers below are preserved verbatim but
+> are **unreliable** and must not be cited as evidence for or against a readout
+> mechanism. See `docs/engineering/BUG_HUNT_2026_11_21.md` §5.
 
 ## Method
 Read-only, on the scaffold checkpoint (best 88% arm). For each failing answer,

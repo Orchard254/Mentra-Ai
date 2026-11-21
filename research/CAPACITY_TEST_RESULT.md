@@ -63,6 +63,12 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+Decoding test progress (21:55): training N=100k scratch model, step 2250, held baseline
+0.10-0.64 across steps (best 0.64@1325), tf up to 0.962 — BASELINE SANITY HOLDING
+(reproduces the ~0.7 range, metric correct). Decoding strategies (no-repeat, repetition
+penalty, EOS-bias, combined) not yet evaluated — agent will report when train.py finishes
+and decode.py runs. No verdict yet.
+
 ### Integration plan IF decoding fix passes (recorded before result)
 Clean integration point: `src/mentra/inference/language.py::sample()` lines 58-66 (logits
 → argmax). A no-immediate-repeat / repetition-penalty is a few lines there, as an OPT-IN

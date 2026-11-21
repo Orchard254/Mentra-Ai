@@ -1,0 +1,152 @@
+# Mentra working memory — live scratchpad
+
+**Last updated: 2026-11-21 07:31. Update this every turn.** Purpose: survive a
+context-window reset and avoid repeated work. Everything below is verified
+evidence or an explicitly labelled hypothesis. Older immutable records live in
+`docs/`, `research/` and the ledger; this file is the operational index.
+
+---
+
+## 1. Objective (user-provided, highest priority task)
+
+Improve Mentra's learning capability and intelligence via evidence-led,
+incremental development. Priorities: reusable representations over memorization;
+compositional structure; generalization to unfamiliar words/structures; retain
+old skills; interpret multiple facts; recognize insufficient knowledge (abstain);
+**use evidence and uncertainty to guide further learning**. Principles: understand
+before coding, falsify before confirming, controls that separate mechanism from
+confound, smallest evidence-supported change, fixed gates before runs, preserve
+lineage/governance/CPU constraints, document negatives.
+
+Continuation directive from user across turns: broad authorization to make
+Mentra better; do not stall on routine decisions; "generalize, find the pattern",
+"code proves the idea so a wrong idea can be 'proved' too", "put yourself in
+Mentra's shoes", "imagine solving catastrophic forgetting from first principles".
+
+---
+
+## 2. Current accepted student (authoritative)
+
+- Ledger: `output/academy/ledger/accepted.json`
+- Lesson: `V2/comprehension/uncertainty-repair`
+- Weights: `98cec6c3…` (full `98cec6c31fe89d9c102e4cbf1cb6326282e751e524c0d107355dc3ab4f8f9ff5`)
+- Checkpoint: `output/uncertainty-guided/step-00003500.pt`, file SHA verified.
+- Config: foundation, 4 layers × 4 heads, d_model 256, vocab 4096, context 512.
+- Head is **tied to token embedding** (`head.weight = token_embedding.weight`).
+
+Full battery (`python scripts/diagnose_checkpoint.py --prior`) on accepted:
+| Skill | value |
+|---|---:|
+| roles_agent | 1.000 |
+| roles_patient | 1.000 (was 0% — fixed) |
+| verify_twofact | 1.000 (was 0.76–0.79 — fixed) |
+| abstain_familiar | 0.975 |
+| roles_unseen_noun | 0.150 (OPEN GAP) |
+| roles_capital | 0.000 (OPEN GAP) |
+| correct top-1 / top-5 (unseen) | 0.00 / 0.06 |
+
+---
+
+## 3. Accepted evidence this session (3 of 6 capabilities)
+
+1. **Two-fact verification**: minimal-pair contrast (own purpose=yes, other
+   purpose=no, identical subject+frame). 95% exam / 97.5% fresh. `1229948b`.
+2. **Familiar-word abstention**: in-passage vs absent minimal pair. 99.2%/97.5%,
+   original failing input now abstains. `4004ccde`.
+3. **Retention repair (uncertainty-guided)**: student's own wrong answers selected
+   the lesson (300 patient false-abstentions + 108 two-fact errors); added full
+   3,000-item two-fact contrast rehearsal to restore that skill. Patient 0→100%,
+   two-fact 76–79→100%, retention −0.049. `4004ccde` era, accepted via
+   `98cec6c3`. Docs: `docs/product/UNCERTAINTY_GUIDED_REPAIR.md`.
+4. Handoff refreshed to `98cec6c3` lineage earlier — **VERIFY/UPDATE**: handoff was
+   last refreshed to `508a4420` (previous student). It is now stale again.
+   `colab/settings.json`, `colab/RESULT.md`, `colab/mentra-final.pt` need refresh
+   to the current accepted `98cec6c3` checkpoint when time permits.
+
+---
+
+## 4. Open gaps (the remaining objective)
+
+- **Unfamiliar-word generalization**: unseen nouns 15%, capital 0%, plural 0%.
+- **Positive transfer** (contract §74, central unmeasured claim): never measured.
+- **Evidence/uncertainty-guided learning**: selection mechanisms built but a
+  genuine self-selecting loop is not proven as accepted evidence.
+
+### Mechanism understanding (evidence-backed)
+- All six failures share: *information present, wrong prior wins at decision point*.
+- Minimal pairs win by removing the shortcut (not by adding data volume).
+- Role identity is encoded (probe 0.82–0.87) and the tied head reads it for taught
+  nouns (0.983 at correct noun position). Two earlier "basis misalignment" theories
+  were **measurement artifacts** (wrong token position: `"The"`=[286,105] vs
+  `"The "`=[295]). See `research/role-probe/READOUT_THEORY.md`.
+- Frequency-crossed experiment (`020bcf87…`, REJECTED): role_heldout 15→63.3%,
+  frequent-noun wins 0.33→0.02 (theory confirmed), but byte-fragment wins stuck
+  0.38. Rejected only on role_heldout <95%; all guards held, retention +0.15.
+  **Do not promote.** See `research/role-probe/READOUT_MECHANISM_PLAN.md`.
+
+---
+
+## 5. ACTIVE BACKGROUND RUN — collect on completion
+
+Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
+--steps 2000 --target-pairs 1200` (diagnostic; neither arm promoted).
+- Arm A (`A_prior`, accepted student) finished all 10 checkpoints by 07:31.
+- Arm B (`B_scratch`, fresh foundation) still running at last check.
+- Output: `output/positive-transfer/result.json` when done.
+- **On completion**: read `result.json`. Compare `A_curve` vs `B_curve`,
+  `steps_to_95`, `positive_transfer` flag. IMPORTANT caveat already recorded in
+  plan: a fresh student emits `????...` and cannot produce the answer format, so
+  beating it is necessary but NOT sufficient for positive transfer (confounded by
+  format competence). A rigorous claim needs a matched format-competent control.
+  Report honestly with this caveat; do not overclaim.
+
+---
+
+## 6. Key files
+
+- Ledger: `output/academy/ledger/accepted.json`
+- Full battery diagnostic: `scripts/diagnose_checkpoint.py` (`--prior`, `--compare`)
+- Rehearsal selector: `scripts/rehearsal_selector.py`
+- Positive transfer: `scripts/positive_transfer_test.py`
+- Readout theory: `research/role-probe/READOUT_THEORY.md`
+- Methodology: `docs/engineering/TRAINING_METHODOLOGY.md`,
+  `REASONING_DISCIPLINE.md`, `CATASTROPHIC_FORGETTING.md`
+- Contract gaps: `docs/product/CONTRACT_GAP_ANALYSIS.md`
+- Negative-fact plan: `docs/product/NEGATIVE_FACTS_PLAN.md`
+
+---
+
+## 7. Git / verification state
+
+- Pushed through `387143d6` (scratch-arm confound caveat). Then local edits to
+  `scripts/positive_transfer_test.py` (dedup fix: development_ids from kept held
+  rows; evaluate on `kept_held`; held_out_rows_after_dedup) — **THESE ARE NOT YET
+  COMMITTED**. Commit them after the run verifies.
+- Unrelated pre-existing work left untouched: `scripts/sanitize_kicd.py`,
+  `datasets/curricula/k0/`.
+- Full test suite last passed 319 tests (before recent doc/script-only edits;
+  re-run before ending a substantive turn).
+- Hosted CI credits exhausted — local verification only; never claim CI passed.
+
+---
+
+## 8. Next concrete steps (priority order)
+
+1. Collect background `positive_transfer_test.py` result; record verdict with
+   the confound caveat. Commit the pending script dedup fix.
+2. Decide next experiment from evidence:
+   - If transfer signal exists: design the matched format-competent control to
+     make it rigorous.
+   - For the role gap: add a second contrast suppressing byte-fragment fallback
+     (full-token completion for unfamiliar nouns), pre-register with fixed gates,
+     run from accepted `98cec6c3`; do NOT promote unless role ≥95% and guards hold.
+3. Refresh Colab handoff to the current accepted student (stale at `508a4420`).
+4. Re-run `pytest -q` (319 expected) and `diagnose_checkpoint.py --compare --prior`.
+5. Update this file after every step.
+
+## 9. Discipline reminder
+Falsify before confirming. Measure at the exact token position. Separate mechanism
+from volume with controls. A passing gate proves the intervention, not the theory.
+Preserve negative results. Never move a gate after seeing results. Keep the user's
+guidance (generalize, pattern-find, student's-shoes, forgetting-from-first-principles)
+as the compass for what to explore next.

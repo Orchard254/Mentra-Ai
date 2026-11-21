@@ -127,6 +127,7 @@ def main() -> None:
         "parent_lesson": parent["lesson_id"], "parent_weights": parent["weights_sha256"],
         "target": "role selection on unseen nouns, frequency-crossed, both question directions",
         "train_rows": len(train_rows), "held_out_rows": len(held),
+        "held_out_rows_after_dedup": len([r for r in records if r["id"] in {h["id"] for h in held}]),
         "steps": args.steps, "threshold": args.threshold,
         "arms": {"A": "accepted student", "B": "fresh foundation initialization"},
         "note": "diagnostic only; neither arm is promoted; prior teaching cost reported separately",
@@ -139,18 +140,22 @@ def main() -> None:
     }
     (OUT / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
 
+    held_ids = {r["id"] for r in held}
+    train_ids = {r["id"] for r in train_rows}
+    kept_train = [r["id"] for r in records if r["id"] in train_ids]
+    kept_held = [r for r in records if r["id"] in held_ids]
     opts = LanguageOptions(
         total_steps=args.steps, sequence_length=64, batch_size=8,
         learning_rate=1.5e-4, eval_every=max(100, args.steps // 10),
         profile="foundation", stages=("sentences",),
         lesson_id="V2/diagnostic/positive-transfer",
-        training_ids=tuple(r["id"] for r in train_rows),
-        development_ids=tuple(r["id"] for r in held),
+        training_ids=tuple(kept_train),
+        development_ids=tuple(r["id"] for r in kept_held),
         answer_masked=True, allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=3600.0,
     )
-    a = run_arm("A_prior", pstate, records, opts, OUT, held)
-    b = run_arm("B_scratch", None, records, opts, OUT, held)
+    a = run_arm("A_prior", pstate, records, opts, OUT, kept_held)
+    b = run_arm("B_scratch", None, records, opts, OUT, kept_held)
 
     result = {
         "plan": plan, "arm_A_prior": a, "arm_B_scratch": b,

@@ -5,9 +5,9 @@ examples it had never seen. A lesson was kept only if it passed its unseen test.
 
 ## Final accepted student
 
-`mentra-final.pt` — lesson `V2/comprehension/abstention-contrast`, weights `508a4420…`.
-File SHA-256: `ed7a8b4762fd08266064ab1ff0b3785f8da53d0756a8d3e0511be0072f5e674d`.
-Stable weight digest: `c7cc3e4e38b0563086b3ff97825e85ad5c7dc9c49f310051d90f8f7e26aa9300`.
+`mentra-final.pt` — lesson `V2/comprehension/uncertainty-repair`, weights `98cec6c3…`.
+File SHA-256: `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0`.
+Stable weight digest: `2a9d60e3822934ca8353c41fbe93eaaaa17b29982d299a313c002c9fa324bf08`.
 
 This checkpoint is the descendant of the full accepted V2 chain:
 greetings → roles → word classes → transformations → theme construction →

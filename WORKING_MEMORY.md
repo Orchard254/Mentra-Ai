@@ -163,19 +163,37 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8a. Latest results (2026-11-21, updated after transfer + novel-token runs)
+
+- **Positive transfer test: NEGATIVE** (`output/positive-transfer/result.json`):
+  positive_transfer=False. Arm A (accepted) accuracy 0.248→0.019 decreasing;
+  arm B (fresh) 0.000. Test conflated transfer with novel-vocabulary weakness.
+  Format-matched control pre-registered, not run.
+- **Novel-token role experiments: 4 candidates, all REJECTED** (see
+  `research/role-probe/NOVEL_TOKEN_OUTCOMES.md`): frequency-crossed 63%,
+  novel-token 85%, +syllable-contrast 86%, wide-syllables 88%. Data variation
+  moved unseen-noun role 15%→88% but plateaus below the 95% gate; retention
+  climbs (+0.15→+0.34). Genuine precision ceiling on composing arbitrary unseen
+  multi-token sequences. Stop data-only attempts; a readout/copy mechanism change
+  would need owner authorization. Accepted student unchanged.
+- **Colab handoff refreshed** to accepted `98cec6c3…`: colab/mentra-final.pt,
+  settings.json (file sha 2dbed29d…, stable 2a9d60e3…), RESULT.md; run_mentra.py
+  verified OK. output/handoff/ synced.
+- **Full suite: 319 passed** after all edits. Git pushed through `6fdeea9b`;
+  pending commit of this turn's results (novel-token outcomes, handoff, script).
+
 ## 8. Next concrete steps (priority order)
 
-1. Collect background `positive_transfer_test.py` result; record verdict with
-   the confound caveat. Commit the pending script dedup fix.
-2. Decide next experiment from evidence:
-   - If transfer signal exists: design the matched format-competent control to
-     make it rigorous.
-   - For the role gap: add a second contrast suppressing byte-fragment fallback
-     (full-token completion for unfamiliar nouns), pre-register with fixed gates,
-     run from accepted `98cec6c3`; do NOT promote unless role ≥95% and guards hold.
-3. Refresh Colab handoff to the current accepted student (stale at `508a4420`).
-4. Re-run `pytest -q` (319 expected) and `diagnose_checkpoint.py --compare --prior`.
-5. Update this file after every step.
+1. DONE: transfer verdict recorded (negative); novel-token gap explored to a
+   measured ceiling (88%); handoff refreshed; suite 319 passed.
+2. OPEN (needs owner decision): pushing unseen-noun role past 88% requires a
+   readout/copy mechanism change to the read path — not self-authorizable. Present
+   the evidence and ask before any architecture/training-policy change.
+3. Optional bounded work without new authorization: run the format-matched
+   transfer control (MATCHED_CONTROL_PLAN.md) to make a rigorous transfer claim,
+   and the rehearsal-selector validation (CATASTROPHIC_FORGETTING.md) with a
+   random-rehearsal control to make CPU training cheaper.
+4. Refresh this file after every step; keep negatives visible.
 
 ## 9. Discipline reminder
 Falsify before confirming. Measure at the exact token position. Separate mechanism

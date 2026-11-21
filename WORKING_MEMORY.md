@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8n-critical correction: ceiling was DATA SCARCITY, not architecture
+Arm D (capacity_test3.py): same tied-head foundation model but 2000 TRAIN random
+byte strings (200 held) instead of 30. Held-out EXACT climbed 0.00->0.37->0.42 by
+step 600, teacher-forced held 0.87. So the earlier 40-word result (held 0.00) was
+substantially a DATA-SCARCITY artifact — the model CAN compose novel byte strings
+given enough distinct examples. The "architectural ceiling" verdict (8n) is now
+PRELIMINARY/possibly wrong. Viable path may be a LARGER, more-varied byte-emission
+curriculum in the CURRENT lineage (no new lineage needed). Awaiting Arm D completion
+(held 0.42 and climbing) + mechanism-selection test (ses_e01cf4a8c: tied/untied/target/
+both). Do NOT commit to new lineage. research/CAPACITY_TEST_RESULT.md updated.
+
 ## 8n-update: all 3 capacity arms complete + mechanism test launched
 Capacity test run2 DONE: all 3 arms train 1.00 / held 0.00 / held_tf 0.27-0.45
 (A byte-answer, B canonical, C byte-prompt). Architectural limit fully confirmed.

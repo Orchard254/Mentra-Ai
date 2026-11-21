@@ -33,6 +33,20 @@ the single-byte path directly and still plateaued at ~86%; constrained decoding 
 the composition itself fails. This is a genuine emission/composition limit of the
 fixed 4-layer tied-head student, not a data-coverage or prior-only problem.
 
+## Adversarial review correction (important scope note)
+An adversarial agent (ses_e01dfbf48) found H2: the "85% role_novel" figures were on
+TRAINED candidates using composed CV-syllable nouns ("medo","bunu") whose SYLLABLES
+were in training — so ~half of each exam's 240 rows are easy (frequent-patient answers),
+and net novel-emission ≈ 2×acc−1 (~0.70 at best). On the ACCEPTED parent, the official
+exam gives 0/120 on those same composed agent questions. So the composed-syllable arms
+demonstrate memorization of trained syllables, NOT true novel-token generalization.
+Natural novel nouns score 0/8 through the official exam even for the byte-decomposition
+candidate (which "solved" composed syllables at 86%) — confirming no transfer. The
+ceiling direction is SOUND; the composed-syllable numbers overstate generalization but
+do not understate the ceiling (natural words are strictly worse). Adversarial agent
+also noted the scratch capacity test's train accuracy was only 0.30-0.40 (undertrained,
+inconclusive) — that test must reach train ≥0.95 before its verdict is usable.
+
 ## Independent verification (load-bearing, official exam path)
 Re-ran 8 NATURAL novel answer nouns (narwhal, okapi, walrus, lemur, chameleon,
 armadillo, capybara, porcupine) through the official `exam()` (avoids the historical

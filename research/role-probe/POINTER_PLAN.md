@@ -33,14 +33,15 @@ attention mass 0.62 was non-discriminative; per-head argmax is discriminative.)
 ## Pre-test results — COMPLETE: candidate B FAILS (R4)
 - **R1 PASS:** per-head attention argmax lands on a source token in 60/60 questions
   (pointer_readout.py). Attention does identify the source.
-- **R2 FAIL:** simulated pointer decode (pointer_decode_test.py, correct "The "=[295]
-  tokenization) gives 0/120 at every gate (0, 0.3, 0.5, 0.7). Copy distribution
-  spreads across prompt positions; even gate 0.7 garbles (`muter.`, `duncle.`,
-  `muchase the ado.`) instead of emitting the noun. So attention-argmax (R1) is not a
-  clean enough pointer signal to compose a multi-byte token.
-- **Verdict (R4):** B fails. Same garbling signature as constrained decoding — the
-  bottleneck is multi-byte composition, not just source identification. Do NOT add a
-  pointer path. No source change was made.
+- **R2 FAIL (re-verified after adversarial fix):** an adversarial review found the
+  pointer harness appended `\nThe ` to the prompt while expecting `The medo.`, which
+  looked like it invalidated R2. I corrected the prompt to the official path (model
+  emits "The " itself) and re-ran: **identical** result, 0/120 at all gates (0/0.3/0.5/0.7),
+  same garbling (`muter.`, `duncle.`, `muchase the ado.`). Sanity check confirmed the
+  official `exam()` also gives 0/120 on the same 120 agent questions for the accepted
+  parent — so the harness and the official exam agree; R2 failure is real.
+- **Verdict (R4):** B fails. The bottleneck is multi-byte composition, not source
+  identification. Do NOT add a pointer path. No source change was made.
 
 ## Next justified step
 Both data/method arms and now the zero-param pointer mechanism are exhausted. Per

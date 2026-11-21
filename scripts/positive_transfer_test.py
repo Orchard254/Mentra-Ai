@@ -130,6 +130,12 @@ def main() -> None:
         "steps": args.steps, "threshold": args.threshold,
         "arms": {"A": "accepted student", "B": "fresh foundation initialization"},
         "note": "diagnostic only; neither arm is promoted; prior teaching cost reported separately",
+        "confound_caveat": ("Arm B is a fresh foundation model that cannot produce the answer format "
+                            "(verified: emits '?' repeatedly). Beating it is a NECESSARY but NOT SUFFICIENT "
+                            "condition for positive transfer: a win may reflect basic output-format/format "
+                            "competence, not reusable representations. A rigorous claim needs a matched "
+                            "control with equal format competence but without the relevant prior skill. "
+                            "This experiment can only establish that the prior curriculum helps at all."),
     }
     (OUT / "plan.json").write_text(json.dumps(plan, indent=2) + "\n", encoding="utf-8")
 

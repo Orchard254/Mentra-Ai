@@ -68,7 +68,8 @@ def composed_pairs(seed: int, wide: bool = False) -> tuple[list[tuple], list[tup
     return combos[:half], combos[half:]
 
 
-def role_rows_from(combo: tuple[str, str], patient: str, split: str, tag: str, idx: int) -> list[dict]:
+def role_rows_from(combo: tuple[str, str], patient: str, split: str, tag: str, idx: int,
+                   scaffold: bool = False) -> list[dict]:
     a, b = combo
     agent = a + b  # composed novel noun
     passage = f"The {agent} chased the {patient}."
@@ -76,11 +77,27 @@ def role_rows_from(combo: tuple[str, str], patient: str, split: str, tag: str, i
         doc(f"{tag}-{split}-{idx:06d}a", f"{passage} Who chased the {patient}?\nThe {agent}.", split),
         doc(f"{tag}-{split}-{idx:06d}b", f"{passage} Who did the {agent} chase?\nThe {patient}.", split),
     ]
+    if scaffold and SCAFFOLD_TOKENIZER[0] is not None:
+        # Partial-answer rows teach exact byte-pair completion: the prompt reveals
+        # the first token of the agent and the target is the remaining exact byte
+        # sequence + period. This forces the readout to select the RARE byte token
+        # rather than a frequent one. Full-answer rows keep inference behaviour; the
+        # mix fades assistance. Exam rows never use scaffolds.
+        tok = SCAFFOLD_TOKENIZER[0]
+        enc = tok.encode(agent)
+        reveal = tok.decode(enc[:1])
+        rest = tok.decode(enc[1:])
+        if rest:
+            rows.append(doc(f"{tag}-{split}-{idx:06d}s",
+                            f"{passage} Who chased the {patient}?\nThe {reveal}\n{rest}.", split))
     return rows
 
 
+SCAFFOLD_TOKENIZER = [None]  # set in main()
+
+
 def build_split(combos: list[tuple], n: int, split: str, tag: str, seed: int,
-                contrast: bool = False) -> list[dict]:
+                contrast: bool = False, scaffold: bool = False) -> list[dict]:
     rng = random.Random(seed)
     rows = []
     common = sorted(FREQUENT)
@@ -88,7 +105,7 @@ def build_split(combos: list[tuple], n: int, split: str, tag: str, seed: int,
     for i in range(n):
         a, b = combos[i % len(combos)]
         patient = rng.choice(common)  # common patient keeps the prior suppressed
-        rows.extend(role_rows_from((a, b), patient, split, tag, i))
+        rows.extend(role_rows_from((a, b), patient, split, tag, i, scaffold))
         if contrast:
             # Minimal pair: same first syllable, DIFFERENT second syllable, same
             # patient and frame. The only difference is the second-syllable agent
@@ -112,6 +129,8 @@ def main() -> None:
     ap.add_argument("--wide-syllables", action="store_true",
                     help="expand the CV syllable inventory for more varied operands")
     ap.add_argument("--train-pairs", type=int, default=0, help="override number of train pairs")
+    ap.add_argument("--scaffold", action="store_true",
+                    help="add partial-answer rows that train exact byte-pair completion, then fade")
     args = ap.parse_args()
 
     out = Path(args.out) if args.out else OUT
@@ -123,8 +142,11 @@ def main() -> None:
     pstate = load(parent["checkpoint"])
 
     train_combos, dev_combos = composed_pairs(11, args.wide_syllables)
+    if args.scaffold:
+        SCAFFOLD_TOKENIZER[0] = ByteBPE.load(TOKENIZER)
     n_train = args.train_pairs or (900 if args.syllable_contrast else 1800)  # pairs double when contrast is on
-    train_rows = build_split(train_combos, n_train, "train", "ntr", 21, args.syllable_contrast)
+    train_rows = build_split(train_combos, n_train, "train", "ntr", 21,
+                             args.syllable_contrast, args.scaffold)
     new_exam = build_split(dev_combos, 120, "development", "nte", 22)
 
     rng = random.Random(42)
@@ -187,11 +209,13 @@ def main() -> None:
 
     plan = {
         "schema": "mentra-novel-token-roles-v1",
-        "lesson_id": ("V2/comprehension/novel-token-wide" if args.wide_syllables else
+        "lesson_id": ("V2/comprehension/novel-token-scaffold" if args.scaffold else
+                      "V2/comprehension/novel-token-wide" if args.wide_syllables else
                       "V2/comprehension/novel-token-contrast" if args.syllable_contrast else
                       "V2/comprehension/novel-token-roles"),
         "parent_lesson": parent["lesson_id"],
-        "mechanism": ("wide syllable inventory" if args.wide_syllables else
+        "mechanism": ("scaffolded exact byte-pair completion" if args.scaffold else
+                      "wide syllable inventory" if args.wide_syllables else
                       "composed-noun role minimal pairs + second-syllable contrast"
                       if args.syllable_contrast else "composed-noun role minimal pairs"),
         "train_combos": len(train_combos), "dev_combos": len(dev_combos),

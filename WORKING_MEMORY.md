@@ -163,6 +163,16 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8r. NEW SIGNAL (directive): training-time composition signal, prove-first
+Pre-registered COMPOSITION_SIGNAL_PLAN.md: scheduled sampling + prefix-recovery to fix
+exposure bias (teacher-forced 0.96 vs greedy 0.81; 14/19 errors repetition-attractor).
+TWO-STAGE: Stage1 cheap scratch discriminator (ses_e0061309ffeDZA5lhzwJEp3ah running)
+compares baseline vs scheduled sampling vs prefix-recovery on same N/eval; PASS iff new
+signal lifts greedy held exact >=0.90 over baseline (baseline sanity must hold). Stage2
+in-lineage curriculum from 98cec6c3 only on PASS, fixed gates (novel_exam >=0.95, all
+guards, term 1.0, retention +0.40). If FAIL, record honest ceiling. Accepted 98cec6c3
+protected. git d191e39d.
+
 ## 8q. FINAL: generalization goal UNMET — honest ceiling recorded
 Every avenue exhausted and recorded in CAPACITY_TEST_RESULT.md:
 - 6 data arms 63-88% rejected; byte-decomp 0.86 rejected; staged in-lineage 34k rows

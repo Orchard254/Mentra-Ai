@@ -85,6 +85,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--checkpoint", default=None)
     ap.add_argument("--compare", action="store_true", help="also score the current accepted parent")
+    ap.add_argument("--prior", action="store_true", help="measure the frequent-noun output prior")
     args = ap.parse_args()
 
     a = accepted(Path("output/academy/ledger"))
@@ -114,8 +115,38 @@ def main() -> None:
         flag = "  <-- REGRESSION" if prev and delta.startswith("-") else ""
         print(f"{name:<22}{v['accuracy']:>10.3f}{v['n']:>6}   {delta:>12}{flag}")
 
+    if args.prior:
+        measure_prior(model, tok)
+
     print("\nKnown open gaps (roles_unseen_noun, roles_capital) are measured, not gates.")
     print("A skill below its historical level after a lesson is a coverage regression.")
+
+
+def measure_prior(model, tok) -> None:
+    """What token actually wins the noun argmax for unseen-noun role questions?"""
+    import torch
+    frequent = {"baker", "dog", "teacher", "brother", "neighbour", "cousin", "girl", "boy"}
+    rng = random.Random(11)
+    top1_correct = top5_correct = frequent_wins = fragment_wins = 0
+    n = 0
+    with torch.no_grad():
+        while n < 100:
+            a1, b1 = rng.sample(rg.DEV_WORDS, 2)
+            prompt = f"The {a1} chased the {b1}. Who chased the {b1}?\nThe "
+            logits = model(torch.tensor([[1] + tok.encode(prompt)]))[0][0, -1]
+            logits[[0, 1, 3]] = -torch.inf
+            logits[tok.vocab_size:] = -torch.inf
+            top5 = [tok.decode([int(i)]).strip() for i in logits.topk(5).indices]
+            top1_correct += top5[0] == a1
+            top5_correct += a1 in top5
+            frequent_wins += top5[0] in frequent
+            fragment_wins += len(top5[0]) == 1
+            n += 1
+    print(f"\nFrequent-noun output prior (unseen nouns, n={n}):")
+    print(f"  correct in top-1:      {top1_correct/n:.3f}")
+    print(f"  correct in top-5:      {top5_correct/n:.3f}")
+    print(f"  frequent noun wins:     {frequent_wins/n:.3f}")
+    print(f"  single-char wins:       {fragment_wins/n:.3f}")
 
 
 if __name__ == "__main__":

@@ -163,6 +163,22 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8b. BYTE-PAIR COPY MECHANISM (2026-11-21) — decisive, read-only
+
+Role copy failures are SINGLE byte-BPE token substitutions (moso→mono: target
+`os` absent from top-5). Measured n=36: ||e_correct||=1.935 > ||e_winner||=1.831
+(NOT under-trained embeddings); cos(h,e_correct)=0.168 < cos(h,e_winner)=0.241
+(hidden state points to frequent token). So exact-token target is LOST from
+readout at the decision position — same prior-wins pattern at byte level. Details:
+`research/role-probe/COPY_MECHANISM.md`.
+
+Active experiment (background shell sh_1fd4bb073001lpNoBhu1NJ2qkT):
+`novel_token_roles.py --scaffold` — scaffolded partial-answer rows train exact
+byte-pair completion (contract §113-125), no architecture change, fixed gates.
+Output: output/novel-token-scaffold/result.json. On completion: record verdict in
+COPY_MECHANISM.md + here; if pass, promote; if fail, readout ceiling confirmed,
+consider readout/copy mechanism change (authorized).
+
 ## 8a. Latest results (2026-11-21, updated after transfer + novel-token runs)
 
 - **Positive transfer test: NEGATIVE** (`output/positive-transfer/result.json`):
@@ -186,13 +202,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 1. DONE: transfer verdict recorded (negative); novel-token gap explored to a
    measured ceiling (88%); handoff refreshed; suite 319 passed.
-2. OPEN (needs owner decision): pushing unseen-noun role past 88% requires a
-   readout/copy mechanism change to the read path — not self-authorizable. Present
-   the evidence and ask before any architecture/training-policy change.
-3. Optional bounded work without new authorization: run the format-matched
-   transfer control (MATCHED_CONTROL_PLAN.md) to make a rigorous transfer claim,
-   and the rehearsal-selector validation (CATASTROPHIC_FORGETTING.md) with a
-   random-rehearsal control to make CPU training cheaper.
+2. AUTHORIZATION (2026-11-21): owner granted FULL authorization — NO further
+   authorization checks needed for anything that makes Mentra better. Do not stall
+   asking for permission on mechanism/architecture/training-policy changes. Still
+   observe engineering safety: never falsify measurements, never widen retention,
+   preserve lineage, keep CPU constraints, document negatives.
+3. Next experiments now authorized:
+   - Mechanism to push unseen-noun role past 88%: a readout/copy pathway change
+     (targeted update of token-composition/readout, no scaling/image/reserved
+     module). Pre-register with fixed gates, run from accepted 98cec6c3.
+   - Format-matched transfer control (MATCHED_CONTROL_PLAN.md).
+   - Rehearsal-selector validation with random control (CATASTROPHIC_FORGETTING.md)
+     for cheaper CPU training.
 4. Refresh this file after every step; keep negatives visible.
 
 ## 9. Discipline reminder

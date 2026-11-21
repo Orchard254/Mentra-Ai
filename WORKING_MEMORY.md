@@ -89,6 +89,9 @@ Full battery (`python scripts/diagnose_checkpoint.py --prior`) on accepted:
   student never learned to compose a NOVEL multi-token noun from the frozen byte
   BPE — it snaps to nearest known whole word. Contract §68–75 (teach operation
   through varied operands) is the direct guide. Data-design fix, pre-register.
+- Copy/echo probe on novel words (`Word: {w}`, `Copy: {w}`) fell back to memorized
+  templates — INCONCLUSIVE alone (those prompt formats were never taught), but
+  consistent with novel-token composition not being reliable. Do not overclaim.
 
 ---
 

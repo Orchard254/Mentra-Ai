@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8l. BYTE-DECOMPOSITION REJECTED — EMISSION CEILING CONFIRMED
+V2/comprehension/byte-decomposition (2d12f91c) REJECTED: role_novel 0.8625, guards
+ok, retention +0.046. Six data/method arms all plateau 63-88% from 15% baseline.
+Read-only constrained-decoding probe: forcing passage tokens only does NOT help
+(0.467 vs 0.500 normal) — garbled byte fragments (The medo. -> The mThe mThe mcat.).
+So failure is byte-COMPOSITION at emission, not just a maskable prior. Student is
+output-vocabulary-bound (8k). DATA/METHOD INTERVENTIONS EXHAUSTED. Next justified
+step = mechanism change to emission pathway (untie head / copy-pointer / expansion
+new lineage), each needing own pre-registration + gates. None implemented. Accepted
+student 98cec6c3 intact. Details: research/role-probe/EMISSION_CEILING.md.
+
 ## 8k. VOCABULARY GENERALIZATION MAP — decisive finding (2026-11-21)
 `research/VOCAB_GENERALIZATION_MAP.md`. Read-only probe across all skills with
 code-asserted-disjoint novel vocabulary. FINDING: student is OUTPUT-vocabulary-bound,

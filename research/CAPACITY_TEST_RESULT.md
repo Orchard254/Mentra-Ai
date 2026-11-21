@@ -63,6 +63,22 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Staged in-lineage curriculum — REJECTED (2026-11-21, the direct test)
+`V2/comprehension/staged-byte-curriculum` (4c7e36e4), 34200 byte-encoded TRAIN rows
+(30000 random drills + natural role + rehearsal), 6000 steps from 98cec6c3. Ledger
+`rejected`: `retention_failed:letters`, `academy_task_qualification_failed`.
+- **natural_novel 0.0312** (n=64) — NO transfer to natural novel nouns despite 30k
+  byte drills; role_novel 0.87 (composed syllables, unchanged plateau).
+- Multiple guards below 0.95: abstain 0.942, passages 0.933, construction 0.883,
+  paragraph 0.833, G3 0.923; retention +0.54 (> +0.40 cap).
+This is decisive: even 34200 byte-emission training examples in the FULL curriculum
+do NOT transfer to natural novel-noun role selection, and they break retention. So the
+scratch data-scale result does NOT transfer to the multi-task student. Combined with
+the mechanism test (no arch change helps) and the fact that natural words start at
+0.00, the generalization-to-unfamiliar-words goal remains genuinely open — the most
+honest current conclusion is that a fixed tokenizer/head + curriculum cannot compose
+novel multi-token answers in role context. No gate was widened; accepted student intact.
+
 ## FINAL VERDICTS (2026-11-21, agents complete) — DATA SCALE, NOT ARCHITECTURE
 - **Scaling sweep (ses_e01c23cf FINAL):** N=2k/8k/20k/50k -> held exact 0.48/0.31/
   0.44/0.86 peak (0.73 final at 50k), tf 0.88/0.93/0.94/0.98. Strict "<0.6 plateau"

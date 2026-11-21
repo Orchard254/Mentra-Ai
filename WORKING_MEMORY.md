@@ -163,6 +163,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8p-smoke: wrapper optimized + full-run plan
+make_byte_wrapper in byte_decomposition_lesson.py optimized: batched ALL non-byte
+docs in ONE answer_windows call (was O(n) tiny calls, 30min setup) with identity-map
+reassembly preserving original order; verified row count/order/supervision. Lint clean.
+Smoke re-run (sh_1fe86c5d8001GLLfREwYObrFua, PID 8084) is slow only due to the 17-exam
+suite (~1500 rows greedy, no KV cache), CPU advancing — not stuck.
+FULL RUN PLAN (after smoke confirms): python scripts/staged_byte_curriculum.py with
+larger --drills (sweep suggests 2k->0.48, 50k->0.86; 8k likely too few for 0.95, but
+role-transfer stages may help). Fixed gates: natural_novel >=0.95 via official exam,
+all guards >=0.95, term 1.0, retention +0.40, exact 98cec6c3 lineage. Expect possible
+honest rejection given sweep caveat; record it, keep accepted student.
+
 ## 8p-update: FINAL capacity verdicts -> IN-LINEAGE PATH GREEN
 All scratch tests complete (committed 871f804b). Data scale is the lever; NO new
 lineage justified. Capacity report FINAL_REPORT.md: 30 words->0/10 (memorization),

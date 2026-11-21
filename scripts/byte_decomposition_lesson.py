@@ -59,16 +59,24 @@ def make_byte_wrapper(byte_ids_by_doc: dict[str, list[int]]):
                                            answer_prefix=answer_prefix)
         # Rebuild the answer_windows loop with byte-encoded answers for selected rows.
         import torch
+        # Delegate ALL non-byte docs in ONE batched call (identical rows/labels) instead
+        # of one tiny call per doc — the latter was O(n) re-validations and took tens of
+        # minutes. Store by id, then reassemble in the ORIGINAL records order for
+        # determinism (sample_rows samples by window index).
+        plain = [d for d in records if d['id'] not in byte_ids_by_doc]
+        plain_by_id: dict[str, tuple[list, list]] = {}
+        if plain:
+            batched = original_answer_windows(plain, tok, length, split=split,
+                                              answer_prefix=answer_prefix)
+            for i, ident in enumerate(batched.document_ids):
+                plain_by_id[ident] = (batched.inputs[i].tolist(), batched.targets[i].tolist())
         rows, labels, identities = [], [], []
         for doc in records:
             if doc['id'] not in byte_ids_by_doc:
-                # delegate this doc by building a single-doc windows via the original,
-                # then append (keeps validation/masking identical).
-                one = original_answer_windows([doc], tok, length, split=split,
-                                              answer_prefix=answer_prefix)
-                rows.extend(one.inputs.tolist())
-                labels.extend(one.targets.tolist())
-                identities.extend(one.document_ids)
+                pr, pl = plain_by_id[doc['id']]
+                rows.append(pr)
+                labels.append(pl)
+                identities.append(doc['id'])
                 continue
             lines = doc['text'].splitlines()
             cue = doc.get('answer_prefix', answer_prefix)

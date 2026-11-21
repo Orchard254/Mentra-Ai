@@ -163,6 +163,15 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8c. Space cleanup (2026-11-21)
+Freed 7.25 GB (C: now ~10.5 GB free): deleted 136 unreferenced .pt binaries under
+output/ (accepted-lineage intermediate snapshots, rejected candidates, positive-
+transfer checkpoints, smoke dirs). Kept ALL ledger-referenced checkpoints, handoff,
+and all JSON evidence (result.json/plan.json/decisions). Verified accepted student
+intact (98cec6c3, sha ok). NOTE: 8 historical ledger-referenced checkpoints were
+ALREADY missing before this cleanup (e.g. negative-facts/step-00003000.pt) — a
+pre-existing lineage gap, NOT caused by cleanup; do not fabricate them.
+
 ## 8b. BYTE-PAIR COPY MECHANISM (2026-11-21) — decisive, read-only
 
 Role copy failures are SINGLE byte-BPE token substitutions (moso→mono: target

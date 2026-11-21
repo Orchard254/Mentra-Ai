@@ -163,6 +163,14 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8o-update2: three decisive tests running + exam builder delegated
+All three tests confirmed running with numerical-equivalence checks (sweep generator
+bit-identical to Arm D, loss diff ~1e-6). Delegated reusable natural-novel role exam
+builder (ses_e01b559ceffe1RsOhC960aV2pu, creates scripts/novel_exam.py only): 8 core
+natural novel nouns + 30 pool, hard disjointness assertions vs all TRAIN vocab, both
+agent+patient directions, standalone regression baseline (~0.00 expected). This will
+be the gate exam for any future curriculum. No other files touched.
+
 ## 8o-update: running experiments + CPU benchmark
 3 CPU-heavy jobs active: mechanism test (11684, arms tied/untied/target/both),
 Arm E (3180, literal-spec canonical-prompt->byte-answer 2000/200), sweep agent

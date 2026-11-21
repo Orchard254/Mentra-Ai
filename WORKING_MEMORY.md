@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8p-update: FINAL capacity verdicts -> IN-LINEAGE PATH GREEN
+All scratch tests complete (committed 871f804b). Data scale is the lever; NO new
+lineage justified. Capacity report FINAL_REPORT.md: 30 words->0/10 (memorization),
+2000 strings->46% held exact/89% tf; arch CAN emit novel bytes. Scaling sweep N=50k
+-> 0.73 held exact (0.86 peak), tf 0.95-0.98. Mechanism test all 4 arms 0.00 at 30
+words (untie/larger not help). => staged_byte_curriculum.py is the direct in-lineage
+test. Smoke test running (sh_1fe653f370010Bw96hZgjNUq5j, PID 3196, in exam phase).
+On smoke pass, run full: python scripts/staged_byte_curriculum.py --steps 5000
+--drills 8000 from accepted 98cec6c3, fixed gates incl novel_exam >=0.95, all guards,
+term 1.0, retention +0.40, exact lineage. Accepted student protected.
+
 ## 8p. Staged curriculum script being built (ses_e01a05776ffeL5bP4wR2z93OZU)
 scripts/staged_byte_curriculum.py: large byte drills (--drills 8000) + role transfer
 + natural novel nouns, reusing byte_decomposition_lesson.make_byte_wrapper (fingerprint

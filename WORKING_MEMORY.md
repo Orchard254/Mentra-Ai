@@ -163,6 +163,16 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8f. REVISITED ALL 13 RESEARCH IDEAS (2026-11-21)
+`research/technical-adjudication/REVISIT_AFTER_SESSION.md` maps the 13 deferred/
+rejected ideas (P,Q,F,H,J,M,N + C,D,G,I,K,R) to this session's evidence.
+Key: Q (representation availability) is the confirmed root cause, localized to
+final-state→tied-head basis alignment. P tested negative (no interference).
+F/H/K evidenced at CURRICULUM level only (no parametric mechanism/ADR). J/M/N/
+C/D/G/I/R unchanged — no new evidence. The whole research program's recurring
+theme = "information present, prior wins at decision point"; fixes are
+curriculum/method changes, NOT architecture. Adjudication §5 confirmed.
+
 ## 8e. READOUT-ALIGNMENT AUX LOSS EXPERIMENT (in progress)
 Attention-to-source HIGH and equal for success/fail (layer3 0.619/0.562) → output
 readout is the bottleneck (COPY_MECHANISM.md). With full owner authorization,

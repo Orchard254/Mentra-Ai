@@ -92,6 +92,12 @@ Full battery (`python scripts/diagnose_checkpoint.py --prior`) on accepted:
 - Copy/echo probe on novel words (`Word: {w}`, `Copy: {w}`) fell back to memorized
   templates — INCONCLUSIVE alone (those prompt formats were never taught), but
   consistent with novel-token composition not being reliable. Do not overclaim.
+- **DECISIVE (K1 blend probe)**: composition ability STILL EXISTS on current student
+  — ma+ma→mama ✓, ba+ko→bako ✓, so+ni→soni ✓, ti+ru→tipa ✗ (3/4). So the role
+  pathway simply doesn't route through composition. Same pattern: info present,
+  wrong pathway wins. Pre-registered fix: `research/role-probe/NOVEL_TOKEN_PLAN.md`
+  — train role answers on composed unfamiliar nouns (varied operands, held-out),
+  keep frequency crossing, full rehearsal, gates fixed. NOT STARTED (CPU busy).
 
 ---
 

@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8g. CAUSAL AVAILABILITY PROBE — refines readout theory
+`research/role-probe/CAUSAL_AVAILABILITY.md`: injecting correct token embedding at
+FINAL position barely helps (0/28 -> 3/28, rank ~115->96). 19/28 failures diverge
+at answer index 1 (noun start). So correct identity is NOT in the final answer
+state in head-readable form — failure is a coordination/availability problem
+(source located by attention but not propagated into answer-position state),
+deeper than a late readout fix. QUALIFIES the readout-alignment aux loss: it may
+still teach earlier layers to route the identity, but if it fails the next
+intervention is coordination-layer, not another readout tweak. Read-only, no
+weights changed. Owner's conceptual model recorded in research/CONCEPTUAL_MODEL.md.
+
 ## 8f. REVISITED ALL 13 RESEARCH IDEAS (2026-11-21)
 `research/technical-adjudication/REVISIT_AFTER_SESSION.md` maps the 13 deferred/
 rejected ideas (P,Q,F,H,J,M,N + C,D,G,I,K,R) to this session's evidence.

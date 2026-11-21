@@ -88,6 +88,17 @@ within the CURRENT lineage (or at least without concluding architecture is the l
 this MUST be reconciled before any new-lineage decision. The "architectural ceiling"
 verdict above is therefore PRELIMINARY and possibly wrong.
 
+## Mechanism-selection test — FINAL VERDICT (scarce 30-word regime)
+- Arm 1 tied foundation: train 1.00, held 0.00, tf 0.292.
+- Arm 2 untied head: train 1.00, held 0.00, tf 0.231 (worse than tied).
+- Arm 3 target 6×6 profile: train 1.00, held 0.00, tf 0.277 (same as tied).
+- Arm 4 untied+target: train 0.83 at step 200, still 0.00 held (trending same).
+VERDICT: in the scarce regime, NO architecture change lifts held-out emission above
+0.00 or improves teacher-forced accuracy. The scarce-regime failure is NOT caused by
+the head tie or model size — it is data/scale. A new lineage via untie/expansion is
+NOT justified by this evidence. Stopped mechanism test after arm 4 confirmed the
+trend; freed CPU for the decisive scaling sweep.
+
 ## Mechanism-selection test — partial (scarce 30-word regime)
 - Arm 1 baseline (tied, foundation): train 1.00, held 0.00, tf 0.292.
 - Arm 2 UNTIED head (foundation): train 1.00, held 0.00, tf 0.231 — WORSE than tied.

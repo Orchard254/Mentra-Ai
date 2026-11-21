@@ -121,7 +121,11 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
   - This is a NEGATIVE result for positive transfer AS DESIGNED, and it validates
     the NOVEL_TOKEN composition hypothesis: the training paradigm, not just data
     volume, is the cause. Do NOT claim positive transfer. Interpret with the
-    recorded scratch-arm confound. Await final result.json for the formal verdict.
+    recorded scratch-arm confound.
+- **FINAL result.json (collected):** positive_transfer=False, steps_saved=None,
+  A/B steps_to_95=None/None. A elapsed 789s, B 970s. Confirms the preview. Formal
+  negative verdict recorded in `research/positive-transfer/MATCHED_CONTROL_PLAN.md`.
+  Format-matched control (`surface-form/cue-free`, b9205039) pre-registered, NOT run.
 - **On completion**: read `result.json`. Compare `A_curve` vs `B_curve`,
   `steps_to_95`, `positive_transfer` flag. IMPORTANT caveat already recorded in
   plan: a fresh student emits `????...` and cannot produce the answer format, so

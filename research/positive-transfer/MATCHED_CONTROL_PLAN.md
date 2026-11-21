@@ -61,6 +61,21 @@ job with no accepted-student benefit.
 
 ## Status
 
-Not started. Awaits the first transfer run's final `result.json`. Pre-registered
-so gates cannot move after seeing results. No parameters, architecture or
-tokenizer change; diagnostic only, no promotion.
+Matched control not started. The FIRST (fresh-scratch) test has now completed and
+is recorded below.
+
+## First test result (2026-11-21) — negative
+
+`output/positive-transfer/result.json`: `positive_transfer = False`,
+`steps_saved = None`. Arm A (accepted student) accuracy 0.248 → 0.019 over 2000
+steps (monotonic decrease); arm B (fresh) 0.000 throughout; neither reached 95%.
+Zero-shot target baseline was 0.133. Elapsed A 789s, B 970s.
+
+**Interpretation:** this test conflated transfer with the known novel-vocabulary
+weakness (answer nouns were held-out whole words never seen in target TRAIN).
+Training on a fixed answer vocabulary strengthened the role→trained-noun mapping
+and actively suppressed the never-reinforced held-out nouns. It is a **negative
+result for transfer as designed**, and a direct demonstration of the prior
+mechanism. It does NOT show that prior learning is absent — it shows the test
+paradigm cannot measure it. The format-matched control above is the corrected
+design; it remains to be run. Both curves and the negative verdict are preserved.

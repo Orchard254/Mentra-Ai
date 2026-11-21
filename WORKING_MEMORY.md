@@ -163,6 +163,14 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8r-update: Stage1 FAIL (2026-11-22) - no Stage2
+Baseline sanity held (0.73/0.952 reproduces sweep). SCHEDULED SAMPLING 0.56, PREFIX
+RECOVERY 0.42 — both BELOW baseline (bar was >=0.90). Exposure-bias training signals
+do NOT close the gap; repetition-attractor errors unchanged. DECISION: Stage2 in-lineage
+curriculum NOT run. This closes the last mechanism from the decoding agent. Generalization
+unmet after ~10 avenues. Accepted 98cec6c3 protected, git 3373fbe1. Full honest ceiling
+in COMPOSITION_SIGNAL_PLAN.md + CAPACITY_TEST_RESULT.md.
+
 ## 8r. NEW SIGNAL (directive): training-time composition signal, prove-first
 Pre-registered COMPOSITION_SIGNAL_PLAN.md: scheduled sampling + prefix-recovery to fix
 exposure bias (teacher-forced 0.96 vs greedy 0.81; 14/19 errors repetition-attractor).

@@ -163,6 +163,14 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8o-sweep-progress (16:46) — 4 workers have dedicated CPU
+Killed redundant Arm E reruns (capacity agent kept restarting) and mechanism test
+(verdict recorded). Sweep now 4 workers only. Interim (NOT comparable at equal steps —
+larger N needs more steps/epoch): N=2000 s750 train0.53/held0.44/tf0.88; N=8000 s500
+train0.09/held0.10/tf0.86; N=20000 s250 train0.17/held0.14/tf0.67. Proper comparison
+is at each N's convergence (train>=0.95 or step cap 1500), not equal steps. AWAIT final
+result JSONs. Mechanism arm 4 had a shadowing bug; agent re-running (short).
+
 ## 8o-verdicts-partial (2026-11-21 16:37) — all 3 tests STILL RUNNING
 Mechanism test (scarce 30-word regime): arm1 tied train1.00/held0.00/tf0.29; arm2
 untied train1.00/held0.00/tf0.23 (worse); arm3 target train1.00/held0.00/tf0.28;

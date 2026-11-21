@@ -163,6 +163,19 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8k. VOCABULARY GENERALIZATION MAP — decisive finding (2026-11-21)
+`research/VOCAB_GENERALIZATION_MAP.md`. Read-only probe across all skills with
+code-asserted-disjoint novel vocabulary. FINDING: student is OUTPUT-vocabulary-bound,
+NOT vocabulary-bound. Novel answer noun -> 0.00 (agent/patient/transformations/
+construction/paragraph/novel-purpose-facts/answerable-abstention), always frequent-
+token substitution. BUT novel operands with CLOSED-SET answers generalize: word
+classes 0.975 (1.00 nonce), novel-subject facts 1.00, greetings 1.00, abstention
+refusal 0.85. It attends/binds unseen tokens but cannot EMIT them under greedy argmax.
+Cleanest falsifier: `What kind of word is '<nonce>' in: The big <nonce> chased...`
+-> noun, 1.00. Narrowed central gap to the EMISSION pathway. Byte-decomposition
+run is now pivotal. Novel-vocab pool for future exams in research/relational-transfer/
+NOVEL_VOCAB.md. Relational-transfer must use closed-label diagnostic as CONTROL.
+
 ## 8j-update: fingerprint verified for byte-decomposition
 engine_fingerprint() current = 5653f5e9... = accepted checkpoint's stored FP.
 Runtime wrapper changes no hashed source bytes, so the candidate checkpoint is

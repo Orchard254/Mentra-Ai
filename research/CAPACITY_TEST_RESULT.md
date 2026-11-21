@@ -88,6 +88,15 @@ within the CURRENT lineage (or at least without concluding architecture is the l
 this MUST be reconciled before any new-lineage decision. The "architectural ceiling"
 verdict above is therefore PRELIMINARY and possibly wrong.
 
+## Mechanism-selection test — partial (scarce 30-word regime)
+- Arm 1 baseline (tied, foundation): train 1.00, held 0.00, tf 0.292.
+- Arm 2 UNTIED head (foundation): train 1.00, held 0.00, tf 0.231 — WORSE than tied.
+- Arm 3 target profile (tied): train 1.00, held 0.00, tf 0.28 (in progress).
+In the scarce regime, untying the head does NOT help emission generalization (held
+still 0.00, teacher-forced lower). This weakens a new-lineage-via-untying case: the
+scarce-regime failure is not caused by the head tie. The scaling sweep (data) is the
+decisive test, not the mechanism change. Record when all arms complete.
+
 ## Mechanism-selection test (in progress)
 Before committing to a new lineage, an isolated scratch test is running
 (ses_e01cf4a8c...) comparing: (1) tied-head baseline, (2) untied head,

@@ -163,6 +163,19 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8h. PARALLEL BUG HUNT (7 read-only agents launched 2026-11-21)
+Owner asked to use agents to hunt bugs/map project. Launched:
+1. ses_e02442... cg-reviewer: engine_fingerprint regression from editing training/language.py
+2. ses_e0243f... explore: data/label/ID leakage bugs in 5 experiment scripts
+3. ses_e0243b... general: tokenizer byte-BPE + copy bottleneck + aux-loss soundness
+4. ses_e02438... explore: full architecture/contract map, contract violations
+5. ses_e02434... qa: at-risk tests from LanguageOptions new field
+6. ses_e02430... cg-reviewer: challenge causal-availability conclusions
+7. ses_e0242c... general: evidence integrity of accepted/negative results
+All READ-ONLY, no edits/training. Await their reports before acting on findings.
+CRITICAL self-suspicion: editing training/language.py likely invalidates engine_fingerprint
+for all old checkpoints (exact recovery may be broken) — agent #1 verifying.
+
 ## 8e-update: aux-loss path sanity-verified (fast, non-overlapping)
 aux_sanity.py: loaded accepted parent, ran readout_alignment=0.1 path — total loss
 finite, embedding grad nonzero (norm 23.4). Smoke slowness is the 1710-row greedy

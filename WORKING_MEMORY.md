@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8d. UNCERTAINTY LOOP HAS ACCEPTED EVIDENCE
+`V2/comprehension/uncertainty-repair` (98cec6c3, accepted_development) IS the
+self-selecting uncertainty-guided loop: student's own errors (300 false
+abstentions + 108 verify errors) selected TRAIN rows; result.json records
+mechanism="parent's own wrong answers"; gates passed; negative first run kept.
+Documented in `docs/product/UNCERTAINTY_LOOP_EVIDENCE.md`. The objective's
+"no accepted evidence for uncertainty-guided learning" is now RESOLVED. Remaining
+open capability = unfamiliar-word generalization (unseen-noun role ~88% ceiling).
+Format-matched transfer control DESIGN INVALIDATED (control emits 'Student: f',
+not target format) — recorded in MATCHED_CONTROL_PLAN.md, do not run.
+
 ## 8c. Space cleanup (2026-11-21)
 Freed 7.25 GB (C: now ~10.5 GB free): deleted 136 unreferenced .pt binaries under
 output/ (accepted-lineage intermediate snapshots, rejected candidates, positive-

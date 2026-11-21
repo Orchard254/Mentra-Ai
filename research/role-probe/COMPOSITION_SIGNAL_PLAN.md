@@ -50,5 +50,15 @@ Owner granted full authorization for improvements; engineering safety still appl
 fingerprint-safe implementation, accepted student protected, gates fixed before runs,
 negatives preserved. If both stages fail, record the honest ceiling and stop guessing.
 
+## Stage 1 partial result (2026-11-22) — scheduled sampling FAILS
+Baseline sanity held (baseline N=50k peak held exact 0.86, final 0.73, tf 0.95 —
+reproduces the recorded regime). SCHEDULED SAMPLING (ss, N=50k, 1500 steps): peak held
+exact **0.56**, final 0.56, tf 0.96 — WORSE than baseline (0.86 peak). So feeding the
+model's own generated tokens during training does NOT close the exposure-bias gap; it
+degrades composition. Pre-registered bar was ≥0.90 — ss nowhere near → FAIL for ss.
+Prefix-recovery (pr) signal still running; agent will report. If pr also <0.90, Stage 1
+FAILS overall → do NOT run the in-lineage curriculum; record honest ceiling for this
+signal. Accepted student 98cec6c3 protected.
+
 ## Status
 Pre-registered before any run so gates cannot move. Stage 1 about to run.

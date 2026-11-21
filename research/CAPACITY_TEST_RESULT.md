@@ -63,6 +63,19 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Zero-merge tokenizer discriminator — RESULT: does NOT fix it (corrected metric)
+Corrected run (byte_v1_discriminator2.py, proper generation prompt, vocab-260 zero-
+merge byte tokenizer): train 1.000 (perfect emission of trained words by step 300) but
+**held 0.000** at every step through 1500. So with raw bytes as every token and NO
+merged-word attractor, the model still memorizes the 30 trained strings and cannot emit
+unseen ones. The tokenizer's merged tokens are NOT the root cause. This falsifies the
+"tokenizer change merits a new lineage" hypothesis from the mechanism agent. Combined
+with the staged curriculum rejection (34200 rows -> natural_novel 0.03) and mechanism
+test (no head/size change helps), the generalization-to-unfamiliar-words goal remains
+genuinely open with no in-lineage OR simple architecture/tokenizer fix demonstrated.
+As always, 30 examples is scarce — but the earlier 4096 sweep needed 50k strings to
+reach 0.86; whether 50k raw-byte strings generalize is untested. Record honestly.
+
 ## Zero-merge tokenizer discriminator — IN PROGRESS, first run INVALID
 First run (byte_v1_discriminator.py, vocab-260 tokenizer) reported train 0.000/held
 0.000, BUT training loss fell to 0.0003 — the model learned; the exact-match metric was

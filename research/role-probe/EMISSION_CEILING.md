@@ -33,6 +33,15 @@ the single-byte path directly and still plateaued at ~86%; constrained decoding 
 the composition itself fails. This is a genuine emission/composition limit of the
 fixed 4-layer tied-head student, not a data-coverage or prior-only problem.
 
+## Independent verification (load-bearing, official exam path)
+Re-ran 8 NATURAL novel answer nouns (narwhal, okapi, walrus, lemur, chameleon,
+armadillo, capybara, porcupine) through the official `exam()` (avoids the historical
+tokenization bug): **0/8 = 0.00**, all frequent-token substitutions (narwhal→nurse,
+capybara→captain, porcupine→pilot, walrus→wanjuma). So the ceiling is NOT a composed-
+CV-syllable artifact of novel_token_roles.py — it holds for natural English novel words
+measured with the correct exam path. This is the load-bearing fact for the architecture
+decision. An adversarial agent is separately attacking this conclusion (ses_e01dfbf48).
+
 ## Decision
 Data/method interventions are exhausted. Per the owner's research map and full
 authorization, the next justified step is a MECHANISM change to the emission pathway

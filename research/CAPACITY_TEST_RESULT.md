@@ -63,6 +63,18 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Scaled discriminator N=100k — RESULT: ceiling confirmed, gate NOT reached
+Correct metric (fidelity-verified sweep harness), N=100000 distinct strings, 3000 steps
+(result_100000.json): peak held exact **0.71** (step 2750), peak teacher-forced 0.962,
+but train accuracy NEVER reached 0.95 and the curve is highly unstable (0.54→0.40→0.71
+→0.44). No point ≥0.95. So even at 100k distinct strings, the isolated scratch model
+does not reach the 0.95 byte-emission gate; the 50k 0.86 peak was the best observed and
+is not reliably reproducible (100k underperforms it here). The extrapolation to reach
+0.95 exact (1e5-1e6 strings) is not borne out — scale alone saturates ~0.7-0.86 with
+high variance. DECISION: do NOT run the staged curriculum from 98cec6c3 — the premise
+(scratch emission ≥0.95) is falsified. Record the honest ceiling. The generalization-to-
+unfamiliar-words goal is unmet by every avenue tested; accepted student protected.
+
 ## Scaled discriminator N=100k (2026-11-21, RUNNING)
 Per the next-step directive: fidelity-verified sweep harness (sweep_one.py, correct
 metric) launched at N=100000 distinct strings, 3000 steps, eval/250, threads=4, temp

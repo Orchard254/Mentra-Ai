@@ -163,6 +163,13 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8p. Staged curriculum script being built (ses_e01a05776ffeL5bP4wR2z93OZU)
+scripts/staged_byte_curriculum.py: large byte drills (--drills 8000) + role transfer
++ natural novel nouns, reusing byte_decomposition_lesson.make_byte_wrapper (fingerprint
+safe) and novel_exam gate (natural novel nouns reserved for exam). Full rehearsal +
+15% replay, fixed gates incl natural novel >=0.95 via official exam, all guards, term
+1.0, retention +0.40. NOT run yet; gated on sweep verdict. Accepted 98cec6c3 protected.
+
 ## 8o-sweep-progress (16:46) — 4 workers have dedicated CPU
 Killed redundant Arm E reruns (capacity agent kept restarting) and mechanism test
 (verdict recorded). Sweep now 4 workers only. Interim (NOT comparable at equal steps —

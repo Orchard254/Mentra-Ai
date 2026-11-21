@@ -63,6 +63,15 @@ capacity test with a candidate mechanism (e.g. untied head or target profile) on
 fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
 full new-lineage curriculum; otherwise it is not.
 
+## Scaled discriminator N=100k (2026-11-21, RUNNING)
+Per the next-step directive: fidelity-verified sweep harness (sweep_one.py, correct
+metric) launched at N=100000 distinct strings, 3000 steps, eval/250, threads=4, temp
+dir. result_100000.json writes incrementally with full curve (peak held exact
+recoverable). Uses the 4096 tokenizer with byte answers (the literal spec that reached
+0.86 peak at N=50k). DECISION: if held exact >=0.95 (with train>=0.95), run the staged
+byte-composition curriculum from 98cec6c3 under fixed gates; else record honest ceiling.
+Background shell sh_1ff33fa49001U67AOxPEF5tvVV, PID 4984. Accepted student protected.
+
 ## Zero-merge tokenizer discriminator — RESULT: does NOT fix it (corrected metric)
 Corrected run (byte_v1_discriminator2.py, proper generation prompt, vocab-260 zero-
 merge byte tokenizer): train 1.000 (perfect emission of trained words by step 300) but

@@ -163,6 +163,16 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8o. Arm D final trajectory + scaled curriculum design
+Arm D (capacity_test3) held-out exact: 0.08(s200)->0.37(s400)->0.42(s600)->0.48(s800)
+->0.39(s1000), tf 0.87-0.88. Peaks ~0.48 then plateaus below clean solution even with
+2000 distinct strings — so data scarcity is REAL but not the whole story; more/varied
+data helps substantially but saturates ~0.5 on pure random strings. Mechanism test
+(ses_e01cf4a8c) on arms tied/untied/target/both running. Launched scaled byte-composition
+curriculum design (ses_e01c4d008) for the CURRENT lineage: many varied byte drills +
+role transfer, staged, fingerprint-safe wrapper, gates incl natural novel words, test
+whether data scarcity was the cause. NO new lineage yet.
+
 ## 8n-critical correction: ceiling was DATA SCARCITY, not architecture
 Arm D (capacity_test3.py): same tied-head foundation model but 2000 TRAIN random
 byte strings (200 held) instead of 30. Held-out EXACT climbed 0.00->0.37->0.42 by

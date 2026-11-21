@@ -50,6 +50,24 @@ Owner granted full authorization for improvements; engineering safety still appl
 fingerprint-safe implementation, accepted student protected, gates fixed before runs,
 negatives preserved. If both stages fail, record the honest ceiling and stop guessing.
 
+## Stage 1 FINAL verdict (2026-11-22): FAIL — do NOT run Stage 2
+Baseline sanity HELD (0.73 greedy / 0.952 tf at N=50k, reproduces the fidelity-verified
+sweep exactly; fixed 100-word slice identical across signals; threads=2 held constant).
+| signal | greedy held exact | tf |
+|---|---:|---:|
+| BASELINE | 0.73 | 0.952 |
+| SCHEDULED SAMPLING (p 0→0.5) | 0.56 | 0.959 |
+| PREFIX RECOVERY (SS + drift recovery) | 0.42 | 0.904 |
+Pre-registered PASS bar was ≥0.90 AND >baseline+0.05. Best new signal 0.56 is BELOW
+baseline (−0.17). So the exposure-bias training signals do NOT close the gap — they
+slow learning (tf stays high, greedy/train fall) and leave the repetition-attractor
+errors intact (baseline 25/27 errors, SS 32/44, PR 46/58 are repetition). Caveat: SS was
+still climbing at step 1500 (0.06→0.56) — longer training untested, but it did not meet
+the bar. DECISION: Stage 2 in-lineage curriculum NOT run (premise falsified). Record the
+honest ceiling. Accepted student 98cec6c3 protected; no gate widened. Artifacts: temp
+byte_cap_schedsamp/{REPORT.md,result_*.json,state_*.pt}. This closes the last mechanism
+the decoding agent proposed; generalization remains unmet after ~10 distinct avenues.
+
 ## Stage 1 partial result (2026-11-22) — scheduled sampling FAILS
 Baseline sanity held (baseline N=50k peak held exact 0.86, final 0.73, tf 0.95 —
 reproduces the recorded regime). SCHEDULED SAMPLING (ss, N=50k, 1500 steps): peak held

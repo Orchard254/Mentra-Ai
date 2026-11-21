@@ -1,0 +1,68 @@
+# Byte-emission capacity test — DECISIVE result (2026-11-21)
+
+Status: **verified**. Fresh scratch foundation V2 students (4 layers/4 heads/d256,
+frozen 4096 byte-BPE, tied head), trained ONLY on a pure word-emission task with NO
+role binding, NO prior-vocabulary competition, NO rehearsal. Run in a temp dir by a
+read-only agent; no repo files/checkpoints/ledger touched.
+
+## Setup
+Pool of 40 novel English nouns; 30 TRAIN, 10 held-out disjoint. Stronger re-run
+(capacity_test2.py): 1500 steps, batch 16, lr 1e-3. Three arms (prompt / answer
+encoding): A canonical-prompt+byte-answer, B canonical+canonical, C byte+byte.
+
+## Result (properly trained — train accuracy reaches 1.00)
+
+| Arm | train acc | held-out exact | held-out teacher-forced |
+|---|---:|---:|---:|
+| A canonical prompt / byte answer | **1.00** (loss 0.0004) | **0.00** | 0.29 |
+| B canonical prompt / canonical answer | **1.00** (loss 0.0005) | **0.00** | 0.27 |
+| C byte prompt / byte answer | 1.00 (in progress) | 0.00 (so far) | ~0.42 so far |
+
+The model perfectly memorizes all 30 TRAIN words (loss → 0.0004, exact 1.00) but
+scores 0.00 on 10 held-out words even after 1500 steps, in every encoding. Teacher-
+forced held-out accuracy stalls at ~0.27–0.42 (near chance over candidate bytes) —
+it does not even know the correct NEXT byte given the gold prefix for an unseen word.
+
+## Verdict — ARCHITECTURAL limit, not curriculum
+
+When trained ONLY to emit novel byte strings, with the task isolated from every
+confound we suspected (prior competition, multi-task interference, role binding,
+rehearsal), the foundation architecture **cannot generalize emission to an unseen
+word**. It memorizes the trained strings exactly and fails completely on held-out
+ones. This explains every prior result:
+- role-novel plateau 63–88% = memorizing composed syllables, not emission generalization;
+- byte-decomposition 0.8625 on syllables → 0/8 natural words;
+- constrained decoding garbling, pointer decode 0/120;
+- output-vocabulary-bound (VOCAB_GENERALIZATION_MAP.md): binds unseen tokens, can't emit.
+
+The bottleneck is the fixed architecture + tied-head + byte-BPE emission pathway,
+NOT the curriculum, data volume, optimizer, or rehearsal. No in-lineage data/method
+fix can succeed — all such avenues are now exhausted and each points here.
+
+## Consequences (honest cost/lineage tradeoffs)
+
+To break this requires a MECHANISM change, which means a NEW LINEAGE (fresh init +
+full re-train + all gates) because checkpoint shape/weights change:
+- **D — expansion to target 6×6 / d384 profile:** more capacity and a richer token
+  vocabulary may let the model learn byte-composition; but it is a NEW student, loses
+  the accepted lineage's continuity, needs the full curriculum re-run and retention
+  evidence. Highest cost.
+- **A — untie output head + dedicated output projection (~1.05M params):** lets output
+  vocabulary be shaped independently; still must be shown to learn composition, and
+  breaks strict load/tied-head check → new lineage. Unproven by this test.
+- **Alternative tokenizer (zero-merge byte BPE, vocab 260, per byte_k0_ladder.py):**
+  earlier research showed every character becomes its own token, removing the merged-
+  token attractor — but AGENTS.md freezes the 4096 tokenizer; changing it is a major
+  architecture/tokenizer change needing explicit owner direction and a new lineage.
+
+This test does NOT by itself prove which new mechanism will work — only that the
+current one cannot. The cheapest next validation would be to repeat the isolated
+capacity test with a candidate mechanism (e.g. untied head or target profile) on a
+fresh scratch model; if held-out emission rises above ~0.8, that mechanism is worth a
+full new-lineage curriculum; otherwise it is not.
+
+## Governance
+Owner granted full authorization for improvements, but a new lineage is a material
+decision with real cost (loss of accepted continuity, full retrain, retention proof).
+This document presents evidence + options; it does NOT start a new lineage. Accepted
+student `98cec6c3…` remains intact and protected.

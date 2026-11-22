@@ -163,7 +163,16 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
-## 8v-FINAL: lookahead 0.96 was a seed fluctuation — robustness FAILS, no Stage2
+## 8w. LOOKAHEAD FOLLOWUP FINAL (2026-11-22) — mechanism real, bar fails
+Part1 VALID probe (held words + shuffle): persistence hypothesis CONFIRMED — baseline plan
+decays L1 0.256->final 0.168; aux0.3 persists to 1.000; shuffle ~0.04 (control passes).
+Part2 scaling (3000 steps, 500-word held, 3 seeds, λ0.3/0.5): baseline finals 0.836/0.306/0.662;
+λ0.3 = 0.988/0.650/0.926; λ0.5 = 0.680/0.800/0.724. FIXED bar min(aux)>=0.85 FAILS, but
+aux beats baseline in ALL 6 (λ,seed) combos — robust directional effect, magnitude shortfall.
+No single λ clears 0.85 on all seeds (λ0.3 strong on 4321/999, weak on 777; λ0.5 opposite).
+Per fixed bar: NO in-lineage run, no gate widening. Mechanism = research finding only.
+Accepted 98cec6c3 protected; git e301827c. Generalization unmet after ~14 avenues. Lookahead
+line CLOSED. Genuine future progress needs a different mechanism than these 14.
 Multi-seed 500-word re-test: baseline finals [0.770,0.378,0.504], aux [0.966,0.572,0.744]
 (seeds 4321/777/999). Pre-registered bar min(aux)>=0.85 FAILS (min 0.572). Aux>baseline in
 all 3 seeds = real directional effect but too weak to reach 0.85 robustly at λ0.3/1500 steps.

@@ -163,6 +163,15 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8t. Error-selected Stage1 process recovery (2026-11-22 09:50)
+First baseline run orphaned (orchestrating shell died; Tee-Object buffered output
+uncollectable). Killed orphan chain; subagent relaunched baseline with python -u
+(PID 13248, shell sh_202048374001paSqISg0f2wMaC) — unbuffered, full pipeline to follow.
+Pre-run review was clean (metric, error-selection, no leakage, no-drill control, fixed
+bar 0.85/0.80 with INVALID_BASELINE guard). Do NOT launch duplicate runs. Await subagent
+completion. Stage2 still requires PASS + independent review + user notification. Accepted
+98cec6c3 protected. git f803fbb0.
+
 ## 8s-update: COORDINATION PROBE SUPPORTS (2026-11-22)
 Pre-registered verdict SUPPORTS (artifacts temp/coord_probe/results.json). Multi-byte plan
 decodable from pre-generation state: offset2 0.200 vs 1/26=0.0385 chance, shuffle collapses

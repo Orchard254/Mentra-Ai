@@ -63,6 +63,23 @@ Owner granted full authorization; engineering safety holds: fingerprint-safe, ac
 student protected, gates fixed before runs, negatives preserved. No reserved module,
 expansion, or tokenizer change. Accepted 98cec6c3 intact.
 
+## Pre-run review of Stage 1 harness (2026-11-22, done while baseline trained)
+Independently inspected temp/errsel_bytes/{common.py,stage1.py} BEFORE any result existed:
+- Strict metric (common.py:76-123): break-on-EOS greedy, bucketed by prompt length (no
+  padding shift), finished rows isolated — mirrors the reference decode.py. Sound.
+- Error analysis (stage1.py:107-155): diagnostic slice = held_w[EVAL_N:EVAL_N+n_diag],
+  disjoint from the 100-word eval slice; confusions = model's OWN (expected,wrong) bytes.
+- Drills (stage1.py:157-210): true minimal pairs (identical context, only contested byte
+  differs), `forbidden = set(held_w)` (line 178) blocks ALL held words from training
+  (line 196 check). No leakage.
+- Fine-tune (stage1.py:226-283): loads baseline.pt, mixes drills+replay by p_drill,
+  evaluates on the SAME fixed held slice; a --p_drill 0 control (run_finetunes.ps1)
+  isolates the drill effect. Sound.
+- Baseline sanity check built in (stage1.py:89): flags BROKEN if held_harness outside
+  0.60-0.85. Verdict bar (≥0.85 pass / ≤0.80 fail) is pre-registered in the plan.
+Review: SETUP CLEAN — the Stage 1 result can be trusted. (Stage 2 still needs its own
+review gate before the expensive run.)
+
 ## Status
 Pre-registered before any run so gates cannot move. Stage 1 (cheap scratch discriminator,
 ses_dfe0920f4ffekVG7aosgTpwLFe) running. Stage 2 requires BOTH a Stage 1 PASS AND a clean

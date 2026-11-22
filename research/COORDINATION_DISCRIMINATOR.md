@@ -104,5 +104,28 @@ achievement? Early reading surfaced a concrete gap:
 Synthesis agent ses_dfe0f3a7affexPxRzbcSjtt2bO is doing a full read to confirm/refute the
 deep pattern and propose the ONE combined experiment with a falsifiable bar. Await it.
 
+## RESULT (2026-11-22): PRE-REGISTERED VERDICT = SUPPORTS coordination
+Probe ran (agent ses_dfe140b31ffeGlMNTyMeVOIZVb, artifacts temp/coord_probe/results.json).
+Validity: strict model load (step 2925, greedy 0.74/TF 0.961); prompt = byte_prompt ending
+in newline (tok.encode('\n')=[14]); h_pre captured at newline position before answer byte 0
+(prompt-only forward, no teacher forcing); 2000 fit / 400 test random a-z strings disjoint
+from each other and from the 110k training pool. ALL validity checks passed.
+- Multi-byte lookahead held top-1: offset0 1.000, offset1 0.353, **offset2 0.200**, offset3
+  0.111 — all ≫ effective chance 1/26=0.0385 (offset2 = 5.2×). A multi-byte PLAN is
+  decodable from the pre-generation state.
+- Shuffle control: offset2 real 0.200 → shuffled mean 0.039, max 0.055 across 16 seeds,
+  = effective 1/26 null. Real > all shuffled at every offset → control passes, not an artifact.
+- Distribution: offset-2 plan present in 22/25 sources (layers 0-3, many heads); top
+  layer2_head0 0.253, layer2_attn_output 0.215, h_pre 0.200. Distributed, not single-source.
+- Plan-vs-generation: greedy fully correct 0.830. Position-level: greedy correct 0.940 vs
+  plan 0.360; 36/2344 positions (1.54%) where plan holds correct byte but greedy drifts.
+Both pre-registered conditions met → SUPPORTS. Addendum: the 'plan' is partial/noisy
+(offset2 0.20, full sequence almost never correct 0.0025) — it is a distributed, partially
+available multi-byte signal, and greedy already exceeds the linear probe on full sequences.
+So the honest reading: a multi-byte plan EXISTS in the state and is distributed, and there
+are concrete plan-correct/greedy-drift positions — consistent with coordination/availability
+as a real factor, but the probe is not a clean oracle. This is a RESEARCH FINDING, not a
+capability improvement. No checkpoint/model changed; accepted 98cec6c3 protected.
+
 ## Status
 Pre-registered before any probe so outcomes cannot be reinterpreted after the fact.

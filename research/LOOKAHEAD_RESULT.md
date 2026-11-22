@@ -1,10 +1,16 @@
 # Multi-byte lookahead auxiliary supervision — Stage 1 RESULT (2026-11-22)
 
-Status: **Stage 1 NOT REVIEW-CLEAN — NO in-lineage run.** Mandatory adversarial review
-(ses_dfd867d93ffepCYW7RaYkDR2qh) found high-severity flaws: the layerwise probe was scored
-on TRAIN words (not held as I claimed), had no shuffle control, and supervises its own
-target — so the "layerwise confirms persistence" claim is RETRACTED. Single seed + 100-word
-slice + non-monotonic curve leave open that 0.96 is a checkpoint fluctuation. See CORRECTIONS.
+Status: **FINAL VERDICT: robustness FAILS — NO Stage 2, honest ceiling.** Multi-seed 500-word
+re-test (aux_robust.py, 6 runs complete): baseline finals [0.770, 0.378, 0.504], aux finals
+[0.966, 0.572, 0.744] for seeds [4321, 777, 999]. Pre-registered PASS = min(aux)≥0.85 AND
+all(aux>baseline): FALSE (min aux 0.572). The 0.96 was a seed-4321 fluctuation on a 100-word
+slice. Aux beats baseline in ALL 3 seeds — a real, consistent DIRECTIONAL effect (the aux
+objective does help) — but never clears 0.85 except on the lucky seed; 1500 steps may be too
+few (seed999 aux peaked 0.826@1250). Per the FIXED bar Stage 1 FAILS → no in-lineage run;
+do not rationalize by extending training/gates post-hoc. Earlier review also retracted the
+layerwise "persistence confirmation" (probe was on TRAIN words, no shuffle control,
+self-supervised target) — see CORRECTIONS. Accepted 98cec6c3 protected; no gate widened.
+Generalization remains unmet after ~13 avenues. This closes the last mechanism.
 
 ## Confirmed measurements (verify_aux.py, temp/lookahead_aux)
 Re-verified deterministic greedy on the SAME fixed 100-word held slice:

@@ -70,6 +70,13 @@ DECISION: record the honest ceiling for emission generalization. Part 1 still es
 mechanism (persistence confirmed with a valid probe) as a research finding. Accepted 98cec6c3
 protected. Generalization remains unmet after ~14 avenues. This closes the lookahead line.
 
+## Part 2 extension (pre-registered steps=5000) RUNNING
+My approved proposal listed steps {3000, 5000}; 3000 done (bar failed on magnitude, seed 999
+still climbing). Running 5000 steps × {λ 0.3, 0.5} × 3 seeds + baselines, 500-word held, FIXED
+bar min(aux)>=0.85 AND all(aux>baseline). sh_20424fb87001cMicH6Pnp2to75, PID 15996.
+This is the LAST pre-registered arm. Endpoint either way: PASS -> independent review + owner
+notify before in-lineage; FAIL -> declare emission ceiling, pivot to scope refinement. No more
+variations after this. Accepted 98cec6c3 protected.
+
 ## Status
-Part 1 COMPLETE (mechanism confirmed). Part 2 running — decides whether aux clears 0.85
-robustly across seeds; then mandatory review + owner notify before any in-lineage run.
+Part 1 COMPLETE (mechanism confirmed). Part 2 5000-step extension running (final arm).

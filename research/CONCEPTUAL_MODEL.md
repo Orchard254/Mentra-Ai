@@ -39,6 +39,17 @@ different problems.** Four measured stages:
 
 This turns an architectural intuition into a concrete, measurable failure.
 
+## Cross-mechanism pattern found 2026-11-22 (from the 10 failures)
+All failures are NOVEL-OUTPUT-VOCABULARY tests (answer must be an unseen token string);
+all successes draw from a small closed trained set. The student is output-vocabulary-bound
+(TF 0.95-0.98 vs greedy 0.71-0.86: correct info present, a prior wins the decision). This
+unifies the failures — a sharpened statement of the coordination/availability frontier,
+not a new achievement. The ONE untried combination: apply the PROVEN error-selected
+minimal-pair recipe (what made verification/abstention/retention-repair pass) to byte
+emission — prior byte drills were random, never from the student's own errors. Falsifiable
+bar before any in-lineage run: scratch stage-1 must beat baseline 0.73 greedy. Details:
+research/COORDINATION_DISCRIMINATOR.md cross-mechanism synthesis section.
+
 ## How the hypotheses converge
 
 Not 13 isolated mechanisms, but an interdependent model:

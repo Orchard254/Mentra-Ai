@@ -62,5 +62,47 @@ Read-only: no repo/checkpoint/ledger/src changes. Owner granted full authorizati
 improvements; engineering safety still applies. No reserved module, no expansion. Gates
 fixed before running. Accepted student `98cec6c3…` protected throughout.
 
+## Cross-mechanism synthesis — CONFIRMED PATTERN + one untried combination (2026-11-22)
+Full synthesis (agent ses_dfe0f3a7affexPxRzbcSjtt2bO):
+- **DEEPEST SHARED PATTERN (verified, not a breakthrough):** every failure is a NOVEL-
+  OUTPUT-VOCABULARY test — the answer must itself be an unseen token string emitted by
+  greedy argmax (agent/patient/transformations/construction/paragraph/novel-purpose-facts/
+  answerable-abstention → 0.00). Every success draws the answer from a SMALL CLOSED TRAINED
+  SET (verify yes/no 95-98%, abstention fixed phrase 0.85, word classes 0.975/1.00-nonce,
+  greetings 1.00, novel-subject facts 1.00). The student is OUTPUT-vocabulary-bound. At
+  scale the same shape: TF 0.95-0.98 vs greedy 0.71-0.86 — correct info present, a prior
+  wins the autoregressive decision. This UNIFIES the 10 failures; it is a reinterpretation,
+  not a new achievement.
+- **Overlooked positives (skeptically checked):** byte-decomp 0.86 is NOT composition
+  (trained syllables; net novel ~0.70; natural 0/8); frequency-crossing 0.33→0.02 is a
+  genuine causal finding but skill stayed 63%; word-classes 1.00 nonce and scratch 0.86
+  are genuine but already-counted. Two-stage decode→surface is NOT a win (constrained 0.467
+  < 0.500, pointer 0/120).
+- **ONE UNTRIED COMBINATION (the owner's "something shared/combined"):** the PROVEN recipe
+  — error-selected minimal pairs + rehearsal + retention gating (what made verify/abstention/
+  retention-repair pass) — was NEVER applied to byte emission. Staged drills were RANDOM
+  strings (staged_byte_curriculum.py:64-77, build_drill_words line 73; grep confirmed
+  probe_bad/select appears only in uncertainty_guided_lesson.py & rehearsal_selector.py).
+  Experiment: derive byte drills from the accepted student's OWN substitution errors,
+  minimal-pair the contested byte across frequency, from 98cec6c3, all guards ≥0.95,
+  retention ≤+0.40. Falsifiable bar: a cheap scratch stage-1 must beat baseline 0.73 greedy
+  first, then official natural_novel ≥0.95. NOT yet run; do not claim it works.
+This is a RESEARCH DIRECTION motivated by evidence, not an achievement. Accepted 98cec6c3
+protected.
+
+## Cross-mechanism synthesis (owner question 2026-11-22, agent running)
+Owner asked: what do all failed mechanisms share, or what COMBINATION could be an
+achievement? Early reading surfaced a concrete gap:
+- What WORKED: minimal pairs + error-selected lessons (verify c9d34705 95%, abstention
+  508a4420 97.5%, retention repair 98cec6c3) — content chosen by the student's OWN errors.
+- What FAILED: every byte-emission/novel-word arm used RANDOM or uniform data. The staged
+  curriculum (34k drills) generated random strings (staged_byte_curriculum.py:73) — it
+  NEVER used error-selected drills from the student's own emission failures.
+- VOCAB_GENERALIZATION_MAP: generalization succeeds when the required OUTPUT is from a
+  small closed trained set (word classes 1.00 nonce, fixed phrases, taught purposes) and
+  fails when the output must itself be a novel token sequence (all 0.00).
+Synthesis agent ses_dfe0f3a7affexPxRzbcSjtt2bO is doing a full read to confirm/refute the
+deep pattern and propose the ONE combined experiment with a falsifiable bar. Await it.
+
 ## Status
 Pre-registered before any probe so outcomes cannot be reinterpreted after the fact.

@@ -80,7 +80,27 @@ Independently inspected temp/errsel_bytes/{common.py,stage1.py} BEFORE any resul
 Review: SETUP CLEAN — the Stage 1 result can be trusted. (Stage 2 still needs its own
 review gate before the expensive run.)
 
+## Stage 1 RESULT (2026-11-22) — mechanism FAILS (report's mechanical PASS is a replay effect)
+Ran each stage FOREGROUND with long timeouts (detached/Tee-Object capture failed repeatedly).
+Artifacts in temp/errsel_bytes/{results.json,report.md}. All stages produced; baseline sanity
+OK (0.73 harness/strict, tf 0.952, reproduces recorded baseline). Error analysis: 207/1000
+substitutions, top confusions i→b, w→q, v→r, i→n, ... Built 3570 minimal pairs (7076 rows).
+
+| config | p_drill | harness 0.73→ | strict 0.73→ | tf |
+|---|---:|---:|---:|---:|
+| control (replay only) | 0.0 | 0.86 (+0.13) | 0.86 (+0.13) | 0.978 |
+| main (error drills) | 0.5 | 0.84 (+0.11) | 0.86 (+0.13) | 0.977 |
+
+HONEST INTERPRETATION: report.py's mechanical "PASS" is driven by the CONTROL (replay alone
+0.73→0.86). The mechanism under test — error-selected minimal pairs — was WORSE than the
+control on harness (0.84 vs 0.86) and IDENTICAL on strict (0.86). So error-selection adds
+NOTHING over plain replay; the gain is extra optimizer steps on baseline data, not the
+error-driven signal. Both came in BELOW the pre-registered 0.85 bar on strict only by replay;
+error drills never cleared 0.85 on harness. Per the experiment's INTENT, Stage 1 FAILS for
+the mechanism. NO Stage 2 (in-lineage curriculum) — its premise (error-selected drills help)
+is falsified. Accepted student 98cec6c3 protected; no gate widened. Generalization goal
+remains unmet. This closes the last "combination" the synthesis proposed.
+
 ## Status
-Pre-registered before any run so gates cannot move. Stage 1 (cheap scratch discriminator,
-ses_dfe0920f4ffekVG7aosgTpwLFe) running. Stage 2 requires BOTH a Stage 1 PASS AND a clean
-independent review (mandatory review gate above) before any expensive CPU is spent.
+Pre-registered before any run so gates cannot move. Stage 1 complete: mechanism FAILS.
+Stage 2 NOT run. Accepted student 98cec6c3 protected.

@@ -163,6 +163,17 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8u. Stage1 RESULT (2026-11-22): mechanic FAIL, no Stage2
+Ran all stages FOREGROUND (detached/Tee capture failed repeatedly — main failure mode this
+turn). baseline sanity OK 0.73/0.952. Error analysis 207 substitutions, built 3570 minimal
+pairs. CONTROL (replay only) 0.73->0.86; MAIN (error drills) 0.73->0.84 harness / 0.86 strict.
+Error-selected drills WORSE than control on harness, tied on strict — error-selection adds
+nothing over replay; report's mechanical "PASS" is the CONTROL (replay effect), not the
+mechanism. Per intent Stage1 FAILS; NO Stage2. Independent interpretation review running
+(ses_dfdd3f76cffe1btaQ0YEz3NEpT). Accepted 98cec6c3 protected, git 608c428b. Generalization
+goal unmet after ~12 avenues; honest ceiling. Lesson learned: foreground execution is the
+reliable way to collect scratch results in this environment.
+
 ## 8t. Error-selected Stage1 process recovery (2026-11-22 09:50)
 First baseline run orphaned (orchestrating shell died; Tee-Object buffered output
 uncollectable). Killed orphan chain; subagent relaunched baseline with python -u

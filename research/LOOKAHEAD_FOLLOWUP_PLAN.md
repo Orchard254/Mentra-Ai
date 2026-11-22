@@ -70,6 +70,15 @@ DECISION: record the honest ceiling for emission generalization. Part 1 still es
 mechanism (persistence confirmed with a valid probe) as a research finding. Accepted 98cec6c3
 protected. Generalization remains unmet after ~14 avenues. This closes the lookahead line.
 
+## Part 2 extension FINAL (5000 steps): bar FAILS — lookahead line CLOSED
+All 9 configs (500-word held, 3 seeds, λ 0/0.3/0.5):
+| seed | baseline | λ=0.3 | λ=0.5 |
+|---|---:|---:|---:|
+| 4321 | 0.640 | 0.832 | 0.840 |
+| 777 | 0.304 | 0.698 | 0.880 |
+| 999 | 0.752 | 0.322 | 0.716 |
+FIXED bar min(aux)>=0.85 AND all(aux>baseline): FAILS for both λ (λ0.3 min 0.322; λ0.5 min 0.716). More steps did NOT help robustly — seed 999 λ0.3 even collapsed to 0.322 (was 0.926 at 3000 steps). Results are noisy and seed-dependent; no λ/steps clears 0.85 on all seeds. Across all three budgets (1500/3000/5000) the aux objective never cleared the fixed bar, though it often beat baseline per-seed. DECISION (per pre-registered endpoint): NO in-lineage run; declare the emission ceiling for this architecture and pivot to the honest scope refinement. Accepted 98cec6c3 protected; no gate widened, no post-hoc λ/step cherry-picking. Generalization unmet after ~14 avenues.
+
 ## Part 2 extension (pre-registered steps=5000) RUNNING
 My approved proposal listed steps {3000, 5000}; 3000 done (bar failed on magnitude, seed 999
 still climbing). Running 5000 steps × {λ 0.3, 0.5} × 3 seeds + baselines, 500-word held, FIXED

@@ -1,0 +1,58 @@
+# Error-selected byte minimal pairs — pre-registered (2026-11-22)
+
+Status: **pre-registered, not started**. This is the ONE combination the cross-mechanism
+synthesis (research/COORDINATION_DISCRIMINATOR.md) found untried: apply the recipe that
+PASSED verification/abstention/retention-repair (student's own errors → minimal pairs →
+rehearsal → retention gate) to byte emission. Every prior byte-emission arm used RANDOM or
+uniform drills (staged_byte_curriculum.py:73); error selection was never used there.
+
+## Evidence chain
+- What worked: verify c9d34705 95%, abstention 508a4420 97.5%, retention repair 98cec6c3 —
+  all used the student's OWN wrong answers to select training content
+  (UNCERTAINTY_LOOP_EVIDENCE.md). The NEGATIVE_FACTS two-fact contrast showed minimal pairs
+  (only the decisive token differs) break a shortcut that generic data couldn't (53%→95%).
+- What failed: 10 byte-emission/novel-word arms (63-88%, all rejected). All used random data.
+- Error taxonomy (byte_cap_decoding report): 14/19 greedy errors are repetition-attractor
+  byte substitutions (gpnlaf→ghnlaf); failures are single contested BYTES.
+- Coordination probe SUPPORTS: a partial multi-byte plan is distributed in the state; 36
+  positions where probe holds correct byte but greedy drifts — a readout/coordination issue
+  at contested positions, exactly where minimal pairs act.
+
+## Hypothesis (falsifiable)
+Deriving byte drills from the student's OWN substitution errors — and minimal-pairing the
+contested byte against the frequent alternative across contexts — teaches the output pathway
+to select the correct byte where it currently drifts, where random drills did not.
+
+## TWO-STAGE decision (prove the idea before the expensive run)
+### Stage 1 — cheap scratch discriminator (READ-ONLY, temp dir, scratch model)
+1. Train a scratch foundation model on N=50000 random strings to the known baseline
+   (~0.73 greedy / 0.95 TF) — SANITY, must reproduce.
+2. Identify its OWN substitution errors on a held slice: the contested byte position and
+   the frequent wrong byte it emits (e.g. expected 'os'→emitted 'on').
+3. Build ERROR-SELECTED minimal-pair drills: for each contested byte, pairs of strings
+   differing ONLY at that byte, spanning frequent vs rare alternatives; fine-tune a fresh
+   scratch model (or the same) on these + baseline data.
+4. Compare GREEDY held exact to the 0.73 baseline on the SAME held slice.
+FIXED BAR: PASS iff error-selected drills lift greedy held exact ≥0.85 (a clear jump;
+the synthesis set ≥0.90 for the SS/PR signals — here we use ≥0.85 because minimal pairs
+are a smaller, targeted intervention) AND baseline sanity holds. FAIL ≤0.80 → record
+negative, do NOT run Stage 2.
+
+### Stage 2 — in-lineage curriculum (only on Stage 1 PASS)
+From accepted parent `98cec6c3…`, fresh AdamW, 15% replay, full rehearsal, fingerprint-safe
+wrapper, fixed gates:
+| Gate | Bar |
+|---|---|
+| novel_exam.py natural novel (official exam, both directions) | ≥0.95 |
+| every existing guard | each ≥0.95 |
+| termination | 1.0 every exam |
+| retention | inside +0.40 |
+| lineage | exact parent, accepted student protected |
+
+## Governance
+Owner granted full authorization; engineering safety holds: fingerprint-safe, accepted
+student protected, gates fixed before runs, negatives preserved. No reserved module,
+expansion, or tokenizer change. Accepted 98cec6c3 intact.
+
+## Status
+Pre-registered before any run so gates cannot move. Stage 1 about to run.

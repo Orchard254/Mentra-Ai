@@ -53,6 +53,12 @@ and strengthen to 1.000. This is a VALID, shuffle-controlled, held-word confirma
 the earlier retracted probe. It establishes the mechanism but NOT a capability gain (scratch,
 and the multi-seed robustness of greedy accuracy still failed the 0.85 bar).
 
+## Part 2 IN PROGRESS (3000 steps, 3 seeds, λ 0/0.3/0.5, 500-word held)
+Running (sh_20324d955001mibfjQnA1o6e6o, PID 16660), 2/9 configs done:
+- seed 4321: baseline final 0.836 (peak 0.894), aux0.3 final **0.988** (peak 0.994) — aux far ahead at the longer budget.
+More steps lifted both vs the 1500-step test; need seeds 777/999 and λ0.5 before judging the
+FIXED bar (min(aux)>=0.85 AND all(aux>baseline)). No conclusion until all 9 complete.
+
 ## Status
-Part 1 COMPLETE (mechanism confirmed). Part 2 (multi-seed/multi-λ scaling, fixed bar)
-follows — it decides whether the mechanism can clear 0.85 robustly.
+Part 1 COMPLETE (mechanism confirmed). Part 2 running — decides whether aux clears 0.85
+robustly across seeds; then mandatory review + owner notify before any in-lineage run.

@@ -163,6 +163,20 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8s-update: COORDINATION PROBE SUPPORTS (2026-11-22)
+Pre-registered verdict SUPPORTS (artifacts temp/coord_probe/results.json). Multi-byte plan
+decodable from pre-generation state: offset2 0.200 vs 1/26=0.0385 chance, shuffle collapses
+to 0.039 (16 seeds) — not an artifact. Plan distributed 22/25 sources (layers 0-3, heads);
+36/2344 positions where probe holds correct byte but greedy drifts. Honest nuance: plan is
+partial (offset2 0.20, full-sequence plan 0.0025), greedy already 0.83 full-correct — so
+coordination/availability is a REAL factor but the probe is not a clean oracle. This is a
+research finding, NOT a capability gain; no checkpoint changed. Also: cross-mechanism
+synthesis found the deepest shared pattern = output-vocabulary-bound (successes use closed
+trained output sets; failures need novel token strings), and ONE untried combination =
+error-selected minimal-pair recipe (worked for verify/abstention) applied to byte emission
+(random drills were used instead) — falsifiable bar: scratch stage-1 beat 0.73 greedy first.
+Both recorded; accepted 98cec6c3 protected; git a0bad808.
+
 ## 8s. COORDINATION DISCRIMINATOR (owner reframe, 2026-11-22)
 Owner: stop composition-fix cycle, return to coordination research. Key insight: we kept
 varying "improve next prediction" (data/decomp/size/decoding/wrong-prefix/recovery), all

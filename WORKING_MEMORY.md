@@ -163,6 +163,19 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8v. BREAKTHROUGH (scratch): lookahead aux 0.96 vs 0.73 — MANDATORY REVIEW RUNNING
+research/LOOKAHEAD_RESULT.md + LOOKAHEAD_AUX_PLAN.md. Aux loss = train-time CE from answer
+hidden state (grad through blocks) to byte at offset +2; NO aux head at inference. Scratch
+foundation, N=50k, fixed 100-word held slice, lambda=0.3: baseline held_exact 0.730/tf 0.952;
+aux0.3 held_exact 0.960/tf 1.000 (deterministic re-verified). aux0.1 collapsed 0.36 (lambda
+sensitive). Layerwise offset-2 probe (DISCOVERY): baseline decays 0.296(L1)->0.208(final);
+aux0.3 0.742(L1)->0.998(L3/final). CONFIRMS owner-shared layerwise information-survival
+hypothesis: plan present early but diluted across layers; aux loss makes it persist => head
+can read it. NO in-lineage run yet: mandatory adversarial review ses_dfd867d93ffepCYW7RaYkDR2qh
+running (checks leakage, metric, aux-at-inference, lambda robustness, probe validity, Stage2
+fingerprint-safe feasibility). MUST notify user + clean review before Stage2. Accepted
+98cec6c3 protected. git bd156252. This is a SCRATCH finding, not a Mentra capability yet.
+
 ## 8u-review: independent review corrections to Stage1
 Reviewer (ses_dfdd3f76cffe1btaQ0YEz3NEpT): core interpretation right, 2 corrections applied:
 (1) headline "PASS" is an artifact — report.py picks configs[0]=control after sorting; bar

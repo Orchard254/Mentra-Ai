@@ -66,10 +66,13 @@ with real CPU cost and no guarantee of success. Owner has authorized improvement
 but this is a material direction choice with a real cost, so it is presented for a decision
 rather than started unilaterally.
 
-## Recommendation
-Adopt Option A as the honest current status and preserve Option B as an explicit, costed
-future direction motivated by the layerwise finding. Do not relabel a failure as a success;
-do not widen any gate; do not start a new lineage without the direction decision.
+## Decision (owner, 2026-11-23)
+**Option A (scope refinement) ADOPTED.** Recorded as an authoritative owner decision in
+[`docs/product/LEARNING_CONTRACT.md`](../docs/product/LEARNING_CONTRACT.md). The demonstrated
+closed-set generalization is the project's reusable-representation result; arbitrary novel-token
+emission is a measured architectural boundary, not a near-term gate. No gate widened, no new
+lineage, no relabeling of failure as success. Option B remains a costed future direction,
+NOT authorized or started. Do not re-run the 14 failed avenues or tune the closed lookahead line.
 
 ## State
 Accepted student `98cec6c3…` intact, SHA verified; all negatives, corrections, probes, and

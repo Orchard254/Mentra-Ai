@@ -178,9 +178,12 @@ FINAL 5000-step arm (pre-registered, last untested budget): baseline 0.640/0.304
 FIXED bar min(aux)>=0.85 FAILS again (min 0.322 / 0.716). More steps did NOT help robustly;
 results noisy/seed-dependent. No λ/steps clears 0.85 on all seeds across 1500/3000/5000.
 Lookahead line definitively CLOSED — no more λ/step/data variation. See research/FINAL_SYNTHESIS.md:
-Option A (honest scope refinement — closed-set generalization IS achieved) recommended;
-Option B (new-lineage copy/pointer output addressing) = costed future direction presented for
-owner decision, NOT started unilaterally. Accepted 98cec6c3 protected; git 395624e1.
+OWNER DECISION 2026-11-23: Option A (scope refinement) ADOPTED — recorded in authoritative
+docs/product/LEARNING_CONTRACT.md + research/FINAL_SYNTHESIS.md. Closed-set generalization =
+the reusable-representation result; novel-token emission = measured architectural boundary,
+NOT a near-term gate. No gate widened, no new lineage. Option B (new-lineage copy/pointer
+output addressing) = costed future direction, NOT authorized/started. Do not re-run the 14
+failed avenues or tune the closed lookahead line. Accepted 98cec6c3 protected.
 Multi-seed 500-word re-test: baseline finals [0.770,0.378,0.504], aux [0.966,0.572,0.744]
 (seeds 4321/777/999). Pre-registered bar min(aux)>=0.85 FAILS (min 0.572). Aux>baseline in
 all 3 seeds = real directional effect but too weak to reach 0.85 robustly at λ0.3/1500 steps.

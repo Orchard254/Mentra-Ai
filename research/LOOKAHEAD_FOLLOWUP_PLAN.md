@@ -36,5 +36,23 @@ Fixes the retracted probe (which was scored on TRAIN words, no shuffle control, 
 Read-only scratch; repo/checkpoint/ledger/src untouched. Accepted student 98cec6c3 protected.
 Gates fixed before runs. Negatives preserved.
 
+## Part 1 RESULT (valid probe, 2026-11-22): persistence hypothesis CONFIRMED
+layerwise_valid.py: FIT=TRAIN(2000 words), TEST=HELD(500 words, disjoint from greedy-eval
+slice). 26-class letter probe, ridge, shuffle control 16 seeds. Chance 1/26=0.0385;
+shuffle ~0.037-0.066 everywhere (control passes; real ≫ shuffle at every layer).
+| Layer | baseline held | aux0.3 held |
+|---|---:|---:|
+| L0 | 0.250 | 0.288 |
+| L1 | 0.256 | 0.740 |
+| L2 | 0.260 | 0.728 |
+| L3 | 0.216 | 1.000 |
+| final | 0.168 | 1.000 |
+Baseline DECAYS (0.256→0.168) — plan diluted/distorted across layers, exactly the owner's
+hypothesis (residual path preserves a route but not accessibility). Aux0.3 makes it persist
+and strengthen to 1.000. This is a VALID, shuffle-controlled, held-word confirmation — unlike
+the earlier retracted probe. It establishes the mechanism but NOT a capability gain (scratch,
+and the multi-seed robustness of greedy accuracy still failed the 0.85 bar).
+
 ## Status
-Part 1 about to run (saved models, no training). Part 2 follows.
+Part 1 COMPLETE (mechanism confirmed). Part 2 (multi-seed/multi-λ scaling, fixed bar)
+follows — it decides whether the mechanism can clear 0.85 robustly.

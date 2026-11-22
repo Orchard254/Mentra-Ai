@@ -173,6 +173,14 @@ No single λ clears 0.85 on all seeds (λ0.3 strong on 4321/999, weak on 777; λ
 Per fixed bar: NO in-lineage run, no gate widening. Mechanism = research finding only.
 Accepted 98cec6c3 protected; git e301827c. Generalization unmet after ~14 avenues. Lookahead
 line CLOSED. Genuine future progress needs a different mechanism than these 14.
+FINAL 5000-step arm (pre-registered, last untested budget): baseline 0.640/0.304/0.752;
+λ0.3 = 0.832/0.698/0.322 (seed999 COLLAPSED from 0.926@3000); λ0.5 = 0.840/0.880/0.716.
+FIXED bar min(aux)>=0.85 FAILS again (min 0.322 / 0.716). More steps did NOT help robustly;
+results noisy/seed-dependent. No λ/steps clears 0.85 on all seeds across 1500/3000/5000.
+Lookahead line definitively CLOSED — no more λ/step/data variation. See research/FINAL_SYNTHESIS.md:
+Option A (honest scope refinement — closed-set generalization IS achieved) recommended;
+Option B (new-lineage copy/pointer output addressing) = costed future direction presented for
+owner decision, NOT started unilaterally. Accepted 98cec6c3 protected; git 395624e1.
 Multi-seed 500-word re-test: baseline finals [0.770,0.378,0.504], aux [0.966,0.572,0.744]
 (seeds 4321/777/999). Pre-registered bar min(aux)>=0.85 FAILS (min 0.572). Aux>baseline in
 all 3 seeds = real directional effect but too weak to reach 0.85 robustly at λ0.3/1500 steps.

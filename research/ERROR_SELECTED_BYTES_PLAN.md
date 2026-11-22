@@ -80,7 +80,7 @@ Independently inspected temp/errsel_bytes/{common.py,stage1.py} BEFORE any resul
 Review: SETUP CLEAN — the Stage 1 result can be trusted. (Stage 2 still needs its own
 review gate before the expensive run.)
 
-## Stage 1 RESULT (2026-11-22) — mechanism FAILS (report's mechanical PASS is a replay effect)
+## Stage 1 RESULT (2026-11-22) — mechanism NEGATIVE/INCONCLUSIVE (no mechanism-specific benefit)
 Ran each stage FOREGROUND with long timeouts (detached/Tee-Object capture failed repeatedly).
 Artifacts in temp/errsel_bytes/{results.json,report.md}. All stages produced; baseline sanity
 OK (0.73 harness/strict, tf 0.952, reproduces recorded baseline). Error analysis: 207/1000
@@ -91,15 +91,25 @@ substitutions, top confusions i→b, w→q, v→r, i→n, ... Built 3570 minimal
 | control (replay only) | 0.0 | 0.86 (+0.13) | 0.86 (+0.13) | 0.978 |
 | main (error drills) | 0.5 | 0.84 (+0.11) | 0.86 (+0.13) | 0.977 |
 
-HONEST INTERPRETATION: report.py's mechanical "PASS" is driven by the CONTROL (replay alone
-0.73→0.86). The mechanism under test — error-selected minimal pairs — was WORSE than the
-control on harness (0.84 vs 0.86) and IDENTICAL on strict (0.86). So error-selection adds
-NOTHING over plain replay; the gain is extra optimizer steps on baseline data, not the
-error-driven signal. Both came in BELOW the pre-registered 0.85 bar on strict only by replay;
-error drills never cleared 0.85 on harness. Per the experiment's INTENT, Stage 1 FAILS for
-the mechanism. NO Stage 2 (in-lineage curriculum) — its premise (error-selected drills help)
-is falsified. Accepted student 98cec6c3 protected; no gate widened. Generalization goal
-remains unmet. This closes the last "combination" the synthesis proposed.
+HONEST INTERPRETATION (after independent review, ses_dfdd3f76cffe1btaQ0YEz3NEpT):
+- The mechanical "overall PASS" is an ARTIFACT: report.py:31,56-61 picks configs[0] after
+  sorting glob("finetune_*.json"); "control" sorts before "main", so the headline PASS is the
+  replay-only arm. The pre-registered bar (plan :36) is on ERROR-SELECTED drills, not the
+  control — applying it to control is a category error.
+- MAIN (error drills) primary metric = HARNESS (results.json:4-10; plan :36). Main harness
+  0.84 → 0.80 < 0.84 < 0.85 = LITERAL BAR INCONCLUSIVE (not FAIL). Strict 0.86 > 0.85.
+  Correction: an earlier note wrongly said main was "below 0.85 on strict" — 0.86 > 0.85.
+- FAIRNESS: same init/optimizer/seed/steps/eval (stage1.py:239-243), no batch-sequence
+  confound. But p_drill=0.5 replaces ~50% of replay (stage1.py:247-250), halving the replay
+  that produced control's gain. Main 0.84 vs control 0.86 = 2 words on a 100-word slice;
+  curves noisy (main 0.61 at step 750). "Drills worse" is weak; "no measurable gain over
+  replay" is defensible.
+- VERDICT: control's 0.73→0.86 lift is an OPTIMIZER-STEP effect; error-selection Δharness
+  −0.02 (2 words), Δstrict 0 — NO mechanism-specific benefit. Stage 1 NEGATIVE/INCONCLUSIVE
+  for the mechanism: not a clean bar-fail, certainly not an achievement. NO Stage 2 — no
+  evidence error-selection helps, and running more configs now would be post-hoc gate-moving.
+  Accepted student 98cec6c3 protected; no gate widened. Generalization goal unmet after ~12
+  avenues. This closes the last "combination" the synthesis proposed.
 
 ## Status
 Pre-registered before any run so gates cannot move. Stage 1 complete: mechanism FAILS.

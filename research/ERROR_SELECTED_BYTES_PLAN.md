@@ -38,7 +38,16 @@ the synthesis set ≥0.90 for the SS/PR signals — here we use ≥0.85 because 
 are a smaller, targeted intervention) AND baseline sanity holds. FAIL ≤0.80 → record
 negative, do NOT run Stage 2.
 
-### Stage 2 — in-lineage curriculum (only on Stage 1 PASS)
+### MANDATORY REVIEW GATE before Stage 2 (owner instruction 2026-11-22)
+No expensive CPU run starts until the Stage 1 result and the proposed Stage 2 setup have
+been independently reviewed: an adversarial reviewer checks (a) the Stage 1 baseline sanity
+and bar were honest and not a metric artifact, (b) the error-drill construction truly uses
+the student's own errors and has no train/exam leakage, (c) the Stage 2 gates/lineage/
+retention plan are sound and the wrapper is fingerprint-safe. Only after that review is clean
+(and the owner notified) does the full curriculum launch. This prevents a costly run on a
+false premise — the exact discipline that has protected the accepted lineage so far.
+
+### Stage 2 — in-lineage curriculum (only on Stage 1 PASS + clean review)
 From accepted parent `98cec6c3…`, fresh AdamW, 15% replay, full rehearsal, fingerprint-safe
 wrapper, fixed gates:
 | Gate | Bar |
@@ -55,4 +64,6 @@ student protected, gates fixed before runs, negatives preserved. No reserved mod
 expansion, or tokenizer change. Accepted 98cec6c3 intact.
 
 ## Status
-Pre-registered before any run so gates cannot move. Stage 1 about to run.
+Pre-registered before any run so gates cannot move. Stage 1 (cheap scratch discriminator,
+ses_dfe0920f4ffekVG7aosgTpwLFe) running. Stage 2 requires BOTH a Stage 1 PASS AND a clean
+independent review (mandatory review gate above) before any expensive CPU is spent.

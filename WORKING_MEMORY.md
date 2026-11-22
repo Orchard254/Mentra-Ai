@@ -163,6 +163,16 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8u-review: independent review corrections to Stage1
+Reviewer (ses_dfdd3f76cffe1btaQ0YEz3NEpT): core interpretation right, 2 corrections applied:
+(1) headline "PASS" is an artifact — report.py picks configs[0]=control after sorting; bar
+is on error drills, so applying it to control is a category error. (2) Main harness 0.84 is
+0.80<0.84<0.85 = LITERAL BAR INCONCLUSIVE (not FAIL); strict 0.86>0.85 (earlier note that
+said "below 0.85 on strict" was WRONG, corrected). p_drill=0.5 halved replay; main vs control
+= 2 words on 100-word slice, noisy. VERDICT: negative/inconclusive — no mechanism-specific
+benefit; not a clean bar-fail, not an achievement. Stage2 not run. Applied to plan, git
+86b3a00f. Accepted 98cec6c3 protected.
+
 ## 8u. Stage1 RESULT (2026-11-22): mechanic FAIL, no Stage2
 Ran all stages FOREGROUND (detached/Tee capture failed repeatedly — main failure mode this
 turn). baseline sanity OK 0.73/0.952. Error analysis 207 substitutions, built 3570 minimal

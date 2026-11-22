@@ -163,6 +163,18 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8s. COORDINATION DISCRIMINATOR (owner reframe, 2026-11-22)
+Owner: stop composition-fix cycle, return to coordination research. Key insight: we kept
+varying "improve next prediction" (data/decomp/size/decoding/wrong-prefix/recovery), all
+failed. New question: is composition a COORDINATION problem (components interact/constrain
+to form coherent whole)? Pre-registered research/COORDINATION_DISCRIMINATOR.md (git
+f283102d): READ-ONLY probe on the SUCCESSFUL scratch emitter (byte_cap_decoding/model.pt,
+greedy 0.74/tf 0.96) to test HOW it succeeds. Multi-byte lookahead probe (is a plan at
+offset>=2 decodable from answer-position state?), distribution across heads/layers, plan-
+vs-generation coherence, shuffle control. SUPPORTS if offset>=2 >chance + control collapses
++ (distributed OR greedy drifts from correct plan); REFUTES if only next byte decodable.
+Agent ses_dfe140b31ffeGlMNTyMeVOIZVb running. No repo change. Accepted 98cec6c3 protected.
+
 ## 8r-update: Stage1 FAIL (2026-11-22) - no Stage2
 Baseline sanity held (0.73/0.952 reproduces sweep). SCHEDULED SAMPLING 0.56, PREFIX
 RECOVERY 0.42 — both BELOW baseline (bar was >=0.90). Exposure-bias training signals

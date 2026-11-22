@@ -163,6 +163,15 @@ Shell id `sh_1fc4f5a7a001t8lXbYuUtBV2z4` — `scripts/positive_transfer_test.py
 
 ---
 
+## 8v-FINAL: lookahead 0.96 was a seed fluctuation — robustness FAILS, no Stage2
+Multi-seed 500-word re-test: baseline finals [0.770,0.378,0.504], aux [0.966,0.572,0.744]
+(seeds 4321/777/999). Pre-registered bar min(aux)>=0.85 FAILS (min 0.572). Aux>baseline in
+all 3 seeds = real directional effect but too weak to reach 0.85 robustly at λ0.3/1500 steps.
+The layerwise "persistence confirmation" was also retracted (TRAIN-word probe, no shuffle,
+self-supervised). Per fixed bar: NO Stage2, no in-lineage run, no gate widening. Accepted
+98cec6c3 intact. Generalization unmet after ~13 avenues. git 26f9bd76. KEY DISCIPLINE: the
+mandatory review + multi-seed re-test stopped a costly wrong promotion (0.96 single-point).
+
 ## 8v. BREAKTHROUGH (scratch): lookahead aux 0.96 vs 0.73 — MANDATORY REVIEW RUNNING
 research/LOOKAHEAD_RESULT.md + LOOKAHEAD_AUX_PLAN.md. Aux loss = train-time CE from answer
 hidden state (grad through blocks) to byte at offset +2; NO aux head at inference. Scratch

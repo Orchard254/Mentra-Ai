@@ -627,6 +627,22 @@ consider readout/copy mechanism change (authorized).
 - **Full suite: 319 passed** after all edits. Git pushed through `6fdeea9b`;
   pending commit of this turn's results (novel-token outcomes, handoff, script).
 
+## 8x. CLEAR-SPACE WRAP-UP (2026-11-23) — closed lines finalized, next lesson lined up
+Owner: "clear space for the next lessons and experiments". Actions (no evidence deleted, no CPU
+spent, accepted 98cec6c3 protected):
+- research/V2_RESEARCH_STATUS.md — NEW pointer indexing active vs CLOSED lines; historical
+  research/INDEX.md left UNTOUCHED (it is explicitly immutable).
+- research/V2_LEARNING_REPORT.md — contract-mandated consolidated learning report for the
+  accepted student: digests, lineage, sealed exam scores, retention, honest cost/limit notation.
+- research/MULTIFACT_VERIFICATION_PLAN.md — PRE-REGISTERED next bounded lesson (extend working
+  two-fact verification to 3-fact relational chaining, closed-set yes/no output). NOT RUN.
+  Fixed gates >=0.95 new skill + retention, term 1.0, retention <=+0.40, exact parent lineage;
+  constant-answer + shuffled-passage controls must fail. Requires owner notification before the
+  expensive CPU run. Do NOT re-run the 14 failed avenues or tune the closed lookahead line.
+Deliberately NOT done: no deletion of temp/project scratch (mostly other project's sythion-*
+data and 4.7GB of checkpoint/evidence output/); AGENTS.md requires preserving evidence and
+reversible changes. If literal disk cleanup is wanted, that needs an explicit owner decision.
+
 ## 8. Next concrete steps (priority order)
 
 1. DONE: transfer verdict recorded (negative); novel-token gap explored to a

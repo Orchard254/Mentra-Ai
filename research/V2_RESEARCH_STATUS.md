@@ -5,14 +5,14 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
 ## Accepted student (active lineage, protected)
-- Lesson `V2/comprehension/uncertainty-repair`, weights `98cec6c31fe8…` (RESTORED after category-relation rollback 2026-11-23).
+- Lesson `V2/comprehension/category-relation`, weights `5093732c0d07…` (PROMOTED 2026-11-24, parent `98cec6c3…`).
 - Authoritative record: `output/academy/ledger` (verified SHA at last check).
 - Consolidated evidence: [`V2_LEARNING_REPORT.md`](V2_LEARNING_REPORT.md) and [`CATEGORY_RELATION_RESULT.md`](CATEGORY_RELATION_RESULT.md).
 
 ## Active and completed research lines
 | Line | Record | Verdict |
 |---|---|---|
-| Category relations and relational reasoning | [`CATEGORY_V2_RESULT.md`](CATEGORY_V2_RESULT.md), [`RELATION_LEARNING_RESEARCH_SYNTHESIS.md`](RELATION_LEARNING_RESEARCH_SYNTHESIS.md) | CLOSED (1/3 seeds pass). V2 redesign (balanced minimal pairs + hard negatives + cover-balanced templates + frozen exam) FIXED the target: held-template 0.975–0.994, sealed no-recall 0.9917. But abstention retention regressed on 2 seeds (0.925/0.942 vs parent 0.975) → no promotion per fixed rule. Ledger stays `98cec6c3…`. Two-hop still weak (rejection-heavy). |
+| Category relations and relational reasoning | [`CATEGORY_V3_RESULT.md`](CATEGORY_V3_RESULT.md), [`ABSTAIN_RESTORE_PLAN.md`](ABSTAIN_RESTORE_PLAN.md) | **PROMOTED (3/3 seeds).** Restoring abstain rehearsal 600→3000 rows fixed the v2 regression while keeping the gain: sealed 0.9958, held-template 0.9437–0.9625, abstain 0.975–1.000, all retention 1.000. New accepted student `5093732c…`, parent `98cec6c3…`. Two-hop chaining still weak (rejection-heavy) — compositional goal unmet. |
 | Two-hop pilot failure diagnosis | [`TWO_HOP_PILOT_DIAGNOSIS.md`](TWO_HOP_PILOT_DIAGNOSIS.md) | Root cause = missing "is a" relation (first hop). The category-relation lesson meant to fix it was NOT robust (0/3 seeds pass), so the gap remains open. |
 | Novel-token emission generalization (14 avenues) | [`FINAL_SYNTHESIS.md`](FINAL_SYNTHESIS.md) | Unmet; measured output-vocabulary boundary. Owner chose Option A (scope refinement). |
 | Output-vocabulary boundary / capability map | [`VOCAB_GENERALIZATION_MAP.md`](VOCAB_GENERALIZATION_MAP.md) | Closed-set generalization works; novel-answer emission scores 0.00. |

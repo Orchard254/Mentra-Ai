@@ -5,20 +5,20 @@ gathers checkpoint digests, data provenance, new-skill performance, prior-skill 
 honest cost/limit notation in one artifact. Source of truth for acceptance is
 `output/academy/ledger`; this report cites it and does not replace it.
 
-## Student identity (verified from ledger, 2026-11-23)
+## Student identity (verified from ledger, 2026-11-24)
 | Field | Value |
 |---|---|
-| Lesson ID | `V2/comprehension/uncertainty-repair` (RESTORED — see note) |
-| Neural weights SHA-256 | `98cec6c31fe89d9c102e4cbf1cb6326282e751e524c0d107355dc3ab4f8f9ff5` |
-| Checkpoint file | `output/uncertainty-guided/step-00003500.pt` |
-| Checkpoint file SHA-256 | `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0` (verified match) |
-| Parent checkpoint SHA-256 | `ed7a8b4762fd08266064ab1ff0b3785f8da53d0756a8d3e0511be0072f5e674d` (the `508a4420…` abstention lesson) |
+| Lesson ID | `V2/comprehension/category-relation` |
+| Neural weights SHA-256 | `5093732c0d0783260f3385c3cd0cd43bce25626c3fa1a40c785b418705cab72e` |
+| Checkpoint file | `output/category-relation-v3/seed-16180/step-00002800.pt` |
+| Checkpoint file SHA-256 | `6777c94f3dd503f26a0368b432a857c9179385bd79bc6075b5bb7a6133567d82` (verified match) |
+| Parent checkpoint SHA-256 | `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0` (the `98cec6c3…` uncertainty-repair lesson) |
 
-**Note (2026-11-23):** a `V2/comprehension/category-relation` child (`256c1a51…`) was promoted,
-but a pre-registered 3-seed confirmation showed 0 of 3 seeds pass the plan's exact gates, so the
-ledger was rolled back to the canonical parent above. See `CATEGORY_SEED_CONFIRMATION_RESULT.md`
-and `CATEGORY_RELATION_GOVERNANCE.md`. The experiment's findings are preserved as research, not
-accepted weights.
+**Note (2026-11-24):** an earlier category-relation child (`256c1a51…`) was promoted prematurely
+and rolled back after a 3-seed confirmation failed (`CATEGORY_SEED_CONFIRMATION_RESULT.md`). A
+redesigned lesson (balanced minimal pairs + hard negatives + restored abstention rehearsal) then
+passed all gates on 3/3 seeds and is the current accepted student (`CATEGORY_V3_RESULT.md`).
+Both the failed and successful attempts are preserved as research.
 | Status / scope | `accepted_development`; development continuation only — not V1/F2/K0 or sentence mastery |
 | Review caliber | owner-authorized self-review, **not** independent confirmation |
 | Acceptance policy | max loss increase 0.4; min new improvement 0.0 |
@@ -27,7 +27,7 @@ accepted weights.
 1. Two-fact verification (`c9d34705…`) — 95% exam / 97.5% fresh seed.
 2. Familiar-word abstention (`508a4420…`) — 99.2% / 97.5%; the originally failing input abstains.
 3. Retention repair / uncertainty-guided selection (`98cec6c3…`) — patient 0→100%, two-fact 76→100%, retention −0.049. Lesson content chosen by the student's own errors (`UNCERTAINTY_LOOP_EVIDENCE.md`).
-4. Category relations & relational reasoning — REJECTED for promotion. Seed 31415 measured sealed nonce 95.73% but failed the plan's per-class recall (no 0.9273) and held-template (0.8734) gates; two confirmation seeds (27182/16180) also failed. 0 of 3 seeds pass; ledger rolled back to `98cec6c3…`. Findings preserved as research only (`CATEGORY_SEED_CONFIRMATION_RESULT.md`).
+4. Category relations & relational reasoning (`5093732c…`, PROMOTED 2026-11-24) — sealed nonce 99.58% with per-class recall ≥0.983; held-out template 94.4–96.3%; abstention 0.975–1.000; all prior skills 1.000; letter delta +0.186. Passed 3/3 seeds. Two-hop chaining still weak (rejection-heavy). See `CATEGORY_V3_RESULT.md`.
 
 ## New-skill performance — sealed unseen exams (from ledger)
 Most exam families scored **1.000** with termination **1.000**: G1 sentence, G2 paragraph,

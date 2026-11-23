@@ -355,7 +355,9 @@ def main() -> None:
         r["id"] = r["id"].replace("nc-train-", "ncr-train-")
     abst_items = []
     arng = random.Random(args.seed + 11)
-    while len(abst_items) < 300:
+    # Restore the accepted lesson's abstention volume (3000 rows, 1:1 contrast). v2 used 600,
+    # which was ~5.4% of the pool and caused systematic over-answering on unanswerable items.
+    while len(abst_items) < 1500:
         a, b, z = arng.sample(SR_NOUNS, 3)
         abst_items.append((a, b, z, 0, 0))
     abst_train = rg.abstain_contrast_rows(abst_items, "train", "cat_uac")

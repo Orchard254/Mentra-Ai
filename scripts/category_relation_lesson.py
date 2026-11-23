@@ -257,6 +257,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=31415)
     ap.add_argument("--no-ledger", action="store_true")
     ap.add_argument("--smoke", action="store_true", help="Quick smoke test with 100 steps")
+    ap.add_argument("--parent-checkpoint", default=None,
+                    help="Explicit parent .pt for seed-robustness reruns; must match the canonically "
+                         "accepted parent weights. With --no-ledger this never touches the ledger.")
     args = ap.parse_args()
 
     steps = 100 if args.smoke else args.steps
@@ -264,6 +267,20 @@ def main() -> None:
     out.mkdir(parents=True, exist_ok=True)
 
     parent = accepted(LEDGER)
+    if args.parent_checkpoint:
+        # Seed-robustness reruns must continue from the SAME original parent, not from a
+        # previously promoted child. Build a parent record from the explicit checkpoint.
+        from mentra.artifacts.checkpoints import file_sha256
+        ep = Path(args.parent_checkpoint)
+        est = load(ep)
+        parent = {**parent,
+                  "checkpoint": str(ep.resolve()),
+                  "checkpoint_sha256": file_sha256(ep),
+                  "weights_sha256": est["weights_sha256"],
+                  "lesson_id": est["lesson_id"]}
+        if est["weights_sha256"] != "98cec6c31fe89d9c102e4cbf1cb6326282e751e524c0d107355dc3ab4f8f9ff5":
+            raise SystemExit("explicit parent is not the canonical 98cec6c3… parent")
+        print(f"EXPLICIT PARENT (rerun): {parent['lesson_id']} | {parent['weights_sha256'][:16]}")
     pstate = load(Path(parent["checkpoint"]))
     print(f"Parent checkpoint: {parent['checkpoint']}")
     print(f"Parent lesson: {parent['lesson_id']} | weights SHA: {parent['weights_sha256'][:16]}")

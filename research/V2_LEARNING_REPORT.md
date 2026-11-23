@@ -8,11 +8,17 @@ honest cost/limit notation in one artifact. Source of truth for acceptance is
 ## Student identity (verified from ledger, 2026-11-23)
 | Field | Value |
 |---|---|
-| Lesson ID | `V2/comprehension/category-relation` |
-| Neural weights SHA-256 | `256c1a510112b36d9ab7b47fda7e6ebdaf0da30058f12452c7ca265d57497eb0` (corrected — earlier typo fixed) |
-| Checkpoint file | `output/category-relation/seed-31415/step-00002800.pt` |
-| Checkpoint file SHA-256 | `b72fa9a7cf21ebd9f1a6234feddd0624e90cb143b2c394f40a5d489c6853598f` (verified match) |
-| Parent checkpoint SHA-256 | `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0` (the `98cec6c3…` uncertainty repair lesson) |
+| Lesson ID | `V2/comprehension/uncertainty-repair` (RESTORED — see note) |
+| Neural weights SHA-256 | `98cec6c31fe89d9c102e4cbf1cb6326282e751e524c0d107355dc3ab4f8f9ff5` |
+| Checkpoint file | `output/uncertainty-guided/step-00003500.pt` |
+| Checkpoint file SHA-256 | `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0` (verified match) |
+| Parent checkpoint SHA-256 | `ed7a8b4762fd08266064ab1ff0b3785f8da53d0756a8d3e0511be0072f5e674d` (the `508a4420…` abstention lesson) |
+
+**Note (2026-11-23):** a `V2/comprehension/category-relation` child (`256c1a51…`) was promoted,
+but a pre-registered 3-seed confirmation showed 0 of 3 seeds pass the plan's exact gates, so the
+ledger was rolled back to the canonical parent above. See `CATEGORY_SEED_CONFIRMATION_RESULT.md`
+and `CATEGORY_RELATION_GOVERNANCE.md`. The experiment's findings are preserved as research, not
+accepted weights.
 | Status / scope | `accepted_development`; development continuation only — not V1/F2/K0 or sentence mastery |
 | Review caliber | owner-authorized self-review, **not** independent confirmation |
 | Acceptance policy | max loss increase 0.4; min new improvement 0.0 |
@@ -21,7 +27,7 @@ honest cost/limit notation in one artifact. Source of truth for acceptance is
 1. Two-fact verification (`c9d34705…`) — 95% exam / 97.5% fresh seed.
 2. Familiar-word abstention (`508a4420…`) — 99.2% / 97.5%; the originally failing input abstains.
 3. Retention repair / uncertainty-guided selection (`98cec6c3…`) — patient 0→100%, two-fact 76→100%, retention −0.049. Lesson content chosen by the student's own errors (`UNCERTAINTY_LOOP_EVIDENCE.md`).
-4. Category relations & relational reasoning (`256c1a51…`) — sealed nonce category exam 95.73%, held templates 87.34%, zero-shot two-hop chaining transfer 63.21% (up from 0.0189 baseline); 100% retention on roles (agent/patient), two-fact verification, and facts; 95.8% abstention; letter loss delta +0.0074 (`CATEGORY_RELATION_RESULT.md`).
+4. Category relations & relational reasoning — REJECTED for promotion. Seed 31415 measured sealed nonce 95.73% but failed the plan's per-class recall (no 0.9273) and held-template (0.8734) gates; two confirmation seeds (27182/16180) also failed. 0 of 3 seeds pass; ledger rolled back to `98cec6c3…`. Findings preserved as research only (`CATEGORY_SEED_CONFIRMATION_RESULT.md`).
 
 ## New-skill performance — sealed unseen exams (from ledger)
 Most exam families scored **1.000** with termination **1.000**: G1 sentence, G2 paragraph,

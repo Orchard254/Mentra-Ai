@@ -5,15 +5,15 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
 ## Accepted student (active lineage, protected)
-- Lesson `V2/comprehension/category-relation`, weights `256c1a510112…`.
+- Lesson `V2/comprehension/uncertainty-repair`, weights `98cec6c31fe8…` (RESTORED after category-relation rollback 2026-11-23).
 - Authoritative record: `output/academy/ledger` (verified SHA at last check).
 - Consolidated evidence: [`V2_LEARNING_REPORT.md`](V2_LEARNING_REPORT.md) and [`CATEGORY_RELATION_RESULT.md`](CATEGORY_RELATION_RESULT.md).
 
 ## Active and completed research lines
 | Line | Record | Verdict |
 |---|---|---|
-| Category relations and relational reasoning | [`CATEGORY_RELATION_RESULT.md`](CATEGORY_RELATION_RESULT.md), governance [`CATEGORY_RELATION_GOVERNANCE.md`](CATEGORY_RELATION_GOVERNANCE.md) | Numbers independently reproduced: sealed nonce 95.73%, held templates 87.34%, two-hop 63.21% (rejection-heavy — yes-recall 0.277, only +0.076 over constant-no), retention intact. PROMOTED to ledger, but 3 plan gates unmet (held-template ≥0.90, per-class ≥0.95, ≥2-of-3 seeds) — owner decision pending. |
-| Two-hop pilot failure diagnosis | [`TWO_HOP_PILOT_DIAGNOSIS.md`](TWO_HOP_PILOT_DIAGNOSIS.md) | Identified prerequisite relation gap as root cause; resolved by the category relation lesson. |
+| Category relations and relational reasoning | [`CATEGORY_SEED_CONFIRMATION_RESULT.md`](CATEGORY_SEED_CONFIRMATION_RESULT.md), [`CATEGORY_RELATION_GOVERNANCE.md`](CATEGORY_RELATION_GOVERNANCE.md) | REJECTED/ROLLED BACK. Sealed nonce 95.73% on seed 31415 but plan's per-class + held-template gates failed; two confirmation seeds failed too (0 of 3 pass). Two-hop 63.21% is rejection-heavy (yes-recall 0.277, +0.076 over constant-no). Ledger restored to `98cec6c3…`; checkpoints kept as research only. |
+| Two-hop pilot failure diagnosis | [`TWO_HOP_PILOT_DIAGNOSIS.md`](TWO_HOP_PILOT_DIAGNOSIS.md) | Root cause = missing "is a" relation (first hop). The category-relation lesson meant to fix it was NOT robust (0/3 seeds pass), so the gap remains open. |
 | Novel-token emission generalization (14 avenues) | [`FINAL_SYNTHESIS.md`](FINAL_SYNTHESIS.md) | Unmet; measured output-vocabulary boundary. Owner chose Option A (scope refinement). |
 | Output-vocabulary boundary / capability map | [`VOCAB_GENERALIZATION_MAP.md`](VOCAB_GENERALIZATION_MAP.md) | Closed-set generalization works; novel-answer emission scores 0.00. |
 | Data-flow / fault localization | [`DATA_FLOW_TRACE.md`](DATA_FLOW_TRACE.md) | Failure localized to tied-head argmax at final position. |

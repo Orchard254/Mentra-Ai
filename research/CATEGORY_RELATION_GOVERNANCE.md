@@ -29,12 +29,11 @@ that needs an owner decision.
   `98cec6c3…`; retention numbers (letter loss delta +0.0074) are as reported.
 - The category-membership skill on held-out nonce words (0.9573) is a genuine measured gain.
 
-## State and decision needed
-Ledger currently accepts `256c1a510112…`. Git: docs/scripts/result are uncommitted; `output/`
-(incl. ledger) is git-ignored. Options for the owner:
-- (a) keep `256c1a51…` as provisionally accepted and run the missing 2 seeds + re-check gates;
-- (b) roll the ledger back to `98cec6c3…` pending a clean re-run against the plan's exact gates;
-- (c) keep it and amend the plan's gate values going forward (requires explicit approval — gates
-  must not be silently widened).
-
-No rollback, no re-run, no gate change made here. Accepted lineage evidence preserved.
+## RESOLVED (2026-11-23): 0 of 3 seeds pass → ledger rolled back
+Owner delegated the decision ("your call"). Chosen path = complete the pre-registered ≥2-of-3
+seed test (`CATEGORY_SEED_CONFIRMATION_PLAN.md`). Result (`CATEGORY_SEED_CONFIRMATION_RESULT.md`):
+all three seeds FAIL the plan's exact gates → fixed decision rule triggered → ledger `accepted.json`
+restored atomically to the canonical parent `98cec6c3…` (`decision-08459177…`), verified via
+`accepted()`. Category-relation checkpoints preserved as research evidence, not accepted weights.
+No gate widened, no negative erased. Accepted student is `V2/comprehension/uncertainty-repair`
+(`98cec6c3…`) again. The §1 discrepancies above remain as the historical record of what occurred.

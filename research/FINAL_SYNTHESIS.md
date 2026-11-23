@@ -42,13 +42,14 @@ final position, where a frequent merged token wins the dot product (`narwhal→n
 The lookahead line is now CLOSED: at 5000 steps seed 999 λ0.3 even collapsed to 0.322. More
 steps/λ tuning is post-hoc and is not being pursued.
 
-## A genuine research finding that survives
-The owner's layerwise persistence hypothesis was CONFIRMED with a valid, shuffle-controlled,
-held-word probe (LOOKAHEAD_FOLLOWUP_PLAN.md Part 1): the baseline's multi-byte plan decays
-across layers (L1 0.256 → final 0.168), while aux supervision makes it persist to 1.000.
-So "information exists but is diluted/lost across layers, then mis-selected at the head" is a
-measured mechanism — even though the current objective is too weak to turn it into a passing
-capability. This is a foundation for a future, different mechanism, not a claim of success.
+## A bounded observation (NOT a confirmed mechanism)
+A shuffle-controlled, held-word layerwise probe (LOOKAHEAD_FOLLOWUP_PLAN.md Part 1) measured a
+modest baseline decline (L1 0.256 → final 0.168). The earlier "persistence confirmed" reading
+was RETRACTED on review: the aux0.3 probe's 1.000 is expected because the aux loss trains that
+very readout, and the probe is a synthetic letter-classification proxy. Nothing links it to
+greedy emission. This is retained as a bounded observation only — not evidence of a mechanism,
+not a capability gain, and not a basis for the Option A decision (which rests on the direct
+emission measurements above).
 
 ## The genuine options (a decision, not a silent pivot)
 **Option A — honest scope refinement (no new lineage).** Treat the demonstrated closed-set

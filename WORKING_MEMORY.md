@@ -627,6 +627,19 @@ consider readout/copy mechanism change (authorized).
 - **Full suite: 319 passed** after all edits. Git pushed through `6fdeea9b`;
   pending commit of this turn's results (novel-token outcomes, handoff, script).
 
+## 8y. REVIEW CORRECTIONS (2026-11-23) — persistence retracted, plan amended
+Independent review applied (research/REVIEW_CORRECTIONS_2026_11_23.md):
+1. "Persistence CONFIRMED" RETRACTED: aux0.3 probe 1.000 = trained readout, not independent
+   evidence; only modest baseline decline 0.256->0.168 on synthetic proxy survives; no link to
+   emission. Corrected in LOOKAHEAD_FOLLOWUP_PLAN / FINAL_SYNTHESIS / V2_RESEARCH_STATUS.
+2. Copy-curriculum question ANSWERED: NO pure random-token prompt-copy curriculum was ever run.
+   Byte tests = generative emission (not copy); pointer decode = inference-time 0/120. Recorded as
+   untested open gap in MULTIFACT_VERIFICATION_PLAN. Option A not reversed.
+3. MULTIFACT_VERIFICATION_PLAN AMENDED before any run: two-hop nonce chaining exam (separate),
+   balanced 50/50 + yes/no recall, >=2 held-out forms/purposes, 3 seeds with >=2-of-3 gate,
+   K0-K2 and G1-G4 accuracy on each child. First smoke test used superseded lookup-only design;
+   revised smoke test required before notification. Accepted 98cec6c3 protected, no CPU run yet.
+
 ## 8x. CLEAR-SPACE WRAP-UP (2026-11-23) — closed lines finalized, next lesson lined up
 Owner: "clear space for the next lessons and experiments". Actions (no evidence deleted, no CPU
 spent, accepted 98cec6c3 protected):

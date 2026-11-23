@@ -36,10 +36,10 @@ Fixes the retracted probe (which was scored on TRAIN words, no shuffle control, 
 Read-only scratch; repo/checkpoint/ledger/src untouched. Accepted student 98cec6c3 protected.
 Gates fixed before runs. Negatives preserved.
 
-## Part 1 RESULT (valid probe, 2026-11-22): persistence hypothesis CONFIRMED
+## Part 1 RESULT (valid probe, 2026-11-22): bounded measurement, NOT a mechanism proof
 layerwise_valid.py: FIT=TRAIN(2000 words), TEST=HELD(500 words, disjoint from greedy-eval
 slice). 26-class letter probe, ridge, shuffle control 16 seeds. Chance 1/26=0.0385;
-shuffle ~0.037-0.066 everywhere (control passes; real ≫ shuffle at every layer).
+shuffle ~0.037-0.066 everywhere (control passes).
 | Layer | baseline held | aux0.3 held |
 |---|---:|---:|
 | L0 | 0.250 | 0.288 |
@@ -47,11 +47,19 @@ shuffle ~0.037-0.066 everywhere (control passes; real ≫ shuffle at every layer
 | L2 | 0.260 | 0.728 |
 | L3 | 0.216 | 1.000 |
 | final | 0.168 | 1.000 |
-Baseline DECAYS (0.256→0.168) — plan diluted/distorted across layers, exactly the owner's
-hypothesis (residual path preserves a route but not accessibility). Aux0.3 makes it persist
-and strengthen to 1.000. This is a VALID, shuffle-controlled, held-word confirmation — unlike
-the earlier retracted probe. It establishes the mechanism but NOT a capability gain (scratch,
-and the multi-seed robustness of greedy accuracy still failed the 0.85 bar).
+
+**REVIEW CORRECTION (2026-11-23):** the earlier "persistence hypothesis CONFIRMED" reading
+was over-stated and is retracted. Two reasons:
+1. The aux0.3 probe reading 1.000 is EXPECTED — the aux loss directly trains that readout
+   (predict answer offset +2 from the hidden state). It is not independent evidence that the
+   auxiliary objective improves general information survival; it partly measures the trained
+   probe itself.
+2. The only claim that survives without that confound is the modest BASELINE decline across
+   layers (L1 0.256 → final 0.168) on this synthetic probe. That is a small effect on a
+   letter-classification proxy, not a demonstrated cause of emission failure.
+Nothing in this probe links layerwise persistence to better greedy emission. NO capability or
+mechanism claim is made from it. It is retained only as a bounded observation, superseding the
+earlier retracted (TRAIN-word, no-shuffle) probe. The lookahead line remains CLOSED by Part 2.
 
 ## Part 2 FINAL RESULT (all 9 configs, 3000 steps, 500-word held): bar FAILS, but robust directional effect
 | seed | baseline | λ=0.3 | λ=0.5 |

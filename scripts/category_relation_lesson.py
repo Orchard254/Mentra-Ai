@@ -49,9 +49,17 @@ OUT_BASE = Path("output/category-relation")
 CONSENT = "Owner-authorized original deterministic exercises 2026-11-23."
 
 CATEGORIES = [
-    "mammal", "bird", "fish", "reptile", "insect",
+    "mammal", "bird", "fish", "reptile", "insect", "amphibian",
     "tree", "flower", "fruit", "tool", "garment",
 ]
+
+# Super-families enable SAME-family hard negatives (co-hyponyms), not arbitrary wrong categories.
+SUPERFAMILY = {
+    "mammal": "animal", "bird": "animal", "fish": "animal", "reptile": "animal",
+    "insect": "animal", "amphibian": "animal",
+    "tree": "plant", "flower": "plant", "fruit": "plant",
+    "tool": "artifact", "garment": "artifact",
+}
 
 PARENTS = [
     "cow", "dog", "cat", "hen", "duck",
@@ -79,11 +87,20 @@ SEALED_NONCE = [
     "pork", "quil", "rost", "skep", "tram", "vilt", "wern", "yolt", "zark", "glup",
 ]
 
+PARENT_FAMILY = {p: SUPERFAMILY[c] for p, c in PARENT_CATEGORY_MAP.items()}
+
+# 6 trained phrasings, used equally (cover-balanced) to avoid the skewed-frequency failure.
 TRAIN_FORMS = [
     ("{s} is a {c}.", "Is {s} a {c}?"),
     ("{s} is a young {p}.", "Is {s} a young {p}?"),
     ("{s} belongs to the {c} group.", "Does {s} belong to the {c} group?"),
+    ("{s} is one of the {c}.", "Is {s} one of the {c}?"),
+    ("{s} is a member of the {c} group.", "Does {s} belong to the {c} group?"),
+    ("{s} is an example of a {c}.", "Is {s} an example of a {c}?"),
 ]
+
+# Fixed exam seed: ALL training seeds are scored on the SAME exam (no per-seed regeneration).
+EXAM_SEED = 99001
 
 HELD_OUT_FORMS = [
     ("{s} is classified as a {c}.", "Is {s} classified as a {c}?"),
@@ -109,32 +126,39 @@ def build_category_rows(
     seed: int,
     count: int,
 ) -> list[dict]:
+    """Guaranteed minimal pairs: identical passage, question differs only in the queried
+    attribute (c1 -> yes, same-family hard-negative c2 -> no). This breaks the lexical-slot
+    shortcut that failed under unseen phrasing. Forms are used round-robin (cover-balanced).
+    """
     rng = random.Random(seed)
     rows = []
     seen = set()
-    for i in range(count):
-        ent = rng.choice(entities)
-        f_idx = rng.randrange(len(forms))
-        stmt_t, q_t = forms[f_idx]
+    # Enumerate UNIQUE anchors (entity, form, c1). Each anchor yields exactly one balanced
+    # minimal pair (yes on c1, no on a same-family c2). Random draws + dedup underproduced yes
+    # rows (36.8% yes in pre-flight); enumeration guarantees exact 50/50 and no dedup loss.
+    anchors = []
+    for fi, (stmt_t, q_t) in enumerate(forms):
         is_young = "{p}" in stmt_t
         pool = PARENTS if is_young else CATEGORIES
-
-        c1, c2 = rng.sample(pool, 2)
-        ans = "yes" if rng.random() < 0.5 else "no"
-        q_target = c1 if ans == "yes" else c2
-
-        kwargs = {"s": ent, "p": c1} if is_young else {"s": ent, "c": c1}
-        stmt = stmt_t.format(**kwargs)
-
-        q_kwargs = {"s": ent, "p": q_target} if is_young else {"s": ent, "c": q_target}
-        q = q_t.format(**q_kwargs)
-
-        text = f"{stmt} {q}\n{ans}."
-        if text in seen:
-            continue
-        seen.add(text)
-        ident = f"cr-{split}-{len(rows):06d}"
-        rows.append(make_doc(ident, text, split, f"category:{split}:v1"))
+        fam_of = PARENT_FAMILY if is_young else SUPERFAMILY
+        for ent in entities:
+            for c1 in pool:
+                anchors.append((ent, fi, c1, is_young, fam_of, pool))
+    rng.shuffle(anchors)                              # cover-balanced across forms/entities
+    for ent, fi, c1, is_young, fam_of, pool in anchors[:count]:
+        stmt_t, q_t = forms[fi]
+        stmt_kwargs = {"s": ent, "p": c1} if is_young else {"s": ent, "c": c1}
+        stmt = stmt_t.format(**stmt_kwargs)
+        same_family = [x for x in pool if x != c1 and fam_of[x] == fam_of[c1]]
+        c2 = rng.choice(same_family) if same_family else rng.choice([x for x in pool if x != c1])
+        for ans, qattr in (("yes", c1), ("no", c2)):
+            q_kwargs = {"s": ent, "p": qattr} if is_young else {"s": ent, "c": qattr}
+            text = f"{stmt} {q_t.format(**q_kwargs)}\n{ans}."
+            if text in seen:
+                continue
+            seen.add(text)
+            ident = f"cr-{split}-{len(rows):06d}"
+            rows.append(make_doc(ident, text, split, f"category:{split}:v1"))
     return rows
 
 
@@ -260,10 +284,13 @@ def main() -> None:
     ap.add_argument("--parent-checkpoint", default=None,
                     help="Explicit parent .pt for seed-robustness reruns; must match the canonically "
                          "accepted parent weights. With --no-ledger this never touches the ledger.")
+    ap.add_argument("--out-base", default=str(OUT_BASE),
+                    help="Output root; v2 rebuilds use a fresh dir so v1 evidence is preserved.")
     args = ap.parse_args()
 
+    out_base = Path(args.out_base)
     steps = 100 if args.smoke else args.steps
-    out = OUT_BASE / f"seed-{args.seed}" if not args.smoke else OUT_BASE / "smoke"
+    out = out_base / f"seed-{args.seed}" if not args.smoke else out_base / "smoke"
     out.mkdir(parents=True, exist_ok=True)
 
     parent = accepted(LEDGER)
@@ -287,12 +314,14 @@ def main() -> None:
 
     rng = random.Random(args.seed)
 
-    # 1. Category relation training rows
-    train_cat_rows = build_category_rows(TRAIN_NONCE, TRAIN_FORMS, "train", args.seed, count=800)
-    dev_cat_rows = build_category_rows(DEV_NONCE, TRAIN_FORMS, "development", args.seed + 1, count=100)
-    sealed_cat_rows = build_category_rows(SEALED_NONCE, TRAIN_FORMS, "sealed", args.seed + 2, count=120)
-    held_template_rows = build_category_rows(SEALED_NONCE, HELD_OUT_FORMS, "held_tpl", args.seed + 3, count=80)
-    twohop_exam_rows = build_twohop_rows(SEALED_NONCE, "sealed_twohop", args.seed + 4, count=120)
+    # 1. Category relation training rows. count is now PAIRS (each emits yes+no), so 4000 pairs
+    # = ~8000 rows, matching the scale of accepted paired lessons. Exams use a FIXED seed so all
+    # training seeds are scored on identical items (no per-seed exam regeneration).
+    train_cat_rows = build_category_rows(TRAIN_NONCE, TRAIN_FORMS, "train", args.seed, count=4000)
+    dev_cat_rows = build_category_rows(DEV_NONCE, TRAIN_FORMS, "development", EXAM_SEED, count=100)
+    sealed_cat_rows = build_category_rows(SEALED_NONCE, TRAIN_FORMS, "sealed", EXAM_SEED, count=120)
+    held_template_rows = build_category_rows(SEALED_NONCE, HELD_OUT_FORMS, "held_tpl", EXAM_SEED, count=80)
+    twohop_exam_rows = build_twohop_rows(SEALED_NONCE, "sealed_twohop", EXAM_SEED, count=120)
 
     # 2. Rehearsal generation (matching the accepted student's full capability battery)
     vocab = sorted({w for ws in THEMES.values() for w in ws})
@@ -454,10 +483,14 @@ def main() -> None:
     loss_delta = round(child_loss - parent_loss, 4)
     print(f"Letter Retention: parent_loss={parent_loss:.4f}, child_loss={child_loss:.4f}, delta={loss_delta:+.4f} (limit <= +0.40)")
 
+    # Fixed gates from CATEGORY_RELATION_V2_PLAN.md — NOT the weaker 0.90-recall version.
     passed_category = (
-        res_sealed_cat["exact_accuracy"] >= args.threshold
-        and res_sealed_cat["yes_recall"] >= 0.90
-        and res_sealed_cat["no_recall"] >= 0.90
+        res_sealed_cat["exact_accuracy"] >= 0.95
+        and res_sealed_cat["yes_recall"] >= 0.95
+        and res_sealed_cat["no_recall"] >= 0.95
+        and res_held_tpl["exact_accuracy"] >= 0.90
+        and res_sealed_cat["termination_rate"] >= 1.0
+        and res_held_tpl["termination_rate"] >= 1.0
     )
     passed_retention = (
         res_agent["exact_accuracy"] >= 0.95

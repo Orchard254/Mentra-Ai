@@ -627,6 +627,18 @@ consider readout/copy mechanism change (authorized).
 - **Full suite: 319 passed** after all edits. Git pushed through `6fdeea9b`;
   pending commit of this turn's results (novel-token outcomes, handoff, script).
 
+## 8z. SCRATCH COPY-MECHANISM TEST FINAL (2026-11-23) — FAIL, Option A boundary strengthened
+Pre-registered COPY_SCRATCH_PLAN.md. First run INVALIDATED (target-shift harness bug; see
+COPY_SCRATCH_HARNESS_NOTE.md). Corrected run: held exact 0.000 / teacher-forced 0.000 on all 3
+seeds; generations are training-pool IDs. Decisive control (copy_diag.py): SEEN copy learns
+(0.433@1000 → 0.533@2000, loss 8.34→2.56) — harness valid, failure is real, not a bug. Held tokens
+never valid output targets → head never assigns them probability → can't win argmax. FIXED BAR
+FAIL: no new lineage, Option B not authorized, accepted 98cec6c3 untouched. Strengthens Option A:
+even isolated pure copy can't emit unseen token IDs; mechanism = tied-head output addressing.
+Caveat: SEEN copy still climbing; doesn't change held (never-target rows can't become emittable).
+Does not implement/refute Option B pointer readout (bypasses tied head); that stays an owner cost
+decision, not started. See COPY_SCRATCH_RESULT.md. Git 1867158c.
+
 ## 8y. REVIEW CORRECTIONS (2026-11-23) — persistence retracted, plan amended
 Independent review applied (research/REVIEW_CORRECTIONS_2026_11_23.md):
 1. "Persistence CONFIRMED" RETRACTED: aux0.3 probe 1.000 = trained readout, not independent

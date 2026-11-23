@@ -18,6 +18,7 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 | Copy/pointer, head-untying, tokenizer, scaling, decoding, scheduling, error-drill negatives | [`role-probe/EMISSION_CEILING.md`](role-probe/EMISSION_CEILING.md), [`CAPACITY_TEST_RESULT.md`](CAPACITY_TEST_RESULT.md) | All rejected with numbers. |
 | Lookahead auxiliary objective (3 budgets × 3 seeds × 2 λ) | [`LOOKAHEAD_FOLLOWUP_PLAN.md`](LOOKAHEAD_FOLLOWUP_PLAN.md), [`LOOKAHEAD_RESULT.md`](LOOKAHEAD_RESULT.md) | CLOSED: robust directional effect but never cleared the fixed 0.85 bar; no in-lineage run. |
 | Layerwise persistence probe | [`LOOKAHEAD_FOLLOWUP_PLAN.md`](LOOKAHEAD_FOLLOWUP_PLAN.md) Part 1 | Bounded observation only: modest baseline decline (L1 0.256→final 0.168) on a synthetic probe. "Confirmed mechanism" claim RETRACTED — aux0.3's 1.000 is the trained readout, and nothing links it to emission. |
+| Scratch copy-mechanism test | [`COPY_SCRATCH_RESULT.md`](COPY_SCRATCH_RESULT.md), plan [`COPY_SCRATCH_PLAN.md`](COPY_SCRATCH_PLAN.md) | FAIL at pre-registered bar (0.000 held exact/tf on all 3 seeds). Harness validated: seen copy learns (0.53), so failure is real. Tied head cannot emit never-trained token IDs even from prompt. Strengthens Option A boundary. No new lineage. |
 | Coordination discriminator | [`COORDINATION_DISCRIMINATOR.md`](COORDINATION_DISCRIMINATOR.md) | Supports interpretation; preserved with original scope. |
 
 ## Review corrections (2026-11-23)

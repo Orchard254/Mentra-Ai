@@ -35,7 +35,7 @@ Accepted student verified intact (SHA ok). **Evidence and hypotheses kept separa
 - novel relation `"X is a Y"` (one hop) → **0.00**
 - novel relation `"X is a young Y"` (one hop) → **0.00**
 
-The copula/category relation and `"young"` template are absent from the accepted student's TRAINING data (its fact lessons use `context_facts` "X is used for P"; category forms appear only in a different, archived lineage). The student never learned this relation, so it cannot bind even one such fact, let alone chain two. Chaining was never reached.
+The copula/category relation and `"young"` template are absent from the accepted student's TRAINING data (its fact lessons use `context_facts` "X is used for P"). A verbatim `"is a"` template exists in current-tree scripts `sanitize_kicd.py:72` / `kicd_lineage.py:97` ("In this lesson, {w} is a {c}. Name the group for {w}."), but these are sanitization/KICD-lineage artifacts, not part of the V2 student's training or evaluation. CORRECTION (2026-11-23): an earlier draft said category forms appear "only in a different, archived lineage" — that was UNVERIFIED. Read-only archive search (commit `606169f…`, all 408 blobs) found NO category/hypernym/"is a" experiment in the archive; the template is current-tree only. The student never learned this relation, so it cannot bind even one such fact, let alone chain two. Chaining was never reached.
 
 ## 4. Distinguishing failure types
 

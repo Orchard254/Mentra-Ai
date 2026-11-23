@@ -21,10 +21,19 @@ terminated) rather than `yes`/`no`. This is abstention on a never-taught skill, 
 artifact — the harness scores real native output. It confirms the two-hop exam is a genuine
 learning test (large headroom to the 0.95 gate). The two lookup exams are below 0.95 too.
 
-## Note on the earlier smoke test
+## Note on the earlier smoke test (finished; reconciled)
 A first, cheap training smoke (lookup-only design, 400 steps, temp out, no ledger) was started
-before the review and is superseded by this amended plan. It is not used as evidence for the
-amended lesson. No result from it will be promoted.
+before the review and is superseded. It reported baseline 3-fact lookup exact = **1.0** (60/60)
+— i.e. the accepted student already masters the lookup form before any training. This reconciles
+with the revised smoke's 0.755/0.82 (200-item, different seed): both show the 3-fact lookup exam
+has little or no learning headroom for this student. That is exactly the reviewer's critique —
+lookup is not the learning test. The genuine headroom is the two-hop chaining exam (baseline
+0.085). No result from the superseded smoke is used as evidence or promoted.
+
+## Implication for the plan
+The two-hop chaining score — not the 3-fact lookup score — is the load-bearing new-skill signal.
+The lookup exam should be treated as a *retained* baseline skill (expected ≈1.0) rather than the
+teaching target. This is consistent with the review's "lookup, not chaining" finding.
 
 ## Next step (NOT started)
 Per plan: owner notification BEFORE the expensive in-lineage run (3 seeds × full steps from

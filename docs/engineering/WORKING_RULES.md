@@ -69,8 +69,12 @@ A program fails for a REASON; there is no machine limit. Every failure was debug
   assume from docs. Current: `c91a3c2d…` three-hop (verify SHA each turn).
 - Durable records: `research/V2_RESEARCH_STATUS.md` (active/closed lines), `WORKING_MEMORY.md`
   (operational index), `research/INDEX.md` (immutable archive). Update the status doc at each turn.
-- Memory tools (cognigraph) have been flaky/unavailable — keep repo docs current as the source of
-  truth; treat memory writes as best-effort, not the only record.
+- **Cognigraph is an owner-built project** (2026-11-24): intended as my external brain and hands —
+  supplies relevant context, file/line impacts, blast radius, and speeds up coding so effort stays
+  on learning/reasoning/fact-gathering rather than guessing which lines to change. Its intermittent
+  availability is live development, not failure. Use it when available (`memory_get_context`,
+  `memory_get_file_context`, `memory_blast_radius`, `memory_prepare_task`, validators) — but keep
+  git-tracked repo docs as the deterministic source of truth; memory writes are best-effort.
 
 ## 8. Known open capabilities (do not claim as met)
 - Transfer: unmeasured/negative (V0.45 negative, V0.46-a2 inconclusive, plans unrun).

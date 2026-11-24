@@ -5,12 +5,15 @@ mammal/tree/tool→animal/plant/artifact, test held-out categories bird/flower/g
 superfamily relationships. If a reusable relation was learned, held-out categories work; if a
 word→position lookup, they fail. Frozen base, scratch, no promotion.
 
-## Result (seed 4321 available; others running)
+## Result (all 3 seeds complete)
 | Seed | sanity (trained categories) | held-out categories | shuffled null |
 |---|---:|---:|---:|
-| 4321 | 0.800 | **0.315 ≈ chance** | 0.350 |
+| 4321 | 0.800 | **0.315** | 0.350 |
+| 777 | 0.635 | **0.230** | 0.320 |
+| 999 | 0.660 | **0.325** | 0.365 |
 
-Fixed gate: sanity≥0.95, held-out≥0.95, shuffled≤0.38 → **FAIL** (sanity 0.80, held-out 0.315).
+Fixed gate: sanity≥0.95, held-out≥0.95, shuffled≤0.38 → **FAIL on all 3**. Held-out categories
+0.23–0.325 ≈ 3-way chance (0.333) on every seed — decisive.
 
 ## Verdict: it is a LOOKUP, not a reusable relation (seed 4321 decisive)
 Held-out categories score 0.315 ≈ 3-way chance (0.333) — the projection does NOT generalize the

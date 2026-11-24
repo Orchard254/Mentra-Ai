@@ -21,10 +21,19 @@ different weights digest on Colab. The accepted lineage (including `5093732c…`
 be verified with the unmodified source on Colab. This is a genuine environment mismatch, not a
 bad checkpoint and not a gate failure.
 
-## Decision
+## Pin test (decisive negative)
+Colab was pinned to **torch 2.15.0+cpu** (verified in the live runtime: `torch pinned 2.15.0+cpu`)
+and the lesson re-run. The checkpoint file SHA still matched (`6777c94f3dd5`) and was staged, but
+`load()` **still failed** with `ValueError: checkpoint weight hash mismatch`.
+
+So the fingerprint is not reproducible across environments even with the same torch build — the
+remaining difference is the Python interpreter (local 3.14.7 vs Colab's) and associated serializer
+details. This is a real, understood portability limit, not a bad checkpoint and not a gate failure.
+
+## Decision (Rule 2 / Rule 6)
 - Do **not** rehash accepted lineages or weaken `load()` validation to make Colab work. That would
-  break the invariant that protects `c91a3c2d…`.
-- Try pinning Colab to torch 2.15.0+cpu (matching local) as a bounded, reversible fix. If the
-  digest then matches, Colab runs are valid under the same gates; if not, the matched-cost transfer
-  test runs locally (where the lineage verifies).
+  break the invariant that protects `c91a3c2d…`. Stop forcing the Colab path.
+- The matched-cost transfer test runs **locally**, where the lineage verifies (`load()` succeeds).
+  Colab remains a valid setup/demo notebook only (direct GitHub clone, CPU-only confirmation);
+  no accepted-lineage lesson runs there and no results are promoted from it.
 - No promotion from either environment. Gates unchanged.

@@ -66,7 +66,11 @@ def main() -> None:
         a, b, z = ar.sample(SN, 3); abst.append((a, b, z, 0, 0))
     # IRRELEVANT new skill: context-fact verification (format-matched yes/no, no chains)
     fact_train = fact_rows(singles[:2500], 'train')
+    for r in fact_train:                       # unique IDs — avoid collision with rehearsal fact rows
+        r['id'] = r['id'].replace('cf-train-', 'ctrl-train-')
     fact_dev = fact_rows(singles[3000:3060], 'development')
+    for r in fact_dev:
+        r['id'] = r['id'].replace('cf-development-', 'ctrl-development-')
     passage_items = []
     while len(passage_items) < 400:
         s1, s2 = rng.sample(vocab, 2)

@@ -127,13 +127,19 @@ def main() -> None:
     ap.add_argument("--allow-transfer-parent", action="store_true",
                     help="Stage-1 transfer: allow a non-ledger ancestor as parent (still must be "
                          "a verified V2 checkpoint); --no-ledger required. No promotion.")
+    ap.add_argument("--transfer-control-weights", default=None,
+                    help="Stage-2 transfer: expected weights SHA of the Stage-1 control-prior "
+                         "checkpoint; harness-only pin, no promotion. Requires the transfer flags.")
     args = ap.parse_args()
 
     out = Path(args.out_base) / ("smoke" if args.smoke else f"seed-{args.seed}")
     out.mkdir(parents=True, exist_ok=True)
     steps = 100 if args.smoke else args.steps
 
-    ledger_parent = accepted(LEDGER)
+    # No ledger parent is needed for a research-only transfer arm; the ledger records
+    # Windows-absolute paths and is unavailable in a fresh Linux checkout. Canonical runs
+    # (without --no-ledger) keep full ledger validation.
+    ledger_parent = {} if args.no_ledger else accepted(LEDGER)
     est = load(Path(args.parent_checkpoint))
     if args.allow_transfer_parent:
         if not args.no_ledger:
@@ -141,7 +147,10 @@ def main() -> None:
         CANONICAL = {ACCEPTED_WEIGHTS,  # current accepted c91a3c2d
                      "5921b1b0b679187481183acbb159e4f8747179ef4513baf435cd2c3153318f1b",  # 2-prior arm
                      "5093732c0d0783260f3385c3cd0cd43bce25626c3fa1a40c785b418705cab72e"}  # 1-prior arm
-        if est["weights_sha256"] not in CANONICAL:
+        if args.transfer_control_weights is not None:
+            if est["weights_sha256"] != args.transfer_control_weights:
+                raise SystemExit("transfer control parent SHA mismatch")
+        elif est["weights_sha256"] not in CANONICAL:
             raise SystemExit("transfer parent is not a verified canonical V2 checkpoint")
         parent = dict(ledger_parent)
         parent.update({"weights_sha256": est["weights_sha256"],

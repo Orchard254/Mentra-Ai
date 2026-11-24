@@ -8,17 +8,16 @@ honest cost/limit notation in one artifact. Source of truth for acceptance is
 ## Student identity (verified from ledger, 2026-11-24)
 | Field | Value |
 |---|---|
-| Lesson ID | `V2/comprehension/category-relation` |
-| Neural weights SHA-256 | `5093732c0d0783260f3385c3cd0cd43bce25626c3fa1a40c785b418705cab72e` |
-| Checkpoint file | `output/category-relation-v3/seed-16180/step-00002800.pt` |
-| Checkpoint file SHA-256 | `6777c94f3dd503f26a0368b432a857c9179385bd79bc6075b5bb7a6133567d82` (verified match) |
-| Parent checkpoint SHA-256 | `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0` (the `98cec6c3…` uncertainty-repair lesson) |
+| Lesson ID | `V2/comprehension/two-hop-chaining` |
+| Neural weights SHA-256 | `5921b1b0b679187481183acbb159e4f8747179ef4513baf435cd2c3153318f1b` |
+| Checkpoint file | `output/two-hop-v1/seed-43219/step-00002800.pt` |
+| Checkpoint file SHA-256 | `2284a6a14b4545e27c78668dbd82827c79fae047f803d5f1fdbfed04179f2850` (verified match) |
+| Parent checkpoint SHA-256 | `6777c94f3dd503f26a0368b432a857c9179385bd79bc6075b5bb7a6133567d82` (the `5093732c…` category-relation lesson) |
 
-**Note (2026-11-24):** an earlier category-relation child (`256c1a51…`) was promoted prematurely
-and rolled back after a 3-seed confirmation failed (`CATEGORY_SEED_CONFIRMATION_RESULT.md`). A
-redesigned lesson (balanced minimal pairs + hard negatives + restored abstention rehearsal) then
-passed all gates on 3/3 seeds and is the current accepted student (`CATEGORY_V3_RESULT.md`).
-Both the failed and successful attempts are preserved as research.
+**Note (2026-11-24):** the lineage now runs `98cec6c3…` (uncertainty repair) → `5093732c…`
+(category relations, 3/3 seeds) → `5921b1b0…` (two-hop chaining, 3/3 seeds). Earlier failed
+attempts (`256c1a51…` premature promotion, v1/v2 category) are preserved as research in
+`CATEGORY_SEED_CONFIRMATION_RESULT.md` and `CATEGORY_V2_RESULT.md`.
 | Status / scope | `accepted_development`; development continuation only — not V1/F2/K0 or sentence mastery |
 | Review caliber | owner-authorized self-review, **not** independent confirmation |
 | Acceptance policy | max loss increase 0.4; min new improvement 0.0 |
@@ -27,7 +26,8 @@ Both the failed and successful attempts are preserved as research.
 1. Two-fact verification (`c9d34705…`) — 95% exam / 97.5% fresh seed.
 2. Familiar-word abstention (`508a4420…`) — 99.2% / 97.5%; the originally failing input abstains.
 3. Retention repair / uncertainty-guided selection (`98cec6c3…`) — patient 0→100%, two-fact 76→100%, retention −0.049. Lesson content chosen by the student's own errors (`UNCERTAINTY_LOOP_EVIDENCE.md`).
-4. Category relations & relational reasoning (`5093732c…`, PROMOTED 2026-11-24) — sealed nonce 99.58% with per-class recall ≥0.983; held-out template 94.4–96.3%; abstention 0.975–1.000; all prior skills 1.000; letter delta +0.186. Passed 3/3 seeds. Two-hop chaining still weak (rejection-heavy). See `CATEGORY_V3_RESULT.md`.
+4. Category relations & relational reasoning (`5093732c…`, PROMOTED 2026-11-24) — sealed nonce 99.58% with per-class recall ≥0.983; held-out template 94.4–96.3%; abstention 0.975–1.000; all prior skills 1.000; letter delta +0.186. Passed 3/3 seeds. See `CATEGORY_V3_RESULT.md`.
+5. Two-hop relational chaining (`5921b1b0…`, PROMOTED 2026-11-24) — genuine transitive inference on unseen nonce entities: sealed 0.996–1.0 with yes/no recall ≥0.99, broken-chain 0.975–1.0 (real chain tracking), held-template 0.944–0.994, full retention. Passed 3/3 seeds. See `TWO_HOP_V1_RESULT.md`.
 
 ## New-skill performance — sealed unseen exams (from ledger)
 Most exam families scored **1.000** with termination **1.000**: G1 sentence, G2 paragraph,

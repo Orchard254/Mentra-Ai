@@ -5,9 +5,14 @@ examples it had never seen. A lesson was kept only if it passed its unseen test.
 
 ## Final accepted student
 
-`mentra-final.pt` — lesson `V2/comprehension/uncertainty-repair`, weights `98cec6c3…`.
-File SHA-256: `2dbed29dcbd5b382df12bc6d8ffd6987754b0a39028e0c831df28bfc521615f0`.
-Stable weight digest: `2a9d60e3822934ca8353c41fbe93eaaaa17b29982d299a313c002c9fa324bf08`.
+`mentra-final.pt` — lesson `V2/comprehension/two-hop-chaining`, weights `5921b1b0…`.
+File SHA-256: `2284a6a14b4545e27c78668dbd82827c79fae047f803d5f1fdbfed04179f2850`.
+Stable weight digest: `467141b03615ceef2519ef6bd8176c01f6a7d6ac52b64f2a1249970f6d304666`.
+
+This checkpoint continues the accepted lineage: … → `98cec6c3…` (uncertainty repair) →
+`5093732c…` (category relations, generalizations to unseen words and phrasings) → `5921b1b0…`
+(two-hop relational chaining, combining two facts). See `research/CATEGORY_V3_RESULT.md` and
+`research/TWO_HOP_V1_RESULT.md`.
 
 This checkpoint is the descendant of the full accepted V2 chain:
 greetings → roles → word classes → transformations → theme construction →

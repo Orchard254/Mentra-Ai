@@ -145,7 +145,7 @@ def main() -> None:
 
     tok = ByteBPE.load(TOKENIZER)
     # retention exams: 2-hop + category (just-accepted), plus older skills
-    hop2_exam = build_2hop_rows(SEALED_NONCE, "development", EXAM_SEED, count=80)
+    hop2_exam = build_2hop_rows(SEALED_NONCE, HOP2_TRAIN_FORMS, "development", EXAM_SEED, count=80)
     cat_exam = build_category_rows(SEALED_NONCE, CAT_TRAIN_FORMS, "development", EXAM_SEED, count=80)
     all_pairs = [(a, b) for a in SR_NOUNS for b in SR_NOUNS if a != b]
     random.Random(606).shuffle(all_pairs)
@@ -169,7 +169,7 @@ def main() -> None:
     arng = random.Random(args.seed + 11)
     while len(abst_items) < 1500:
         a, b, z = arng.sample(SR_NOUNS, 3); abst_items.append((a, b, z, 0, 0))
-    hop2_train = build_2hop_rows(TRAIN_NONCE, "train", args.seed, count=3000)
+    hop2_train = build_2hop_rows(TRAIN_NONCE, HOP2_TRAIN_FORMS, "train", args.seed, count=3000)
     cat_rehearsal = build_category_rows(TRAIN_NONCE, CAT_TRAIN_FORMS, "train", args.seed, count=1200)
     rehearsal = (cued_train + cue_free_variant(cued_train, "train") + early
                  + greeting_rows(NAMES_TRAIN, "train") + role_rows(all_pairs[:300], "train")

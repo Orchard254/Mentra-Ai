@@ -182,3 +182,67 @@ def copy_with_readout(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
     return {'prompt': prompt, 'continuation': tokenizer.decode(emitted[:-1]),
             'token_ids': emitted, 'terminated': True,
             'source': 'neural position-addressed readout (opt-in COPY cue)'}
+
+
+# --- Content-based retrieval + readout (opt-in) ---
+# Verified in research/SPAN_LOCATION_CONTROLLED_RESULT.md and COMBINED_VARLEN_RESULT.md.
+# Uses the SAME frozen base embeddings; no new model parameters beyond the readout adapter.
+FIND_CUE = 'FIND '
+_IN_SEP = ' IN: '
+
+
+def _select_span(model, token_ids: list[int], query_ids: list[int]) -> tuple[int, list[int]]:
+    """Locate a query token sequence in an unmarked passage by mean cosine over the frozen
+    base's normalized token embeddings. Returns (start_index, span_token_ids)."""
+    L = len(query_ids)
+    if L < 1 or L > len(token_ids):
+        raise ValueError('query length invalid for passage')
+    emb = model.embedding.weight.detach()
+    emb = emb / torch.linalg.vector_norm(emb, dim=1, keepdim=True).clamp_min(1e-12)
+    q = emb[torch.tensor(query_ids)]
+    scores = []
+    for start in range(0, len(token_ids) - L + 1):
+        window = emb[torch.tensor(token_ids[start:start + L])]
+        scores.append(float((window * q).sum(dim=1).mean()))
+    best = max(range(len(scores)), key=lambda i: scores[i])
+    return best, token_ids[best:best + L]
+
+
+@torch.no_grad()
+def retrieve_and_copy(model, tokenizer: ByteBPE, prompt: str, readout: CopyReadout, *,
+                      passage_ids: list[int] | None = None,
+                      parent_weights_sha256: str | None = None, **sample_kwargs) -> dict:
+    """Opt-in: `FIND <word> IN: <passage>` locates the word by content in the unmarked passage via
+    full-sequence cosine over frozen token embeddings, then emits its token IDs with the verified
+    position-addressed readout. IMPORTANT: `passage_ids` must supply the passage's exact token IDs;
+    re-encoding passage TEXT is unsafe because BPE merges across word boundaries (verified), which
+    destroys the target's ID sequence. Without the exact cue, delegates to the unchanged sampler.
+    """
+    if not prompt.startswith(FIND_CUE) or _IN_SEP not in prompt:
+        return sample(model, tokenizer, prompt, **sample_kwargs)
+    expected = getattr(readout, 'parent_weights_sha256', None)
+    if not isinstance(expected, str):
+        raise ValueError('readout adapter missing parent weights digest')
+    if parent_weights_sha256 is not None and expected != parent_weights_sha256:
+        raise ValueError('readout adapter parent weights mismatch')
+    if weights_digest(model) != expected:
+        raise ValueError('readout adapter parent weights mismatch with actual model')
+    body = prompt[len(FIND_CUE):]
+    query_text, _ = body.split(_IN_SEP, 1)
+    if not query_text or passage_ids is None:
+        raise ValueError('FIND cue requires a query and explicit passage_ids (text re-encoding unsafe)')
+    query_ids = tokenizer.encode(query_text)
+    start, span = _select_span(model, passage_ids, query_ids)
+    if len(span) > readout.length:
+        raise ValueError('located span longer than readout adapter length')
+    # feed selected token IDs directly to the readout (no text roundtrip)
+    seq = torch.tensor([[SPECIALS['BOS'], _COPY_ID, *span, SPECIALS['DOCSEP']]], dtype=torch.long)
+    x = model.embedding(seq)
+    for block in model.blocks:
+        x = block(x, seq != 0)
+    summary = model.norm(x)[:, -1, :]
+    pos = readout.read(summary).argmax(-1)[0]
+    emitted = [span[int(pos[i])] for i in range(len(span))] + [SPECIALS['EOS']]
+    return {'prompt': prompt, 'continuation': tokenizer.decode(emitted[:-1]),
+            'token_ids': emitted, 'terminated': True, 'span_start': start,
+            'source': 'neural content retrieval + position readout (opt-in FIND cue)'}

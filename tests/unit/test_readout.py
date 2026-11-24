@@ -1,7 +1,7 @@
 """Unit gate for the opt-in neural copy readout (additive; default sampling unchanged)."""
 import torch
 
-from mentra.inference.language import CopyReadout, copy_with_readout, sample
+from mentra.inference.language import CopyReadout, copy_with_readout, retrieve_and_copy, sample
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.tokenization.bpe import SPECIALS, ByteBPE
 
@@ -23,6 +23,16 @@ def test_copy_readout_emits_cued_tokens_and_delegates_without_cue():
     a = copy_with_readout(model, tokenizer, "hello", readout, max_new_tokens=2)
     b = sample(model, tokenizer, "hello", max_new_tokens=2)
     assert a == b
+
+
+def test_retrieve_and_copy_delegates_without_cue():
+    model = LanguageModel(LanguageConfig.foundation()); model.eval()
+    tokenizer = _ascii_tokenizer()
+    readout = CopyReadout(LanguageConfig.foundation().d_model, 2)
+    from mentra.artifacts.language import weights_digest
+    readout.parent_weights_sha256 = weights_digest(model)
+    p = "Write a short SMS to mother about cat."
+    assert retrieve_and_copy(model, tokenizer, p, readout, max_new_tokens=2) == sample(model, tokenizer, p, max_new_tokens=2)
 
 
 def test_copy_readout_rejects_parent_mismatch():

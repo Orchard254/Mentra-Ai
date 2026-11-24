@@ -5,7 +5,7 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
 ## Accepted student (active lineage, protected)
-- Lesson `V2/comprehension/two-hop-chaining`, weights `5921b1b0b679…` (PROMOTED 2026-11-24, parent `5093732c…`).
+- Lesson `V2/comprehension/three-hop-integration`, weights `c91a3c2d07ab…` (PROMOTED 2026-11-24, parent `5921b1b0…`).
 - Authoritative record: `output/academy/ledger` (verified SHA at last check).
 - Consolidated evidence: [`V2_LEARNING_REPORT.md`](V2_LEARNING_REPORT.md) and [`CATEGORY_RELATION_RESULT.md`](CATEGORY_RELATION_RESULT.md).
 
@@ -13,7 +13,8 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 | Line | Record | Verdict |
 |---|---|---|
 | Category relations and relational reasoning | [`CATEGORY_V3_RESULT.md`](CATEGORY_V3_RESULT.md), [`ABSTAIN_RESTORE_PLAN.md`](ABSTAIN_RESTORE_PLAN.md) | **PROMOTED (3/3 seeds).** Restoring abstain rehearsal 600→3000 rows fixed the v2 regression while keeping the gain: sealed 0.9958, held-template 0.9437–0.9625, abstain 0.975–1.000, all retention 1.000. Student `5093732c…`. |
-| Two-hop relational chaining | [`TWO_HOP_V1_RESULT.md`](TWO_HOP_V1_RESULT.md), [`TWO_HOP_LESSON_V1_PLAN.md`](TWO_HOP_LESSON_V1_PLAN.md) | **PROMOTED (3/3 seeds).** Genuine transitive inference on unseen nonce entities (sealed 0.996–1.0, yes-recall 0.99–1.0, no-recall 1.0), broken-chain 0.975–1.0 (real chain tracking, not shortcut), held-template 0.944–0.994, full retention. New accepted student `5921b1b0…`, parent `5093732c…`. Compositional goal achieved in closed-set. |
+| Two-hop relational chaining | [`TWO_HOP_V1_RESULT.md`](TWO_HOP_V1_RESULT.md), [`TWO_HOP_LESSON_V1_PLAN.md`](TWO_HOP_LESSON_V1_PLAN.md) | **PROMOTED (3/3 seeds).** Genuine transitive inference on unseen nonce entities (sealed 0.996–1.0, yes/no recall ≥0.99), broken-chain 0.975–1.0, held-template 0.944–0.994, full retention. Student `5921b1b0…`. |
+| Three-hop integration | [`THREE_HOP_V1_RESULT.md`](THREE_HOP_V1_RESULT.md), [`THREE_HOP_LESSON_V1_PLAN.md`](THREE_HOP_LESSON_V1_PLAN.md) | **PROMOTED (3/3 seeds).** 3-hop transitive inference on unseen nonce entities (sealed 1.0 yes/no, broken-chain 1.0), held-template 0.90–0.99, full retention. New accepted student `c91a3c2d…`, parent `5921b1b0…`. Still closed-set answers; emission ceiling unchanged. |
 | Two-hop pilot failure diagnosis | [`TWO_HOP_PILOT_DIAGNOSIS.md`](TWO_HOP_PILOT_DIAGNOSIS.md) | Root cause = missing "is a" relation (first hop). The category-relation lesson meant to fix it was NOT robust (0/3 seeds pass), so the gap remains open. |
 | Novel-token emission generalization (14 avenues) | [`FINAL_SYNTHESIS.md`](FINAL_SYNTHESIS.md) | Unmet; measured output-vocabulary boundary. Owner chose Option A (scope refinement). |
 | Output-vocabulary boundary / capability map | [`VOCAB_GENERALIZATION_MAP.md`](VOCAB_GENERALIZATION_MAP.md) | Closed-set generalization works; novel-answer emission scores 0.00. |

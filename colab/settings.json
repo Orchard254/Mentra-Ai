@@ -1,6 +1,6 @@
 {
   "checkpoint": "mentra-final.pt",
-  "checkpoint_sha256": "2284a6a14b4545e27c78668dbd82827c79fae047f803d5f1fdbfed04179f2850",
+  "checkpoint_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
   "prompt_suffix": "\n",
   "prompts": [
     "Write a short SMS to mother about cat.",
@@ -17,5 +17,5 @@
     "tokenizer": "frozen 4096-ID byte BPE (embedded in checkpoint)",
     "profile": "foundation"
   },
-  "stable_weights_sha256": "467141b03615ceef2519ef6bd8176c01f6a7d6ac52b64f2a1249970f6d304666"
+  "stable_weights_sha256": "c6cb738b22f1789233b4822796428c39a4eb370fee586aa8229e1f5071001d89"
 }

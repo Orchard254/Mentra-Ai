@@ -139,7 +139,8 @@ def main() -> None:
         if not args.no_ledger:
             raise SystemExit("--allow-transfer-parent requires --no-ledger")
         CANONICAL = {ACCEPTED_WEIGHTS,  # current accepted c91a3c2d
-                     "5921b1b0b679187481183acbb159e4f8747179ef4513baf435cd2c3153318f1b"}  # ancestor
+                     "5921b1b0b679187481183acbb159e4f8747179ef4513baf435cd2c3153318f1b",  # 2-prior arm
+                     "5093732c0d0783260f3385c3cd0cd43bce25626c3fa1a40c785b418705cab72e"}  # 1-prior arm
         if est["weights_sha256"] not in CANONICAL:
             raise SystemExit("transfer parent is not a verified canonical V2 checkpoint")
         parent = dict(ledger_parent)

@@ -6,9 +6,14 @@ category→superfamily is only 3 links). Rule 3: choose the best design; reuse v
 
 ## Design
 Run the SAME existing three-hop lesson (`scripts/three_hop_lesson.py`, 2800 steps, seed 27182,
-frozen exam EXAM_SEED) from two already-existing ancestors:
-- **More-prior arm:** `c91a3c2d…` (category + two-hop + three-hop).
-- **Less-prior arm:** `5921b1b0…` (category + two-hop).
+frozen exam EXAM_SEED) from two already-existing ancestors that BOTH LACK the three-hop skill:
+- **More-prior arm:** `5921b1b0…` (category + two-hop = 2 prior lessons) — ALREADY RUN, checkpoints
+  in `output/three-hop-v1/`.
+- **Less-prior arm:** `5093732c…` (category only = 1 prior lesson) — needs one new ~43 min run.
+
+CORRECTION: an earlier draft used `c91a3c2d…` as the more-prior arm, but that checkpoint IS the
+three-hop student — retraining a skill it already mastered is not acquisition of a new skill, so
+that comparison was invalid. Both arms must not yet know the taught skill.
 Both get identical new-lesson data, steps, seed, and exam. Measure acquisition curves (the lesson's
 `run.json` has `loss_history` at steps 0/560/1120/1680/2240/2800 with development loss; for an
 accuracy curve I will add sealed-exact checks at those steps — read-only on saved step checkpoints,

@@ -14,9 +14,11 @@ tokenizer and real text strings before any integration/new-lineage decision. Acc
   via the readout — this test targets the readout's ability to emit the unseen string.
 
 ## Design (smallest change: keep v4 readout, change the data to real tokens)
-- **TRAIN words:** random 4–6 char strings whose token IDs all come from a TRAIN token-ID set.
-- **HELD words:** random strings containing at least one token ID never used as an input in training
-  (held token IDs), encoded by the frozen tokenizer. Disjoint by token ID and by full string.
+- **TRAIN words:** random letter strings whose encoding contains NO held ID.
+- **HELD words:** strings constructed around a held merge token (ids 1200..1229, e.g. `mon`, `mus`,
+  `meaning`), so their encoding contains a token ID never used as an input in training. Disjoint by
+  token ID and by full string. Design correction: an earlier "rare high-merge id ≥3000" split gave
+  only 27 length-6 held words; the id-set exclusion gives 613 per 5000 draws. Fixed length 6 tokens.
 - Prompt: `BOS COPY <word tokens> SEP`; answer: `<word tokens> EOS` (readout reads source positions).
 - Readout: learned position keys (no content path) + step coordinate — EXACTLY v4's mechanism, no
   architecture change beyond the added readout. No dependence on emitted tokens.

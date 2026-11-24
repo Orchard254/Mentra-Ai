@@ -191,6 +191,23 @@ FIND_CUE = 'FIND '
 _IN_SEP = ' IN: '
 
 
+def safe_passage_ids(tokenizer: ByteBPE, text: str) -> list[int]:
+    """Tokenize a whitespace-separated passage into IDs that PRESERVE each word's own BPE span.
+
+    Whole-text BPE encoding merges across word boundaries (verified), which destroys the contiguous
+    token sequence of an individual word and breaks span retrieval. Encoding each word separately
+    and joining with the space token ID keeps word spans intact. Contract: whitespace-separated
+    units; punctuation attached to a word is part of that word's encoding.
+    """
+    space = tokenizer.encode(' ')[0]
+    ids: list[int] = []
+    for i, word in enumerate(text.split()):
+        if i:
+            ids.append(space)
+        ids.extend(tokenizer.encode(word))
+    return ids
+
+
 def _select_span(model, token_ids: list[int], query_ids: list[int]) -> tuple[int, list[int]]:
     """Locate a query token sequence in an unmarked passage by mean cosine over the frozen
     base's normalized token embeddings. Returns (start_index, span_token_ids)."""
@@ -214,9 +231,9 @@ def retrieve_and_copy(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
                       parent_weights_sha256: str | None = None, **sample_kwargs) -> dict:
     """Opt-in: `FIND <word> IN: <passage>` locates the word by content in the unmarked passage via
     full-sequence cosine over frozen token embeddings, then emits its token IDs with the verified
-    position-addressed readout. IMPORTANT: `passage_ids` must supply the passage's exact token IDs;
-    re-encoding passage TEXT is unsafe because BPE merges across word boundaries (verified), which
-    destroys the target's ID sequence. Without the exact cue, delegates to the unchanged sampler.
+    position-addressed readout. If `passage_ids` is omitted, the passage text is tokenized by
+    `safe_passage_ids` (per-word encoding) so BPE merges across word boundaries cannot destroy a
+    word's token span. Without the exact cue, delegates to the unchanged sampler.
     """
     if not prompt.startswith(FIND_CUE) or _IN_SEP not in prompt:
         return sample(model, tokenizer, prompt, **sample_kwargs)
@@ -228,9 +245,13 @@ def retrieve_and_copy(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
     if weights_digest(model) != expected:
         raise ValueError('readout adapter parent weights mismatch with actual model')
     body = prompt[len(FIND_CUE):]
-    query_text, _ = body.split(_IN_SEP, 1)
-    if not query_text or passage_ids is None:
-        raise ValueError('FIND cue requires a query and explicit passage_ids (text re-encoding unsafe)')
+    query_text, passage_text = body.split(_IN_SEP, 1)
+    if not query_text:
+        raise ValueError('FIND cue requires a query')
+    if passage_ids is None:
+        if not passage_text:
+            raise ValueError('FIND cue requires a passage')
+        passage_ids = safe_passage_ids(tokenizer, passage_text)
     query_ids = tokenizer.encode(query_text)
     start, span = _select_span(model, passage_ids, query_ids)
     if len(span) > readout.length:

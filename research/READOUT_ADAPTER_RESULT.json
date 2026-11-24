@@ -1,0 +1,10 @@
+{
+  "base_sha_unchanged": true,
+  "default_inference_identical": true,
+  "held_exact": 1.0,
+  "per_token": 1.0,
+  "control": 0.0,
+  "termination": 1.0,
+  "adapter_sha": "53ef7dd80e5599e195f2232a86bcdfddd8b7e676e2541e02a872dd610b74a04d",
+  "all_pass": true
+}

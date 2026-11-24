@@ -91,10 +91,15 @@ def build_broken_rows(entities: list[str], split: str, seed: int, count: int) ->
     parent (no). Only the parent in the second fact changes; answer must follow the chain."""
     rng = random.Random(seed)
     rows, seen = [], set()
-    for _ in range(count * 2):
-        a, b, d = rng.choice(entities), rng.choice(PARENTS), rng.choice(PARENTS)
-        if d == b or PARENT_CATEGORY_MAP[d] == PARENT_CATEGORY_MAP[b]:
+    # Unique (a, b) anchors, each yielding exactly one yes (2nd fact about b) + one no
+    # (2nd fact about a different-parent d). Random sampling collapsed yes rows via dedup.
+    anchors = [(a, b) for a in entities for b in PARENTS]
+    rng.shuffle(anchors)
+    for a, b in anchors[:count]:
+        diff = [d for d in PARENTS if d != b and PARENT_CATEGORY_MAP[d] != PARENT_CATEGORY_MAP[b]]
+        if not diff:
             continue
+        d = rng.choice(diff)
         for ans, second_parent in (("yes", b), ("no", d)):
             c = PARENT_CATEGORY_MAP[second_parent]
             passage = f"{a} is a young {b}. The {second_parent} is a {c}."
@@ -103,8 +108,6 @@ def build_broken_rows(entities: list[str], split: str, seed: int, count: int) ->
                 continue
             seen.add(text)
             rows.append(make_doc(f"bk-{split}-{len(rows):06d}", text, split, f"broken:{split}:v1"))
-        if len(rows) >= count * 2:
-            break
     return rows
 
 
@@ -137,6 +140,10 @@ def main() -> None:
     sealed_chain = build_chain_rows(SEALED_NONCE, TRAIN_CHAIN_FORMS, "sealed", EXAM_SEED, count=120)
     held_chain = build_chain_rows(SEALED_NONCE, HELD_CHAIN_FORMS, "held_tpl", EXAM_SEED, count=80)
     broken_exam = build_broken_rows(SEALED_NONCE, "broken", EXAM_SEED, count=60)
+    # Broken-chain TRAINING pairs: teach that the second fact must be about the SAME parent.
+    # Without these, sealed is passable by a lexical shortcut (queried category mentioned), but
+    # broken-chain stays at chance — the smoke test exposed exactly this (sealed 0.95, broken 0.565).
+    train_broken = build_broken_rows(TRAIN_NONCE, "train", args.seed, count=2000)
 
     # Retention exams (prior skills, incl. the just-learned category relation)
     tok = ByteBPE.load(TOKENIZER)
@@ -178,13 +185,15 @@ def main() -> None:
 
     retention_rows = load_prior_records(pstate)
     retention_ids = tuple(sorted({i for i, h, s in pstate["sources"]["receipts"] if s == "development"}))
+    # Only train/development rows go into `records` (validate_documents enforces split values).
+    # Sealed/held/broken exams are scoring-only and never enter the training pool.
     records, seen_ids, seen_text = [], set(), set()
-    for r in retention_rows + rehearsal + train_chain + sealed_chain + held_chain + broken_exam:
+    for r in retention_rows + rehearsal + train_chain + train_broken + cat_exam:
         key = " ".join(r["text"].casefold().split())
         if r["id"] in seen_ids or key in seen_text:
             continue
         seen_ids.add(r["id"]); seen_text.add(key); records.append(r)
-    training_ids = tuple(r["id"] for r in rehearsal + train_chain if r["id"] in seen_ids)
+    training_ids = tuple(r["id"] for r in rehearsal + train_chain + train_broken if r["id"] in seen_ids)
     dev_ids = tuple(r["id"] for r in cat_exam if r["id"] in seen_ids)
 
     origin = {**pstate, "replay_ids": (), "retention_ids": tuple(i for i in retention_ids if i in seen_ids),

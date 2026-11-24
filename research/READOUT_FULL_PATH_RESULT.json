@@ -1,0 +1,9 @@
+{
+  "strict_load_ok": true,
+  "loader_checked_against_model_tokenizer": true,
+  "base_delegate_identical": true,
+  "copy_exact": 1.0,
+  "mismatched_parent_rejected": true,
+  "base_sha_unchanged": true,
+  "all_pass": true
+}

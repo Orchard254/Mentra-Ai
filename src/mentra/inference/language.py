@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 from torch import nn
 
-from ..artifacts.language import load, restore_model, tokenizer_from_state
+from ..artifacts.language import load, restore_model, tokenizer_from_state, weights_digest
 from ..modeling.language import LanguageModel
 from ..tokenization.bpe import ByteBPE, SPECIALS
 
@@ -108,15 +108,31 @@ class CopyReadout(nn.Module):
         return torch.bmm(query, keys.transpose(1, 2)) / math.sqrt(summary.shape[-1])
 
 
-def load_readout(path: str | Path, d_model: int):
-    """Load a verified readout adapter with weights_only=True and strict schema checks."""
+def load_readout(path: str | Path, *, model: LanguageModel, tokenizer: ByteBPE):
+    """Load a verified readout adapter with weights_only=True and STRICT compatibility checks.
+
+    The adapter's parent weights digest and tokenizer digest are mandatory and are verified against
+    the ACTUAL model and tokenizer supplied. A missing or mismatched hash is a hard failure — there
+    is no silent fallback. This addresses review finding 2 (conditional compatibility checks).
+    """
     obj = torch.load(Path(path), map_location='cpu', weights_only=True)
     if obj.get('schema') != 'mentra-readout-v1' or not isinstance(obj.get('tensors'), dict):
         raise ValueError('unsupported readout adapter schema')
     length = obj.get('length')
     if not isinstance(length, int) or length < 1:
         raise ValueError('invalid readout adapter length')
-    readout = CopyReadout(d_model, length)
+    parent_sha = obj.get('parent_weights_sha256')
+    tokenizer_sha = obj.get('tokenizer_sha256')
+    import re as _re
+    if not isinstance(parent_sha, str) or not _re.fullmatch('[0-9a-f]{64}', parent_sha):
+        raise ValueError('readout adapter missing parent weights digest')
+    if not isinstance(tokenizer_sha, str) or not _re.fullmatch('[0-9a-f]{64}', tokenizer_sha):
+        raise ValueError('readout adapter missing tokenizer digest')
+    if weights_digest(model) != parent_sha:
+        raise ValueError('readout adapter parent weights mismatch with actual model')
+    if tokenizer.sha256 != tokenizer_sha:
+        raise ValueError('readout adapter tokenizer mismatch with actual tokenizer')
+    readout = CopyReadout(model.cfg.d_model, length)
     expected = readout.state_dict()
     tensors = obj['tensors']
     if tensors.keys() != expected.keys():
@@ -127,22 +143,28 @@ def load_readout(path: str | Path, d_model: int):
             raise ValueError('readout adapter tensor mismatch: ' + name)
     readout.load_state_dict(tensors, strict=True)
     readout.eval()
-    readout.parent_weights_sha256 = obj.get('parent_weights_sha256')
+    readout.parent_weights_sha256 = parent_sha
     return readout, obj
 
 
 @torch.no_grad()
 def copy_with_readout(model, tokenizer: ByteBPE, prompt: str, readout: CopyReadout, *,
                       parent_weights_sha256: str | None = None, **sample_kwargs) -> dict:
-    """With an exact COPY cue, emit the cued token sequence via the neural readout; otherwise
-    delegate to the unchanged default sampler. The cue selects a pathway, never a hardcoded answer.
+    """Marked-source copy ONLY: emit the token sequence written after an exact `COPY ` cue.
+
+    This does NOT search an unmarked passage — locating a requested span is an unsolved research
+    problem (research/SPAN_SELECTION_RESULT.md). With no COPY cue it delegates to the unchanged
+    default sampler. The cue selects a neural pathway; it never supplies a hardcoded answer.
     """
     if not prompt.startswith(COPY_CUE):
         return sample(model, tokenizer, prompt, **sample_kwargs)
-    if parent_weights_sha256 is not None:
-        expected = getattr(readout, 'parent_weights_sha256', None)
-        if expected is not None and expected != parent_weights_sha256:
-            raise ValueError('readout adapter parent weights mismatch')
+    expected = getattr(readout, 'parent_weights_sha256', None)
+    if not isinstance(expected, str):
+        raise ValueError('readout adapter missing parent weights digest')
+    if parent_weights_sha256 is not None and expected != parent_weights_sha256:
+        raise ValueError('readout adapter parent weights mismatch')
+    if weights_digest(model) != expected:
+        raise ValueError('readout adapter parent weights mismatch with actual model')
     word = prompt[len(COPY_CUE):]
     if not word:
         raise ValueError('COPY cue requires a non-empty token sequence')

@@ -22,14 +22,20 @@ Accepted student `c91a3c2d…` protected; no architecture/lineage change yet.
 4. **Neuroscience/tRNA (adapter):** the readout should be an adapter that reads a bound token and
    writes it at the answer position — attention over source positions, not a vocabulary argmax.
 
-## Concrete v2 changes (smallest supported by the above)
-- **Log training loss and pointer accuracy on BOTH train-pool and held-pool strings every N steps.**
-  This resolves the unknown above before any further mechanism change.
-- **Separate the two failure modes explicitly:** report train-pool exact (did it learn the copy at
-  all?) and held-pool exact (did it generalize?) per seed. The first test only reported held.
-- **Stabilize the frame:** average pointer keys over the transformer's last 2 layers (a read drawn
-  from more than one representation level — like a bond spanning two orbitals), and use a small
-  temperature on the pointer softmax. Keep it a single added pathway, no scaling.
+## REDESIGN (2026-11-24, after Rule 6 + failure analysis) — not the earlier patch list
+The first run's samples (POINTER_SCRATCH_RESULT.md) show tokens copied correctly for 1–3 steps then
+repeating earlier source positions. Per Rule 6 this is an IDEA failure, not a machine limit; the
+cause is **exposure bias** — the query is built from a sequence containing previously emitted
+(generated) tokens, so an early error compounds. Rule 3 says choose the best design, not patch.
+Final design (implemented in pointer_v2.py, statically verified):
+- **One-pass read:** keys computed ONCE from the original prompt, averaged over the last 2 layers
+  (bond spanning two orbitals). Generation does NOT depend on emitted tokens → no exposure bias.
+- **Explicit step coordinate:** learned `step` embedding added to the SEP query, so each output
+  position has its own address (tRNA reads a discrete codon / local coordinate chart).
+- **Loss logging** and **train-pool vs held-pool exact reported separately** — resolves the
+  "never learned vs learned-but-doesn't-generalize" unknown.
+- Temperature parameter (clamped) instead of a fixed softmax scale.
+This is the original design's successor, not a parameter tweak.
 - **Fixed bar stays unchanged:** held exact ≥0.95 on all 3 seeds. Add a diagnostic gate: train-pool
   exact must be ≥0.95 too, so a held failure cannot be mistaken for a failed lesson.
 

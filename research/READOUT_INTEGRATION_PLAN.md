@@ -11,6 +11,18 @@ checkpoint as a bounded continuation (parent `c91a3c2d…`), preserving lineage 
 rather than restarting the curriculum. This is smaller and reversible compared with a new lineage.
 Rationale documented per `AGENTS.md:48-49` — owner has granted full authorization to pursue the goal.
 
+## DESIGN REFINEMENT (2026-11-24, Rule 3): freeze the base, train readout only
+The validated readout's keys are pure POSITION embeddings (no token-content path), so its query only
+needs the SEP-position summary from the base. Therefore the accepted base can be FROZEN and only the
+small readout trained on precomputed SEP summaries. Advantages over the original joint-training plan:
+- **Zero forgetting by construction** — base weights never change, so every prior skill is bit-identical;
+  no rehearsal mix or 3-seed base retraining needed.
+- **Much cheaper** — summaries precomputed once; fitting a ~260k-param readout takes minutes, not ~2 h.
+- **Strict schema safe** — `state['model']` (LanguageModel state) is unchanged; readout tensors are a
+  separate sidecar/top-level key, so `restore_model(strict=True)` and `weights_digest` stay valid.
+This is the smallest design the evidence supports. Falsified first in `frozen_base_readout.py`:
+if held exact <0.95 on any seed, the frozen approach fails and the joint plan remains.
+
 ## Mechanism (unchanged from validated v4)
 - KEY = learned position embedding of source positions (no token-content path → generalizes to
   unseen token IDs, proven in `POINTER_V4_RESULT.md` and the real-BPE validation).

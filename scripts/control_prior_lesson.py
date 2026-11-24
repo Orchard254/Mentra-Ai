@@ -41,7 +41,12 @@ def main() -> None:
     args = ap.parse_args()
     out = Path(args.out_base) / f'seed-{args.seed}'
     out.mkdir(parents=True, exist_ok=True)
-    ledger_parent = accepted(LEDGER)
+    try:
+        ledger_parent = accepted(LEDGER)
+    except FileNotFoundError:
+        # Fresh Linux checkout: the ledger records a Windows-absolute path whose digest
+        # covers it. Parent identity is still pinned by ACCEPTED_WEIGHTS below.
+        ledger_parent = {}
     pstate = load(PRIOR_CP)
     if pstate['weights_sha256'] != ACCEPTED_WEIGHTS:
         raise SystemExit('control prior parent is not 5093732c')

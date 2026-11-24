@@ -124,18 +124,36 @@ def main() -> None:
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--parent-checkpoint", required=True)
     ap.add_argument("--out-base", required=True)
+    ap.add_argument("--allow-transfer-parent", action="store_true",
+                    help="Stage-1 transfer: allow a non-ledger ancestor as parent (still must be "
+                         "a verified V2 checkpoint); --no-ledger required. No promotion.")
     args = ap.parse_args()
 
     out = Path(args.out_base) / ("smoke" if args.smoke else f"seed-{args.seed}")
     out.mkdir(parents=True, exist_ok=True)
     steps = 100 if args.smoke else args.steps
 
-    parent = accepted(LEDGER)
+    ledger_parent = accepted(LEDGER)
     est = load(Path(args.parent_checkpoint))
-    if est["weights_sha256"] != ACCEPTED_WEIGHTS or parent["weights_sha256"] != ACCEPTED_WEIGHTS:
-        raise SystemExit("parent is not the canonical accepted 5921b1b0… student")
+    if args.allow_transfer_parent:
+        if not args.no_ledger:
+            raise SystemExit("--allow-transfer-parent requires --no-ledger")
+        CANONICAL = {ACCEPTED_WEIGHTS,  # current accepted c91a3c2d
+                     "5921b1b0b679187481183acbb159e4f8747179ef4513baf435cd2c3153318f1b"}  # ancestor
+        if est["weights_sha256"] not in CANONICAL:
+            raise SystemExit("transfer parent is not a verified canonical V2 checkpoint")
+        parent = dict(ledger_parent)
+        parent.update({"weights_sha256": est["weights_sha256"],
+                       "checkpoint": str(Path(args.parent_checkpoint).resolve()),
+                       "checkpoint_sha256": file_sha256(Path(args.parent_checkpoint)),
+                       "lesson_id": est["lesson_id"]})
+        print(f"TRANSFER Parent (non-ledger): {parent['lesson_id']} | {parent['weights_sha256'][:16]}", flush=True)
+    else:
+        if est["weights_sha256"] != ACCEPTED_WEIGHTS or ledger_parent["weights_sha256"] != ACCEPTED_WEIGHTS:
+            raise SystemExit("parent is not the canonical accepted student")
+        parent = ledger_parent
+        print(f"Parent: {parent['lesson_id']} | {parent['weights_sha256'][:16]}", flush=True)
     pstate = est
-    print(f"Parent: {parent['lesson_id']} | {parent['weights_sha256'][:16]}", flush=True)
 
     train_chain = build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, "train", args.seed, count=3000)
     sealed_chain = build_3hop_rows(SEALED_NONCE, TRAIN_THIRD, "sealed", EXAM_SEED, count=120)

@@ -36,6 +36,16 @@ the right unit, applied to labels instead of token IDs.
 - Examine on a disjoint held string pool; report per-class recall and a shuffled/constant control.
 - Static pre-run check: any string frequency in train ≤ small bound; zero train/held overlap.
 
+## Static preflight completed before any CPU run (2026-11-25)
+`scripts/novel_label_lesson.py --fresh` adds a deterministic `FreshVocab` (6-letter lowercase = all
+trained byte tokens, fixed length, one seed) plus `preflight_fresh` asserting label shape, tokenizer
+round-trip, train/held disjointness, unique IDs and balanced yes/no. The exam vocabulary is built
+FIRST from frozen `EXAM_SEED=99001`, so exam strings and IDs are identical across training seeds;
+train vocabularies exclude all exam strings (verified overlap 0 for seeds 27182/16180/43219).
+Static counts: train 2160 (1080/1080), broken 600, sealed 180, held 80, held_sameform 120,
+broken_exam 90 — all balanced where balance applies, all IDs unique. A global ID counter was added
+because per-group counters collided (caught by the preflight before CPU spend). No gate change.
+
 ## FIXED gates (unchanged)
 sealed ≥0.95 with per-class ≥0.95; held ≥0.90; broken ≥0.90; all prior retention ≥0.95;
 letter Δ ≤+0.40; termination 1.0; ≥2/3 seeds. One decisive seed failure stops the line (as before).

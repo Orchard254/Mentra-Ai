@@ -5,7 +5,7 @@ three-fact chains whose labels are NOVEL, and gates on a DIFFERENT held-novel vo
 held-out question phrasings. Full three-hop/category/two-hop rehearsal + 3000 abstain rows.
 """
 from __future__ import annotations
-import argparse, json, random, time
+import argparse, json, random, string, time
 from pathlib import Path
 
 import torch
@@ -94,12 +94,103 @@ def build_broken(triples, forms, split, seed, count):
     return rows
 
 
+_FRESH_ID = 0
+
+
+def _fresh_id(prefix: str, split: str) -> str:
+    """Single global counter: IDs must be unique ACROSS row groups, not within each one."""
+    global _FRESH_ID
+    _FRESH_ID += 1
+    return f'{prefix}-{split}-{_FRESH_ID:07d}'
+
+
+class FreshVocab:
+    """Deterministic, byte-trained, fixed-length labels with train/held string disjointness.
+
+    Contract from research/DESIGN_FUTURE_PROOFING.md: labels are lowercase ASCII letters (all
+    trained byte tokens), fixed length, generated from one seed, and split into disjoint pools.
+    Each pool string is used at most twice (as a category or superfamily label).
+    """
+    def __init__(self, seed: int, n_train: int = 6000, n_held: int = 2400, length: int = 6,
+                 exclude: set[str] | None = None):
+        rng = random.Random(seed)
+        seen, pool = set(exclude or ()), []
+        while len(pool) < n_train + n_held:
+            s = ''.join(rng.choice(string.ascii_lowercase) for _ in range(length))
+            if s not in seen:
+                seen.add(s); pool.append(s)
+        self.train, self.held = pool[:n_train], pool[n_train:]
+        self._cursor = {'train': 0, 'sealed': 0, 'development': 0, 'held': 0}
+
+    def triple(self, split: str) -> tuple[str, str, str]:
+        pool = self.train if split == 'train' else self.held
+        i = self._cursor.setdefault(split, 0)
+        self._cursor[split] = i + 3
+        if i + 3 > len(pool):
+            raise RuntimeError('fresh label pool exhausted')
+        return pool[i], pool[i + 1], pool[i + 2]
+
+    def other_s(self, split: str, s: str) -> str:
+        pool = self.train if split == 'train' else self.held
+        i = (pool.index(s) + 1) % len(pool)
+        return pool[i] if pool[i] != s else pool[(i + 1) % len(pool)]
+
+
+def build_fresh_rows(vocab: FreshVocab, forms, split: str, count: int) -> list[dict]:
+    """Balanced minimal pairs with fresh labels; identical passage, only queried group changes."""
+    rows = []
+    for _ in range(count):
+        b, c, s = vocab.triple(split)
+        s2 = vocab.other_s(split, s)
+        a = ENTITIES[len(rows) % len(ENTITIES)]
+        passage = f'{a} is a young {b}. The {b} is a {c}. '
+        for form in forms:
+            stated = passage + form.format(c=c, s=s)
+            for want, q in (('yes', s), ('no', s2)):
+                text = f'{stated} {QUESTION.format(a=a, q=q)}\n{want}.'
+                rows.append(make_doc(_fresh_id('fresh', split), text, split,
+                                     f'fresh-label:{split}:v1'))
+    return rows
+
+
+def build_fresh_broken(vocab: FreshVocab, forms, split: str, count: int) -> list[dict]:
+    """Third fact about a DIFFERENT fresh category; query its superfamily => no."""
+    rows = []
+    for _ in range(count):
+        b1, c1, _ = vocab.triple(split)
+        b2, c2, s2 = vocab.triple(split)
+        for form in forms:
+            a = ENTITIES[len(rows) % len(ENTITIES)]
+            passage = f'{a} is a young {b1}. The {b1} is a {c1}. {form.format(c=c2, s=s2)}'
+            text = f'{passage} {QUESTION.format(a=a, q=s2)}\nno.'
+            rows.append(make_doc(_fresh_id('freshbroken', split), text, split,
+                                 f'fresh-broken:{split}:v1'))
+    return rows
+
+
+def preflight_fresh(vocab: FreshVocab, tok: ByteBPE, rows: list[dict]) -> None:
+    """Static contract check before any CPU spend (Rule 4)."""
+    assert not (set(vocab.train) & set(vocab.held)), 'train/held string overlap'
+    all_strings = set(vocab.train) | set(vocab.held)
+    assert len(all_strings) == len(vocab.train) + len(vocab.held), 'duplicate generated label'
+    for s in list(vocab.train[:8]) + list(vocab.held[:8]):
+        assert len(s) == 6 and all(ch in string.ascii_lowercase for ch in s), 'label shape'
+        assert tok.decode(tok.encode(s)) == s, 'label does not round-trip through frozen tokenizer'
+    ids = [r['id'] for r in rows]
+    assert len(ids) == len(set(ids)), 'duplicate record ids'
+    yes = sum(r['text'].rstrip().endswith('yes.') for r in rows)
+    no = sum(r['text'].rstrip().endswith('no.') for r in rows)
+    assert yes and no, 'unbalanced labels'
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, default=27182)
     ap.add_argument('--steps', type=int, default=2800)
     ap.add_argument('--out-base', required=True)
     ap.add_argument('--smoke', action='store_true')
+    ap.add_argument('--fresh', action='store_true',
+                    help='fresh-label-per-step design (FRESH_LABEL_COMPOSITION_PLAN.md)')
     args = ap.parse_args()
     out = Path(args.out_base) / ('smoke' if args.smoke else f'seed-{args.seed}')
     out.mkdir(parents=True, exist_ok=True)
@@ -110,15 +201,29 @@ def main() -> None:
     if pstate['weights_sha256'] != parent['weights_sha256']:
         raise SystemExit('parent is not the accepted student')
 
-    # NEW SKILL (train-novel vocab) + held-novel exam with held-out phrasings
-    train_new = build_rows(TRAIN_TRIPLES, TRAIN_THIRD_FORMS, 'train', args.seed, count=2400)
-    sealed = build_rows(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'sealed', EXAM_SEED, count=120)
-    held = build_rows(HELD_TRIPLES, HELD_THIRD_FORMS, 'development', EXAM_SEED, count=80)
-    held_same_form = build_rows(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'development', EXAM_SEED, count=80)
-    broken = build_broken(TRAIN_TRIPLES, TRAIN_THIRD_FORMS, 'train', args.seed, count=1200)
-    broken_exam = build_broken(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'development', EXAM_SEED, count=60)
-
     tok = ByteBPE.load(TOK)
+    if args.fresh:
+        # Fresh labels every step; exam labels are frozen by EXAM_SEED across all training seeds.
+        exam_vocab = FreshVocab(EXAM_SEED)  # frozen across ALL training seeds
+        train_vocab = FreshVocab(args.seed,
+                                 exclude=set(exam_vocab.train) | set(exam_vocab.held))
+        train_new = build_fresh_rows(train_vocab, TRAIN_THIRD_FORMS, 'train', count=360)
+        broken = build_fresh_broken(train_vocab, TRAIN_THIRD_FORMS, 'train', count=200)
+        sealed = build_fresh_rows(exam_vocab, TRAIN_THIRD_FORMS, 'sealed', count=30)
+        held = build_fresh_rows(exam_vocab, HELD_THIRD_FORMS, 'development', count=20)
+        held_same_form = build_fresh_rows(exam_vocab, TRAIN_THIRD_FORMS, 'development', count=20)
+        broken_exam = build_fresh_broken(exam_vocab, TRAIN_THIRD_FORMS, 'development', count=30)
+        preflight_fresh(train_vocab, tok, train_new + broken)
+        preflight_fresh(exam_vocab, tok, sealed + held + held_same_form + broken_exam)
+        print('fresh-label preflight OK', flush=True)
+    else:
+        # Fixed-vocabulary design (retracted as a failure; kept for reproducibility).
+        train_new = build_rows(TRAIN_TRIPLES, TRAIN_THIRD_FORMS, 'train', args.seed, count=2400)
+        sealed = build_rows(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'sealed', EXAM_SEED, count=120)
+        held = build_rows(HELD_TRIPLES, HELD_THIRD_FORMS, 'development', EXAM_SEED, count=80)
+        held_same_form = build_rows(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'development', EXAM_SEED, count=80)
+        broken = build_broken(TRAIN_TRIPLES, TRAIN_THIRD_FORMS, 'train', args.seed, count=1200)
+        broken_exam = build_broken(HELD_TRIPLES, TRAIN_THIRD_FORMS, 'development', EXAM_SEED, count=60)
     # retention exams: all prior accepted skills (coverage contract)
     hop2_exam = build_2hop_rows(SEALED_NONCE, HOP2_FORMS, 'development', EXAM_SEED, count=80)
     cat_exam = build_category_rows(SEALED_NONCE, CAT_FORMS, 'development', EXAM_SEED, count=80)

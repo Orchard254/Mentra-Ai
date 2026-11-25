@@ -180,21 +180,23 @@ def build_fresh_broken_pairs(vocab: FreshVocab, forms, split: str, count: int) -
     """Balanced minimal pairs with a distractor chain: identical passage, only the queried
     group changes — the true chain (yes) vs the distractor chain (no)."""
     rows = []
-    for _ in range(count):
+    for i in range(count):
         b1, c1, s1 = vocab.triple(split)
         b2, c2, s2 = vocab.triple(split)
         if s2 == s1:
             continue
         a = ENTITIES[len(rows) % len(ENTITIES)]
+        # Counterbalance fact order: a fixed order lets a recency shortcut solve the exam.
+        order = i % 2
         for form in forms:
             true_fact = form.format(c=c1, s=s1)
             distractor = 'the ' + form.format(c=c2, s=s2)[4:]  # lowercase leading "The"
-            passage = (f'{a} is a young {b1}. The {b1} is a {c1}. '
-                       f'{true_fact} But {distractor}')
+            facts = f'{true_fact} But {distractor}' if order == 0 else f'{distractor} But {true_fact}'
+            passage = f'{a} is a young {b1}. The {b1} is a {c1}. {facts}'
             for want, q in (('yes', s1), ('no', s2)):
                 text = f'{passage} {QUESTION.format(a=a, q=q)}\n{want}.'
                 rows.append(make_doc(_fresh_id('brokenpair', split), text, split,
-                                     f'fresh-broken-pair:{split}:v1'))
+                                     f'fresh-broken-pair:{split}:v1:order{order}'))
     return rows
 
 
@@ -267,6 +269,10 @@ def preflight_complete(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: Byt
             passages.setdefault(passage, set()).add(answer.strip())
         assert passages and all(v == {'yes.', 'no.'} for v in passages.values()), \
             f'{name}: positive/negative pairs do not share identical passages'
+        orders = [r['family'].rsplit('order', 1)[-1] for r in rows]
+        n0, n1 = orders.count('0'), orders.count('1')
+        assert n0 > 0 and n1 > 0 and abs(n0 - n1) <= max(n0, n1) * 0.1, \
+            f'{name}: fact order not counterbalanced ({n0}/{n1}) — recency shortcut possible'
     ids = [r['id'] for r in all_rows]
     assert len(ids) == len(set(ids)), 'duplicate record id across groups'
 

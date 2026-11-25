@@ -28,6 +28,10 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   sealed 0.4625 / held 0.4688, all six new-skill gates fail; retention all ≥0.9938. Trained labels
   answered 8/8, held labels always "no" — memorization, not composition. Recipe not run on other
   seeds (one decisive failure); no promotion.
+- **Subject-binding lesson — FAILED decisively** (`SUBJECT_BINDING_RESULT.md`): binding 0.5042 at
+  chance across block/interleaved, all question positions and both chain orders; sanity 0.7688;
+  held 0.9250 passes but sealed 0.8854 and all other gates fail. Data-only path closed; any binding
+  mechanism is architecture-level and needs owner direction. No promotion.
 - **Fresh-label-per-step lesson — FAILED** (`FRESH_LABEL_COMPOSITION_RESULT.md`): sealed 0.8667 (up
   from 0.4625), held unseen-phrasing 0.725, held-same-form 0.850, broken 0.4444; retention intact.
   Fresh labels partly taught the comparison but two omitted recipe elements (only 3 trained

@@ -1,5 +1,11 @@
 # V2 consolidated learning report — accepted student (2026-11-23)
 
+> **Correction 2026-11-25:** this report is a historical snapshot. The authoritative accepted
+> student is `V2/comprehension/three-hop-integration`, weights `c91a3c2d…b990`, file SHA
+> `9595fb7f…558c` — **always read `output/academy/ledger/accepted.json` and verify SHA before use**.
+> The table below (`5921b1b0…`) records the earlier two-hop acceptance and is preserved as history.
+> Current active/closed lines are indexed in `research/V2_RESEARCH_STATUS.md` (2026-11-25 update).
+
 This is the contract-mandated consolidated record for the currently accepted V2 student. It
 gathers checkpoint digests, data provenance, new-skill performance, prior-skill retention, and
 honest cost/limit notation in one artifact. Source of truth for acceptance is

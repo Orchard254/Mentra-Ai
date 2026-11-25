@@ -81,6 +81,24 @@ Static run: `BINDING PREFLIGHT OK`; train block 360 / interleaved 360, exam bloc
 interleaved 120, train/exam string overlap 0. Inspected rows show two chains, four queries, and
 correct yes/no labels.
 
+## Review corrections verified (2026-11-25, commit `368d726e`)
+The review found four gaps; all are now fixed and re-verified statically:
+1. **Interleaved orientation** was fixed (A's facts always first). It is now reversed in half the
+   passages. Verified: train block a1first/a2first = 180/180, interleaved = 180/180; exam 60/60
+   for each arrangement.
+2. **Question-position balance** was not checked. Now each passage uses one of four fixed query
+   rotations; verified exactly 90 yes / 90 no at each of the four positions in train, 30/30 in exam
+   (random shuffling had produced 81/99 at position 1 — preflight caught it).
+3. **Position and chain-order reporting** added to `eval_results.json`:
+   `binding_by_arrangement`, `binding_by_position`, `binding_by_chain_order`, each with n, acc,
+   yes-recall and no-recall.
+4. **Exact four unique queries per passage** now asserted (2 subjects × 2 superfamilies, each
+   subject exactly one yes and one no), not merely answer counts.
+
+`BINDING PREFLIGHT OK after review corrections`; train/exam string overlap 0; inspected rows show
+correct labels. No training, no architecture change, no promotion.
+
 ## Decision
 Implementation and static verification complete. **No training run started**, no architecture
-change, no promotion, `c91a3c2d…` frozen. Request separate owner approval before any multi-hour run.
+change, no promotion, `c91a3c2d…` frozen. The earlier go-ahead was superseded by the review's
+"training not authorized until corrected code and evidence are reviewed"; request fresh approval.

@@ -24,6 +24,10 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   three-hop rehearsal allocation (or uncertainty-selected anchors), pre-registered before running.
 - **Active — uncertainty loop 2:** rehearsal fix (add three-hop rows) re-running after an output-dir
   collision was fixed (`UNCERTAINTY_LOOP2_FIX_PLAN.md`, `UNCERTAINTY_LOOP2_PARTIAL.md`). No verdict yet.
+- **Novel-label composition lesson — FAILED** (`NOVEL_LABEL_COMPOSITION_RESULT.md`): seed 27182
+  sealed 0.4625 / held 0.4688, all six new-skill gates fail; retention all ≥0.9938. Trained labels
+  answered 8/8, held labels always "no" — memorization, not composition. Recipe not run on other
+  seeds (one decisive failure); no promotion.
 - **Colab:** direct GitHub clone works; accepted-lineage digest is not reproducible there —
   research arm uses file-SHA-trusted portable loader (`COLAB_PORTABILITY_FINDING.md`). No promotion.
 

@@ -28,6 +28,11 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   sealed 0.4625 / held 0.4688, all six new-skill gates fail; retention all ≥0.9938. Trained labels
   answered 8/8, held labels always "no" — memorization, not composition. Recipe not run on other
   seeds (one decisive failure); no promotion.
+- **Fresh-label-per-step lesson — FAILED** (`FRESH_LABEL_COMPOSITION_RESULT.md`): sealed 0.8667 (up
+  from 0.4625), held unseen-phrasing 0.725, held-same-form 0.850, broken 0.4444; retention intact.
+  Fresh labels partly taught the comparison but two omitted recipe elements (only 3 trained
+  templates; no-only broken rows) caused the remaining failures. No promotion. Complete recipe
+  pre-registered at `COMPLETE_RECIPE_FRESH_PLAN.md`, not run.
 - **Held-label availability probe — H0 representation failure** (`HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`):
   string-disjoint probes 0.456–0.515 ≤ shuffle max; row-split positive control 1.000 at L3/final.
   No general equality code exists for unseen label strings → a read-out mechanism cannot help; the

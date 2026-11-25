@@ -23,6 +23,19 @@ Add `--transfer-control-weights <sha>` to `three_hop_lesson.py`:
 The expected SHA is **recorded from Stage 1's actual output** (not chosen after seeing Stage 2
 results), preserving the pinned-parent invariant. No ledger write; no promotion.
 
+## Harness smoke (PASSED — 2026-11-25, before the long run)
+Command used the verified local control checkpoint `6247f6f6…` with the pinned SHA and `--smoke`:
+`TRANSFER Parent (non-ledger): V2/transfer-control/irrelevant-prior | 6247f6f6b36e800e`
+`Status: PASSED | failed=[] | sealed=0.9792 yes=1.0 no=0.9583 | held=0.9938 broken=0.9833 | abstain=1.0 twohop=0.9563`
+This validates the harness and the pin; a 100-step smoke is **not** the fixed-gate result.
+
+## Seed-matching caveat (recorded before scoring)
+Only Stage 1 seed 27182 exists, so Stage 2 seed 27182 from that control checkpoint is the strictly
+matched arm. Arm A's three-hop results cover 3 seeds. Any additional Stage 2 seeds would share the
+same Stage 1 ancestor (not per-seed matched control) and must be reported as such, not silently
+pooled into a 3-seed transfer claim. ≥2/3 seeds remains the fixed gate; with fewer matched seeds the
+verdict is bounded and must be labeled suggestive, not established.
+
 ## FIXED gates (unchanged, from TRANSFER_MATCHED_DESIGN_V3.md)
 Same sealed/held/broken/retention/termination/letter gates as Arm A; compare steps-to-95%-of-final
 and held accuracy on ≥2/3 seeds. If Arm B fails a format/retention gate, the arm is invalid and no

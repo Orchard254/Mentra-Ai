@@ -28,6 +28,12 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   sealed 0.4625 / held 0.4688, all six new-skill gates fail; retention all ≥0.9938. Trained labels
   answered 8/8, held labels always "no" — memorization, not composition. Recipe not run on other
   seeds (one decisive failure); no promotion.
+- **Held-label availability probe — H0 representation failure** (`HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`):
+  string-disjoint probes 0.456–0.515 ≤ shuffle max; row-split positive control 1.000 at L3/final.
+  No general equality code exists for unseen label strings → a read-out mechanism cannot help; the
+  next intervention must teach a label-invariant comparison (`FRESH_LABEL_COMPOSITION_PLAN.md`,
+  implemented with static preflight at `24dce949`; smoke in flight). No core/scorer change
+  (`DESIGN_FUTURE_PROOFING.md`).
 - **Colab:** direct GitHub clone works; accepted-lineage digest is not reproducible there —
   research arm uses file-SHA-trusted portable loader (`COLAB_PORTABILITY_FINDING.md`). No promotion.
 

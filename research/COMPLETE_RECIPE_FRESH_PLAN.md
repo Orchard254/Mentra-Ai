@@ -26,6 +26,20 @@ one coherent pass, so another failure is informative about the idea rather than 
 6. **Static preflight**: round-trip, disjointness, fixed length, unique global IDs, balance,
    template counts — before any CPU spend. No scorer change mid-evaluation.
 
+## Static verification completed (2026-11-25, NO training run)
+`scripts/novel_label_lesson.py --complete` compiled and its preflight ran standalone:
+- `PREFLIGHT OK` — 8 trained templates present, both held-out templates present in held rows,
+  all 8400 generated labels round-trip through the frozen tokenizer, distinct-row usage ≤48
+  (bound derived from 8 templates × 6), train/exam label overlap 0, all global IDs unique.
+- Broken pairs: each passage appears with BOTH `yes.` and `no.` (verified by passage-keyed check).
+- Counts: train 4320 (2160/2160), broken 2400 (1200/1200), sealed 480 (240/240),
+  held 80 (40/40, unseen phrasings), held-same-form 320 (160/160), broken_exam 480 (240/240).
+- Inspected examples: broken passage states the true chain and a distractor chain, with the two
+  queries differing only in which superfamily is asked about; held row uses an unseen phrasing
+  with fresh labels. The old no-only `build_fresh_broken` is NOT used in this mode.
+- Two preflight self-bugs were found and fixed before CPU spend (literal-placeholder template check;
+  question included in the passage key). No training started.
+
 ## FIXED gates (unchanged)
 sealed ≥0.95 with per-class ≥0.95; held ≥0.90 (unseen phrasings AND unseen labels);
 held-same-form ≥0.90; broken ≥0.90; all prior retention ≥0.95; letter Δ ≤+0.40; ≥2/3 seeds.

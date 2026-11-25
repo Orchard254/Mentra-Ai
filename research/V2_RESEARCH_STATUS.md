@@ -4,6 +4,24 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-25 update (newest — supersedes stale notes below)
+- Accepted student remains `c91a3c2d…` (verify SHA each turn from `output/academy/ledger/accepted.json`).
+  Adapter stays separate/opt-in; nothing promoted from research.
+- **Closed — learned-query lookup:** held-out categories ≈ chance (`RELATION_VS_LOOKUP_RESULT.md`).
+- **Closed — native-reasoning selection:** unstated superfamily 0.500 vs stated 1.000
+  (`NATIVE_REASONING_PROBE_RESULT.md`).
+- **Closed — in-context novel-label composition:** real-label yes-recall 1.000 vs novel 0.222
+  (`IN_CONTEXT_COMPOSITION_RESULT.md`; earlier malformed 2-fact numbers retracted there).
+  Combined verdict: the student composes trained labels, but cannot retrieve unstated relations
+  nor compose unseen label strings. General knowledge-driven QA remains unestablished.
+- **Active — matched-cost transfer:** Stage 1 control-prior running locally and on Colab; Stage 2
+  harness pinned via `--transfer-control-weights` (`TRANSFER_MATCHED_DESIGN_V3.md`,
+  `TRANSFER_STAGE2_HARNESS_PLAN.md`). No verdict yet.
+- **Active — uncertainty loop 2:** rehearsal fix (add three-hop rows) re-running after an output-dir
+  collision was fixed (`UNCERTAINTY_LOOP2_FIX_PLAN.md`, `UNCERTAINTY_LOOP2_PARTIAL.md`). No verdict yet.
+- **Colab:** direct GitHub clone works; accepted-lineage digest is not reproducible there —
+  research arm uses file-SHA-trusted portable loader (`COLAB_PORTABILITY_FINDING.md`). No promotion.
+
 ## Accepted student (active lineage, protected)
 - Lesson `V2/comprehension/three-hop-integration`, weights `c91a3c2d07ab…` (PROMOTED 2026-11-24, parent `5921b1b0…`).
 - Authoritative record: `output/academy/ledger` (verified SHA at last check).

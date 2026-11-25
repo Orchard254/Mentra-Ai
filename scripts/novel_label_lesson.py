@@ -217,7 +217,7 @@ def build_fresh_broken_pairs(vocab: FreshVocab, forms, split: str, count: int) -
 
 
 def build_binding_rows(vocab: FreshVocab, forms, split: str, count: int,
-                       seed: int) -> list[dict]:
+                       seed: int, tether: bool = False) -> list[dict]:
     """Two subjects, two competing chains; all four subject x group queries per passage.
 
     Arrangements: 'block' (complete chain per subject, order counterbalanced) and
@@ -232,8 +232,15 @@ def build_binding_rows(vocab: FreshVocab, forms, split: str, count: int,
             continue
         a1, a2 = vocab.subject(split), vocab.subject(split)
         form = forms[i % len(forms)]
-        f1 = [f'{a1} is a young {b1}.', f'The {b1} is a {c1}.', form.format(c=c1, s=s1)]
-        f2 = [f'{a2} is a young {b2}.', f'The {b2} is a {c2}.', form.format(c=c2, s=s2)]
+        if tether:
+            # Every step repeats the subject: the chain is explicitly bound to it.
+            t1 = form.replace('The ', f"{a1}'s ", 1).format(c=c1, s=s1)
+            t2 = form.replace('The ', f"{a2}'s ", 1).format(c=c2, s=s2)
+            f1 = [f'{a1} is a young {b1}.', f"{a1}'s {b1} is a {c1}.", t1]
+            f2 = [f'{a2} is a young {b2}.', f"{a2}'s {b2} is a {c2}.", t2]
+        else:
+            f1 = [f'{a1} is a young {b1}.', f'The {b1} is a {c1}.', form.format(c=c1, s=s1)]
+            f2 = [f'{a2} is a young {b2}.', f'The {b2} is a {c2}.', form.format(c=c2, s=s2)]
         arrangement = 'block' if i % 2 == 0 else 'interleaved'
         flip = (i // 2) % 2 == 1
         if arrangement == 'block':
@@ -386,8 +393,13 @@ def preflight_binding(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: Byte
                     f'{name}: subject does not have exactly one yes and one no'
         # Binding rows use only trained templates; held-out templates belong to the `held` set.
         for tmpl in COMPLETE_TRAIN_FORMS:
-            pattern = re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
-            assert any(pattern.search(r['text']) for r in rows), f'{name}: template unused: {tmpl}'
+            plain = re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
+            tethered = re.compile(re.escape(tmpl.replace('The ', 'ZZZ ', 1))
+                                  .replace('ZZZ', r"\w+'s")
+                                  .replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
+            assert (any(plain.search(r['text']) for r in rows) or
+                    any(tethered.search(r['text']) for r in rows)), \
+                f'{name}: template unused: {tmpl}'
     ids = [r['id'] for r in train_rows + exam_rows + sanity_rows]
     assert len(ids) == len(set(ids)), 'duplicate record id'
     s_yes = sum(r['text'].rstrip().endswith('yes.') for r in sanity_rows)
@@ -409,6 +421,9 @@ def main() -> None:
     ap.add_argument('--binding', action='store_true',
                     help='subject-to-chain binding design (SUBJECT_BINDING_DESIGN.md): two subjects, '
                          'two competing chains, block/interleaved arrangements reported separately')
+    ap.add_argument('--tether', action='store_true',
+                    help='subject-tethered chain design (SUBJECT_TETHER_DESIGN.md): every chain step '
+                         'repeats its subject; untethered control reported separately')
     args = ap.parse_args()
     out = Path(args.out_base) / ('smoke' if args.smoke else f'seed-{args.seed}')
     out.mkdir(parents=True, exist_ok=True)
@@ -420,8 +435,29 @@ def main() -> None:
         raise SystemExit('parent is not the accepted student')
 
     tok = ByteBPE.load(TOK)
-    binding_exam, sanity, binding_train = [], [], []
-    if args.binding:
+    binding_exam, sanity, binding_train, untethered_exam = [], [], [], []
+    if args.tether:
+        exam_vocab = FreshVocab(EXAM_SEED)  # frozen subjects AND labels
+        train_vocab = FreshVocab(args.seed, exclude=exam_vocab.all_strings)
+        binding_train = build_binding_rows(train_vocab, COMPLETE_TRAIN_FORMS, 'train',
+                                           count=180, seed=args.seed, tether=True)
+        train_new = binding_train
+        broken = build_fresh_broken_pairs(train_vocab, COMPLETE_TRAIN_FORMS, 'train', count=100)
+        binding_exam = build_binding_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development',
+                                          count=60, seed=EXAM_SEED, tether=True)
+        # Mechanism control: identical strings/format except the subject tether is absent.
+        untethered_exam = build_binding_rows(FreshVocab(EXAM_SEED), COMPLETE_TRAIN_FORMS,
+                                             'development', count=60, seed=EXAM_SEED, tether=False)
+        sanity = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development', count=20)
+        sealed = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'sealed', count=30)
+        held = build_fresh_rows(exam_vocab, HELD_THIRD_FORMS, 'development', count=20)
+        held_same_form = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development', count=20)
+        broken_exam = build_fresh_broken_pairs(exam_vocab, COMPLETE_TRAIN_FORMS,
+                                               'development', count=30)
+        preflight_binding(train_vocab, exam_vocab, tok, binding_train, binding_exam, sanity)
+        preflight_binding(train_vocab, exam_vocab, tok, binding_train, untethered_exam, sanity)
+        print('tether preflight OK', flush=True)
+    elif args.binding:
         # Two subjects + two competing chains; block/interleaved arrangements, shuffled questions.
         exam_vocab = FreshVocab(EXAM_SEED)  # frozen subjects AND labels across training seeds
         train_vocab = FreshVocab(args.seed, exclude=exam_vocab.all_strings)
@@ -524,8 +560,8 @@ def main() -> None:
             continue
         seen_ids.add(r['id']); seen_text.add(key); records.append(r)
     training_ids = tuple(r['id'] for r in rehearsal + train_new + broken if r['id'] in seen_ids)
-    dev_ids = tuple(r['id'] for r in sealed + held + held_same_form + binding_exam + sanity
-                    if r['id'] in seen_ids)
+    dev_ids = tuple(r['id'] for r in sealed + held + held_same_form + binding_exam
+                    + untethered_exam + sanity if r['id'] in seen_ids)
     origin = {**pstate, 'replay_ids': (), 'retention_ids': tuple(i for i in retention_ids if i in seen_ids),
               'parent': {'sha256': parent['checkpoint_sha256'], 'weights_sha256': parent['weights_sha256'],
                          'lesson_id': parent['lesson_id'], 'path': parent['checkpoint']}}
@@ -554,9 +590,11 @@ def main() -> None:
         'abstain': detailed_exam(model, tokenizer, abstain_exam),
         'facts': detailed_exam(model, tokenizer, fact_exam),
     }
-    if args.binding:
+    if args.binding or args.tether:
         scores['binding'] = detailed_exam(model, tokenizer, binding_exam)
         scores['sanity'] = detailed_exam(model, tokenizer, sanity)
+        if args.tether:
+            scores['untethered_control'] = detailed_exam(model, tokenizer, untethered_exam)
     prior_win = windows(retention_rows, tok, 64, split='development')
     before = next_token_metrics(restore_model(load(parent['checkpoint'])), prior_win)['loss']
     after = next_token_metrics(model, prior_win)['loss']
@@ -572,13 +610,14 @@ def main() -> None:
            for k in ['twohop', 'category', 'agent', 'patient', 'twofact', 'abstain', 'facts']},
         'letter<=0.40': (after - before) <= 0.40,
     }
-    if args.binding:
+    if args.binding or args.tether:
         checks['binding>=0.90'] = scores['binding']['exact_accuracy'] >= 0.90
         checks['binding_yes>=0.95'] = scores['binding']['yes_recall'] >= 0.95
         checks['binding_no>=0.95'] = scores['binding']['no_recall'] >= 0.95
         checks['sanity>=0.95'] = scores['sanity']['exact_accuracy'] >= 0.95
     passed = all(checks.values())
-    result = {'lesson_id': ('V2/comprehension/subject-binding' if args.binding
+    result = {'lesson_id': ('V2/comprehension/subject-tether' if args.tether else
+                            'V2/comprehension/subject-binding' if args.binding
                             else 'V2/comprehension/novel-label-composition'), 'seed': args.seed,
               'steps': steps, 'wall_time_sec': wall, 'passed': passed,
               'failed_gates': [k for k, v in checks.items() if not v],
@@ -587,7 +626,7 @@ def main() -> None:
                          for k, v in scores.items()},
               'letter_loss_before': before, 'letter_loss_after': after,
               'weights': state['weights_sha256'], 'checkpoint': str(report['checkpoint'])}
-    if args.binding:
+    if args.binding or args.tether:
         # Review requirement: report block and interleaved arrangements SEPARATELY,
         # so an aggregate cannot hide a positional shortcut.
         by_arrangement = {}

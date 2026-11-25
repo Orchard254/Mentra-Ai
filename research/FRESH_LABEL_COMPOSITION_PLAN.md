@@ -4,6 +4,13 @@ Status: **pre-registered design**, not run. Follows the decisive failure of the 
 novel-label lesson (`NOVEL_LABEL_COMPOSITION_RESULT.md`: sealed 0.4625, held 0.4688; trained pairs
 8/8 correct, held labels always "no").
 
+## Evidence that selects this design (2026-11-25)
+`HELD_LABEL_AVAILABILITY_PROBE_RESULT.md` rejected the availability/prior hypothesis: string-disjoint
+ridge probes scored 0.46–0.52 (≤ shuffle max 0.60–0.69) at every layer, while a row-split control
+over the same superfamilies reached 1.000 at L3/final. So the equality code is **label-specific and
+unavailable for new strings** — there is nothing for a selector/readout to tap. A training
+intervention that teaches a label-invariant comparison is the evidence-supported next step.
+
 ## Hypothesis (before running)
 The fixed 12-triple pool let the student **memorize label strings** (`NOVEL_LABEL_COMPOSITION_RESULT.md`;
 same failure mode as pointer v2, cognigraph #1158: train 1.0 / held 0.00 from a 260-string pool).
@@ -18,6 +25,12 @@ the right unit, applied to labels instead of token IDs.
   (parent, category, superfamily) triple per anchor from a large deterministic byte-BPE string pool
   using a per-step RNG; each string occurs in at most a few examples. Train and exam pools are
   **disjoint by generated string**, not by hand-picked vocabulary.
+- **Generator contract (from `DESIGN_FUTURE_PROOFING.md`, fixed before coding):** (1) build labels
+  from trained byte/merge tokens only — never held merge IDs with untrained embeddings; (2) derive
+  all labels from a fixed generator seed so sealed exams are reproducible across training seeds;
+  (3) fixed string length so a length prior cannot explain success; (4) max-usage bound per string
+  and zero train/exam string overlap; (5) full accepted-skill rehearsal and guard exams; (6) never
+  change the scorer mid-evaluation. Add a static preflight that asserts (1)–(4) before any CPU run.
 - Keep balanced yes/no minimal pairs (identical passage, only the queried superfamily changes),
   hard negatives from the same fresh pool, broken-chain pairs, held-out phrasings, frozen exam seed.
 - Examine on a disjoint held string pool; report per-class recall and a shuffled/constant control.

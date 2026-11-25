@@ -46,6 +46,18 @@ one coherent pass, so another failure is informative about the idea rather than 
 category 0.9812, agent/patient/twofact/abstain/facts 1.000), letter 4.9433 → 4.9179. Harness valid;
 smoke is not a gate result.
 
+## Correction after review (2026-11-25, commit `ccfbb3b6`)
+A review found that `build_fresh_broken_pairs()` looped over the 8 templates but never used
+`form`, so broken-chain rows had only fixed wording. A full run had already been launched; it was
+**stopped immediately** (no result produced, no checkpoint promoted). The generator now renders
+both the true chain and the distractor chain with the selected template; preflight additionally
+asserts every one of the 8 templates appears in the broken rows. Static re-verification:
+`PREFLIGHT OK after correction`, with sampled broken rows showing `is in` / `belongs to` variants
+and paired yes/no on identical passages. Parent re-verified from the ledger as
+`V2/comprehension/three-hop-integration` / `c91a3c2d…`; gate thresholds in the script re-read
+(sealed 0.95 + per-class, held 0.90, held_sameform 0.90, broken 0.90, retention 0.95, letter 0.40).
+**No full training run is active; corrected experiment awaits the go-ahead.**
+
 ## FIXED gates (unchanged)
 sealed ≥0.95 with per-class ≥0.95; held ≥0.90 (unseen phrasings AND unseen labels);
 held-same-form ≥0.90; broken ≥0.90; all prior retention ≥0.95; letter Δ ≤+0.40; ≥2/3 seeds.

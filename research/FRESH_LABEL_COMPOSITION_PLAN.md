@@ -46,6 +46,13 @@ Static counts: train 2160 (1080/1080), broken 600, sealed 180, held 80, held_sam
 broken_exam 90 — all balanced where balance applies, all IDs unique. A global ID counter was added
 because per-group counters collided (caught by the preflight before CPU spend). No gate change.
 
+## Smoke check (2026-11-25, before full run)
+100-step `--fresh` smoke: preflight OK; new-skill gates fail as expected (sealed 0.6167, held 0.6875,
+held_sameform 0.7167, broken 0.3667), retention intact (two-hop/category 0.9938, agent/patient/
+twofact/facts 1.000, abstain 0.9667), letter 4.9433 → 5.0234 (+0.080). Harness valid; a smoke is
+not a gate result. Notably held > sealed here (held strings are generated once with a frozen seed
+and reused), so the smoke gives no early evidence of the fixed-vocabulary memorization signature.
+
 ## FIXED gates (unchanged)
 sealed ≥0.95 with per-class ≥0.95; held ≥0.90; broken ≥0.90; all prior retention ≥0.95;
 letter Δ ≤+0.40; termination 1.0; ≥2/3 seeds. One decisive seed failure stops the line (as before).

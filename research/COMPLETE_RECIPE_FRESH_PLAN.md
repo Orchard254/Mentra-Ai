@@ -40,6 +40,12 @@ one coherent pass, so another failure is informative about the idea rather than 
 - Two preflight self-bugs were found and fixed before CPU spend (literal-placeholder template check;
   question included in the passage key). No training started.
 
+## Smoke check (2026-11-25, before full run)
+100-step `--complete` smoke: `complete-recipe preflight OK`; new-skill gates fail as expected
+(sealed 0.5833, held 0.6375, held-same-form 0.5906, broken 0.4333), retention intact (two-hop 1.000,
+category 0.9812, agent/patient/twofact/abstain/facts 1.000), letter 4.9433 → 4.9179. Harness valid;
+smoke is not a gate result.
+
 ## FIXED gates (unchanged)
 sealed ≥0.95 with per-class ≥0.95; held ≥0.90 (unseen phrasings AND unseen labels);
 held-same-form ≥0.90; broken ≥0.90; all prior retention ≥0.95; letter Δ ≤+0.40; ≥2/3 seeds.

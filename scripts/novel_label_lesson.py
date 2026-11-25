@@ -5,7 +5,7 @@ three-fact chains whose labels are NOVEL, and gates on a DIFFERENT held-novel vo
 held-out question phrasings. Full three-hop/category/two-hop rehearsal + 3000 abstain rows.
 """
 from __future__ import annotations
-import argparse, json, random, string, time
+import argparse, json, random, re, string, time
 from pathlib import Path
 
 import torch
@@ -38,6 +38,14 @@ TRAIN_THIRD_FORMS = [
     'The {c} is in the {s} group.',
     'The {c} belongs to the {s} group.',
     'The {c} is a member of the {s} group.',
+]
+# Complete-recipe design (COMPLETE_RECIPE_FRESH_PLAN.md): 8 cover-balanced trained phrasings.
+COMPLETE_TRAIN_FORMS = TRAIN_THIRD_FORMS + [
+    'The {c} falls into the {s} group.',
+    'The {c} is listed in the {s} group.',
+    'The {c} is placed in the {s} group.',
+    'The {c} is categorized in the {s} group.',
+    'The {c} is part of the {s} group.',
 ]
 HELD_THIRD_FORMS = [
     'The {c} is classified in the {s} group.',
@@ -168,6 +176,26 @@ def build_fresh_broken(vocab: FreshVocab, forms, split: str, count: int) -> list
     return rows
 
 
+def build_fresh_broken_pairs(vocab: FreshVocab, forms, split: str, count: int) -> list[dict]:
+    """Balanced minimal pairs with a distractor chain: identical passage, only the queried
+    group changes — the true chain (yes) vs the distractor chain (no)."""
+    rows = []
+    for _ in range(count):
+        b1, c1, s1 = vocab.triple(split)
+        b2, c2, s2 = vocab.triple(split)
+        if s2 == s1:
+            continue
+        a = ENTITIES[len(rows) % len(ENTITIES)]
+        for form in forms:
+            passage = (f'{a} is a young {b1}. The {b1} is a {c1}. '
+                       f'The {c1} is in the {s1} group. But the {c2} is in the {s2} group.')
+            for want, q in (('yes', s1), ('no', s2)):
+                text = f'{passage} {QUESTION.format(a=a, q=q)}\n{want}.'
+                rows.append(make_doc(_fresh_id('brokenpair', split), text, split,
+                                     f'fresh-broken-pair:{split}:v1'))
+    return rows
+
+
 def preflight_fresh(vocab: FreshVocab, tok: ByteBPE, rows: list[dict]) -> None:
     """Static contract check before any CPU spend (Rule 4)."""
     assert not (set(vocab.train) & set(vocab.held)), 'train/held string overlap'
@@ -183,6 +211,62 @@ def preflight_fresh(vocab: FreshVocab, tok: ByteBPE, rows: list[dict]) -> None:
     assert yes and no, 'unbalanced labels'
 
 
+def preflight_complete(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: ByteBPE,
+                       train_rows: list[dict], broken_rows: list[dict],
+                       sealed: list[dict], held: list[dict], held_same: list[dict],
+                       broken_exam: list[dict]) -> None:
+    """Complete-recipe contract check (COMPLETE_RECIPE_FRESH_PLAN.md), before CPU spend."""
+    # templates
+    assert len(COMPLETE_TRAIN_FORMS) == 8, 'need 8 trained templates'
+    assert len(HELD_THIRD_FORMS) == 2, 'need 2 held-out templates'
+    assert not (set(COMPLETE_TRAIN_FORMS) & set(HELD_THIRD_FORMS)), 'template overlap'
+    def rendered(tmpl: str) -> re.Pattern:
+        return re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
+    for tmpl in COMPLETE_TRAIN_FORMS:
+        pattern = rendered(tmpl)
+        assert any(pattern.search(r['text']) for r in train_rows), f'trained template unused: {tmpl}'
+    for tmpl in HELD_THIRD_FORMS:
+        pattern = rendered(tmpl)
+        assert any(pattern.search(r['text']) for r in held), f'held template unused: {tmpl}'
+    # label shape, round-trip over ALL labels, real frequency bound, disjoint pools
+    train_labels = set(train_vocab.train) | set(train_vocab.held)
+    exam_labels = set(exam_vocab.train) | set(exam_vocab.held)
+    assert not (train_labels & exam_labels), 'train/exam label overlap'
+    all_labels = train_labels | exam_labels
+    assert all(len(s) == 6 and all(ch in string.ascii_lowercase for ch in s) for s in all_labels)
+    for s in all_labels:
+        assert tok.decode(tok.encode(s)) == s, f'label fails tokenizer round-trip: {s}'
+    all_rows = train_rows + broken_rows + sealed + held + held_same + broken_exam
+    # Count DISTINCT rows each label appears in (token repeats inside a row do not add new
+    # memorization opportunities). Bound derives from the recipe: 8 templates x 2 answers,
+    # with a label also serving as a hard negative once and appearing in broken pairs.
+    usage: dict[str, set[str]] = {}
+    for r in all_rows:
+        for word in r['text'].split():
+            word = word.strip('.,?')
+            if word in all_labels:
+                usage.setdefault(word, set()).add(r['id'])
+    bound = len(COMPLETE_TRAIN_FORMS) * 6
+    assert usage and max(len(v) for v in usage.values()) <= bound, \
+        f'label row-usage bound exceeded: {max(len(v) for v in usage.values())} > {bound}'
+    # balance and identical-passage pairs
+    for name, rows in [('train', train_rows), ('sealed', sealed), ('held', held),
+                       ('held_same', held_same)]:
+        yes = sum(r['text'].rstrip().endswith('yes.') for r in rows)
+        no = sum(r['text'].rstrip().endswith('no.') for r in rows)
+        assert yes > 0 and no > 0, f'{name} must be balanced'
+    for name, rows in [('broken', broken_rows), ('broken_exam', broken_exam)]:
+        passages: dict[str, set[str]] = {}
+        for r in rows:
+            body, answer = r['text'].rsplit('\n', 1)
+            passage = body.rsplit(' Is ', 1)[0]   # exclude the question, which differs per pair
+            passages.setdefault(passage, set()).add(answer.strip())
+        assert passages and all(v == {'yes.', 'no.'} for v in passages.values()), \
+            f'{name}: positive/negative pairs do not share identical passages'
+    ids = [r['id'] for r in all_rows]
+    assert len(ids) == len(set(ids)), 'duplicate record id across groups'
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, default=27182)
@@ -191,6 +275,9 @@ def main() -> None:
     ap.add_argument('--smoke', action='store_true')
     ap.add_argument('--fresh', action='store_true',
                     help='fresh-label-per-step design (FRESH_LABEL_COMPOSITION_PLAN.md)')
+    ap.add_argument('--complete', action='store_true',
+                    help='complete-recipe design (COMPLETE_RECIPE_FRESH_PLAN.md): 8 templates, '
+                         '2 held out, balanced broken-chain pairs, fresh labels')
     args = ap.parse_args()
     out = Path(args.out_base) / ('smoke' if args.smoke else f'seed-{args.seed}')
     out.mkdir(parents=True, exist_ok=True)
@@ -202,7 +289,23 @@ def main() -> None:
         raise SystemExit('parent is not the accepted student')
 
     tok = ByteBPE.load(TOK)
-    if args.fresh:
+    if args.complete:
+        # Complete recipe in one pass: fresh labels + 8 trained templates (2 held out)
+        # + balanced broken-chain minimal pairs. Do NOT reuse build_fresh_broken (no-only).
+        exam_vocab = FreshVocab(EXAM_SEED)  # frozen across ALL training seeds
+        train_vocab = FreshVocab(args.seed,
+                                 exclude=set(exam_vocab.train) | set(exam_vocab.held))
+        train_new = build_fresh_rows(train_vocab, COMPLETE_TRAIN_FORMS, 'train', count=270)
+        broken = build_fresh_broken_pairs(train_vocab, COMPLETE_TRAIN_FORMS, 'train', count=150)
+        sealed = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'sealed', count=30)
+        held = build_fresh_rows(exam_vocab, HELD_THIRD_FORMS, 'development', count=20)
+        held_same_form = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development', count=20)
+        broken_exam = build_fresh_broken_pairs(exam_vocab, COMPLETE_TRAIN_FORMS,
+                                               'development', count=30)
+        preflight_complete(train_vocab, exam_vocab, tok, train_new, broken,
+                           sealed, held, held_same_form, broken_exam)
+        print('complete-recipe preflight OK', flush=True)
+    elif args.fresh:
         # Fresh labels every step; exam labels are frozen by EXAM_SEED across all training seeds.
         exam_vocab = FreshVocab(EXAM_SEED)  # frozen across ALL training seeds
         train_vocab = FreshVocab(args.seed,

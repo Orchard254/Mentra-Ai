@@ -17,5 +17,9 @@ Only `*.pt` files with names other than `step-00002800.pt` from:
   `readout.pt`, and the active `output/complete-recipe-composition` run directory.
 - Trained binaries remain out of Git; nothing in this move alters the ledger or any gate.
 
-C: free space went from 5.22 GB to 6.29 GB. If more space is needed, the next safe step would be a
-further move of intermediate snapshots from other research dirs, preserving all finals and ledgers.
+C: free space went from 5.22 GB to 6.29 GB after the first move; the subsequent 93-minute
+complete-recipe run consumed that headroom. After the run finished, its 4 intermediate checkpoints
+were also moved (manifest now 24 files, 1,376,887,176 bytes); C: free = 5.33 GB. The final
+`step-00002800.pt` and all JSON evidence remain in place. Filesystem verification on 2026-11-25:
+archive exists, manifest entries match the 24 moved `.pt` files, final checkpoints for
+novel-label / fresh-label / complete-recipe are present. Nothing was deleted.

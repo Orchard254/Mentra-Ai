@@ -36,6 +36,12 @@ mechanism is falsified as generalization.
   two-hop, abstain, and early skills, with the proven **3000 abstain rows** (600 caused an abstention
   regression in earlier work). The first uncertainty loop regressed three-hop to 0.744 specifically
   because three-hop rehearsal was omitted; do not repeat that.
+- **Full coverage contract (`docs/engineering/TRAINING_METHODOLOGY.md` §1):** every previously
+  accepted skill must appear in BOTH the rehearsal set AND the guard exams. Check the canonical
+  inventory (agent, patient, word classes, transformations, construction, paragraph, facts,
+  passages, two-fact verify, abstention, greetings, cue-free, G1–G4, category, two-hop, three-hop)
+  before running. Run `scripts/diagnose_checkpoint.py` before and after; a narrowed exam suite is
+  exactly how past regressions stayed invisible.
 - **Optimizer:** same schedule/steps as the accepted three-hop lesson; declare reset policy explicitly.
 - 3 seeds; frozen exam seed across all seeds; no ledger write, no promotion. New vocab checked for
   collisions with curriculum labels before running.

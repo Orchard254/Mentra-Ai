@@ -25,3 +25,10 @@ parent `c91a3c2d…`, 3 seeds, no promotion).
 After the current (flawed) loop finishes and is recorded, fix the rehearsal line and re-run under
 the same fixed gates. If all pass → a second demonstrated uncertainty loop with full retention.
 If not → record negative, keep `c91a3c2d…`. No gate widening.
+
+## Coverage limitation (noted before scoring; not a gate change)
+The script's retention exams cover only `threehop` and `abstain`. Per
+`docs/engineering/TRAINING_METHODOLOGY.md` §1, a verdict is **bounded**: passing these two does not
+prove that every accepted skill survived. Before any general claim, run
+`scripts/diagnose_checkpoint.py` (full battery) on the resulting checkpoint. Record the bounded
+verdict even if the script's fixed gates pass.

@@ -46,6 +46,14 @@ mechanism is falsified as generalization.
 - 3 seeds; frozen exam seed across all seeds; no ledger write, no promotion. New vocab checked for
   collisions with curriculum labels before running.
 
+## Implementation note (2026-11-25, before running)
+`scripts/novel_label_lesson.py` expands the train-novel vocabulary to 12 consistent triples (adds
+`quil/flare/solar`, `rost/gale/brisk`, `skep/mire/loamy`, `tram/frost/crisp`, `nent/glint/sheen`,
+`pork/dune/arid`) and the nonce entity pool to 30, to reach the proven ~2000+ paired rows. The
+held-novel vocabulary stays disjoint and unchanged. Static check before any run: train_new 2160 rows
+(1080/1080 yes/no, all unique), sealed 240, held 160, held_sameform 160, broken 1200; zero
+entity/label collisions. No gate change.
+
 ## FIXED gates (pre-registered, unchanged)
 - sealed ≥0.95 with yes-recall ≥0.95 and no-recall ≥0.95.
 - **held-novel-label ≥0.90** (the generalization gate — the one that matters).

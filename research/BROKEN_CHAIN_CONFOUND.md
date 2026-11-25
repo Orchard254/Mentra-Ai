@@ -35,6 +35,14 @@ and a correct answer requires tracking which chain the subject belongs to. Add a
 that both orders occur with equal counts and that yes/no labels remain balanced. Any run of this
 corrected design needs owner approval (multi-hour CPU) and the unchanged fixed gates.
 
+## Corrected generator, statically verified (2026-11-25)
+`build_fresh_broken_pairs()` now counterbalances fact order (`order = i % 2`): half the rows state
+the true chain first and the distractor second, half reverse them. `preflight_complete` asserts
+both orders occur and are balanced within 10%, alongside the existing identical-passage and
+template checks. Static run: `PREFLIGHT OK with counterbalanced broken pairs`, order0 = 1200,
+order1 = 1200. No training run started for this corrected design.
+
 ## Decision
-Record the confound; do not reinterpret the failed run as a pass; do not start another run yet.
-Architecture changes still require owner direction. `c91a3c2d…` frozen.
+Record the confound; do not reinterpret the failed run as a pass. The corrected generator needs
+owner approval before the multi-hour run; unchanged fixed gates apply. Architecture changes still
+require owner direction. `c91a3c2d…` frozen.

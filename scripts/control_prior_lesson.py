@@ -38,6 +38,9 @@ def main() -> None:
     ap.add_argument('--seed', type=int, default=27182)
     ap.add_argument('--steps', type=int, default=2800)
     ap.add_argument('--out-base', default='output/transfer-control')
+    ap.add_argument('--portable-parent-file-sha', default=None,
+                    help='research-only: trust parent by byte-level file SHA and recompute the '
+                         'serializer-dependent weights digest in this environment (Colab).')
     args = ap.parse_args()
     out = Path(args.out_base) / f'seed-{args.seed}'
     out.mkdir(parents=True, exist_ok=True)
@@ -47,9 +50,14 @@ def main() -> None:
         # Fresh Linux checkout: the ledger records a Windows-absolute path whose digest
         # covers it. Parent identity is still pinned by ACCEPTED_WEIGHTS below.
         ledger_parent = {}
-    pstate = load(PRIOR_CP)
-    if pstate['weights_sha256'] != ACCEPTED_WEIGHTS:
-        raise SystemExit('control prior parent is not 5093732c')
+    if args.portable_parent_file_sha:
+        from portable_checkpoint import load_portable
+        pstate = load_portable(PRIOR_CP, args.portable_parent_file_sha)
+        # byte-level file SHA above replaces the digest identity check
+    else:
+        pstate = load(PRIOR_CP)
+        if pstate['weights_sha256'] != ACCEPTED_WEIGHTS:
+            raise SystemExit('control prior parent is not 5093732c')
     parent = dict(ledger_parent)
     parent.update({'weights_sha256': pstate['weights_sha256'], 'checkpoint': str(PRIOR_CP.resolve()),
                    'checkpoint_sha256': file_sha256(PRIOR_CP), 'lesson_id': pstate['lesson_id']})

@@ -62,7 +62,25 @@ no ledger write or promotion.
 - One seed at a time under the CPU budget; notify before any run; owner approval required for a
   multi-hour run. No architecture change without explicit owner direction.
 
+## Implementation + static verification (2026-11-25, commit `2afe9a18`)
+Additive `--binding` mode of `scripts/novel_label_lesson.py` implemented:
+- Fresh **subjects** and labels from `FreshVocab` (separate subject pools, disjoint from labels and
+  from exam strings).
+- `build_binding_rows` emits two subjects + two competing chains with all four subject×group
+  queries; block vs interleaved arrangements counterbalanced; question order shuffled; family tag
+  records arrangement and answer for per-condition scoring.
+- `preflight_binding` asserts: shape and tokenizer round-trip for every string, zero train/exam
+  overlap, balanced arrangements and yes/no within each, each passage carrying 2 yes + 2 no,
+  all 8 trained templates present, unique IDs, and a balanced single-chain sanity set.
+- `eval_results.json` now reports `binding_by_arrangement` (block and interleaved separately),
+  satisfying the review's requirement that an aggregate cannot hide a positional shortcut.
+- Three preflight self-bugs were caught and fixed before CPU spend: subject cursor advanced by 2,
+  held templates required inside binding rows, and sanity rows required to be all-yes.
+
+Static run: `BINDING PREFLIGHT OK`; train block 360 / interleaved 360, exam block 120 /
+interleaved 120, train/exam string overlap 0. Inspected rows show two chains, four queries, and
+correct yes/no labels.
+
 ## Decision
-Design complete, not implemented, not run. Await review. If approved, implement as an additive
-`--binding` mode of `scripts/novel_label_lesson.py`, run static preflight, inspect generated rows,
-then request training approval separately.
+Implementation and static verification complete. **No training run started**, no architecture
+change, no promotion, `c91a3c2d…` frozen. Request separate owner approval before any multi-hour run.

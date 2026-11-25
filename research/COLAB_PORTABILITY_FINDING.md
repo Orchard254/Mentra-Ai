@@ -30,10 +30,19 @@ So the fingerprint is not reproducible across environments even with the same to
 remaining difference is the Python interpreter (local 3.14.7 vs Colab's) and associated serializer
 details. This is a real, understood portability limit, not a bad checkpoint and not a gate failure.
 
-## Decision (Rule 2 / Rule 6)
-- Do **not** rehash accepted lineages or weaken `load()` validation to make Colab work. That would
-  break the invariant that protects `c91a3c2d…`. Stop forcing the Colab path.
-- The matched-cost transfer test runs **locally**, where the lineage verifies (`load()` succeeds).
-  Colab remains a valid setup/demo notebook only (direct GitHub clone, CPU-only confirmation);
-  no accepted-lineage lesson runs there and no results are promoted from it.
-- No promotion from either environment. Gates unchanged.
+## Decision, reconciled after the pin test (Rule 2 / Rule 6)
+- Do **not** rehash accepted lineages or weaken `load()` validation globally. That would break the
+  invariant that protects `c91a3c2d…`. The canonical `load()` path is unchanged.
+- Instead, an **explicit research-only flag** `--portable-parent-file-sha` was added
+  (`scripts/portable_checkpoint.py`, commit `f0c71797`). It verifies the parent **byte-level file
+  SHA** against the recorded ledger value first, then recomputes the serializer-dependent weights
+  digest for the current environment. It never writes a checkpoint, ledger, or promotion record.
+- The matched-cost transfer Stage 1 therefore runs **both locally and on Colab**: locally the
+  lineage verifies by the normal path; on Colab it verifies by file SHA + environment digest.
+  Both are research arms; compare numbers, promote nothing.
+- Colab is a valid setup/training path under this explicit flag, not a silent bypass. No gate is
+  widened in either environment. Re-verify locally before any integration.
+
+## Supersedes
+An earlier version of this document said "stop forcing the Colab path / local only". That was
+superseded by the flag-based solution above; the negative pin result and its cause remain valid.

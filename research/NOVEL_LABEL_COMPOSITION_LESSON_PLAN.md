@@ -22,12 +22,20 @@ mechanism is falsified as generalization.
   - parents `wren, thorn, vane, lint, moss, fern`
   - categories `glide, drift, bloom, shard, pulse, tide`
   - superfamilies `aerial, damp, gloss, brine, ember, hollow`
+- **Proven recipe (must include — from cognigraph decision #1140 and
+  `RELATION_LEARNING_RESEARCH_SYNTHESIS.md`):** guaranteed balanced yes/no **minimal pairs** with an
+  identical passage where only the queried superfamily changes; **hard negatives** from a different
+  superfamily (not lexical distractors); **cover-balanced templates with at least two held-out
+  phrasings** so template coverage is tested, not volume; **broken-chain training pairs**;
+  **frozen exam seed `EXAM_SEED=99001` for all training seeds** (per-seed exam regeneration
+  confounded earlier results). A lesson with arbitrary/unpaired rows is not this experiment.
 - **Held-out exam:** a different, disjoint **held-novel** vocabulary never seen in the lesson:
   parents `sorn, dake, pel, vusk, yent, mori`; categories `flim, grom, pesh, tarrow, vume, zil`;
   superfamilies `zephy, lume, doria, karn, ossen, vay`. Balanced yes/no minimal pairs.
 - **Rehearsal (mandatory, from the verified regression):** full three-hop rehearsal plus category,
-  two-hop, abstain, and early skills. The first uncertainty loop regressed three-hop to 0.744
-  specifically because three-hop rehearsal was omitted; do not repeat that.
+  two-hop, abstain, and early skills, with the proven **3000 abstain rows** (600 caused an abstention
+  regression in earlier work). The first uncertainty loop regressed three-hop to 0.744 specifically
+  because three-hop rehearsal was omitted; do not repeat that.
 - **Optimizer:** same schedule/steps as the accepted three-hop lesson; declare reset policy explicitly.
 - 3 seeds; frozen exam seed across all seeds; no ledger write, no promotion. New vocab checked for
   collisions with curriculum labels before running.

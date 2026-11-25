@@ -29,9 +29,13 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   answered 8/8, held labels always "no" — memorization, not composition. Recipe not run on other
   seeds (one decisive failure); no promotion.
 - **Subject-binding lesson — FAILED decisively** (`SUBJECT_BINDING_RESULT.md`): binding 0.5042 at
-  chance across block/interleaved, all question positions and both chain orders; sanity 0.7688;
-  held 0.9250 passes but sealed 0.8854 and all other gates fail. Data-only path closed; any binding
-  mechanism is architecture-level and needs owner direction. No promotion.
+  chance across all conditions; sanity 0.7688. Data-only path closed. No promotion.
+- **Binding readout — FALSIFIED** (`BINDING_READOUT_RESULT.md`): frozen-base adapter train 0.495,
+  held 0.4917, sanity 0.503; linear probe on frozen features 0.604 train / 0.483 held — no
+  generalizable binding signal to read. Adapter separate, base unchanged, no promotion.
+- **Subject-tether lesson — FALSIFIED** (`SUBJECT_TETHER_RESULT.md`): tethered binding 0.4375 vs
+  untethered control 0.5125 — the tether provided no gain; all gates fail. Three distinct
+  interventions (data, readout, format) fail for the same reason. No promotion.
 - **Fresh-label-per-step lesson — FAILED** (`FRESH_LABEL_COMPOSITION_RESULT.md`): sealed 0.8667 (up
   from 0.4625), held unseen-phrasing 0.725, held-same-form 0.850, broken 0.4444; retention intact.
   Fresh labels partly taught the comparison but two omitted recipe elements (only 3 trained

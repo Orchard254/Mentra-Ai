@@ -1,6 +1,6 @@
 # Uncertainty loop 2 (fixed) — partial result (2026-11-25)
 
-Status: **seed 27182 complete; seeds 16180 and 43219 still running.** Fixed gates unchanged from
+Status: **seeds 27182 and 16180 complete; seed 43219 still running.** Fixed gates unchanged from
 `UNCERTAINTY_LOOP2_PLAN.md`; rehearsal fix from `UNCERTAINTY_LOOP2_FIX_PLAN.md`.
 
 ## Seed 27182 (complete)
@@ -11,6 +11,20 @@ Status: **seed 27182 complete; seeds 16180 and 43219 still running.** Fixed gate
 | abstention retention | 1.000 | ≥0.95 PASS |
 | letter delta | +0.0075 | ≤+0.40 PASS |
 | **passed** | **True** | — |
+
+## Seed 16180 (complete — FAILED)
+| Metric | Value | Gate |
+|---|---:|---|
+| target | 1.000 | ≥0.95 PASS |
+| three-hop retention | **0.9375** | ≥0.95 **FAIL** |
+| abstention | 1.000 | ≥0.95 PASS |
+| letter delta | +0.0481 | ≤+0.40 PASS |
+| **passed** | **False** | — |
+
+So the rehearsal fix is **not yet seed-robust**: 1 of 2 completed seeds passes. The fixed ≥2/3 gate
+requires seed 43219 to pass; if it fails, the loop is a negative result and the rehearsal recipe
+needs a further evidence-backed change (more three-hop rehearsal / uncertainty anchors), never a
+widened gate.
 
 ## Interpretation (bounded)
 - The diagnosed cause was confirmed and fixed: the flawed run (same seed) had three-hop 0.744

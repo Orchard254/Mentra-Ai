@@ -54,6 +54,12 @@ held-novel vocabulary stays disjoint and unchanged. Static check before any run:
 (1080/1080 yes/no, all unique), sealed 240, held 160, held_sameform 160, broken 1200; zero
 entity/label collisions. No gate change.
 
+## Smoke check (2026-11-25, before the full run)
+100-step smoke: harness ran end-to-end; new-skill gates FAILED as expected at 100 steps
+(sealed 0.6417, held 0.6438, held_sameform 0.6375, broken 0.4833), while retention held
+(two-hop 1.000, category 0.9938, agent/patient/facts 1.000, twofact 0.9833, abstain 0.9917;
+letter 4.9433 → 4.9133). A smoke is a harness check, **not** a gate result — no gate is reinterpreted.
+
 ## FIXED gates (pre-registered, unchanged)
 - sealed ≥0.95 with yes-recall ≥0.95 and no-recall ≥0.95.
 - **held-novel-label ≥0.90** (the generalization gate — the one that matters).

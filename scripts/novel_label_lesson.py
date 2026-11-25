@@ -235,17 +235,25 @@ def build_binding_rows(vocab: FreshVocab, forms, split: str, count: int,
         f1 = [f'{a1} is a young {b1}.', f'The {b1} is a {c1}.', form.format(c=c1, s=s1)]
         f2 = [f'{a2} is a young {b2}.', f'The {b2} is a {c2}.', form.format(c=c2, s=s2)]
         arrangement = 'block' if i % 2 == 0 else 'interleaved'
+        flip = (i // 2) % 2 == 1
         if arrangement == 'block':
-            facts = f1 + f2 if (i // 2) % 2 == 0 else f2 + f1
+            facts = f2 + f1 if flip else f1 + f2
         else:
-            facts = [f1[0], f2[0], f1[1], f2[1], f1[2], f2[2]]
+            # Reverse the interleaving too — otherwise the first subject is always first.
+            facts = ([f2[0], f1[0], f2[1], f1[1], f2[2], f1[2]] if flip else
+                     [f1[0], f2[0], f1[1], f2[1], f1[2], f2[2]])
+        chain_order = 'a2first' if flip else 'a1first'
         passage = ' '.join(facts)
-        queries = [(a1, s1, 'yes'), (a1, s2, 'no'), (a2, s1, 'no'), (a2, s2, 'yes')]
-        rng.shuffle(queries)
-        for q_a, q_s, want in queries:
+        base_queries = [(a1, s1, 'yes'), (a1, s2, 'no'), (a2, s1, 'no'), (a2, s2, 'yes')]
+        # Fixed rotation set: across passages each question position gets 2 yes / 2 no,
+        # and each position sees both subjects and both superfamilies. Random shuffling did
+        # not guarantee this (preflight caught 81/99 at position 1).
+        permutation = ((0, 1, 2, 3), (1, 0, 3, 2), (2, 3, 0, 1), (3, 2, 1, 0))[i % 4]
+        queries = [base_queries[k] for k in permutation]
+        for pos, (q_a, q_s, want) in enumerate(queries):
             text = f'{passage} {QUESTION.format(a=q_a, q=q_s)}\n{want}.'
             rows.append(make_doc(_fresh_id('binding', split), text, split,
-                                 f'binding:{split}:{arrangement}:{want}:v1'))
+                                 f'binding:{split}:{arrangement}:{chain_order}:pos{pos}:{want}:v1'))
     return rows
 
 
@@ -344,15 +352,38 @@ def preflight_binding(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: Byte
             no = len(sub) - yes
             assert yes > 0 and no > 0 and abs(yes - no) <= max(yes, no) * 0.1, \
                 f'{name}/{arr}: answers not balanced ({yes}/{no})'
-        # every passage must appear with all four subject x group queries and 2 yes/2 no
-        passages: dict[str, list[str]] = {}
+        # chain order (a1first/a2first) must be counterbalanced within each arrangement
+        for arr in ('block', 'interleaved'):
+            sub = [r for r in rows if r['family'].split(':')[2] == arr]
+            orders = [r['family'].split(':')[3] for r in sub]
+            n0, n1 = orders.count('a1first'), orders.count('a2first')
+            assert n0 > 0 and n1 > 0 and abs(n0 - n1) <= max(n0, n1) * 0.1, \
+                f'{name}/{arr}: chain order not counterbalanced ({n0}/{n1})'
+        # yes/no must be balanced at EVERY question position
+        for pos in range(4):
+            sub = [r for r in rows if r['family'].split(':')[4] == f'pos{pos}']
+            yes = sum(r['text'].rstrip().endswith('yes.') for r in sub)
+            no = len(sub) - yes
+            assert yes > 0 and no > 0 and abs(yes - no) <= max(yes, no) * 0.1, \
+                f'{name}: position {pos} answers not balanced ({yes}/{no})'
+        # every passage must carry the exact four unique subject x group queries
+        passages: dict[str, list[tuple[str, str, str]]] = {}
+        qre = re.compile(r'Is (\w+) in the (\w+) group\?')
         for r in rows:
             body, ans = r['text'].rsplit('\n', 1)
-            passage = body.rsplit(' Is ', 1)[0]
-            passages.setdefault(passage, []).append(ans.strip())
-        assert passages and all(sorted(v) == ['no.', 'no.', 'yes.', 'yes.']
-                                for v in passages.values()), \
-            f'{name}: passages do not carry 2 yes + 2 no binding queries'
+            passage, qpart = body.rsplit(' Is ', 1)
+            m = qre.search('Is ' + qpart)
+            assert m, f'{name}: unparseable query'
+            passages.setdefault(passage, []).append((m.group(1), m.group(2), ans.strip()))
+        for passage, qs in passages.items():
+            combos = {(a, s) for a, s, _ in qs}
+            subjects = {a for a, _, _ in qs}; groups = {s for _, s, _ in qs}
+            assert len(combos) == 4 and len(subjects) == 2 and len(groups) == 2, \
+                f'{name}: passage lacks four unique subject x group queries'
+            for subj in subjects:
+                answers = [ans for a, _, ans in qs if a == subj]
+                assert sorted(answers) == ['no.', 'yes.'], \
+                    f'{name}: subject does not have exactly one yes and one no'
         # Binding rows use only trained templates; held-out templates belong to the `held` set.
         for tmpl in COMPLETE_TRAIN_FORMS:
             pattern = re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
@@ -566,6 +597,16 @@ def main() -> None:
             by_arrangement[arr] = {'n': sc['n'], 'acc': sc['exact_accuracy'],
                                    'yes_rec': sc['yes_recall'], 'no_rec': sc['no_recall']}
         result['binding_by_arrangement'] = by_arrangement
+        # Review requirement: also report by question position and chain order.
+        for label, idx in (('binding_by_position', 4), ('binding_by_chain_order', 3)):
+            groups: dict[str, list[dict]] = {}
+            for r in binding_exam:
+                groups.setdefault(r['family'].split(':')[idx], []).append(r)
+            result[label] = {}
+            for key, subset in sorted(groups.items()):
+                sc = detailed_exam(model, tokenizer, subset)
+                result[label][key] = {'n': sc['n'], 'acc': sc['exact_accuracy'],
+                                      'yes_rec': sc['yes_recall'], 'no_rec': sc['no_recall']}
     (out / 'eval_results.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(f"Status: {'PASSED' if passed else 'FAILED'} | failed={result['failed_gates']} | "
           f"sealed={scores['sealed_novel']['exact_accuracy']} "

@@ -14,9 +14,14 @@ archive remain the immutable source of truth for pre-rebuild research; this file
   (`IN_CONTEXT_COMPOSITION_RESULT.md`; earlier malformed 2-fact numbers retracted there).
   Combined verdict: the student composes trained labels, but cannot retrieve unstated relations
   nor compose unseen label strings. General knowledge-driven QA remains unestablished.
-- **Active — matched-cost transfer:** Stage 1 control-prior running locally and on Colab; Stage 2
-  harness pinned via `--transfer-control-weights` (`TRANSFER_MATCHED_DESIGN_V3.md`,
-  `TRANSFER_STAGE2_HARNESS_PLAN.md`). No verdict yet.
+- **Matched-cost transfer — SUGGESTIVE ONLY, not established** (`TRANSFER_MATCHED_RESULT.md`):
+  seed 27182 from common ancestor `5093732c…` — useful two-hop prior held 0.9875 PASS; matched-cost
+  irrelevant-prior control held 0.875 FAIL (held≥0.90). Steps-to-95%-of-own-final favors control
+  only because its bar is lower. One matched seed; fixed ≥2/3 gate unmet. No promotion.
+- **Uncertainty loop 2 fixed — one seed pass** (`UNCERTAINTY_LOOP2_FIXED_PARTIAL.md`): seed 27182
+  three-hop retention 0.744 → 0.9563 after adding three-hop rehearsal; target 1.0, letter Δ+0.0075.
+  Full battery shows no skill below accepted parent. Seeds 16180/43219 still pending; one seed is
+  not a mechanism.
 - **Active — uncertainty loop 2:** rehearsal fix (add three-hop rows) re-running after an output-dir
   collision was fixed (`UNCERTAINTY_LOOP2_FIX_PLAN.md`, `UNCERTAINTY_LOOP2_PARTIAL.md`). No verdict yet.
 - **Colab:** direct GitHub clone works; accepted-lineage digest is not reproducible there —

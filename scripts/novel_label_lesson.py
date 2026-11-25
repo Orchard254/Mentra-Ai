@@ -120,15 +120,18 @@ class FreshVocab:
     Each pool string is used at most twice (as a category or superfamily label).
     """
     def __init__(self, seed: int, n_train: int = 6000, n_held: int = 2400, length: int = 6,
-                 exclude: set[str] | None = None):
+                 exclude: set[str] | None = None, n_sub: int = 1200):
         rng = random.Random(seed)
         seen, pool = set(exclude or ()), []
-        while len(pool) < n_train + n_held:
+        while len(pool) < n_train + n_held + n_sub:
             s = ''.join(rng.choice(string.ascii_lowercase) for _ in range(length))
             if s not in seen:
                 seen.add(s); pool.append(s)
-        self.train, self.held = pool[:n_train], pool[n_train:]
+        self.train, self.held = pool[:n_train], pool[n_train:n_train + n_held]
+        self.sub_train = pool[n_train + n_held:n_train + n_held + n_sub // 2]
+        self.sub_held = pool[n_train + n_held + n_sub // 2:]
         self._cursor = {'train': 0, 'sealed': 0, 'development': 0, 'held': 0}
+        self._sub_cursor = {'train': 0, 'sealed': 0, 'development': 0}
 
     def triple(self, split: str) -> tuple[str, str, str]:
         pool = self.train if split == 'train' else self.held
@@ -142,6 +145,19 @@ class FreshVocab:
         pool = self.train if split == 'train' else self.held
         i = (pool.index(s) + 1) % len(pool)
         return pool[i] if pool[i] != s else pool[(i + 1) % len(pool)]
+
+    def subject(self, split: str) -> str:
+        """Fresh subject string, disjoint from all label strings and from exam subjects."""
+        pool = self.sub_train if split == 'train' else self.sub_held
+        i = self._sub_cursor.setdefault(split, 0)
+        self._sub_cursor[split] = i + 1
+        if i + 1 > len(pool):
+            raise RuntimeError('fresh subject pool exhausted')
+        return pool[i]
+
+    @property
+    def all_strings(self) -> set[str]:
+        return (set(self.train) | set(self.held) | set(self.sub_train) | set(self.sub_held))
 
 
 def build_fresh_rows(vocab: FreshVocab, forms, split: str, count: int) -> list[dict]:
@@ -197,6 +213,39 @@ def build_fresh_broken_pairs(vocab: FreshVocab, forms, split: str, count: int) -
                 text = f'{passage} {QUESTION.format(a=a, q=q)}\n{want}.'
                 rows.append(make_doc(_fresh_id('brokenpair', split), text, split,
                                      f'fresh-broken-pair:{split}:v1:order{order}'))
+    return rows
+
+
+def build_binding_rows(vocab: FreshVocab, forms, split: str, count: int,
+                       seed: int) -> list[dict]:
+    """Two subjects, two competing chains; all four subject x group queries per passage.
+
+    Arrangements: 'block' (complete chain per subject, order counterbalanced) and
+    'interleaved' (facts alternated). Question order shuffled; yes/no balanced at each position.
+    """
+    rng = random.Random(seed)
+    rows = []
+    for i in range(count):
+        b1, c1, s1 = vocab.triple(split)
+        b2, c2, s2 = vocab.triple(split)
+        if s1 == s2:
+            continue
+        a1, a2 = vocab.subject(split), vocab.subject(split)
+        form = forms[i % len(forms)]
+        f1 = [f'{a1} is a young {b1}.', f'The {b1} is a {c1}.', form.format(c=c1, s=s1)]
+        f2 = [f'{a2} is a young {b2}.', f'The {b2} is a {c2}.', form.format(c=c2, s=s2)]
+        arrangement = 'block' if i % 2 == 0 else 'interleaved'
+        if arrangement == 'block':
+            facts = f1 + f2 if (i // 2) % 2 == 0 else f2 + f1
+        else:
+            facts = [f1[0], f2[0], f1[1], f2[1], f1[2], f2[2]]
+        passage = ' '.join(facts)
+        queries = [(a1, s1, 'yes'), (a1, s2, 'no'), (a2, s1, 'no'), (a2, s2, 'yes')]
+        rng.shuffle(queries)
+        for q_a, q_s, want in queries:
+            text = f'{passage} {QUESTION.format(a=q_a, q=q_s)}\n{want}.'
+            rows.append(make_doc(_fresh_id('binding', split), text, split,
+                                 f'binding:{split}:{arrangement}:{want}:v1'))
     return rows
 
 
@@ -277,6 +326,44 @@ def preflight_complete(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: Byt
     assert len(ids) == len(set(ids)), 'duplicate record id across groups'
 
 
+def preflight_binding(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: ByteBPE,
+                      train_rows: list[dict], exam_rows: list[dict], sanity_rows: list[dict]) -> None:
+    """Subject-binding contract check (SUBJECT_BINDING_DESIGN.md), before any CPU spend."""
+    assert not (train_vocab.all_strings & exam_vocab.all_strings), 'train/exam string overlap'
+    for s in train_vocab.all_strings | exam_vocab.all_strings:
+        assert len(s) == 6 and all(ch in string.ascii_lowercase for ch in s), 'label shape'
+        assert tok.decode(tok.encode(s)) == s, f'fails tokenizer round-trip: {s}'
+    for name, rows in [('train', train_rows), ('exam', exam_rows)]:
+        arrangements = [r['family'].split(':')[2] for r in rows]
+        a0, a1 = arrangements.count('block'), arrangements.count('interleaved')
+        assert a0 > 0 and a1 > 0 and abs(a0 - a1) <= max(a0, a1) * 0.1, \
+            f'{name}: arrangements not balanced ({a0}/{a1})'
+        for arr in ('block', 'interleaved'):
+            sub = [r for r in rows if r['family'].split(':')[2] == arr]
+            yes = sum(r['text'].rstrip().endswith('yes.') for r in sub)
+            no = len(sub) - yes
+            assert yes > 0 and no > 0 and abs(yes - no) <= max(yes, no) * 0.1, \
+                f'{name}/{arr}: answers not balanced ({yes}/{no})'
+        # every passage must appear with all four subject x group queries and 2 yes/2 no
+        passages: dict[str, list[str]] = {}
+        for r in rows:
+            body, ans = r['text'].rsplit('\n', 1)
+            passage = body.rsplit(' Is ', 1)[0]
+            passages.setdefault(passage, []).append(ans.strip())
+        assert passages and all(sorted(v) == ['no.', 'no.', 'yes.', 'yes.']
+                                for v in passages.values()), \
+            f'{name}: passages do not carry 2 yes + 2 no binding queries'
+        # Binding rows use only trained templates; held-out templates belong to the `held` set.
+        for tmpl in COMPLETE_TRAIN_FORMS:
+            pattern = re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
+            assert any(pattern.search(r['text']) for r in rows), f'{name}: template unused: {tmpl}'
+    ids = [r['id'] for r in train_rows + exam_rows + sanity_rows]
+    assert len(ids) == len(set(ids)), 'duplicate record id'
+    s_yes = sum(r['text'].rstrip().endswith('yes.') for r in sanity_rows)
+    s_no = len(sanity_rows) - s_yes
+    assert s_yes > 0 and s_no > 0, 'sanity rows must contain both answer classes'
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument('--seed', type=int, default=27182)
@@ -288,6 +375,9 @@ def main() -> None:
     ap.add_argument('--complete', action='store_true',
                     help='complete-recipe design (COMPLETE_RECIPE_FRESH_PLAN.md): 8 templates, '
                          '2 held out, balanced broken-chain pairs, fresh labels')
+    ap.add_argument('--binding', action='store_true',
+                    help='subject-to-chain binding design (SUBJECT_BINDING_DESIGN.md): two subjects, '
+                         'two competing chains, block/interleaved arrangements reported separately')
     args = ap.parse_args()
     out = Path(args.out_base) / ('smoke' if args.smoke else f'seed-{args.seed}')
     out.mkdir(parents=True, exist_ok=True)
@@ -299,7 +389,30 @@ def main() -> None:
         raise SystemExit('parent is not the accepted student')
 
     tok = ByteBPE.load(TOK)
-    if args.complete:
+    binding_exam, sanity, binding_train = [], [], []
+    if args.binding:
+        # Two subjects + two competing chains; block/interleaved arrangements, shuffled questions.
+        exam_vocab = FreshVocab(EXAM_SEED)  # frozen subjects AND labels across training seeds
+        train_vocab = FreshVocab(args.seed, exclude=exam_vocab.all_strings)
+        plain_train = build_fresh_rows(train_vocab, COMPLETE_TRAIN_FORMS, 'train', count=120)
+        binding_train = build_binding_rows(train_vocab, COMPLETE_TRAIN_FORMS, 'train',
+                                           count=180, seed=args.seed)
+        train_new = plain_train + binding_train
+        broken = build_fresh_broken_pairs(train_vocab, COMPLETE_TRAIN_FORMS, 'train', count=100)
+        binding_exam = build_binding_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development',
+                                          count=60, seed=EXAM_SEED)
+        sanity = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development', count=20)
+        sealed = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'sealed', count=30)
+        held = build_fresh_rows(exam_vocab, HELD_THIRD_FORMS, 'development', count=20)
+        held_same_form = build_fresh_rows(exam_vocab, COMPLETE_TRAIN_FORMS, 'development', count=20)
+        broken_exam = build_fresh_broken_pairs(exam_vocab, COMPLETE_TRAIN_FORMS,
+                                               'development', count=30)
+        preflight_binding(train_vocab, exam_vocab, tok, binding_train, binding_exam, sanity)
+        for tmpl in HELD_THIRD_FORMS:
+            pattern = re.compile(re.escape(tmpl).replace(r'\{c\}', r'\w+').replace(r'\{s\}', r'\w+'))
+            assert any(pattern.search(r['text']) for r in held), f'held template unused: {tmpl}'
+        print('binding preflight OK', flush=True)
+    elif args.complete:
         # Complete recipe in one pass: fresh labels + 8 trained templates (2 held out)
         # + balanced broken-chain minimal pairs. Do NOT reuse build_fresh_broken (no-only).
         exam_vocab = FreshVocab(EXAM_SEED)  # frozen across ALL training seeds
@@ -380,7 +493,8 @@ def main() -> None:
             continue
         seen_ids.add(r['id']); seen_text.add(key); records.append(r)
     training_ids = tuple(r['id'] for r in rehearsal + train_new + broken if r['id'] in seen_ids)
-    dev_ids = tuple(r['id'] for r in sealed + held + held_same_form if r['id'] in seen_ids)
+    dev_ids = tuple(r['id'] for r in sealed + held + held_same_form + binding_exam + sanity
+                    if r['id'] in seen_ids)
     origin = {**pstate, 'replay_ids': (), 'retention_ids': tuple(i for i in retention_ids if i in seen_ids),
               'parent': {'sha256': parent['checkpoint_sha256'], 'weights_sha256': parent['weights_sha256'],
                          'lesson_id': parent['lesson_id'], 'path': parent['checkpoint']}}
@@ -409,6 +523,9 @@ def main() -> None:
         'abstain': detailed_exam(model, tokenizer, abstain_exam),
         'facts': detailed_exam(model, tokenizer, fact_exam),
     }
+    if args.binding:
+        scores['binding'] = detailed_exam(model, tokenizer, binding_exam)
+        scores['sanity'] = detailed_exam(model, tokenizer, sanity)
     prior_win = windows(retention_rows, tok, 64, split='development')
     before = next_token_metrics(restore_model(load(parent['checkpoint'])), prior_win)['loss']
     after = next_token_metrics(model, prior_win)['loss']
@@ -424,8 +541,14 @@ def main() -> None:
            for k in ['twohop', 'category', 'agent', 'patient', 'twofact', 'abstain', 'facts']},
         'letter<=0.40': (after - before) <= 0.40,
     }
+    if args.binding:
+        checks['binding>=0.90'] = scores['binding']['exact_accuracy'] >= 0.90
+        checks['binding_yes>=0.95'] = scores['binding']['yes_recall'] >= 0.95
+        checks['binding_no>=0.95'] = scores['binding']['no_recall'] >= 0.95
+        checks['sanity>=0.95'] = scores['sanity']['exact_accuracy'] >= 0.95
     passed = all(checks.values())
-    result = {'lesson_id': 'V2/comprehension/novel-label-composition', 'seed': args.seed,
+    result = {'lesson_id': ('V2/comprehension/subject-binding' if args.binding
+                            else 'V2/comprehension/novel-label-composition'), 'seed': args.seed,
               'steps': steps, 'wall_time_sec': wall, 'passed': passed,
               'failed_gates': [k for k, v in checks.items() if not v],
               'scores': {k: {'n': v['n'], 'acc': v['exact_accuracy'], 'yes_rec': v['yes_recall'],
@@ -433,6 +556,16 @@ def main() -> None:
                          for k, v in scores.items()},
               'letter_loss_before': before, 'letter_loss_after': after,
               'weights': state['weights_sha256'], 'checkpoint': str(report['checkpoint'])}
+    if args.binding:
+        # Review requirement: report block and interleaved arrangements SEPARATELY,
+        # so an aggregate cannot hide a positional shortcut.
+        by_arrangement = {}
+        for arr in ('block', 'interleaved'):
+            subset = [r for r in binding_exam if r['family'].split(':')[2] == arr]
+            sc = detailed_exam(model, tokenizer, subset)
+            by_arrangement[arr] = {'n': sc['n'], 'acc': sc['exact_accuracy'],
+                                   'yes_rec': sc['yes_recall'], 'no_rec': sc['no_recall']}
+        result['binding_by_arrangement'] = by_arrangement
     (out / 'eval_results.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(f"Status: {'PASSED' if passed else 'FAILED'} | failed={result['failed_gates']} | "
           f"sealed={scores['sealed_novel']['exact_accuracy']} "

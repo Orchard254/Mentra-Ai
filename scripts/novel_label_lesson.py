@@ -187,8 +187,10 @@ def build_fresh_broken_pairs(vocab: FreshVocab, forms, split: str, count: int) -
             continue
         a = ENTITIES[len(rows) % len(ENTITIES)]
         for form in forms:
+            true_fact = form.format(c=c1, s=s1)
+            distractor = 'the ' + form.format(c=c2, s=s2)[4:]  # lowercase leading "The"
             passage = (f'{a} is a young {b1}. The {b1} is a {c1}. '
-                       f'The {c1} is in the {s1} group. But the {c2} is in the {s2} group.')
+                       f'{true_fact} But {distractor}')
             for want, q in (('yes', s1), ('no', s2)):
                 text = f'{passage} {QUESTION.format(a=a, q=q)}\n{want}.'
                 rows.append(make_doc(_fresh_id('brokenpair', split), text, split,
@@ -225,6 +227,8 @@ def preflight_complete(train_vocab: FreshVocab, exam_vocab: FreshVocab, tok: Byt
     for tmpl in COMPLETE_TRAIN_FORMS:
         pattern = rendered(tmpl)
         assert any(pattern.search(r['text']) for r in train_rows), f'trained template unused: {tmpl}'
+        assert any(pattern.search(r['text']) for r in broken_rows), \
+            f'broken-chain pairs lack template coverage: {tmpl}'
     for tmpl in HELD_THIRD_FORMS:
         pattern = rendered(tmpl)
         assert any(pattern.search(r['text']) for r in held), f'held template unused: {tmpl}'

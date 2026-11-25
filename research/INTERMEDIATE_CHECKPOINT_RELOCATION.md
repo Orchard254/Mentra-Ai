@@ -23,3 +23,7 @@ were also moved (manifest now 24 files, 1,376,887,176 bytes); C: free = 5.33 GB.
 `step-00002800.pt` and all JSON evidence remain in place. Filesystem verification on 2026-11-25:
 archive exists, manifest entries match the 24 moved `.pt` files, final checkpoints for
 novel-label / fresh-label / complete-recipe are present. Nothing was deleted.
+
+2026-11-26: 8 more intermediate checkpoints moved from binding-readout, subject-binding,
+complete-recipe-composition, complete-recipe-counterbalanced and subject-tether directories
+(manifest now 32 files, ~1.84 GB). Adapter artifact `binding.pt` and all finals kept in place.

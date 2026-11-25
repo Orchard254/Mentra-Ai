@@ -267,3 +267,105 @@ def retrieve_and_copy(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
     return {'prompt': prompt, 'continuation': tokenizer.decode(emitted[:-1]),
             'token_ids': emitted, 'terminated': True, 'span_start': start,
             'source': 'neural content retrieval + position readout (opt-in FIND cue)'}
+
+
+# --- Subject-conditioned binding readout (opt-in; frozen base, additive) ---
+# Pre-registered in research/ADDITIVE_BINDING_READOUT_DESIGN.md. The cue only selects
+# the pathway; the yes/no decision is produced by learned adapter weights, never a rule.
+BIND_CUE = 'BIND '
+_BIND_ID = 501
+
+
+class BindingReadout(nn.Module):
+    """Learned pointer from a queried subject's frozen state to its chain's group state.
+
+    Keys/values come from frozen passage hidden states; the query is the frozen hidden
+    state at the subject in the question. Nothing in the base checkpoint is modified.
+    """
+    def __init__(self, d_model: int):
+        super().__init__()
+        self.wq = nn.Linear(d_model, d_model, bias=False)
+        self.wk = nn.Linear(d_model, d_model, bias=False)
+        self.wv = nn.Linear(d_model, d_model, bias=False)
+        self.out = nn.Linear(d_model, 2, bias=False)
+
+    def read(self, subject_state: torch.Tensor, passage_states: torch.Tensor,
+             valid: torch.Tensor | None = None) -> torch.Tensor:
+        q = self.wq(subject_state).unsqueeze(1)
+        keys = self.wk(passage_states)
+        logits = torch.bmm(q, keys.transpose(1, 2)) / math.sqrt(subject_state.shape[-1])
+        if valid is not None:
+            logits = logits.masked_fill(~valid.unsqueeze(1), -torch.inf)
+        context = torch.bmm(torch.softmax(logits, dim=-1), self.wv(passage_states)).squeeze(1)
+        return self.out(context)
+
+
+def load_binding_readout(path: str | Path, *, model: LanguageModel, tokenizer: ByteBPE):
+    """Strict, weights_only loader for a binding adapter; parent and tokenizer digests mandatory."""
+    obj = torch.load(Path(path), map_location='cpu', weights_only=True)
+    if obj.get('schema') != 'mentra-binding-v1' or not isinstance(obj.get('tensors'), dict):
+        raise ValueError('unsupported binding adapter schema')
+    parent_sha, tokenizer_sha = obj.get('parent_weights_sha256'), obj.get('tokenizer_sha256')
+    import re as _re
+    if not isinstance(parent_sha, str) or not _re.fullmatch('[0-9a-f]{64}', parent_sha):
+        raise ValueError('binding adapter missing parent weights digest')
+    if not isinstance(tokenizer_sha, str) or not _re.fullmatch('[0-9a-f]{64}', tokenizer_sha):
+        raise ValueError('binding adapter missing tokenizer digest')
+    if weights_digest(model) != parent_sha:
+        raise ValueError('binding adapter parent weights mismatch with actual model')
+    if tokenizer.sha256 != tokenizer_sha:
+        raise ValueError('binding adapter tokenizer mismatch with actual tokenizer')
+    readout = BindingReadout(model.cfg.d_model)
+    expected = readout.state_dict()
+    tensors = obj['tensors']
+    if tensors.keys() != expected.keys():
+        raise ValueError('binding adapter tensor keys mismatch')
+    for name, value in tensors.items():
+        if (not isinstance(value, torch.Tensor) or value.shape != expected[name].shape
+                or value.dtype != expected[name].dtype or not bool(torch.isfinite(value).all())):
+            raise ValueError('binding adapter tensor mismatch: ' + name)
+    readout.load_state_dict(tensors, strict=True)
+    readout.eval()
+    readout.parent_weights_sha256 = parent_sha
+    return readout, obj
+
+
+@torch.no_grad()
+def bind_with_readout(model, tokenizer: ByteBPE, prompt: str, readout: BindingReadout, *,
+                      parent_weights_sha256: str | None = None, **sample_kwargs) -> dict:
+    """Opt-in: `BIND Is <subject> in the <group> group? IN: <passage>` selects the
+    subject-conditioned neural readout. Without the exact cue, delegates to sample()."""
+    if not prompt.startswith(BIND_CUE) or ' IN: ' not in prompt:
+        return sample(model, tokenizer, prompt, **sample_kwargs)
+    expected = getattr(readout, 'parent_weights_sha256', None)
+    if not isinstance(expected, str):
+        raise ValueError('binding adapter missing parent weights digest')
+    if parent_weights_sha256 is not None and expected != parent_weights_sha256:
+        raise ValueError('binding adapter parent weights mismatch')
+    if weights_digest(model) != expected:
+        raise ValueError('binding adapter parent weights mismatch with actual model')
+    question, passage_text = prompt[len(BIND_CUE):].split(' IN: ', 1)
+    words = question.split()
+    if len(words) < 4 or words[0].lower() != 'is':
+        raise ValueError('BIND cue requires an Is-subject-in-group question')
+    subject_text = words[1]
+    q_ids, p_ids = tokenizer.encode(question), safe_passage_ids(tokenizer, passage_text)
+    sub_start, _ = _select_span(model, q_ids, tokenizer.encode(subject_text))
+    subject_pos = sub_start + len(tokenizer.encode(subject_text)) - 1
+    sep = SPECIALS['DOCSEP']
+    seq = torch.tensor([[SPECIALS['BOS'], _BIND_ID, *q_ids, sep, *p_ids, sep]], dtype=torch.long)
+    x = model.embedding(seq)
+    for block in model.blocks:
+        x = block(x, seq != 0)
+    x = model.norm(x)[0]
+    q_start = 2 + subject_pos
+    passage_states = x[2 + len(q_ids) + 1:2 + len(q_ids) + 1 + len(p_ids)]
+    if passage_states.shape[0] == 0:
+        raise ValueError('BIND cue requires a non-empty passage')
+    logits = readout.read(x[q_start].unsqueeze(0), passage_states.unsqueeze(0))[0]
+    choice = int(logits.argmax())
+    answer = tokenizer.encode(('yes.' if choice == 0 else 'no.'))
+    emitted = [*answer, SPECIALS['EOS']]
+    return {'prompt': prompt, 'continuation': tokenizer.decode(answer),
+            'token_ids': emitted, 'terminated': True,
+            'source': 'neural subject-conditioned binding readout (opt-in BIND cue)'}

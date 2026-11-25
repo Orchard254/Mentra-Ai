@@ -1,41 +1,43 @@
 # In-context relation acquisition + compositional query — FALSIFIED (2026-11-25)
 
-Status: **negative result.** Pre-registered in `IN_CONTEXT_COMPOSITION_PLAN.md` (`5b15182e`),
-run read-only on frozen `c91a3c2d…` (verified SHA in `load`). No training, no selector, no
-adapter, no promotion.
+Status: **negative result**, with a corrected harness. Pre-registered in
+`IN_CONTEXT_COMPOSITION_PLAN.md` (`5b15182e`), run read-only on frozen `c91a3c2d…`.
 
-## Method
-144 rows: 8 nonce entities × 3 seeds × 2 fact orders × 3 queries (yes / no / null).
-Novel category labels (`wren, thorn, vane, lint, moss, fern`) and novel superfamily labels
-(`aerial, damp, gloss, brine, ember, hollow`) — none appear in the curriculum. Passage states two
-relations (with a distractor); question requires composing the relevant one; the null removes it.
-Greedy `sample()`, ≤10 new tokens. Raw rows: `in_context_results.json`.
+## Harness correction (Rule 4 — important)
+The first version of this probe used **two** facts and arbitrary label pairings. It scored ~0.60
+and was initially recorded here as a compositional failure. That version was **invalid**: the
+accepted three-hop lesson uses a **three**-fact chain (`a is young b; b is a c; c is in s group`),
+and arbitrary pairings produced factually inconsistent chains. A method sanity check on genuine
+accepted rows scored **40/40**, confirming `sample()` itself is sound. The invalid numbers are
+**retracted**; the corrected results below supersede them. All gates were pre-registered and are
+unchanged.
 
-## Result (fixed gates from the plan)
-| | n | acc | yes-recall | no-recall |
-|---|---|---|---|---|
-| all | 144 | 0.618 | 0.292 | 0.781 |
-| seed 27182 | 48 | 0.604 | 0.375 | 0.719 |
-| seed 16180 | 48 | 0.604 | 0.125 | 0.844 |
-| seed 43219 | 48 | 0.646 | 0.375 | 0.781 |
+## Corrected method
+Exact trained 3-fact format, with consistent triples:
+- real control: `(b, c, animal)` from `PARENT_CATEGORY_MAP` + `SUPERFAMILY`
+- novel: 6 consistent novel triples (`wren→glide→aerial`, `thorn→drift→damp`, …) with labels
+  absent from the curriculum.
+3 seeds × 6 nonce entities × (yes / no / null) = 54 rows per condition. Greedy `sample()`,
+≤10 new tokens. Script: `composition_clean.py` (scratch).
 
-Null-control yes-rate: **0.125** (gate ≤0.38 — passed; the student does avoid answering when the
-needed fact is absent).
+## Corrected result (fixed gates from the plan)
+| condition | n | acc | yes-recall | no-recall | null yes-rate |
+|---|---|---|---|---|---|
+| real (in-distribution control) | 54 | 0.889 | **1.000** | 0.833 | 0.333 |
+| **novel labels** | 54 | 0.704 | **0.222** | 0.944 | 0.111 |
 
 ## Verdict
-- Compositional accuracy gate ≥0.95 on all seeds: **FAILED decisively** (≈0.60). Yes-recall is
-  near-collapse (0.125–0.375); the student defaults to "no" even when the stated relation supports
-  "yes".
-- The one gate that passed — abstaining on the null — shows the failure is not general brokenness:
-  the student detects missing evidence but cannot reliably compose a *novel* stated relation into
-  the answer. With curriculum labels this same skill scores 1.00 (`THREE_HOP_V1_RESULT.md`), so the
-  breakdown is specifically in transferring the composition to unseen labels.
-- Combined with the earlier negatives, the picture is consistent and sharpened: the student
-  generalizes closed-set verification over familiar labels, but (a) cannot retrieve unstated
-  relations from weights and (b) cannot compose newly stated relations with unseen labels.
+- Compositional accuracy ≥0.95 on all seeds with novel labels: **FAILED** (0.704 overall).
+- The failure is one-sided: with real labels yes-recall is 1.000; with novel labels it collapses to
+  0.222 — the student defaults to "no" even when the stated chain supports "yes".
+- Null control passes in both conditions (0.333 / 0.111, gate ≤0.38): the student does detect
+  missing evidence. So this is specifically a failure to compose **unseen label strings** into an
+  affirmative answer, not a general failure of the format.
+- Consistent with `NATIVE_REASONING_PROBE_RESULT.md`: the student reliably handles labels and
+  relations it was trained on; both unstated retrieval and novel-label composition break it.
 
 ## Decision
 - Do not widen gates or reframe as success. No promotion. `c91a3c2d…` frozen, adapter separate.
-- A genuine advance will require **changing how it learns** (a lesson that teaches relation
-  recall / novel-label composition with held-out-label exams), not another read-only interface.
-  Any such lesson must be pre-registered with fixed gates before running.
+- A genuine advance requires **changing how it learns** — a lesson teaching composition with
+  held-out labels, pre-registered with fixed gates. Another read-only interface is unlikely to
+  help.

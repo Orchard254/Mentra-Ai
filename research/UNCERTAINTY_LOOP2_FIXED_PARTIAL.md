@@ -18,9 +18,12 @@ Status: **seed 27182 complete; seeds 16180 and 43219 still running.** Fixed gate
   rows restored it to 0.9563 while keeping the targeted skill at 1.000. This is a real demonstration
   that the rehearsal coverage contract (`TRAINING_METHODOLOGY.md` §1) prevents silent forgetting.
 - The margin is narrow (0.9563 vs 0.95); do not round or present as comfortable.
-- **Coverage limitation:** the script's retention exams cover only three-hop and abstention. Per
-  `UNCERTAINTY_LOOP2_FIX_PLAN.md`, this verdict is bounded — run `scripts/diagnose_checkpoint.py`
-  (full battery) before making any general retention claim.
+- **Full-battery check completed** (`scripts/diagnose_checkpoint.py --compare`, seed-27182
+  checkpoint `7fa37e074fb0be55`): roles_agent 1.000 (+0.000), roles_patient 1.000 (+0.000),
+  verify_twofact 1.000 (+0.000), abstain_familiar 1.000 (+0.017), roles_unseen_noun 0.167 (+0.033),
+  roles_capital 0.000 (+0.000). **No skill is below its accepted-parent level** — the two low scores
+  are documented open gaps, not regressions. This resolves the coverage limitation noted in
+  `UNCERTAINTY_LOOP2_FIX_PLAN.md` for this seed.
 - One seed is never a mechanism (`WORKING_RULES.md` §3). No claim until ≥2/3 seeds pass.
 
 ## Governance

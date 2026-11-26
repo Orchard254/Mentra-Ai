@@ -43,6 +43,11 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 - **Subject-tether lesson — FALSIFIED** (`SUBJECT_TETHER_RESULT.md`): tethered binding 0.4375 vs
   untethered control 0.5125 — the tether provided no gain; all gates fail. Three distinct
   interventions (data, readout, format) fail for the same reason. No promotion.
+- **Auxiliary masked-retrieval objective — FAILED** (`AUXILIARY_BINDING_3SEED_RESULT.md`): correct-label
+  arm 0/3 gates and held 0.375–0.5312; random-label control 0/3 and held 0.375–0.5625; correct arm
+  beat control 0/3 seeds. Letter retention passed but every new-skill, condition, sanity, sealed and
+  all-prior-retention gate failed. This specific training-policy change did not create subject-to-chain
+  binding. No promotion.
 - **Fresh-label-per-step lesson — FAILED** (`FRESH_LABEL_COMPOSITION_RESULT.md`): sealed 0.8667 (up
   from 0.4625), held unseen-phrasing 0.725, held-same-form 0.850, broken 0.4444; retention intact.
   Fresh labels partly taught the comparison but two omitted recipe elements (only 3 trained

@@ -118,7 +118,8 @@ def expected_prior_exams() -> tuple[str, ...]:
         'accepted-skill inventory does not match the accepted ledger lineage'
     exams = []
     for source in INVENTORY['authoritative_lineage_sources']:
-        assert (ROOT / source).is_file(), f'missing authoritative lineage source {source}'
+        path = LEDGER / 'accepted.json' if source == 'output/academy/ledger/accepted.json' else ROOT / source
+        assert path.is_file(), f'missing authoritative lineage source {source}'
     for name, entry in INVENTORY['skills'].items():
         assert entry.get('lesson_id') == SKILL_LESSONS[name], \
             f'accepted skill {name} is not anchored to its pre-registered lesson'

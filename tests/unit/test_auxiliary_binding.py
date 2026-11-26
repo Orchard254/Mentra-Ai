@@ -5,6 +5,7 @@ import re
 import sys
 from pathlib import Path
 
+import pytest
 import torch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -26,8 +27,65 @@ def _rows():
 
 
 def _state():
-    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
-    return load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    ledger_path = ROOT / 'output/academy/ledger/accepted.json'
+    if not ledger_path.is_file():
+        pytest.skip('protected accepted ledger/checkpoint not provisioned; '
+                    'restore from the authorized private artifact store')
+    ledger = json.loads(ledger_path.read_text())
+    checkpoint = Path(ledger['checkpoint'])
+    if not checkpoint.is_file():
+        pytest.skip('protected accepted checkpoint not provisioned; '
+                    'restore from the authorized private artifact store')
+    return load(checkpoint, expected_sha256=ledger['checkpoint_sha256'])
+
+
+@pytest.fixture
+def ledger_fixture(tmp_path, monkeypatch):
+    """Deterministic, non-sensitive decision chain for the nine pre-registered skills.
+
+    Generated in test setup so lineage checks do not depend on the gitignored
+    output/ ledger. It is a fixture, not an accepted student or a training artifact.
+    """
+    lessons = (
+        'V2/meaning/roles',
+        'V2/comprehension/facts',
+        'V2/comprehension/verify',
+        'V2/comprehension/uncertainty-repair',
+        'V2/comprehension/abstention-contrast',
+        'V2/comprehension/category-relation',
+        'V2/comprehension/two-hop-chaining',
+        'V2/comprehension/three-hop-integration',
+    )
+    ledger = tmp_path / 'ledger'
+    ledger.mkdir()
+    previous_digest = None
+    parent_checkpoint = None
+    records = []
+    for index, lesson in enumerate(lessons):
+        digest = hashlib.sha256(f'{index}:{lesson}'.encode()).hexdigest()
+        checkpoint_sha = hashlib.sha256(f'checkpoint:{lesson}'.encode()).hexdigest()
+        record = {
+            'schema': 'mentra-v2-development-acceptance',
+            'status': 'accepted_development',
+            'lesson_id': lesson,
+            'digest': digest,
+            'checkpoint': 'tests/fixtures/' + lesson.replace('/', '_') + '.pt',
+            'checkpoint_sha256': checkpoint_sha,
+            'weights_sha256': 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990',
+            'parent_checkpoint_sha256': parent_checkpoint,
+            'previous_decision_digest': previous_digest,
+            'policy': {'max_loss_increase': 0.4, 'min_new_improvement': 0.0},
+            'profile': 'foundation',
+            'reasons': [],
+            'scope': 'development continuation only; not V1/F2/K0 or sentence mastery',
+            'review': 'synthetic test fixture, not an accepted student',
+        }
+        (ledger / ('decision-' + digest + '.json')).write_text(json.dumps(record))
+        records.append(record)
+        previous_digest, parent_checkpoint = digest, checkpoint_sha
+    (ledger / 'accepted.json').write_text(json.dumps(records[-1]))
+    monkeypatch.setattr(ev, 'LEDGER', ledger)
+    return ledger
 
 
 def _tokenizer():
@@ -148,7 +206,7 @@ def test_paired_adjudication_counts_correct_arm_wins():
     assert reversed_verdict['correct_supports_mechanism'] is False
 
 
-def test_accepted_skill_inventory_matches_retention_exams():
+def test_accepted_skill_inventory_matches_retention_exams(ledger_fixture):
     assert set(ev.expected_prior_exams()) == set(ev.build_prior_exams())
 
 
@@ -202,7 +260,7 @@ def test_arm_provenance_requires_matching_fingerprints(tmp_path):
             raise AssertionError(f'arm provenance did not reject mismatched {field}')
 
 
-def test_accepted_skills_derived_from_ledger_lineage():
+def test_accepted_skills_derived_from_ledger_lineage(ledger_fixture):
     records, _gap = ev.accepted_lineage()
     head = records[-1]
     head_path = ev.LEDGER / ('decision-' + head['digest'] + '.json')
@@ -214,15 +272,14 @@ def test_accepted_skills_derived_from_ledger_lineage():
     assert {name: entry['lesson_id'] for name, entry in inventory['skills'].items()} == ev.SKILL_LESSONS
 
 
-def test_accepted_head_must_match_its_decision_record(tmp_path, monkeypatch):
-    source = ROOT / 'output/academy/ledger'
-    head = json.loads((source / 'accepted.json').read_text())
-    ledger = tmp_path / 'ledger'
-    ledger.mkdir()
-    (ledger / ('decision-' + head['digest'] + '.json')).write_text(json.dumps(head))
-    (ledger / 'accepted.json').write_text(json.dumps(
+def test_accepted_head_must_match_its_decision_record(ledger_fixture, tmp_path, monkeypatch):
+    head = json.loads((ledger_fixture / 'accepted.json').read_text())
+    tampered = tmp_path / 'tampered'
+    tampered.mkdir()
+    (tampered / ('decision-' + head['digest'] + '.json')).write_text(json.dumps(head))
+    (tampered / 'accepted.json').write_text(json.dumps(
         {**head, 'weights_sha256': 'tampered-not-the-accepted-weights'}))
-    monkeypatch.setattr(ev, 'LEDGER', ledger)
+    monkeypatch.setattr(ev, 'LEDGER', tampered)
     try:
         ev.accepted_lineage()
     except AssertionError as exc:
@@ -231,7 +288,7 @@ def test_accepted_head_must_match_its_decision_record(tmp_path, monkeypatch):
         raise AssertionError('tampered accepted head was accepted')
 
 
-def test_inventory_cannot_omit_an_accepted_skill(monkeypatch):
+def test_inventory_cannot_omit_an_accepted_skill(ledger_fixture, monkeypatch):
     inventory = json.loads((ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())
     inventory['skills'].pop('facts')
     monkeypatch.setattr(ev, 'INVENTORY', inventory)
@@ -243,7 +300,7 @@ def test_inventory_cannot_omit_an_accepted_skill(monkeypatch):
         raise AssertionError('omitted accepted skill was accepted')
 
 
-def test_skill_without_accepted_lesson_is_rejected(monkeypatch):
+def test_skill_without_accepted_lesson_is_rejected(ledger_fixture, monkeypatch):
     mapping = dict(ev.SKILL_LESSONS)
     mapping['facts'] = 'V2/comprehension/never-accepted'
     monkeypatch.setattr(ev, 'SKILL_LESSONS', mapping)

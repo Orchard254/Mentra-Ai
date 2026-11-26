@@ -90,3 +90,26 @@ Regression coverage:
 PR #171 is a separate workstream and was not touched. It remains unmerged: stale base, older
 training architecture, `91d6e51c…` weights instead of the protected `c91a3c2d…`, missing `wheel`
 CI dependency, and no actual CUDA/Drive evidence. No promotion or gate change is made here.
+
+## Clean-checkout ledger fixture (2026-11-26, follow-up to `3a20247d`)
+
+`output/` and `*.pt` are gitignored by policy, so a bare checkout has no accepted ledger or
+checkpoint. The ledger-lineage tests now generate a deterministic, non-sensitive decision chain in
+test setup (`ledger_fixture` in `tests/unit/test_auxiliary_binding.py`) covering the eight accepted
+lessons that anchor the nine pre-registered skills. `expected_prior_exams()` resolves the ledger
+source through `LEDGER` so it is consistent with a fixture or the real ledger. Weight-dependent
+tests skip with an explicit reason when the protected checkpoint is absent; no binary or fake
+student is committed.
+
+Evidence from a detached clean worktree at `3a20247d` with the updated test/evaluator files:
+- focused: **17 passed, 7 skipped** (skips are the weight-dependent tests, reason printed);
+- full suite: **333 passed, 7 skipped, 1 failed**. The single failure is
+  `test_runtime_imports_resolve_inside_this_checkout`: a locally installed editable `mentra`
+  resolves to `C:\PROJECT\Mentra-Ai\src\mentra` instead of the worktree. That is an environment
+  artifact of running a worktree on a machine with the package installed, not a repository defect.
+- Main working tree with the protected artifacts present: focused **24 passed**, full suite
+  **341 passed**.
+
+The repo policy (`docs/operations/CHECKPOINTS.md`) requires successful research outputs to live in
+an authorized private artifact store with a tested restore path. A truly clean full suite therefore
+needs that restore step; the path/credentials are not available in this checkout.

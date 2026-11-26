@@ -84,6 +84,20 @@ the same queried group**, differing only in the queried entity, so lexical or po
 cannot produce donor-following answers. Token IDs and span positions are printed for every pair and
 archived with the result.
 
+**Pairing detection (fixed rule).** Scan every TRAIN row of the authorized corpora used for
+`c91a3c2d…`, normalise text by casefold and whitespace collapse, and extract subject→label pairs
+from rows matching the lesson relation templates (`<subject> is a <label>`, `<subject> is a young
+<label>`, `<subject> belongs to the <label> group`). A candidate pairing counts as *seen* only if
+that exact normalised (subject, label) pair occurs in this map; otherwise it is *unseen*. This is
+stricter than mere string co-occurrence. Record the map and its SHA with the result.
+
+**Answer validation (fixed rule).** The answer vocabulary is the closed set of superfamily labels.
+Normalise a generated answer by casefold, strip and collapse whitespace and surrounding punctuation,
+then accept it only if it equals exactly one label in that set. Answers matching no label or more
+than one are `malformed/ambiguous`, counted as incorrect and never as flips, and reported separately.
+A donor-following flip additionally requires `a0` to be the recipient's exact label and `a1` the
+donor's exact label under this parser.
+
 **Token alignment.** Subject strings can tokenize into different numbers of BPE tokens. For the
 primary condition, restrict to subjects whose queried-subject span tokenizes to the **same number of
 tokens** in donor and recipient, patch the full span at identical relative positions, and keep the
@@ -94,8 +108,9 @@ The same patching implementation is used for the primary test and the control.
 **Token specification.** The subject occurs twice: once in the passage and once in the query after
 the passage. A causal Transformer lets the query occurrence attend to the chain facts; the passage
 occurrence cannot. Patch **the query-subject token span** (exact token_ids recorded and printed for
-audit), at each layer L in turn. Patching the passage-subject span is a separate causal ablation
-control expected to produce near-zero chain flips. The final answer-position patch is a **downstream
+audit), at each layer L in turn. Because donor and recipient passages are byte-identical, patching
+the early passage-subject span is a **no-op sanity control**, not a causal ablation (see controls
+below). The final answer-position patch is a **downstream
 readout control only**: donor activations there can transfer the donor's answer distribution without
 showing that a relation was represented earlier; it is never evidence for the coordination branch.
 
@@ -117,6 +132,11 @@ answer are excluded from both numerator and denominator and reported separately 
 all pairs, patched accuracy over the same all-pairs set, the paired change, and the flip rate over
 `N_valid`.
 
+**Minimum valid sample.** Preregister `N_valid ≥ 60` donor/recipient pairs per layer for the primary
+condition. Report `N_valid` and its denominator for every layer. A layer with fewer than 60 valid
+pairs is excluded from `M`; if no layer reaches 60, the result is **INCONCLUSIVE** with reason
+`insufficient_valid_pairs` — not a positive or negative finding.
+
 **Operational queried-entity control (not grammatical-subject binding).** Use the accepted
 student's existing agent/patient role behaviour (reported at 1.000 on unseen combinations in
 `V2_LEARNING_REPORT.md` and `technical-adjudication/DECISION_RECORD.md`): passages with two
@@ -129,22 +149,32 @@ The 1.000 *linear identity probe* is a representation control, not validation of
 procedure; the behavioural flip gate is what validates the instrument.
 
 **Additional controls, all fixed before running:**
-- Sham patch: replace the span with its own activation → flip rate ≤0.05.
+- Sham patch: replace the queried-subject span with its own activation → flip rate ≤0.05.
+- No-op passage-subject control: donor and recipient passages are byte-identical, so the early
+  passage-subject activations are identical and interchanging them cannot be an ablation. This is
+  folded into the sham control and reported only as a sanity check that no-op patching yields ≤0.05
+  flips — it is not an independent causal test and is not part of the verdict.
 - Unrelated position: patch a filler/padding token → flip rate ≤0.10.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
-- Passage-subject ablation: patch the early subject mention → reported separately; not part of the verdict.
 
-**Decision rule (primary condition only).** Let `M = max over valid layers L of the donor-following
-flip rate` defined above. All controls must pass before any verdict applies; mixed layer scores are
-classified by this single pre-registered maximum, not by a per-layer vote.
-- `M ≥ 0.20` → a usable relation is present and the bottleneck is coordination/readout; the next
-  intervention should route that signal, not add another training objective.
+**Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), matching
+the probe layers in `BINDING_PROBE_RESULT.md`; the final answer-position patch is excluded. Let
+`M = max flip rate over valid layers` as defined above, and `M_neg = max flip rate over the same
+layers across all negative controls` (sham/no-op, unrelated position, unrelated-passage shuffle).
+Mixed layer scores are classified by these single pre-registered maxima, not by a per-layer vote.
+All controls must pass (sham/no-op ≤0.05, other negatives ≤0.10, queried-entity ≥0.90) and
+`N_valid ≥ 60` must hold at the deciding layer before any verdict applies.
+- `M ≥ 0.20` **and** `M - M_neg ≥ 0.10` → a usable relation is present and the bottleneck is
+  coordination/readout; the next intervention should route that signal, not add another training
+  objective. The margin calibrates the positive threshold against the best negative-control score
+  at the same layers, so a high layer found by scanning cannot count by itself.
 - `M ≤ 0.10` → no usable subject-indexed relation is available to the tested causal path; further
   auxiliary objectives, more steps and larger models are not evidence-supported. Any genuinely
   different learning principle needs a new pre-registration and explicit owner direction.
-- `0.10 < M < 0.20` → **INCONCLUSIVE by pre-registration.** Report the measured number; do not
-  interpret it after seeing the result, do not shift or widen the bands, and do not treat it as weak
-  support for either branch. This line stays closed until a newly pre-registered design is written.
+- Otherwise — including `0.10 < M < 0.20`, `M ≥ 0.20` with `M - M_neg < 0.10`, or no layer reaching
+  `N_valid ≥ 60` → **INCONCLUSIVE by pre-registration.** Report the measured numbers; do not
+  interpret them after seeing the result, do not shift or widen the bands, and do not treat them as
+  weak support for either branch. This line stays closed until a newly pre-registered design exists.
 - Any control fails → the instrument is invalid; record the result as uninformative, do not
   reinterpret it as evidence either way.
 

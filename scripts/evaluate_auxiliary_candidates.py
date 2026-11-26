@@ -114,7 +114,11 @@ def audit_seed(path: Path) -> dict:
 
 
 def main() -> None:
-    out = ROOT / 'output/auxiliary-binding-3seed'
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--dir', default='output/auxiliary-binding-3seed')
+    args = parser.parse_args()
+    out = ROOT / args.dir
     results = []
     for seed in (27182, 314159, 271831):
         result = audit_seed(out / f'seed-{seed}')

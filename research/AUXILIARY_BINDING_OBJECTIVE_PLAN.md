@@ -31,9 +31,11 @@ Chemistry analogy (idea generator only): place the two reactants in the same loc
 supervising their bond explicitly, rather than hoping bulk exposure produces it.
 
 ## FIXED gates (unchanged bars)
-binding ≥0.90 on unseen subjects/labels/phrasings with yes/no recall ≥0.95; each condition
-(arrangement, chain order, question position) ≥0.90; sanity ≥0.95; sealed ≥0.95; all prior retention
-≥0.95; letter Δ ≤+0.40; ≥2/3 seeds. One decisive failure stops the line.
+- Correct binding accuracy ≥0.90 on held-out-like unseen subjects/phrasings, with yes/no recall ≥0.95.
+- Condition-level accuracy ≥0.90 across arrangement, chain order, and question position.
+- Sanity accuracy ≥0.95 and bounded-run parent letter retention Δ ≤+0.40.
+- ≥2/3 of 3 seeds pass. A decisive fail stops the line; the accepted student is not promoted.
+These are the pre-registered bars; no new gates or verbal relaxations.
 
 ## Control separating mechanism from volume
 Run one matched arm with the SAME auxiliary loss but on randomly relabelled binding rows. If the

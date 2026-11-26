@@ -150,11 +150,16 @@ def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, spli
                    tuple(identities), source_digest(records))
 
 
-def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
-    """Sample whole masked dialogue rows without disturbing label positions."""
+def sample_row_indices(data: Windows, count: int, rng: torch.Generator) -> torch.Tensor:
+    """Sample source-row indices without losing document identity."""
     if count < 1 or count > len(data.inputs):
         raise ValueError('row sample count outside available source rows')
-    index = torch.randint(len(data.inputs), (count,), generator=rng)
+    return torch.randint(len(data.inputs), (count,), generator=rng)
+
+
+def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
+    """Sample whole masked dialogue rows without disturbing label positions."""
+    index = sample_row_indices(data, count, rng)
     return data.inputs[index], data.targets[index]
 
 

@@ -1,102 +1,148 @@
-"""Opt-in research trainer: adds subject-position binding supervision to a bounded lesson.
+"""Opt-in research trainer: subject-position binding supervision alongside next-token CE.
 
 research/AUXILIARY_BINDING_OBJECTIVE_PLAN.md. Does NOT modify mentra.training.language.train()
 or LanguageOptions; default lessons remain byte-identical. No promotion.
 """
 from __future__ import annotations
-import json, math, random, re, time
+import re
+from dataclasses import dataclass
 from pathlib import Path
 
 import torch
 from torch import nn
+import torch.nn.functional as F
 
-from mentra.artifacts.language import load, restore_model, tokenizer_from_state, weights_digest
-from mentra.data.documents import windows, answer_windows
+from mentra.artifacts.language import restore_model, weights_digest
+from mentra.data.documents import answer_windows, sample_row_indices
 from mentra.tokenization.bpe import ByteBPE
-from mentra.inference.language import sample
-from category_relation_lesson import detailed_exam, make_doc, TRAIN_NONCE, TRAIN_FORMS, build_category_rows
-from three_hop_lesson import build_3hop_rows, TRAIN_THIRD
-import novel_label_lesson as n
 
 QRE = re.compile(r'Is (\w+) in the (\w+) group\?')
-SFRE = re.compile(r'The \w+ (?:is in|belongs to|is a member of|falls into|is listed in|'
-                  r'is placed in|is categorized in|is part of) the (\w+) group\.')
+SFRE = re.compile(
+    r'The \w+ (?:is in|belongs to|is a member of|falls into|is listed in|'
+    r'is placed in|is categorized in|is part of) the (\w+) group\.')
 
 
-def aux_target(row: dict, tokenizer: ByteBPE, random_labels: bool):
-    """(subject token span, correct superfamily string) from a binding row."""
+@dataclass(frozen=True)
+class AuxTarget:
+    subject_ids: tuple[int, ...]
+    superfamily_ids: tuple[int, ...]
+    question: str
+    subject_end_char: int
+
+
+def query_subject_position(row_ids: torch.Tensor, tokenizer: ByteBPE,
+                           target: AuxTarget) -> int | None:
+    """Find the token containing the query subject's final character.
+
+    BPE may merge the final subject character with the following whitespace, so a
+    stand-alone subject-token subsequence is not a reliable alignment mechanism.
+    The binding exercises are ASCII, making decoded character offsets exact here.
+    """
+    tokens = [int(token) for token in row_ids.tolist() if int(token) != 0]
+    text = tokenizer.decode(tokens)
+    question_start = text.rfind(target.question)
+    if question_start < 0:
+        return None
+    required_end = question_start + target.subject_end_char
+    seen = 0
+    for pos, token in enumerate(tokens):
+        seen += len(tokenizer.decode([token]))
+        if seen >= required_end:
+            return pos
+    return None
+
+
+def aux_target(row: dict, tokenizer: ByteBPE, random_labels: bool = False) -> AuxTarget | None:
+    """Resolve the queried subject to ITS OWN chain's superfamily from the passage.
+
+    The random-label control deliberately uses the other chain's superfamily.  The question
+    span is retained so the auxiliary loss cannot accidentally supervise an earlier passage
+    mention of the same subject.
+    """
     body = row['text'].splitlines()[0]
     m = QRE.search(body)
     if not m:
         return None
-    subject, queried = m.group(1), m.group(2)
-    facts = SFRE.findall(body)
-    if len(facts) < 2:
+    subject, asked_superfamily = m.groups()
+    families = SFRE.findall(body)
+    subjects = re.findall(r'(\w+) is a young \w+\.', body)
+    if len(families) != 2 or len(subjects) != 2 or subject not in subjects:
         return None
-    # first fact belongs to first-mentioned subject, second to second; use the passage order
-    subjects = re.findall(r'(\w+) is a young', body)
-    if len(subjects) < 2:
-        return None
-    idx = subjects.index(subject) if subject in subjects else 0
-    sf = facts[idx]
-    if random_labels:
-        sf = facts[(idx + 1) % len(facts)]
-    sub_ids = tokenizer.encode(subject)
-    return sub_ids, tokenizer.encode(sf), subject
+    own_index = subjects.index(subject)
+    family = families[1 - own_index] if random_labels else families[own_index]
+    question = f'Is {subject} in the {asked_superfamily} group?'
+    subject_ids = tuple(tokenizer.encode(subject))
+    return AuxTarget(subject_ids, tuple(tokenizer.encode(family)), question,
+                     len(f'Is {subject}'))
+
+
+def build_aux_index(records, data, tokenizer: ByteBPE, random_labels: bool = False):
+    """source row -> (query-subject final token position, superfamily token IDs)."""
+    index = {}
+    targets_by_id = {}
+    for r in records:
+        t = aux_target(r, tokenizer, random_labels)
+        if t:
+            targets_by_id[r['id']] = t
+    for j, ident in enumerate(data.document_ids):
+        target = targets_by_id.get(ident)
+        if target is None:
+            continue
+        position = query_subject_position(data.inputs[j], tokenizer, target)
+        if position is not None:
+            index[j] = (position, target.superfamily_ids)
+    return index
+
+
+def auxiliary_loss(model, x: torch.Tensor, source_rows: torch.Tensor,
+                   aux_index: dict) -> torch.Tensor:
+    """Position-aligned CE: at the queried subject position, predict its chain's superfamily span.
+
+    For each target token k, the prediction is made from hidden positions (pos ... pos+k-1)
+    as in ordinary next-token CE, giving logits [N, vocab] and targets [N].
+    """
+    terms = []
+    for i in range(x.shape[0]):
+        source = int(source_rows[i])
+        if source not in aux_index:
+            continue
+        pos, family_ids = aux_index[source]
+        logits, _ = model(x[i:i + 1])
+        seq = logits[0]  # [seq, vocab]
+        targets = torch.tensor(family_ids, dtype=torch.long, device=seq.device)
+        start = pos
+        if start + len(family_ids) > seq.shape[0]:
+            continue
+        selected = seq[start:start + len(family_ids)]  # [N, vocab]
+        terms.append(F.cross_entropy(selected, targets))
+    if not terms:
+        return torch.zeros((), device=x.device)
+    return torch.stack(terms).mean()
 
 
 def train_auxiliary(records, tokenizer: ByteBPE, parent_state: dict, out: Path, *,
-                    seed: int, steps: int = 900, lam: float = 0.5, random_labels: bool = False):
+                    seed: int, steps: int = 900, lam: float = 0.5,
+                    random_labels: bool = False):
     model = restore_model(parent_state)
     model.train()
-    opt = torch.optim.AdamW(model.parameters(), lr=1.5e-4, betas=(.9, .95), eps=1e-8, weight_decay=.1)
+    opt = torch.optim.AdamW(model.parameters(), lr=1.5e-4, betas=(.9, .95), eps=1e-8,
+                            weight_decay=.1)
     gen = torch.Generator().manual_seed(seed)
     data = answer_windows(records, tokenizer, 64, split='train')
-    by_id = {}
-    for r in records:
-        v = aux_target(r, tokenizer, random_labels)
-        if v:
-            by_id[r['id']] = v
+    aux_index = build_aux_index(records, data, tokenizer, random_labels)
+    if not aux_index:
+        raise ValueError('no aligned auxiliary targets in sampled windows')
     for step in range(1, steps + 1):
-        x, y = sample_rows(data, 8, gen)
+        source_rows = sample_row_indices(data, 8, gen)
+        x, y = data.inputs[source_rows], data.targets[source_rows]
         opt.zero_grad(set_to_none=True)
         _, main_loss = model(x, y)
-        # auxiliary CE: predict the subject's own superfamily from the query-subject position
-        aux_terms = []
-        for i in range(x.shape[0]):
-            hit = by_id.get(data.document_ids[int(torch.randint(len(data.inputs), (1,), generator=gen))])
-            # use the row whose input actually appears in the batch (IDs align with inputs)
-            for j, ident in enumerate(data.document_ids):
-                if torch.equal(x[i], data.inputs[j]):
-                    hit = by_id.get(ident); break
-            if not hit:
-                continue
-            sub_ids, target_ids, _ = hit
-            pos = _find_subject_pos(x[i], sub_ids)
-            if pos is None:
-                continue
-            logits = model(x[i:i+1])[0][0, pos]
-            tgt = torch.tensor(target_ids, dtype=torch.long)
-            aux_terms.append(nn.functional.cross_entropy(
-                logits[torch.arange(len(tgt)) + 1].unsqueeze(0), tgt.unsqueeze(0)))
-        aux = torch.stack(aux_terms).mean() if aux_terms else torch.zeros((), device=x.device)
+        aux = auxiliary_loss(model, x, source_rows, aux_index)
         loss = main_loss + lam * aux
         loss.backward()
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
-    torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(), 'step': steps},
-               out / 'state.pt')
-    return model
-
-
-def _sample_windows(data, n, rng):
-    idx = [rng.randrange(len(data.inputs)) for _ in range(n)]
-    return (torch.stack([torch.tensor(data.inputs[i]) for i in idx]),
-            torch.stack([torch.tensor(data.targets[i]) for i in idx]))
-
-
-def _find_subject_pos(row_ids, sub_ids):
-    for i in range(len(row_ids) - len(sub_ids) + 1):
-        if list(row_ids[i:i+len(sub_ids)]) == sub_ids:
-            return i + len(sub_ids) - 1
-    return None
+    out.mkdir(parents=True, exist_ok=True)
+    torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(),
+                'step': steps, 'weights_sha256': weights_digest(model)}, out / 'state.pt')
+    return model, aux_index

@@ -12,15 +12,38 @@ from mentra.artifacts.language import load, tokenizer_from_state, weights_digest
 import auxiliary_binding_trainer as trainer
 import novel_label_lesson as n
 
+SEEDS = (27182, 314159, 271831)
+STEPS = 900
+LAM = 0.5
+
+
+def verify_fingerprint(seed: int) -> None:
+    fingerprint_path = ROOT / 'output/auxiliary-binding-control-3seed/training-fingerprint.json'
+    fingerprint = json.loads(fingerprint_path.read_text())
+    records = n.build_binding_rows(
+        n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
+    expected_sha = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
+    ledger_sha = hashlib.sha256((ROOT / 'output/academy/ledger/accepted.json').read_bytes()).hexdigest()
+    assert fingerprint['schema'] == 'auxiliary-binding-control-3seed-fingerprint-v1'
+    assert fingerprint['records_sha256'] == expected_sha
+    assert tuple(fingerprint['seeds']) == SEEDS
+    assert fingerprint['steps'] == STEPS
+    assert fingerprint['lam'] == LAM
+    assert fingerprint['parent_checkpoint'] == 'output/academy/ledger/accepted.json'
+    assert fingerprint['parent_ledger_sha256'] == ledger_sha
+    assert fingerprint['random_labels'] is True
+    assert seed in SEEDS
+
 
 def child(out: str, seed: int) -> None:
+    verify_fingerprint(seed)
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
     tokenizer = tokenizer_from_state(parent_state)
     records = n.build_binding_rows(
         n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
     model, index = trainer.train_auxiliary(
-        records, tokenizer, parent_state, Path(out), seed=seed, steps=900, lam=0.5, random_labels=True)
+        records, tokenizer, parent_state, Path(out), seed=seed, steps=STEPS, lam=LAM, random_labels=True)
     print(f'seed={seed} saved={out} windows={len(index)}')
     print(f'weights_sha256={weights_digest(model)}')
 

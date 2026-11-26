@@ -56,7 +56,7 @@ def test_swapped_label_target_is_detected():
         assert correct.question == swapped.question
 
 
-def test_auxiliary_loss_uses_query_subject_position():
+def test_auxiliary_loss_uses_subject_position_span():
     tok = _tokenizer()
     rows = _rows()
     data = answer_windows(rows, tok, 64, split='train')
@@ -68,7 +68,7 @@ def test_auxiliary_loss_uses_query_subject_position():
     assert len(family_ids) > 0
     logits, _ = model(x[0:1])
     expected = torch.nn.functional.cross_entropy(
-        logits[0, pos].unsqueeze(0).expand(len(family_ids), -1),
+        logits[0, pos:pos + len(family_ids)],
         torch.tensor(family_ids, dtype=torch.long))
     actual = ab.auxiliary_loss(model, x[:1], source_rows[:1], idx)
     assert torch.allclose(actual, expected, rtol=1e-4, atol=1e-6)

@@ -96,10 +96,11 @@ def build_aux_index(records, data, tokenizer: ByteBPE, random_labels: bool = Fal
 
 def auxiliary_loss(model, x: torch.Tensor, source_rows: torch.Tensor,
                    aux_index: dict) -> torch.Tensor:
-    """Every query-superfamily target token is predicted from the query-subject position.
+    """Position-aligned CE for the superfamily token span.
 
-    This keeps the plan's subject-position frame constant while using ordinary
-    vocabulary-shaped CE for each target token.
+    Starting at the query-subject position, each target token is predicted from
+    its own hidden state, as in ordinary next-token CE. This makes multi-token
+    superfamily labels a real sequence objective.
     """
     terms = []
     for i in range(x.shape[0]):
@@ -108,12 +109,12 @@ def auxiliary_loss(model, x: torch.Tensor, source_rows: torch.Tensor,
             continue
         pos, family_ids = aux_index[source]
         logits, _ = model(x[i:i + 1])
-        query_logits = logits[0, pos]  # [vocab]
-        targets = torch.tensor(family_ids, dtype=torch.long,
-                               device=query_logits.device)
-        # Every target token predicts from the same query-subject hidden state.
-        repeated_query_logits = query_logits.unsqueeze(0).expand(len(targets), -1)
-        terms.append(F.cross_entropy(repeated_query_logits, targets))
+        seq = logits[0]  # [seq, vocab]
+        targets = torch.tensor(family_ids, dtype=torch.long, device=seq.device)
+        if pos + len(family_ids) > seq.shape[0]:
+            continue
+        selected = seq[pos:pos + len(family_ids)]  # [N, vocab]
+        terms.append(F.cross_entropy(selected, targets))
     if not terms:
         return torch.zeros((), device=x.device)
     return torch.stack(terms).mean()

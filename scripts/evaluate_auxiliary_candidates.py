@@ -1,35 +1,40 @@
 """Audit saved auxiliary binding checkpoints against the pre-registered fixed gates.
 
 This is an audit, not an acceptance exam. It does not touch the accepted student and
-does not support general-learning claims. It samples candidate answers with the
-ordinary sample() path.
+does not support general-learning claims. It uses the ordinary sample() path and
+reports one verdict per seed.
 """
 from __future__ import annotations
 
 import json
 import sys
+from collections import defaultdict
 from pathlib import Path
-
-import torch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+import torch
 from mentra.artifacts.language import load, tokenizer_from_state
+from mentra.evaluation.language import next_token_metrics
 from mentra.modeling.language import LanguageConfig, LanguageModel
+from mentra.data.documents import windows
 from category_relation_lesson import detailed_exam
+from consolidate_lessons import load_prior_records
 import auxiliary_binding_trainer as trainer
 import novel_label_lesson as n
 
 BINDING_ACCURACY_BAR = 0.90
 YES_RECALL_BAR = 0.95
+NO_RECALL_BAR = 0.95
 CONDITION_ACCURACY_BAR = 0.90
 SANITY_BAR = 0.95
+SEALED_BAR = 0.95
 PARENT_LETTER_DELTA_BAR = 0.40
 
 
-def binding_rows(vocab, count):
-    return n.build_binding_rows(vocab, n.COMPLETE_TRAIN_FORMS, 'train', count, 27182)
+def binding_rows(vocab, count, split='train'):
+    return n.build_binding_rows(vocab, n.COMPLETE_TRAIN_FORMS, split, count, 27182)
 
 
 def audit_seed(path: Path) -> dict:
@@ -45,29 +50,39 @@ def audit_seed(path: Path) -> dict:
 
     train_rows = binding_rows(n.FreshVocab(n.EXAM_SEED), 8)
     held_rows = binding_rows(n.FreshVocab(314159), 8)
-    held_same_rows = binding_rows(n.FreshVocab(314159), 8)
+    sanity_rows = binding_rows(n.FreshVocab(99991), 8, 'development')
+    sealed_rows = binding_rows(n.FreshVocab(314159), 8, 'sealed')
 
     train_exam = detailed_exam(model, tokenizer, train_rows)
     held_exam = detailed_exam(model, tokenizer, held_rows)
-    sanity_exam = detailed_exam(model, tokenizer, held_same_rows)
+    sanity_exam = detailed_exam(model, tokenizer, sanity_rows)
+    sealed_exam = detailed_exam(model, tokenizer, sealed_rows)
     parent_exam = detailed_exam(parent_model, tokenizer, held_rows)
 
-    conditions = {}
+    conditions = defaultdict(list)
     for row in held_rows:
-        group = row['family'].split(':')[1] if len(row['family'].split(':')) > 1 else row['family']
-        conditions.setdefault(group, []).append(row)
+        parts = row['family'].split(':')
+        condition = ':'.join(parts[2:5]) if len(parts) >= 5 else row['family']
+        conditions[condition].append(row)
     condition_acc = min(
         detailed_exam(model, tokenizer, group)['exact_accuracy']
         for group in conditions.values()
     ) if conditions else 0.0
 
-    parent_letter_loss = 0.0
-    parent_letter_delta = 0.0
+    prior_rows = load_prior_records(parent_state)
+    prior_win = windows(prior_rows, tokenizer, 64, split='development')
+    parent_letter = next_token_metrics(parent_model, prior_win)
+    candidate_letter = next_token_metrics(model, prior_win)
+    letter_delta = candidate_letter['loss'] - parent_letter['loss']
+
     passed = (
         held_exam['exact_accuracy'] >= BINDING_ACCURACY_BAR and
         held_exam['yes_recall'] >= YES_RECALL_BAR and
+        held_exam['no_recall'] >= NO_RECALL_BAR and
         condition_acc >= CONDITION_ACCURACY_BAR and
         sanity_exam['exact_accuracy'] >= SANITY_BAR and
+        sealed_exam['exact_accuracy'] >= SEALED_BAR and
+        letter_delta <= PARENT_LETTER_DELTA_BAR and
         held_exam['exact_accuracy'] >= parent_exam['exact_accuracy'] + 0.05
     )
     return {
@@ -78,9 +93,23 @@ def audit_seed(path: Path) -> dict:
         'held_no_recall': held_exam['no_recall'],
         'condition_accuracy_min': round(condition_acc, 4),
         'sanity_exact_accuracy': sanity_exam['exact_accuracy'],
+        'sealed_exact_accuracy': sealed_exam['exact_accuracy'],
         'parent_held_exact_accuracy': parent_exam['exact_accuracy'],
+        'parent_letter_loss': round(parent_letter['loss'], 4),
+        'candidate_letter_loss': round(candidate_letter['loss'], 4),
+        'letter_loss_delta': round(letter_delta, 4),
         'pass': bool(passed),
         'status': 'PASS' if passed else 'FAIL',
+        'gates': {
+            'binding_accuracy>=0.90': held_exam['exact_accuracy'] >= BINDING_ACCURACY_BAR,
+            'yes_recall>=0.95': held_exam['yes_recall'] >= YES_RECALL_BAR,
+            'no_recall>=0.95': held_exam['no_recall'] >= NO_RECALL_BAR,
+            'condition_accuracy>=0.90': condition_acc >= CONDITION_ACCURACY_BAR,
+            'sanity>=0.95': sanity_exam['exact_accuracy'] >= SANITY_BAR,
+            'sealed>=0.95': sealed_exam['exact_accuracy'] >= SEALED_BAR,
+            'letter_delta<=0.40': letter_delta <= PARENT_LETTER_DELTA_BAR,
+            'training_vs_parent>0.05': held_exam['exact_accuracy'] >= parent_exam['exact_accuracy'] + 0.05,
+        },
     }
 
 

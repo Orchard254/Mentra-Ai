@@ -1,7 +1,7 @@
 """Run the pre-registered 3-seed auxiliary binding objective.
 
 This is a research checkpoint runner, not a promotion or canonical lesson change.
-It saves candidates under output/auxiliary-binding-3seed/seed-<seed> and reports
+It writes one training fingerprint, trains three separate candidates, and reports
 return codes without changing the accepted student.
 """
 from __future__ import annotations
@@ -23,8 +23,30 @@ def ledger_sha() -> str:
     return hashlib.sha256((ROOT / 'output/academy/ledger/accepted.json').read_bytes()).hexdigest()
 
 
+def write_training_fingerprint() -> Path:
+    import novel_label_lesson as n
+    records = n.build_binding_rows(
+        n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
+    fingerprint = ROOT / 'output/auxiliary-binding-3seed/training-fingerprint.json'
+    fingerprint.parent.mkdir(parents=True, exist_ok=True)
+    payload = {
+        'schema': 'auxiliary-binding-3seed-fingerprint-v1',
+        'records_sha256': hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest(),
+        'seeds': list(SEEDS),
+        'steps': STEPS,
+        'lam': LAM,
+        'parent_checkpoint': 'output/academy/ledger/accepted.json',
+        'parent_ledger_sha256': ledger_sha(),
+        'random_labels': False,
+    }
+    fingerprint.write_text(json.dumps(payload, indent=2, sort_keys=True) + '\n')
+    return fingerprint
+
+
 def main() -> None:
+    fingerprint = write_training_fingerprint()
     print(f"parent_ledger_sha256={ledger_sha()}")
+    print(f"fingerprint={fingerprint}")
     print(f"seeds={SEEDS} steps={STEPS} lambda={LAM}")
     failures = []
     for seed in SEEDS:

@@ -3,7 +3,9 @@
 **Status:** read-only synthesis and experiment specification. No training run, no implementation,
 no gate change, no promotion. Accepted student `c91a3c2d…` (checkpoint SHA `9595fb7f…e558c`) is
 unchanged. This document replaces another training-objective iteration with a decision about where
-to look, and supersedes the earlier probe specification in this file.
+to look, and supersedes the earlier probe specification in this file. No hosted CI result is
+claimed: the reported workflow run for `a301eda` failed before any steps executed, so it provides
+no test evidence; verification here is local (`py_compile`, `pytest`).
 
 ## 1. Established observations, with checkpoint provenance
 
@@ -57,22 +59,30 @@ the question the next experiment must isolate.
 though its ordinary answer-generation pathway cannot use it? This deliberately excludes the
 already-known unfamiliar-label comparison failure.
 
-**Conditions (run separately, never pooled):**
-1. **Primary — familiar labels, familiar subjects.** Isolates subject→chain binding from novelty.
-   This condition alone determines the verdict.
-2. **Transfer A — unseen subjects, familiar labels.** Tests subject novelty.
-3. **Transfer B — familiar subjects, unseen superfamily labels.** Known label-invariant comparison
-   failure; reported descriptively only, never used to decide the primary question.
-4. **Full novelty** — both unseen; descriptive only.
+**Conditions (run separately, never pooled).** Familiarity is defined by **actual training-corpus
+exposure**, not tokenizer vocabulary: `src/mentra/tokenization/bpe.py:83` encodes every string with
+complete byte fallback (`ids = [b + BYTE_OFFSET for b in text.encode("utf-8")]`), so "all tokens are
+in the vocabulary" is true of any string and proves nothing about what was learned. "Seen" means the
+exact string occurs in an authorized TRAIN corpus used for `c91a3c2d…`; "unseen" means it does not,
+verified by an exact-string scan archived with the result. The subject→chain **pairing is unseen in
+every condition**.
 
-**Primary dataset and pairing rules.** "Familiar" means every token of the subject and label spans is
-in the frozen tokenizer's trained byte vocabulary — not that the specific subject→chain pair was
-seen. Before running, scan the authorized TRAIN corpora used for `c91a3c2d…` and exclude any
-candidate subject string or subject→chain pairing that occurs there; record the exclusion result.
-Subject→chain assignments are randomised with a fixed, declared seed. Each donor/recipient pair
-uses the **same passage text and the same queried group**, differing only in the queried entity;
-this prevents lexical or positional shortcuts from producing donor-following answers. Token IDs and
-span positions are printed for every pair and archived with the result.
+| Condition | Subject string | Label string | Pairing |
+|---|---|---|---|
+| Primary | seen in TRAIN | seen in TRAIN | unseen |
+| Transfer A | unseen in TRAIN | seen in TRAIN | unseen |
+| Transfer B | seen in TRAIN | unseen in TRAIN | unseen |
+| Full novelty | unseen in TRAIN | unseen in TRAIN | unseen |
+
+Only the primary condition determines the verdict; the other three are descriptive.
+
+**Primary dataset and pairing rules.** Before running, scan the authorized TRAIN corpora used for
+`c91a3c2d…` to confirm each primary subject and label string occurs and that the exact
+subject→chain pair does not; record the scan and its result. Subject→chain assignments are
+randomised with a fixed, declared seed. Each donor/recipient pair uses the **same passage text and
+the same queried group**, differing only in the queried entity, so lexical or positional shortcuts
+cannot produce donor-following answers. Token IDs and span positions are printed for every pair and
+archived with the result.
 
 **Token alignment.** Subject strings can tokenize into different numbers of BPE tokens. For the
 primary condition, restrict to subjects whose queried-subject span tokenizes to the **same number of
@@ -94,6 +104,19 @@ queried subject belongs to chain A and a recipient whose queried subject belongs
 Measure whether the model's answer follows the donor's chain. No weight update, no new module,
 default `sample()` inference unchanged.
 
+**Hook location.** Patch the **complete residual-stream output of block L, immediately after block L
+and before block L+1**, via a forward hook on that block's output. Record the layer index, every
+patched token position and its token ID. No attention-head or sub-layer output is patched.
+
+**Metric (fixed before running).** For a validated pair, let `a0` be the unpatched answer, `a1` the
+patched answer and `d` the donor chain. A **donor-following flip** occurs when `a0` names the
+recipient chain and `a1` names `d`. The flip rate is `flips / N_valid`, where `N_valid` counts only
+pairs whose unpatched answer was correct for the recipient chain; pairs with an incorrect unpatched
+answer are excluded from both numerator and denominator and reported separately as
+`baseline_incorrect`, never counted as flips. Report per layer: unpatched (baseline) accuracy over
+all pairs, patched accuracy over the same all-pairs set, the paired change, and the flip rate over
+`N_valid`.
+
 **Operational queried-entity control (not grammatical-subject binding).** Use the accepted
 student's existing agent/patient role behaviour (reported at 1.000 on unseen combinations in
 `V2_LEARNING_REPORT.md` and `technical-adjudication/DECISION_RECORD.md`): passages with two
@@ -111,18 +134,17 @@ procedure; the behavioural flip gate is what validates the instrument.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
 - Passage-subject ablation: patch the early subject mention → reported separately; not part of the verdict.
 
-**Decision rule (primary condition only):**
-- Donor-following chain flips ≥0.20 at some layer, with all controls passing → a usable relation is
-  present and the bottleneck is coordination/readout; the next intervention should route that
-  signal, not add another training objective.
-- Chain flips ≤0.10 at every layer, with all controls passing → no usable subject-indexed relation
-  is available to the causal path; further auxiliary objectives, more steps and larger models are
-  not evidence-supported. Any genuinely different learning principle needs a new pre-registration
-  and explicit owner direction.
-- Chain flips strictly between 0.10 and 0.20 at every layer, with all controls passing →
-  **INCONCLUSIVE by pre-registration.** Report the measured number; do not interpret it after
-  seeing the result, do not shift or widen the bands, and do not treat it as weak support for either
-  branch. This line stays closed until a newly pre-registered design is written.
+**Decision rule (primary condition only).** Let `M = max over valid layers L of the donor-following
+flip rate` defined above. All controls must pass before any verdict applies; mixed layer scores are
+classified by this single pre-registered maximum, not by a per-layer vote.
+- `M ≥ 0.20` → a usable relation is present and the bottleneck is coordination/readout; the next
+  intervention should route that signal, not add another training objective.
+- `M ≤ 0.10` → no usable subject-indexed relation is available to the tested causal path; further
+  auxiliary objectives, more steps and larger models are not evidence-supported. Any genuinely
+  different learning principle needs a new pre-registration and explicit owner direction.
+- `0.10 < M < 0.20` → **INCONCLUSIVE by pre-registration.** Report the measured number; do not
+  interpret it after seeing the result, do not shift or widen the bands, and do not treat it as weak
+  support for either branch. This line stays closed until a newly pre-registered design is written.
 - Any control fails → the instrument is invalid; record the result as uninformative, do not
   reinterpret it as evidence either way.
 

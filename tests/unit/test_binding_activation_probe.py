@@ -1,8 +1,12 @@
-"""Unit checks for the probe; the real-tokenizer check is optional and skips if absent."""
+"""Unit checks for the probe, including a mandatory real-tokenizer check.
+
+The frozen 4,096-token ByteBPE vocabulary is committed as a non-sensitive test fixture
+(tokens only, no weights or private data). Its SHA-256 is pinned here so CI must run the
+real-tokenizer path rather than silently skipping it when output/ or runs/ is absent.
+"""
+import hashlib
 import sys
 from pathlib import Path
-
-import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -123,13 +127,21 @@ def test_token_evidence_records_donor_ids_from_donor_prompt():
     assert tok.decode(evidence['donor_ids']).strip() == 'gamma'
 
 
+FROZEN_TOKENIZER_FIXTURE = ROOT / 'tests/fixtures/mentra-frozen-tokenizer.json'
+FROZEN_TOKENIZER_SHA256 = 'fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534'
+
+
 def test_real_tokenizer_discovers_aligned_filler_spans():
-    path = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
-    if not path.is_file():
-        pytest.skip('frozen tokenizer not provisioned in this checkout')
+    assert FROZEN_TOKENIZER_FIXTURE.is_file(), 'committed frozen tokenizer fixture is missing'
+    digest = hashlib.sha256(FROZEN_TOKENIZER_FIXTURE.read_bytes()).hexdigest()
+    assert digest == FROZEN_TOKENIZER_SHA256, 'frozen tokenizer fixture hash changed'
+    live = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
+    if live.is_file():
+        assert hashlib.sha256(live.read_bytes()).hexdigest() == digest, \
+            'live tokenizer drifted from the pinned fixture'
     from mentra.tokenization.bpe import ByteBPE
 
-    tok = ByteBPE.load(path)
+    tok = ByteBPE.load(FROZEN_TOKENIZER_FIXTURE)
     passage1 = 'alpha is a young hen. The hen is a bird. The bird is in the animal group.'
     passage2 = 'beta is a young sheep. The sheep is a mammal. The mammal is in the plant group.'
     first = probe.filler_span(tok, passage1)

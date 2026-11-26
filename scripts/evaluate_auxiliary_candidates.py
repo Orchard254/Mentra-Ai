@@ -65,15 +65,18 @@ SKILL_LESSONS = {
 def accepted_lineage() -> tuple[tuple[dict, ...], str | None]:
     """Verified suffix of the accepted decision chain, oldest first.
 
-    Fails closed on a rejected node, a digest/filename mismatch, a broken parent
-    checkpoint link or a cycle. The root initialization decision predates this
-    ledger directory; if that file is absent we stop and report the gap instead
-    of claiming a complete chain.
+    Fails closed if accepted.json differs from its own head decision record, or on
+    a rejected node, a digest/filename mismatch, a broken parent checkpoint link
+    or a cycle. The root initialization decision predates this ledger directory;
+    if that file is absent we stop and report the gap instead of claiming a
+    complete chain.
     """
     head = json.loads((LEDGER / 'accepted.json').read_text())
     assert head['status'] == 'accepted_development', 'accepted head is not accepted'
-    assert (LEDGER / ('decision-' + head['digest'] + '.json')).is_file(), \
-        'accepted head has no decision record'
+    head_path = LEDGER / ('decision-' + head['digest'] + '.json')
+    assert head_path.is_file(), 'accepted head has no decision record'
+    assert json.loads(head_path.read_text()) == head, \
+        'accepted.json does not match its head decision record'
     records = [head]
     seen = {head['digest']}
     gap = None

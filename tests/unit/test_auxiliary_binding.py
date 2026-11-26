@@ -204,11 +204,31 @@ def test_arm_provenance_requires_matching_fingerprints(tmp_path):
 
 def test_accepted_skills_derived_from_ledger_lineage():
     records, _gap = ev.accepted_lineage()
+    head = records[-1]
+    head_path = ev.LEDGER / ('decision-' + head['digest'] + '.json')
+    assert json.loads(head_path.read_text()) == head
     lessons = {record['lesson_id'] for record in records}
     assert ev.derive_accepted_skills() == tuple(sorted(ev.SKILL_LESSONS))
     assert all(lesson in lessons for lesson in ev.SKILL_LESSONS.values())
     inventory = json.loads((ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())
     assert {name: entry['lesson_id'] for name, entry in inventory['skills'].items()} == ev.SKILL_LESSONS
+
+
+def test_accepted_head_must_match_its_decision_record(tmp_path, monkeypatch):
+    source = ROOT / 'output/academy/ledger'
+    head = json.loads((source / 'accepted.json').read_text())
+    ledger = tmp_path / 'ledger'
+    ledger.mkdir()
+    (ledger / ('decision-' + head['digest'] + '.json')).write_text(json.dumps(head))
+    (ledger / 'accepted.json').write_text(json.dumps(
+        {**head, 'weights_sha256': 'tampered-not-the-accepted-weights'}))
+    monkeypatch.setattr(ev, 'LEDGER', ledger)
+    try:
+        ev.accepted_lineage()
+    except AssertionError as exc:
+        assert 'accepted.json' in str(exc)
+    else:
+        raise AssertionError('tampered accepted head was accepted')
 
 
 def test_inventory_cannot_omit_an_accepted_skill(monkeypatch):

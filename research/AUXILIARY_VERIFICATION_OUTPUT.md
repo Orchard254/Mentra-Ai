@@ -73,3 +73,20 @@ python -c "import sys; sys.path.insert(0,'scripts'); import evaluate_auxiliary_c
   is **not** a claim of a complete root-to-head chain.
 
 No three-seed experiment was run and no promotion occurred. The accepted `c91a3c2d…` student stays frozen.
+
+## Head-decision integrity check (2026-11-26, follow-up to `09b62f6a`)
+
+The remaining issue from the `09b62f6a` review is closed: `accepted_lineage()` now loads
+`decision-<digest>.json` and requires it to equal `accepted.json` exactly, instead of only checking
+that the file exists. Parent records already had digest/filename and parent-link checks; the head now
+has the same strength of validation. The real ledger passes this check
+(`accepted.json` == `decision-d5af9b17…json`).
+
+Regression coverage:
+- the real head is compared to its decision record;
+- a temp ledger with a tampered `accepted.json` weights field is rejected
+  (`test_accepted_head_must_match_its_decision_record`).
+
+PR #171 is a separate workstream and was not touched. It remains unmerged: stale base, older
+training architecture, `91d6e51c…` weights instead of the protected `c91a3c2d…`, missing `wheel`
+CI dependency, and no actual CUDA/Drive evidence. No promotion or gate change is made here.

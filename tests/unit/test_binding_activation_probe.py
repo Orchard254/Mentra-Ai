@@ -129,6 +129,23 @@ def test_aligned_fillers_requires_equal_lengths_and_the_normalisation():
     assert not probe.aligned_fillers(recipient, (8, 1, [336], '. That '))
 
 
+def test_measure_counts_and_skips_misaligned_filler_pairs(monkeypatch):
+    tok = CharTokenizer()
+    passage1 = 'alpha is a young beta. The beta is a gamma. The gamma is in the animal group.'
+    passage2 = 'delta is a young beta. The beta is a mango. The mango is in the plant group.'
+    passage3 = 'piper is a young beta. The beta is a mango. The mango is in the artifact group.'
+    case1 = (passage1, 'alpha', 'gamma', 'animal', 'plant')
+    case2 = (passage2, 'delta', 'mango', 'plant', 'animal')
+    case3 = (passage3, 'piper', 'mango', 'artifact', 'animal')
+    monkeypatch.setattr(probe, 'filler_span', lambda _tok, text: (
+        (5, 2, [1, 2], '. The ') if text == passage3 else (5, 1, [1], '. The ')))
+    monkeypatch.setattr(probe, '_capture', lambda *args, **kwargs: None)
+    monkeypatch.setattr(probe, '_generate', lambda *args, **kwargs: 'yes.')
+    counts = probe._measure(object(), tok, [case1, case2, case3], 0, 'unrelated_position')
+    assert counts['misaligned_filler'] == 1
+    assert counts['N_valid'] == 2
+
+
 def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
     layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}}
     controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}

@@ -96,10 +96,10 @@ def build_aux_index(records, data, tokenizer: ByteBPE, random_labels: bool = Fal
 
 def auxiliary_loss(model, x: torch.Tensor, source_rows: torch.Tensor,
                    aux_index: dict) -> torch.Tensor:
-    """Position-aligned CE: at the queried subject position, predict its chain's superfamily span.
+    """Every query-superfamily target token is predicted from the query-subject position.
 
-    For each target token k, the prediction is made from hidden positions (pos ... pos+k-1)
-    as in ordinary next-token CE, giving logits [N, vocab] and targets [N].
+    This keeps the plan's subject-position frame constant while using ordinary
+    vocabulary-shaped CE for each target token.
     """
     terms = []
     for i in range(x.shape[0]):
@@ -108,13 +108,12 @@ def auxiliary_loss(model, x: torch.Tensor, source_rows: torch.Tensor,
             continue
         pos, family_ids = aux_index[source]
         logits, _ = model(x[i:i + 1])
-        seq = logits[0]  # [seq, vocab]
-        targets = torch.tensor(family_ids, dtype=torch.long, device=seq.device)
-        start = pos
-        if start + len(family_ids) > seq.shape[0]:
-            continue
-        selected = seq[start:start + len(family_ids)]  # [N, vocab]
-        terms.append(F.cross_entropy(selected, targets))
+        query_logits = logits[0, pos]  # [vocab]
+        targets = torch.tensor(family_ids, dtype=torch.long,
+                               device=query_logits.device)
+        # Every target token predicts from the same query-subject hidden state.
+        repeated_query_logits = query_logits.unsqueeze(0).expand(len(targets), -1)
+        terms.append(F.cross_entropy(repeated_query_logits, targets))
     if not terms:
         return torch.zeros((), device=x.device)
     return torch.stack(terms).mean()

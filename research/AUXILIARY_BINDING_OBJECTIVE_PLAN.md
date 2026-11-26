@@ -14,8 +14,9 @@ auxiliary line) with a new, falsifiable target.
 
 ## Design (smallest change supported)
 - Add an auxiliary loss to the lesson trainer ONLY for explicit opt-in lesson runs:
-  for each binding row, at the position of the queried subject in the question, predict the
-  superfamily token span belonging to that subject (from the passage), with answer masking.
+  for each binding row, at the position of the queried subject in the question, predict
+  each superfamily target token from that fixed query-subject position. This is the plan's
+  subject-position frame; `expand` is an execution detail of the tied-head vocabulary CE.
 - Loss = main next-token CE + λ · auxiliary CE; λ pre-registered (start 0.5). No new parameters —
   the auxiliary head is the existing tied output embedding.
 - Exact same data as the counterbalanced binding lesson (fresh subjects/labels, block/interleaved,

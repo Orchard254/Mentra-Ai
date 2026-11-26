@@ -53,6 +53,25 @@ def test_swapped_label_target_is_detected():
         assert correct is not None and swapped is not None
         assert correct.subject_ids == swapped.subject_ids
         assert correct.superfamily_ids != swapped.superfamily_ids
+        assert correct.question == swapped.question
+
+
+def test_auxiliary_loss_uses_query_subject_position():
+    tok = _tokenizer()
+    rows = _rows()
+    data = answer_windows(rows, tok, 64, split='train')
+    idx = ab.build_aux_index(rows, data, tok)
+    source_rows = sample_row_indices(data, 4, torch.Generator().manual_seed(0))
+    x = data.inputs[source_rows]
+    model = restore_model(_state())
+    pos, family_ids = idx[int(source_rows[0])]
+    assert len(family_ids) > 0
+    logits, _ = model(x[0:1])
+    expected = torch.nn.functional.cross_entropy(
+        logits[0, pos].unsqueeze(0).expand(len(family_ids), -1),
+        torch.tensor(family_ids, dtype=torch.long))
+    actual = ab.auxiliary_loss(model, x[:1], source_rows[:1], idx)
+    assert torch.allclose(actual, expected, rtol=1e-4, atol=1e-6)
 
 
 def test_sampled_window_mapping_and_loss_dimensions():

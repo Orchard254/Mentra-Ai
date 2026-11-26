@@ -107,6 +107,10 @@ Evidence from a detached clean worktree at `3a20247d` with the updated test/eval
   `test_runtime_imports_resolve_inside_this_checkout`: a locally installed editable `mentra`
   resolves to `C:\PROJECT\Mentra-Ai\src\mentra` instead of the worktree. That is an environment
   artifact of running a worktree on a machine with the package installed, not a repository defect.
+- Isolated clean environment (same detached worktree with
+  `PYTHONPATH=<worktree>/src`, so imports do not resolve to an editable install): full suite
+  **334 passed, 7 skipped, 0 failed** in 159.62 s. The previously reported import failure is
+  therefore confirmed as interpreter contamination, not a repository defect.
 - Main working tree with the protected artifacts present: focused **24 passed**, full suite
   **341 passed**.
 

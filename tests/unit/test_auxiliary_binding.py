@@ -159,6 +159,15 @@ def test_training_recipe_counts_and_split_isolation():
     assert all(r['split'] == 'train' for r in binding + abstain)
 
 
+def test_training_records_are_independent_of_call_order():
+    state = _state()
+    target = ab.TRAIN_SEEDS[1]
+    first = ab.records_sha256(ab.build_training_records(state, target))
+    ab.build_training_records(state, ab.TRAIN_SEEDS[0])
+    second = ab.records_sha256(ab.build_training_records(state, target))
+    assert first == second
+
+
 def test_auxiliary_examples_mask_only_superfamily_answer():
     tok = _tokenizer()
     rows = _rows()

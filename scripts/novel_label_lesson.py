@@ -105,6 +105,12 @@ def build_broken(triples, forms, split, seed, count):
 _FRESH_ID = 0
 
 
+def reset_fresh_id() -> None:
+    """Start a fresh ID sequence so record construction is independent of call history."""
+    global _FRESH_ID
+    _FRESH_ID = 0
+
+
 def _fresh_id(prefix: str, split: str) -> str:
     """Single global counter: IDs must be unique ACROSS row groups, not within each one."""
     global _FRESH_ID

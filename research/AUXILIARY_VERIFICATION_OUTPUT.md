@@ -117,3 +117,26 @@ Evidence from a detached clean worktree at `3a20247d` with the updated test/eval
 The repo policy (`docs/operations/CHECKPOINTS.md`) requires successful research outputs to live in
 an authorized private artifact store with a tested restore path. A truly clean full suite therefore
 needs that restore step; the path/credentials are not available in this checkout.
+
+## Harness defect found during the first 3-seed run (2026-11-26)
+
+The first correct-arm run failed closed on seeds `314159` and `271831`: child
+`verify_fingerprint()` rejected `entry['sha256']`. Cause: `novel_label_lesson._fresh_id` used a
+module-global counter, so `build_training_records()` returned different record IDs depending on how
+many rows had been generated earlier in the same process. The parent process built all three seeds;
+each child built only its own, so only the first seed matched. This is a harness defect, not a
+learning result — no candidate from that run is admissible.
+
+Fix: `novel_label_lesson.reset_fresh_id()` is called at the start of `build_training_records()`,
+making the function a pure function of `(parent_state, seed)`. Regression test:
+`test_training_records_are_independent_of_call_order`.
+
+Verification after fix:
+- record SHA for each seed is identical before and after an intervening call to another seed
+  (`27182=1c509f55…`, `314159=07663716…`, `271831=955c02b2…`);
+- write fingerprint in one process, then `verify_fingerprint(seed)` in three **separate** processes:
+  all three report OK (this cross-process check should have preceded the long run);
+- focused pytest: 25 passed.
+
+No candidate weights, gates, thresholds or the accepted student were changed. The invalid run's
+outputs were discarded and both arms were relaunched from the corrected fingerprint.

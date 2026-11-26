@@ -109,6 +109,7 @@ def verify_vocabulary_isolation() -> None:
 
 def build_training_records(parent_state: dict, seed: int) -> list[dict]:
     """Exact preregistered composition: binding + plain + broken + full rehearsal + 3000 abstain."""
+    n.reset_fresh_id()
     verify_vocabulary_isolation()
     train_vocab = build_train_vocab(seed)
     plain_train = n.build_fresh_rows(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train', 120)

@@ -19,8 +19,16 @@ from mentra.artifacts.language import load, tokenizer_from_state
 from mentra.evaluation.language import next_token_metrics
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.data.documents import windows
-from category_relation_lesson import detailed_exam
+from category_relation_lesson import (EXAM_SEED, SEALED_NONCE, TRAIN_FORMS as CAT_FORMS,
+                                      detailed_exam, make_patient_rows, make_twofact_items,
+                                      build_category_rows)
 from consolidate_lessons import load_prior_records
+from context_facts import FORMS as CF_FORMS, PURPOSES, fact_rows
+from semantic_roles import NOUNS as SN, role_rows
+from theme_composition import THEMES
+from two_hop_chaining_lesson import TRAIN_CHAIN_FORMS as HOP2_FORMS, build_chain_rows as build_2hop_rows
+import negative_facts as nf
+import role_generalization as rg
 import auxiliary_binding_trainer as trainer
 import novel_label_lesson as n
 
@@ -35,6 +43,24 @@ PARENT_LETTER_DELTA_BAR = 0.40
 
 def binding_rows(vocab, count, split='train'):
     return n.build_binding_rows(vocab, n.COMPLETE_TRAIN_FORMS, split, count, 27182)
+
+
+def build_prior_exams() -> dict:
+    """All prior accepted-skill exams used by the novel-label lesson."""
+    all_pairs = [(a, b) for a in SN for b in SN if a != b]
+    __import__('random').Random(606).shuffle(all_pairs)
+    words = sorted({w for ws in THEMES.values() for w in ws})
+    facts = [(s, p, f) for s in words for p in PURPOSES for f in range(len(CF_FORMS))][1800:1860]
+    return {
+        'twohop': build_2hop_rows(SEALED_NONCE, HOP2_FORMS, 'development', EXAM_SEED, 80),
+        'category': build_category_rows(SEALED_NONCE, CAT_FORMS, 'development', EXAM_SEED, 80),
+        'patient': make_patient_rows(
+            [__import__('random').Random(606).sample(SN, 2) for _ in range(60)], 'development'),
+        'abstain': rg.abstain_exam_rows(SN, 60, 'development', 'aux_ab', 707),
+        'twofact': nf.build_mirrored(make_twofact_items(EXAM_SEED + 9, 60), 'development'),
+        'agent': role_rows(all_pairs[800:830], 'development', agent_only=True),
+        'facts': fact_rows(facts, 'development'),
+    }
 
 
 def audit_seed(path: Path) -> dict:
@@ -58,6 +84,10 @@ def audit_seed(path: Path) -> dict:
     sanity_exam = detailed_exam(model, tokenizer, sanity_rows)
     sealed_exam = detailed_exam(model, tokenizer, sealed_rows)
     parent_exam = detailed_exam(parent_model, tokenizer, held_rows)
+    prior_exams = build_prior_exams()
+    prior_scores = {name: detailed_exam(model, tokenizer, rows)['exact_accuracy']
+                    for name, rows in prior_exams.items()}
+    all_prior_retention_measured = min(prior_scores.values()) >= 0.95
 
     conditions = defaultdict(list)
     for row in held_rows:
@@ -75,9 +105,6 @@ def audit_seed(path: Path) -> dict:
     candidate_letter = next_token_metrics(model, prior_win)
     letter_delta = candidate_letter['loss'] - parent_letter['loss']
 
-    # The plan requires all-prior retention ≥0.95. The full prior exam suite is
-    # not available in this narrow research audit, so this gate fails closed.
-    all_prior_retention_measured = False
     passed = (
         held_exam['exact_accuracy'] >= BINDING_ACCURACY_BAR and
         held_exam['yes_recall'] >= YES_RECALL_BAR and
@@ -102,6 +129,7 @@ def audit_seed(path: Path) -> dict:
         'candidate_letter_loss': round(candidate_letter['loss'], 4),
         'letter_loss_delta': round(letter_delta, 4),
         'all_prior_retention_measured': all_prior_retention_measured,
+        'prior_scores': {k: round(v, 4) for k, v in sorted(prior_scores.items())},
         'pass': bool(passed),
         'status': 'PASS' if passed else 'FAIL',
         'gates': {

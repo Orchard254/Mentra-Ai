@@ -20,12 +20,15 @@ LAM = 0.5
 def verify_fingerprint(seed: int) -> None:
     fingerprint_path = ROOT / 'output/auxiliary-binding-control-3seed/training-fingerprint.json'
     fingerprint = json.loads(fingerprint_path.read_text())
-    records = n.build_binding_rows(
-        n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    records = trainer.build_training_records(parent_state, seed)
     expected_sha = hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
     ledger_sha = hashlib.sha256((ROOT / 'output/academy/ledger/accepted.json').read_bytes()).hexdigest()
+    entry = fingerprint['records_by_seed'][str(seed)]
     assert fingerprint['schema'] == 'auxiliary-binding-control-3seed-fingerprint-v1'
-    assert fingerprint['records_sha256'] == expected_sha
+    assert entry['sha256'] == expected_sha
+    assert entry['count'] == len(records)
     assert tuple(fingerprint['seeds']) == SEEDS
     assert fingerprint['steps'] == STEPS
     assert fingerprint['lam'] == LAM
@@ -40,8 +43,7 @@ def child(out: str, seed: int) -> None:
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
     tokenizer = tokenizer_from_state(parent_state)
-    records = n.build_binding_rows(
-        n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
+    records = trainer.build_training_records(parent_state, seed)
     model, index = trainer.train_auxiliary(
         records, tokenizer, parent_state, Path(out), seed=seed, steps=STEPS, lam=LAM, random_labels=True)
     print(f'seed={seed} saved={out} windows={len(index)}')

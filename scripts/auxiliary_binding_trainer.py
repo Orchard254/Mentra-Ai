@@ -9,6 +9,7 @@ Research-only; no promotion.
 from __future__ import annotations
 
 import hashlib
+import random
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -19,6 +20,23 @@ from torch import nn
 from mentra.artifacts.language import restore_model, weights_digest
 from mentra.data.documents import answer_windows, sample_row_indices
 from mentra.tokenization.bpe import ByteBPE
+
+from category_relation_lesson import (TRAIN_FORMS as CAT_FORMS, TRAIN_NONCE,
+                                      make_twofact_items)
+from consolidate_lessons import EARLY_TRAIN_SETS, load_prior_records, read_jsonl
+from context_facts import FORMS as CF_FORMS, PURPOSES, fact_rows
+from greetings_lesson import NAMES_TRAIN, greeting_rows
+from negative_facts import build_contrast as build_twofact_contrast
+from role_generalization import abstain_contrast_rows
+from semantic_roles import NOUNS as SN, role_rows
+from surface_form import PRIOR_EXAMS, cue_free_variant
+from theme_composition import THEMES, construction_rows, paragraph_rows
+from three_hop_lesson import TRAIN_THIRD, build_3hop_rows
+from transformations import transform_rows
+from two_hop_chaining_lesson import TRAIN_CHAIN_FORMS as HOP2_FORMS, build_chain_rows as build_2hop_rows
+from word_classes import word_class_rows
+import novel_label_lesson as n
+import role_generalization as rg
 
 QRE = re.compile(r'Is (\w+) in the (\w+) group\?')
 SFRE = re.compile(
@@ -54,6 +72,93 @@ def aux_target(row: dict, tokenizer: ByteBPE, random_labels: bool = False) -> Au
         superfamily_ids=tuple(tokenizer.encode(family)),
         question=f'Is {subject} in the {asked} group?',
     )
+
+
+def build_training_records(parent_state: dict, seed: int) -> list[dict]:
+    """Exact preregistered composition: binding + plain + broken + full rehearsal + 3000 abstain."""
+    exam_vocab = n.FreshVocab(n.EXAM_SEED)
+    train_vocab = n.FreshVocab(seed, exclude=exam_vocab.all_strings)
+    plain_train = n.build_fresh_rows(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train', 120)
+    binding_train = n.build_binding_rows(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train',
+                                         180, seed)
+    broken = n.build_fresh_broken_pairs(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train', 100)
+    cat_exam = __import__('category_relation_lesson').build_category_rows(
+        n.SEALED_NONCE if hasattr(n, 'SEALED_NONCE') else TRAIN_NONCE,
+        CAT_FORMS, 'development', n.EXAM_SEED, 80)
+
+    rng = random.Random(seed)
+    vocab = sorted({w for ws in THEMES.values() for w in ws})
+    cued = [r for path in PRIOR_EXAMS.values() for r in read_jsonl(path.parent / 'train.jsonl')]
+    early = []
+    for path in EARLY_TRAIN_SETS:
+        rows = read_jsonl(path)
+        rng.shuffle(rows)
+        early.extend(rows[:1500 // len(EARLY_TRAIN_SETS)])
+    comb = [(a, b) for a in vocab for b in vocab if a != b]
+    rng.shuffle(comb)
+    triples = [(t, a, b, c) for t, ws in THEMES.items() for a in ws for b in ws for c in ws]
+    rng.shuffle(triples)
+    singles = [(s, p, f) for s in vocab for p in PURPOSES for f in range(len(CF_FORMS))]
+    rng.shuffle(singles)
+    all_pairs = [(a, b) for a in SN for b in SN if a != b]
+    rng.shuffle(all_pairs)
+    abst = []
+    arng = random.Random(seed + 11)
+    while len(abst) < 6000:
+        a, b, z = arng.sample(SN, 3)
+        abst.append((a, b, z, 0, 0))
+    abst_rows, abst_ids, abst_text = [], set(), set()
+    for row in abstain_contrast_rows(abst, 'train', 'aux_uac'):
+        key = ' '.join(row['text'].casefold().split())
+        if row['id'] in abst_ids or key in abst_text:
+            continue
+        abst_ids.add(row['id'])
+        abst_text.add(key)
+        abst_rows.append(row)
+        if len(abst_rows) == 5000:
+            break
+    if len(abst_rows) < 3000:
+        raise ValueError(f'only {len(abst_rows)} unique abstention rows generated')
+    for row in abst_rows:
+        row['family'] = 'aux-abstain:train:v1'
+        row['template_family'] = 'aux-abstain:train:v1'
+
+    rehearsal = (cued + cue_free_variant(cued, 'train') + early
+                 + greeting_rows(NAMES_TRAIN, 'train') + role_rows(all_pairs[:300], 'train')
+                 + word_class_rows(all_pairs[:20], 'train')
+                 + transform_rows(all_pairs[:200], 'train')
+                 + construction_rows(comb[:400], 'train')
+                 + paragraph_rows(triples[:400], 'train')
+                 + fact_rows(singles[:500], 'train')
+                 + build_twofact_contrast(make_twofact_items(seed + 10, 2000), 'train')
+                 + build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', seed, 1500)
+                 + build_2hop_rows(TRAIN_NONCE, HOP2_FORMS, 'train', seed, 3000)
+                 + __import__('category_relation_lesson').build_category_rows(
+                     TRAIN_NONCE, CAT_FORMS, 'train', seed, 1200))
+
+    retention_rows = load_prior_records(parent_state)
+    records, seen_ids, seen_text = [], set(), set()
+    for row in retention_rows + rehearsal + plain_train + binding_train + broken + cat_exam:
+        key = ' '.join(row['text'].casefold().split())
+        if row['id'] in seen_ids or key in seen_text:
+            continue
+        seen_ids.add(row['id'])
+        seen_text.add(key)
+        records.append(row)
+    abstain_count = 0
+    for row in abst_rows:
+        if abstain_count >= 3000:
+            break
+        key = ' '.join(row['text'].casefold().split())
+        if row['id'] in seen_ids or key in seen_text:
+            continue
+        seen_ids.add(row['id'])
+        seen_text.add(key)
+        records.append(row)
+        abstain_count += 1
+    if abstain_count != 3000:
+        raise ValueError(f'only {abstain_count} unique abstention rows survived dedupe')
+    return records
 
 
 def make_auxiliary_records(records: list[dict], tokenizer: ByteBPE,

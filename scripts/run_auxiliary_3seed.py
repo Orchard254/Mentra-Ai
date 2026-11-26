@@ -24,14 +24,23 @@ def ledger_sha() -> str:
 
 
 def write_training_fingerprint() -> Path:
-    import novel_label_lesson as n
-    records = n.build_binding_rows(
-        n.FreshVocab(n.EXAM_SEED), n.COMPLETE_TRAIN_FORMS, 'train', 4, 27182)
+    sys.path.insert(0, str(ROOT / 'scripts'))
+    from mentra.artifacts.language import load
+    import auxiliary_binding_trainer as trainer
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    by_seed = {}
+    for seed in SEEDS:
+        records = trainer.build_training_records(parent_state, seed)
+        by_seed[str(seed)] = {
+            'sha256': hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest(),
+            'count': len(records),
+        }
     fingerprint = ROOT / 'output/auxiliary-binding-3seed/training-fingerprint.json'
     fingerprint.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         'schema': 'auxiliary-binding-3seed-fingerprint-v1',
-        'records_sha256': hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest(),
+        'records_by_seed': by_seed,
         'seeds': list(SEEDS),
         'steps': STEPS,
         'lam': LAM,

@@ -1,5 +1,7 @@
 """Focused gates for the opt-in masked auxiliary binding objective."""
+import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -53,6 +55,26 @@ def test_swapped_label_target_is_detected():
         assert correct.subject_ids == swapped.subject_ids
         assert correct.superfamily_ids != swapped.superfamily_ids
         assert correct.question == swapped.question
+
+
+def test_auxiliary_target_follows_changed_passage_relationship():
+    tok = _tokenizer()
+    row = _rows()[0]
+    original = ab.aux_target(row, tok)
+    body = row['text'].splitlines()[0]
+    families = ab.SFRE.findall(body)
+    assert len(families) == 2
+    first, second = families
+    swapped = re.sub(r'\b' + re.escape(first) + r'\b', '__TMP__', body)
+    swapped = re.sub(r'\b' + re.escape(second) + r'\b', first, swapped)
+    swapped = re.sub(r'\b__TMP__\b', second, swapped)
+    changed_row = {**row, 'text': swapped + '\n' + row['text'].splitlines()[1],
+                   'sha256': hashlib.sha256((swapped + '\n' + row['text'].splitlines()[1]).encode()).hexdigest()}
+    changed = ab.aux_target(changed_row, tok)
+    assert changed is not None
+    assert changed.subject_ids == original.subject_ids
+    assert changed.superfamily_ids != original.superfamily_ids
+    assert tok.decode(list(changed.superfamily_ids)) == second
 
 
 def test_auxiliary_examples_mask_only_superfamily_answer():

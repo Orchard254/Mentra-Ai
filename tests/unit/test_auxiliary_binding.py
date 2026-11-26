@@ -173,24 +173,67 @@ def test_arm_provenance_requires_matching_fingerprints(tmp_path):
         'parent_checkpoint': 'output/academy/ledger/accepted.json',
         'parent_ledger_sha256': 'abc',
         'records_by_seed': {'27182': {'sha256': 'r1', 'count': 10}},
+        'trainer_sha256': 'trainer',
+        'tokenizer_sha256': 'tokenizer',
+        'optimizer': {'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0},
     }
     (correct / 'training-fingerprint.json').write_text(json.dumps({**base, 'random_labels': False}))
     (control / 'training-fingerprint.json').write_text(json.dumps({**base, 'random_labels': True}))
     verdict = ev.verify_arm_provenance(correct, control)
     assert verdict['label_mapping_differs'] is True
+    assert verdict['trainer_sha256'] == 'trainer'
+    assert verdict['tokenizer_sha256'] == 'tokenizer'
+    assert verdict['optimizer'] == base['optimizer']
 
-    (control / 'training-fingerprint.json').write_text(json.dumps(
-        {**base, 'random_labels': True, 'lam': 0.9}))
+    mismatches = (
+        ('lam', 0.9),
+        ('trainer_sha256', 'another-trainer'),
+        ('tokenizer_sha256', 'another-tokenizer'),
+        ('optimizer', {'learning_rate': 2e-4, 'batch_size': 8, 'clip_norm': 1.0}),
+    )
+    for field, value in mismatches:
+        (control / 'training-fingerprint.json').write_text(json.dumps(
+            {**base, 'random_labels': True, field: value}))
+        try:
+            ev.verify_arm_provenance(correct, control)
+        except AssertionError as exc:
+            assert field in str(exc)
+        else:
+            raise AssertionError(f'arm provenance did not reject mismatched {field}')
+
+
+def test_accepted_skills_derived_from_ledger_lineage():
+    records, _gap = ev.accepted_lineage()
+    lessons = {record['lesson_id'] for record in records}
+    assert ev.derive_accepted_skills() == tuple(sorted(ev.SKILL_LESSONS))
+    assert all(lesson in lessons for lesson in ev.SKILL_LESSONS.values())
+    inventory = json.loads((ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())
+    assert {name: entry['lesson_id'] for name, entry in inventory['skills'].items()} == ev.SKILL_LESSONS
+
+
+def test_inventory_cannot_omit_an_accepted_skill(monkeypatch):
+    inventory = json.loads((ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())
+    inventory['skills'].pop('facts')
+    monkeypatch.setattr(ev, 'INVENTORY', inventory)
     try:
-        ev.verify_arm_provenance(correct, control)
+        ev.expected_prior_exams()
+    except AssertionError as exc:
+        assert 'inventory' in str(exc).lower()
+    else:
+        raise AssertionError('omitted accepted skill was accepted')
+
+
+def test_skill_without_accepted_lesson_is_rejected(monkeypatch):
+    mapping = dict(ev.SKILL_LESSONS)
+    mapping['facts'] = 'V2/comprehension/never-accepted'
+    monkeypatch.setattr(ev, 'SKILL_LESSONS', mapping)
+    assert 'facts' not in ev.derive_accepted_skills()
+    try:
+        ev.expected_prior_exams()
     except AssertionError:
         pass
     else:
-        raise AssertionError('arm provenance did not reject mismatched loss weight')
-
-def test_accepted_skills_derived_from_lineage_documents():
-    assert ev.derive_accepted_skills() == tuple(sorted(json.loads(
-        (ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())['skills']))
+        raise AssertionError('skill without an accepted lesson was accepted')
 
 
 def test_checkpoint_provenance_binding_rejects_mismatch():

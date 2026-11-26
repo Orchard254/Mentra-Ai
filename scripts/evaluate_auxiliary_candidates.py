@@ -43,37 +43,82 @@ PARENT_LETTER_DELTA_BAR = 0.40
 
 INVENTORY_PATH = ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json'
 INVENTORY = json.loads(INVENTORY_PATH.read_text())
-LINEAGE_DOCS = ('research/V2_LEARNING_REPORT.md', 'research/V2_RESEARCH_STATUS.md')
-SKILL_MARKERS = {
-    'category': ('category relations',),
-    'twohop': ('two-hop relational chaining',),
-    'threehop': ('three-hop integration',),
-    'threehop_broken': ('broken-chain',),
-    'abstain': ('abstain',),
-    'patient': ('patient',),
-    'twofact': ('two-fact',),
-    'agent': ('roles',),
-    'facts': ('facts',),
+LEDGER = ROOT / 'output/academy/ledger'
+
+# Pre-registered in research/AUXILIARY_BINDING_OBJECTIVE_PLAN.md (lines 54-58).
+# Each skill is anchored to a lesson_id in the accepted decision chain. A keyword
+# mention in a research document is NOT evidence of acceptance: those documents
+# also record rejected experiments and historical checkpoints.
+SKILL_LESSONS = {
+    'category': 'V2/comprehension/category-relation',
+    'twohop': 'V2/comprehension/two-hop-chaining',
+    'threehop': 'V2/comprehension/three-hop-integration',
+    'threehop_broken': 'V2/comprehension/three-hop-integration',
+    'abstain': 'V2/comprehension/abstention-contrast',
+    'patient': 'V2/comprehension/uncertainty-repair',
+    'twofact': 'V2/comprehension/verify',
+    'agent': 'V2/meaning/roles',
+    'facts': 'V2/comprehension/facts',
 }
 
 
+def accepted_lineage() -> tuple[tuple[dict, ...], str | None]:
+    """Verified suffix of the accepted decision chain, oldest first.
+
+    Fails closed on a rejected node, a digest/filename mismatch, a broken parent
+    checkpoint link or a cycle. The root initialization decision predates this
+    ledger directory; if that file is absent we stop and report the gap instead
+    of claiming a complete chain.
+    """
+    head = json.loads((LEDGER / 'accepted.json').read_text())
+    assert head['status'] == 'accepted_development', 'accepted head is not accepted'
+    assert (LEDGER / ('decision-' + head['digest'] + '.json')).is_file(), \
+        'accepted head has no decision record'
+    records = [head]
+    seen = {head['digest']}
+    gap = None
+    while True:
+        previous = records[-1].get('previous_decision_digest')
+        if not previous:
+            break
+        path = LEDGER / ('decision-' + previous + '.json')
+        if not path.is_file():
+            gap = previous
+            break
+        assert previous not in seen, 'accepted decision chain contains a cycle'
+        seen.add(previous)
+        parent = json.loads(path.read_text())
+        assert parent['status'] == 'accepted_development', \
+            f'accepted chain contains a rejected decision: {previous}'
+        assert parent['digest'] == previous, 'decision digest does not match its filename'
+        assert records[-1]['parent_checkpoint_sha256'] == parent['checkpoint_sha256'], \
+            f'parent checkpoint link broken at {previous}'
+        records.append(parent)
+    return tuple(reversed(records)), gap
+
+
 def derive_accepted_skills() -> tuple[str, ...]:
-    """Derive accepted skills from authoritative lineage documents, not the inventory itself."""
-    text = '\n'.join((ROOT / name).read_text(errors='replace').lower() for name in LINEAGE_DOCS)
-    return tuple(sorted(name for name, markers in SKILL_MARKERS.items()
-                        if any(marker in text for marker in markers)))
+    """Skills whose pre-registered lesson appears in the verified accepted lineage."""
+    records, _gap = accepted_lineage()
+    lessons = {record['lesson_id'] for record in records}
+    return tuple(sorted(name for name, lesson in SKILL_LESSONS.items()
+                        if lesson in lessons))
 
 
 def expected_prior_exams() -> tuple[str, ...]:
-    """Independent accepted-skill inventory; fail closed on missing evidence."""
-    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    """Accepted-skill inventory anchored to ledger lineage; fail closed on missing evidence."""
+    ledger = json.loads((LEDGER / 'accepted.json').read_text())
     assert ledger['weights_sha256'] in INVENTORY['scope'], 'skill inventory scope mismatch'
+    assert 'output/academy/ledger/accepted.json' in INVENTORY['authoritative_lineage_sources'], \
+        'skill inventory does not cite the accepted ledger'
     assert derive_accepted_skills() == tuple(sorted(INVENTORY['skills'])), \
-        'accepted-skill inventory does not match authoritative lineage documents'
+        'accepted-skill inventory does not match the accepted ledger lineage'
     exams = []
     for source in INVENTORY['authoritative_lineage_sources']:
         assert (ROOT / source).is_file(), f'missing authoritative lineage source {source}'
     for name, entry in INVENTORY['skills'].items():
+        assert entry.get('lesson_id') == SKILL_LESSONS[name], \
+            f'accepted skill {name} is not anchored to its pre-registered lesson'
         exam = entry.get('exam')
         assert isinstance(exam, str) and exam, f'no exam mapped for accepted skill {name}'
         evidence = ROOT / entry['evidence']
@@ -83,6 +128,8 @@ def expected_prior_exams() -> tuple[str, ...]:
         assert tokens and any(token.lower() in text for token in tokens), \
             f'accepted skill {name} not verified in cited evidence'
         exams.append(exam)
+    assert tuple(sorted(exams)) == tuple(sorted(SKILL_LESSONS)), \
+        'prior exams are not in one-to-one correspondence with accepted skills'
     return tuple(sorted(exams))
 
 
@@ -205,7 +252,8 @@ def verify_arm_provenance(correct_dir: Path, control_dir: Path) -> dict:
     assert correct['random_labels'] is False
     assert control['random_labels'] is True
     for field in ('seeds', 'steps', 'lam', 'parent_checkpoint',
-                  'parent_ledger_sha256', 'records_by_seed'):
+                  'parent_ledger_sha256', 'records_by_seed',
+                  'trainer_sha256', 'tokenizer_sha256', 'optimizer'):
         assert correct[field] == control[field], f'arm fingerprint mismatch: {field}'
     return {
         'parent_ledger_sha256': correct['parent_ledger_sha256'],
@@ -213,6 +261,9 @@ def verify_arm_provenance(correct_dir: Path, control_dir: Path) -> dict:
         'steps': correct['steps'],
         'lam': correct['lam'],
         'records_by_seed': correct['records_by_seed'],
+        'trainer_sha256': correct['trainer_sha256'],
+        'tokenizer_sha256': correct['tokenizer_sha256'],
+        'optimizer': correct['optimizer'],
         'label_mapping_differs': True,
     }
 

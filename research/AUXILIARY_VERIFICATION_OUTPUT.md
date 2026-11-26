@@ -24,3 +24,52 @@ python scripts/run_auxiliary_smoke.py
 - Fingerprint write/verify succeeded in separate processes for both arms.
 
 No hosted CI job is claimed. The accepted checkpoint remains frozen.
+
+## Corrections after review of `4f75f919` (2026-11-26)
+
+Two audit gaps from the review were closed in `scripts/evaluate_auxiliary_candidates.py`,
+`tests/unit/test_auxiliary_binding.py` and `research/ACCEPTED_SKILL_INVENTORY.json`:
+
+1. Accepted skills are now derived from the **accepted ledger decision chain**, not keyword
+   matches in `V2_LEARNING_REPORT.md` / `V2_RESEARCH_STATUS.md`. Each of the nine pre-registered
+   skills (`AUXILIARY_BINDING_OBJECTIVE_PLAN.md`, lines 54-58) declares a `lesson_id` anchor in the
+   inventory; `accepted_lineage()` walks `accepted.json` back through `previous_decision_digest`,
+   verifying each node's status, digest/filename agreement and parent-checkpoint link. The evaluator
+   fails closed if an inventoried skill is omitted, if its lesson is absent from the accepted chain,
+   or if exams are not in one-to-one correspondence with the nine skills.
+2. `verify_arm_provenance()` now also compares `trainer_sha256`, `tokenizer_sha256` and `optimizer`
+   across the correct and random-label arms, in addition to the older fields. Tests reject a
+   mismatch in each of those fields.
+
+**Correction to the review wording:** "every accepted lesson has exactly one retention exam"
+cannot hold — the verified chain contains 25 accepted lessons, and the current accepted node has
+three exams (`broken_chain`, `held_template`, `sealed_threehop`). The implemented requirement is the
+pre-registered one: each of the nine inventoried skills is anchored to an accepted lesson and maps
+to exactly one retention exam. This is checked directly, not inferred from document wording.
+
+### Commands
+
+```powershell
+python -m py_compile scripts/evaluate_auxiliary_candidates.py scripts/auxiliary_binding_trainer.py scripts/run_auxiliary_3seed.py scripts/run_auxiliary_control_3seed.py tests/unit/test_auxiliary_binding.py
+python -m pytest -q tests/unit/test_auxiliary_binding.py tests/unit/test_documents.py
+python -m pytest -q
+python scripts/run_auxiliary_smoke.py
+python -c "import sys; sys.path.insert(0,'scripts'); import evaluate_auxiliary_candidates as ev; print(ev.accepted_lineage(), ev.derive_accepted_skills(), ev.expected_prior_exams())"
+```
+
+### Results (actually executed locally)
+
+- `py_compile`: exit `0`.
+- Focused `pytest`: **23 passed** (was 21; two new provenance/inventory tests).
+- Full local suite: **340 passed** in 172.73 s. No hosted CI run is claimed.
+- Smoke: `correct training=True aux_windows=16 finite=True changed=True`;
+  `random training=True aux_windows=16 finite=True changed=True`;
+  `accepted_sha 9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c`, unchanged.
+- Ledger derivation: 25 verified acceptance nodes; derived skills and expected exams are both the
+  nine pre-registered names; actual `build_prior_exams()` keys match exactly.
+- Known historical gap: the root initialization decision `1afff5fdda955c26ea2121e609adfaedbb1dc4fb8bdb0a1781fa76e4a3e91945`
+  referenced by `V2/KICD/K0/PP1` is absent from every ledger directory. The chain is verified from
+  `V2/KICD/K0/PP1` to `accepted.json`; all nine skill lessons are inside that verified suffix. This
+  is **not** a claim of a complete root-to-head chain.
+
+No three-seed experiment was run and no promotion occurred. The accepted `c91a3c2d…` student stays frozen.

@@ -9,46 +9,55 @@
   "skills": {
     "category": {
       "exam": "category",
+      "lesson_id": "V2/comprehension/category-relation",
       "evidence": "research/CATEGORY_V3_RESULT.md",
       "verify_tokens": ["category relations"]
     },
     "twohop": {
       "exam": "twohop",
+      "lesson_id": "V2/comprehension/two-hop-chaining",
       "evidence": "research/TWO_HOP_V1_RESULT.md",
       "verify_tokens": ["two-hop"]
     },
     "threehop": {
       "exam": "threehop",
+      "lesson_id": "V2/comprehension/three-hop-integration",
       "evidence": "research/THREE_HOP_V1_RESULT.md",
       "verify_tokens": ["three-hop"]
     },
     "threehop_broken": {
       "exam": "threehop_broken",
+      "lesson_id": "V2/comprehension/three-hop-integration",
       "evidence": "research/THREE_HOP_V1_RESULT.md",
       "verify_tokens": ["broken-chain"]
     },
     "abstain": {
       "exam": "abstain",
+      "lesson_id": "V2/comprehension/abstention-contrast",
       "evidence": "research/ABSTAIN_RESTORE_PLAN.md",
       "verify_tokens": ["abstain"]
     },
     "patient": {
       "exam": "patient",
+      "lesson_id": "V2/comprehension/uncertainty-repair",
       "evidence": "research/V2_LEARNING_REPORT.md",
       "verify_tokens": ["patient"]
     },
     "twofact": {
       "exam": "twofact",
+      "lesson_id": "V2/comprehension/verify",
       "evidence": "research/V2_LEARNING_REPORT.md",
       "verify_tokens": ["two-fact"]
     },
     "agent": {
       "exam": "agent",
+      "lesson_id": "V2/meaning/roles",
       "evidence": "research/V2_LEARNING_REPORT.md",
       "verify_tokens": ["roles"]
     },
     "facts": {
       "exam": "facts",
+      "lesson_id": "V2/comprehension/facts",
       "evidence": "research/V2_LEARNING_REPORT.md",
       "verify_tokens": ["facts"]
     }

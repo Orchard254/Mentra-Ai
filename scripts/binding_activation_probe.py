@@ -173,21 +173,20 @@ def _measure(model, tok, cases, layer, mode):
             else:
                 # Genuine filler control: a decoded "the" token in the passage, taken
                 # from an unrelated passage; both token identities are recorded.
-                filler = first_token_span(tok, passage, 'the')
-                other_filler = first_token_span(tok, other[0], 'the')
+                filler = filler_span(tok, passage)
+                other_filler = filler_span(tok, other[0])
                 if filler is None or other_filler is None:
                     continue
                 donor = _capture(model, o_ids, layer,
-                                 [other_filler[0]])
-                positions = [filler[0]]
+                                 list(range(other_filler[0], other_filler[0] + other_filler[1])))
+                positions = list(range(filler[0], filler[0] + filler[1]))
         elif mode == 'passage_subject':
+            # Genuine no-op: donor is the RECIPIENT's own early passage-subject activation.
             r_subject = first_token_span(tok, passage, a1)
-            d_subject = first_token_span(tok, passage, a2)
-            if r_subject is None or d_subject is None:
+            if r_subject is None:
                 continue
-            donor = _capture(model, d_ids, layer,
-                             list(range(d_subject[0], d_subject[0] + d_subject[1])))
             positions = list(range(r_subject[0], r_subject[0] + r_subject[1]))
+            donor = _capture(model, r_ids, layer, positions)
         elif mode == 'sham':
             donor = _capture(model, r_ids, layer, positions)
         else:
@@ -220,6 +219,22 @@ def first_token_span(tok, text: str, target: str) -> tuple[int, int] | None:
         for length in range(1, 5):
             if tok.decode(ids[start:start + length], errors='replace').strip().casefold() == target.casefold():
                 return start + 1, length
+    return None
+
+
+def filler_span(tok, text: str) -> tuple[int, int, list[int], str] | None:
+    """Find a token span decoding to the filler word 'the' under the real merged vocabulary.
+
+    ByteBPE merges '. The ' and 'in the ' into single tokens, so an exact-token test
+    fails. Strip surrounding punctuation and compare case-insensitively instead.
+    """
+    ids = tok.encode(text)
+    for start in range(0, min(len(ids) - 1, 40)):
+        for length in (1, 2, 3):
+            raw = tok.decode(ids[start:start + length], errors='replace')
+            cleaned = raw.strip().strip('.,;:!?').strip().casefold()
+            if cleaned == 'the':
+                return start + 1, length, ids[start:start + length], raw
     return None
 
 
@@ -347,8 +362,16 @@ def main() -> None:
     print(f'primary_cases={len(cases)} exposure_pairs={len(exposure)} subjects_verified={len(used_subjects)}')
 
     evidence = [token_evidence(tok, case) for case in cases[:8]]
+    filler_evidence = []
+    for i, case in enumerate(cases[:8]):
+        other = cases[i + len(cases) // 2] if len(cases) > 8 else cases[-1]
+        filler_evidence.append({
+            'recipient': filler_span(tok, case[0]),
+            'donor_unrelated': filler_span(tok, other[0]),
+        })
     result = {'schema': 'binding-activation-interchange-v1', 'accepted_weights': ledger['weights_sha256'],
               'exposure_sha256': exposure_payload['exposure_sha256'], 'token_evidence': evidence,
+              'filler_evidence': filler_evidence,
               'layers': {}, 'controls': {}, 'entity_control': {}}
     for layer in LAYERS:
         data = _measure(model, tok, cases, layer, 'data')

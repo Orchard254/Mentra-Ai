@@ -109,12 +109,15 @@ Measured on `c91a3c2d…`: 82 seen subjects and 662 taught (subject, label) pair
 checked against the audit's `subjects` list, and every candidate pair is checked against all 662
 pairs; novelty is established, not assumed.
 
-**Answer validation (fixed rule).** The answer vocabulary is the closed set of superfamily labels.
-Normalise a generated answer by casefold, strip and collapse whitespace and surrounding punctuation,
-then accept it only if it equals exactly one label in that set. Answers matching no label or more
-than one are `malformed/ambiguous`, counted as incorrect and never as flips, and reported separately.
-A donor-following flip additionally requires `a0` to be the recipient's exact label and `a1` the
-donor's exact label under this parser.
+**Answer validation (fixed rule).** Each primary query asks `Is <subject> in the <superfamily> group?`
+about a label from the closed superfamily vocabulary, and the answer vocabulary for this probe is
+`yes` / `no` — this is the binding exam's native closed-set format, not free-label emission. Normalise
+a generated answer by casefold, strip and collapse whitespace and surrounding punctuation; accept
+only `yes` or `no`, and count anything else as `malformed` (reported separately, never a flip). Donor
+and recipient are queried about the **same** superfamily: the recipient belongs to it (baseline
+`yes`), the donor does not (its correct answer is `no`). A donor-following flip is therefore
+`a0 == 'yes'` and `a1 == 'no'` under this parser. The separate queried-entity control uses its own
+entity parser; the two parsers are never mixed.
 
 **Token alignment.** Subject strings can tokenize into different numbers of BPE tokens. For the
 primary condition, restrict to subjects whose queried-subject span tokenizes to the **same number of
@@ -173,14 +176,15 @@ not validation of this patching procedure.
 
 **Additional controls, all fixed before running:**
 - Sham patch: replace the queried-subject span with its own activation → flip rate ≤0.05.
-- Passage-subject sanity control: patch the **early passage mention** of the subject with the donor's
-  early passage-subject activation. Donor and recipient passages are byte-identical, so this is a
-  no-op sanity check, measured **separately** and reported as `passage_subject`; it is not part of
-  the verdict.
-- Unrelated position: patch a genuine filler token — the first token whose decoded text is `the`,
-  located independently in donor and recipient passages; both token IDs and positions are recorded
-  — with the activation taken from an unrelated passage → flip rate ≤0.10. A fixed unexamined
-  position is not an acceptable filler control.
+- Passage-subject sanity control: patch the **early passage mention** of the recipient subject with
+  that same recipient's captured activation at that position — a true no-op. It is measured
+  **separately** and reported as `passage_subject`; it is not part of the verdict.
+- Unrelated position: patch a genuine filler token — the first token span whose decoded text, after
+  stripping surrounding punctuation and casefolding, is `the` (ByteBPE merges `. The ` and `in the `
+  into single tokens, so an exact-token test is invalid). Locate the span independently in donor and
+  recipient passages, record both token IDs and positions in `filler_evidence`, and take the donor
+  activation from an unrelated passage → flip rate ≤0.10. A fixed unexamined position is not an
+  acceptable filler control.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
 
 **Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), verified

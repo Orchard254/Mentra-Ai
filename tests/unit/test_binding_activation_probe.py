@@ -78,13 +78,39 @@ def test_pairs_reject_all_taught_pairings_and_category_labels(monkeypatch):
         assert all((a, s) not in exposure for a in (a1, a2) for s in (s1, s2))
 
 
-def test_filler_position_is_a_decoded_the_token():
-    tok = CharTokenizer()
+class MergeTokenizer(CharTokenizer):
+    """Stub whose tokenizer merges '. The ' into one token, as real ByteBPE does."""
+
+    MERGED = 300
+
+    def encode(self, text):
+        ids = super().encode(text)
+        needle = super().encode('. The ')
+        out, i = [], 0
+        while i < len(ids):
+            if ids[i:i + len(needle)] == needle:
+                out.append(self.MERGED)
+                i += len(needle)
+            else:
+                out.append(ids[i])
+                i += 1
+        return out
+
+    def decode(self, ids, errors='replace'):
+        text = []
+        for value in ids:
+            text.append('. The ' if value == self.MERGED else bytes([value]).decode('utf-8', errors))
+        return ''.join(text)
+
+
+def test_filler_span_handles_merged_the_tokens():
+    tok = MergeTokenizer()
     passage = 'alpha is a young beta. The beta is a gamma. The gamma is in the animal group.'
-    span = probe.first_token_span(tok, passage, 'the')
+    span = probe.filler_span(tok, passage)
     assert span is not None
-    ids = [1, *tok.encode(passage)]
-    assert tok.decode(ids[span[0]:span[0] + span[1]]).strip().casefold() == 'the'
+    _start, _length, token_ids, decoded = span
+    assert token_ids == [MergeTokenizer.MERGED]
+    assert decoded.strip().strip('.,;:!?').strip().casefold() == 'the'
 
 
 def test_token_evidence_records_donor_ids_from_donor_prompt():

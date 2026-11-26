@@ -190,7 +190,7 @@ def audit_seed(path: Path, seed: int, arm: str, fingerprint: dict) -> dict:
                     for name, rows in prior_exams.items()}
     assert tuple(sorted(prior_scores)) == expected_prior_exams(), \
         'prior retention coverage does not match accepted-skill inventory'
-    all_prior_retention_measured = min(prior_scores.values()) >= 0.95
+    all_prior_retention_passes = min(prior_scores.values()) >= 0.95
 
     conditions = defaultdict(list)
     for row in held_rows:
@@ -215,7 +215,7 @@ def audit_seed(path: Path, seed: int, arm: str, fingerprint: dict) -> dict:
         condition_acc >= CONDITION_ACCURACY_BAR and
         sanity_exam['exact_accuracy'] >= SANITY_BAR and
         sealed_exam['exact_accuracy'] >= SEALED_BAR and
-        all_prior_retention_measured and
+        all_prior_retention_passes and
         letter_delta <= PARENT_LETTER_DELTA_BAR
     )
     return {
@@ -232,7 +232,7 @@ def audit_seed(path: Path, seed: int, arm: str, fingerprint: dict) -> dict:
         'parent_letter_loss': round(parent_letter['loss'], 4),
         'candidate_letter_loss': round(candidate_letter['loss'], 4),
         'letter_loss_delta': round(letter_delta, 4),
-        'all_prior_retention_measured': all_prior_retention_measured,
+        'all_prior_retention_passes': all_prior_retention_passes,
         'prior_scores': {k: round(v, 4) for k, v in sorted(prior_scores.items())},
         'pass': bool(passed),
         'status': 'PASS' if passed else 'FAIL',
@@ -243,7 +243,7 @@ def audit_seed(path: Path, seed: int, arm: str, fingerprint: dict) -> dict:
             'condition_accuracy>=0.90': condition_acc >= CONDITION_ACCURACY_BAR,
             'sanity>=0.95': sanity_exam['exact_accuracy'] >= SANITY_BAR,
             'sealed>=0.95': sealed_exam['exact_accuracy'] >= SEALED_BAR,
-            'all_prior_retention>=0.95': all_prior_retention_measured,
+            'all_prior_retention>=0.95': all_prior_retention_passes,
             'letter_delta<=0.40': letter_delta <= PARENT_LETTER_DELTA_BAR,
         },
     }

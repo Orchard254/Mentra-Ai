@@ -1,85 +1,113 @@
-# Binding bottleneck: compact diagnosis and falsifiable next probe (2026-11-26)
+# Binding bottleneck: compact diagnosis and refined read-only probe (2026-11-26)
 
-**Status:** read-only synthesis of existing results. No training run, no implementation, no gate
-change, no promotion. Accepted student `c91a3c2d…` (checkpoint SHA `9595fb7f…e558c`) is unchanged.
-This document replaces another training-objective iteration with a decision about where to look.
+**Status:** read-only synthesis and experiment specification. No training run, no implementation,
+no gate change, no promotion. Accepted student `c91a3c2d…` (checkpoint SHA `9595fb7f…e558c`) is
+unchanged. This document replaces another training-objective iteration with a decision about where
+to look, and supersedes the earlier probe specification in this file.
 
-## 1. What is already established
+## 1. Established observations, with checkpoint provenance
 
-| Observation | Evidence |
-|---|---|
-| Subject identity is perfectly decodable from hidden states | `BINDING_PROBE_RESULT.md`: 1.000 at L0–final on the subject-identity control |
-| The probe instrument is healthy | Same probe reaches 1.000 with row-split familiar labels (`HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`, L3/final) |
-| Subject→chain binding is **not** encoded in hidden states | `BINDING_PROBE_RESULT.md`: string-disjoint real 0.483–0.511 ≤ shuffle max (0.514–0.519) at every layer, with a working positive control; answer control 0.325–0.436 |
-| Equality/label comparison is label-specific, not invariant | `HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`: unseen superfamilies 0.456–0.515 ≤ shuffle max 0.596–0.687, while row-split familiar labels reach 1.000 |
-| A frozen-base readout cannot recover binding | `BINDING_READOUT_RESULT.md`: adapter train 0.495, held 0.4917; linear probe on its frozen features 0.604 train / 0.483 held |
-| More data/format is not the answer | `BINDING_CAPACITY_RESULT.md`: 16 fixed rows, same strings, 1200 steps → 0.500 fit and 0.500 fresh; `SUBJECT_TETHER_RESULT.md`: tethered 0.4375 vs untethered 0.5125 |
-| Direct auxiliary supervision is not the answer | `AUXILIARY_BINDING_RESULT.md`: correct arm 0/3, train 0.125–0.406, held 0.375–0.531, random-label control mean 0.4896 > correct 0.4375 |
-| The harness can learn other relations on unseen entities | Accepted three-hop/two-hop/category lessons score 1.000 on sealed unseen nonce entities (`V2_RESEARCH_STATUS.md`) |
+Probe results must not be attributed to the accepted student unless measured on it.
 
-## 2. Triage of the three candidate bottlenecks
+| Observation | Checkpoint actually measured | Evidence |
+|---|---|---|
+| Subject identity decodable at 1.000 | **Failed research candidate** `output/subject-binding/seed-27182/step-00002800.pt`, not the accepted student | `BINDING_PROBE_RESULT.md` |
+| Subject→chain not linearly decodable above shuffle (0.483–0.511 vs shuffle max 0.514–0.519, all layers) | Same failed research candidate | `BINDING_PROBE_RESULT.md` |
+| Probe instrument healthy: row-split familiar labels reach 1.000 | **Accepted** `c91a3c2d…`, frozen | `HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`, L3/final |
+| Equality code label-specific: unseen superfamilies 0.456–0.515 ≤ shuffle max 0.596–0.687 | Accepted `c91a3c2d…`, frozen | `HELD_LABEL_AVAILABILITY_PROBE_RESULT.md` |
+| Frozen-base readout fails: adapter train 0.495, held 0.4917; linear probe on its features 0.604 train / 0.483 held | Accepted `c91a3c2d…` base, separate opt-in adapter | `BINDING_READOUT_RESULT.md` |
+| More data/format ineffective: 16 rows fit 0.500; tethered 0.4375 vs untethered 0.5125 | Scratch / research candidates descended from accepted `c91a3c2d…` | `BINDING_CAPACITY_RESULT.md`, `SUBJECT_TETHER_RESULT.md` |
+| Auxiliary supervision ineffective: correct 0/3, train 0.125–0.406, correct mean held 0.4375 < control 0.4896 | Research candidates from accepted `c91a3c2d…` | `AUXILIARY_BINDING_RESULT.md` |
+| Harness can learn other closed-set relations on unseen entities | Accepted lineage (three-hop/two-hop/category) | `V2_RESEARCH_STATUS.md` |
 
-**Representation — is the individual relation encoded?** Partially. Subject identity is encoded
-perfectly, but "this subject belongs to that chain" is not decodable above shuffle at any layer,
-even with familiar strings and a probe proven able to read identity. The equality code is also
-label-specific rather than invariant. This is the strongest positive finding: a specific piece of
-information is missing from the states.
+**Important qualification.** A failed *linear* probe establishes that the tested feature vectors do
+not linearly encode the relation above the shuffle control. It does **not** prove that no nonlinear
+or distributed representation exists. The causal experiment below is proposed precisely because
+correlational probes cannot settle that question.
 
-**Coordination — can the network combine subject identity with chain membership?** No evidence that
-it can. Repeating the subject in every chain step (`SUBJECT_TETHER_RESULT.md`) and supervising the
-subject→chain relation directly at the answer positions (`AUXILIARY_BINDING_RESULT.md`) both fail,
-and the latter fails even on its own training rows. So the default computation does not route the
-decoded subject identity to the chain-membership fact when producing an answer.
+## 2. Triage of the three bottlenecks (working hypotheses, not verdicts)
 
-**Readout — can the output mechanism express the result?** Secondary, not primary. The frozen
-readout fails, but its own linear probe shows no generalizable binding signal in the states it can
-read (`BINDING_READOUT_RESULT.md`): there is nothing to read out. A separate, already-established
-output-vocabulary boundary applies to emitting unseen answer strings, but the binding exam uses
-closed-set familiar labels, so that boundary does not explain this failure. A residual readout
-contributor is plausible — the tether result shows a global yes/no bias — but it is downstream of
-the absent signal.
+**Representation.** On the failed binding candidate, subject identity is perfectly decodable but
+subject→chain is not, and the healthy positive control shows this is not a broken instrument. On the
+**accepted** student, the directly measured fact is that the equality code is label-specific rather
+than invariant (`HELD_LABEL_AVAILABILITY_PROBE_RESULT.md`). We have **not** directly measured
+subject-indexed chain membership on the accepted student. A representation gap is supported as a
+working hypothesis on the research candidate, not established for the accepted student.
 
-**Best-supported diagnosis:** a **representation/coordination** gap — the network represents who
-the subject is but does not form or route a subject-indexed chain-membership relation. Readout and
-data volume are not the fundamental blockers. This is why four different interventions (data,
-readout, tether, auxiliary loss) failed for the same reason.
+**Coordination.** No positive evidence. Repeating the subject through the chain
+(`SUBJECT_TETHER_RESULT.md`) and directly supervising subject→chain at answer positions
+(`AUXILIARY_BINDING_RESULT.md`, which fails even on its own training rows) give no indication that
+the model routes a decoded subject identity to a chain-membership fact. These are negative results
+about two specific recipes, not a proof that coordination is impossible.
 
-## 3. Falsifiable next probe (read-only, proposed — not authorized to run yet)
+**Readout.** Secondary. The frozen adapter's own linear probe finds no generalizable binding signal
+in the states it can read (`BINDING_READOUT_RESULT.md`), so failure there is not primarily an output
+mechanism problem. The established output-vocabulary boundary concerns emitting unseen answer
+strings, which is not the binding exam's closed-set format. A residual global yes/no bias is visible
+in the tether result, but is downstream of the representation question.
 
-Goal: distinguish "the relation exists but is not used at inference" (coordination/readout) from
-"the relation is never formed" (representation), using a causal test rather than a correlational
-probe.
+**Best-supported working hypothesis:** a representation/coordination gap, which explains why four
+distinct interventions failed for the same reason. Whether the accepted student contains a
+nonlinear subject-indexed relation that its ordinary answer path cannot use is **open** — that is
+the question the next experiment must isolate.
 
-**Method.** On the frozen accepted student, use paired two-chain binding passages with unseen
-subjects/labels/phrasings, closed-set answers. For each layer, perform activation interchange
-between a donor passage whose queried subject belongs to chain A and a recipient whose queried
-subject belongs to chain B. Patch (1) the subject token states, (2) the chain-membership token
-states, (3) the final answer-position state. Measure whether the model's answer follows the donor's
-chain. No weight update, no new module, default `sample()` inference unchanged.
+## 3. Refined read-only activation-interchange probe (proposed — not authorised to run)
 
-**Fixed gates and controls, declared before running:**
-- Positive control: patching the subject token must change which subject the answer refers to on
-  ≥0.90 of pairs at some layer (proves patching can alter this model's behavior).
-- Shuffle control: patching random positions / unrelated passages must flip the chain answer on
-  ≤0.10 of pairs at every layer.
-- Familiar-string control: repeat with familiar superfamilies, since unseen strings lack the
-  equality code; this separates label-invariant binding from string memorization.
+**Question.** Does the **accepted** network form a subject-indexed relationship internally even
+though its ordinary answer-generation pathway cannot use it? This deliberately excludes the
+already-known unfamiliar-label comparison failure.
 
-**Decision rule:**
-- If a layer produces donor-following chain flips ≥0.20 while both controls hold, the relation is
-  represented and the bottleneck is **coordination/readout**. The next intervention should route
-  that existing signal to the answer position, not add another training objective.
-- If chain flips stay ≤0.10 at every layer while both controls hold, the bottleneck is
-  **representation**: no subject-indexed chain relation exists to route. Further auxiliary
-  objectives, more steps and larger models are not evidence-supported; a genuinely different
-  learning principle would need a new pre-registration and explicit owner direction.
-- If controls fail, the instrument is invalid and the result is uninformative — record it as such.
+**Conditions (run separately, never pooled):**
+1. **Primary — familiar labels, familiar subjects.** Isolates subject→chain binding from novelty.
+   This condition alone determines the verdict.
+2. **Transfer A — unseen subjects, familiar labels.** Tests subject novelty.
+3. **Transfer B — familiar subjects, unseen superfamily labels.** Known label-invariant comparison
+   failure; reported descriptively only, never used to decide the primary question.
+4. **Full novelty** — both unseen; descriptive only.
+
+**Token specification.** The subject occurs twice: once in the passage and once in the query after
+the passage. A causal Transformer lets the query occurrence attend to the chain facts; the passage
+occurrence cannot. Patch **the query-subject token span** (exact token_ids recorded and printed for
+audit), at each layer L in turn. Patching the passage-subject span is a separate causal ablation
+control expected to produce near-zero chain flips. The final answer-position patch is a **downstream
+readout control only**: donor activations there can transfer the donor's answer distribution without
+showing that a relation was represented earlier; it is never evidence for the coordination branch.
+
+**Method.** Frozen `c91a3c2d…`, forward hooks, activation interchange between a donor passage whose
+queried subject belongs to chain A and a recipient whose queried subject belongs to chain B.
+Measure whether the model's answer follows the donor's chain. No weight update, no new module,
+default `sample()` inference unchanged.
+
+**Operational positive control.** Use the accepted student's existing agent/patient role behaviour
+(reported at 1.000 on unseen combinations in `V2_LEARNING_REPORT.md` and
+`technical-adjudication/DECISION_RECORD.md`): passages with two subjects, query `Who chased the B?`
+vs `Who chased the A?`. Donor and recipient differ in the queried subject. Patching the
+query-subject span must flip the answered agent to the donor's on **≥0.90** of pairs at some layer.
+The 1.000 *linear identity probe* is a representation control, not validation of this patching
+procedure; the behavioural flip gate is what validates the instrument.
+
+**Additional controls, all fixed before running:**
+- Sham patch: replace the span with its own activation → flip rate ≤0.05.
+- Unrelated position: patch a filler/padding token → flip rate ≤0.10.
+- Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
+- Passage-subject ablation: patch the early subject mention → reported separately; not part of the verdict.
+
+**Decision rule (primary condition only):**
+- Donor-following chain flips ≥0.20 at some layer, with all controls passing → a usable relation is
+  present and the bottleneck is coordination/readout; the next intervention should route that
+  signal, not add another training objective.
+- Chain flips ≤0.10 at every layer, with all controls passing → no usable subject-indexed relation
+  is available to the causal path; further auxiliary objectives, more steps and larger models are
+  not evidence-supported. Any genuinely different learning principle needs a new pre-registration
+  and explicit owner direction.
+- Any control fails → the instrument is invalid; record the result as uninformative, do not
+  reinterpret it as evidence either way.
 
 No threshold is relaxed after the run. No promotion, no change to `c91a3c2d…`, no architecture
 change without documented rationale and owner direction.
 
 ## 4. Explicitly rejected next steps
 
-Repeating the auxiliary objective with more steps or a different λ; adding another prompt/tether
-variant; increasing model size; changing the accepted checkpoint; weakening any gate. Each is
-contradicted by a measured failure above or requires architecture/owner authorization.
+Repeating the auxiliary objective with more steps or a different λ; another prompt/tether variant;
+increasing model size; changing the accepted checkpoint; weakening any gate. Each is contradicted
+by a measured failure above or requires architecture/owner authorization.

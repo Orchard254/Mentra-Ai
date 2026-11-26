@@ -68,9 +68,11 @@ measurement-status flag**: the evaluator computes it as `min(prior_scores.values
 uses it for the `all_prior_retention>=0.95` gate. All nine prior exams produced numeric scores on
 all six seeds (shown in `prior_scores`), so the exams were measured on every seed. `false` on the
 three correct seeds means the ≥0.95 bar was missed, driven by `threehop_broken` (0.575–0.850); the
-one control seed with `true` is the seed whose `threehop_broken` reached 0.975. The field name is a
-misnomer retained so the committed raw artifact stays byte-identical to evaluator output; the
-narrative above uses "measured" in the ordinary sense. No score and no verdict changes.
+one control seed with `true` is the seed whose `threehop_broken` reached 0.975. The field name was a
+misnomer in the committed raw artifact, which is retained byte-identical as historical evidence.
+The evaluator now emits `all_prior_retention_passes` for this gate predicate, so future outputs
+cannot be misread as a measurement-status claim. The narrative above uses "measured" in the
+ordinary sense. No score, gate or verdict changed.
 
 ## Integrity of this run
 

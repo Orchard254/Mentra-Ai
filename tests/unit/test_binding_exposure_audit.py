@@ -33,6 +33,20 @@ def test_parse_triplet_rejects_a_mismatched_chain():
     assert audit.parse_triplet(text) is None
 
 
+def test_parse_direct_covers_all_two_hop_and_category_templates():
+    samples = (
+        ('crut is a young duck. The duck is a bird. Is crut a bird?\nyes.', ('crut', 'bird', 'yes')),
+        ('spat is a amphibian. Is spat a insect?\nno.', ('spat', 'insect', 'no')),
+        ('morv belongs to the mammal group. Does morv belong to the tree group?\nno.',
+         ('morv', 'tree', 'no')),
+        ('thup is an example of a tool. Is thup an example of a garment?\nno.',
+         ('thup', 'garment', 'no')),
+        ('jeb is one of the bird. Is jeb one of the fish?\nno.', ('jeb', 'fish', 'no')),
+    )
+    for text, expected in samples:
+        assert audit.parse_direct(text) == expected
+
+
 def test_audit_reproduces_the_accepted_receipts_and_taught_pairs():
     ledger = ROOT / 'output/academy/ledger/accepted.json'
     if not ledger.is_file():

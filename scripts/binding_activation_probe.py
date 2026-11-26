@@ -35,9 +35,14 @@ NEG_CONTROL_BAR = 0.10
 ENTITY_CONTROL_BAR = 0.90
 
 
-def normalise_answer(text: str) -> str:
+def parse_yesno(text: str) -> str:
     token = text.strip().lower().rstrip('.').strip()
     return token if token in ('yes', 'no') else 'malformed'
+
+
+def parse_entity(text: str) -> str:
+    token = text.strip().lower().rstrip('.').strip()
+    return token[4:].strip() if token.startswith('the ') else 'malformed'
 
 
 def query_span(tok, passage: str, subject: str, group: str) -> tuple[int, int] | None:
@@ -103,7 +108,7 @@ def _generate(model, tok, prompt: str, *, patch: tuple[int, list[int], torch.Ten
         if handle is not None:
             handle.remove()
         model.train(was_training)
-    return normalise_answer(tok.decode(generated, errors='replace'))
+    return tok.decode(generated, errors='replace')
 
 
 def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
@@ -134,8 +139,8 @@ def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
 
 
 def _measure(model, tok, cases, layer, mode):
-    """Return (flips, valid, baseline_correct, malformed) for one layer/control mode."""
-    flips = valid = correct = malformed = 0
+    """Return (flips, valid, baseline_correct, malformed_base, malformed_patched)."""
+    flips = valid = correct = malformed = malformed_patched = 0
     for passage, a1, a2, s1, _s2 in cases:
         recipient_span = query_span(tok, passage, a1, s1)
         donor_span = query_span(tok, passage, a2, s1)
@@ -158,17 +163,20 @@ def _measure(model, tok, cases, layer, mode):
         positions = [1] if mode == 'unrelated_position' else list(range(recipient_span[0], recipient_span[0] + recipient_span[1]))
         if mode == 'sham':
             donor = _capture(model, r_ids, layer, positions)
-        base = _generate(model, tok, rp)
-        patched = _generate(model, tok, rp, patch=(layer, positions, donor))
-        if base == 'malformed' or patched == 'malformed':
+        # Denominator is fixed by baseline correctness BEFORE the intervention.
+        base = parse_yesno(_generate(model, tok, rp))
+        if base == 'malformed':
             malformed += 1
             continue
         if base == 'yes':
-            correct += 1
             valid += 1
-            if patched == 'no':
+            patched = parse_yesno(_generate(model, tok, rp, patch=(layer, positions, donor)))
+            # A malformed patched answer is a FAILED intervention, not a discarded pair.
+            if patched == 'malformed':
+                malformed_patched += 1
+            elif patched == 'no':
                 flips += 1
-    return flips, valid, correct, malformed
+    return flips, valid, correct, malformed, malformed_patched
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
@@ -199,12 +207,13 @@ def _entity_control(model, tok, layer, limit=100):
                 continue
             donor = _capture(model, torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long), layer,
                              list(range(d_span[0], d_span[0] + d_span[1])))
-            base = _generate(model, tok, rp)
-            patched = _generate(model, tok, rp,
-                                patch=(layer, list(range(r_span[0], r_span[0] + r_span[1])), donor))
+            base_entity = parse_entity(_generate(model, tok, rp))
+            patched_entity = parse_entity(_generate(
+                model, tok, rp, patch=(layer, list(range(r_span[0], r_span[0] + r_span[1])), donor)))
+            if base_entity != b:  # baseline must answer the queried entity correctly
+                continue
             total += 1
-            expected_donor = f'the {a}'
-            if normalise_answer(base) != 'malformed' and patched.strip().lower().rstrip('.') == expected_donor:
+            if patched_entity == a:  # patch made the answer follow the donor's queried entity
                 flips += 1
     return flips, total
 
@@ -217,28 +226,40 @@ def main() -> None:
     model.load_state_dict(state['model'], strict=True)
     model.eval()
 
-    exposure_map = audit.build_exposure()['pairs']
-    exposure = {tuple(k.split('|')) for k in exposure_map}
-    seen_subjects = {s for s, _ in exposure}
-    seen_labels = {f for _, f in exposure}
+    exposure_payload = audit.build_exposure()
+    exposure = {tuple(k.split('|')) for k in exposure_payload['pairs']}
+    seen_subjects = set(exposure_payload['subjects'])
+    seen_labels = {label for _, label in exposure}
+
     def aligned(case):
         passage, a1, a2, s1, _s2 = case
         x, y = query_span(tok, passage, a1, s1), query_span(tok, passage, a2, s1)
         return x is not None and y is not None and x[1] == y[1]
 
     cases = [c for c in _pairs(exposure, seen_subjects, seen_labels) if aligned(c)][:600]
-    print(f'primary_cases={len(cases)} exposure_pairs={len(exposure)}')
+    used_subjects = {s for c in cases for s in (c[1], c[2])}
+    assert used_subjects <= seen_subjects, 'a primary subject has no TRAIN exposure evidence'
+    print(f'primary_cases={len(cases)} exposure_pairs={len(exposure)} subjects_verified={len(used_subjects)}')
 
+    evidence = []
+    for passage, a1, a2, s1, _s2 in cases[:8]:
+        r_span, d_span = query_span(tok, passage, a1, s1), query_span(tok, passage, a2, s1)
+        ids = [1, *tok.encode(f'{passage} Is {a1} in the {s1} group?')]
+        evidence.append({'recipient_span': r_span, 'donor_span': d_span,
+                         'recipient_ids': ids[r_span[0]:r_span[0] + r_span[1]],
+                         'donor_ids': ids[d_span[0]:d_span[0] + d_span[1]]})
     result = {'schema': 'binding-activation-interchange-v1', 'accepted_weights': ledger['weights_sha256'],
+              'exposure_sha256': exposure_payload['exposure_sha256'], 'token_evidence': evidence,
               'layers': {}, 'controls': {}, 'entity_control': {}}
     for layer in LAYERS:
-        f, n, c, m = _measure(model, tok, cases, layer, 'data')
-        fs, ns, _, _ = _measure(model, tok, cases[:60], layer, 'sham')
-        fu, nu, _, _ = _measure(model, tok, cases[:60], layer, 'unrelated_position')
-        fh, nh, _, _ = _measure(model, tok, cases[:60], layer, 'shuffle')
+        f, n, c, m, mp = _measure(model, tok, cases, layer, 'data')
+        fs, ns, _, _, _ = _measure(model, tok, cases[:60], layer, 'sham')
+        fu, nu, _, _, _ = _measure(model, tok, cases[:60], layer, 'unrelated_position')
+        fh, nh, _, _, _ = _measure(model, tok, cases[:60], layer, 'shuffle')
         ef, et = _entity_control(model, tok, layer, limit=20)
         result['layers'][str(layer)] = {'flips': f, 'N_valid': n, 'baseline_correct': c,
-                                        'malformed': m, 'flip_rate': round(f / n, 4) if n else None}
+                                        'malformed_base': m, 'malformed_patched': mp,
+                                        'flip_rate': round(f / n, 4) if n else None}
         result['controls'][str(layer)] = {'sham': round(fs / ns, 4) if ns else None,
                                           'unrelated_position': round(fu / nu, 4) if nu else None,
                                           'shuffle': round(fh / nh, 4) if nh else None}

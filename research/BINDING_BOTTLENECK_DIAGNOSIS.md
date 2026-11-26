@@ -89,10 +89,11 @@ not assume generated records exist as text files. The accepted checkpoint has no
 its TRAIN exposure is declared by `sources.receipts` (id, SHA-256, split), and the three-hop text
 was produced by a generator. Therefore **regenerate** the declared lesson rows from the generator
 with a seed proven to reproduce the receipts, accept a row only when its SHA-256 equals the TRAIN
-receipt for its ID, and fail closed otherwise. `scripts/binding_exposure_audit.py` implements this:
-seed 27182 reproduces all 1,800 three-hop train rows and the 300 receipt-present broken-chain
-`no` rows; 2,100 of 2,400 generated rows are receipt-verified (the rest were deduplicated out and
-were not trained). Parse every verified row into the full relation rather than one phrase: first
+receipt for its ID, and fail closed otherwise. `scripts/binding_exposure_audit.py` implements this
+across **all four declared TRAIN sources**: three-hop (1,800 chain rows plus the 300 receipt-present
+broken-chain `no` rows; deduplicated `yes` rows were never trained), two-hop (1,800), category
+(2,400) and roles (3,000) — 9,300 receipt-verified rows total, all regenerated with seed 27182 and
+SHA-matched. Parse every verified row into the full relation rather than one phrase: first
 fact `<a> is a young <b>`, second `The <b> is a <c>`, third in any phrasing actually present
 (including all three TRAIN forms — `is in`, `belongs to`, `is a member of`), then the query
 `Is <a> in the <q> group?` and its answer. The polarity is recorded for the **queried**
@@ -103,9 +104,10 @@ polarities`; a candidate is *seen* iff present, and primary candidates must be a
 presence and polarity so a previously taught negative pair is never treated as novel. Archive the
 receipt IDs/SHAs, lesson seed, ledger decision digests, checkpoint SHAs and the map's own SHA.
 
-Measured on `c91a3c2d…`: 90 taught pairs (30 with `yes`, 60 with `no`), exposure SHA
-`c06c6b00c95a4dbdccd4f20084fc7a032cfb858f4529a34f19b6da5238430ef5`. These 90 pairs are excluded
-from every novelty condition.
+Measured on `c91a3c2d…`: 82 seen subjects and 662 taught (subject, label) pairs, exposure SHA
+`7e1b12025c4b9424c821b33cf907fd0a08c2ddb7a0f54b211f2b1237948a56a5`. Primary-condition subjects are
+checked against the audit's `subjects` list, and every candidate pair is checked against all 662
+pairs; novelty is established, not assumed.
 
 **Answer validation (fixed rule).** The answer vocabulary is the closed set of superfamily labels.
 Normalise a generated answer by casefold, strip and collapse whitespace and surrounding punctuation,

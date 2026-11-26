@@ -39,7 +39,26 @@ def test_entity_span_finds_the_queried_entity():
     assert tok.decode([1, *tok.encode(prompt)][start:start + length]).strip() == 'beta'
 
 
-def test_answer_normalisation_counts_malformed_answers():
-    assert probe.normalise_answer('yes.\n') == 'yes'
-    assert probe.normalise_answer(' No. ') == 'no'
-    assert probe.normalise_answer('maybe.') == 'malformed'
+def test_answer_parsers_keep_yes_no_and_entity_answers_separate():
+    assert probe.parse_yesno('yes.\n') == 'yes'
+    assert probe.parse_yesno(' No. ') == 'no'
+    assert probe.parse_yesno('maybe.') == 'malformed'
+    assert probe.parse_entity('The brother.\n') == 'brother'
+    assert probe.parse_entity('yes.') == 'malformed'
+
+
+def test_measure_keeps_baseline_correct_pairs_in_the_denominator(monkeypatch):
+    tok = CharTokenizer()
+    passage = 'alpha is a young beta. The beta is a gamma. The gamma is in the animal group.'
+    case = (passage, 'alpha', 'gamma', 'animal', 'plant')
+    monkeypatch.setattr(probe, '_capture', lambda *args, **kwargs: None)
+    answers = iter(['yes.', 'maybe.'])
+
+    def fake_generate(model, tokenizer, prompt, patch=None):
+        return next(answers)
+
+    monkeypatch.setattr(probe, '_generate', fake_generate)
+    flips, valid, correct, malformed_base, malformed_patched = probe._measure(
+        object(), tok, [case], 0, 'data')
+    assert (flips, valid, correct) == (0, 1, 0)
+    assert malformed_patched == 1

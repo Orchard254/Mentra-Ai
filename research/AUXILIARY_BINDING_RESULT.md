@@ -61,6 +61,17 @@ on mean held accuracy and wins no seed), so no gain can be attributed to relatio
 readout and tether failures: four distinct interventions now fail for the same binding-capacity
 reason. No gate was widened, no checkpoint promoted, and `c91a3c2d…` remains frozen.
 
+## Raw-field reconciliation
+
+In `AUXILIARY_BINDING_EVAL_RESULTS.jsonl`, `all_prior_retention_measured` is **a gate flag, not a
+measurement-status flag**: the evaluator computes it as `min(prior_scores.values()) >= 0.95` and
+uses it for the `all_prior_retention>=0.95` gate. All nine prior exams produced numeric scores on
+all six seeds (shown in `prior_scores`), so the exams were measured on every seed. `false` on the
+three correct seeds means the ≥0.95 bar was missed, driven by `threehop_broken` (0.575–0.850); the
+one control seed with `true` is the seed whose `threehop_broken` reached 0.975. The field name is a
+misnomer retained so the committed raw artifact stays byte-identical to evaluator output; the
+narrative above uses "measured" in the ordinary sense. No score and no verdict changes.
+
 ## Integrity of this run
 
 - A first run failed closed on 2/3 seeds because `build_training_records()` depended on a

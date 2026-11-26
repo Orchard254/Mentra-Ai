@@ -4,7 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
-## 2026-11-25 update (newest — supersedes stale notes below)
+## 2026-11-26 update (newest)
+- **Closed — auxiliary subject→chain binding objective: FALSIFIED**
+  (`AUXILIARY_BINDING_RESULT.md`, `AUXILIARY_BINDING_EVAL_RESULTS.jsonl`): 3 seeds × 2 arms, 900
+  steps, λ=0.5. Correct arm 0/3 passes (held 0.375–0.531 vs 0.90 bar, condition accuracy 0.000,
+  `threehop_broken` 0.575–0.850); control 0/3; correct mean held 0.4375 vs control 0.4896 and 0/3
+  paired wins. No gate widened, no promotion, `c91a3c2d…` unchanged.
+
+## 2026-11-25 update (supersedes stale notes below)
 - Accepted student remains `c91a3c2d…` (verify SHA each turn from `output/academy/ledger/accepted.json`).
   Adapter stays separate/opt-in; nothing promoted from research.
 - **Closed — learned-query lookup:** held-out categories ≈ chance (`RELATION_VS_LOOKUP_RESULT.md`).

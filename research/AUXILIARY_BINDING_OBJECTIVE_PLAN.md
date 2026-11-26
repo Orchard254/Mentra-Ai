@@ -1,7 +1,7 @@
 # Pre-registered: auxiliary subject→chain binding objective (2026-11-26)
 
-Status: **designed and implemented; focused tests and smoke verified; bounded 3-seed run not yet
-adjudicated.** Selected by `BINDING_CAPACITY_RESULT.md`: the base cannot fit even 16 fixed binding
+Status: **adjudicated 2026-11-26 — FALSIFIED (0/3 correct seeds pass; correct arm loses to the
+random-label control); line closed, no promotion.** Selected by `BINDING_CAPACITY_RESULT.md`: the base cannot fit even 16 fixed binding
 rows (0.5 train / 0.5 fresh), so ordinary next-token CE on this format does not create the
 representation. This changes **how the student learns**, not its size or inference architecture.
 

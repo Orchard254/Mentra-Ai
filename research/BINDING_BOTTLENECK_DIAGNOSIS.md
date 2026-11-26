@@ -65,6 +65,22 @@ already-known unfamiliar-label comparison failure.
    failure; reported descriptively only, never used to decide the primary question.
 4. **Full novelty** — both unseen; descriptive only.
 
+**Primary dataset and pairing rules.** "Familiar" means every token of the subject and label spans is
+in the frozen tokenizer's trained byte vocabulary — not that the specific subject→chain pair was
+seen. Before running, scan the authorized TRAIN corpora used for `c91a3c2d…` and exclude any
+candidate subject string or subject→chain pairing that occurs there; record the exclusion result.
+Subject→chain assignments are randomised with a fixed, declared seed. Each donor/recipient pair
+uses the **same passage text and the same queried group**, differing only in the queried entity;
+this prevents lexical or positional shortcuts from producing donor-following answers. Token IDs and
+span positions are printed for every pair and archived with the result.
+
+**Token alignment.** Subject strings can tokenize into different numbers of BPE tokens. For the
+primary condition, restrict to subjects whose queried-subject span tokenizes to the **same number of
+tokens** in donor and recipient, patch the full span at identical relative positions, and keep the
+rest of the prompt byte-identical. Record token IDs and positions. Spans of unequal length are
+excluded from the primary verdict (they may be reported only as a separate descriptive condition).
+The same patching implementation is used for the primary test and the control.
+
 **Token specification.** The subject occurs twice: once in the passage and once in the query after
 the passage. A causal Transformer lets the query occurrence attend to the chain facts; the passage
 occurrence cannot. Patch **the query-subject token span** (exact token_ids recorded and printed for
@@ -78,11 +94,14 @@ queried subject belongs to chain A and a recipient whose queried subject belongs
 Measure whether the model's answer follows the donor's chain. No weight update, no new module,
 default `sample()` inference unchanged.
 
-**Operational positive control.** Use the accepted student's existing agent/patient role behaviour
-(reported at 1.000 on unseen combinations in `V2_LEARNING_REPORT.md` and
-`technical-adjudication/DECISION_RECORD.md`): passages with two subjects, query `Who chased the B?`
-vs `Who chased the A?`. Donor and recipient differ in the queried subject. Patching the
-query-subject span must flip the answered agent to the donor's on **≥0.90** of pairs at some layer.
+**Operational queried-entity control (not grammatical-subject binding).** Use the accepted
+student's existing agent/patient role behaviour (reported at 1.000 on unseen combinations in
+`V2_LEARNING_REPORT.md` and `technical-adjudication/DECISION_RECORD.md`): passages with two
+entities, query `Who chased the B?` vs `Who chased the A?`. Here B/A is the **queried patient**, not
+the grammatical subject. This control tests whether patching can transfer a queried entity's role;
+it is **not** evidence that grammatical-subject binding works. Donor and recipient differ only in
+the queried entity, and patching must flip the answered agent to the donor's on **≥0.90** of pairs
+at some layer. The primary binding test and this control use the **same patching implementation**.
 The 1.000 *linear identity probe* is a representation control, not validation of this patching
 procedure; the behavioural flip gate is what validates the instrument.
 
@@ -100,6 +119,10 @@ procedure; the behavioural flip gate is what validates the instrument.
   is available to the causal path; further auxiliary objectives, more steps and larger models are
   not evidence-supported. Any genuinely different learning principle needs a new pre-registration
   and explicit owner direction.
+- Chain flips strictly between 0.10 and 0.20 at every layer, with all controls passing →
+  **INCONCLUSIVE by pre-registration.** Report the measured number; do not interpret it after
+  seeing the result, do not shift or widen the bands, and do not treat it as weak support for either
+  branch. This line stays closed until a newly pre-registered design is written.
 - Any control fails → the instrument is invalid; record the result as uninformative, do not
   reinterpret it as evidence either way.
 

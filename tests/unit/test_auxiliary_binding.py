@@ -350,3 +350,9 @@ def test_checkpoint_provenance_binding_rejects_mismatch():
         pass
     else:
         raise AssertionError('stale checkpoint provenance was accepted')
+
+
+def test_evaluator_retention_gate_field_name():
+    source = Path(ev.__file__).read_text()
+    assert "'all_prior_retention_passes':" in source
+    assert 'all_prior_retention_measured' not in source

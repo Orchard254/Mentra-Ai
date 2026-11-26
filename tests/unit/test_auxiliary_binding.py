@@ -77,6 +77,27 @@ def test_auxiliary_target_follows_changed_passage_relationship():
     assert tok.decode(list(changed.superfamily_ids)) == second
 
 
+def test_vocabulary_isolation_from_all_training_seeds():
+    ab.verify_vocabulary_isolation()
+    exam_strings = set()
+    for exam_seed in ab.EXAM_VOCAB_SEEDS:
+        exam_strings |= n.FreshVocab(exam_seed).all_strings
+    for seed in ab.TRAIN_SEEDS:
+        train_strings = ab.build_train_vocab(seed).all_strings
+        assert not train_strings & exam_strings
+
+
+def test_training_recipe_counts_and_split_isolation():
+    records = ab.build_training_records(_state(), ab.TRAIN_SEEDS[0])
+    binding = [r for r in records if r['family'].startswith('binding:train:')]
+    abstain = [r for r in records if r['family'] == 'aux-abstain:train:v1']
+    assert len(binding) == 720
+    assert len(abstain) == 3000
+    assert len({r['id'] for r in records}) == len(records)
+    assert {r['split'] for r in records} <= {'train', 'development', 'sealed'}
+    assert all(r['split'] == 'train' for r in binding + abstain)
+
+
 def test_auxiliary_examples_mask_only_superfamily_answer():
     tok = _tokenizer()
     rows = _rows()

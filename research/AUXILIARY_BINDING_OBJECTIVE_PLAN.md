@@ -46,9 +46,22 @@ These bars must match the executable evaluator exactly; no new gates or relaxati
 Superfamily labels encode to multiple tokens (observed 4-6 tokens). The masked auxiliary answer
 supervises each token at its generated answer position, never at an arbitrary question position.
 
+## Exam vocabulary isolation
+Training seeds are `27182, 314159, 271831`. Held-out, sealed and sanity vocabularies use separate
+fixed seeds `99001, 99991, 424242`. Every training vocabulary excludes every exam vocabulary
+string; an executable assertion fails on any overlap.
+
+## Prior-retention coverage
+The evaluator must measure every accepted prior skill in the `c91a3c2d…` lineage: twohop,
+category, threehop, threehop-broken, patient, abstain, twofact, agent and facts. Each exam must
+reach ≥0.95; missing or unlisted coverage fails closed. Letter retention is additionally measured
+by loss increase Δ ≤+0.40.
+
 ## Control separating mechanism from volume
-Run one matched arm with the SAME auxiliary loss but on randomly relabelled binding rows. If the
-correct auxiliary arm wins, the supervision target — not extra gradient steps — caused the change.
+Run one matched arm with the SAME auxiliary loss but on randomly relabelled binding rows. The final
+adjudication must evaluate both arms and report paired per-seed and mean held accuracy. Relationship
+supervision is supported only if the correct arm wins on at least two of three seeds and has higher
+mean held accuracy than the control.
 
 ## Governance
 This modifies the training objective — a training-policy change, not a new top-level source module.

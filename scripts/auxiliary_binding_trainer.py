@@ -38,6 +38,9 @@ from word_classes import word_class_rows
 import novel_label_lesson as n
 import role_generalization as rg
 
+TRAIN_SEEDS = (27182, 314159, 271831)
+EXAM_VOCAB_SEEDS = (99001, 99991, 424242)
+
 QRE = re.compile(r'Is (\w+) in the (\w+) group\?')
 SFRE = re.compile(
     r'The \w+ (?:is in|belongs to|is a member of|falls into|is listed in|'
@@ -74,10 +77,29 @@ def aux_target(row: dict, tokenizer: ByteBPE, random_labels: bool = False) -> Au
     )
 
 
+def build_train_vocab(seed: int):
+    """Training vocabulary excludes every fixed exam vocabulary string."""
+    excluded = set()
+    for exam_seed in EXAM_VOCAB_SEEDS:
+        excluded |= n.FreshVocab(exam_seed).all_strings
+    return n.FreshVocab(seed, exclude=excluded)
+
+
+def verify_vocabulary_isolation() -> None:
+    """No training seed or training vocabulary may overlap an exam vocabulary."""
+    assert not set(TRAIN_SEEDS) & set(EXAM_VOCAB_SEEDS)
+    exam_strings = set()
+    for exam_seed in EXAM_VOCAB_SEEDS:
+        exam_strings |= n.FreshVocab(exam_seed).all_strings
+    for seed in TRAIN_SEEDS:
+        train_strings = build_train_vocab(seed).all_strings
+        assert not train_strings & exam_strings, f'vocabulary overlap for training seed {seed}'
+
+
 def build_training_records(parent_state: dict, seed: int) -> list[dict]:
     """Exact preregistered composition: binding + plain + broken + full rehearsal + 3000 abstain."""
-    exam_vocab = n.FreshVocab(n.EXAM_SEED)
-    train_vocab = n.FreshVocab(seed, exclude=exam_vocab.all_strings)
+    verify_vocabulary_isolation()
+    train_vocab = build_train_vocab(seed)
     plain_train = n.build_fresh_rows(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train', 120)
     binding_train = n.build_binding_rows(train_vocab, n.COMPLETE_TRAIN_FORMS, 'train',
                                          180, seed)
@@ -231,7 +253,8 @@ def train_auxiliary(records, tokenizer: ByteBPE, parent_state: dict, out: Path, 
     opt = torch.optim.AdamW(model.parameters(), lr=1.5e-4, betas=(.9, .95), eps=1e-8,
                             weight_decay=.1)
     gen = torch.Generator().manual_seed(seed)
-    main_data = answer_windows(records, tokenizer, 64, split='train')
+    train_records = [r for r in records if r['split'] == 'train']
+    main_data = answer_windows(train_records, tokenizer, 64, split='train')
     aux_data, aux_targets = build_auxiliary_windows(records, tokenizer, random_labels)
     if not aux_targets:
         raise ValueError('no masked auxiliary targets')

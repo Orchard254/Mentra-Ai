@@ -31,6 +31,7 @@ import negative_facts as nf
 import role_generalization as rg
 import auxiliary_binding_trainer as trainer
 import novel_label_lesson as n
+from three_hop_lesson import TRAIN_THIRD, build_3hop_rows, build_3hop_broken
 
 BINDING_ACCURACY_BAR = 0.90
 YES_RECALL_BAR = 0.95
@@ -40,6 +41,13 @@ SANITY_BAR = 0.95
 SEALED_BAR = 0.95
 PARENT_LETTER_DELTA_BAR = 0.40
 
+# Accepted prior skills in the c91a3c2d lineage. Each named exam must be present;
+# unlisted prior skills fail closed rather than being assumed covered.
+ACCEPTED_PRIOR_SKILLS = (
+    'twohop', 'category', 'threehop', 'threehop_broken', 'patient', 'abstain',
+    'twofact', 'agent', 'facts',
+)
+
 
 def binding_rows(vocab, count, split='train'):
     return n.build_binding_rows(vocab, n.COMPLETE_TRAIN_FORMS, split, count, 27182)
@@ -47,15 +55,18 @@ def binding_rows(vocab, count, split='train'):
 
 def build_prior_exams() -> dict:
     """All prior accepted-skill exams used by the novel-label lesson."""
+    rng = __import__('random').Random(606)
     all_pairs = [(a, b) for a in SN for b in SN if a != b]
-    __import__('random').Random(606).shuffle(all_pairs)
+    rng.shuffle(all_pairs)
+    patient_pairs = [rng.sample(SN, 2) for _ in range(60)]
     words = sorted({w for ws in THEMES.values() for w in ws})
     facts = [(s, p, f) for s in words for p in PURPOSES for f in range(len(CF_FORMS))][1800:1860]
     return {
         'twohop': build_2hop_rows(SEALED_NONCE, HOP2_FORMS, 'development', EXAM_SEED, 80),
         'category': build_category_rows(SEALED_NONCE, CAT_FORMS, 'development', EXAM_SEED, 80),
-        'patient': make_patient_rows(
-            [__import__('random').Random(606).sample(SN, 2) for _ in range(60)], 'development'),
+        'threehop': build_3hop_rows(SEALED_NONCE, TRAIN_THIRD, 'development', EXAM_SEED, 80),
+        'threehop_broken': build_3hop_broken(SEALED_NONCE, 'development', EXAM_SEED, 40),
+        'patient': make_patient_rows(patient_pairs, 'development'),
         'abstain': rg.abstain_exam_rows(SN, 60, 'development', 'aux_ab', 707),
         'twofact': nf.build_mirrored(make_twofact_items(EXAM_SEED + 9, 60), 'development'),
         'agent': role_rows(all_pairs[800:830], 'development', agent_only=True),
@@ -74,10 +85,11 @@ def audit_seed(path: Path) -> dict:
     model = LanguageModel(LanguageConfig(**parent_state['config']))
     model.load_state_dict(checkpoint['model'], strict=True)
 
-    train_rows = binding_rows(n.FreshVocab(n.EXAM_SEED), 8)
-    held_rows = binding_rows(n.FreshVocab(314159), 8)
-    sanity_rows = binding_rows(n.FreshVocab(99991), 8, 'development')
-    sealed_rows = binding_rows(n.FreshVocab(314159), 8, 'sealed')
+    trainer.verify_vocabulary_isolation()
+    train_rows = binding_rows(trainer.build_train_vocab(trainer.TRAIN_SEEDS[0]), 8)
+    held_rows = binding_rows(n.FreshVocab(trainer.EXAM_VOCAB_SEEDS[0]), 8)
+    sanity_rows = binding_rows(n.FreshVocab(trainer.EXAM_VOCAB_SEEDS[1]), 8, 'development')
+    sealed_rows = binding_rows(n.FreshVocab(trainer.EXAM_VOCAB_SEEDS[2]), 8, 'sealed')
 
     train_exam = detailed_exam(model, tokenizer, train_rows)
     held_exam = detailed_exam(model, tokenizer, held_rows)
@@ -87,6 +99,8 @@ def audit_seed(path: Path) -> dict:
     prior_exams = build_prior_exams()
     prior_scores = {name: detailed_exam(model, tokenizer, rows)['exact_accuracy']
                     for name, rows in prior_exams.items()}
+    assert tuple(sorted(prior_scores)) == tuple(sorted(ACCEPTED_PRIOR_SKILLS)), \
+        'prior retention coverage does not match accepted skills'
     all_prior_retention_measured = min(prior_scores.values()) >= 0.95
 
     conditions = defaultdict(list)
@@ -149,15 +163,36 @@ def main() -> None:
     import argparse
     parser = argparse.ArgumentParser()
     parser.add_argument('--dir', default='output/auxiliary-binding-3seed')
+    parser.add_argument('--control-dir', default=None,
+                        help='random-label arm directory for paired adjudication')
     args = parser.parse_args()
     out = ROOT / args.dir
     results = []
-    for seed in (27182, 314159, 271831):
+    for seed in trainer.TRAIN_SEEDS:
         result = audit_seed(out / f'seed-{seed}')
         results.append(result)
         print(json.dumps(result, sort_keys=True))
-    print('seed_passes=' + str(sum(r['pass'] for r in results)))
-    print('minib_verdict=' + ('PASS' if sum(r['pass'] for r in results) >= 2 else 'FAIL'))
+    passes = sum(r['pass'] for r in results)
+    print('seed_passes=' + str(passes))
+    print('minib_verdict=' + ('PASS' if passes >= 2 else 'FAIL'))
+    if args.control_dir:
+        control_out = ROOT / args.control_dir
+        control_results = [audit_seed(control_out / f'seed-{seed}') for seed in trainer.TRAIN_SEEDS]
+        for result in control_results:
+            print(json.dumps({**result, 'arm': 'random_label_control'}, sort_keys=True))
+        correct_mean = sum(r['held_exact_accuracy'] for r in results) / len(results)
+        control_mean = sum(r['held_exact_accuracy'] for r in control_results) / len(control_results)
+        beats = sum(c['held_exact_accuracy'] > r['held_exact_accuracy']
+                    for c, r in zip(results, control_results))
+        comparison = {
+            'correct_seed_passes': passes,
+            'control_seed_passes': sum(r['pass'] for r in control_results),
+            'correct_mean_held': round(correct_mean, 4),
+            'control_mean_held': round(control_mean, 4),
+            'correct_beats_control_seeds': beats,
+            'control_supports_mechanism': bool(correct_mean > control_mean and beats >= 2),
+        }
+        print(json.dumps(comparison, sort_keys=True))
 
 
 if __name__ == '__main__':

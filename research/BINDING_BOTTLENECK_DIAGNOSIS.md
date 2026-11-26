@@ -173,11 +173,14 @@ not validation of this patching procedure.
 
 **Additional controls, all fixed before running:**
 - Sham patch: replace the queried-subject span with its own activation → flip rate ≤0.05.
-- No-op passage-subject control: donor and recipient passages are byte-identical, so the early
-  passage-subject activations are identical and interchanging them cannot be an ablation. This is
-  folded into the sham control and reported only as a sanity check that no-op patching yields ≤0.05
-  flips — it is not an independent causal test and is not part of the verdict.
-- Unrelated position: patch a filler/padding token → flip rate ≤0.10.
+- Passage-subject sanity control: patch the **early passage mention** of the subject with the donor's
+  early passage-subject activation. Donor and recipient passages are byte-identical, so this is a
+  no-op sanity check, measured **separately** and reported as `passage_subject`; it is not part of
+  the verdict.
+- Unrelated position: patch a genuine filler token — the first token whose decoded text is `the`,
+  located independently in donor and recipient passages; both token IDs and positions are recorded
+  — with the activation taken from an unrelated passage → flip rate ≤0.10. A fixed unexamined
+  position is not an acceptable filler control.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
 
 **Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), verified

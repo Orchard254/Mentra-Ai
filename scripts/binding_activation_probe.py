@@ -120,7 +120,10 @@ def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
     # subjects, so these subjects are seen in TRAIN while their superfamily pair is unseen.
     subjects = sorted(s for s in set(TRAIN_NOUNS) if s.isalpha())
     chains = sorted(PARENT_CATEGORY_MAP.items())
-    labels = sorted(seen_labels)
+    # The primary task concerns the closed superfamily vocabulary, not category labels.
+    labels = sorted(set(SUPERFAMILY.values()) & seen_labels)
+    if len(labels) < 2:
+        raise AssertionError('superfamily labels lack TRAIN exposure evidence')
     rng = random.Random(SEED)
     out = []
     for a1 in subjects:
@@ -132,7 +135,9 @@ def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
                     continue
                 for s1 in labels:
                     s2 = rng.choice([x for x in labels if x != s1])
-                    if (a1, s1) in exposure or (a2, s2) in exposure:
+                    # Every relevant pairing must be unseen, including the queried
+                    # negative pairings, so no taught positive OR negative leaks in.
+                    if any((a, s) in exposure for a in (a1, a2) for s in (s1, s2)):
                         continue
                     passage = (f'{a1} is a young {b1}. The {b1} is a {c1}. The {c1} is in the {s1} group. '
                                f'{a2} is a young {b2}. The {b2} is a {c2}. The {c2} is in the {s2} group.')
@@ -166,8 +171,23 @@ def _measure(model, tok, cases, layer, mode):
                 donor = _capture(model, o_ids, layer,
                                  list(range(o_span[0], o_span[0] + o_span[1])))
             else:
-                donor = _capture(model, o_ids, layer, [2])
-                positions = [2]  # fixed early passage token, donor from an unrelated passage
+                # Genuine filler control: a decoded "the" token in the passage, taken
+                # from an unrelated passage; both token identities are recorded.
+                filler = first_token_span(tok, passage, 'the')
+                other_filler = first_token_span(tok, other[0], 'the')
+                if filler is None or other_filler is None:
+                    continue
+                donor = _capture(model, o_ids, layer,
+                                 [other_filler[0]])
+                positions = [filler[0]]
+        elif mode == 'passage_subject':
+            r_subject = first_token_span(tok, passage, a1)
+            d_subject = first_token_span(tok, passage, a2)
+            if r_subject is None or d_subject is None:
+                continue
+            donor = _capture(model, d_ids, layer,
+                             list(range(d_subject[0], d_subject[0] + d_subject[1])))
+            positions = list(range(r_subject[0], r_subject[0] + r_subject[1]))
         elif mode == 'sham':
             donor = _capture(model, r_ids, layer, positions)
         else:
@@ -191,6 +211,16 @@ def _measure(model, tok, cases, layer, mode):
         if base == 'yes' and patched == 'no':
             counts['flips'] += 1
     return counts
+
+
+def first_token_span(tok, text: str, target: str) -> tuple[int, int] | None:
+    """First token span in `text` whose decoded text equals `target` (BOS offset applied)."""
+    ids = tok.encode(text)
+    for start in range(0, min(len(ids) - 1, 40)):
+        for length in range(1, 5):
+            if tok.decode(ids[start:start + length], errors='replace').strip().casefold() == target.casefold():
+                return start + 1, length
+    return None
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
@@ -242,6 +272,18 @@ def _entity_control(model, tok, layer, limit=100):
     return flips, total
 
 
+def token_evidence(tok, case) -> dict:
+    """Record donor and recipient token IDs from their OWN prompts."""
+    passage, a1, a2, s1, _s2 = case
+    r_span = query_span(tok, passage, a1, s1)
+    d_span = query_span(tok, passage, a2, s1)
+    r_ids = [1, *tok.encode(f'{passage} Is {a1} in the {s1} group?')]
+    d_ids = [1, *tok.encode(f'{passage} Is {a2} in the {s1} group?')]
+    return {'recipient_span': r_span, 'donor_span': d_span,
+            'recipient_ids': r_ids[r_span[0]:r_span[0] + r_span[1]],
+            'donor_ids': d_ids[d_span[0]:d_span[0] + d_span[1]]}
+
+
 def adjudicate(layers: dict, controls: dict, entity_control: dict) -> dict:
     """Pure preregistered decision rule. A 0.0 control rate is a PASS, not a missing value."""
     valid = [k for k, v in layers.items() if (v.get('N_valid') or 0) >= MIN_VALID]
@@ -263,7 +305,9 @@ def adjudicate(layers: dict, controls: dict, entity_control: dict) -> dict:
     controls_ok = negative_controls_ok and entity_ok
     M = max((layers[k].get('flip_rate') if layers[k].get('flip_rate') is not None else 0.0)
             for k in valid)
-    neg_rates = [r for k in valid for r in controls[k].values() if r is not None]
+    neg_rates = [controls[k][name] for k in valid
+                 for name in ('sham', 'unrelated_position', 'shuffle')
+                 if controls[k].get(name) is not None]
     M_neg = max(neg_rates) if neg_rates else 0.0
     if not negative_controls_ok:
         verdict, reason = 'INSTRUMENT_INVALID', 'control_failed'
@@ -302,13 +346,7 @@ def main() -> None:
     assert used_subjects <= seen_subjects, 'a primary subject has no TRAIN exposure evidence'
     print(f'primary_cases={len(cases)} exposure_pairs={len(exposure)} subjects_verified={len(used_subjects)}')
 
-    evidence = []
-    for passage, a1, a2, s1, _s2 in cases[:8]:
-        r_span, d_span = query_span(tok, passage, a1, s1), query_span(tok, passage, a2, s1)
-        ids = [1, *tok.encode(f'{passage} Is {a1} in the {s1} group?')]
-        evidence.append({'recipient_span': r_span, 'donor_span': d_span,
-                         'recipient_ids': ids[r_span[0]:r_span[0] + r_span[1]],
-                         'donor_ids': ids[d_span[0]:d_span[0] + d_span[1]]})
+    evidence = [token_evidence(tok, case) for case in cases[:8]]
     result = {'schema': 'binding-activation-interchange-v1', 'accepted_weights': ledger['weights_sha256'],
               'exposure_sha256': exposure_payload['exposure_sha256'], 'token_evidence': evidence,
               'layers': {}, 'controls': {}, 'entity_control': {}}
@@ -317,6 +355,7 @@ def main() -> None:
         sham = _measure(model, tok, cases[:60], layer, 'sham')
         unrelated = _measure(model, tok, cases[:60], layer, 'unrelated_position')
         shuffle = _measure(model, tok, cases[:60], layer, 'shuffle')
+        passage_subject = _measure(model, tok, cases[:60], layer, 'passage_subject')
         ef, et = _entity_control(model, tok, layer, limit=80)
         n, f = data['N_valid'], data['flips']
         total = data['baseline_correct'] + data['baseline_incorrect'] + data['malformed_base']
@@ -333,7 +372,7 @@ def main() -> None:
         result['controls'][str(layer)] = {
             name: round(counter['flips'] / counter['N_valid'], 4) if counter['N_valid'] else None
             for name, counter in (('sham', sham), ('unrelated_position', unrelated),
-                                  ('shuffle', shuffle))
+                                  ('shuffle', shuffle), ('passage_subject', passage_subject))
         }
         result['entity_control'][str(layer)] = {'flips': ef, 'total': et,
                                                 'rate': round(ef / et, 4) if et else None}

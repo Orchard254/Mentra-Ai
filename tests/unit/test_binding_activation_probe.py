@@ -67,6 +67,34 @@ def test_measure_keeps_baseline_correct_pairs_in_the_denominator(monkeypatch):
     assert counts['malformed_patched'] == 1
 
 
+def test_pairs_reject_all_taught_pairings_and_category_labels(monkeypatch):
+    monkeypatch.setattr(probe, 'TRAIN_NOUNS', ['alpha', 'beta', 'gamma', 'delta'])
+    exposure = {('alpha', 'animal')}  # a taught positive that must be excluded
+    cases = probe._pairs(exposure, set(probe.TRAIN_NOUNS),
+                         {'animal', 'plant', 'artifact', 'bird'})
+    assert cases
+    for _passage, a1, a2, s1, s2 in cases:
+        assert s1 in ('animal', 'plant', 'artifact') and s2 in ('animal', 'plant', 'artifact')
+        assert all((a, s) not in exposure for a in (a1, a2) for s in (s1, s2))
+
+
+def test_filler_position_is_a_decoded_the_token():
+    tok = CharTokenizer()
+    passage = 'alpha is a young beta. The beta is a gamma. The gamma is in the animal group.'
+    span = probe.first_token_span(tok, passage, 'the')
+    assert span is not None
+    ids = [1, *tok.encode(passage)]
+    assert tok.decode(ids[span[0]:span[0] + span[1]]).strip().casefold() == 'the'
+
+
+def test_token_evidence_records_donor_ids_from_donor_prompt():
+    tok = CharTokenizer()
+    passage = 'alpha is a young beta. The beta is a gamma. The gamma is in the animal group.'
+    evidence = probe.token_evidence(tok, (passage, 'alpha', 'gamma', 'animal', 'plant'))
+    assert tok.decode(evidence['recipient_ids']).strip() == 'alpha'
+    assert tok.decode(evidence['donor_ids']).strip() == 'gamma'
+
+
 def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
     layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}}
     controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}

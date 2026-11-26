@@ -84,24 +84,28 @@ the same queried group**, differing only in the queried entity, so lexical or po
 cannot produce donor-following answers. Token IDs and span positions are printed for every pair and
 archived with the result.
 
-**Exposure audit / pairing detection (fixed rule).** Do not rely on guessed text patterns. Build the
-map from the **actual training records declared by the accepted checkpoint and its accepted
-ancestors**: walk the verified ledger chain, load each decision's checkpoint state, take its
-`training_ids` and `sources.receipts`, and resolve each ID to its exact record in the authorized
-data tree. If an ancestor state lacks `training_ids`, use its receipts and record that fallback.
-Normalise each resolved record by casefold and whitespace collapse and reconstruct the full
-relation rather than matching a single phrase: first fact `<a> is a young <b>`, second fact
-`The <b> is a <c>`, third fact in **every phrasing actually present in the records** (including all
-three TRAIN forms — `is in`, `belongs to`, `is a member of` — and any held or broken variant that
-occurs), then the query `Is <a> in the <q> group?` and its answer line. This yields `a → b → c → s`
-and the observed polarity of `(a, s)`: `yes` or `no`. Broken-chain rows (third fact about `c2`
-with superfamily `s2`, query `s2`, answer `no`) contribute a **negative** polarity for `(a, s2)`.
-Direct pairs from category and two-hop lessons are scanned in the same pass. The union over all
-resolved records is the exposure map `(subject, superfamily) → set of polarities`; a candidate is
-*seen* iff it appears there, and primary candidates must be absent. Report per subject both
-whether the pair was taught and with which answer polarity, so a previously taught negative pair is
-never treated as novel. Archive the exact source paths, source-file SHA-256 values, receipt IDs,
-ledger decision digests and checkpoint SHAs used, plus the map's own SHA.
+**Exposure audit / pairing detection (fixed rule).** Do not rely on guessed text patterns, and do
+not assume generated records exist as text files. The accepted checkpoint has no `training_ids`:
+its TRAIN exposure is declared by `sources.receipts` (id, SHA-256, split), and the three-hop text
+was produced by a generator. Therefore **regenerate** the declared lesson rows from the generator
+with a seed proven to reproduce the receipts, accept a row only when its SHA-256 equals the TRAIN
+receipt for its ID, and fail closed otherwise. `scripts/binding_exposure_audit.py` implements this:
+seed 27182 reproduces all 1,800 three-hop train rows and the 300 receipt-present broken-chain
+`no` rows; 2,100 of 2,400 generated rows are receipt-verified (the rest were deduplicated out and
+were not trained). Parse every verified row into the full relation rather than one phrase: first
+fact `<a> is a young <b>`, second `The <b> is a <c>`, third in any phrasing actually present
+(including all three TRAIN forms — `is in`, `belongs to`, `is a member of`), then the query
+`Is <a> in the <q> group?` and its answer. The polarity is recorded for the **queried**
+superfamily, so normal hard negatives (query `s2` ≠ third fact's `s`) and broken-chain negatives
+(third fact about `c2`/`s2`, query `s2`, answer `no`) both give `(a, s2) = no`. Direct category and
+two-hop pairs are scanned in the same pass. The map is `(subject, queried superfamily) → set of
+polarities`; a candidate is *seen* iff present, and primary candidates must be absent. Report both
+presence and polarity so a previously taught negative pair is never treated as novel. Archive the
+receipt IDs/SHAs, lesson seed, ledger decision digests, checkpoint SHAs and the map's own SHA.
+
+Measured on `c91a3c2d…`: 90 taught pairs (30 with `yes`, 60 with `no`), exposure SHA
+`c06c6b00c95a4dbdccd4f20084fc7a032cfb858f4529a34f19b6da5238430ef5`. These 90 pairs are excluded
+from every novelty condition.
 
 **Answer validation (fixed rule).** The answer vocabulary is the closed set of superfamily labels.
 Normalise a generated answer by casefold, strip and collapse whitespace and surrounding punctuation,

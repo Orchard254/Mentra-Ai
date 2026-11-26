@@ -9,6 +9,7 @@ Research-only; no promotion.
 from __future__ import annotations
 
 import hashlib
+import json
 import random
 import re
 from dataclasses import dataclass
@@ -40,6 +41,16 @@ import role_generalization as rg
 
 TRAIN_SEEDS = (27182, 314159, 271831)
 EXAM_VOCAB_SEEDS = (99001, 99991, 424242)
+LEDGER = Path('output/academy/ledger/accepted.json')
+
+
+def file_sha256(path: Path) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def records_sha256(records) -> str:
+    return hashlib.sha256(json.dumps(records, sort_keys=True).encode()).hexdigest()
+
 
 QRE = re.compile(r'Is (\w+) in the (\w+) group\?')
 SFRE = re.compile(
@@ -269,6 +280,23 @@ def train_auxiliary(records, tokenizer: ByteBPE, parent_state: dict, out: Path, 
         nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
     out.mkdir(parents=True, exist_ok=True)
+    final_weights = weights_digest(model)
+    provenance = {
+        'schema': 'auxiliary-candidate-provenance-v1',
+        'seed': seed,
+        'arm': 'control' if random_labels else 'correct',
+        'parent_ledger_sha256': file_sha256(LEDGER),
+        'training_records_sha256': records_sha256(records),
+        'trainer_sha256': file_sha256(Path(__file__)),
+        'tokenizer_sha256': tokenizer.sha256,
+        'steps': steps,
+        'lam': lam,
+        'learning_rate': 1.5e-4,
+        'batch_size': 8,
+        'clip_norm': 1.0,
+        'weights_sha256': final_weights,
+    }
     torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(),
-                'step': steps, 'weights_sha256': weights_digest(model)}, out / 'state.pt')
+                'step': steps, 'weights_sha256': final_weights,
+                'provenance': provenance}, out / 'state.pt')
     return model, aux_targets

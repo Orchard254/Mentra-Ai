@@ -34,6 +34,9 @@ def verify_fingerprint(seed: int) -> None:
     assert fingerprint['lam'] == LAM
     assert fingerprint['parent_checkpoint'] == 'output/academy/ledger/accepted.json'
     assert fingerprint['parent_ledger_sha256'] == ledger_sha
+    assert fingerprint['trainer_sha256'] == trainer.file_sha256(Path(trainer.__file__))
+    assert fingerprint['tokenizer_sha256'] == parent_state['tokenizer_sha256']
+    assert fingerprint['optimizer'] == {'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0}
     assert fingerprint['random_labels'] is True
     assert seed in SEEDS
 

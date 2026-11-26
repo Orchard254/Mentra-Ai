@@ -187,3 +187,37 @@ def test_arm_provenance_requires_matching_fingerprints(tmp_path):
         pass
     else:
         raise AssertionError('arm provenance did not reject mismatched loss weight')
+
+def test_accepted_skills_derived_from_lineage_documents():
+    assert ev.derive_accepted_skills() == tuple(sorted(json.loads(
+        (ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json').read_text())['skills']))
+
+
+def test_checkpoint_provenance_binding_rejects_mismatch():
+    from mentra.artifacts.language import weights_digest
+    model = restore_model(_state())
+    digest = weights_digest(model)
+    fingerprint = {
+        'parent_ledger_sha256': 'parent',
+        'trainer_sha256': 'trainer',
+        'tokenizer_sha256': 'tokenizer',
+        'steps': 900,
+        'lam': 0.5,
+        'optimizer': {'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0},
+        'records_by_seed': {'27182': {'sha256': 'records'}},
+    }
+    checkpoint = {'provenance': {
+        'seed': 27182, 'arm': 'correct', 'parent_ledger_sha256': 'parent',
+        'training_records_sha256': 'records', 'trainer_sha256': 'trainer',
+        'tokenizer_sha256': 'tokenizer', 'steps': 900, 'lam': 0.5,
+        'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0,
+        'weights_sha256': digest,
+    }}
+    ev.verify_checkpoint_provenance(checkpoint, model, fingerprint, 27182, 'correct')
+    checkpoint['provenance']['training_records_sha256'] = 'stale'
+    try:
+        ev.verify_checkpoint_provenance(checkpoint, model, fingerprint, 27182, 'correct')
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('stale checkpoint provenance was accepted')

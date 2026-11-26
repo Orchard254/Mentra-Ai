@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import torch
-from mentra.artifacts.language import load, tokenizer_from_state
+from mentra.artifacts.language import load, tokenizer_from_state, weights_digest
 from mentra.evaluation.language import next_token_metrics
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.data.documents import windows
@@ -43,12 +43,33 @@ PARENT_LETTER_DELTA_BAR = 0.40
 
 INVENTORY_PATH = ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json'
 INVENTORY = json.loads(INVENTORY_PATH.read_text())
+LINEAGE_DOCS = ('research/V2_LEARNING_REPORT.md', 'research/V2_RESEARCH_STATUS.md')
+SKILL_MARKERS = {
+    'category': ('category relations',),
+    'twohop': ('two-hop relational chaining',),
+    'threehop': ('three-hop integration',),
+    'threehop_broken': ('broken-chain',),
+    'abstain': ('abstain',),
+    'patient': ('patient',),
+    'twofact': ('two-fact',),
+    'agent': ('roles',),
+    'facts': ('facts',),
+}
+
+
+def derive_accepted_skills() -> tuple[str, ...]:
+    """Derive accepted skills from authoritative lineage documents, not the inventory itself."""
+    text = '\n'.join((ROOT / name).read_text(errors='replace').lower() for name in LINEAGE_DOCS)
+    return tuple(sorted(name for name, markers in SKILL_MARKERS.items()
+                        if any(marker in text for marker in markers)))
 
 
 def expected_prior_exams() -> tuple[str, ...]:
     """Independent accepted-skill inventory; fail closed on missing evidence."""
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     assert ledger['weights_sha256'] in INVENTORY['scope'], 'skill inventory scope mismatch'
+    assert derive_accepted_skills() == tuple(sorted(INVENTORY['skills'])), \
+        'accepted-skill inventory does not match authoritative lineage documents'
     exams = []
     for source in INVENTORY['authoritative_lineage_sources']:
         assert (ROOT / source).is_file(), f'missing authoritative lineage source {source}'
@@ -90,7 +111,7 @@ def build_prior_exams() -> dict:
     }
 
 
-def audit_seed(path: Path, seed: int) -> dict:
+def audit_seed(path: Path, seed: int, arm: str, fingerprint: dict) -> dict:
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
     tokenizer = tokenizer_from_state(parent_state)
@@ -100,6 +121,7 @@ def audit_seed(path: Path, seed: int) -> dict:
     checkpoint = torch.load(path / 'state.pt', map_location='cpu', weights_only=True)
     model = LanguageModel(LanguageConfig(**parent_state['config']))
     model.load_state_dict(checkpoint['model'], strict=True)
+    verify_checkpoint_provenance(checkpoint, model, fingerprint, seed, arm)
 
     trainer.verify_vocabulary_isolation()
     train_rows = binding_rows(trainer.build_train_vocab(trainer.TRAIN_SEEDS[0]), 8)
@@ -195,6 +217,31 @@ def verify_arm_provenance(correct_dir: Path, control_dir: Path) -> dict:
     }
 
 
+def verify_checkpoint_provenance(checkpoint: dict, model, fingerprint: dict,
+                                  seed: int, arm: str) -> dict:
+    """Bind a loaded candidate checkpoint to the arm fingerprint before evaluation."""
+    provenance = checkpoint.get('provenance')
+    assert isinstance(provenance, dict), 'candidate has no provenance record'
+    entry = fingerprint['records_by_seed'][str(seed)]
+    expected = {
+        'seed': seed,
+        'arm': arm,
+        'parent_ledger_sha256': fingerprint['parent_ledger_sha256'],
+        'training_records_sha256': entry['sha256'],
+        'trainer_sha256': fingerprint['trainer_sha256'],
+        'tokenizer_sha256': fingerprint['tokenizer_sha256'],
+        'steps': fingerprint['steps'],
+        'lam': fingerprint['lam'],
+        'learning_rate': fingerprint['optimizer']['learning_rate'],
+        'batch_size': fingerprint['optimizer']['batch_size'],
+        'clip_norm': fingerprint['optimizer']['clip_norm'],
+        'weights_sha256': weights_digest(model),
+    }
+    for field, value in expected.items():
+        assert provenance.get(field) == value, f'candidate provenance mismatch: {field}'
+    return provenance
+
+
 def compare_arms(results: list[dict], control_results: list[dict]) -> dict:
     """Paired adjudication: the correct arm must beat the random-label control."""
     if len(results) != len(control_results) or not results:
@@ -225,9 +272,10 @@ def main() -> None:
                         help='random-label arm directory for paired adjudication')
     args = parser.parse_args()
     out = ROOT / args.dir
+    fingerprint = json.loads((out / 'training-fingerprint.json').read_text())
     results = []
     for seed in trainer.TRAIN_SEEDS:
-        result = audit_seed(out / f'seed-{seed}', seed)
+        result = audit_seed(out / f'seed-{seed}', seed, 'correct', fingerprint)
         results.append(result)
         print(json.dumps(result, sort_keys=True))
     passes = sum(r['pass'] for r in results)
@@ -238,8 +286,9 @@ def main() -> None:
     if args.control_dir:
         control_out = ROOT / args.control_dir
         print(json.dumps(verify_arm_provenance(out, control_out), sort_keys=True))
-        control_results = [audit_seed(control_out / f'seed-{seed}', seed)
-                           for seed in trainer.TRAIN_SEEDS]
+        control_fingerprint = json.loads((control_out / 'training-fingerprint.json').read_text())
+        control_results = [audit_seed(control_out / f'seed-{seed}', seed, 'control',
+                                      control_fingerprint) for seed in trainer.TRAIN_SEEDS]
         for result in control_results:
             print(json.dumps({**result, 'arm': 'random_label_control'}, sort_keys=True))
         print(json.dumps(compare_arms(results, control_results), sort_keys=True))

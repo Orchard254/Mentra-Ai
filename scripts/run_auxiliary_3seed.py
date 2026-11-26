@@ -46,6 +46,9 @@ def write_training_fingerprint() -> Path:
         'lam': LAM,
         'parent_checkpoint': 'output/academy/ledger/accepted.json',
         'parent_ledger_sha256': ledger_sha(),
+        'trainer_sha256': trainer.file_sha256(Path(trainer.__file__)),
+        'tokenizer_sha256': parent_state['tokenizer_sha256'],
+        'optimizer': {'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0},
         'random_labels': False,
     }
     fingerprint.write_text(json.dumps(payload, indent=2, sort_keys=True) + '\n')

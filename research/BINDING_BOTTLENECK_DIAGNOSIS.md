@@ -76,20 +76,32 @@ every condition**.
 
 Only the primary condition determines the verdict; the other three are descriptive.
 
-**Primary dataset and pairing rules.** Before running, scan the authorized TRAIN corpora used for
-`c91a3c2d…` to confirm each primary subject and label string occurs and that the exact
-subject→chain pair does not; record the scan and its result. Subject→chain assignments are
+**Primary dataset and pairing rules.** Before running, build the exposure map defined below and
+confirm each primary subject and label string occurs in TRAIN while the exact subject→chain pair
+does not; record the scan and its result. Subject→chain assignments are
 randomised with a fixed, declared seed. Each donor/recipient pair uses the **same passage text and
 the same queried group**, differing only in the queried entity, so lexical or positional shortcuts
 cannot produce donor-following answers. Token IDs and span positions are printed for every pair and
 archived with the result.
 
-**Pairing detection (fixed rule).** Scan every TRAIN row of the authorized corpora used for
-`c91a3c2d…`, normalise text by casefold and whitespace collapse, and extract subject→label pairs
-from rows matching the lesson relation templates (`<subject> is a <label>`, `<subject> is a young
-<label>`, `<subject> belongs to the <label> group`). A candidate pairing counts as *seen* only if
-that exact normalised (subject, label) pair occurs in this map; otherwise it is *unseen*. This is
-stricter than mere string co-occurrence. Record the map and its SHA with the result.
+**Exposure audit / pairing detection (fixed rule).** Do not rely on guessed text patterns. Build the
+map from the **actual training records declared by the accepted checkpoint and its accepted
+ancestors**: walk the verified ledger chain, load each decision's checkpoint state, take its
+`training_ids` and `sources.receipts`, and resolve each ID to its exact record in the authorized
+data tree. If an ancestor state lacks `training_ids`, use its receipts and record that fallback.
+Normalise each resolved record by casefold and whitespace collapse and reconstruct the full
+relation rather than matching a single phrase: first fact `<a> is a young <b>`, second fact
+`The <b> is a <c>`, third fact in **every phrasing actually present in the records** (including all
+three TRAIN forms — `is in`, `belongs to`, `is a member of` — and any held or broken variant that
+occurs), then the query `Is <a> in the <q> group?` and its answer line. This yields `a → b → c → s`
+and the observed polarity of `(a, s)`: `yes` or `no`. Broken-chain rows (third fact about `c2`
+with superfamily `s2`, query `s2`, answer `no`) contribute a **negative** polarity for `(a, s2)`.
+Direct pairs from category and two-hop lessons are scanned in the same pass. The union over all
+resolved records is the exposure map `(subject, superfamily) → set of polarities`; a candidate is
+*seen* iff it appears there, and primary candidates must be absent. Report per subject both
+whether the pair was taught and with which answer polarity, so a previously taught negative pair is
+never treated as novel. Archive the exact source paths, source-file SHA-256 values, receipt IDs,
+ledger decision digests and checkpoint SHAs used, plus the map's own SHA.
 
 **Answer validation (fixed rule).** The answer vocabulary is the closed set of superfamily labels.
 Normalise a generated answer by casefold, strip and collapse whitespace and surrounding punctuation,
@@ -157,8 +169,9 @@ procedure; the behavioural flip gate is what validates the instrument.
 - Unrelated position: patch a filler/padding token → flip rate ≤0.10.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
 
-**Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), matching
-the probe layers in `BINDING_PROBE_RESULT.md`; the final answer-position patch is excluded. Let
+**Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), verified
+from the accepted checkpoint's own config (`profile=foundation`, `n_layers=4`); this is the full
+block range, so no later block is omitted. The final answer-position patch is excluded. Let
 `M = max flip rate over valid layers` as defined above, and `M_neg = max flip rate over the same
 layers across all negative controls` (sham/no-op, unrelated position, unrelated-passage shuffle).
 Mixed layer scores are classified by these single pre-registered maxima, not by a per-layer vote.

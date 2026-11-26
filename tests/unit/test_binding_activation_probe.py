@@ -58,7 +58,39 @@ def test_measure_keeps_baseline_correct_pairs_in_the_denominator(monkeypatch):
         return next(answers)
 
     monkeypatch.setattr(probe, '_generate', fake_generate)
-    flips, valid, correct, malformed_base, malformed_patched = probe._measure(
-        object(), tok, [case], 0, 'data')
-    assert (flips, valid, correct) == (0, 1, 0)
-    assert malformed_patched == 1
+    counts = probe._measure(object(), tok, [case], 0, 'data')
+    assert counts['flips'] == 0
+    assert counts['N_valid'] == 1
+    assert counts['baseline_correct'] == 1
+    assert counts['baseline_incorrect'] == 0
+    assert counts['patched_correct'] == 0
+    assert counts['malformed_patched'] == 1
+
+
+def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
+    layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}}
+    controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}
+    entity = {'0': {'rate': 1.0}}
+    decision = probe.adjudicate(layers, controls, entity)
+    assert decision['controls_ok'] is True
+    assert decision['verdict'] == 'SUPPORTS_COORDINATION_READOUT'
+
+
+def test_adjudicate_distinguishes_negative_inconclusive_and_invalid():
+    layers = {'0': {'N_valid': 100, 'flip_rate': 0.05}}
+    controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}
+    entity = {'0': {'rate': 1.0}}
+    assert probe.adjudicate(layers, controls, entity)['verdict'] == 'NO_USABLE_RELATION_IN_TESTED_PATHWAY'
+    layers['0']['flip_rate'] = 0.15
+    assert probe.adjudicate(layers, controls, entity)['reason'] == 'between_bands'
+    assert probe.adjudicate({}, controls, entity)['reason'] == 'insufficient_valid_pairs'
+    controls['0']['sham'] = 0.20
+    assert probe.adjudicate(layers, controls, entity)['verdict'] == 'INSTRUMENT_INVALID'
+
+
+def test_entity_control_uses_valid_matched_role_examples():
+    recipient, donor = probe.entity_case('alpha', 'beta', 'gamma')
+    assert recipient == 'The alpha chased the gamma. Who chased the gamma?'
+    assert donor == 'The beta chased the gamma. Who chased the gamma?'
+    assert probe.parse_entity('The alpha.') == 'alpha'
+    assert probe.parse_entity('The beta.') == 'beta'

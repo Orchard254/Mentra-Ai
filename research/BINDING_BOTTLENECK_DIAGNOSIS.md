@@ -157,14 +157,17 @@ pairs is excluded from `M`; if no layer reaches 60, the result is **INCONCLUSIVE
 
 **Operational queried-entity control (not grammatical-subject binding).** Use the accepted
 student's existing agent/patient role behaviour (reported at 1.000 on unseen combinations in
-`V2_LEARNING_REPORT.md` and `technical-adjudication/DECISION_RECORD.md`): passages with two
-entities, query `Who chased the B?` vs `Who chased the A?`. Here B/A is the **queried patient**, not
-the grammatical subject. This control tests whether patching can transfer a queried entity's role;
-it is **not** evidence that grammatical-subject binding works. Donor and recipient differ only in
-the queried entity, and patching must flip the answered agent to the donor's on **≥0.90** of pairs
-at some layer. The primary binding test and this control use the **same patching implementation**.
-The 1.000 *linear identity probe* is a representation control, not validation of this patching
-procedure; the behavioural flip gate is what validates the instrument.
+`V2_LEARNING_REPORT.md` and `technical-adjudication/DECISION_RECORD.md`). Each pair uses two valid
+matched examples with the **same queried patient X** and different agents: recipient
+`The A chased the X. Who chased the X?` → `The A.`; donor `The B chased the X. Who chased the X?`
+→ `The B.`. Patch the queried-patient span from donor into recipient; the expected transfer is that
+the answered agent changes from A to B. Both questions are valid for their own sentence — a
+donor question that asks about an entity the sentence never places in that role is not used. This
+amends the earlier wording: the operation is a **queried-entity/role transfer** control, not
+grammatical-subject binding, and the matched examples differ in the agent rather than in the
+queried entity. The gate is ≥0.90 donor-agent flips at some layer. The primary binding test and
+this control use the **same patching implementation**. The 1.000 *linear identity probe* is a
+representation control, not validation of this patching procedure.
 
 **Additional controls, all fixed before running:**
 - Sham patch: replace the queried-subject span with its own activation → flip rate ≤0.05.

@@ -68,11 +68,13 @@ def _capture(model, tokens: torch.Tensor, layer: int, positions: list[int]) -> t
         captured['value'] = output[0, positions, :].detach().clone()
 
     handle = model.blocks[layer].register_forward_hook(hook)
+    was_training = model.training
     try:
         model.eval()
         model(tokens)
     finally:
         handle.remove()
+        model.train(was_training)
     return captured['value']
 
 
@@ -139,8 +141,9 @@ def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
 
 
 def _measure(model, tok, cases, layer, mode):
-    """Return (flips, valid, baseline_correct, malformed_base, malformed_patched)."""
-    flips = valid = correct = malformed = malformed_patched = 0
+    """Full accounting: baseline/patched accuracy plus the preregistered flip denominator."""
+    counts = dict(flips=0, N_valid=0, baseline_correct=0, baseline_incorrect=0,
+                  malformed_base=0, patched_correct=0, malformed_patched=0)
     for passage, a1, a2, s1, _s2 in cases:
         recipient_span = query_span(tok, passage, a1, s1)
         donor_span = query_span(tok, passage, a2, s1)
@@ -150,33 +153,43 @@ def _measure(model, tok, cases, layer, mode):
         dp = f'{passage} Is {a2} in the {s1} group?'
         r_ids = torch.tensor([[1, *tok.encode(rp)]], dtype=torch.long)
         d_ids = torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long)
-        if mode == 'shuffle':
+        positions = list(range(recipient_span[0], recipient_span[0] + recipient_span[1]))
+        if mode in ('shuffle', 'unrelated_position'):
             other = next(c for c in cases if c[0] != passage)
-            d_ids = torch.tensor([[1, *tok.encode(f'{other[0]} Is {other[2]} in the {other[3]} group?')]],
-                                 dtype=torch.long)
-            d_span = query_span(tok, other[0], other[2], other[3])
-            donor = _capture(model, d_ids, layer, list(range(d_span[0], d_span[0] + d_span[1])))
-        elif mode == 'unrelated_position':
-            donor = _capture(model, r_ids, layer, [1])
-        else:
-            donor = _capture(model, d_ids, layer, list(range(donor_span[0], donor_span[0] + donor_span[1])))
-        positions = [1] if mode == 'unrelated_position' else list(range(recipient_span[0], recipient_span[0] + recipient_span[1]))
-        if mode == 'sham':
+            other_text = f'{other[0]} Is {other[2]} in the {other[3]} group?'
+            o_ids = torch.tensor([[1, *tok.encode(other_text)]], dtype=torch.long)
+            o_span = query_span(tok, other[0], other[2], other[3])
+            if mode == 'shuffle':
+                if o_span is None or o_span[1] != recipient_span[1]:
+                    continue
+                donor = _capture(model, o_ids, layer,
+                                 list(range(o_span[0], o_span[0] + o_span[1])))
+            else:
+                donor = _capture(model, o_ids, layer, [2])
+                positions = [2]  # fixed early passage token, donor from an unrelated passage
+        elif mode == 'sham':
             donor = _capture(model, r_ids, layer, positions)
-        # Denominator is fixed by baseline correctness BEFORE the intervention.
+        else:
+            donor = _capture(model, d_ids, layer,
+                             list(range(donor_span[0], donor_span[0] + donor_span[1])))
+        # Both answers are measured for every aligned pair. The flip denominator is
+        # fixed by baseline correctness BEFORE the intervention.
         base = parse_yesno(_generate(model, tok, rp))
+        patched = parse_yesno(_generate(model, tok, rp, patch=(layer, positions, donor)))
         if base == 'malformed':
-            malformed += 1
-            continue
-        if base == 'yes':
-            valid += 1
-            patched = parse_yesno(_generate(model, tok, rp, patch=(layer, positions, donor)))
-            # A malformed patched answer is a FAILED intervention, not a discarded pair.
-            if patched == 'malformed':
-                malformed_patched += 1
-            elif patched == 'no':
-                flips += 1
-    return flips, valid, correct, malformed, malformed_patched
+            counts['malformed_base'] += 1
+        elif base == 'yes':
+            counts['baseline_correct'] += 1
+            counts['N_valid'] += 1
+        else:
+            counts['baseline_incorrect'] += 1
+        if patched == 'malformed':
+            counts['malformed_patched'] += 1
+        elif patched == 'yes':
+            counts['patched_correct'] += 1
+        if base == 'yes' and patched == 'no':
+            counts['flips'] += 1
+    return counts
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
@@ -191,31 +204,71 @@ def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
     return None
 
 
+def entity_case(agent: str, donor_agent: str, patient: str) -> tuple[str, str]:
+    """Two genuinely valid matched role examples with the same queried patient.
+
+    Recipient 'The agent chased the patient. Who chased the patient?' is answered by
+    `agent`; donor 'The donor_agent chased the patient. Who chased the patient?' is
+    answered by `donor_agent`. Only the agent changes, so both questions are valid and
+    a donor-following answer is unambiguous.
+    """
+    return (f'The {agent} chased the {patient}. Who chased the {patient}?',
+            f'The {donor_agent} chased the {patient}. Who chased the {patient}?')
+
+
 def _entity_control(model, tok, layer, limit=100):
-    """Queried-entity control: role task, patch the queried entity span."""
+    """Positive control: patch the queried patient activation from a valid donor example."""
     flips = total = 0
     nouns = [w for w in TRAIN_NOUNS if w.isalpha()]
-    candidates = [(a, b) for a in nouns for b in nouns
-                  if a != b and len(tok.encode(a)) == len(tok.encode(b))]
+    candidates = [(a, b, x) for a in nouns for b in nouns for x in nouns
+                  if a != b and x not in (a, b)]
     random.Random(SEED + layer).shuffle(candidates)
-    for a, b in candidates[:limit]:
-            sentence = f'The {a} chased the {b}.'
-            rp = f'{sentence} Who chased the {b}?'
-            dp = f'{sentence} Who chased the {a}?'
-            r_span, d_span = entity_span(tok, rp, b), entity_span(tok, dp, a)
-            if r_span is None or d_span is None or r_span[1] != d_span[1]:
-                continue
-            donor = _capture(model, torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long), layer,
-                             list(range(d_span[0], d_span[0] + d_span[1])))
-            base_entity = parse_entity(_generate(model, tok, rp))
-            patched_entity = parse_entity(_generate(
-                model, tok, rp, patch=(layer, list(range(r_span[0], r_span[0] + r_span[1])), donor)))
-            if base_entity != b:  # baseline must answer the queried entity correctly
-                continue
-            total += 1
-            if patched_entity == a:  # patch made the answer follow the donor's queried entity
-                flips += 1
+    for agent, donor_agent, patient in candidates[:limit]:
+        rp, dp = entity_case(agent, donor_agent, patient)
+        r_span, d_span = entity_span(tok, rp, patient), entity_span(tok, dp, patient)
+        if r_span is None or d_span is None or r_span[1] != d_span[1]:
+            continue
+        donor = _capture(model, torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long), layer,
+                         list(range(d_span[0], d_span[0] + d_span[1])))
+        base_entity = parse_entity(_generate(model, tok, rp))
+        if base_entity != agent:  # recipient must be answered correctly at baseline
+            continue
+        patched_entity = parse_entity(_generate(
+            model, tok, rp, patch=(layer, list(range(r_span[0], r_span[0] + r_span[1])), donor)))
+        total += 1
+        if patched_entity == donor_agent:
+            flips += 1
     return flips, total
+
+
+def adjudicate(layers: dict, controls: dict, entity_control: dict) -> dict:
+    """Pure preregistered decision rule. A 0.0 control rate is a PASS, not a missing value."""
+    valid = [k for k, v in layers.items() if (v.get('N_valid') or 0) >= MIN_VALID]
+    if not valid:
+        return {'verdict': 'INCONCLUSIVE', 'reason': 'insufficient_valid_pairs',
+                'M': 0.0, 'M_neg': 0.0, 'controls_ok': False}
+    bad = lambda rate, bar: rate is None or rate > bar
+    controls_ok = all(
+        not bad(controls[k].get('sham'), SHAM_BAR) and
+        not bad(controls[k].get('unrelated_position'), NEG_CONTROL_BAR) and
+        not bad(controls[k].get('shuffle'), NEG_CONTROL_BAR) and
+        entity_control.get(k, {}).get('rate') is not None and
+        entity_control[k]['rate'] >= ENTITY_CONTROL_BAR
+        for k in valid)
+    M = max((layers[k].get('flip_rate') if layers[k].get('flip_rate') is not None else 0.0)
+            for k in valid)
+    neg_rates = [r for k in valid for r in controls[k].values() if r is not None]
+    M_neg = max(neg_rates) if neg_rates else 0.0
+    if not controls_ok:
+        verdict, reason = 'INSTRUMENT_INVALID', 'control_failed'
+    elif M >= SUPPORT and M - M_neg >= MARGIN:
+        verdict, reason = 'SUPPORTS_COORDINATION_READOUT', 'positive'
+    elif M <= NEGATIVE:
+        verdict, reason = 'NO_USABLE_RELATION_IN_TESTED_PATHWAY', 'negative'
+    else:
+        verdict, reason = 'INCONCLUSIVE', 'between_bands'
+    return {'verdict': verdict, 'reason': reason, 'M': round(M, 4), 'M_neg': round(M_neg, 4),
+            'controls_ok': controls_ok}
 
 
 def main() -> None:
@@ -252,46 +305,45 @@ def main() -> None:
               'exposure_sha256': exposure_payload['exposure_sha256'], 'token_evidence': evidence,
               'layers': {}, 'controls': {}, 'entity_control': {}}
     for layer in LAYERS:
-        f, n, c, m, mp = _measure(model, tok, cases, layer, 'data')
-        fs, ns, _, _, _ = _measure(model, tok, cases[:60], layer, 'sham')
-        fu, nu, _, _, _ = _measure(model, tok, cases[:60], layer, 'unrelated_position')
-        fh, nh, _, _, _ = _measure(model, tok, cases[:60], layer, 'shuffle')
+        data = _measure(model, tok, cases, layer, 'data')
+        sham = _measure(model, tok, cases[:60], layer, 'sham')
+        unrelated = _measure(model, tok, cases[:60], layer, 'unrelated_position')
+        shuffle = _measure(model, tok, cases[:60], layer, 'shuffle')
         ef, et = _entity_control(model, tok, layer, limit=20)
-        result['layers'][str(layer)] = {'flips': f, 'N_valid': n, 'baseline_correct': c,
-                                        'malformed_base': m, 'malformed_patched': mp,
-                                        'flip_rate': round(f / n, 4) if n else None}
-        result['controls'][str(layer)] = {'sham': round(fs / ns, 4) if ns else None,
-                                          'unrelated_position': round(fu / nu, 4) if nu else None,
-                                          'shuffle': round(fh / nh, 4) if nh else None}
+        n, f = data['N_valid'], data['flips']
+        total = data['baseline_correct'] + data['baseline_incorrect'] + data['malformed_base']
+        base_acc = data['baseline_correct'] / total if total else None
+        patched_acc = data['patched_correct'] / total if total else None
+        result['layers'][str(layer)] = {
+            **data,
+            'baseline_accuracy': round(base_acc, 4) if base_acc is not None else None,
+            'patched_accuracy': round(patched_acc, 4) if patched_acc is not None else None,
+            'paired_change': round(patched_acc - base_acc, 4)
+                             if base_acc is not None else None,
+            'flip_rate': round(f / n, 4) if n else None,
+        }
+        result['controls'][str(layer)] = {
+            name: round(counter['flips'] / counter['N_valid'], 4) if counter['N_valid'] else None
+            for name, counter in (('sham', sham), ('unrelated_position', unrelated),
+                                  ('shuffle', shuffle))
+        }
         result['entity_control'][str(layer)] = {'flips': ef, 'total': et,
                                                 'rate': round(ef / et, 4) if et else None}
-        print(f'layer={layer} flips={f}/{n} baseline_correct={c} sham={fs}/{ns} '
-              f'unrelated={fu}/{nu} shuffle={fh}/{nh} entity={ef}/{et}')
+        print(f'layer={layer} flips={f}/{n} baseline_correct={data["baseline_correct"]} '
+              f'baseline_incorrect={data["baseline_incorrect"]} '
+              f'patched_correct={data["patched_correct"]} '
+              f'sham={result["controls"][str(layer)]["sham"]} '
+              f'unrelated={result["controls"][str(layer)]["unrelated_position"]} '
+              f'shuffle={result["controls"][str(layer)]["shuffle"]} entity={ef}/{et}')
 
-    valid_layers = [k for k, v in result['layers'].items() if (v['N_valid'] or 0) >= MIN_VALID]
-    controls_ok = all(
-        (result['controls'][k]['sham'] or 1) <= SHAM_BAR and
-        (result['controls'][k]['unrelated_position'] or 1) <= NEG_CONTROL_BAR and
-        (result['controls'][k]['shuffle'] or 1) <= NEG_CONTROL_BAR and
-        (result['entity_control'][k]['rate'] or 0) >= ENTITY_CONTROL_BAR
-        for k in valid_layers)
-    M = max((result['layers'][k]['flip_rate'] or 0) for k in valid_layers) if valid_layers else 0.0
-    M_neg = max((max(v for v in result['controls'][k].values() if v is not None)
-                 for k in valid_layers), default=0.0)
-    if not controls_ok or not valid_layers:
-        verdict = 'INSTRUMENT_INVALID_OR_INSUFFICIENT'
-    elif M >= SUPPORT and M - M_neg >= MARGIN:
-        verdict = 'SUPPORTS_COORDINATION_READOUT'
-    elif M <= NEGATIVE:
-        verdict = 'NO_USABLE_RELATION_IN_TESTED_PATHWAY'
-    else:
-        verdict = 'INCONCLUSIVE'
-    result.update({'M': round(M, 4), 'M_neg': round(M_neg, 4), 'controls_ok': controls_ok,
-                   'verdict': verdict})
+    decision = adjudicate(result['layers'], result['controls'], result['entity_control'])
+    result.update(decision)
     out = ROOT / 'output/binding-activation-probe'
     out.mkdir(parents=True, exist_ok=True)
     (out / 'result.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
-    print(f'M={M:.4f} M_neg={M_neg:.4f} controls_ok={controls_ok} verdict={verdict}')
+    print(f'M={decision["M"]:.4f} M_neg={decision["M_neg"]:.4f} '
+          f'controls_ok={decision["controls_ok"]} verdict={decision["verdict"]} '
+          f'reason={decision["reason"]}')
 
 
 if __name__ == '__main__':

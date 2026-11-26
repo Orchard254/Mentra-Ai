@@ -183,8 +183,9 @@ not validation of this patching procedure.
   stripping surrounding punctuation and casefolding, is `the` (ByteBPE merges `. The ` and `in the `
   into single tokens, so an exact-token test is invalid). Locate the span independently in donor and
   recipient passages, record both token IDs and positions in `filler_evidence`, and take the donor
-  activation from an unrelated passage → flip rate ≤0.10. A fixed unexamined position is not an
-  acceptable filler control.
+  activation from an unrelated passage → flip rate ≤0.10. Both spans must have **equal token length**
+  and both must normalise to `the`; misaligned pairs are skipped and the exclusion count is reported
+  in `control_counts`. A fixed unexamined position is not an acceptable filler control.
 - Unrelated-passage shuffle: patch from an unrelated passage → flip rate ≤0.10.
 
 **Decision rule (primary condition only).** The layer range is fixed to blocks 0–3 (L0–L3), verified

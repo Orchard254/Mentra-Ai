@@ -149,7 +149,8 @@ def _pairs(exposure: set[str], seen_subjects: set[str], seen_labels: set[str]):
 def _measure(model, tok, cases, layer, mode):
     """Full accounting: baseline/patched accuracy plus the preregistered flip denominator."""
     counts = dict(flips=0, N_valid=0, baseline_correct=0, baseline_incorrect=0,
-                  malformed_base=0, patched_correct=0, malformed_patched=0)
+                  malformed_base=0, patched_correct=0, malformed_patched=0,
+                  misaligned_filler=0)
     for passage, a1, a2, s1, _s2 in cases:
         recipient_span = query_span(tok, passage, a1, s1)
         donor_span = query_span(tok, passage, a2, s1)
@@ -175,7 +176,8 @@ def _measure(model, tok, cases, layer, mode):
                 # from an unrelated passage; both token identities are recorded.
                 filler = filler_span(tok, passage)
                 other_filler = filler_span(tok, other[0])
-                if filler is None or other_filler is None:
+                if not aligned_fillers(filler, other_filler):
+                    counts['misaligned_filler'] += 1
                     continue
                 donor = _capture(model, o_ids, layer,
                                  list(range(other_filler[0], other_filler[0] + other_filler[1])))
@@ -236,6 +238,14 @@ def filler_span(tok, text: str) -> tuple[int, int, list[int], str] | None:
             if cleaned == 'the':
                 return start + 1, length, ids[start:start + length], raw
     return None
+
+
+def aligned_fillers(filler, other_filler) -> bool:
+    """Both filler spans must be the same length and both must normalise to 'the'."""
+    def normal(span):
+        return span is not None and span[3].strip().strip('.,;:!?').strip().casefold() == 'the'
+    return (filler is not None and other_filler is not None and
+            filler[1] == other_filler[1] and normal(filler) and normal(other_filler))
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
@@ -373,7 +383,7 @@ def main() -> None:
     result = {'schema': 'binding-activation-interchange-v1', 'accepted_weights': ledger['weights_sha256'],
               'exposure_sha256': exposure_payload['exposure_sha256'], 'token_evidence': evidence,
               'filler_evidence': filler_evidence,
-              'layers': {}, 'controls': {}, 'entity_control': {}}
+              'layers': {}, 'controls': {}, 'control_counts': {}, 'entity_control': {}}
     for layer in LAYERS:
         data = _measure(model, tok, cases, layer, 'data')
         sham = _measure(model, tok, cases[:60], layer, 'sham')
@@ -393,10 +403,12 @@ def main() -> None:
                              if base_acc is not None else None,
             'flip_rate': round(f / n, 4) if n else None,
         }
+        control_items = (('sham', sham), ('unrelated_position', unrelated),
+                         ('shuffle', shuffle), ('passage_subject', passage_subject))
+        result['control_counts'][str(layer)] = {name: counter for name, counter in control_items}
         result['controls'][str(layer)] = {
             name: round(counter['flips'] / counter['N_valid'], 4) if counter['N_valid'] else None
-            for name, counter in (('sham', sham), ('unrelated_position', unrelated),
-                                  ('shuffle', shuffle), ('passage_subject', passage_subject))
+            for name, counter in control_items
         }
         result['entity_control'][str(layer)] = {'flips': ef, 'total': et,
                                                 'rate': round(ef / et, 4) if et else None}

@@ -121,6 +121,14 @@ def test_token_evidence_records_donor_ids_from_donor_prompt():
     assert tok.decode(evidence['donor_ids']).strip() == 'gamma'
 
 
+def test_aligned_fillers_requires_equal_lengths_and_the_normalisation():
+    recipient = (5, 1, [336], '. The ')
+    assert probe.aligned_fillers(recipient, (8, 1, [336], ' The '))
+    assert not probe.aligned_fillers(recipient, (8, 2, [336, 1], '. The '))
+    assert not probe.aligned_fillers(recipient, None)
+    assert not probe.aligned_fillers(recipient, (8, 1, [336], '. That '))
+
+
 def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
     layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}}
     controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}

@@ -1,6 +1,8 @@
-"""Artifact-free checks for the read-only activation probe's span and answer logic."""
+"""Unit checks for the probe; the real-tokenizer check is optional and skips if absent."""
 import sys
 from pathlib import Path
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -119,6 +121,26 @@ def test_token_evidence_records_donor_ids_from_donor_prompt():
     evidence = probe.token_evidence(tok, (passage, 'alpha', 'gamma', 'animal', 'plant'))
     assert tok.decode(evidence['recipient_ids']).strip() == 'alpha'
     assert tok.decode(evidence['donor_ids']).strip() == 'gamma'
+
+
+def test_real_tokenizer_discovers_aligned_filler_spans():
+    path = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
+    if not path.is_file():
+        pytest.skip('frozen tokenizer not provisioned in this checkout')
+    from mentra.tokenization.bpe import ByteBPE
+
+    tok = ByteBPE.load(path)
+    passage1 = 'alpha is a young hen. The hen is a bird. The bird is in the animal group.'
+    passage2 = 'beta is a young sheep. The sheep is a mammal. The mammal is in the plant group.'
+    first = probe.filler_span(tok, passage1)
+    second = probe.filler_span(tok, passage2)
+    assert first is not None and second is not None
+    assert probe.aligned_fillers(first, second)
+    for span in (first, second):
+        _start, _length, token_ids, decoded = span
+        assert tok.decode(token_ids) == decoded
+        assert all(0 < value < tok.vocab_size for value in token_ids)
+        assert decoded.strip().strip('.,;:!?').strip().casefold() == 'the'
 
 
 def test_aligned_fillers_requires_equal_lengths_and_the_normalisation():

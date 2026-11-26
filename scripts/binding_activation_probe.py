@@ -364,7 +364,8 @@ def main() -> None:
     evidence = [token_evidence(tok, case) for case in cases[:8]]
     filler_evidence = []
     for i, case in enumerate(cases[:8]):
-        other = cases[i + len(cases) // 2] if len(cases) > 8 else cases[-1]
+        # Match the runtime control's donor-selection rule exactly.
+        other = next(c for c in cases if c[0] != case[0])
         filler_evidence.append({
             'recipient': filler_span(tok, case[0]),
             'donor_unrelated': filler_span(tok, other[0]),

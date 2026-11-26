@@ -70,7 +70,7 @@ def test_measure_keeps_baseline_correct_pairs_in_the_denominator(monkeypatch):
 def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
     layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}}
     controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}
-    entity = {'0': {'rate': 1.0}}
+    entity = {'0': {'rate': 1.0, 'total': 25}}
     decision = probe.adjudicate(layers, controls, entity)
     assert decision['controls_ok'] is True
     assert decision['verdict'] == 'SUPPORTS_COORDINATION_READOUT'
@@ -79,13 +79,24 @@ def test_adjudicate_treats_zero_sham_flips_as_a_passing_control():
 def test_adjudicate_distinguishes_negative_inconclusive_and_invalid():
     layers = {'0': {'N_valid': 100, 'flip_rate': 0.05}}
     controls = {'0': {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0}}
-    entity = {'0': {'rate': 1.0}}
+    entity = {'0': {'rate': 1.0, 'total': 25}}
     assert probe.adjudicate(layers, controls, entity)['verdict'] == 'NO_USABLE_RELATION_IN_TESTED_PATHWAY'
     layers['0']['flip_rate'] = 0.15
     assert probe.adjudicate(layers, controls, entity)['reason'] == 'between_bands'
     assert probe.adjudicate({}, controls, entity)['reason'] == 'insufficient_valid_pairs'
     controls['0']['sham'] = 0.20
     assert probe.adjudicate(layers, controls, entity)['verdict'] == 'INSTRUMENT_INVALID'
+
+
+def test_entity_control_only_needs_one_valid_layer_but_a_real_denominator():
+    layers = {'0': {'N_valid': 100, 'flip_rate': 0.25}, '1': {'N_valid': 100, 'flip_rate': 0.25}}
+    controls = {k: {'sham': 0.0, 'unrelated_position': 0.0, 'shuffle': 0.0} for k in layers}
+    entity = {'0': {'rate': 0.95, 'total': 25}, '1': {'rate': 0.0, 'total': 25}}
+    assert probe.adjudicate(layers, controls, entity)['verdict'] == 'SUPPORTS_COORDINATION_READOUT'
+    entity = {'0': {'rate': 1.0, 'total': 2}, '1': {'rate': 0.0, 'total': 25}}
+    decision = probe.adjudicate(layers, controls, entity)
+    assert decision['verdict'] == 'INSTRUMENT_INVALID'
+    assert decision['reason'] == 'entity_control_failed'
 
 
 def test_entity_control_uses_valid_matched_role_examples():

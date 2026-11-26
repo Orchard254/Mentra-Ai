@@ -33,6 +33,7 @@ MARGIN = 0.10
 SHAM_BAR = 0.05
 NEG_CONTROL_BAR = 0.10
 ENTITY_CONTROL_BAR = 0.90
+MIN_ENTITY_VALID = 20
 
 
 def parse_yesno(text: str) -> str:
@@ -248,19 +249,26 @@ def adjudicate(layers: dict, controls: dict, entity_control: dict) -> dict:
         return {'verdict': 'INCONCLUSIVE', 'reason': 'insufficient_valid_pairs',
                 'M': 0.0, 'M_neg': 0.0, 'controls_ok': False}
     bad = lambda rate, bar: rate is None or rate > bar
-    controls_ok = all(
+    negative_controls_ok = all(
         not bad(controls[k].get('sham'), SHAM_BAR) and
         not bad(controls[k].get('unrelated_position'), NEG_CONTROL_BAR) and
-        not bad(controls[k].get('shuffle'), NEG_CONTROL_BAR) and
-        entity_control.get(k, {}).get('rate') is not None and
-        entity_control[k]['rate'] >= ENTITY_CONTROL_BAR
+        not bad(controls[k].get('shuffle'), NEG_CONTROL_BAR)
         for k in valid)
+    # The positive control is preregistered to pass at SOME layer, with a real denominator.
+    entity_ok = any(
+        entity_control.get(k, {}).get('rate') is not None and
+        entity_control[k]['rate'] >= ENTITY_CONTROL_BAR and
+        entity_control[k].get('total', 0) >= MIN_ENTITY_VALID
+        for k in valid)
+    controls_ok = negative_controls_ok and entity_ok
     M = max((layers[k].get('flip_rate') if layers[k].get('flip_rate') is not None else 0.0)
             for k in valid)
     neg_rates = [r for k in valid for r in controls[k].values() if r is not None]
     M_neg = max(neg_rates) if neg_rates else 0.0
-    if not controls_ok:
+    if not negative_controls_ok:
         verdict, reason = 'INSTRUMENT_INVALID', 'control_failed'
+    elif not entity_ok:
+        verdict, reason = 'INSTRUMENT_INVALID', 'entity_control_failed'
     elif M >= SUPPORT and M - M_neg >= MARGIN:
         verdict, reason = 'SUPPORTS_COORDINATION_READOUT', 'positive'
     elif M <= NEGATIVE:
@@ -309,7 +317,7 @@ def main() -> None:
         sham = _measure(model, tok, cases[:60], layer, 'sham')
         unrelated = _measure(model, tok, cases[:60], layer, 'unrelated_position')
         shuffle = _measure(model, tok, cases[:60], layer, 'shuffle')
-        ef, et = _entity_control(model, tok, layer, limit=20)
+        ef, et = _entity_control(model, tok, layer, limit=80)
         n, f = data['N_valid'], data['flips']
         total = data['baseline_correct'] + data['baseline_incorrect'] + data['malformed_base']
         base_acc = data['baseline_correct'] / total if total else None

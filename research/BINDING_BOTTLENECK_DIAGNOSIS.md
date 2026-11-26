@@ -165,9 +165,11 @@ the answered agent changes from A to B. Both questions are valid for their own s
 donor question that asks about an entity the sentence never places in that role is not used. This
 amends the earlier wording: the operation is a **queried-entity/role transfer** control, not
 grammatical-subject binding, and the matched examples differ in the agent rather than in the
-queried entity. The gate is ≥0.90 donor-agent flips at some layer. The primary binding test and
-this control use the **same patching implementation**. The 1.000 *linear identity probe* is a
-representation control, not validation of this patching procedure.
+queried entity. The gate is ≥0.90 donor-agent flips at **some** layer (not every layer), with a
+**minimum of 20 baseline-correct pairs** at that layer; the actual denominator is reported and a
+control passing on fewer pairs is invalid. The primary binding test and this control use the
+**same patching implementation**. The 1.000 *linear identity probe* is a representation control,
+not validation of this patching procedure.
 
 **Additional controls, all fixed before running:**
 - Sham patch: replace the queried-subject span with its own activation → flip rate ≤0.05.

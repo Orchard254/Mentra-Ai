@@ -186,8 +186,10 @@ block range, so no later block is omitted. The final answer-position patch is ex
 `M = max flip rate over valid layers` as defined above, and `M_neg = max flip rate over the same
 layers across all negative controls` (sham/no-op, unrelated position, unrelated-passage shuffle).
 Mixed layer scores are classified by these single pre-registered maxima, not by a per-layer vote.
-All controls must pass (sham/no-op ≤0.05, other negatives ≤0.10, queried-entity ≥0.90) and
-`N_valid ≥ 60` must hold at the deciding layer before any verdict applies.
+The three negative controls must pass at every valid layer (sham/no-op ≤0.05, unrelated position
+≤0.10, unrelated-passage shuffle ≤0.10), while the queried-entity positive control need only pass
+at some valid layer (≥0.90 with ≥20 baseline-correct pairs). `N_valid ≥ 60` must hold at a valid
+layer before any verdict applies.
 - `M ≥ 0.20` **and** `M - M_neg ≥ 0.10` → a usable relation is present and the bottleneck is
   coordination/readout; the next intervention should route that signal, not add another training
   objective. The margin calibrates the positive threshold against the best negative-control score

@@ -1,0 +1,47 @@
+{
+  "schema": "mentra-accepted-skill-inventory-v1",
+  "scope": "V2 accepted checkpoint c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "sources": [
+    "output/academy/ledger/accepted.json",
+    "research/V2_RESEARCH_STATUS.md",
+    "research/V2_LEARNING_REPORT.md"
+  ],
+  "skills": {
+    "category": {
+      "exam": "category",
+      "evidence": "research/CATEGORY_V3_RESULT.md"
+    },
+    "twohop": {
+      "exam": "twohop",
+      "evidence": "research/TWO_HOP_V1_RESULT.md"
+    },
+    "threehop": {
+      "exam": "threehop",
+      "evidence": "research/THREE_HOP_V1_RESULT.md"
+    },
+    "threehop_broken": {
+      "exam": "threehop_broken",
+      "evidence": "research/THREE_HOP_V1_RESULT.md"
+    },
+    "abstain": {
+      "exam": "abstain",
+      "evidence": "research/ABSTAIN_RESTORE_PLAN.md"
+    },
+    "patient": {
+      "exam": "patient",
+      "evidence": "research/V2_LEARNING_REPORT.md"
+    },
+    "twofact": {
+      "exam": "twofact",
+      "evidence": "research/V2_LEARNING_REPORT.md"
+    },
+    "agent": {
+      "exam": "agent",
+      "evidence": "research/V2_LEARNING_REPORT.md"
+    },
+    "facts": {
+      "exam": "facts",
+      "evidence": "research/V2_LEARNING_REPORT.md"
+    }
+  }
+}

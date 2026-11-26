@@ -41,12 +41,21 @@ SANITY_BAR = 0.95
 SEALED_BAR = 0.95
 PARENT_LETTER_DELTA_BAR = 0.40
 
-# Accepted prior skills in the c91a3c2d lineage. Each named exam must be present;
-# unlisted prior skills fail closed rather than being assumed covered.
-ACCEPTED_PRIOR_SKILLS = (
-    'twohop', 'category', 'threehop', 'threehop_broken', 'patient', 'abstain',
-    'twofact', 'agent', 'facts',
-)
+INVENTORY_PATH = ROOT / 'research/ACCEPTED_SKILL_INVENTORY.json'
+INVENTORY = json.loads(INVENTORY_PATH.read_text())
+
+
+def expected_prior_exams() -> tuple[str, ...]:
+    """Independent accepted-skill inventory; fail closed on missing evidence."""
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    assert ledger['weights_sha256'] in INVENTORY['scope'], 'skill inventory scope mismatch'
+    exams = []
+    for name, entry in INVENTORY['skills'].items():
+        exam = entry.get('exam')
+        assert isinstance(exam, str) and exam, f'no exam mapped for accepted skill {name}'
+        assert (ROOT / entry['evidence']).is_file(), f'missing evidence for accepted skill {name}'
+        exams.append(exam)
+    return tuple(sorted(exams))
 
 
 def binding_rows(vocab, count, split='train'):
@@ -99,8 +108,8 @@ def audit_seed(path: Path) -> dict:
     prior_exams = build_prior_exams()
     prior_scores = {name: detailed_exam(model, tokenizer, rows)['exact_accuracy']
                     for name, rows in prior_exams.items()}
-    assert tuple(sorted(prior_scores)) == tuple(sorted(ACCEPTED_PRIOR_SKILLS)), \
-        'prior retention coverage does not match accepted skills'
+    assert tuple(sorted(prior_scores)) == expected_prior_exams(), \
+        'prior retention coverage does not match accepted-skill inventory'
     all_prior_retention_measured = min(prior_scores.values()) >= 0.95
 
     conditions = defaultdict(list)
@@ -159,6 +168,25 @@ def audit_seed(path: Path) -> dict:
     }
 
 
+def compare_arms(results: list[dict], control_results: list[dict]) -> dict:
+    """Paired adjudication: the correct arm must beat the random-label control."""
+    if len(results) != len(control_results) or not results:
+        raise ValueError('paired adjudication requires equal nonempty arm result lists')
+    correct_mean = sum(r['held_exact_accuracy'] for r in results) / len(results)
+    control_mean = sum(r['held_exact_accuracy'] for r in control_results) / len(control_results)
+    correct_beats_control = sum(r['held_exact_accuracy'] > c['held_exact_accuracy']
+                                for r, c in zip(results, control_results))
+    return {
+        'correct_seed_passes': sum(r['pass'] for r in results),
+        'control_seed_passes': sum(r['pass'] for r in control_results),
+        'correct_mean_held': round(correct_mean, 4),
+        'control_mean_held': round(control_mean, 4),
+        'correct_beats_control_seeds': correct_beats_control,
+        'correct_supports_mechanism': bool(
+            correct_mean > control_mean and correct_beats_control >= 2),
+    }
+
+
 def main() -> None:
     import argparse
     parser = argparse.ArgumentParser()
@@ -175,24 +203,14 @@ def main() -> None:
     passes = sum(r['pass'] for r in results)
     print('seed_passes=' + str(passes))
     print('minib_verdict=' + ('PASS' if passes >= 2 else 'FAIL'))
+    if not args.control_dir:
+        print('mechanism_adjudication=INCOMPLETE_NO_CONTROL_ARM')
     if args.control_dir:
         control_out = ROOT / args.control_dir
         control_results = [audit_seed(control_out / f'seed-{seed}') for seed in trainer.TRAIN_SEEDS]
         for result in control_results:
             print(json.dumps({**result, 'arm': 'random_label_control'}, sort_keys=True))
-        correct_mean = sum(r['held_exact_accuracy'] for r in results) / len(results)
-        control_mean = sum(r['held_exact_accuracy'] for r in control_results) / len(control_results)
-        beats = sum(c['held_exact_accuracy'] > r['held_exact_accuracy']
-                    for c, r in zip(results, control_results))
-        comparison = {
-            'correct_seed_passes': passes,
-            'control_seed_passes': sum(r['pass'] for r in control_results),
-            'correct_mean_held': round(correct_mean, 4),
-            'control_mean_held': round(control_mean, 4),
-            'correct_beats_control_seeds': beats,
-            'control_supports_mechanism': bool(correct_mean > control_mean and beats >= 2),
-        }
-        print(json.dumps(comparison, sort_keys=True))
+        print(json.dumps(compare_arms(results, control_results), sort_keys=True))
 
 
 if __name__ == '__main__':

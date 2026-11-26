@@ -14,6 +14,9 @@ from mentra.artifacts.language import load, restore_model, tokenizer_from_state
 from mentra.data.documents import sample_row_indices
 
 import auxiliary_binding_trainer as ab
+import evaluate_auxiliary_candidates as ev
+import run_auxiliary_3seed as r3
+import run_auxiliary_control_3seed as rc
 import novel_label_lesson as n
 
 
@@ -125,3 +128,35 @@ def test_auxiliary_loss_dimensions_and_gradient():
     assert loss.ndim == 0 and float(loss.detach()) >= 0
     loss.backward()
     assert model.head.weight.grad is not None
+
+def test_paired_adjudication_counts_correct_arm_wins():
+    results = [
+        {'held_exact_accuracy': 0.90, 'pass': True},
+        {'held_exact_accuracy': 0.80, 'pass': False},
+        {'held_exact_accuracy': 0.70, 'pass': False},
+    ]
+    controls = [
+        {'held_exact_accuracy': 0.60, 'pass': False},
+        {'held_exact_accuracy': 0.70, 'pass': False},
+        {'held_exact_accuracy': 0.75, 'pass': False},
+    ]
+    verdict = ev.compare_arms(results, controls)
+    assert verdict['correct_beats_control_seeds'] == 2
+    assert verdict['correct_supports_mechanism'] is True
+
+    reversed_verdict = ev.compare_arms(controls, results)
+    assert reversed_verdict['correct_supports_mechanism'] is False
+
+
+def test_accepted_skill_inventory_matches_retention_exams():
+    assert set(ev.expected_prior_exams()) == set(ev.build_prior_exams())
+
+
+def test_both_arms_share_training_configuration():
+    assert r3.SEEDS == rc.SEEDS == ab.TRAIN_SEEDS
+    assert r3.STEPS == rc.STEPS
+    assert r3.LAM == rc.LAM
+    for module in (r3, rc):
+        source = Path(module.__file__).read_text()
+        assert "'output/academy/ledger/accepted.json'" in source
+    assert 'random_labels=True' in Path(rc.__file__).read_text()

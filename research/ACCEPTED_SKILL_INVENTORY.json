@@ -1,7 +1,7 @@
 {
   "schema": "mentra-accepted-skill-inventory-v1",
   "scope": "V2 accepted checkpoint c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
-  "sources": [
+  "authoritative_lineage_sources": [
     "output/academy/ledger/accepted.json",
     "research/V2_RESEARCH_STATUS.md",
     "research/V2_LEARNING_REPORT.md"
@@ -9,39 +9,48 @@
   "skills": {
     "category": {
       "exam": "category",
-      "evidence": "research/CATEGORY_V3_RESULT.md"
+      "evidence": "research/CATEGORY_V3_RESULT.md",
+      "verify_tokens": ["category relations"]
     },
     "twohop": {
       "exam": "twohop",
-      "evidence": "research/TWO_HOP_V1_RESULT.md"
+      "evidence": "research/TWO_HOP_V1_RESULT.md",
+      "verify_tokens": ["two-hop"]
     },
     "threehop": {
       "exam": "threehop",
-      "evidence": "research/THREE_HOP_V1_RESULT.md"
+      "evidence": "research/THREE_HOP_V1_RESULT.md",
+      "verify_tokens": ["three-hop"]
     },
     "threehop_broken": {
       "exam": "threehop_broken",
-      "evidence": "research/THREE_HOP_V1_RESULT.md"
+      "evidence": "research/THREE_HOP_V1_RESULT.md",
+      "verify_tokens": ["broken-chain"]
     },
     "abstain": {
       "exam": "abstain",
-      "evidence": "research/ABSTAIN_RESTORE_PLAN.md"
+      "evidence": "research/ABSTAIN_RESTORE_PLAN.md",
+      "verify_tokens": ["abstain"]
     },
     "patient": {
       "exam": "patient",
-      "evidence": "research/V2_LEARNING_REPORT.md"
+      "evidence": "research/V2_LEARNING_REPORT.md",
+      "verify_tokens": ["patient"]
     },
     "twofact": {
       "exam": "twofact",
-      "evidence": "research/V2_LEARNING_REPORT.md"
+      "evidence": "research/V2_LEARNING_REPORT.md",
+      "verify_tokens": ["two-fact"]
     },
     "agent": {
       "exam": "agent",
-      "evidence": "research/V2_LEARNING_REPORT.md"
+      "evidence": "research/V2_LEARNING_REPORT.md",
+      "verify_tokens": ["roles"]
     },
     "facts": {
       "exam": "facts",
-      "evidence": "research/V2_LEARNING_REPORT.md"
+      "evidence": "research/V2_LEARNING_REPORT.md",
+      "verify_tokens": ["facts"]
     }
   }
 }

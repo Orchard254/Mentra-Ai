@@ -50,10 +50,17 @@ def expected_prior_exams() -> tuple[str, ...]:
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     assert ledger['weights_sha256'] in INVENTORY['scope'], 'skill inventory scope mismatch'
     exams = []
+    for source in INVENTORY['authoritative_lineage_sources']:
+        assert (ROOT / source).is_file(), f'missing authoritative lineage source {source}'
     for name, entry in INVENTORY['skills'].items():
         exam = entry.get('exam')
         assert isinstance(exam, str) and exam, f'no exam mapped for accepted skill {name}'
-        assert (ROOT / entry['evidence']).is_file(), f'missing evidence for accepted skill {name}'
+        evidence = ROOT / entry['evidence']
+        assert evidence.is_file(), f'missing evidence for accepted skill {name}'
+        text = evidence.read_text(errors='replace').lower()
+        tokens = entry.get('verify_tokens') or []
+        assert tokens and any(token.lower() in text for token in tokens), \
+            f'accepted skill {name} not verified in cited evidence'
         exams.append(exam)
     return tuple(sorted(exams))
 
@@ -83,7 +90,7 @@ def build_prior_exams() -> dict:
     }
 
 
-def audit_seed(path: Path) -> dict:
+def audit_seed(path: Path, seed: int) -> dict:
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     parent_state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
     tokenizer = tokenizer_from_state(parent_state)
@@ -139,6 +146,7 @@ def audit_seed(path: Path) -> dict:
         letter_delta <= PARENT_LETTER_DELTA_BAR
     )
     return {
+        'seed': seed,
         'path': str(path),
         'train_exact_accuracy': train_exam['exact_accuracy'],
         'held_exact_accuracy': held_exam['exact_accuracy'],
@@ -168,14 +176,36 @@ def audit_seed(path: Path) -> dict:
     }
 
 
+def verify_arm_provenance(correct_dir: Path, control_dir: Path) -> dict:
+    """Require actual saved fingerprints to be identical except the label mapping."""
+    correct = json.loads((correct_dir / 'training-fingerprint.json').read_text())
+    control = json.loads((control_dir / 'training-fingerprint.json').read_text())
+    assert correct['random_labels'] is False
+    assert control['random_labels'] is True
+    for field in ('seeds', 'steps', 'lam', 'parent_checkpoint',
+                  'parent_ledger_sha256', 'records_by_seed'):
+        assert correct[field] == control[field], f'arm fingerprint mismatch: {field}'
+    return {
+        'parent_ledger_sha256': correct['parent_ledger_sha256'],
+        'seeds': list(correct['seeds']),
+        'steps': correct['steps'],
+        'lam': correct['lam'],
+        'records_by_seed': correct['records_by_seed'],
+        'label_mapping_differs': True,
+    }
+
+
 def compare_arms(results: list[dict], control_results: list[dict]) -> dict:
     """Paired adjudication: the correct arm must beat the random-label control."""
     if len(results) != len(control_results) or not results:
         raise ValueError('paired adjudication requires equal nonempty arm result lists')
+    controls = {r['seed']: r for r in control_results}
+    if set(controls) != {r['seed'] for r in results}:
+        raise ValueError('paired adjudication requires identical seed sets')
     correct_mean = sum(r['held_exact_accuracy'] for r in results) / len(results)
     control_mean = sum(r['held_exact_accuracy'] for r in control_results) / len(control_results)
-    correct_beats_control = sum(r['held_exact_accuracy'] > c['held_exact_accuracy']
-                                for r, c in zip(results, control_results))
+    correct_beats_control = sum(r['held_exact_accuracy'] > controls[r['seed']]['held_exact_accuracy']
+                                for r in results)
     return {
         'correct_seed_passes': sum(r['pass'] for r in results),
         'control_seed_passes': sum(r['pass'] for r in control_results),
@@ -197,7 +227,7 @@ def main() -> None:
     out = ROOT / args.dir
     results = []
     for seed in trainer.TRAIN_SEEDS:
-        result = audit_seed(out / f'seed-{seed}')
+        result = audit_seed(out / f'seed-{seed}', seed)
         results.append(result)
         print(json.dumps(result, sort_keys=True))
     passes = sum(r['pass'] for r in results)
@@ -207,7 +237,9 @@ def main() -> None:
         print('mechanism_adjudication=INCOMPLETE_NO_CONTROL_ARM')
     if args.control_dir:
         control_out = ROOT / args.control_dir
-        control_results = [audit_seed(control_out / f'seed-{seed}') for seed in trainer.TRAIN_SEEDS]
+        print(json.dumps(verify_arm_provenance(out, control_out), sort_keys=True))
+        control_results = [audit_seed(control_out / f'seed-{seed}', seed)
+                           for seed in trainer.TRAIN_SEEDS]
         for result in control_results:
             print(json.dumps({**result, 'arm': 'random_label_control'}, sort_keys=True))
         print(json.dumps(compare_arms(results, control_results), sort_keys=True))

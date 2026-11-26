@@ -131,14 +131,14 @@ def test_auxiliary_loss_dimensions_and_gradient():
 
 def test_paired_adjudication_counts_correct_arm_wins():
     results = [
-        {'held_exact_accuracy': 0.90, 'pass': True},
-        {'held_exact_accuracy': 0.80, 'pass': False},
-        {'held_exact_accuracy': 0.70, 'pass': False},
+        {'seed': 27182, 'held_exact_accuracy': 0.90, 'pass': True},
+        {'seed': 314159, 'held_exact_accuracy': 0.80, 'pass': False},
+        {'seed': 271831, 'held_exact_accuracy': 0.70, 'pass': False},
     ]
     controls = [
-        {'held_exact_accuracy': 0.60, 'pass': False},
-        {'held_exact_accuracy': 0.70, 'pass': False},
-        {'held_exact_accuracy': 0.75, 'pass': False},
+        {'seed': 271831, 'held_exact_accuracy': 0.75, 'pass': False},
+        {'seed': 27182, 'held_exact_accuracy': 0.60, 'pass': False},
+        {'seed': 314159, 'held_exact_accuracy': 0.70, 'pass': False},
     ]
     verdict = ev.compare_arms(results, controls)
     assert verdict['correct_beats_control_seeds'] == 2
@@ -160,3 +160,30 @@ def test_both_arms_share_training_configuration():
         source = Path(module.__file__).read_text()
         assert "'output/academy/ledger/accepted.json'" in source
     assert 'random_labels=True' in Path(rc.__file__).read_text()
+
+def test_arm_provenance_requires_matching_fingerprints(tmp_path):
+    correct = tmp_path / 'correct'
+    control = tmp_path / 'control'
+    correct.mkdir()
+    control.mkdir()
+    base = {
+        'seeds': list(ab.TRAIN_SEEDS),
+        'steps': 900,
+        'lam': 0.5,
+        'parent_checkpoint': 'output/academy/ledger/accepted.json',
+        'parent_ledger_sha256': 'abc',
+        'records_by_seed': {'27182': {'sha256': 'r1', 'count': 10}},
+    }
+    (correct / 'training-fingerprint.json').write_text(json.dumps({**base, 'random_labels': False}))
+    (control / 'training-fingerprint.json').write_text(json.dumps({**base, 'random_labels': True}))
+    verdict = ev.verify_arm_provenance(correct, control)
+    assert verdict['label_mapping_differs'] is True
+
+    (control / 'training-fingerprint.json').write_text(json.dumps(
+        {**base, 'random_labels': True, 'lam': 0.9}))
+    try:
+        ev.verify_arm_provenance(correct, control)
+    except AssertionError:
+        pass
+    else:
+        raise AssertionError('arm provenance did not reject mismatched loss weight')

@@ -75,6 +75,9 @@ def audit_seed(path: Path) -> dict:
     candidate_letter = next_token_metrics(model, prior_win)
     letter_delta = candidate_letter['loss'] - parent_letter['loss']
 
+    # The plan requires all-prior retention ≥0.95. The full prior exam suite is
+    # not available in this narrow research audit, so this gate fails closed.
+    all_prior_retention_measured = False
     passed = (
         held_exam['exact_accuracy'] >= BINDING_ACCURACY_BAR and
         held_exam['yes_recall'] >= YES_RECALL_BAR and
@@ -82,8 +85,8 @@ def audit_seed(path: Path) -> dict:
         condition_acc >= CONDITION_ACCURACY_BAR and
         sanity_exam['exact_accuracy'] >= SANITY_BAR and
         sealed_exam['exact_accuracy'] >= SEALED_BAR and
-        letter_delta <= PARENT_LETTER_DELTA_BAR and
-        held_exam['exact_accuracy'] >= parent_exam['exact_accuracy'] + 0.05
+        all_prior_retention_measured and
+        letter_delta <= PARENT_LETTER_DELTA_BAR
     )
     return {
         'path': str(path),
@@ -98,6 +101,7 @@ def audit_seed(path: Path) -> dict:
         'parent_letter_loss': round(parent_letter['loss'], 4),
         'candidate_letter_loss': round(candidate_letter['loss'], 4),
         'letter_loss_delta': round(letter_delta, 4),
+        'all_prior_retention_measured': all_prior_retention_measured,
         'pass': bool(passed),
         'status': 'PASS' if passed else 'FAIL',
         'gates': {
@@ -107,8 +111,8 @@ def audit_seed(path: Path) -> dict:
             'condition_accuracy>=0.90': condition_acc >= CONDITION_ACCURACY_BAR,
             'sanity>=0.95': sanity_exam['exact_accuracy'] >= SANITY_BAR,
             'sealed>=0.95': sealed_exam['exact_accuracy'] >= SEALED_BAR,
+            'all_prior_retention>=0.95': all_prior_retention_measured,
             'letter_delta<=0.40': letter_delta <= PARENT_LETTER_DELTA_BAR,
-            'training_vs_parent>0.05': held_exam['exact_accuracy'] >= parent_exam['exact_accuracy'] + 0.05,
         },
     }
 

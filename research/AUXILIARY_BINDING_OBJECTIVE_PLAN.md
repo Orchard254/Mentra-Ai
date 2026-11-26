@@ -6,17 +6,17 @@ format does not create the representation. This changes **how the student learns
 inference architecture.
 
 ## Hypothesis
-If, during a lesson, the model is additionally supervised to predict the correct superfamily at the
-**query-subject position** from the passage states of that subject's own chain, the binding relation
-will be encoded in the weights. At inference the ordinary `sample()` path is used — no added module,
-no cue, no hardcoded answer. This is a training-policy change (like the validated lookahead
-auxiliary line) with a new, falsifiable target.
+If the model is additionally supervised to retrieve a subject's own superfamily from the passage
+when prompted directly with that subject, the subject-to-chain binding relation will be encoded in
+the weights. At inference the ordinary `sample()` path is used — no added module, no cue at
+inference, no hardcoded answer. This is a training-policy change with a falsifiable target.
 
 ## Design (smallest change supported)
-- Add an auxiliary loss to the lesson trainer ONLY for explicit opt-in lesson runs:
-  for each binding row, starting at the position of the queried subject in the question,
-  predict the complete superfamily token span belonging to that subject (from the passage),
-  with answer masking. The target span is multi-token; ordinary next-token CE applies.
+- Add an auxiliary loss ONLY for explicit opt-in research runs. For each binding row, build a
+  separate masked example: the passage plus `Subject: <subject>\nChain: <family>`. Only the
+  superfamily answer tokens and its end marker are supervised; the prompt and passage are masked.
+- The target is a multi-token span, supervised at its own answer positions by ordinary
+  masked next-token CE. It is not imposed on arbitrary question positions.
 - Loss = main next-token CE + λ · auxiliary CE; λ pre-registered (start 0.5). No new parameters —
   the auxiliary head is the existing tied output embedding.
 - Exact same data as the counterbalanced binding lesson (fresh subjects/labels, block/interleaved,
@@ -24,22 +24,27 @@ auxiliary line) with a new, falsifiable target.
 - Parent accepted `c91a3c2d…`; no promotion; 3 seeds, ≥2/3 gate.
 
 ## Why this could work where data/readout/tether failed
-Next-token CE at the answer position never required the model to represent "which chain belongs to
-the subject" — it could answer from recency/prior. Supervising the subject position forces the
-information to be present where the probe showed subject identity is already decodable (1.000).
+The ordinary yes/no answer can be guessed from recency or prior. A direct subject-to-chain retrieval
+prompt cannot be answered without selecting the correct fact chain for the named subject. The
+frozen-feature probe showed subject identity is decodable (1.000), so this supervision targets the
+missing relation rather than subject identity.
 Chemistry analogy (idea generator only): place the two reactants in the same local frame by
 supervising their bond explicitly, rather than hoping bulk exposure produces it.
 
 ## FIXED gates (unchanged bars)
-- Correct binding accuracy ≥0.90 on held-out-like unseen subjects/phrasings, with yes/no recall ≥0.95.
-- Condition-level accuracy ≥0.90 across arrangement, chain order, and question position.
-- Sanity accuracy ≥0.95 and bounded-run parent letter retention Δ ≤+0.40.
-- ≥2/3 of 3 seeds pass. A decisive fail stops the line; the accepted student is not promoted.
-These are the pre-registered bars; no new gates or verbal relaxations.
+- Correct binding accuracy ≥0.90 on unseen subjects/labels/phrasings.
+- Yes recall ≥0.95 and no recall ≥0.95.
+- Each condition (arrangement, chain order, question position) ≥0.90.
+- Sanity accuracy ≥0.95.
+- Sealed exam ≥0.95.
+- All prior retention ≥0.95.
+- Parent letter loss increase Δ ≤+0.40.
+- ≥2/3 seeds pass. One decisive failure stops the line. No promotion.
+These bars must match the executable evaluator exactly; no new gates or relaxations.
 
 ## Target tokenization check
-Superfamily labels encode to multiple tokens (observed 4-6 tokens). Therefore the auxiliary
-objective must predict a span, not one repeated single-position distribution.
+Superfamily labels encode to multiple tokens (observed 4-6 tokens). The masked auxiliary answer
+supervises each token at its generated answer position, never at an arbitrary question position.
 
 ## Control separating mechanism from volume
 Run one matched arm with the SAME auxiliary loss but on randomly relabelled binding rows. If the

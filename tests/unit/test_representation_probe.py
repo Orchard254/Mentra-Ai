@@ -36,16 +36,22 @@ def test_ridge_probe_and_accuracy_recover_a_linear_mapping():
 
 def test_adjudication_enforces_controls_and_bands():
     good = {'identity_accuracy': 0.95, 'shuffle_accuracy': 0.30}
+    baseline = 0.25
     layers = {'0': {**good, 'relation_accuracy': 0.65}}
-    assert probe.adjudicate(layers)['verdict'] == 'RELATION_CODE_DETECTED'
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'RELATION_CODE_DETECTED'
     layers['0']['relation_accuracy'] = 0.32
-    assert probe.adjudicate(layers)['verdict'] == 'NO_GENERALIZING_RELATION_CODE'
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'NO_GENERALIZING_RELATION_CODE'
     layers['0']['relation_accuracy'] = 0.40  # margin exactly 0.10: inconclusive by prereg
-    assert probe.adjudicate(layers)['verdict'] == 'INCONCLUSIVE'
-    layers['0']['relation_accuracy'] = 0.38
-    assert probe.adjudicate(layers)['verdict'] == 'INCONCLUSIVE'
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'INCONCLUSIVE'
+    layers['0']['relation_accuracy'] = 0.37  # margin 0.07: inconclusive
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'INCONCLUSIVE'
     layers['0']['identity_accuracy'] = 0.50
-    assert probe.adjudicate(layers)['verdict'] == 'INSTRUMENT_INVALID'
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'INSTRUMENT_INVALID'
     layers['0']['identity_accuracy'] = 0.95
     layers['0']['shuffle_accuracy'] = 0.55
-    assert probe.adjudicate(layers)['verdict'] == 'INSTRUMENT_INVALID'
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'INSTRUMENT_INVALID'
+
+
+def test_majority_baseline_uses_test_label_distribution():
+    rows = [{'label': 'animal'}] * 5 + [{'label': 'plant'}] * 2 + [{'label': 'artifact'}] * 3
+    assert probe.majority_baseline(rows) == 0.5

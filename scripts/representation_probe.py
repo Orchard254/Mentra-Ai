@@ -132,22 +132,31 @@ def evaluate(model, tok, train_rows: list[dict], test_rows: list[dict],
                       [row['subject'] for row in train_rows])
     test_x = capture(model, tok, [row['passage'] for row in test_rows], layer,
                      [row['subject'] for row in test_rows])
-    predictions = ridge_probe(train_x, train_y, test_x).argmax(axis=1)
+    logits = ridge_probe(train_x, train_y, test_x)
+    predictions = logits.argmax(axis=1)
     test_labels = indices(test_rows)
-    return {'accuracy': round(accuracy(predictions, test_labels), 4),
+    return {'accuracy': round(accuracy(logits, test_labels), 4),
             'per_class_recall': [round(value, 4) for value in
                                  per_class_recall(predictions, test_labels, len(classes))],
             'shuffle_permutation': permutation if shuffle_labels else None,
             'prompts_sample': [row['passage'] for row in test_rows[:10]]}
 
 
-def adjudicate(layers: dict) -> dict:
+def majority_baseline(test_rows: list[dict], label_field: str = 'label') -> float:
+    counts: dict[str, int] = {}
+    for row in test_rows:
+        counts[row[label_field]] = counts.get(row[label_field], 0) + 1
+    return round(max(counts.values()) / len(test_rows), 4) if test_rows else 1.0
+
+
+def adjudicate(layers: dict, baseline: float) -> dict:
     positive_ok = any(v['identity_accuracy'] >= POSITIVE_BAR for v in layers.values())
-    shuffle_ok = all(v['shuffle_accuracy'] <= SHUFFLE_BAR for v in layers.values())
+    shuffle_ok = all(v['shuffle_accuracy'] <= min(SHUFFLE_BAR, baseline + 0.05)
+                     for v in layers.values())
     if not positive_ok or not shuffle_ok:
         return {'verdict': 'INSTRUMENT_INVALID'}
     best = max(layers.items(), key=lambda kv: kv[1]['relation_accuracy'])
-    margin = round(best[1]['relation_accuracy'] - best[1]['shuffle_accuracy'], 4)
+    margin = round(best[1]['relation_accuracy'] - max(baseline, best[1]['shuffle_accuracy']), 4)
     if margin > DETECT_MARGIN:
         verdict = 'RELATION_CODE_DETECTED'
     elif margin <= NO_DETECT_MARGIN:
@@ -207,7 +216,9 @@ def main() -> None:
               f'shuffle={shuffled["accuracy"]:.4f} identity={identity["accuracy"]:.4f}',
               flush=True)
 
-    result.update(adjudicate(result['layers']))
+    baseline = majority_baseline(test)
+    result['majority_baseline'] = baseline
+    result.update(adjudicate(result['layers'], baseline))
     out = ROOT / 'output/representation-probe'
     out.mkdir(parents=True, exist_ok=True)
     (out / 'result.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')

@@ -5,8 +5,9 @@ This replaces the closed activation-swap line with a semantically valid, receipt
 
 ## Question
 
-Does the accepted student's hidden state encode a subject's superfamily at the end of a three-hop
-passage, in a form that generalizes to **subjects held out from the probe's training set**?
+Does the accepted student's hidden state at the subject position of a trained category passage
+encode that subject's superfamily, in a form that generalizes to **subjects held out from the
+probe's training set**?
 
 ## Data
 
@@ -30,15 +31,19 @@ readout; the positive control below verifies the probe can read subject identity
   subjects; must reach ≥0.90 at some layer. This proves the hooks and probe can read information.
 - **Negative control** (chance): identical pipeline with shuffled superfamily labels; must be
   ≤0.40 (near the 3-class chance level).
-- All prompts, train/test subject lists and label permutations are recorded in the result.
+- Ten held-out test prompts, the full train/test subject lists and the label permutation are
+  recorded in the result.
 
 ## Fixed gates (declared before running)
 
-- Identity ≥0.90 at some layer and shuffle ≤0.40 at every layer are required; otherwise the run is
-  `INSTRUMENT_INVALID` and no representation conclusion is drawn.
-- Relation probe accuracy > shuffle + 0.10 on held-out subjects → `RELATION_CODE_DETECTED`.
-- Relation accuracy ≤ shuffle + 0.05 → `NO_GENERALIZING_RELATION_CODE`.
-- Between → `INCONCLUSIVE`. No threshold is widened after the run.
+- Identity ≥0.90 at some layer and shuffle ≤ min(0.40, majority_baseline + 0.05) at every layer
+  are required; otherwise the run is `INSTRUMENT_INVALID` and no representation conclusion is
+  drawn. `majority_baseline` is the largest class share among held-out examples — the correct
+  chance level for these imbalanced three-class labels, recorded in the result.
+- Relation accuracy > max(baseline, shuffle) + 0.10 on held-out subjects → `RELATION_CODE_DETECTED`.
+- Relation accuracy ≤ max(baseline, shuffle) + 0.05 → `NO_GENERALIZING_RELATION_CODE`.
+- Between → `INCONCLUSIVE`. This recalibration is recorded before execution; no threshold is widened
+  after the run.
 
 ## Interpretation rule
 

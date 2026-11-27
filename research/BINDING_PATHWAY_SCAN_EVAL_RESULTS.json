@@ -1,0 +1,1590 @@
+{
+  "candidates": [
+    "L1:final_prompt_token",
+    "L2:final_prompt_token",
+    "L3:final_prompt_token"
+  ],
+  "contrast_tolerance": 1e-06,
+  "exposure_sha256": "7e1b12025c4b9424c821b33cf907fd0a08c2ddb7a0f54b211f2b1237948a56a5",
+  "min_preflight_samples": 3,
+  "preflight_contrast": {
+    "L0:category_b_introduction": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.1963502168655396,
+      "min_abs_diff": 0.23643743991851807,
+      "samples": 5
+    },
+    "L0:category_b_relation_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.1125189065933228,
+      "min_abs_diff": 0.16686788201332092,
+      "samples": 5
+    },
+    "L0:category_c_relation_object": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.21095754206180573,
+      "min_abs_diff": 0.11109063029289246,
+      "samples": 5
+    },
+    "L0:category_c_third_fact_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.11990206688642502,
+      "min_abs_diff": 0.021650880575180054,
+      "samples": 5
+    },
+    "L0:final_prompt_token": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.24420000612735748,
+      "min_abs_diff": 0.16685029864311218,
+      "samples": 5
+    },
+    "L0:passage_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.537802219390869,
+      "min_abs_diff": 1.7699427604675293,
+      "samples": 5
+    },
+    "L0:passage_superfamily": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.1355559527873993,
+      "min_abs_diff": 0.03300657868385315,
+      "samples": 5
+    },
+    "L0:query_group": {
+      "contrast_at_samples": false,
+      "max_abs_diff": null,
+      "min_abs_diff": null,
+      "samples": 0
+    },
+    "L0:query_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.14798903465271,
+      "min_abs_diff": 1.0468578338623047,
+      "samples": 5
+    },
+    "L1:category_b_introduction": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.4636456966400146,
+      "min_abs_diff": 0.34508219361305237,
+      "samples": 5
+    },
+    "L1:category_b_relation_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.5142227411270142,
+      "min_abs_diff": 0.25291359424591064,
+      "samples": 5
+    },
+    "L1:category_c_relation_object": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.2854767441749573,
+      "min_abs_diff": 0.18198388814926147,
+      "samples": 5
+    },
+    "L1:category_c_third_fact_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.29032909870147705,
+      "min_abs_diff": 0.14596033096313477,
+      "samples": 5
+    },
+    "L1:final_prompt_token": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.4908301830291748,
+      "min_abs_diff": 0.3868245482444763,
+      "samples": 5
+    },
+    "L1:passage_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.6742591857910156,
+      "min_abs_diff": 1.8572443723678589,
+      "samples": 5
+    },
+    "L1:passage_superfamily": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.23227733373641968,
+      "min_abs_diff": 0.12987160682678223,
+      "samples": 5
+    },
+    "L1:query_group": {
+      "contrast_at_samples": false,
+      "max_abs_diff": null,
+      "min_abs_diff": null,
+      "samples": 0
+    },
+    "L1:query_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.201758623123169,
+      "min_abs_diff": 1.1343953609466553,
+      "samples": 5
+    },
+    "L2:category_b_introduction": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.0095372200012207,
+      "min_abs_diff": 0.507362961769104,
+      "samples": 5
+    },
+    "L2:category_b_relation_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.0375914573669434,
+      "min_abs_diff": 0.3352828025817871,
+      "samples": 5
+    },
+    "L2:category_c_relation_object": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.4561518728733063,
+      "min_abs_diff": 0.28299206495285034,
+      "samples": 5
+    },
+    "L2:category_c_third_fact_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.43417057394981384,
+      "min_abs_diff": 0.2036656141281128,
+      "samples": 5
+    },
+    "L2:final_prompt_token": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.101332426071167,
+      "min_abs_diff": 0.8401215076446533,
+      "samples": 5
+    },
+    "L2:passage_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 3.5750412940979004,
+      "min_abs_diff": 2.8988664150238037,
+      "samples": 5
+    },
+    "L2:passage_superfamily": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 0.5001364946365356,
+      "min_abs_diff": 0.17451420426368713,
+      "samples": 5
+    },
+    "L2:query_group": {
+      "contrast_at_samples": false,
+      "max_abs_diff": null,
+      "min_abs_diff": null,
+      "samples": 0
+    },
+    "L2:query_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.8703453540802002,
+      "min_abs_diff": 1.2787580490112305,
+      "samples": 5
+    },
+    "L3:category_b_introduction": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.7126829624176025,
+      "min_abs_diff": 1.6884934902191162,
+      "samples": 5
+    },
+    "L3:category_b_relation_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.5647735595703125,
+      "min_abs_diff": 1.4550211429595947,
+      "samples": 5
+    },
+    "L3:category_c_relation_object": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.028477668762207,
+      "min_abs_diff": 0.8156605958938599,
+      "samples": 5
+    },
+    "L3:category_c_third_fact_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 1.5349940061569214,
+      "min_abs_diff": 0.6413111686706543,
+      "samples": 5
+    },
+    "L3:final_prompt_token": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 3.5835046768188477,
+      "min_abs_diff": 2.415074586868286,
+      "samples": 5
+    },
+    "L3:passage_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 5.748908996582031,
+      "min_abs_diff": 5.108516216278076,
+      "samples": 5
+    },
+    "L3:passage_superfamily": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 2.147357702255249,
+      "min_abs_diff": 0.6539729237556458,
+      "samples": 5
+    },
+    "L3:query_group": {
+      "contrast_at_samples": false,
+      "max_abs_diff": null,
+      "min_abs_diff": null,
+      "samples": 0
+    },
+    "L3:query_subject": {
+      "contrast_at_samples": true,
+      "max_abs_diff": 3.7433090209960938,
+      "min_abs_diff": 2.9141342639923096,
+      "samples": 5
+    }
+  },
+  "provenance": {
+    "file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+    "ledger": {
+      "academy_qualification": {
+        "passed": true,
+        "plan_sha256": "fa230feba88afe49fe038a6a354f48aac90e7485bc2fc912f68888b2b3b8b651",
+        "reasons": [],
+        "schema": "mentra-academy-qualification-v1",
+        "unseen_exams": {
+          "broken_chain": {
+            "exact_accuracy": 1.0,
+            "termination_rate": 1.0
+          },
+          "held_template": {
+            "exact_accuracy": 0.9875,
+            "termination_rate": 1.0
+          },
+          "sealed_threehop": {
+            "exact_accuracy": 1.0,
+            "termination_rate": 1.0
+          }
+        }
+      },
+      "checkpoint": "C:\\PROJECT\\Mentra-Ai\\output\\three-hop-v1\\seed-27182\\step-00002800.pt",
+      "checkpoint_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+      "digest": "d5af9b170e3e171c6ab42efc9f56692d35dfa566ff77dfa3a4eec77fa08095da",
+      "lesson_id": "V2/comprehension/three-hop-integration",
+      "parent_checkpoint_sha256": "2284a6a14b4545e27c78668dbd82827c79fae047f803d5f1fdbfed04179f2850",
+      "policy": {
+        "max_loss_increase": 0.4,
+        "min_new_improvement": 0.0
+      },
+      "previous_decision_digest": "90bdb57d1477132f400b7be5a372293d3b99ce6210a6e47428b683ab94fed3fa",
+      "profile": "foundation",
+      "reasons": [],
+      "retention_after": {
+        "letters": {
+          "loss": 4.943299710903412,
+          "perplexity": 140.2322127297448,
+          "scope": "public development, not sealed qualification; bounded deterministic row sample",
+          "source_sha256": "f40fb9d7de55d727a29d2780c5534fcdec37bd8f49864e6c60bc0c77e872bbf8",
+          "tokens": 4680
+        }
+      },
+      "retention_before": {
+        "letters": {
+          "loss": 4.936704205091183,
+          "perplexity": 139.31035376050866,
+          "scope": "public development, not sealed qualification; bounded deterministic row sample",
+          "source_sha256": "f40fb9d7de55d727a29d2780c5534fcdec37bd8f49864e6c60bc0c77e872bbf8",
+          "tokens": 4680
+        }
+      },
+      "review": "owner-authorized self-review, not independent confirmation",
+      "schema": "mentra-v2-development-acceptance",
+      "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+      "status": "accepted_development",
+      "weights_sha256": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990"
+    },
+    "loaded_weights_sha256": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+    "source_sha256": "6b3bfaf0cf50f576e13f084e163c2947ece5b7ed38ef2f5cd0490ddacb9f0726"
+  },
+  "roles": {
+    "L0:category_b_introduction": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:category_b_relation_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:category_c_relation_object": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:category_c_third_fact_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:final_prompt_token": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:passage_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 53,
+        "baseline_correct": 53,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 3,
+        "rate": 0.0,
+        "skipped_alignment": 4
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:passage_superfamily": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L0:query_group": {
+      "primary": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "sham": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "unrelated": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "verdict": "insufficient_valid_pairs"
+    },
+    "L0:query_subject": {
+      "primary": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "sham": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "unrelated": {
+        "N_valid": 50,
+        "baseline_correct": 50,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 10
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:category_b_introduction": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:category_b_relation_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:category_c_relation_object": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:category_c_third_fact_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:final_prompt_token": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 14,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.2333,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "candidate_causal_position"
+    },
+    "L1:passage_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 53,
+        "baseline_correct": 53,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 3,
+        "rate": 0.0,
+        "skipped_alignment": 4
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:passage_superfamily": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L1:query_group": {
+      "primary": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "sham": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "unrelated": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "verdict": "insufficient_valid_pairs"
+    },
+    "L1:query_subject": {
+      "primary": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "sham": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "unrelated": {
+        "N_valid": 50,
+        "baseline_correct": 50,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 10
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:category_b_introduction": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:category_b_relation_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:category_c_relation_object": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:category_c_third_fact_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:final_prompt_token": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 60,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 1.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "candidate_causal_position"
+    },
+    "L2:passage_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 53,
+        "baseline_correct": 53,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 3,
+        "rate": 0.0,
+        "skipped_alignment": 4
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:passage_superfamily": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L2:query_group": {
+      "primary": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "sham": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "unrelated": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "verdict": "insufficient_valid_pairs"
+    },
+    "L2:query_subject": {
+      "primary": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "sham": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "unrelated": {
+        "N_valid": 50,
+        "baseline_correct": 50,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 10
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:category_b_introduction": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:category_b_relation_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 2
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:category_c_relation_object": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:category_c_third_fact_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 54,
+        "baseline_correct": 54,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 1,
+        "rate": 0.0,
+        "skipped_alignment": 5
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:final_prompt_token": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 60,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 1.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "candidate_causal_position"
+    },
+    "L3:passage_subject": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 53,
+        "baseline_correct": 53,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 3,
+        "rate": 0.0,
+        "skipped_alignment": 4
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:passage_superfamily": {
+      "primary": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "sham": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "unrelated": {
+        "N_valid": 60,
+        "baseline_correct": 60,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 0
+      },
+      "verdict": "no_detectable_transfer"
+    },
+    "L3:query_group": {
+      "primary": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "sham": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "unrelated": {
+        "N_valid": 0,
+        "baseline_correct": 0,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": null,
+        "skipped_alignment": 60
+      },
+      "verdict": "insufficient_valid_pairs"
+    },
+    "L3:query_subject": {
+      "primary": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "sham": {
+        "N_valid": 57,
+        "baseline_correct": 57,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 3
+      },
+      "unrelated": {
+        "N_valid": 50,
+        "baseline_correct": 50,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "no_contrast_skipped": 0,
+        "rate": 0.0,
+        "skipped_alignment": 10
+      },
+      "verdict": "no_detectable_transfer"
+    }
+  },
+  "schema": "binding-pathway-scan-v1",
+  "seed": 27182
+}

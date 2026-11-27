@@ -4,6 +4,13 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-27 update (authorized pathway scan)
+- **Pathway scan completed** (`BINDING_PATHWAY_SCAN_RESULT.md`, `BINDING_PATHWAY_SCAN_EVAL_RESULTS.json`):
+  60 receipt-verified contrasting pairs; enforced preflight passed. Only the final prompt-token
+  position transferred answers (L1 0.2333, L2/L3 1.0, sham/unrelated 0.000). All passage roles and
+  query subject transferred 0/60 (or 0/57) at every block; query group unavailable. Narrow pathway
+  map only — no dedicated subject-to-chain representation claimed, no promotion, `c91a3c2d…` frozen.
+
 ## 2026-11-27 update (amended main probe)
 - **Amended activation-interchange probe — no transfer detected at the tested position**
   (`BINDING_ACTIVATION_PROBE_RESULT_V2.md`, `BINDING_ACTIVATION_PROBE_EVAL_RESULTS_V2.json`):

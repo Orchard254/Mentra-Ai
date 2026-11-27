@@ -53,24 +53,7 @@ def parse_entity(text: str) -> str:
     return token[4:].strip() if token.startswith('the ') else 'malformed'
 
 
-@lru_cache(maxsize=50000)
-def query_span(tok, passage: str, subject: str, group: str) -> tuple[int, int] | None:
-    """Query-subject token span in the actual prompt token IDs, including BOS.
-
-    Linear in prompt length: map the query subject's UTF-8 byte offsets to token
-    positions using cached token byte lengths. The former backwards-decode search was
-    O(n^2) and made a 168k-case pre-filter take ~11 hours before measurement began.
-    """
-    prompt = f'{passage} Is {subject} in the {group} group?'
-    ids = encode_cached(tok, prompt)
-    suffix = f' in the {group} group?'
-    prompt_bytes = prompt.encode('utf-8')
-    suffix_bytes = suffix.encode('utf-8')
-    end_byte = prompt_bytes.rfind(suffix_bytes)
-    subject_bytes = subject.encode('utf-8')
-    start_byte = prompt_bytes.rfind(subject_bytes, 0, end_byte)
-    if start_byte < 0 or start_byte + len(subject_bytes) != end_byte:
-        return None
+def _token_lengths(tok, ids) -> dict:
     lengths = getattr(tok, '_probe_token_byte_lengths', None)
     if lengths is None:
         vocabulary = getattr(tok, 'vocabulary', None)
@@ -82,24 +65,48 @@ def query_span(tok, passage: str, subject: str, group: str) -> tuple[int, int] |
                 pass
         else:  # test stubs without a full byte vocabulary: derive, do not cache
             lengths = {value: len(tok.decode([value], errors='replace')) for value in set(ids)}
+    return lengths
+
+
+@lru_cache(maxsize=50000)
+def byte_span(tok, text: str, target: str, last: bool = False) -> tuple[int, int] | None:
+    """Token span (BOS-offset) whose decoded bytes equal `target`; linear in text length."""
+    ids = encode_cached(tok, text)
+    text_bytes = text.encode('utf-8')
+    target_bytes = target.encode('utf-8')
+    offset = text_bytes.rfind(target_bytes) if last else text_bytes.find(target_bytes)
+    if offset < 0:
+        return None
+    lengths = _token_lengths(tok, ids)
     token_lengths = [lengths[value] for value in ids]
-    if sum(token_lengths) != len(prompt_bytes):
+    if sum(token_lengths) != len(text_bytes):
         return None
     position = 0
     start_token = end_token = None
     for index, length in enumerate(token_lengths):
         next_position = position + length
-        if start_token is None and next_position > start_byte:
+        if start_token is None and next_position > offset:
             start_token = index
-        if next_position > end_byte:
+        if next_position >= offset + len(target_bytes):
             end_token = index + 1
             break
         position = next_position
     if start_token is None or end_token is None or end_token <= start_token:
         return None
-    if tok.decode(ids[start_token:end_token], errors='replace').strip() != subject:
+    if tok.decode(ids[start_token:end_token], errors='replace').strip() != target:
         return None
-    return start_token + 1, end_token - start_token  # generation ids prepend BOS
+    return start_token + 1, end_token - start_token
+
+
+@lru_cache(maxsize=50000)
+def query_span(tok, passage: str, subject: str, group: str) -> tuple[int, int] | None:
+    """Query-subject token span. The subject is the last occurrence before the group suffix."""
+    prompt = f'{passage} Is {subject} in the {group} group?'
+    suffix = f' in the {group} group?'
+    end = prompt.rfind(suffix)
+    if end < 0 or not prompt[:end].rstrip().endswith(subject):
+        return None
+    return byte_span(tok, prompt, subject, last=True)
 
 
 @torch.no_grad()
@@ -197,14 +204,14 @@ def _measure(model, tok, cases, layer, mode):
         donor_span = query_span(tok, passage, a2, s1)
         if recipient_span is None or donor_span is None or recipient_span[1] != donor_span[1]:
             continue
-        rp = f'{passage} Is {a1} in the {s1} group?'
-        dp = f'{passage} Is {a2} in the {s1} group?'
+        rp = f'{passage} Is {a1} in the {s1} group?\n'
+        dp = f'{passage} Is {a2} in the {s1} group?\n'
         r_ids = torch.tensor([[1, *encode_cached(tok, rp)]], dtype=torch.long)
         d_ids = torch.tensor([[1, *encode_cached(tok, dp)]], dtype=torch.long)
         positions = list(range(recipient_span[0], recipient_span[0] + recipient_span[1]))
         if mode in ('shuffle', 'unrelated_position'):
             other = next(c for c in cases if c[0] != passage)
-            other_text = f'{other[0]} Is {other[2]} in the {other[3]} group?'
+            other_text = f'{other[0]} Is {other[2]} in the {other[3]} group?\n'
             o_ids = torch.tensor([[1, *encode_cached(tok, other_text)]], dtype=torch.long)
             o_span = query_span(tok, other[0], other[2], other[3])
             if mode == 'shuffle':
@@ -257,12 +264,7 @@ def _measure(model, tok, cases, layer, mode):
 
 def first_token_span(tok, text: str, target: str) -> tuple[int, int] | None:
     """First token span in `text` whose decoded text equals `target` (BOS offset applied)."""
-    ids = encode_cached(tok, text)
-    for start in range(0, min(len(ids) - 1, 40)):
-        for length in range(1, 5):
-            if tok.decode(ids[start:start + length], errors='replace').strip().casefold() == target.casefold():
-                return start + 1, length
-    return None
+    return byte_span(tok, text, target, last=False)
 
 
 def filler_span(tok, text: str) -> tuple[int, int, list[int], str] | None:
@@ -290,15 +292,8 @@ def aligned_fillers(filler, other_filler) -> bool:
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
-    ids = encode_cached(tok, prompt)
-    suffix = encode_cached(tok, '?')
-    if ids[-len(suffix):] != suffix:
-        return None
-    end = len(ids) - len(suffix)
-    for start in range(max(0, end - 8), end):
-        if tok.decode(ids[start:end], errors='replace').strip() == entity:
-            return start + 1, end - start
-    return None
+    """Queried entity span: the last occurrence of `entity` in the role prompt."""
+    return byte_span(tok, prompt, entity, last=True)
 
 
 def entity_case(agent: str, donor_agent: str, patient: str) -> tuple[str, str]:
@@ -309,8 +304,8 @@ def entity_case(agent: str, donor_agent: str, patient: str) -> tuple[str, str]:
     answered by `donor_agent`. Only the agent changes, so both questions are valid and
     a donor-following answer is unambiguous.
     """
-    return (f'The {agent} chased the {patient}. Who chased the {patient}?',
-            f'The {donor_agent} chased the {patient}. Who chased the {patient}?')
+    return (f'The {agent} chased the {patient}. Who chased the {patient}?\n',
+            f'The {donor_agent} chased the {patient}. Who chased the {patient}?\n')
 
 
 def _entity_control(model, tok, layer, limit=100):
@@ -343,8 +338,8 @@ def token_evidence(tok, case) -> dict:
     passage, a1, a2, s1, _s2 = case
     r_span = query_span(tok, passage, a1, s1)
     d_span = query_span(tok, passage, a2, s1)
-    r_ids = [1, *encode_cached(tok, f'{passage} Is {a1} in the {s1} group?')]
-    d_ids = [1, *encode_cached(tok, f'{passage} Is {a2} in the {s1} group?')]
+    r_ids = [1, *encode_cached(tok, f'{passage} Is {a1} in the {s1} group?\n')]
+    d_ids = [1, *encode_cached(tok, f'{passage} Is {a2} in the {s1} group?\n')]
     return {'recipient_span': r_span, 'donor_span': d_span,
             'recipient_ids': r_ids[r_span[0]:r_span[0] + r_span[1]],
             'donor_ids': d_ids[d_span[0]:d_span[0] + d_span[1]]}

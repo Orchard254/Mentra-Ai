@@ -159,3 +159,14 @@ Fix (no change to thresholds, gates, controls or the 600-case panel):
   (0.03 s each). Expected total ~20 min instead of >11 h.
 
 The stalled run was stopped and none of its output was used. `c91a3c2d…` remained unchanged.
+
+### First completed probe attempt — instrument defect, discarded
+
+After the speed fix, the probe completed but returned 600/600 `malformed_base` answers and an
+`INCONCLUSIVE / insufficient_valid_pairs` verdict. Cause: prompts were built as
+`... group?` without the training record's trailing newline, so the model emitted an empty
+continuation (`_generate` returned `''`); the parser correctly marked it malformed. Verified directly:
+`... group?` → `''`, `... group?\n` → `'yes.'`. All prompts now end with `\n`, matching `detailed_exam`.
+A subsequent zero-valid entity control was traced to `entity_span()`'s decode-based search failing on
+merged tokens; it now uses the same linear byte-offset mapping as `query_span`. Both defects are
+covered by tests. The malformed run's output was discarded; no learning claim was made from it.

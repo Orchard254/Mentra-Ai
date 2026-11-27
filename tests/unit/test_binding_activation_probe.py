@@ -242,7 +242,7 @@ def test_entity_control_only_needs_one_valid_layer_but_a_real_denominator():
 
 def test_entity_control_uses_valid_matched_role_examples():
     recipient, donor = probe.entity_case('alpha', 'beta', 'gamma')
-    assert recipient == 'The alpha chased the gamma. Who chased the gamma?'
-    assert donor == 'The beta chased the gamma. Who chased the gamma?'
+    assert recipient == 'The alpha chased the gamma. Who chased the gamma?\n'
+    assert donor == 'The beta chased the gamma. Who chased the gamma?\n'
     assert probe.parse_entity('The alpha.') == 'alpha'
     assert probe.parse_entity('The beta.') == 'beta'

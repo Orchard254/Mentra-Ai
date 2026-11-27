@@ -109,6 +109,12 @@ Measured on `c91a3c2d…`: 82 seen subjects and 662 taught (subject, label) pair
 checked against the audit's `subjects` list, and every candidate pair is checked against all 662
 pairs; novelty is established, not assumed.
 
+**Prompt format (fixed).** Every prompt ends with the training record's newline, i.e.
+`... Is <subject> in the <superfamily> group?\n` and `... Who chased the <entity>?\n`; the model then
+generates the answer line. Without the newline the model emits an empty continuation, which the
+parser correctly counts as `malformed` — a first run with that defect yielded 600/600 malformed
+answers and an INCONCLUSIVE/insufficient_valid_pairs verdict, and its output was discarded.
+
 **Answer validation (fixed rule).** Each primary query asks `Is <subject> in the <superfamily> group?`
 about a label from the closed superfamily vocabulary, and the answer vocabulary for this probe is
 `yes` / `no` — this is the binding exam's native closed-set format, not free-label emission. Normalise

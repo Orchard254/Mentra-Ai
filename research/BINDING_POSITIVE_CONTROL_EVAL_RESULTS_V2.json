@@ -1,0 +1,163 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "controls": {
+    "0": {
+      "sham": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      },
+      "unrelated": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      }
+    },
+    "1": {
+      "sham": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      },
+      "unrelated": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      }
+    },
+    "2": {
+      "sham": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      },
+      "unrelated": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      }
+    },
+    "3": {
+      "sham": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      },
+      "unrelated": {
+        "N_valid": 120,
+        "baseline_correct": 120,
+        "baseline_incorrect": 0,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "rate": 0.0
+      }
+    }
+  },
+  "position_scan": {
+    "0": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.0
+    },
+    "1": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 24,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.2
+    },
+    "2": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 120,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 1.0
+    },
+    "3": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 120,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 1.0
+    }
+  },
+  "queried_control": {
+    "0": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.0
+    },
+    "1": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.0
+    },
+    "2": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.0
+    },
+    "3": {
+      "N_valid": 120,
+      "baseline_correct": 120,
+      "baseline_incorrect": 0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "rate": 0.0
+    }
+  },
+  "schema": "binding-positive-control-v1",
+  "verdict": "QUERIED_ENTITY_SIGNAL_ABSENT_AT_L0_L3"
+}

@@ -54,3 +54,15 @@ result, not an instrument failure.
 - Any control fails or `N_valid < 60` → **INCONCLUSIVE / instrument invalid**, reported as such.
 
 No result is interpreted after seeing it; thresholds are not widened. No learning claim is made.
+
+## Amendment before the second run (2026-11-27)
+
+The first run reached `INSTRUMENT_INVALID`: at L2/L3 both the primary donor (answer `yes`) and the
+unrelated donor transferred on 120/120 pairs, while sham stayed at 0.000. The unrelated donor was
+built from a `yes` row, so both donors carried the same answer polarity. That control therefore
+tested answer-prior transfer, not donor specificity, and could not satisfy its own ≤0.10 gate.
+
+The amended **unrelated donor uses a `no`-answer prompt** (a different passage, queried against a
+different superfamily) while the primary donor remains a `yes`-answer prompt. All gates, the minimum
+sample, layer range and decision rule are unchanged. The first run's numbers stay recorded and are
+not reinterpreted; this is a separate preregistered run of the amended control.

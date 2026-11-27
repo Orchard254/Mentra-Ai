@@ -4,6 +4,13 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-27 update (amended control)
+- **Positive-control investigation — machinery validated, queried-entity signal absent at L0–L3**
+  (`BINDING_POSITIVE_CONTROL_RESULT.md`, `BINDING_POSITIVE_CONTROL_EVAL_RESULTS_V2.json`): amended
+  source-specific control passes at L2/L3 (120/120 final-position donor-answer transfers, sham and
+  unrelated 0.000); queried-subject patch still transfers 0/120 at every block. Narrow location
+  result only — no binding verdict, no promotion, `c91a3c2d…` unchanged.
+
 ## 2026-11-27 update (continued)
 - **Positive-control investigation — INSTRUMENT INVALID**
   (`BINDING_POSITIVE_CONTROL_RESULT.md`, `BINDING_POSITIVE_CONTROL_EVAL_RESULTS.json`): final-position

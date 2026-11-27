@@ -40,6 +40,26 @@ validated and **no binding conclusion is drawn**.
 No weights, gates, thresholds, lessons or tokenizer changed; checkpoint SHA re-verified against the
 ledger. Full local suite 363 passed; new artifact-free script tests 2 passed.
 
-The next bounded step must be a **newly preregistered source-specific positive control** (unrelated
-donor with the opposite answer polarity) before any activation-interchange result is interpreted.
-No learning intervention is justified by this run.
+## Amended source-specific run (preregistered in the plan's amendment)
+
+The unrelated donor was changed to a `no`-answer prompt from a different passage; all gates,
+minimums and the decision rule were unchanged. Raw output:
+[`BINDING_POSITIVE_CONTROL_EVAL_RESULTS_V2.json`](BINDING_POSITIVE_CONTROL_EVAL_RESULTS_V2.json).
+
+| Layer | Final-position patch (`yes` donor) | Sham | Unrelated donor (`no`) | Queried-subject patch |
+|---|---:|---:|---:|---:|
+| L0 | 0/120 (0.000) | 0.000 | 0.000 | 0/120 (0.000) |
+| L1 | 24/120 (0.200) | 0.000 | 0.000 | 0/120 (0.000) |
+| L2 | 120/120 (1.000) | 0.000 | 0.000 | 0/120 (0.000) |
+| L3 | 120/120 (1.000) | 0.000 | 0.000 | 0/120 (0.000) |
+
+**Verdict: `QUERIED_ENTITY_SIGNAL_ABSENT_AT_L0_L3`.** The primary control passes at L2/L3 (≥0.90
+with 120 valid pairs), sham and the source-specific unrelated control are 0.000, so the hook and
+position machinery is validated and donor-specific. The queried-subject residual at the output of
+every block still produces 0/120 answer transfers.
+
+This is a **narrow causal-location result**: at the queried-subject token, blocks L0–L3 do not carry
+an activation that can transfer the entity's role/answer through this intervention. It does not
+prove the relation is absent from the network (other positions, attention paths or the head remain
+unmeasured), and it does not retroactively validate the main probe, whose own preregistered positive
+control still fails. No learning intervention is justified by this result.

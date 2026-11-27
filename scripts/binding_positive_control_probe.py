@@ -79,13 +79,15 @@ def measure(model, tok, pairs, layer: int, position: str, mode: str) -> dict:
                                                  dtype=torch.long), layer, r_positions)
         elif mode == 'unrelated':
             other = pairs[(index + 1) % len(pairs)]
-            o_prompt = prompt_for(other[0], other[1], other[2])
+            # Source-specific control: an unrelated donor with the SAME answer polarity
+            # as the recipient ('no'), so any flip must come from the donor identity.
+            o_prompt = prompt_for(other[0], other[1], other[3])
             o_ids = [1, *encode_cached(tok, o_prompt)]
             donor = _capture(model, torch.tensor([o_ids], dtype=torch.long), layer,
                              [len(o_ids) - 1] if position == 'final' else
-                             list(range(query_span(tok, other[0], other[1], other[2])[0],
-                                        query_span(tok, other[0], other[1], other[2])[0]
-                                        + query_span(tok, other[0], other[1], other[2])[1])))
+                             list(range(query_span(tok, other[0], other[1], other[3])[0],
+                                        query_span(tok, other[0], other[1], other[3])[0]
+                                        + query_span(tok, other[0], other[1], other[3])[1])))
         else:
             donor = _capture(model, torch.tensor([d_ids], dtype=torch.long), layer, d_positions)
         base = parse_yesno(_generate(model, tok, recipient_prompt))

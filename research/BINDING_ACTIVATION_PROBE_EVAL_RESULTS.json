@@ -1,0 +1,564 @@
+{
+  "M": 0.0,
+  "M_neg": 0.0,
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "control_counts": {
+    "0": {
+      "passage_subject": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "sham": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "shuffle": {
+        "N_valid": 3,
+        "baseline_correct": 3,
+        "baseline_incorrect": 33,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 3
+      },
+      "unrelated_position": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      }
+    },
+    "1": {
+      "passage_subject": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "sham": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "shuffle": {
+        "N_valid": 3,
+        "baseline_correct": 3,
+        "baseline_incorrect": 33,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 3
+      },
+      "unrelated_position": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      }
+    },
+    "2": {
+      "passage_subject": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "sham": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "shuffle": {
+        "N_valid": 3,
+        "baseline_correct": 3,
+        "baseline_incorrect": 33,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 3
+      },
+      "unrelated_position": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      }
+    },
+    "3": {
+      "passage_subject": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "sham": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      },
+      "shuffle": {
+        "N_valid": 3,
+        "baseline_correct": 3,
+        "baseline_incorrect": 33,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 3
+      },
+      "unrelated_position": {
+        "N_valid": 8,
+        "baseline_correct": 8,
+        "baseline_incorrect": 52,
+        "flips": 0,
+        "malformed_base": 0,
+        "malformed_patched": 0,
+        "misaligned_filler": 0,
+        "patched_correct": 8
+      }
+    }
+  },
+  "controls": {
+    "0": {
+      "passage_subject": 0.0,
+      "sham": 0.0,
+      "shuffle": 0.0,
+      "unrelated_position": 0.0
+    },
+    "1": {
+      "passage_subject": 0.0,
+      "sham": 0.0,
+      "shuffle": 0.0,
+      "unrelated_position": 0.0
+    },
+    "2": {
+      "passage_subject": 0.0,
+      "sham": 0.0,
+      "shuffle": 0.0,
+      "unrelated_position": 0.0
+    },
+    "3": {
+      "passage_subject": 0.0,
+      "sham": 0.0,
+      "shuffle": 0.0,
+      "unrelated_position": 0.0
+    }
+  },
+  "controls_ok": false,
+  "entity_control": {
+    "0": {
+      "flips": 0,
+      "rate": 0.0,
+      "total": 80
+    },
+    "1": {
+      "flips": 0,
+      "rate": 0.0,
+      "total": 80
+    },
+    "2": {
+      "flips": 0,
+      "rate": 0.0,
+      "total": 80
+    },
+    "3": {
+      "flips": 0,
+      "rate": 0.0,
+      "total": 80
+    }
+  },
+  "exposure_sha256": "7e1b12025c4b9424c821b33cf907fd0a08c2ddb7a0f54b211f2b1237948a56a5",
+  "filler_evidence": [
+    {
+      "donor_unrelated": [
+        7,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        7,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        7,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        6,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        6,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    },
+    {
+      "donor_unrelated": [
+        5,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ],
+      "recipient": [
+        6,
+        1,
+        [
+          336
+        ],
+        ". The "
+      ]
+    }
+  ],
+  "layers": {
+    "0": {
+      "N_valid": 89,
+      "baseline_accuracy": 0.1483,
+      "baseline_correct": 89,
+      "baseline_incorrect": 511,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "misaligned_filler": 0,
+      "paired_change": 0.0,
+      "patched_accuracy": 0.1483,
+      "patched_correct": 89
+    },
+    "1": {
+      "N_valid": 89,
+      "baseline_accuracy": 0.1483,
+      "baseline_correct": 89,
+      "baseline_incorrect": 511,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "misaligned_filler": 0,
+      "paired_change": 0.0017,
+      "patched_accuracy": 0.15,
+      "patched_correct": 90
+    },
+    "2": {
+      "N_valid": 89,
+      "baseline_accuracy": 0.1483,
+      "baseline_correct": 89,
+      "baseline_incorrect": 511,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "misaligned_filler": 0,
+      "paired_change": 0.0,
+      "patched_accuracy": 0.1483,
+      "patched_correct": 89
+    },
+    "3": {
+      "N_valid": 89,
+      "baseline_accuracy": 0.1483,
+      "baseline_correct": 89,
+      "baseline_incorrect": 511,
+      "flip_rate": 0.0,
+      "flips": 0,
+      "malformed_base": 0,
+      "malformed_patched": 0,
+      "misaligned_filler": 0,
+      "paired_change": 0.0,
+      "patched_accuracy": 0.1483,
+      "patched_correct": 89
+    }
+  },
+  "reason": "entity_control_failed",
+  "schema": "binding-activation-interchange-v1",
+  "token_evidence": [
+    {
+      "donor_ids": [
+        1881
+      ],
+      "donor_span": [
+        43,
+        1
+      ],
+      "recipient_ids": [
+        1571
+      ],
+      "recipient_span": [
+        43,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        1571
+      ],
+      "donor_span": [
+        47,
+        1
+      ],
+      "recipient_ids": [
+        1405
+      ],
+      "recipient_span": [
+        47,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        103,
+        504
+      ],
+      "donor_span": [
+        53,
+        2
+      ],
+      "recipient_ids": [
+        1469,
+        287
+      ],
+      "recipient_span": [
+        53,
+        2
+      ]
+    },
+    {
+      "donor_ids": [
+        2346
+      ],
+      "donor_span": [
+        47,
+        1
+      ],
+      "recipient_ids": [
+        1881
+      ],
+      "recipient_span": [
+        47,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        1402
+      ],
+      "donor_span": [
+        52,
+        1
+      ],
+      "recipient_ids": [
+        814
+      ],
+      "recipient_span": [
+        52,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        2376
+      ],
+      "donor_span": [
+        49,
+        1
+      ],
+      "recipient_ids": [
+        814
+      ],
+      "recipient_span": [
+        49,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        932
+      ],
+      "donor_span": [
+        45,
+        1
+      ],
+      "recipient_ids": [
+        1909
+      ],
+      "recipient_span": [
+        45,
+        1
+      ]
+    },
+    {
+      "donor_ids": [
+        1574
+      ],
+      "donor_span": [
+        54,
+        1
+      ],
+      "recipient_ids": [
+        932
+      ],
+      "recipient_span": [
+        54,
+        1
+      ]
+    }
+  ],
+  "verdict": "INSTRUMENT_INVALID"
+}

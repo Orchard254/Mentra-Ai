@@ -4,7 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
-## 2026-11-26 update (newest)
+## 2026-11-27 update (newest)
+- **Read-only activation-interchange probe — INSTRUMENT INVALID** (`BINDING_ACTIVATION_PROBE_RESULT.md`,
+  `BINDING_ACTIVATION_PROBE_EVAL_RESULTS.json`): 600 primary cases, N_valid=89/layer, zero
+  donor-following flips at L0–L3, all four negative controls at 0.000. The preregistered positive
+  queried-entity control failed (0 flips / 80 pairs vs ≥0.90 gate), so the primary zero-flip result
+  is **not interpretable** as evidence about binding. No promotion; `c91a3c2d…` unchanged.
+
+## 2026-11-26 update
 - **Closed — auxiliary subject→chain binding objective: FALSIFIED**
   (`AUXILIARY_BINDING_RESULT.md`, `AUXILIARY_BINDING_EVAL_RESULTS.jsonl`): 3 seeds × 2 arms, 900
   steps, λ=0.5. Correct arm 0/3 passes (held 0.375–0.531 vs 0.90 bar, condition accuracy 0.000,

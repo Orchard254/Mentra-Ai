@@ -44,3 +44,22 @@ Verification actually executed after Task 2:
 - Accepted checkpoint SHA re-verified; `c91a3c2d…` unchanged. No full scan executed; no result directory exists.
 
 Owner authorization is still required before the scan may run.
+
+## Task 3 — enforced preflight gate (2026-11-27, before execution)
+
+- `gate_contrast()` is now called before the scan loop; `execute_scan()` cannot reach `measure()`
+  until it passes. `MIN_PREFLIGHT_SAMPLES = 3` for required passage roles, `min_abs_diff > 1e-6`.
+- Query-side roles remain answer-side controls; they are gated only when they have sufficient samples.
+- Gate failure aborts and writes a unique `preflight-gate.json` diagnostic containing the failing
+  values and all preflight contrasts. No scientific threshold was changed.
+- The `build_pairs()` docstring now states that donor and recipient query superfamilies differ,
+  matching the implementation and Amendment 2; no contradiction remains in the preregistration or
+  audit record.
+
+Verification actually executed after Task 3:
+- `python -m py_compile scripts/binding_pathway_scan.py` → exit `0`
+- `python -m pytest -q tests/unit/test_binding_pathway_scan.py` → **12 passed**, including three
+  gate tests: failed contrast prevents execution, insufficient samples prevent execution, passing
+  gate permits execution.
+- Full local suite and checkpoint verification are reported in the delivery below.
+- No full pathway scan was executed; no result directory exists.

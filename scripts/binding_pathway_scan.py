@@ -38,6 +38,7 @@ NO_TRANSFER_BAR = 0.10
 SHAM_BAR = 0.05
 UNRELATED_BAR = 0.10
 CONTRAST_TOLERANCE = 1e-6  # max-abs activation difference required at an intervention position
+MIN_PREFLIGHT_SAMPLES = 3  # of the 5 sampled pairs per role/layer
 LAYERS = (0, 1, 2, 3)
 
 # (role, target field, occurrence index). Occurrence 0 = first in the full prompt,
@@ -89,7 +90,9 @@ def build_pairs(limit: int, receipts: dict[str, str], tok) -> list[dict]:
 
     Donor: a true chain to superfamily S, queried about S -> 'yes'.
     Recipient: a different chain to superfamily S2 != S, queried about S -> 'no'.
-    Both query the same group, so the query group is matched while passage roles differ.
+    Their query superfamilies necessarily differ: no receipt-verified three-hop `yes` row
+    queries anything but `animal`. The contrast therefore lies in passage roles, while
+    query-side roles are answer-side controls (see Amendment 2 in the preregistration).
     """
     yes_rows, no_rows = [], []
     for row in build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', SEED, 3000):
@@ -275,16 +278,63 @@ def measure(model, tok, pairs, layer: int, role: str, mode: str,
     return counts
 
 
-def write_result(result: dict) -> Path:
+def write_artifact(result: dict, name: str = 'result.json') -> Path:
     """Unique, immutable, atomic result directory; refuses to overwrite evidence."""
     stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
     out = ROOT / 'output/binding-pathway-scan' / f'{stamp}-{uuid.uuid4().hex[:12]}'
     out.mkdir(parents=True, exist_ok=False)
-    target = out / 'result.json'
-    temporary = out / 'result.json.tmp'
+    target = out / name
+    temporary = out / f'{name}.tmp'
     temporary.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
     os.replace(temporary, target)
     return target
+
+
+def write_result(result: dict) -> Path:
+    return write_artifact(result, 'result.json')
+
+
+def gate_contrast(contrasts: dict) -> bool:
+    """Enforced pre-execution gate; abort on insufficient or absent contrast."""
+    failures = []
+    for layer in LAYERS:
+        for role in ROLES:
+            key = f'L{layer}:{role}'
+            entry = contrasts[key]
+            required = role in TRANSFER_ROLES
+            insufficient = entry['samples'] < MIN_PREFLIGHT_SAMPLES
+            if insufficient and required:
+                failures.append(f'{key}: only {entry["samples"]} preflight samples '
+                                f'(need {MIN_PREFLIGHT_SAMPLES})')
+            elif not entry['contrast_at_samples'] and entry['samples'] >= MIN_PREFLIGHT_SAMPLES:
+                failures.append(f'{key}: min_abs_diff={entry["min_abs_diff"]} '
+                                f'<= tolerance {CONTRAST_TOLERANCE}')
+    if failures:
+        raise AssertionError('preflight contrast gate failed: ' + '; '.join(failures))
+    return True
+
+
+def execute_scan(model, tok, pairs, contrasts, result: dict) -> dict:
+    """Gated scan loop; no model evaluation happens if the preflight gate fails."""
+    gate_contrast(contrasts)
+    baseline_cache: dict[str, str] = {}
+    total = len(LAYERS) * len(ROLES)
+    done = 0
+    for layer in LAYERS:
+        for role in ROLES:
+            primary = measure(model, tok, pairs, layer, role, 'data', baseline_cache)
+            sham = measure(model, tok, pairs, layer, role, 'sham', baseline_cache)
+            unrelated = measure(model, tok, pairs, layer, role, 'unrelated', baseline_cache)
+            verdict = classify(primary, sham, unrelated)
+            result['roles'][f'L{layer}:{role}'] = {
+                'primary': primary, 'sham': sham, 'unrelated': unrelated, 'verdict': verdict}
+            done += 1
+            print(f'[{done}/{total}] L{layer} {role} flips={primary["flips"]}/'
+                  f'{primary["N_valid"]} rate={primary["rate"]} sham_n={sham["N_valid"]} '
+                  f'unrelated_n={unrelated["N_valid"]} {verdict}', flush=True)
+    result['candidates'] = [k for k, v in result['roles'].items()
+                            if v['verdict'] == 'candidate_causal_position']
+    return result
 
 
 def preflight_contrast(model, tok, pairs, samples: int = 5) -> dict:
@@ -334,33 +384,26 @@ def main() -> None:
           f'measured_seconds_per_generation={round(seconds, 4)} '
           f'estimated_seconds={round(estimate)}', flush=True)
     contrasts = preflight_contrast(model, tok, pairs)
-
-    baseline_cache: dict[str, str] = {}
     result = {
         'schema': 'binding-pathway-scan-v1',
         'provenance': {k: v for k, v in provenance.items() if k not in ('state', 'exposure')},
         'exposure_sha256': provenance['exposure']['exposure_sha256'],
         'seed': SEED, 'contrast_tolerance': CONTRAST_TOLERANCE,
+        'min_preflight_samples': MIN_PREFLIGHT_SAMPLES,
         'preflight_contrast': contrasts, 'roles': {},
     }
-    total = len(LAYERS) * len(ROLES)
-    done = 0
-    for layer in LAYERS:
-        for role in ROLES:
-            primary = measure(model, tok, pairs, layer, role, 'data', baseline_cache)
-            sham = measure(model, tok, pairs, layer, role, 'sham', baseline_cache)
-            unrelated = measure(model, tok, pairs, layer, role, 'unrelated', baseline_cache)
-            verdict = classify(primary, sham, unrelated)
-            result['roles'][f'L{layer}:{role}'] = {
-                'primary': primary, 'sham': sham, 'unrelated': unrelated, 'verdict': verdict}
-            done += 1
-            print(f'[{done}/{total}] L{layer} {role} flips={primary["flips"]}/'
-                  f'{primary["N_valid"]} rate={primary["rate"]} sham_n={sham["N_valid"]} '
-                  f'unrelated_n={unrelated["N_valid"]} {verdict}', flush=True)
-    candidates = [k for k, v in result['roles'].items()
-                  if v['verdict'] == 'candidate_causal_position']
-    result['candidates'] = candidates
-    print(f'result={write_result(result)} candidates={candidates}', flush=True)
+    try:
+        gate_contrast(contrasts)
+    except AssertionError as exc:
+        diagnostic = {'schema': 'binding-pathway-preflight-gate-v1', 'verdict': 'ABORTED',
+                      'reason': str(exc), 'contrast_tolerance': CONTRAST_TOLERANCE,
+                      'min_preflight_samples': MIN_PREFLIGHT_SAMPLES,
+                      'preflight_contrast': contrasts}
+        print(f'preflight gate failed; diagnostic={write_artifact(diagnostic, "preflight-gate.json")}',
+              flush=True)
+        raise
+    result = execute_scan(model, tok, pairs, contrasts, result)
+    print(f'result={write_result(result)} candidates={result["candidates"]}', flush=True)
 
 
 if __name__ == '__main__':

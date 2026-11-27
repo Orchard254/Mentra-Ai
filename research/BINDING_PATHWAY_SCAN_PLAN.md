@@ -75,8 +75,14 @@ construction requires equal spans at the six passage roles; query-side roles (`q
 `query_group`, `final_prompt_token`) are answer-side controls and are reported unavailable when
 ByteBPE merges make their spans unequal.
 
-All scientific gates (`N_valid ≥ 40`, ≥0.20 candidate, ≤0.10 no-transfer, inconclusive band,
-sham ≤0.05, unrelated ≤0.10, L0–L3) are unchanged.
+**Enforced preflight gate (Task 3):** each required passage role/layer must have at least
+`MIN_PREFLIGHT_SAMPLES = 3` valid sampled pairs and `min_abs_diff > 1e-6`. Query-side roles are
+answer-side controls: they are reported unavailable when spans differ, and are only gated when they
+do have sufficient samples. `main()` aborts before the scan loop on any gate failure and writes a
+`preflight-gate.json` diagnostic with the failing values. No scientific threshold is relaxed:
+`N_valid ≥ 40`, ≥0.20 candidate, ≤0.10 no-transfer, inconclusive band, sham ≤0.05, unrelated ≤0.10
+and L0–L3 are unchanged. A contrast difference proves causal influence under this intervention,
+not an isolated representation of subject-to-chain knowledge.
 
 ## Decision rule
 

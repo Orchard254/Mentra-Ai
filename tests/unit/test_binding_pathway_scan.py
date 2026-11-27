@@ -132,6 +132,55 @@ def test_result_writing_is_unique_and_immutable(tmp_path, monkeypatch):
     assert first != second and first.is_file() and second.is_file()
 
 
+def passing_contrasts():
+    report = {}
+    for layer in scan.LAYERS:
+        for role in scan.ROLES:
+            required = role in scan.TRANSFER_ROLES
+            report[f'L{layer}:{role}'] = {
+                'samples': 5 if required else 0,
+                'min_abs_diff': 1e-3 if required else None,
+                'max_abs_diff': 1e-2 if required else None,
+                'contrast_at_samples': required,
+            }
+    return report
+
+
+def test_failed_preflight_contrast_prevents_scan_execution(monkeypatch):
+    contrasts = passing_contrasts()
+    contrasts['L0:passage_subject']['min_abs_diff'] = 0.0
+    contrasts['L0:passage_subject']['contrast_at_samples'] = False
+    calls = []
+
+    def fake_measure(*args, **kwargs):
+        calls.append(args)
+        return {'N_valid': 60, 'rate': 0.0}
+
+    monkeypatch.setattr(scan, 'measure', fake_measure)
+    with pytest.raises(AssertionError, match='preflight contrast gate failed'):
+        scan.execute_scan(object(), object(), [], contrasts, {'roles': {}})
+    assert calls == []
+
+
+def test_insufficient_preflight_samples_prevent_scan_execution(monkeypatch):
+    contrasts = passing_contrasts()
+    contrasts['L2:category_c_relation_object']['samples'] = 1
+    monkeypatch.setattr(scan, 'measure', lambda *args, **kwargs: pytest.fail('scan started'))
+    with pytest.raises(AssertionError, match='only 1 preflight samples'):
+        scan.execute_scan(object(), object(), [], contrasts, {'roles': {}})
+
+
+def test_passing_preflight_permits_scan_execution(monkeypatch):
+    contrasts = passing_contrasts()
+    assert scan.gate_contrast(contrasts) is True
+    monkeypatch.setattr(scan, 'measure', lambda *args, **kwargs: {
+        'N_valid': 60, 'rate': 0.0, 'flips': 0})
+    monkeypatch.setattr(scan, 'classify', lambda *args: 'no_detectable_transfer')
+    result = scan.execute_scan(object(), object(), [], contrasts, {'roles': {}})
+    assert len(result['roles']) == len(scan.LAYERS) * len(scan.ROLES)
+    assert result['candidates'] == []
+
+
 def test_checkpoint_mismatch_is_rejected(monkeypatch):
     if not (ROOT / 'output/academy/ledger/accepted.json').is_file():
         pytest.skip('protected ledger not provisioned')

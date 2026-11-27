@@ -10,15 +10,20 @@ passage, in a form that generalizes to **subjects held out from the probe's trai
 
 ## Data
 
-Receipt-verified three-hop TRAIN rows (generator seed 27182), parsed into passage, subject `a` and
-true superfamily `s` (`animal`/`plant`/`artifact`). One row per passage. Subjects are split into
-disjoint train/test pools with a fixed seed; every test subject is absent from probe training.
-Prompts are passage-only (no question text), so labels are not visible in the input.
+Receipt-verified category-lesson TRAIN rows (generator seed 27182), parsed into a passage of the
+form `<subject> is a <category>.`, with the label defined as `SUPERFAMILY[category]` giving three
+real classes (`animal`/`plant`/`artifact`). One row per passage. Subjects are split into disjoint
+train/test pools with a fixed seed; every test subject is absent from probe training.
+
+The category label appears *after* the subject in a causally masked Transformer, so at the subject
+token the superfamily cannot be read from future tokens. This is the control against trivial label
+readout; the positive control below verifies the probe can read subject identity at that position.
 
 ## Method
 
-- Capture the complete residual-stream output of block L (L0–L3) at the final passage token via a
-  forward hook, under `@torch.no_grad()` with the accepted checkpoint loaded by expected SHA.
+- Capture the complete residual-stream output of block L (L0–L3) at the **subject token** (first
+  token of the passage) via a forward hook, under `@torch.no_grad()` with the accepted checkpoint
+  loaded by expected SHA. Per-class recall, test prompts and the label permutation are archived.
 - Fit a fixed-alpha ridge probe from hidden states to superfamily on train subjects; evaluate on
   held-out subjects. Report accuracy and per-class recall.
 - **Positive control** (instrument validity): identity probe on a row-random split over the SAME

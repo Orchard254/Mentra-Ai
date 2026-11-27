@@ -13,9 +13,10 @@ import representation_probe as probe
 def test_trained_rows_are_receipt_verified_and_have_valid_labels():
     rows = probe.load_rows()
     assert rows
-    assert {row['label'] for row in rows} <= {'animal', 'plant', 'artifact'}
+    assert {row['label'] for row in rows} == {'animal', 'plant', 'artifact'}
     assert len({row['id'] for row in rows}) == len(rows)
     assert all(row['passage'] and ' Is ' not in row['passage'] for row in rows)
+    assert all(row['passage'].startswith(row['subject']) for row in rows)
 
 
 def test_subject_split_is_disjoint_and_deterministic():
@@ -39,6 +40,8 @@ def test_adjudication_enforces_controls_and_bands():
     assert probe.adjudicate(layers)['verdict'] == 'RELATION_CODE_DETECTED'
     layers['0']['relation_accuracy'] = 0.32
     assert probe.adjudicate(layers)['verdict'] == 'NO_GENERALIZING_RELATION_CODE'
+    layers['0']['relation_accuracy'] = 0.40  # margin exactly 0.10: inconclusive by prereg
+    assert probe.adjudicate(layers)['verdict'] == 'INCONCLUSIVE'
     layers['0']['relation_accuracy'] = 0.38
     assert probe.adjudicate(layers)['verdict'] == 'INCONCLUSIVE'
     layers['0']['identity_accuracy'] = 0.50

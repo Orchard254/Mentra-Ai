@@ -21,8 +21,14 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from mentra.artifacts.language import load, tokenizer_from_state
 from mentra.modeling.language import LanguageConfig, LanguageModel
-from three_hop_lesson import TRAIN_NONCE, TRAIN_THIRD, build_3hop_rows
+from category_relation_lesson import (TRAIN_NONCE as CAT_NONCE, TRAIN_FORMS, SUPERFAMILY,
+                                      build_category_rows)
+from binding_pathway_scan import overlap_span
 import binding_exposure_audit as audit
+
+_FIRST_FACT = re.compile(r'^(?P<a>[a-z]+) (?:is a young |is a |belongs to the |is one of the |'
+                         r'is a member of the |is an example of a )(?P<c>[a-z]+)(?: group)?\.$')
+_QUERY_START = re.compile(r'^(.*?\.) (?:Is|Does) ')
 
 SEED = 27182
 LAYERS = (0, 1, 2, 3)
@@ -36,22 +42,24 @@ EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29
 
 
 def load_rows() -> list[dict]:
+    """Receipt-verified category rows: passage states a category, label is its superfamily.
+
+    The superfamily is only readable AFTER the subject token because the passage is causal;
+    probing at the subject position therefore cannot trivially read the answer from the future.
+    """
     receipts = audit.build_exposure()['receipts']
     rows = []
-    for row in build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', SEED, 3000):
+    for row in build_category_rows(CAT_NONCE, TRAIN_FORMS, 'train', SEED, 1200):
         if receipts.get(row['id']) != row['sha256']:
             continue
-        first, answer = row['text'].split('\n')
-        if answer.strip().rstrip('.') != 'yes':
+        first = row['text'].split('\n')[0]
+        query = _QUERY_START.match(first)
+        fact = _FIRST_FACT.match(query.group(1)) if query else None
+        if fact is None or fact['c'] not in SUPERFAMILY:
             continue
-        passage = first.split(' Is ')[0]
-        subject = passage.split(' is a young ')[0]
-        third = re.search(r'(?:is in|belongs to|is a member of) the ([a-z]+) group\.$', passage)
-        if third is None:
-            continue
-        superfamily = third.group(1)
-        rows.append({'passage': passage, 'subject': subject, 'label': superfamily,
-                     'id': row['id'], 'sha256': row['sha256']})
+        rows.append({'passage': query.group(1), 'subject': fact['a'],
+                     'label': SUPERFAMILY[fact['c']], 'id': row['id'],
+                     'sha256': row['sha256']})
     return rows
 
 
@@ -63,15 +71,23 @@ def split_subjects(rows: list[dict]) -> tuple[set[str], set[str]]:
 
 
 @torch.no_grad()
-def capture(model, tok, passages: list[str], layer: int) -> np.ndarray:
+def capture(model, tok, passages: list[str], layer: int, subjects: list[str] | None = None) -> np.ndarray:
+    """Capture the residual stream at the subject token, or the final token if no subject."""
     vectors = []
-    for passage in passages:
+    for index, passage in enumerate(passages):
         ids = [1, *tok.encode(passage)]
         tokens = torch.tensor([ids], dtype=torch.long)
+        if subjects is None:
+            position = len(ids) - 1
+        else:
+            span = overlap_span(tok, passage, subjects[index], 0)
+            if span is None:
+                raise AssertionError(f'subject span not found: {subjects[index]}')
+            position = span[0]
         captured = {}
 
         def hook(module, inputs, output):
-            captured['value'] = output[0, -1, :].detach().clone()
+            captured['value'] = output[0, position, :].detach().clone()
 
         handle = model.blocks[layer].register_forward_hook(hook)
         try:
@@ -93,22 +109,36 @@ def accuracy(predictions: np.ndarray, labels: np.ndarray) -> float:
     return float(np.mean(predictions.argmax(axis=1) == labels))
 
 
+def per_class_recall(predictions: np.ndarray, labels: np.ndarray, classes: int) -> list[float]:
+    return [float(np.mean(labels[predictions == i] == i)) if np.any(predictions == i) else 0.0
+            for i in range(classes)]
+
+
 def evaluate(model, tok, train_rows: list[dict], test_rows: list[dict],
-             layer: int, shuffle_labels: bool, label_field: str = 'label') -> float:
+             layer: int, shuffle_labels: bool, label_field: str = 'label') -> dict:
     classes = sorted({row[label_field] for row in train_rows + test_rows})
     index = {name: i for i, name in enumerate(classes)}
 
-    def encode(rows):
-        return np.eye(len(classes))[np.asarray([index[row[label_field]] for row in rows])]
+    def indices(rows):
+        return np.asarray([index[row[label_field]] for row in rows])
 
-    train_y = encode(train_rows)
+    train_indices = indices(train_rows)
+    train_y = np.eye(len(classes))[train_indices]
+    permutation = list(range(len(train_rows)))
     if shuffle_labels:
-        shuffled = train_y.copy()
-        random.Random(SEED + layer).shuffle(shuffled)
-        train_y = shuffled
-    train_x = capture(model, tok, [row['passage'] for row in train_rows], layer)
-    test_x = capture(model, tok, [row['passage'] for row in test_rows], layer)
-    return accuracy(ridge_probe(train_x, train_y, test_x), encode(test_rows))
+        random.Random(SEED + layer).shuffle(permutation)
+        train_y = train_y[permutation]
+    train_x = capture(model, tok, [row['passage'] for row in train_rows], layer,
+                      [row['subject'] for row in train_rows])
+    test_x = capture(model, tok, [row['passage'] for row in test_rows], layer,
+                     [row['subject'] for row in test_rows])
+    predictions = ridge_probe(train_x, train_y, test_x).argmax(axis=1)
+    test_labels = indices(test_rows)
+    return {'accuracy': round(accuracy(predictions, test_labels), 4),
+            'per_class_recall': [round(value, 4) for value in
+                                 per_class_recall(predictions, test_labels, len(classes))],
+            'shuffle_permutation': permutation if shuffle_labels else None,
+            'prompts_sample': [row['passage'] for row in test_rows[:10]]}
 
 
 def adjudicate(layers: dict) -> dict:
@@ -117,8 +147,8 @@ def adjudicate(layers: dict) -> dict:
     if not positive_ok or not shuffle_ok:
         return {'verdict': 'INSTRUMENT_INVALID'}
     best = max(layers.items(), key=lambda kv: kv[1]['relation_accuracy'])
-    margin = best[1]['relation_accuracy'] - best[1]['shuffle_accuracy']
-    if margin >= DETECT_MARGIN:
+    margin = round(best[1]['relation_accuracy'] - best[1]['shuffle_accuracy'], 4)
+    if margin > DETECT_MARGIN:
         verdict = 'RELATION_CODE_DETECTED'
     elif margin <= NO_DETECT_MARGIN:
         verdict = 'NO_GENERALIZING_RELATION_CODE'
@@ -164,11 +194,18 @@ def main() -> None:
         cut = len(identity_rows) // 2
         identity = evaluate(model, tok, identity_rows[:cut], identity_rows[cut:],
                             layer, shuffle_labels=False, label_field='subject')
-        result['layers'][str(layer)] = {'relation_accuracy': round(relation, 4),
-                                        'shuffle_accuracy': round(shuffled, 4),
-                                        'identity_accuracy': round(identity, 4)}
-        print(f'L{layer} relation={relation:.4f} shuffle={shuffled:.4f} '
-              f'identity={identity:.4f}', flush=True)
+        result['layers'][str(layer)] = {
+            'relation_accuracy': relation['accuracy'],
+            'relation_per_class_recall': relation['per_class_recall'],
+            'shuffle_accuracy': shuffled['accuracy'],
+            'shuffle_permutation': shuffled['shuffle_permutation'],
+            'identity_accuracy': identity['accuracy'],
+            'identity_per_class_recall': identity['per_class_recall'],
+            'test_prompts_sample': relation['prompts_sample'],
+        }
+        print(f'L{layer} relation={relation["accuracy"]:.4f} '
+              f'shuffle={shuffled["accuracy"]:.4f} identity={identity["accuracy"]:.4f}',
+              flush=True)
 
     result.update(adjudicate(result['layers']))
     out = ROOT / 'output/representation-probe'

@@ -23,3 +23,24 @@ stopped and its partial output removed. Accepted `c91a3c2d…` and all gates are
 - Accepted checkpoint file SHA re-verified against the ledger; weights `c91a3c2d…`.
 
 No full scan was started after these corrections; owner authorization is still required.
+
+## Task 2 — causal contrast redesign (2026-11-27, before execution)
+
+| Finding | Resolution |
+|---|---|
+| Donor and recipient shared the identical passage and subject, differing only in query group, so earlier activations were necessarily identical under causal attention | Pairs now use different subjects and different chains (`a`, `b`, `c` differ), with independently verified opposite answers (`yes` / `no`) and different passages |
+| No receipt-verified three-hop pair can share a query superfamily and have opposite answers (all `yes` rows query `animal`; all `no` rows query `artifact`/`plant`) | Recorded as Amendment 2 in the preregistration before execution; query-side roles are answer-side controls, not subject-transfer tests |
+| Identical-activation interventions would produce meaningless zero results | `CONTRAST_TOLERANCE = 1e-6` preflight plus per-pair activation comparison; pairs without contrast at a role are skipped and counted; query-side unequal spans are reported unavailable |
+| Occurrence matching could select substrings | `overlap_span()` now requires whole-word byte boundaries |
+| Relative checkpoint paths could fail outside the repo root | `verify_provenance()` resolves relative paths against `ROOT` |
+| Runtime estimate used an unverified constant | Measured five-generation benchmark supplies `seconds_per_generation`; estimate is explicitly derived from that measurement |
+| Sham/no-op and unrelated controls needed revisiting | Sham captures only the recipient's own activation; unrelated donor is a `no`-answer row from a genuinely different passage with contrast checked |
+
+Verification actually executed after Task 2:
+- `python -m pytest -q tests/unit/test_binding_pathway_scan.py` → **9 passed**
+- `python -m pytest -q` → **374 passed**
+- `python -m py_compile scripts/binding_pathway_scan.py` → exit `0`
+- Receipt-verified contrasting pairs build successfully (5-pair smoke: different subjects/chains, opposite answers, equal passage-role spans).
+- Accepted checkpoint SHA re-verified; `c91a3c2d…` unchanged. No full scan executed; no result directory exists.
+
+Owner authorization is still required before the scan may run.

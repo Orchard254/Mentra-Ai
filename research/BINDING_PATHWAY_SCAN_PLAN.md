@@ -54,6 +54,30 @@ Recorded before execution; no thresholds or gates are relaxed.
 - **Efficiency**: baseline answers are cached per recipient prompt, sham avoids a redundant donor
   capture, and flushed progress plus a preflight estimate are printed. No full run is authorized.
 
+## Amendment 2 — causal contrast redesign (2026-11-27, before execution)
+
+The prior construction paired a donor and recipient with the **same passage and subject**, differing
+only in query group. Under causal attention their earlier activations are identical, so zero transfer
+at passage roles would be an artefact of the design, not evidence about representation.
+
+Verified constraint: among receipt-verified three-hop TRAIN rows, every `yes` row queries the
+superfamily `animal`, while every `no` row queries `artifact` or `plant`. Therefore no pair can have
+both opposite answers **and** an identical query superfamily. This is recorded as a preregistered
+deviation, not discovered after a run.
+
+Redesigned pairs: donor and recipient use **different subjects and different chains** (different
+`a`, `b`, `c`), with independently verified opposite answers (`yes` vs `no`), identical template
+structure and equal role spans. Their query superfamilies necessarily differ; `query_group` and
+`final_prompt_token` are therefore treated as answer-side controls, not subject-transfer tests.
+Every investigated role must show a real donor/recipient activation contrast in preflight above
+`CONTRAST_TOLERANCE = 1e-6`; pairs without contrast at that role are skipped and counted. Pair
+construction requires equal spans at the six passage roles; query-side roles (`query_subject`,
+`query_group`, `final_prompt_token`) are answer-side controls and are reported unavailable when
+ByteBPE merges make their spans unequal.
+
+All scientific gates (`N_valid ≥ 40`, ≥0.20 candidate, ≤0.10 no-transfer, inconclusive band,
+sham ≤0.05, unrelated ≤0.10, L0–L3) are unchanged.
+
 ## Decision rule
 
 Report the full role×layer table with valid denominators. If at least one role/layer clears the

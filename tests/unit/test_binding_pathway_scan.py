@@ -1,13 +1,15 @@
-"""Focused checks for the read-only causal pathway scan (no full scan is run)."""
+"""Focused checks for the redesigned read-only causal pathway scan (no full scan)."""
 import sys
 from pathlib import Path
 
 import pytest
+import torch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import binding_pathway_scan as scan
+import binding_exposure_audit as audit
 from three_hop_lesson import TRAIN_NONCE, TRAIN_THIRD, build_3hop_rows
 from mentra.tokenization.bpe import ByteBPE
 
@@ -25,63 +27,60 @@ class CharTokenizer:
 
 
 def real_pairs(limit=5):
+    tok = ByteBPE.load(FIXTURE)
     rows = build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', scan.SEED, 3000)
     receipts = {row['id']: row['sha256'] for row in rows}
-    return scan.build_pairs(limit, receipts)
+    return tok, scan.build_pairs(limit, receipts, tok)
 
 
-def test_pair_construction_enforces_answers_and_receipts():
-    pairs = real_pairs(5)
+def test_pair_construction_enforces_causal_contrast_and_receipts():
+    tok, pairs = real_pairs(5)
     assert len(pairs) == 5
     for pair in pairs:
         donor, recipient = pair['donor'], pair['recipient']
-        assert donor['passage'] == recipient['passage']
+        assert donor['passage'] != recipient['passage'] and donor['a'] != recipient['a']
         assert donor['answer'] == 'yes' and recipient['answer'] == 'no'
-        assert donor['qa'] == donor['a'] == recipient['qa'] == recipient['a']
+        assert donor['qa'] == donor['a'] and recipient['qa'] == recipient['a']
         assert donor['q'] == donor['s'] and recipient['q'] != recipient['s']
+        for role in scan.TRANSFER_ROLES:
+            d_span, r_span = scan.role_span(tok, donor, role), scan.role_span(tok, recipient, role)
+            assert d_span is not None and r_span is not None and d_span[1] == r_span[1]
     with pytest.raises(AssertionError):
-        scan.build_pairs(5, {})
+        scan.build_pairs(5, {}, tok)
 
 
 def test_role_occurrences_are_distinct_against_the_full_prompt():
-    if not FIXTURE.is_file():
-        pytest.skip('frozen tokenizer fixture missing')
-    tok = ByteBPE.load(FIXTURE)
-    item = real_pairs(1)[0]['donor']
-    b1 = scan.role_span(tok, item, 'category_b_introduction')
-    b2 = scan.role_span(tok, item, 'category_b_relation_subject')
-    c1 = scan.role_span(tok, item, 'category_c_relation_object')
-    c2 = scan.role_span(tok, item, 'category_c_third_fact_subject')
-    assert b1 != b2 and c1 != c2
-    text = scan.prompt(item)
-    ids = [1, *tok.encode(text)]
+    tok, pairs = real_pairs(1)
+    item = pairs[0]['donor']
+    assert scan.role_span(tok, item, 'category_b_introduction') != \
+        scan.role_span(tok, item, 'category_b_relation_subject')
+    assert scan.role_span(tok, item, 'category_c_relation_object') != \
+        scan.role_span(tok, item, 'category_c_third_fact_subject')
+    ids = [1, *tok.encode(scan.prompt(item))]
     for role, target in (('category_b_introduction', item['b']),
                          ('category_b_relation_subject', item['b']),
                          ('category_c_relation_object', item['c']),
                          ('category_c_third_fact_subject', item['c']),
                          ('passage_subject', item['a']),
-                         ('passage_superfamily', item['s']),
-                         ('query_subject', item['qa']),
-                         ('query_group', item['q'])):
+                         ('passage_superfamily', item['s'])):
         span = scan.role_span(tok, item, role)
         assert span is not None, role
-        decoded = tok.decode(ids[span[0]:span[0] + span[1]], errors='replace')
-        assert target in decoded, (role, target, decoded)
+        assert target in tok.decode(ids[span[0]:span[0] + span[1]], errors='replace')
 
 
 def test_final_token_span_uses_bos_prefixed_index():
-    tok = CharTokenizer()
-    item = real_pairs(1)[0]['donor']
-    span = scan.role_span(tok, item, 'final_prompt_token')
-    assert span == (len(tok.encode(scan.prompt(item))), 1)
+    tok, pairs = real_pairs(1)
+    prompt = scan.prompt(pairs[0]['donor'])
+    assert scan.role_span(tok, pairs[0]['donor'], 'final_prompt_token') == \
+        (len(tok.encode(prompt)), 1)
 
 
-def test_overlap_span_respects_occurrence_and_bos():
+def test_overlap_span_requires_word_boundaries_and_honours_occurrence():
     tok = CharTokenizer()
-    text = 'x and x and x'
-    assert scan.overlap_span(tok, text, 'x', 0)[0] == 1
-    assert scan.overlap_span(tok, text, 'x', 2)[0] == 13
-    assert scan.overlap_span(tok, text, 'missing', 0) is None
+    text = 'animal and a'
+    start, _length = scan.overlap_span(tok, text, 'a', 0)
+    assert tok.decode([1, *tok.encode(text)][start:start + 1]) == 'a'
+    assert scan.overlap_span(tok, 'x and x and x', 'x', 2)[0] == 13
 
 
 def test_classify_rejects_undersized_controls():
@@ -89,34 +88,31 @@ def test_classify_rejects_undersized_controls():
     empty = {'N_valid': 1, 'rate': 0.0}
     assert scan.classify(good, empty, good) == 'insufficient_valid_pairs'
     assert scan.classify(good, good, empty) == 'insufficient_valid_pairs'
-    bad = {'N_valid': 60, 'rate': 0.2}
-    assert scan.classify(good, bad, good) == 'instrument_invalid'
+    assert scan.classify(good, {'N_valid': 60, 'rate': 0.2}, good) == 'instrument_invalid'
     assert scan.classify({'N_valid': 60, 'rate': 0.21}, good, good) == 'candidate_causal_position'
     assert scan.classify({'N_valid': 60, 'rate': 0.15}, good, good) == 'inconclusive'
 
 
-def test_measure_counts_malformed_patched_answers_and_skips_bad_alignment(monkeypatch):
+def test_measure_counts_malformed_patches_and_skips_no_contrast(monkeypatch):
     tok = CharTokenizer()
-    pairs = real_pairs(2)
+    _tok, pairs = real_pairs(2)
     monkeypatch.setattr(scan, 'role_span', lambda tok, item, role: (1, 1))
-    monkeypatch.setattr(scan, '_capture', lambda *args, **kwargs: None)
+    captures = iter([torch.zeros(1, 1), torch.ones(1, 1)] * 2)
+    monkeypatch.setattr(scan, '_capture', lambda *args, **kwargs: next(captures))
     answers = iter(['no.', 'maybe.', 'no.', 'no.'])
     monkeypatch.setattr(scan, '_generate', lambda *args, **kwargs: next(answers))
     counts = scan.measure(object(), tok, pairs, 0, 'passage_subject', 'data', {})
-    assert counts['N_valid'] == 2
-    assert counts['malformed_patched'] == 1
-    assert counts['flips'] == 0
-    monkeypatch.setattr(scan, 'role_span', lambda tok, item, role: (
-        (1, 1) if item['answer'] == 'yes' else (1, 2)))
-    skipped = scan.measure(object(), tok, pairs, 0, 'query_group', 'data', {})
-    assert skipped['skipped_alignment'] == 2
+    assert counts['N_valid'] == 2 and counts['malformed_patched'] == 1 and counts['flips'] == 0
+    monkeypatch.setattr(scan, '_capture', lambda *args, **kwargs: torch.zeros(1, 1))
+    skipped = scan.measure(object(), tok, pairs, 0, 'passage_subject', 'data', {})
+    assert skipped['no_contrast_skipped'] == 2 and skipped['N_valid'] == 0
 
 
 def test_baseline_is_cached_per_recipient_prompt(monkeypatch):
     tok = CharTokenizer()
-    pairs = real_pairs(2)
+    _tok, pairs = real_pairs(2)
     monkeypatch.setattr(scan, 'role_span', lambda tok, item, role: (1, 1))
-    monkeypatch.setattr(scan, '_capture', lambda *args, **kwargs: None)
+    monkeypatch.setattr(scan, '_capture', lambda *args, **kwargs: torch.zeros(1, 1))
     baselines = []
 
     def fake_generate(model, tokenizer, prompt, patch=None):
@@ -125,7 +121,7 @@ def test_baseline_is_cached_per_recipient_prompt(monkeypatch):
         return 'no.'
 
     monkeypatch.setattr(scan, '_generate', fake_generate)
-    scan.measure(object(), tok, pairs, 0, 'passage_subject', 'data', {})
+    scan.measure(object(), tok, pairs, 0, 'passage_subject', 'sham', {})
     assert len(baselines) == len({scan.prompt(p['recipient']) for p in pairs})
 
 

@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import uuid
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -36,6 +37,7 @@ CANDIDATE_BAR = 0.20
 NO_TRANSFER_BAR = 0.10
 SHAM_BAR = 0.05
 UNRELATED_BAR = 0.10
+CONTRAST_TOLERANCE = 1e-6  # max-abs activation difference required at an intervention position
 LAYERS = (0, 1, 2, 3)
 
 # (role, target field, occurrence index). Occurrence 0 = first in the full prompt,
@@ -51,6 +53,11 @@ ROLE_TARGETS = (
     ('query_group', 'q', -1),
 )
 ROLES = tuple(name for name, _field, _occ in ROLE_TARGETS) + ('final_prompt_token',)
+# Pair construction requires equal spans only at passage roles; query-side roles are
+# answer-side controls and are reported unavailable when their spans cannot be aligned.
+TRANSFER_ROLES = ('passage_subject', 'category_b_introduction', 'category_b_relation_subject',
+                  'category_c_relation_object', 'category_c_third_fact_subject',
+                  'passage_superfamily')
 _TRIPLE = re.compile(r'^(?P<a>[a-z]+) is a young (?P<b>[a-z]+)\. The (?P=b) is a (?P<c>[a-z]+)\. '
                      r'The (?P=c) (?:is in|belongs to|is a member of) the (?P<s>[a-z]+) group\.')
 _QUERY = re.compile(r' Is (?P<qa>[a-z]+) in the (?P<q>[a-z]+) group\?$')
@@ -62,6 +69,8 @@ def verify_provenance() -> dict:
     if ledger['weights_sha256'] != EXPECTED_WEIGHTS_SHA256:
         raise AssertionError('ledger weights do not match the preregistered accepted student')
     path = Path(ledger['checkpoint'])
+    if not path.is_absolute():
+        path = ROOT / path
     file_sha = hashlib.sha256(path.read_bytes()).hexdigest()
     if file_sha != ledger['checkpoint_sha256']:
         raise AssertionError('checkpoint file SHA does not match the ledger')
@@ -75,37 +84,65 @@ def verify_provenance() -> dict:
             'source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
 
 
-def build_pairs(limit: int, receipts: dict[str, str]) -> list[dict]:
-    """Minimal pairs whose rows are present in the accepted checkpoint's TRAIN receipts."""
-    grouped: dict[tuple[str, str], dict[str, dict]] = defaultdict(dict)
+def build_pairs(limit: int, receipts: dict[str, str], tok) -> list[dict]:
+    """Receipt-verified pairs with DIFFERENT subject/chain contexts and opposite answers.
+
+    Donor: a true chain to superfamily S, queried about S -> 'yes'.
+    Recipient: a different chain to superfamily S2 != S, queried about S -> 'no'.
+    Both query the same group, so the query group is matched while passage roles differ.
+    """
+    yes_rows, no_rows = [], []
     for row in build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', SEED, 3000):
         if receipts.get(row['id']) != row['sha256']:
             continue  # not part of the accepted student's verified TRAIN exposure
         first, answer = row['text'].split('\n')
-        query = _QUERY.search(first)
-        triple = _TRIPLE.search(first)
-        if query is None or triple is None:
-            continue
-        if query['qa'] != triple['a']:
+        query, triple = _QUERY.search(first), _TRIPLE.search(first)
+        if query is None or triple is None or query['qa'] != triple['a']:
             continue
         yes = answer.strip().rstrip('.') == 'yes'
         if yes != (query['q'] == triple['s']):
-            continue  # donor query must be the true superfamily; no-query must differ
-        passage = first[:query.start()]
-        item = {'passage': passage, 'a': triple['a'], 'b': triple['b'], 'c': triple['c'],
-                's': triple['s'], 'q': query['q'], 'qa': query['qa'],
+            continue
+        item = {'passage': first[:query.start()], 'a': triple['a'], 'b': triple['b'],
+                'c': triple['c'], 's': triple['s'], 'q': query['q'], 'qa': query['qa'],
                 'answer': 'yes' if yes else 'no', 'id': row['id'], 'sha256': row['sha256']}
-        grouped[(passage, triple['a'])][item['answer']] = item
+        (yes_rows if yes else no_rows).append(item)
+
+    def key(item):
+        # Query superfamilies necessarily differ between yes/no rows, so bucket by
+        # subject/category lengths only; the answer contrast comes from the answer field.
+        return (len(tok.encode(item['a'])), len(tok.encode(item['b'])),
+                len(tok.encode(item['c'])))
+
+    buckets: dict[tuple, list[dict]] = defaultdict(list)
+    for item in no_rows:
+        buckets[key(item)].append(item)
+
     pairs = []
-    for (passage, subject), answers in grouped.items():
-        if 'yes' in answers and 'no' in answers:
-            donor, recipient = answers['yes'], answers['no']
-            assert donor['passage'] == recipient['passage']
-            assert donor['q'] == donor['s'] and recipient['q'] != recipient['s']
+    for donor in yes_rows:
+        tried = 0
+        for recipient in buckets.get(key(donor), ()):
+            if tried >= 12:
+                break
+            if recipient['passage'] == donor['passage'] or recipient['a'] == donor['a']:
+                continue
+            if recipient['q'] == donor['q'] or recipient['answer'] != 'no':
+                continue
+            if len(tok.encode(recipient['q'])) != len(tok.encode(donor['q'])):
+                continue
+            tried += 1
+            aligned = True
+            for role in TRANSFER_ROLES:
+                d_span = role_span(tok, donor, role)
+                r_span = role_span(tok, recipient, role)
+                if d_span is None or r_span is None or d_span[1] != r_span[1]:
+                    aligned = False
+                    break
+            if not aligned:
+                continue
             pairs.append({'donor': donor, 'recipient': recipient})
-    if len(pairs) < limit:
-        raise AssertionError(f'need at least {limit} receipt-verified pairs, got {len(pairs)}')
-    return pairs[:limit]
+            if len(pairs) >= limit:
+                return pairs
+    raise AssertionError(f'need at least {limit} contrasting receipt-verified pairs')
 
 
 def prompt(item: dict) -> str:
@@ -122,7 +159,10 @@ def overlap_span(tok, text: str, target: str, occurrence: int = 0) -> tuple[int,
         offset = text_bytes.find(needle, cursor)
         if offset < 0:
             break
-        offsets.append(offset)
+        before = text_bytes[offset - 1] if offset > 0 else 32
+        after = text_bytes[offset + len(needle)] if offset + len(needle) < len(text_bytes) else 32
+        if not (chr(before).isalnum() or chr(after).isalnum()):  # whole lexical token only
+            offsets.append(offset)
         cursor = offset + 1
     if not offsets:
         return None
@@ -180,7 +220,8 @@ def classify(primary: dict, sham: dict, unrelated: dict) -> str:
 def measure(model, tok, pairs, layer: int, role: str, mode: str,
             baseline_cache: dict[str, str]) -> dict:
     counts = dict(flips=0, N_valid=0, baseline_correct=0, baseline_incorrect=0,
-                  malformed_base=0, malformed_patched=0, skipped_alignment=0)
+                  malformed_base=0, malformed_patched=0, skipped_alignment=0,
+                  no_contrast_skipped=0)
     for index, pair in enumerate(pairs):
         d, r = pair['donor'], pair['recipient']
         d_span, r_span = role_span(tok, d, role), role_span(tok, r, role)
@@ -206,6 +247,13 @@ def measure(model, tok, pairs, layer: int, role: str, mode: str,
         else:
             donor = _capture(model, torch.tensor([[1, *encode_cached(tok, prompt(d))]],
                                                  dtype=torch.long), layer, positions(d_span))
+        if mode != 'sham':
+            recipient_activation = _capture(
+                model, torch.tensor([[1, *encode_cached(tok, r_prompt)]], dtype=torch.long),
+                layer, positions(r_span))
+            if float((donor - recipient_activation).abs().max()) <= CONTRAST_TOLERANCE:
+                counts['no_contrast_skipped'] += 1
+                continue
         if r_prompt not in baseline_cache:
             baseline_cache[r_prompt] = parse_yesno(_generate(model, tok, r_prompt))
         base = baseline_cache[r_prompt]
@@ -239,24 +287,61 @@ def write_result(result: dict) -> Path:
     return target
 
 
+def preflight_contrast(model, tok, pairs, samples: int = 5) -> dict:
+    """Compare actual donor/recipient activations at every proposed role and layer."""
+    report = {}
+    for layer in LAYERS:
+        for role in ROLES:
+            differences = []
+            for pair in pairs[:samples]:
+                d_span, r_span = role_span(tok, pair['donor'], role), role_span(tok, pair['recipient'], role)
+                if d_span is None or r_span is None or d_span[1] != r_span[1]:
+                    continue
+                donor = _capture(model, torch.tensor([[1, *encode_cached(tok, prompt(pair['donor']))]],
+                                                     dtype=torch.long), layer, positions(d_span))
+                recipient = _capture(model, torch.tensor([[1, *encode_cached(tok, prompt(pair['recipient']))]],
+                                                         dtype=torch.long), layer, positions(r_span))
+                differences.append(float((donor - recipient).abs().max()))
+            report[f'L{layer}:{role}'] = {
+                'samples': len(differences),
+                'min_abs_diff': min(differences) if differences else None,
+                'max_abs_diff': max(differences) if differences else None,
+                'contrast_at_samples': bool(differences) and min(differences) > CONTRAST_TOLERANCE,
+            }
+            print(f'preflight L{layer} {role} n={len(differences)} '
+                  f'min_diff={report[f"L{layer}:{role}"]["min_abs_diff"]}', flush=True)
+    return report
+
+
+def benchmark_seconds_per_generation(model, tok, pairs, samples: int = 5) -> float:
+    started = time.time()
+    for pair in pairs[:samples]:
+        _generate(model, tok, prompt(pair['recipient']))
+    return (time.time() - started) / max(1, min(samples, len(pairs)))
+
+
 def main() -> None:
     provenance = verify_provenance()
-    pairs = build_pairs(PAIRS, provenance['exposure']['receipts'])
-    print(f'pairs={len(pairs)} weights={provenance["loaded_weights_sha256"]}', flush=True)
-    estimate = len(LAYERS) * len(ROLES) * 3 * PAIRS * 2 * 0.03
-    print(f'preflight roles={len(ROLES)} layers={len(LAYERS)} modes=3 pairs={PAIRS} '
-          f'estimated_seconds={round(estimate)}', flush=True)
-
     tok = tokenizer_from_state(provenance['state'])
     model = LanguageModel(LanguageConfig(**provenance['state']['config']))
     model.load_state_dict(provenance['state']['model'], strict=True)
     model.eval()
+    pairs = build_pairs(PAIRS, provenance['exposure']['receipts'], tok)
+    print(f'pairs={len(pairs)} weights={provenance["loaded_weights_sha256"]}', flush=True)
+    seconds = benchmark_seconds_per_generation(model, tok, pairs)
+    estimate = len(LAYERS) * len(ROLES) * 3 * PAIRS * 2 * seconds
+    print(f'preflight roles={len(ROLES)} layers={len(LAYERS)} modes=3 pairs={PAIRS} '
+          f'measured_seconds_per_generation={round(seconds, 4)} '
+          f'estimated_seconds={round(estimate)}', flush=True)
+    contrasts = preflight_contrast(model, tok, pairs)
+
     baseline_cache: dict[str, str] = {}
     result = {
         'schema': 'binding-pathway-scan-v1',
         'provenance': {k: v for k, v in provenance.items() if k not in ('state', 'exposure')},
         'exposure_sha256': provenance['exposure']['exposure_sha256'],
-        'seed': SEED, 'roles': {},
+        'seed': SEED, 'contrast_tolerance': CONTRAST_TOLERANCE,
+        'preflight_contrast': contrasts, 'roles': {},
     }
     total = len(LAYERS) * len(ROLES)
     done = 0

@@ -19,26 +19,45 @@ subject's residual activation from the donor into the recipient at the output of
 | L3 | 89 / 511 | 0.1483 | 0.1483 | 0.0000 | 0 / 89 = 0.000 | 80 / 80 = 1.000 | 0.000 / 0.000 / 0.000 / 0.000 |
 
 `M = 0.0000`, `M_neg = 0.0000`, `controls_ok = True`.
-Verdict: **`NO_USABLE_RELATION_IN_TESTED_PATHWAY`**, reason `negative`.
+Evaluator verdict: **`NO_USABLE_RELATION_IN_TESTED_PATHWAY`**, reason `negative`.
 
-## Interpretation
+## Interpretation — deliberately narrow
 
-The preregistered positive control now passes at L2/L3 (80/80 donor-answer transfers with sham and
-opposite-answer unrelated controls at 0.000), so the hook, position mapping and intervention are
-validated and source-specific. Under that validated intervention, transferring the queried subject's
-activation at the output of any block L0–L3 never changes the recipient's yes/no answer (0/89 at
-each layer), and all four negative controls stay at zero.
+The validated positive control is a **final prompt-position** intervention: at L2/L3 an answer-carrying
+donor activation transfers on 80/80 pairs, with sham and opposite-answer unrelated donors at 0.000.
+This establishes that the hooks can change behaviour and that the final-position intervention is
+source-specific. It does **not** validate the primary intervention's target — the queried-subject
+position is a different location, and its own positive-control attempts produced zero transfers.
 
-This is a **valid negative for the tested pathway**: the queried-subject token's residual stream at
-blocks L0–L3 of the accepted student does not carry a relation that this causal intervention can
-transfer to the answer. It is not a proof that the network contains no subject-specific relation —
-other token positions, attention paths, the final head, and nonlinear/distributed codes were not
-tested. It also does not retroactively validate the earlier failed control; that run remains invalid.
+Accordingly the defensible conclusion is:
+
+> **No transferable subject-specific relation was detected through the tested queried-subject
+> activation patch at blocks L0–L3.** The final-position control validates a different intervention
+> location, not the queried-subject patch itself.
+
+The result is informative but does not close the research question. It does not establish whether
+subject-to-chain information is absent, distributed across other positions, or inaccessible through
+this particular intervention. Untested alternatives include other token positions, attention paths,
+the final head, and nonlinear/distributed codes. The earlier instrument-invalid run is not
+retroactively validated by this one.
+
+### Evidence limits to keep with the result
+
+- The four negative controls all show 0 flips, but their valid denominators are small: sham and
+  passage-subject and unrelated-position have `N_valid = 8` per layer, and shuffle has `N_valid = 3`.
+  Zero rates there are encouraging but weak statistical assurance.
+- Primary baseline accuracy is 0.1483: 89 of 600 cases were baseline-correct and entered `N_valid`.
+  That meets the preregistered minimum of 60, but most primary questions were already answered
+  incorrectly before patching, which limits what a zero flip rate can show.
+- The evaluator's `NO_USABLE_RELATION_IN_TESTED_PATHWAY` label should be read together with these
+  limits and the target-position caveat above; it is not a claim that the student lacks internal
+  subject-to-chain knowledge.
 
 Combined with prior results (subject identity decodable on a failed research checkpoint; binding not
-linearly decodable there; four failed learning interventions), the most supported working diagnosis
-remains a representation/coordination bottleneck rather than a mere output-format problem. No new
-learning capability has been demonstrated by this run.
+linearly decodable there; four failed learning interventions), a representation/coordination
+bottleneck remains a **working hypothesis**, not an established diagnosis; this run does not close
+the alternative that the relation exists but is inaccessible to the tested intervention. No new
+learning capability has been demonstrated.
 
 ## Integrity
 

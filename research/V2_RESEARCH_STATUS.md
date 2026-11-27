@@ -5,11 +5,13 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
 ## 2026-11-27 update (amended main probe)
-- **Amended activation-interchange probe — valid negative in tested pathway**
+- **Amended activation-interchange probe — no transfer detected at the tested position**
   (`BINDING_ACTIVATION_PROBE_RESULT_V2.md`, `BINDING_ACTIVATION_PROBE_EVAL_RESULTS_V2.json`):
-  source-specific positive control passes at L2/L3 (80/80), all four negative controls 0.000; primary
-  queried-subject patch transfers 0/89 at every block, M=0.0000, verdict
-  `NO_USABLE_RELATION_IN_TESTED_PATHWAY`. Narrow causal result; no promotion, `c91a3c2d…` unchanged.
+  source-specific **final-position** positive control passes at L2/L3 (80/80); queried-subject patch
+  transfers 0/89 at every block, M=0.0000. The evaluator's `NO_USABLE_RELATION_IN_TESTED_PATHWAY`
+  is deliberately read narrowly: the final-position control does not validate the queried-subject
+  intervention, negative-control denominators are small (8/8/8/3), and baseline accuracy was 0.1483.
+  The research question stays open; no promotion, `c91a3c2d…` unchanged.
 
 ## 2026-11-27 update (amended control)
 - **Positive-control investigation — machinery validated, queried-entity signal absent at L0–L3**

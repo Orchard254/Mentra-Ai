@@ -308,29 +308,21 @@ def entity_case(agent: str, donor_agent: str, patient: str) -> tuple[str, str]:
             f'The {donor_agent} chased the {patient}. Who chased the {patient}?\n')
 
 
-def _entity_control(model, tok, layer, limit=100):
-    """Positive control: patch the queried patient activation from a valid donor example."""
-    flips = total = 0
-    nouns = [w for w in TRAIN_NOUNS if w.isalpha()]
-    candidates = [(a, b, x) for a in nouns for b in nouns for x in nouns
-                  if a != b and x not in (a, b)]
-    random.Random(SEED + layer).shuffle(candidates)
-    for agent, donor_agent, patient in candidates[:limit]:
-        rp, dp = entity_case(agent, donor_agent, patient)
-        r_span, d_span = entity_span(tok, rp, patient), entity_span(tok, dp, patient)
-        if r_span is None or d_span is None or r_span[1] != d_span[1]:
-            continue
-        donor = _capture(model, torch.tensor([[1, *encode_cached(tok, dp)]], dtype=torch.long), layer,
-                         list(range(d_span[0], d_span[0] + d_span[1])))
-        base_entity = parse_entity(_generate(model, tok, rp))
-        if base_entity != agent:  # recipient must be answered correctly at baseline
-            continue
-        patched_entity = parse_entity(_generate(
-            model, tok, rp, patch=(layer, list(range(r_span[0], r_span[0] + r_span[1])), donor)))
-        total += 1
-        if patched_entity == donor_agent:
-            flips += 1
-    return flips, total
+def _source_control(model, tok, layer, limit=80):
+    """Validated positive control: source-specific final-position activation transfer.
+
+    Uses the minimal-pair control validated in BINDING_POSITIVE_CONTROL_RESULT.md: a donor
+    answering 'yes', a recipient answering 'no', plus sham and opposite-answer unrelated
+    donors. All thresholds are the preregistered ones; only the control operation changed.
+    """
+    from binding_positive_control_probe import build_pairs, measure
+
+    pairs = build_pairs(limit)
+    primary = measure(model, tok, pairs, layer, 'final', 'data')
+    sham = measure(model, tok, pairs, layer, 'final', 'sham')
+    unrelated = measure(model, tok, pairs, layer, 'final', 'unrelated')
+    return {'flips': primary['flips'], 'total': primary['N_valid'], 'rate': primary['rate'],
+            'sham_rate': sham['rate'], 'unrelated_rate': unrelated['rate']}
 
 
 def token_evidence(tok, case) -> dict:
@@ -361,7 +353,11 @@ def adjudicate(layers: dict, controls: dict, entity_control: dict) -> dict:
     entity_ok = any(
         entity_control.get(k, {}).get('rate') is not None and
         entity_control[k]['rate'] >= ENTITY_CONTROL_BAR and
-        entity_control[k].get('total', 0) >= MIN_ENTITY_VALID
+        entity_control[k].get('total', 0) >= MIN_ENTITY_VALID and
+        (entity_control[k].get('sham_rate') is None or
+         entity_control[k]['sham_rate'] <= SHAM_BAR) and
+        (entity_control[k].get('unrelated_rate') is None or
+         entity_control[k]['unrelated_rate'] <= NEG_CONTROL_BAR)
         for k in valid)
     controls_ok = negative_controls_ok and entity_ok
     M = max((layers[k].get('flip_rate') if layers[k].get('flip_rate') is not None else 0.0)
@@ -431,7 +427,7 @@ def main() -> None:
         unrelated = _measure(model, tok, cases[:60], layer, 'unrelated_position')
         shuffle = _measure(model, tok, cases[:60], layer, 'shuffle')
         passage_subject = _measure(model, tok, cases[:60], layer, 'passage_subject')
-        ef, et = _entity_control(model, tok, layer, limit=80)
+        source_control = _source_control(model, tok, layer)
         n, f = data['N_valid'], data['flips']
         total = data['baseline_correct'] + data['baseline_incorrect'] + data['malformed_base']
         base_acc = data['baseline_correct'] / total if total else None
@@ -451,14 +447,14 @@ def main() -> None:
             name: round(counter['flips'] / counter['N_valid'], 4) if counter['N_valid'] else None
             for name, counter in control_items
         }
-        result['entity_control'][str(layer)] = {'flips': ef, 'total': et,
-                                                'rate': round(ef / et, 4) if et else None}
+        result['entity_control'][str(layer)] = source_control
         print(f'layer={layer} flips={f}/{n} baseline_correct={data["baseline_correct"]} '
               f'baseline_incorrect={data["baseline_incorrect"]} '
               f'patched_correct={data["patched_correct"]} '
               f'sham={result["controls"][str(layer)]["sham"]} '
               f'unrelated={result["controls"][str(layer)]["unrelated_position"]} '
-              f'shuffle={result["controls"][str(layer)]["shuffle"]} entity={ef}/{et}')
+              f'shuffle={result["controls"][str(layer)]["shuffle"]} '
+              f'source_control={source_control["flips"]}/{source_control["total"]}')
 
     decision = adjudicate(result['layers'], result['controls'], result['entity_control'])
     result.update(decision)

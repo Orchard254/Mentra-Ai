@@ -221,6 +221,25 @@ layer before any verdict applies.
 No threshold is relaxed after the run. No promotion, no change to `c91a3c2d…`, no architecture
 change without documented rationale and owner direction.
 
+## Amendment 2 — validated positive control for the main probe (2026-11-27)
+
+The main probe's original queried-entity positive control failed (0 flips / 80 pairs) even though a
+separate preregistered investigation validated the patching machinery with a source-specific control
+(`BINDING_POSITIVE_CONTROL_RESULT.md`: final-position donor transfers 120/120 at L2/L3, sham and
+opposite-answer unrelated donor 0.000; queried-subject transfer 0/120 at every layer).
+
+The main probe is therefore amended **before this run** as follows:
+- The positive control is now the validated **source-specific final-position control**: a donor with
+  answer `yes` from a minimal three-hop pair, patched at the last prompt-position residual of block
+  L; an unrelated donor with answer `no` from a different passage and a sham (own activation) are
+  measured as its controls. Gate: ≥0.90 donor-answer flips at some layer with ≥20 pairs, sham ≤0.05,
+  unrelated ≤0.10 — identical thresholds to the original control.
+- The queried-subject intervention remains the **primary measurement** and is reported descriptively
+  alongside the verdict; it is no longer used as the instrument's positive control.
+- `N_valid ≥ 60`, layers L0–L3, `M ≥ 0.20`, `M - M_neg ≥ 0.10`, `M ≤ 0.10` and the 0.10–0.20
+  inconclusive band are **unchanged**. The nine-exam exposure map and 600-case primary panel are
+  unchanged. The failed earlier runs are not reinterpreted.
+
 ## 4. Explicitly rejected next steps
 
 Repeating the auxiliary objective with more steps or a different λ; another prompt/tether variant;

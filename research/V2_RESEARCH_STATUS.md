@@ -4,6 +4,12 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 update (newest)
+- **Representation probe — INSTRUMENT INVALID** (`REPRESENTATION_PROBE_RESULT.md`,
+  `REPRESENTATION_PROBE_EVAL_RESULTS.json`): identity positive control 0.8538–0.8793, below the
+  preregistered 0.90 gate; relation accuracy equalled the majority baseline 0.5536 at L0–L3.
+  No representation conclusion drawn; no promotion, no training, `c91a3c2d…` frozen.
+
 ## 2026-11-27 update (evidence summary)
 - Consolidated decision record: [`BINDING_INVESTIGATION_SUMMARY.md`](BINDING_INVESTIGATION_SUMMARY.md)
   lists measured results, what is and is not established, the receipt constraint that blocks another

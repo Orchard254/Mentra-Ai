@@ -4,6 +4,13 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-27 update (closed instrument line)
+- **Activation-interchange line closed** (`BINDING_CONTROLLED_SCAN_PLAN.md`): the same-query
+  opposite-answer design requires counterfactual chain facts not present in the frozen curriculum;
+  counterfactual stimuli are not accepted as evidence of learned binding. No controlled scan was
+  executed. The earlier pathway scan remains an intervention map only. No promotion, no training,
+  `c91a3c2d…` unchanged. A future diagnostic must use semantically valid trained examples.
+
 ## 2026-11-27 update (authorized pathway scan)
 - **Pathway scan completed** (`BINDING_PATHWAY_SCAN_RESULT.md`, `BINDING_PATHWAY_SCAN_EVAL_RESULTS.json`):
   60 receipt-verified contrasting pairs; enforced preflight passed. Only the final prompt-token

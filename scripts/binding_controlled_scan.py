@@ -65,33 +65,36 @@ def build_controlled_pairs(tok, limit: int) -> list[dict]:
         raise AssertionError('no equal-span subject pairs in the frozen vocabulary')
 
     pairs = []
-    cursor = 0
-    while len(pairs) < limit:
-        group = available[cursor % len(available)]
-        offset = (cursor // len(available)) % max(1, len(group) - 1)
-        a1, a2 = group[offset], group[offset + 1]
-        cursor += 1
-        if len({p['donor']['a'] for p in pairs} | {a1}) < len(pairs) + 1:
-            continue  # require distinct donor subjects across the panel
-        donor = {'passage': f'{a1} is a young {DONOR_PARENT}. The {DONOR_PARENT} is a '
-                            f'{DONOR_CATEGORY}. The {DONOR_CATEGORY} is in the {QUERY_GROUP} group.',
-                 'a': a1, 'b': DONOR_PARENT, 'c': DONOR_CATEGORY, 's': QUERY_GROUP,
-                 'q': QUERY_GROUP, 'qa': a1, 'answer': 'yes'}
-        recipient = {'passage': f'{a2} is a young {RECIPIENT_PARENT}. The {RECIPIENT_PARENT} is a '
-                                f'{RECIPIENT_CATEGORY}. The {RECIPIENT_CATEGORY} is in the '
-                                f'{OTHER_GROUP} group.',
-                     'a': a2, 'b': RECIPIENT_PARENT, 'c': RECIPIENT_CATEGORY, 's': OTHER_GROUP,
-                     'q': QUERY_GROUP, 'qa': a2, 'answer': 'no'}
-        for item in (donor, recipient):
-            item['sha256'] = hashlib.sha256(prompt(item).encode()).hexdigest()
-            item['id'] = item['sha256'][:16]
-        if any(role_span(tok, donor, role) is None or role_span(tok, recipient, role) is None or
-               role_span(tok, donor, role)[1] != role_span(tok, recipient, role)[1]
-               for role in ROLES):
-            continue
-        pairs.append({'donor': donor, 'recipient': recipient})
+    used_donors: set[str] = set()
+    used_recipients: set[str] = set()
+    for group in available:
+        for offset in range(len(group) - 1):
+            if len(pairs) >= limit:
+                break
+            a1, a2 = group[offset], group[offset + 1]
+            if a1 in used_donors or a2 in used_recipients or a1 == a2:
+                continue  # both roles must be unique across the panel
+            donor = {'passage': f'{a1} is a young {DONOR_PARENT}. The {DONOR_PARENT} is a '
+                                f'{DONOR_CATEGORY}. The {DONOR_CATEGORY} is in the {QUERY_GROUP} group.',
+                     'a': a1, 'b': DONOR_PARENT, 'c': DONOR_CATEGORY, 's': QUERY_GROUP,
+                     'q': QUERY_GROUP, 'qa': a1, 'answer': 'yes'}
+            recipient = {'passage': f'{a2} is a young {RECIPIENT_PARENT}. The {RECIPIENT_PARENT} is a '
+                                    f'{RECIPIENT_CATEGORY}. The {RECIPIENT_CATEGORY} is in the '
+                                    f'{OTHER_GROUP} group.',
+                         'a': a2, 'b': RECIPIENT_PARENT, 'c': RECIPIENT_CATEGORY, 's': OTHER_GROUP,
+                         'q': QUERY_GROUP, 'qa': a2, 'answer': 'no'}
+            for item in (donor, recipient):
+                item['sha256'] = hashlib.sha256(prompt(item).encode()).hexdigest()
+                item['id'] = item['sha256'][:16]
+            if any(role_span(tok, donor, role) is None or role_span(tok, recipient, role) is None or
+                   role_span(tok, donor, role)[1] != role_span(tok, recipient, role)[1]
+                   for role in ROLES):
+                continue
+            used_donors.add(a1)
+            used_recipients.add(a2)
+            pairs.append({'donor': donor, 'recipient': recipient})
     if len(pairs) != limit:
-        raise AssertionError(f'need {limit} aligned controlled pairs, got {len(pairs)}')
+        raise AssertionError(f'need {limit} unique aligned controlled pairs, got {len(pairs)}')
     return pairs
 
 

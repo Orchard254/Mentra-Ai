@@ -55,3 +55,13 @@ receipt-verified same-query/opposite-answer pair with fully trained chain facts 
 Therefore this scan is **not authorized to run**. It needs an owner decision on whether to accept
 counterfactual chain facts as a valid causal-probe stimulus, or to close this instrument line.
 No scan result should be interpreted until that decision is recorded here before execution.
+
+## Closure decision recorded before any execution
+
+The activation-interchange line is **closed**. Counterfactual chain facts are not accepted as
+evidence of learned subject-to-chain binding, and no receipt-verified, span-aligned, same-query
+opposite-answer contrast exists under the frozen curriculum. The script and tests remain as a
+documented, non-executed artifact with an enforced uniqueness precondition; no scan result may be
+produced from them. The accepted `c91a3c2d…` checkpoint is unchanged and no training or promotion
+occurred. Any future diagnostic must use semantically valid trained examples and be preregistered
+separately.

@@ -29,6 +29,20 @@ def test_controlled_pairs_share_query_and_oppose_answers():
             assert d_span is not None and r_span is not None and d_span[1] == r_span[1], role
 
 
+def test_pairs_enforce_unique_subjects_and_clear_failure(monkeypatch):
+    tok = ByteBPE.load(FIXTURE)
+    pairs = controlled.build_controlled_pairs(tok, 5)
+    assert len({p['donor']['a'] for p in pairs}) == 5
+    assert len({p['recipient']['a'] for p in pairs}) == 5
+    monkeypatch.setattr(controlled, 'make_subjects', lambda tok, rng=None: ['alpha', 'beta'])
+    try:
+        controlled.build_controlled_pairs(tok, 5)
+    except AssertionError as exc:
+        assert 'unique aligned controlled pairs' in str(exc)
+    else:
+        raise AssertionError('insufficient unique pairs did not fail clearly')
+
+
 def test_deviation_is_recorded_in_preregistration():
     text = (ROOT / 'research/BINDING_CONTROLLED_SCAN_PLAN.md').read_text()
     assert 'not claimed as accepted TRAIN examples' in text

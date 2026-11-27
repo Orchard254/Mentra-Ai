@@ -68,8 +68,11 @@ def build_controlled_pairs(tok, limit: int) -> list[dict]:
     cursor = 0
     while len(pairs) < limit:
         group = available[cursor % len(available)]
-        a1, a2 = group[0], group[1]
+        offset = (cursor // len(available)) % max(1, len(group) - 1)
+        a1, a2 = group[offset], group[offset + 1]
         cursor += 1
+        if len({p['donor']['a'] for p in pairs} | {a1}) < len(pairs) + 1:
+            continue  # require distinct donor subjects across the panel
         donor = {'passage': f'{a1} is a young {DONOR_PARENT}. The {DONOR_PARENT} is a '
                             f'{DONOR_CATEGORY}. The {DONOR_CATEGORY} is in the {QUERY_GROUP} group.',
                  'a': a1, 'b': DONOR_PARENT, 'c': DONOR_CATEGORY, 's': QUERY_GROUP,
@@ -94,7 +97,7 @@ def build_controlled_pairs(tok, limit: int) -> list[dict]:
 
 def main() -> None:
     provenance = verify_provenance()
-    tok = toky(provenance['state'])
+    tok = tokenizer_from_state(provenance['state'])
     pairs = build_controlled_pairs(tok, PAIRS)
     print(f'pairs={len(pairs)} weights={provenance["loaded_weights_sha256"]}', flush=True)
     model = LanguageModel(LanguageConfig(**provenance['state']['config']))

@@ -42,3 +42,16 @@ but not proof of a dedicated representation: the pairs differ in more than one p
 result at a passage role means no transfer detected through that position under this intervention.
 
 No training, promotion, architecture change or checkpoint modification is authorized.
+
+## Unresolved limitation — execution paused (2026-11-27)
+
+Independent pre-run review found that this design still cannot fully remove the confound:
+`PARENT_CATEGORY_MAP` contains no parent mapping to a plant/artifact category, so the recipient's
+`is a young … / is a tree` chain is not a trained relation; the first version also used `tool` as a
+superfamily string, which is not a trained superfamily label. The novel-subject deviation is
+recorded, but the **counterfactual chain facts** are not. Under the frozen curriculum there is no
+receipt-verified same-query/opposite-answer pair with fully trained chain facts and aligned spans.
+
+Therefore this scan is **not authorized to run**. It needs an owner decision on whether to accept
+counterfactual chain facts as a valid causal-probe stimulus, or to close this instrument line.
+No scan result should be interpreted until that decision is recorded here before execution.

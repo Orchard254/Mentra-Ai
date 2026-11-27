@@ -37,6 +37,23 @@ position at L0–L3 does not.
   between → **inconclusive** for that position. No post-hoc band shifting.
 - No learning claim, no gate change, no new training objective from this scan alone.
 
+## Amendment 1 — pre-run audit corrections (2026-11-27, before any authorized run)
+
+Recorded before execution; no thresholds or gates are relaxed.
+- **Roles are now explicit occurrences**: `category_b_introduction` and
+  `category_b_relation_subject` are the first and second mentions of `b`;
+  `category_c_relation_object` and `category_c_third_fact_subject` are the first and second mentions
+  of `c`. The former coarse `category_b`/`category_c` roles are retired, not silently redefined.
+- **All spans are computed against the exact full prompt** passed to `_generate()`, including the
+  trailing newline, with BOS offsets and byte-overlap token mapping verified against decoded bytes.
+- **Control denominators matter**: sham and unrelated controls each require ≥40 baseline-correct
+  pairs, full counters and denominators are archived, and undersized controls can never classify.
+- **Provenance is pinned**: the preregistered weights hash `c91a3c2d…`, checkpoint file SHA, loaded
+  weights SHA and training-receipt SHAs must all agree; any mismatch aborts.
+- **Results are immutable**: unique run directories, atomic writes, no overwrite of prior evidence.
+- **Efficiency**: baseline answers are cached per recipient prompt, sham avoids a redundant donor
+  capture, and flushed progress plus a preflight estimate are printed. No full run is authorized.
+
 ## Decision rule
 
 Report the full role×layer table with valid denominators. If at least one role/layer clears the

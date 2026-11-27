@@ -140,3 +140,22 @@ Verification after fix:
 
 No candidate weights, gates, thresholds or the accepted student were changed. The invalid run's
 outputs were discarded and both arms were relaunched from the corrected fingerprint.
+
+## Activation-probe performance stall (2026-11-27)
+
+The first full probe attempt consumed ~20,000 CPU-seconds over 5 h 39 m with no result file.
+It was not hung: the CPU was continuously busy. Benchmarking identified the cause —
+`query_span()` searched backwards over token slices and decoded a fresh slice at each step,
+making it O(n²). Measured: 100 calls took 11.7 s, projecting ~11 hours for the 336k calls
+needed to filter 168,792 candidate cases before measurement even began.
+
+Fix (no change to thresholds, gates, controls or the 600-case panel):
+- `query_span()` now maps the query subject's UTF-8 byte offsets to token positions in one
+  pass using cached token byte lengths; a test asserts it matches the old brute-force
+  implementation on real-tokenizer passages.
+- Encodings are cached across layers/control modes (`encode_cached`), and case filtering
+  stops as soon as the preregistered 600 aligned cases are collected.
+- Measured after fix: 600-case filtering 424 s; 24,000 generations projected at ~12 min
+  (0.03 s each). Expected total ~20 min instead of >11 h.
+
+The stalled run was stopped and none of its output was used. `c91a3c2d…` remained unchanged.

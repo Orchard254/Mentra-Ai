@@ -131,6 +131,34 @@ FROZEN_TOKENIZER_FIXTURE = ROOT / 'tests/fixtures/mentra-frozen-tokenizer.json'
 FROZEN_TOKENIZER_SHA256 = 'fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534'
 
 
+def test_fast_query_span_matches_brute_force_reference():
+    from mentra.tokenization.bpe import ByteBPE
+
+    tok = ByteBPE.load(FROZEN_TOKENIZER_FIXTURE)
+
+    def slow(tok, passage, subject, group):
+        ids = tok.encode(f'{passage} Is {subject} in the {group} group?')
+        suffix = f'in the {group} group?'
+        for end in range(len(ids), 0, -1):
+            if tok.decode(ids[end:], errors='replace').strip() != suffix:
+                continue
+            for start in range(max(0, end - 8), end):
+                if tok.decode(ids[start:end], errors='replace').strip() == subject:
+                    return start + 1, end - start
+        return None
+
+    cases = (
+        ('alpha is a young hen. The hen is a bird. The bird is in the animal group.',
+         'alpha', 'animal'),
+        ('brother is a young sheep. The sheep is a mammal. The mammal is in the plant group.',
+         'brother', 'plant'),
+        ('fip is a young duck. The duck is a bird. The bird is in the artifact group.',
+         'fip', 'artifact'),
+    )
+    for passage, subject, group in cases:
+        assert probe.query_span(tok, passage, subject, group) == slow(tok, passage, subject, group)
+
+
 def test_real_tokenizer_discovers_aligned_filler_spans():
     assert FROZEN_TOKENIZER_FIXTURE.is_file(), 'committed frozen tokenizer fixture is missing'
     digest = hashlib.sha256(FROZEN_TOKENIZER_FIXTURE.read_bytes()).hexdigest()

@@ -10,6 +10,7 @@ import json
 import random
 import sys
 from collections import defaultdict
+from functools import lru_cache
 from pathlib import Path
 
 import torch
@@ -36,6 +37,12 @@ ENTITY_CONTROL_BAR = 0.90
 MIN_ENTITY_VALID = 20
 
 
+@lru_cache(maxsize=50000)
+def encode_cached(tok, text: str):
+    """Cache frozen-tokenizer encodings; prompts repeat across layers and control modes."""
+    return tok.encode(text)
+
+
 def parse_yesno(text: str) -> str:
     token = text.strip().lower().rstrip('.').strip()
     return token if token in ('yes', 'no') else 'malformed'
@@ -46,19 +53,53 @@ def parse_entity(text: str) -> str:
     return token[4:].strip() if token.startswith('the ') else 'malformed'
 
 
+@lru_cache(maxsize=50000)
 def query_span(tok, passage: str, subject: str, group: str) -> tuple[int, int] | None:
-    """Query-subject token span in the actual prompt token IDs, including BOS."""
-    # ByteBPE merges across the "Is <subject>" boundary, so a prefix comparison is
-    # unreliable. Locate the span by decoding backwards from the fixed query suffix.
-    ids = tok.encode(f'{passage} Is {subject} in the {group} group?')
-    suffix = f'in the {group} group?'  # leading space is merged into the subject token
-    for end in range(len(ids), 0, -1):
-        if tok.decode(ids[end:], errors='replace').strip() != suffix:
-            continue
-        for start in range(max(0, end - 8), end):
-            if tok.decode(ids[start:end], errors='replace').strip() == subject:
-                return start + 1, end - start  # generation ids prepend BOS
-    return None
+    """Query-subject token span in the actual prompt token IDs, including BOS.
+
+    Linear in prompt length: map the query subject's UTF-8 byte offsets to token
+    positions using cached token byte lengths. The former backwards-decode search was
+    O(n^2) and made a 168k-case pre-filter take ~11 hours before measurement began.
+    """
+    prompt = f'{passage} Is {subject} in the {group} group?'
+    ids = encode_cached(tok, prompt)
+    suffix = f' in the {group} group?'
+    prompt_bytes = prompt.encode('utf-8')
+    suffix_bytes = suffix.encode('utf-8')
+    end_byte = prompt_bytes.rfind(suffix_bytes)
+    subject_bytes = subject.encode('utf-8')
+    start_byte = prompt_bytes.rfind(subject_bytes, 0, end_byte)
+    if start_byte < 0 or start_byte + len(subject_bytes) != end_byte:
+        return None
+    lengths = getattr(tok, '_probe_token_byte_lengths', None)
+    if lengths is None:
+        vocabulary = getattr(tok, 'vocabulary', None)
+        if vocabulary is not None:
+            lengths = {index: len(token) for index, token in enumerate(vocabulary)}
+            try:
+                setattr(tok, '_probe_token_byte_lengths', lengths)
+            except AttributeError:
+                pass
+        else:  # test stubs without a full byte vocabulary: derive, do not cache
+            lengths = {value: len(tok.decode([value], errors='replace')) for value in set(ids)}
+    token_lengths = [lengths[value] for value in ids]
+    if sum(token_lengths) != len(prompt_bytes):
+        return None
+    position = 0
+    start_token = end_token = None
+    for index, length in enumerate(token_lengths):
+        next_position = position + length
+        if start_token is None and next_position > start_byte:
+            start_token = index
+        if next_position > end_byte:
+            end_token = index + 1
+            break
+        position = next_position
+    if start_token is None or end_token is None or end_token <= start_token:
+        return None
+    if tok.decode(ids[start_token:end_token], errors='replace').strip() != subject:
+        return None
+    return start_token + 1, end_token - start_token  # generation ids prepend BOS
 
 
 @torch.no_grad()
@@ -81,7 +122,7 @@ def _capture(model, tokens: torch.Tensor, layer: int, positions: list[int]) -> t
 
 @torch.no_grad()
 def _generate(model, tok, prompt: str, *, patch: tuple[int, list[int], torch.Tensor] | None = None) -> str:
-    ids = [1, *tok.encode(prompt)]
+    ids = [1, *encode_cached(tok, prompt)]
     generated = []
     handle = None
     was_training = model.training
@@ -158,13 +199,13 @@ def _measure(model, tok, cases, layer, mode):
             continue
         rp = f'{passage} Is {a1} in the {s1} group?'
         dp = f'{passage} Is {a2} in the {s1} group?'
-        r_ids = torch.tensor([[1, *tok.encode(rp)]], dtype=torch.long)
-        d_ids = torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long)
+        r_ids = torch.tensor([[1, *encode_cached(tok, rp)]], dtype=torch.long)
+        d_ids = torch.tensor([[1, *encode_cached(tok, dp)]], dtype=torch.long)
         positions = list(range(recipient_span[0], recipient_span[0] + recipient_span[1]))
         if mode in ('shuffle', 'unrelated_position'):
             other = next(c for c in cases if c[0] != passage)
             other_text = f'{other[0]} Is {other[2]} in the {other[3]} group?'
-            o_ids = torch.tensor([[1, *tok.encode(other_text)]], dtype=torch.long)
+            o_ids = torch.tensor([[1, *encode_cached(tok, other_text)]], dtype=torch.long)
             o_span = query_span(tok, other[0], other[2], other[3])
             if mode == 'shuffle':
                 if o_span is None or o_span[1] != recipient_span[1]:
@@ -216,7 +257,7 @@ def _measure(model, tok, cases, layer, mode):
 
 def first_token_span(tok, text: str, target: str) -> tuple[int, int] | None:
     """First token span in `text` whose decoded text equals `target` (BOS offset applied)."""
-    ids = tok.encode(text)
+    ids = encode_cached(tok, text)
     for start in range(0, min(len(ids) - 1, 40)):
         for length in range(1, 5):
             if tok.decode(ids[start:start + length], errors='replace').strip().casefold() == target.casefold():
@@ -230,7 +271,7 @@ def filler_span(tok, text: str) -> tuple[int, int, list[int], str] | None:
     ByteBPE merges '. The ' and 'in the ' into single tokens, so an exact-token test
     fails. Strip surrounding punctuation and compare case-insensitively instead.
     """
-    ids = tok.encode(text)
+    ids = encode_cached(tok, text)
     for start in range(0, min(len(ids) - 1, 40)):
         for length in (1, 2, 3):
             raw = tok.decode(ids[start:start + length], errors='replace')
@@ -249,8 +290,8 @@ def aligned_fillers(filler, other_filler) -> bool:
 
 
 def entity_span(tok, prompt: str, entity: str) -> tuple[int, int] | None:
-    ids = tok.encode(prompt)
-    suffix = tok.encode('?')
+    ids = encode_cached(tok, prompt)
+    suffix = encode_cached(tok, '?')
     if ids[-len(suffix):] != suffix:
         return None
     end = len(ids) - len(suffix)
@@ -284,7 +325,7 @@ def _entity_control(model, tok, layer, limit=100):
         r_span, d_span = entity_span(tok, rp, patient), entity_span(tok, dp, patient)
         if r_span is None or d_span is None or r_span[1] != d_span[1]:
             continue
-        donor = _capture(model, torch.tensor([[1, *tok.encode(dp)]], dtype=torch.long), layer,
+        donor = _capture(model, torch.tensor([[1, *encode_cached(tok, dp)]], dtype=torch.long), layer,
                          list(range(d_span[0], d_span[0] + d_span[1])))
         base_entity = parse_entity(_generate(model, tok, rp))
         if base_entity != agent:  # recipient must be answered correctly at baseline
@@ -302,8 +343,8 @@ def token_evidence(tok, case) -> dict:
     passage, a1, a2, s1, _s2 = case
     r_span = query_span(tok, passage, a1, s1)
     d_span = query_span(tok, passage, a2, s1)
-    r_ids = [1, *tok.encode(f'{passage} Is {a1} in the {s1} group?')]
-    d_ids = [1, *tok.encode(f'{passage} Is {a2} in the {s1} group?')]
+    r_ids = [1, *encode_cached(tok, f'{passage} Is {a1} in the {s1} group?')]
+    d_ids = [1, *encode_cached(tok, f'{passage} Is {a2} in the {s1} group?')]
     return {'recipient_span': r_span, 'donor_span': d_span,
             'recipient_ids': r_ids[r_span[0]:r_span[0] + r_span[1]],
             'donor_ids': d_ids[d_span[0]:d_span[0] + d_span[1]]}
@@ -366,7 +407,12 @@ def main() -> None:
         x, y = query_span(tok, passage, a1, s1), query_span(tok, passage, a2, s1)
         return x is not None and y is not None and x[1] == y[1]
 
-    cases = [c for c in _pairs(exposure, seen_subjects, seen_labels) if aligned(c)][:600]
+    cases = []
+    for candidate in _pairs(exposure, seen_subjects, seen_labels):
+        if aligned(candidate):
+            cases.append(candidate)
+            if len(cases) >= 600:  # stop filtering once the preregistered panel is full
+                break
     used_subjects = {s for c in cases for s in (c[1], c[2])}
     assert used_subjects <= seen_subjects, 'a primary subject has no TRAIN exposure evidence'
     print(f'primary_cases={len(cases)} exposure_pairs={len(exposure)} subjects_verified={len(used_subjects)}')

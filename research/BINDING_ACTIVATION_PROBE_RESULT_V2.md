@@ -1,4 +1,4 @@
-# Amended activation-interchange probe — valid negative in the tested pathway (2026-11-27)
+# Amended activation-interchange probe — no transfer detected at the tested position (2026-11-27)
 
 Preregistration and amendment: [`BINDING_BOTTLENECK_DIAGNOSIS.md`](BINDING_BOTTLENECK_DIAGNOSIS.md)
 (Amendment 2). Raw measurement: [`BINDING_ACTIVATION_PROBE_EVAL_RESULTS_V2.json`](BINDING_ACTIVATION_PROBE_EVAL_RESULTS_V2.json).

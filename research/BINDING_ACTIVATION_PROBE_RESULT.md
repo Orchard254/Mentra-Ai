@@ -3,6 +3,8 @@
 Preregistration: [`BINDING_BOTTLENECK_DIAGNOSIS.md`](BINDING_BOTTLENECK_DIAGNOSIS.md).
 Raw measurement: [`BINDING_ACTIVATION_PROBE_EVAL_RESULTS.json`](BINDING_ACTIVATION_PROBE_EVAL_RESULTS.json).
 Accepted student `c91a3c2d…` loaded with verified SHA; no training, no promotion, no gate change.
+This instrument-invalid run is preserved for provenance. The later amended run with a validated
+source-specific control is recorded in `BINDING_ACTIVATION_PROBE_RESULT_V2.md`; read the two together.
 
 ## What was run
 
@@ -36,11 +38,13 @@ fails. Therefore **no conclusion about subject-specific binding, representation 
 drawn from this run**. The fact that the baseline binding accuracy is only 0.1483 is a separate
 observation about the closed-set prompt format, not a passing or failing learning gate.
 
-What the failure does establish: patching a queried-entity activation at the residual stream of
+What the failure establishes: patching a queried-entity activation at the residual stream of
 blocks L0–L3 did not redirect the model's correct role answer in any of 80 matched pairs, while the
-model answered all 80 baselines correctly. The intervention procedure, not the binding hypothesis,
-is the unresolved variable. Repeated failed attempts to make this control pass would be a new
-instrument-design question requiring its own preregistration, not a reason to change the student.
+model answered all 80 baselines correctly. The queried-subject intervention was the unresolved
+variable **at that time**; the later positive-control investigation showed that patching machinery
+does work at a different location (final prompt position) and that the queried-subject position still
+produces zero transfers. That is a location finding, not evidence that the student lacks a
+subject→chain representation. See `BINDING_POSITIVE_CONTROL_RESULT.md` and the V2 probe result.
 
 ## Integrity
 

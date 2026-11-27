@@ -110,7 +110,9 @@ def role_span(tok, item: dict, role: str) -> tuple[int, int] | None:
     if role == 'query_group':
         return overlap_span(tok, text, item['q'], last=True)
     if role == 'final_prompt_token':
-        return len(encode_cached(tok, text)) - 1, 1
+        # Other spans carry a BOS offset; encode_cached excludes BOS, so the last
+        # prompt token sits at index len(ids) in the BOS-prefixed generation sequence.
+        return len(encode_cached(tok, text)), 1
     raise ValueError(role)
 
 
@@ -181,6 +183,9 @@ def main() -> None:
     model = LanguageModel(LanguageConfig(**state['config']))
     model.load_state_dict(state['model'], strict=True)
     model.eval()
+    # The query-group superfamilies tokenize to different lengths in this generator, so
+    # that role is expected to be insufficient under the preregistered equal-length rule;
+    # all other roles use the same 60 pairs.
     pairs = build_pairs(PAIRS)
     print(f'pairs={len(pairs)}')
 

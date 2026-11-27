@@ -1,4 +1,5 @@
 """Focused checks for the redesigned read-only causal pathway scan (no full scan)."""
+import json
 import sys
 from pathlib import Path
 
@@ -179,6 +180,31 @@ def test_passing_preflight_permits_scan_execution(monkeypatch):
     result = scan.execute_scan(object(), object(), [], contrasts, {'roles': {}})
     assert len(result['roles']) == len(scan.LAYERS) * len(scan.ROLES)
     assert result['candidates'] == []
+
+
+def test_gate_failure_writes_unique_diagnostic_before_abort(tmp_path, monkeypatch):
+    monkeypatch.setattr(scan, 'ROOT', tmp_path)
+    contrasts = passing_contrasts()
+    contrasts['L1:passage_superfamily']['min_abs_diff'] = 0.0
+    contrasts['L1:passage_superfamily']['contrast_at_samples'] = False
+    with pytest.raises(AssertionError, match='preflight contrast gate failed'):
+        scan.abort_on_gate_failure(contrasts)
+    artifacts = list((tmp_path / 'output/binding-pathway-scan').glob('*/preflight-gate.json'))
+    assert len(artifacts) == 1
+    payload = json.loads(artifacts[0].read_text())
+    assert payload['verdict'] == 'ABORTED'
+    assert 'L1:passage_superfamily' in payload['reason']
+    assert payload['preflight_contrast'] == contrasts
+
+
+def test_query_side_role_with_samples_and_no_contrast_aborts():
+    contrasts = passing_contrasts()
+    key = 'L0:query_group'
+    contrasts[key]['samples'] = 5
+    contrasts[key]['min_abs_diff'] = 0.0
+    contrasts[key]['contrast_at_samples'] = False
+    with pytest.raises(AssertionError, match=key):
+        scan.gate_contrast(contrasts)
 
 
 def test_checkpoint_mismatch_is_rejected(monkeypatch):

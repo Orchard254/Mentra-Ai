@@ -89,10 +89,11 @@ def build_pairs(limit: int, receipts: dict[str, str], tok) -> list[dict]:
     """Receipt-verified pairs with DIFFERENT subject/chain contexts and opposite answers.
 
     Donor: a true chain to superfamily S, queried about S -> 'yes'.
-    Recipient: a different chain to superfamily S2 != S, queried about S -> 'no'.
-    Their query superfamilies necessarily differ: no receipt-verified three-hop `yes` row
-    queries anything but `animal`. The contrast therefore lies in passage roles, while
-    query-side roles are answer-side controls (see Amendment 2 in the preregistration).
+    Recipient: a DIFFERENT subject/chain (also leading to S in this generator), queried
+    about a DIFFERENT superfamily -> 'no'. Both query groups are never equal (`build_pairs`
+    rejects equal query groups), and no receipt-verified three-hop `yes` row queries anything
+    but `animal`, so `S` is `animal` in practice. The causal contrast lies in the passage
+    roles; query-side roles are answer-side controls (Amendment 2 in the preregistration).
     """
     yes_rows, no_rows = [], []
     for row in build_3hop_rows(TRAIN_NONCE, TRAIN_THIRD, 'train', SEED, 3000):
@@ -314,6 +315,21 @@ def gate_contrast(contrasts: dict) -> bool:
     return True
 
 
+def abort_on_gate_failure(contrasts: dict) -> bool:
+    """Run the gate; on failure write a unique diagnostic before aborting."""
+    try:
+        gate_contrast(contrasts)
+    except AssertionError as exc:
+        diagnostic = {'schema': 'binding-pathway-preflight-gate-v1', 'verdict': 'ABORTED',
+                      'reason': str(exc), 'contrast_tolerance': CONTRAST_TOLERANCE,
+                      'min_preflight_samples': MIN_PREFLIGHT_SAMPLES,
+                      'preflight_contrast': contrasts}
+        path = write_artifact(diagnostic, 'preflight-gate.json')
+        print(f'preflight gate failed; diagnostic={path}', flush=True)
+        raise
+    return True
+
+
 def execute_scan(model, tok, pairs, contrasts, result: dict) -> dict:
     """Gated scan loop; no model evaluation happens if the preflight gate fails."""
     gate_contrast(contrasts)
@@ -392,16 +408,7 @@ def main() -> None:
         'min_preflight_samples': MIN_PREFLIGHT_SAMPLES,
         'preflight_contrast': contrasts, 'roles': {},
     }
-    try:
-        gate_contrast(contrasts)
-    except AssertionError as exc:
-        diagnostic = {'schema': 'binding-pathway-preflight-gate-v1', 'verdict': 'ABORTED',
-                      'reason': str(exc), 'contrast_tolerance': CONTRAST_TOLERANCE,
-                      'min_preflight_samples': MIN_PREFLIGHT_SAMPLES,
-                      'preflight_contrast': contrasts}
-        print(f'preflight gate failed; diagnostic={write_artifact(diagnostic, "preflight-gate.json")}',
-              flush=True)
-        raise
+    abort_on_gate_failure(contrasts)
     result = execute_scan(model, tok, pairs, contrasts, result)
     print(f'result={write_result(result)} candidates={result["candidates"]}', flush=True)
 

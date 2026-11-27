@@ -52,14 +52,17 @@ Owner authorization is still required before the scan may run.
 - Query-side roles remain answer-side controls; they are gated only when they have sufficient samples.
 - Gate failure aborts and writes a unique `preflight-gate.json` diagnostic containing the failing
   values and all preflight contrasts. No scientific threshold was changed.
-- The `build_pairs()` docstring now states that donor and recipient query superfamilies differ,
-  matching the implementation and Amendment 2; no contradiction remains in the preregistration or
-  audit record.
+- The `build_pairs()` docstring now matches the implementation exactly: donor and recipient use
+  different subjects/chains, both chains lead to superfamily `S` (`animal` in practice), and the
+  query groups necessarily differ (`animal` vs `plant`/`artifact`), producing `yes` vs `no`.
+  Amendment 2 and this audit state the same relationship; no contradiction remains.
 
 Verification actually executed after Task 3:
 - `python -m py_compile scripts/binding_pathway_scan.py` → exit `0`
-- `python -m pytest -q tests/unit/test_binding_pathway_scan.py` → **12 passed**, including three
-  gate tests: failed contrast prevents execution, insufficient samples prevent execution, passing
-  gate permits execution.
-- Full local suite and checkpoint verification are reported in the delivery below.
-- No full pathway scan was executed; no result directory exists.
+- `python -m pytest -q tests/unit/test_binding_pathway_scan.py` → **14 passed**: failed contrast
+  prevents execution, insufficient samples prevent execution, passing gate permits execution,
+  gate-failure diagnostic is written uniquely, and a query-side role with samples but no contrast
+  aborts.
+- Full local suite: **379 passed**. Checkpoint file SHA matches the ledger and weights are
+  `c91a3c2d…`; no modification.
+- No full pathway scan was executed; no result directory exists. Owner authorization is required.

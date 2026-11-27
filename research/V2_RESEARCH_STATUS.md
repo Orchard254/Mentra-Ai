@@ -4,6 +4,11 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-27 update (evidence summary)
+- Consolidated decision record: [`BINDING_INVESTIGATION_SUMMARY.md`](BINDING_INVESTIGATION_SUMMARY.md)
+  lists measured results, what is and is not established, the receipt constraint that blocks another
+  activation-swap experiment, and three owner decision options. No experiment was started.
+
 ## 2026-11-27 update (closed instrument line)
 - **Activation-interchange line closed** (`BINDING_CONTROLLED_SCAN_PLAN.md`): the same-query
   opposite-answer design requires counterfactual chain facts not present in the frozen curriculum;

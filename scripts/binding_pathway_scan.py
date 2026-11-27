@@ -131,7 +131,9 @@ def measure(model, tok, pairs, layer: int, role: str, mode: str, unrelated_index
             continue
         d_prompt, r_prompt = prompt(d), prompt(r)
         if mode == 'unrelated':
-            other = pairs[(index + unrelated_index) % len(pairs)]['donor']
+            # Source-specific control: a 'no'-answer donor from a different passage,
+            # matching the validated positive-control investigation.
+            other = pairs[(index + unrelated_index) % len(pairs)]['recipient']
             source, source_span = other, role_span(tok, other, role)
         else:
             source, source_span = d, d_span

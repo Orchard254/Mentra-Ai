@@ -4,6 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-27 update (continued)
+- **Positive-control investigation — INSTRUMENT INVALID**
+  (`BINDING_POSITIVE_CONTROL_RESULT.md`, `BINDING_POSITIVE_CONTROL_EVAL_RESULTS.json`): final-position
+  patching transfers the answer at L2/L3 (120/120) but the unrelated donor transfers identically,
+  so the preregistered ≤0.10 control fails; queried-subject patching transfers 0/120 at every layer.
+  Hook machinery can change behaviour, but the control is not source-specific. No binding verdict;
+  no promotion; `c91a3c2d…` unchanged.
+
 ## 2026-11-27 update (newest)
 - **Read-only activation-interchange probe — INSTRUMENT INVALID** (`BINDING_ACTIVATION_PROBE_RESULT.md`,
   `BINDING_ACTIVATION_PROBE_EVAL_RESULTS.json`): 600 primary cases, N_valid=89/layer, zero

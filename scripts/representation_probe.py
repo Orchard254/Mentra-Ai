@@ -42,25 +42,45 @@ EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29
 
 
 def load_rows() -> list[dict]:
-    """Receipt-verified category rows: passage states a category, label is its superfamily.
+    """Receipt-verified category rows, deduplicated by passage.
 
-    The superfamily is only readable AFTER the subject token because the passage is causal;
-    probing at the subject position therefore cannot trivially read the answer from the future.
+    Category lessons emit a yes/no pair with the SAME passage. Keeping both would leak an
+    identical passage across probe partitions, so only the verified `yes` row is kept per passage.
+    The label category appears only AFTER the queried subject in the full prompt, so probing the
+    subject's second occurrence cannot trivially read the answer from a future token.
     """
     receipts = audit.build_exposure()['receipts']
-    rows = []
+    by_passage: dict[str, dict] = {}
     for row in build_category_rows(CAT_NONCE, TRAIN_FORMS, 'train', SEED, 1200):
         if receipts.get(row['id']) != row['sha256']:
             continue
-        first = row['text'].split('\n')[0]
+        first, answer = row['text'].split('\n')
+        if answer.strip().rstrip('.') != 'yes':
+            continue
         query = _QUERY_START.match(first)
         fact = _FIRST_FACT.match(query.group(1)) if query else None
         if fact is None or fact['c'] not in SUPERFAMILY:
             continue
-        rows.append({'passage': query.group(1), 'subject': fact['a'],
-                     'label': SUPERFAMILY[fact['c']], 'id': row['id'],
-                     'sha256': row['sha256']})
-    return rows
+        passage = query.group(1)
+        by_passage[passage] = {'passage': passage, 'prompt': first + '\n',
+                               'subject': fact['a'], 'label': SUPERFAMILY[fact['c']],
+                               'id': row['id'], 'sha256': row['sha256']}
+    return list(by_passage.values())
+
+
+def balance_rows(rows: list[dict]) -> list[dict]:
+    """Downsample to the smallest class so the chance baseline is 1/n_classes."""
+    by_label: dict[str, list[dict]] = defaultdict(list)
+    for row in rows:
+        by_label[row['label']].append(row)
+    size = min(len(group) for group in by_label.values())
+    balanced = []
+    for label in sorted(by_label):
+        group = by_label[label][:]
+        random.Random(SEED + len(label)).shuffle(group)
+        balanced.extend(group[:size])
+    random.Random(SEED).shuffle(balanced)
+    return balanced
 
 
 def split_subjects(rows: list[dict]) -> tuple[set[str], set[str]]:
@@ -71,18 +91,18 @@ def split_subjects(rows: list[dict]) -> tuple[set[str], set[str]]:
 
 
 @torch.no_grad()
-def capture(model, tok, passages: list[str], layer: int, subjects: list[str] | None = None) -> np.ndarray:
-    """Capture the residual stream at the subject token, or the final token if no subject."""
+def capture(model, tok, prompts: list[str], layer: int, subjects: list[str] | None = None) -> np.ndarray:
+    """Capture at the queried subject's SECOND occurrence, after the passage has been processed."""
     vectors = []
-    for index, passage in enumerate(passages):
-        ids = [1, *tok.encode(passage)]
+    for index, prompt in enumerate(prompts):
+        ids = [1, *tok.encode(prompt)]
         tokens = torch.tensor([ids], dtype=torch.long)
         if subjects is None:
             position = len(ids) - 1
         else:
-            span = overlap_span(tok, passage, subjects[index], 0)
+            span = overlap_span(tok, prompt, subjects[index], last=True)
             if span is None:
-                raise AssertionError(f'subject span not found: {subjects[index]}')
+                raise AssertionError(f'second subject span not found: {subjects[index]}')
             position = span[0]
         captured = {}
 
@@ -128,9 +148,9 @@ def evaluate(model, tok, train_rows: list[dict], test_rows: list[dict],
     if shuffle_labels:
         random.Random(SEED + layer).shuffle(permutation)
         train_y = train_y[permutation]
-    train_x = capture(model, tok, [row['passage'] for row in train_rows], layer,
+    train_x = capture(model, tok, [row['prompt'] for row in train_rows], layer,
                       [row['subject'] for row in train_rows])
-    test_x = capture(model, tok, [row['passage'] for row in test_rows], layer,
+    test_x = capture(model, tok, [row['prompt'] for row in test_rows], layer,
                      [row['subject'] for row in test_rows])
     logits = ridge_probe(train_x, train_y, test_x)
     predictions = logits.argmax(axis=1)
@@ -181,7 +201,7 @@ def main() -> None:
     model.load_state_dict(state['model'], strict=True)
     model.eval()
 
-    rows = load_rows()
+    rows = balance_rows(load_rows())
     train_subjects, test_subjects = split_subjects(rows)
     train = [row for row in rows if row['subject'] in train_subjects]
     test = [row for row in rows if row['subject'] in test_subjects]

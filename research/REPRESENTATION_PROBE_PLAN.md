@@ -34,6 +34,20 @@ readout; the positive control below verifies the probe can read subject identity
 - Ten held-out test prompts, the full train/test subject lists and the label permutation are
   recorded in the result.
 
+## Amendment 1 — measurement position and leakage fixes (2026-11-28, before execution)
+
+The first run was `INSTRUMENT_INVALID` (identity 0.8538–0.8793 < 0.90) and its first-subject-token
+capture could not receive the later category information under causal masking. Before any rerun:
+- Capture the hidden state at the queried subject's **second occurrence**, in the question after the
+  complete passage has been processed. The queried category still follows the subject, so a future
+  token is not read, but the passage is now in the representation's receptive field.
+- Deduplicate the yes/no category pairs by passage, keeping only the verified `yes` row, so no
+  identical passage appears in both probe train and test partitions.
+- Downsample all three superfamily classes to equal size, making the chance baseline 1/3 rather
+  than the imbalanced majority share; split by subject as before.
+
+All scientific gates and interpretation rules are unchanged.
+
 ## Fixed gates (declared before running)
 
 - Identity ≥0.90 at some layer and shuffle ≤ min(0.40, majority_baseline + 0.05) at every layer

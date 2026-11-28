@@ -15,8 +15,20 @@ def test_trained_rows_are_receipt_verified_and_have_valid_labels():
     assert rows
     assert {row['label'] for row in rows} == {'animal', 'plant', 'artifact'}
     assert len({row['id'] for row in rows}) == len(rows)
-    assert all(row['passage'] and ' Is ' not in row['passage'] for row in rows)
+    assert len({row['passage'] for row in rows}) == len(rows)  # yes/no pairs deduplicated
+    assert all(row['prompt'].endswith('\n') and
+               (' Is ' in row['prompt'] or ' Does ' in row['prompt']) for row in rows)
     assert all(row['passage'].startswith(row['subject']) for row in rows)
+
+
+def test_balancing_equalises_classes():
+    rows = probe.load_rows()
+    balanced = probe.balance_rows(rows)
+    counts = {}
+    for row in balanced:
+        counts[row['label']] = counts.get(row['label'], 0) + 1
+    assert len(set(counts.values())) == 1
+    assert len(balanced) == min(counts.values()) * len(counts)
 
 
 def test_subject_split_is_disjoint_and_deterministic():

@@ -1,9 +1,9 @@
-"""Opt-in research trainer: contrastive answer ranking under competing facts.
+"""Opt-in research trainer: margin-ranked answer sequence under competing facts.
 
-Genuinely different learning principle from the falsified token-CE binding lines:
-instead of only rewarding the correct answer token, an explicit hinge term lowers the
-probability of the competing answer on the SAME passage. No new parameters, no
-architecture or tokenizer change; the existing tied output head is used. Research only.
+Adds an explicit pairwise margin between the correct and inverted answer sequences on
+the SAME passage. This is a margin-enhanced answer loss, not direct supervision of an
+internal subject-to-chain representation. No new parameters, no architecture or
+tokenizer change; the existing tied output head is used. Research only.
 """
 from __future__ import annotations
 
@@ -21,6 +21,7 @@ from mentra.tokenization.bpe import ByteBPE
 import auxiliary_binding_trainer as trainer
 
 MARGIN = 1.0
+CONTEXT_LENGTH = 128  # binding passages are 83-114 tokens; a 64-token window drops premises
 
 
 def file_sha256(path: Path) -> str:
@@ -71,9 +72,27 @@ def contrastive_windows(records: list[dict], tokenizer: ByteBPE,
             item['sha256'] = hashlib.sha256(content.encode()).hexdigest()
             item['answer_prefix'] = ''
             bucket.append(item)
-    good_data = answer_windows(preferred, tokenizer, 64, split='train', answer_prefix='')
-    bad_data = answer_windows(disfavoured, tokenizer, 64, split='train', answer_prefix='')
+    good_data = answer_windows(preferred, tokenizer, CONTEXT_LENGTH, split='train',
+                               answer_prefix='')
+    bad_data = answer_windows(disfavoured, tokenizer, CONTEXT_LENGTH, split='train',
+                              answer_prefix='')
     return good_data, bad_data
+
+
+def verify_premises(records: list[dict], tokenizer: ByteBPE,
+                    length: int = CONTEXT_LENGTH) -> None:
+    """Fail closed if any window would discard a subject, fact or question."""
+    binding = [row for row in records
+               if row['split'] == 'train' and row['family'].startswith('binding:')]
+    if not binding:
+        raise ValueError('no binding rows to verify')
+    data = answer_windows(binding, tokenizer, length, split='train', answer_prefix='')
+    for index, row in enumerate(binding):
+        if len([1, *tokenizer.encode(row['text'])]) + 1 > length:
+            raise ValueError(f'binding row exceeds {length}-token context: {row["id"]}')
+        decoded = tokenizer.decode([int(v) for v in data.inputs[index] if v != 0])
+        if row['text'].splitlines()[0] not in decoded:
+            raise ValueError(f'binding premises lost to truncation: {row["id"]}')
 
 
 def _answer_ce(model, data, rows: torch.Tensor) -> torch.Tensor:
@@ -100,7 +119,8 @@ def train_contrastive(records, tokenizer: ByteBPE, parent_state: dict, out: Path
                             weight_decay=.1)
     gen = torch.Generator().manual_seed(seed)
     train_records = [r for r in records if r['split'] == 'train']
-    main_data = answer_windows(train_records, tokenizer, 64, split='train')
+    verify_premises(records, tokenizer)
+    main_data = answer_windows(train_records, tokenizer, CONTEXT_LENGTH, split='train')
     preferred, disfavoured = contrastive_windows(records, tokenizer, random_labels)
     if preferred.inputs.shape[0] != disfavoured.inputs.shape[0]:
         raise ValueError('contrastive pair sets are not aligned')

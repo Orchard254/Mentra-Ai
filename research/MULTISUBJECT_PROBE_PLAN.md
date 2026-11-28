@@ -74,6 +74,38 @@ superfamily of the first fact rather than the queried subject's chain. Before an
   `> baseline+0.10` and competing accuracy `≤ baseline+0.05`; otherwise the verdict is
   `POSITION_CONFOUNDED`. All pre-existing gates and thresholds are unchanged.
 
+## Amendment 3 — instrument, exposure and evidence corrections (2026-11-28, before next run)
+
+A deep review found that Amendments 1–2 still did not establish a trustworthy instrument. The
+following corrections are preregistered before any further execution; no previously fixed gate is
+relaxed.
+
+1. **Final-token capture.** The inherited capture read `span[0]`, the first token of the subject.
+   Captures now read `span[0] + span[1] - 1`, the final token, so a multi-token nonce has been fully
+   processed. Tokenized subject lengths are recorded.
+2. **Receipt-verified taxonomy.** `fish`, `insect` and `reptile` → `animal` are not present in
+   receipt-verified category→superfamily third facts. Only categories whose mapping is verified
+   against TRAIN receipts are used; the verified mapping is recorded explicitly.
+3. **Relation positive control.** A single verified subject→category→superfamily fact is decoded
+   with the same final-token capture and ridge readout. The instrument must recover a known
+   relation before the two-subject result is interpretable.
+4. **Cross-position readout.** In addition to per-position probes, fit ridge on queried-first and
+   evaluate on queried-second, and vice versa.
+5. **Honest sample size.** Report per-subject accuracy, a subject-clustered bootstrap interval,
+   and repeat the diagnostic across three predetermined subject splits (`27182, 99001, 424242`).
+   The layer is selected on a disjoint validation-subject half; the verdict is computed only on
+   the evaluation-subject half. A detected verdict requires **all** three splits to pass.
+6. **Immutable evidence.** Results are written to a unique timestamped directory with atomic
+   replacement; no run can overwrite an earlier result.
+7. **Complete provenance.** Record hashes of all material script dependencies, the tokenizer,
+   the generated-case manifest, the verified taxonomy, class order and subject token lengths.
+8. **Prior result status.** The earlier `SUBJECT_INDEXED_BINDING_DETECTED` report is provisional
+   and belongs to the first-position-only instrument; it is not evidence for this version.
+
+**Preregistered verdict rule:** `SUBJECT_INDEXED_BINDING_DETECTED` only if all three splits
+independently clear every gate, pass the positional gate, and show a working relation positive
+control; otherwise `NOT_ESTABLISHED` with the per-split reasons preserved.
+
 ## Interpretation
 
 A detected result is linear decodability of the queried subject's superfamily with a competing fact

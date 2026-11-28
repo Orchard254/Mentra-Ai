@@ -1,5 +1,13 @@
 # Corrected multi-subject probe — subject-indexed code detected (2026-11-28)
 
+> **Superseded as provisional (2026-11-28).** An independent review found that this run always
+> placed the queried subject's fact FIRST, so the decodable signal may be category-of-first-fact
+> rather than subject-indexed selection. In addition, `fish`/`insect`/`reptile` superfamily
+> mappings were not receipt-verified, the capture read the subject's first token, and layer
+> selection reused evaluation subjects. These numbers are retained as historical evidence only.
+> `MULTISUBJECT_PROBE_PLAN.md` Amendment 3 preregisters the corrected instrument; no corrected
+> result has been produced yet. Do not use this result as the premise for training.
+
 Preregistration and Amendment 1: [`MULTISUBJECT_PROBE_PLAN.md`](MULTISUBJECT_PROBE_PLAN.md).
 Raw output: [`MULTISUBJECT_PROBE_EVAL_RESULTS_V2.json`](MULTISUBJECT_PROBE_EVAL_RESULTS_V2.json).
 The first invalid run is preserved in `MULTISUBJECT_PROBE_RESULT.md`. Accepted `c91a3c2d…` frozen.

@@ -4,6 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 status correction — earlier probe result provisional
+- The `SUBJECT_INDEXED_BINDING_DETECTED` result in `MULTISUBJECT_PROBE_RESULT_V2.md` came from a
+  first-position-only instrument with unverified taxonomy entries and first-token capture. It is
+  retained as historical evidence but is **not** a current binding finding and is **not** a premise
+  for training. Amendment 3 of `MULTISUBJECT_PROBE_PLAN.md` preregisters the corrected instrument;
+  it has not been executed. The contrastive pilot remains halted; no candidate was trained or
+  promoted and `c91a3c2d…` is frozen.
+
 ## 2026-11-28 update (corrected multi-subject probe)
 - **Multi-subject probe — SUBJECT_INDEXED_BINDING_DETECTED**
   (`MULTISUBJECT_PROBE_RESULT_V2.md`, `MULTISUBJECT_PROBE_EVAL_RESULTS_V2.json`): 1,710 balanced

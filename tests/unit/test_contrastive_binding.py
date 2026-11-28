@@ -103,6 +103,28 @@ def test_contrastive_loss_has_gradient_on_real_model():
     assert model.head.weight.grad is not None
 
 
+def test_contrastive_windows_preserve_all_binding_premises():
+    state = _state()
+    tok = tokenizer_from_state(state)
+    records = ab.build_training_records(state, ab.TRAIN_SEEDS[0])
+    ct.verify_premises(records, tok)
+    good, bad = ct.contrastive_windows(records, tok)
+    assert ct.CONTEXT_LENGTH == 128
+    assert good.inputs.shape[1] == bad.inputs.shape[1] == 128
+    for index, row_id in enumerate(good.document_ids):
+        row = next(r for r in records if r['id'] == row_id.removesuffix('-preferred'))
+        decoded = tok.decode([int(v) for v in good.inputs[index] if int(v) != 0])
+        assert row['text'].splitlines()[0] in decoded
+
+
+def test_premise_preflight_rejects_truncating_window():
+    state = _state()
+    tok = tokenizer_from_state(state)
+    records = ab.build_training_records(state, ab.TRAIN_SEEDS[0])
+    with pytest.raises(ValueError):
+        ct.verify_premises(records, tok, length=64)
+
+
 def test_contrastive_provenance_satisfies_fixed_gate_evaluator():
     from mentra.artifacts.language import weights_digest
     model = restore_model(_state())

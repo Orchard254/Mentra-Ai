@@ -3,24 +3,28 @@
 **Status:** preregistered before execution. Authorized bounded training-policy lesson from accepted
 `c91a3c2d…`; no architecture, tokenizer or gate change. Accepted checkpoint stays frozen.
 
-## Why this is not a repeat of the falsified lines
+## What this adds (precise statement)
 
 `BINDING_CAPACITY_RESULT.md` falsified ordinary next-token CE on the binding answer format
-(train accuracy 0.500) and concluded a *genuinely different learning principle* is required.
-`AUXILIARY_BINDING_RESULT.md` falsified CE on the subject-to-chain span (0/3 seeds). Both are
-absolute token-CE objectives: they only raise the probability of a target token.
+(train accuracy 0.500). `AUXILIARY_BINDING_RESULT.md` falsified CE on the subject-to-chain
+span (0/3 seeds). This lesson adds a **smooth pairwise margin** between the correct and
+inverted answer-sequence losses on the same passage:
 
-This lesson changes the **gradient structure**: a hinge/ranking term explicitly *lowers* the
-probability of the competing answer on the same passage. The model is trained to prefer the
-queried subject's own answer over the competing subject's answer. No new parameters; the loss uses
-the existing tied output head. Architecture, tokenizer and inference path are untouched.
+`L = main_CE + 0.5 * softplus(CE_correct - CE_competing + margin)`
 
-## Hypothesis
+Softmax CE also lowers competing-token probability, so this is **not** a fundamentally new
+learning principle or direct supervision of an internal subject-to-chain representation. It
+changes the explicit margin and the relative weight of correct versus competing answers.
+No new parameters; architecture, tokenizer and inference path are untouched.
 
-The accepted student already carries a subject-indexed superfamily signal in hidden states
-(`MULTISUBJECT_PROBE_RESULT_V2.md`, queried 0.5463 vs competing 0.2068 at L2). A contrastive
-answer-ranking update will make the ordinary `sample()` inference path use that signal to select
-the queried subject's chain when a competing fact is present.
+## Hypothesis (testable, deliberately narrow)
+
+Can an explicit answer-sequence margin improve subject-specific answer selection beyond
+ordinary cross-entropy, without damaging accepted capabilities? The premise that hidden states
+carry a subject-indexed signal is **not yet established**: the earlier positive result came from
+a first-position-only instrument, and the corrected counterbalanced probe must be evaluated
+first. A passing gate would support the margin objective; it would not by itself prove a
+dedicated binding circuit or general understanding.
 
 ## Training policy
 

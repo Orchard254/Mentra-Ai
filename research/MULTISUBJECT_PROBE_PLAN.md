@@ -27,8 +27,10 @@ train/test; subjects are disjoint, and fact pairs never repeat across partitions
   passage), L0–L3, with the accepted checkpoint loaded by expected SHA under `@torch.no_grad()`.
 - Fixed-alpha ridge probe from hidden state to the queried superfamily; balanced classes; split by
   subject; report accuracy, true per-class recall and per-layer provenance.
-- **Positive control**: subject identity on a row-random HALF-SPLIT over the same subjects (disjoint
-  halves), same position; must reach ≥0.90 at some layer.
+- **Positive control**: subject identity on a **subject-stratified** half-split over the same
+  subjects (disjoint halves, every subject with ≥2 cases present in both), same position; must
+  reach ≥0.90 at some layer. A plain row-random split was rejected because it can leave subjects
+  present only in the test half, making part of the control structurally unlearnable.
 - **Negative control**: shuffled superfamily labels; gate ≤ measured held-out baseline + 0.05.
 - **Competing-label control**: score the same predictions against the OTHER subject's superfamily;
   must stay ≤ baseline + 0.05 for a subject-specific verdict.

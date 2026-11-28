@@ -30,7 +30,27 @@ PER_SUBJECT = 10
 EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
 
 
-def build_cases(facts: list[dict]) -> list[dict]:
+def stratified_half(cases: list[dict], seed: int) -> tuple[list[dict], list[dict]]:
+    """Split so every subject with >=2 cases appears in BOTH halves of the identity control."""
+    by_subject: dict[str, list[int]] = defaultdict(list)
+    for index, case in enumerate(cases):
+        by_subject[case['subject']].append(index)
+    rng = random.Random(seed)
+    first, second = [], []
+    for subject, indices in by_subject.items():
+        if len(indices) < 2:
+            continue
+        indices = indices[:]
+        rng.shuffle(indices)
+        cut = len(indices) // 2
+        first.extend(indices[:cut])
+        second.extend(indices[cut:])
+    rng.shuffle(first)
+    rng.shuffle(second)
+    return [cases[i] for i in first], [cases[i] for i in second]
+
+
+def build_cases(facts: list[dict], balance: bool = True) -> list[dict]:
     by_subject: dict[str, list[dict]] = defaultdict(list)
     for fact in facts:
         by_subject[fact['subject']].append(fact)
@@ -58,6 +78,8 @@ def build_cases(facts: list[dict]) -> list[dict]:
             cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
                           'competitor_label': competitor['label'], 'split': split,
                           'fact_id': fact['id'], 'competitor_id': competitor['id']})
+    if not balance:
+        return cases
     balanced = []
     for split in ('train', 'test'):
         subset = [case for case in cases if case['split'] == split]
@@ -136,7 +158,9 @@ def main() -> None:
     model.load_state_dict(state['model'], strict=True)
     model.eval()
 
-    cases = build_cases(load_rows())
+    facts = load_rows()
+    cases = build_cases(facts)  # balanced for the relation probe
+    all_cases = build_cases(facts, balance=False)  # full pool for the identity control
     train = [case for case in cases if case['split'] == 'train']
     test = [case for case in cases if case['split'] == 'test']
     if not train or not test:
@@ -160,15 +184,13 @@ def main() -> None:
     for layer in LAYERS:
         queried = probe(model, tok, train, test, layer)
         shuffled = probe(model, tok, train, test, layer, shuffle=True)
-        identity_rows = train + test
-        random.Random(SEED + 100 + layer).shuffle(identity_rows)
-        cut = len(identity_rows) // 2
-        identity = probe(model, tok, identity_rows[:cut], identity_rows[cut:],
-                         layer, identity=True)
+        identity_train, identity_test = stratified_half(all_cases, SEED + 100 + layer)
+        identity = probe(model, tok, identity_train, identity_test, layer, identity=True)
         result['layers'][str(layer)] = {
             'queried_accuracy': queried['accuracy'], 'queried_recall': queried['recall'],
             'competing_accuracy': queried['competing_accuracy'],
             'shuffle_accuracy': shuffled['accuracy'], 'identity_accuracy': identity['accuracy'],
+            'identity_train_n': len(identity_train), 'identity_test_n': len(identity_test),
             'shuffle_order': shuffled['shuffle_order'],
             'test_prompts_sample': queried['prompts_sample']}
         print(f'L{layer} queried={queried["accuracy"]} competing={queried["competing_accuracy"]} '

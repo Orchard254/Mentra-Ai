@@ -43,6 +43,17 @@ def test_identity_probe_does_not_index_superfamily_labels(monkeypatch):
     assert 'accuracy' in result and 'recall' in result
 
 
+def test_identity_split_is_stratified_by_subject():
+    cases = probe.build_cases(load_rows(), balance=False)
+    first, second = probe.stratified_half(cases, 7)
+    first_subjects = {case['subject'] for case in first}
+    second_subjects = {case['subject'] for case in second}
+    eligible = {subject for subject in {case['subject'] for case in cases}
+                if sum(case['subject'] == subject for case in cases) >= 2}
+    assert eligible <= first_subjects and eligible <= second_subjects
+    assert not ({case['prompt'] for case in first} & {case['prompt'] for case in second})
+
+
 def test_adjudication_requires_specificity_and_valid_controls():
     baseline = 0.34
     good = {'identity_accuracy': 0.95, 'shuffle_accuracy': 0.30, 'competing_accuracy': 0.30}

@@ -4,6 +4,12 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 update (multi-subject probe)
+- **Multi-subject binding probe — INSTRUMENT INVALID** (`MULTISUBJECT_PROBE_RESULT.md`,
+  `MULTISUBJECT_PROBE_EVAL_RESULTS.json`): shuffle control exceeded the preregistered gate at L0/L1
+  (0.4762 / 0.4286 vs ≤0.3833) and identity passed only at L1 (0.9333). No binding conclusion drawn;
+  the earlier single-subject category-context result stands. No promotion, `c91a3c2d…` frozen.
+
 ## 2026-11-28 update (evidence consistency)
 - Representation-probe evidence corrected: V2 raw result preserved as history (its per-class figures
   were precision); V3 rerun archives true per-class recall plus checkpoint file SHA, probe source

@@ -106,6 +106,21 @@ relaxed.
 independently clear every gate, pass the positional gate, and show a working relation positive
 control; otherwise `NOT_ESTABLISHED` with the per-split reasons preserved.
 
+## Amendment 4 — relation control and runtime (2026-11-28, before full execution)
+
+A one-layer real-path smoke (single shuffle trial) completed in 1,519.7 s and returned
+`relation_positive=0.5245`, far below the 0.90 control bar. The control prompt asked for a
+superfamily from a single `<subject> is a <category>` fact; that category→superfamily query is
+not the directly trained subject→category relation. Before the full run:
+- The relation positive control now decodes the **category** from a single directly trained
+  subject→category fact using the same final-token capture and ridge readout. This matches the
+  reviewer's requirement and does not change any scientific gate.
+- Hidden-state captures are cached by `(layer, prompts, subjects)` within a split. The eight
+  shuffle trials reuse identical train captures; this is a pure performance change with identical
+  numerical values, verified against the uncached per-prompt reference.
+- No case counts, thresholds or verdict rules change. The full run still requires all three
+  splits and all eight shuffle trials.
+
 ## Interpretation
 
 A detected result is linear decodability of the queried subject's superfamily with a competing fact

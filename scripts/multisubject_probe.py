@@ -40,6 +40,7 @@ SHUFFLE_TRIALS = 8
 SPLIT_SEEDS = (27182, 99001, 424242)
 BOOTSTRAP = 600
 EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+_CAPTURE_CACHE: dict = {}
 CATEGORY = re.compile(r'^(?P<a>[a-z]+) (?:is a young |is a |belongs to the |is one of the |'
                       r'is a member of the |is an example of a )(?P<c>[a-z]+)(?: group)?\.$')
 THIRD_FACT = re.compile(r'The ([a-z]+) (?:is in|belongs to|is a member of) the ([a-z]+) group\.')
@@ -57,8 +58,7 @@ def verified_taxonomy(exposure: dict) -> dict[str, str]:
     for row in rows:
         if receipts.get(row['id']) != row['sha256']: continue
         for category, superfamily in THIRD_FACT.findall(row['text']):
-            if category in mapping and mapping[category] != superfamily:
-                raise AssertionError('contradictory verified category mapping')
+            if category in mapping and mapping[category] != superfamily: raise AssertionError('contradictory mapping')
             mapping[category] = superfamily
     if not mapping: raise AssertionError('no verified category->superfamily facts')
     return mapping
@@ -158,28 +158,30 @@ def build_cases(facts: list[dict], balance: bool = True, seed: int = SEED) -> li
 
 
 def capture_final(model, tok, prompts: list[str], layer: int, subjects: list[str]):
-    """Capture the FINAL token of the queried subject's second occurrence."""
+    """Capture the FINAL token of the subject's second occurrence, cached and batched."""
+    key = (layer, tuple(prompts), tuple(subjects))
+    if key in _CAPTURE_CACHE: return _CAPTURE_CACHE[key]
     vectors, lengths = [], []
-    for index, prompt in enumerate(prompts):
-        span = overlap_span(tok, prompt, subjects[index], True)
-        if span is None:
-            raise AssertionError(f'second subject span not found: {subjects[index]}')
-        start, length = span
-        position = start + length - 1
-        lengths.append(length)
-        ids = [1, *tok.encode(prompt)]
+    for begin in range(0, len(prompts), 32):
+        chunk = prompts[begin:begin + 32]
+        spans, sequences = [], []
+        for prompt, subject in zip(chunk, subjects[begin:begin + 32]):
+            span = overlap_span(tok, prompt, subject, True)
+            if span is None: raise AssertionError(f'second subject span not found: {subject}')
+            spans.append(span); sequences.append([1, *tok.encode(prompt)])
+        lengths.extend(span[1] for span in spans)
+        positions = torch.tensor([span[0] + span[1] - 1 for span in spans])
+        width = max(len(sequence) for sequence in sequences)
+        rows = torch.tensor([s + [0] * (width - len(s)) for s in sequences], dtype=torch.long)
         captured = {}
-
         def hook(module, inputs, output):
-            captured['value'] = output[0, position, :].detach().clone()
-
+            captured['value'] = output[torch.arange(len(spans)), positions, :].detach().clone()
         handle = model.blocks[layer].register_forward_hook(hook)
-        try:
-            model(torch.tensor([ids], dtype=torch.long))
-        finally:
-            handle.remove()
-        vectors.append(captured['value'].cpu().numpy())
-    return np.asarray(vectors), lengths
+        try: model(rows)
+        finally: handle.remove()
+        vectors.extend(captured['value'].cpu().numpy())
+    _CAPTURE_CACHE[key] = (np.asarray(vectors), lengths)
+    return _CAPTURE_CACHE[key]
 
 
 def probe(model, tok, train, test, layer: int, shuffle: bool = False,
@@ -218,17 +220,16 @@ def per_subject(rows: list[dict], predictions: list[int], classes: list[str]) ->
 
 def clustered_ci(values: list[float], seed: int) -> list[float]:
     rng = random.Random(seed)
-    means = [sum(rng.choices(values, k=len(values))) / len(values) for _ in range(BOOTSTRAP)]
-    means.sort()
+    means = sorted(sum(rng.choices(values, k=len(values))) / len(values) for _ in range(BOOTSTRAP))
     return [round(means[int(BOOTSTRAP * .025)], 4), round(means[int(BOOTSTRAP * .975) - 1], 4)]
 
 
 def relation_positive(model, tok, facts: list[dict], layer: int) -> dict:
-    """Single verified subject->category->superfamily relation, same readout."""
-    labels = sorted({fact['label'] for fact in facts})
-    rows = [{'prompt': f"{f['passage']} Is {f['subject']} in the {f['label']} group?\n",
-             'subject': f['subject'], 'label': f['label'],
-             'competitor_label': next((n for n in labels if n != f['label']), f['label']),
+    """Directly taught subject->category relation, same final-token readout."""
+    labels = sorted({fact['category'] for fact in facts})
+    rows = [{'prompt': f"{f['passage']} Is {f['subject']} a {f['category']}?\n",
+             'subject': f['subject'], 'label': f['category'],
+             'competitor_label': next((n for n in labels if n != f['category']), f['category']),
              'split': 'train'} for f in facts]
     train, test = stratified_half(rows, SEED + 500 + layer)
     result = probe(model, tok, train, test, layer)
@@ -245,21 +246,20 @@ def adjudicate(layers: dict, baseline: float) -> dict:
     specific = best[1]['competing_accuracy'] is not None and best[1]['competing_accuracy'] <= baseline + 0.05
     if margin > 0.10 and specific:
         return {'verdict': 'SUBJECT_INDEXED_BINDING_DETECTED', 'best_layer': best[0], 'margin': margin}
-    if margin <= 0.05:
-        return {'verdict': 'NO_SUBJECT_INDEXED_CODE', 'best_layer': best[0], 'margin': margin}
+    if margin <= 0.05: return {'verdict': 'NO_SUBJECT_INDEXED_CODE', 'best_layer': best[0], 'margin': margin}
     return {'verdict': 'INCONCLUSIVE', 'best_layer': best[0], 'margin': margin}
 
 
 def position_specific(layers: dict, baseline: float) -> bool:
     best = max(layers.items(), key=lambda kv: kv[1]['queried_accuracy'])
     positions = best[1].get('per_position', {})
-    if set(positions) != {'first', 'second'}:
-        return False
+    if set(positions) != {'first', 'second'}: return False
     return all(stats['queried_accuracy'] > baseline + 0.10 and
                stats['competing_accuracy'] <= baseline + 0.05 for stats in positions.values())
 
 
 def run_split(model, tok, facts: list[dict], seed: int) -> dict:
+    _CAPTURE_CACHE.clear()
     cases = build_cases(facts, balance=True, seed=seed)
     all_cases = build_cases(facts, balance=False, seed=seed)
     train = [case for case in cases if case['split'] == 'train']

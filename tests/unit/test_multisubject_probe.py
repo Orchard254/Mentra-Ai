@@ -108,6 +108,37 @@ def test_capture_final_reads_the_last_subject_token(monkeypatch):
     assert np.array_equal(vectors[0], np.arange(4 * 5, 4 * 5 + 5))
 
 
+def test_batched_capture_matches_per_prompt_reference():
+    from mentra.artifacts.language import load, tokenizer_from_state
+    from mentra.modeling.language import LanguageConfig, LanguageModel
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    tok = tokenizer_from_state(state)
+    model = LanguageModel(LanguageConfig(**state['config']))
+    model.load_state_dict(state['model'], strict=True)
+    model.eval()
+    cases = probe.build_cases(_facts(), balance=True)[:4]
+    prompts = [case['prompt'] for case in cases]
+    subjects = [case['subject'] for case in cases]
+    with torch.no_grad():
+        batched, lengths = probe.capture_final(model, tok, prompts, 0, subjects)
+        reference = []
+        for prompt, subject in zip(prompts, subjects):
+            span = probe.overlap_span(tok, prompt, subject, True)
+            position = span[0] + span[1] - 1
+            box = {}
+            def hook(module, inputs, output):
+                box['value'] = output[0, position, :].detach().clone()
+            handle = model.blocks[0].register_forward_hook(hook)
+            try: model(torch.tensor([[1, *tok.encode(prompt)]], dtype=torch.long))
+            finally: handle.remove()
+            reference.append(box['value'].cpu().numpy())
+    assert np.allclose(batched, np.asarray(reference), atol=1e-5)
+    cached, _ = probe.capture_final(model, tok, prompts, 0, subjects)
+    assert np.array_equal(batched, cached)
+    assert lengths == [probe.overlap_span(tok, p, s, True)[1] for p, s in zip(prompts, subjects)]
+
+
 def test_probe_returns_predictions_classes_and_token_lengths(monkeypatch):
     rows = [{'prompt': f'{subject} is a bird. Is {subject} in the animal group?\n',
              'subject': subject, 'label': 'animal', 'competitor_label': 'plant'}
@@ -124,7 +155,8 @@ def test_probe_returns_predictions_classes_and_token_lengths(monkeypatch):
 
 def test_relation_positive_uses_one_fact_per_prompt(monkeypatch):
     facts = [{'passage': f'{s} is a mammal.', 'subject': s,
-              'label': 'animal', 'id': str(i)} for i, s in enumerate(('a', 'b', 'c', 'd'))]
+              'label': 'animal', 'category': 'mammal', 'id': str(i)}
+             for i, s in enumerate(('a', 'b', 'c', 'd'))]
     seen = []
 
     def fake_probe(model, tok, train, test, layer):
@@ -139,7 +171,8 @@ def test_relation_positive_uses_one_fact_per_prompt(monkeypatch):
 
 def test_relation_positive_supplies_competitor_label(monkeypatch):
     facts = [{'passage': f"{s} is a {'mammal' if i % 2 == 0 else 'tree'}.",
-              'subject': s, 'label': 'animal' if i % 2 == 0 else 'plant', 'id': f'{s}-{i}'}
+              'subject': s, 'label': 'animal' if i % 2 == 0 else 'plant',
+              'category': 'mammal' if i % 2 == 0 else 'tree', 'id': f'{s}-{i}'}
              for s in ('a', 'b', 'c', 'd') for i in range(2)]
     monkeypatch.setattr(probe, 'capture_final',
                         lambda *args: (np.zeros((len(args[2]), 4)), [1] * len(args[2])))

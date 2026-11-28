@@ -137,6 +137,18 @@ def test_relation_positive_uses_one_fact_per_prompt(monkeypatch):
     assert all(prompt.count('.') == 1 for prompt in seen)
 
 
+def test_relation_positive_supplies_competitor_label(monkeypatch):
+    facts = [{'passage': f"{s} is a {'mammal' if i % 2 == 0 else 'tree'}.",
+              'subject': s, 'label': 'animal' if i % 2 == 0 else 'plant', 'id': f'{s}-{i}'}
+             for s in ('a', 'b', 'c', 'd') for i in range(2)]
+    monkeypatch.setattr(probe, 'capture_final',
+                        lambda *args: (np.zeros((len(args[2]), 4)), [1] * len(args[2])))
+    monkeypatch.setattr(probe, 'ridge_probe', lambda *args: np.zeros((len(args[2]), 2)))
+    result = probe.relation_positive(object(), object(), facts, 0)
+    assert 0.0 <= result['accuracy'] <= 1.0
+    assert result['n_train'] == result['n_test'] == 4
+
+
 def test_cross_position_uses_opposite_orders(monkeypatch):
     calls = []
 

@@ -192,10 +192,8 @@ def probe(model, tok, train, test, layer: int, shuffle: bool = False,
     if shuffle:
         random.Random(SEED + layer if shuffle_seed is None else shuffle_seed).shuffle(order)
         onehot = onehot[order]
-    train_x, lengths = capture_final(model, tok, [r['prompt'] for r in train], layer,
-                                     [r['subject'] for r in train])
-    test_x, _ = capture_final(model, tok, [r['prompt'] for r in test], layer,
-                              [r['subject'] for r in test])
+    train_x, lengths = capture_final(model, tok, [r['prompt'] for r in train], layer, [r['subject'] for r in train])
+    test_x, _ = capture_final(model, tok, [r['prompt'] for r in test], layer, [r['subject'] for r in test])
     logits = ridge_probe(train_x, onehot, test_x)
     predictions = logits.argmax(axis=1)
     target = np.asarray([index[row[field]] for row in test])
@@ -226,13 +224,15 @@ def clustered_ci(values: list[float], seed: int) -> list[float]:
 
 
 def relation_positive(model, tok, facts: list[dict], layer: int) -> dict:
-    """Single verified subject->category->superfamily relation, same capture/readout."""
-    rows = [{'prompt': f"{fact['passage']} Is {fact['subject']} in the {fact['label']} group?\n",
-             'subject': fact['subject'], 'label': fact['label'], 'split': 'train'} for fact in facts]
+    """Single verified subject->category->superfamily relation, same readout."""
+    labels = sorted({fact['label'] for fact in facts})
+    rows = [{'prompt': f"{f['passage']} Is {f['subject']} in the {f['label']} group?\n",
+             'subject': f['subject'], 'label': f['label'],
+             'competitor_label': next((n for n in labels if n != f['label']), f['label']),
+             'split': 'train'} for f in facts]
     train, test = stratified_half(rows, SEED + 500 + layer)
     result = probe(model, tok, train, test, layer)
-    return {'accuracy': result['accuracy'], 'classes': result['classes'],
-            'n_train': len(train), 'n_test': len(test)}
+    return {'accuracy': result['accuracy'], 'classes': result['classes'], 'n_train': len(train), 'n_test': len(test)}
 
 
 def adjudicate(layers: dict, baseline: float) -> dict:

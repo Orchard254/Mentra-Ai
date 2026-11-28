@@ -1,0 +1,911 @@
+{
+  "accepted_checkpoint_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "alpha": 1.0,
+  "case_manifest_sha256": "6cde035e04926dbc9daebb0ab4640513d841502885b585e37e632acf079c4a6b",
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "dependency_sha256": {
+    "binding_exposure_audit": "ee2ec897d6c4823a4ae71f1d503d813bd478de02276b183fcab6f8fb1c58076c",
+    "binding_pathway_scan": "6b3bfaf0cf50f576e13f084e163c2947ece5b7ed38ef2f5cd0490ddacb9f0726",
+    "category_relation_lesson": "3aa0eb9031f21e222d8fa5f9552b80bd28853a4754ad58ff97c2d00789ffda0c",
+    "multisubject_probe": "445d9f5ddad49aed7d92ebfcf879f7001aa1314ef13fd6f23713827f8ef0cb0a",
+    "representation_probe": "9743a07ded5fe859ac15b1031b6af8d9f746d8ee1497e4622531a3521c0957d7",
+    "three_hop_lesson": "54178b4a0e5850b16ec262d9a02fb8df9d0f56acf9ded851bc9e834c3c471bbc"
+  },
+  "detected_splits": 0,
+  "exposure_sha256": "7e1b12025c4b9424c821b33cf907fd0a08c2ddb7a0f54b211f2b1237948a56a5",
+  "layers_tested": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "schema": "multisubject-probe-v3",
+  "seed": 27182,
+  "split_seeds": [
+    27182,
+    99001,
+    424242
+  ],
+  "splits": {
+    "27182": {
+      "baseline": 0.3333,
+      "case_counts": {
+        "balanced": 4824,
+        "evaluation": 532,
+        "full_pool": 6480,
+        "selection": 548,
+        "test": 1080,
+        "test_by_position": {
+          "first": 540,
+          "second": 540
+        },
+        "train": 3744
+      },
+      "layer_selected_on_validation": "3",
+      "layers": {
+        "0": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3365,
+          "cross_position": {
+            "first_to_second": 0.3092,
+            "second_to_first": 0.3148
+          },
+          "identity_accuracy": 0.9932,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.363,
+              "queried_accuracy": 0.2667,
+              "test_n": 270
+            },
+            "second": {
+              "competing_accuracy": 0.3511,
+              "queried_accuracy": 0.3855,
+              "test_n": 262
+            }
+          },
+          "per_subject_accuracy": {
+            "kex": 0.2909,
+            "morv": 0.3838,
+            "taz": 0.3297
+          },
+          "queried_accuracy": 0.3365,
+          "relation_positive": {
+            "accuracy": 0.2826,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3212,
+          "shuffle_accuracy": 0.3235,
+          "shuffle_trials": [
+            0.282,
+            0.2669,
+            0.3628,
+            0.312,
+            0.3477,
+            0.3797,
+            0.3308,
+            0.3064
+          ],
+          "subject_clustered_ci": [
+            0.2909,
+            0.3838
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "1": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.4004,
+          "cross_position": {
+            "first_to_second": 0.271,
+            "second_to_first": 0.2778
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.263,
+              "queried_accuracy": 0.5111,
+              "test_n": 270
+            },
+            "second": {
+              "competing_accuracy": 0.3168,
+              "queried_accuracy": 0.4771,
+              "test_n": 262
+            }
+          },
+          "per_subject_accuracy": {
+            "kex": 0.297,
+            "morv": 0.4216,
+            "taz": 0.3352
+          },
+          "queried_accuracy": 0.3534,
+          "relation_positive": {
+            "accuracy": 0.5978,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.2993,
+          "shuffle_accuracy": 0.3616,
+          "shuffle_trials": [
+            0.3102,
+            0.3609,
+            0.4248,
+            0.3891,
+            0.3214,
+            0.3872,
+            0.3195,
+            0.3797
+          ],
+          "subject_clustered_ci": [
+            0.297,
+            0.3928
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "2": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3985,
+          "cross_position": {
+            "first_to_second": 0.2137,
+            "second_to_first": 0.2185
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.2519,
+              "queried_accuracy": 0.5926,
+              "test_n": 270
+            },
+            "second": {
+              "competing_accuracy": 0.2786,
+              "queried_accuracy": 0.5115,
+              "test_n": 262
+            }
+          },
+          "per_subject_accuracy": {
+            "kex": 0.3576,
+            "morv": 0.3568,
+            "taz": 0.2582
+          },
+          "queried_accuracy": 0.3233,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3686,
+          "shuffle_accuracy": 0.3642,
+          "shuffle_trials": [
+            0.3797,
+            0.4248,
+            0.3252,
+            0.3252,
+            0.3271,
+            0.3703,
+            0.4079,
+            0.3534
+          ],
+          "subject_clustered_ci": [
+            0.2582,
+            0.3573
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "3": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.4323,
+          "cross_position": {
+            "first_to_second": 0.126,
+            "second_to_first": 0.2
+          },
+          "identity_accuracy": 0.9997,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.1963,
+              "queried_accuracy": 0.6667,
+              "test_n": 270
+            },
+            "second": {
+              "competing_accuracy": 0.271,
+              "queried_accuracy": 0.5153,
+              "test_n": 262
+            }
+          },
+          "per_subject_accuracy": {
+            "kex": 0.3576,
+            "morv": 0.4865,
+            "taz": 0.4451
+          },
+          "queried_accuracy": 0.4323,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.4033,
+          "shuffle_accuracy": 0.3207,
+          "shuffle_trials": [
+            0.3722,
+            0.3365,
+            0.3139,
+            0.2632,
+            0.3233,
+            0.2951,
+            0.3365,
+            0.3252
+          ],
+          "subject_clustered_ci": [
+            0.3868,
+            0.4865
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "position_gate_passed": true,
+      "split_seed": 27182,
+      "verdict": "INCONCLUSIVE"
+    },
+    "424242": {
+      "baseline": 0.3333,
+      "case_counts": {
+        "balanced": 4824,
+        "evaluation": 462,
+        "full_pool": 6480,
+        "selection": 474,
+        "test": 936,
+        "test_by_position": {
+          "first": 468,
+          "second": 468
+        },
+        "train": 3888
+      },
+      "layer_selected_on_validation": "3",
+      "layers": {
+        "0": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.4134,
+          "cross_position": {
+            "first_to_second": 0.3162,
+            "second_to_first": 0.2895
+          },
+          "identity_accuracy": 0.9963,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.3421,
+              "queried_accuracy": 0.3553,
+              "test_n": 228
+            },
+            "second": {
+              "competing_accuracy": 0.4316,
+              "queried_accuracy": 0.2863,
+              "test_n": 234
+            }
+          },
+          "per_subject_accuracy": {
+            "glot": 0.2848,
+            "jeb": 0.3097,
+            "thup": 0.3846
+          },
+          "queried_accuracy": 0.3268,
+          "relation_positive": {
+            "accuracy": 0.2826,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3186,
+          "shuffle_accuracy": 0.323,
+          "shuffle_trials": [
+            0.3571,
+            0.3658,
+            0.2597,
+            0.3701,
+            0.2987,
+            0.2749,
+            0.3831,
+            0.2749
+          ],
+          "subject_clustered_ci": [
+            0.2848,
+            0.3846
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "1": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3506,
+          "cross_position": {
+            "first_to_second": 0.2991,
+            "second_to_first": 0.2632
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.3728,
+              "queried_accuracy": 0.3596,
+              "test_n": 228
+            },
+            "second": {
+              "competing_accuracy": 0.3248,
+              "queried_accuracy": 0.3547,
+              "test_n": 234
+            }
+          },
+          "per_subject_accuracy": {
+            "glot": 0.3709,
+            "jeb": 0.3032,
+            "thup": 0.3526
+          },
+          "queried_accuracy": 0.342,
+          "relation_positive": {
+            "accuracy": 0.5978,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3143,
+          "shuffle_accuracy": 0.3323,
+          "shuffle_trials": [
+            0.2922,
+            0.3658,
+            0.3506,
+            0.3117,
+            0.2619,
+            0.3139,
+            0.4199,
+            0.342
+          ],
+          "subject_clustered_ci": [
+            0.3032,
+            0.3709
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "2": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3312,
+          "cross_position": {
+            "first_to_second": 0.2393,
+            "second_to_first": 0.3377
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.3728,
+              "queried_accuracy": 0.3596,
+              "test_n": 228
+            },
+            "second": {
+              "competing_accuracy": 0.2735,
+              "queried_accuracy": 0.4487,
+              "test_n": 234
+            }
+          },
+          "per_subject_accuracy": {
+            "glot": 0.5232,
+            "jeb": 0.3032,
+            "thup": 0.3846
+          },
+          "queried_accuracy": 0.4026,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3987,
+          "shuffle_accuracy": 0.3534,
+          "shuffle_trials": [
+            0.3182,
+            0.3571,
+            0.4091,
+            0.3355,
+            0.3333,
+            0.2814,
+            0.3766,
+            0.4156
+          ],
+          "subject_clustered_ci": [
+            0.3032,
+            0.5232
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "3": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3918,
+          "cross_position": {
+            "first_to_second": 0.1667,
+            "second_to_first": 0.2544
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.2061,
+              "queried_accuracy": 0.5877,
+              "test_n": 228
+            },
+            "second": {
+              "competing_accuracy": 0.2179,
+              "queried_accuracy": 0.5,
+              "test_n": 234
+            }
+          },
+          "per_subject_accuracy": {
+            "glot": 0.5099,
+            "jeb": 0.2839,
+            "thup": 0.3333
+          },
+          "queried_accuracy": 0.3745,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.4451,
+          "shuffle_accuracy": 0.3198,
+          "shuffle_trials": [
+            0.303,
+            0.3571,
+            0.3745,
+            0.3442,
+            0.2922,
+            0.3377,
+            0.2641,
+            0.2857
+          ],
+          "subject_clustered_ci": [
+            0.2839,
+            0.5099
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "position_gate_passed": true,
+      "split_seed": 424242,
+      "verdict": "NO_SUBJECT_INDEXED_CODE"
+    },
+    "99001": {
+      "baseline": 0.3333,
+      "case_counts": {
+        "balanced": 4824,
+        "evaluation": 524,
+        "full_pool": 6480,
+        "selection": 556,
+        "test": 1080,
+        "test_by_position": {
+          "first": 540,
+          "second": 540
+        },
+        "train": 3744
+      },
+      "layer_selected_on_validation": "2",
+      "layers": {
+        "0": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3168,
+          "cross_position": {
+            "first_to_second": 0.3654,
+            "second_to_first": 0.3144
+          },
+          "identity_accuracy": 0.9963,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.3182,
+              "queried_accuracy": 0.3523,
+              "test_n": 264
+            },
+            "second": {
+              "competing_accuracy": 0.2846,
+              "queried_accuracy": 0.3192,
+              "test_n": 260
+            }
+          },
+          "per_subject_accuracy": {
+            "crut": 0.339,
+            "drin": 0.4353,
+            "taz": 0.339
+          },
+          "queried_accuracy": 0.3702,
+          "relation_positive": {
+            "accuracy": 0.2826,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.4011,
+          "shuffle_accuracy": 0.3266,
+          "shuffle_trials": [
+            0.3263,
+            0.3321,
+            0.334,
+            0.3588,
+            0.3015,
+            0.2824,
+            0.3702,
+            0.3073
+          ],
+          "subject_clustered_ci": [
+            0.339,
+            0.4353
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "1": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3492,
+          "cross_position": {
+            "first_to_second": 0.2654,
+            "second_to_first": 0.3447
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.322,
+              "queried_accuracy": 0.4318,
+              "test_n": 264
+            },
+            "second": {
+              "competing_accuracy": 0.2615,
+              "queried_accuracy": 0.5115,
+              "test_n": 260
+            }
+          },
+          "per_subject_accuracy": {
+            "crut": 0.3616,
+            "drin": 0.4,
+            "taz": 0.3616
+          },
+          "queried_accuracy": 0.374,
+          "relation_positive": {
+            "accuracy": 0.5978,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.4011,
+          "shuffle_accuracy": 0.3392,
+          "shuffle_trials": [
+            0.3149,
+            0.334,
+            0.3416,
+            0.4179,
+            0.3244,
+            0.3187,
+            0.3397,
+            0.3225
+          ],
+          "subject_clustered_ci": [
+            0.3616,
+            0.4
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "2": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3721,
+          "cross_position": {
+            "first_to_second": 0.1962,
+            "second_to_first": 0.2424
+          },
+          "identity_accuracy": 1.0,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.2652,
+              "queried_accuracy": 0.4697,
+              "test_n": 264
+            },
+            "second": {
+              "competing_accuracy": 0.2269,
+              "queried_accuracy": 0.6077,
+              "test_n": 260
+            }
+          },
+          "per_subject_accuracy": {
+            "crut": 0.3729,
+            "drin": 0.4647,
+            "taz": 0.452
+          },
+          "queried_accuracy": 0.4294,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.4155,
+          "shuffle_accuracy": 0.323,
+          "shuffle_trials": [
+            0.3244,
+            0.3206,
+            0.334,
+            0.2958,
+            0.3397,
+            0.3321,
+            0.2939,
+            0.3435
+          ],
+          "subject_clustered_ci": [
+            0.3729,
+            0.4647
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        },
+        "3": {
+          "classes": [
+            "animal",
+            "artifact",
+            "plant"
+          ],
+          "competing_accuracy": 0.3989,
+          "cross_position": {
+            "first_to_second": 0.1731,
+            "second_to_first": 0.2348
+          },
+          "identity_accuracy": 0.9994,
+          "per_position": {
+            "first": {
+              "competing_accuracy": 0.1553,
+              "queried_accuracy": 0.7235,
+              "test_n": 264
+            },
+            "second": {
+              "competing_accuracy": 0.2346,
+              "queried_accuracy": 0.4423,
+              "test_n": 260
+            }
+          },
+          "per_subject_accuracy": {
+            "crut": 0.3333,
+            "drin": 0.4176,
+            "taz": 0.5311
+          },
+          "queried_accuracy": 0.4275,
+          "relation_positive": {
+            "accuracy": 0.7989,
+            "classes": [
+              "amphibian",
+              "bird",
+              "flower",
+              "fruit",
+              "garment",
+              "mammal",
+              "tool",
+              "tree"
+            ],
+            "n_test": 368,
+            "n_train": 355
+          },
+          "selection_accuracy": 0.3957,
+          "shuffle_accuracy": 0.3297,
+          "shuffle_trials": [
+            0.3531,
+            0.3531,
+            0.3111,
+            0.3149,
+            0.2844,
+            0.2901,
+            0.3492,
+            0.3817
+          ],
+          "subject_clustered_ci": [
+            0.3333,
+            0.5311
+          ],
+          "subject_token_lengths": [
+            2,
+            3,
+            4
+          ]
+        }
+      },
+      "position_gate_passed": true,
+      "split_seed": 99001,
+      "verdict": "INCONCLUSIVE"
+    }
+  },
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "verdict": "NOT_ESTABLISHED",
+  "verified_taxonomy": {
+    "amphibian": "animal",
+    "bird": "animal",
+    "flower": "plant",
+    "fruit": "plant",
+    "garment": "artifact",
+    "mammal": "animal",
+    "tool": "artifact",
+    "tree": "plant"
+  }
+}

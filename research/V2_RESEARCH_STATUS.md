@@ -4,13 +4,24 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 final probe verdict — NOT ESTABLISHED
+- The corrected read-only probe was executed against frozen `c91a3c2d…` (`9595fb7f…` file SHA):
+  **0/3 splits detected**, overall `NOT_ESTABLISHED`
+  (`MULTISUBJECT_PROBE_RESULT_V3.md`, `MULTISUBJECT_PROBE_EVAL_RESULTS_V3.json`). Position
+  counterbalancing, final-token capture, receipt-verified taxonomy and independent layer selection
+  were all applied. Identity/shuffle controls passed; best margins were +0.0990, +0.0961 and
+  +0.0412 against a >+0.10 bar; relation positive control 0.7989 < 0.90; cross-position scores
+  0.126–0.365 at chance. Earlier positive readings are superseded. No binding capability claimed.
+- The contrastive pilot stays halted: its premise is not established. No training, promotion,
+  gate or checkpoint change; `c91a3c2d…` remains protected.
+
 ## 2026-11-28 status correction — earlier probe result provisional
 - The `SUBJECT_INDEXED_BINDING_DETECTED` result in `MULTISUBJECT_PROBE_RESULT_V2.md` came from a
   first-position-only instrument with unverified taxonomy entries and first-token capture. It is
   retained as historical evidence but is **not** a current binding finding and is **not** a premise
-  for training. Amendment 3 of `MULTISUBJECT_PROBE_PLAN.md` preregisters the corrected instrument;
-  it has not been executed. The contrastive pilot remains halted; no candidate was trained or
-  promoted and `c91a3c2d…` is frozen.
+  for training. Amendments 3–4 of `MULTISUBJECT_PROBE_PLAN.md` defined the corrected instrument;
+  it was executed and returned `NOT_ESTABLISHED` (section above). The contrastive pilot remains
+  halted; no candidate was trained or promoted and `c91a3c2d…` is frozen.
 
 ## 2026-11-28 update (corrected multi-subject probe)
 - **Multi-subject probe — SUBJECT_INDEXED_BINDING_DETECTED**

@@ -4,6 +4,13 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 update (corrected probe)
+- **Representation probe — RELATION_CODE_DETECTED** (`REPRESENTATION_PROBE_RESULT_V2.md`,
+  `REPRESENTATION_PROBE_EVAL_RESULTS_V2.json`): at the queried subject's second occurrence,
+  held-out-subject superfamily decoding reached 0.5856/0.6306/0.6667 at L1–L3 against a 0.3874
+  baseline, with identity 0.923–0.967 and shuffle ≤0.40. Narrow result: linear decodability only;
+  no claim of a dedicated circuit, causal use, or new capability. No promotion, `c91a3c2d…` frozen.
+
 ## 2026-11-28 update (newest)
 - **Representation probe — INSTRUMENT INVALID** (`REPRESENTATION_PROBE_RESULT.md`,
   `REPRESENTATION_PROBE_EVAL_RESULTS.json`): identity positive control 0.8538–0.8793, below the

@@ -4,6 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 update (evidence consistency)
+- Representation-probe evidence corrected: V2 raw result preserved as history (its per-class figures
+  were precision); V3 rerun archives true per-class recall plus checkpoint file SHA, probe source
+  SHA and data source. Accuracies and `RELATION_CODE_DETECTED` verdict unchanged. Preregistration
+  now states the executed second-occurrence measurement and measured 0.3874 baseline, with the
+  original method marked superseded. Full suite 391 passed; focused 12 passed. No new experiment
+  started; `c91a3c2d…` frozen.
+
 ## 2026-11-28 update (corrected probe)
 - **Representation probe — RELATION_CODE_DETECTED** (`REPRESENTATION_PROBE_RESULT_V2.md`,
   `REPRESENTATION_PROBE_EVAL_RESULTS_V2.json`): at the queried subject's second occurrence,

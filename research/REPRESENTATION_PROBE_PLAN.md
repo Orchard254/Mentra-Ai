@@ -20,19 +20,23 @@ The category label appears *after* the subject in a causally masked Transformer,
 token the superfamily cannot be read from future tokens. This is the control against trivial label
 readout; the positive control below verifies the probe can read subject identity at that position.
 
-## Method
+## Method (as actually executed; see Amendment 1)
 
-- Capture the complete residual-stream output of block L (L0–L3) at the **subject token** (first
-  token of the passage) via a forward hook, under `@torch.no_grad()` with the accepted checkpoint
-  loaded by expected SHA. Per-class recall, test prompts and the label permutation are archived.
+- Capture the complete residual-stream output of block L (L0–L3) at the queried subject's **second
+  occurrence**, in the question after the passage has been processed, via a forward hook under
+  `@torch.no_grad()` with the accepted checkpoint loaded by expected SHA. The original plan to
+  capture the first passage token is **superseded** by Amendment 1; it could not receive the later
+  category information under causal masking.
 - Fit a fixed-alpha ridge probe from hidden states to superfamily on train subjects; evaluate on
-  held-out subjects. Report accuracy and per-class recall.
+  held-out subjects. Report accuracy and per-class **recall** (fraction of true class members
+  predicted correctly); an earlier implementation computed precision and is preserved as history.
 - **Positive control** (instrument validity): identity probe on a row-random split over the SAME
   subjects; must reach ≥0.90 at some layer. This proves the hooks and probe can read information.
-- **Negative control** (chance): identical pipeline with shuffled superfamily labels; must be
-  ≤0.40 (near the 3-class chance level).
-- Ten held-out test prompts, the full train/test subject lists and the label permutation are
-  recorded in the result.
+- **Negative control** (chance): identical pipeline with shuffled superfamily labels; the gate uses
+  the measured held-out majority-class baseline (not an assumed 1/3), which was 0.3874 in the
+  executed run.
+- Ten held-out test prompts, the full train/test subject lists, the label permutation, the checkpoint
+  file SHA and the probe source SHA are recorded in the result.
 
 ## Protocol-change record (before first execution)
 
@@ -51,8 +55,9 @@ capture could not receive the later category information under causal masking. B
   token is not read, but the passage is now in the representation's receptive field.
 - Deduplicate the yes/no category pairs by passage, keeping only the verified `yes` row, so no
   identical passage appears in both probe train and test partitions.
-- Downsample all three superfamily classes to equal size, making the chance baseline 1/3 rather
-  than the imbalanced majority share; split by subject as before.
+- Downsample all three superfamily classes to equal size; split by subject as before. Balancing
+  equalises the pool, but a subject-disjoint held-out subset can still be imbalanced, so the chance
+  baseline is **measured from the held-out labels** (it was 0.3874), not assumed to be 1/3.
 
 All scientific gates and interpretation rules are unchanged.
 

@@ -57,6 +57,23 @@ sample size, not evidence about binding. Before any rerun:
 - Record the case counts, number of shuffle permutations, all accuracies and the checkpoint/source
   hashes. All scientific gates and the interpretation rule are unchanged.
 
+## Amendment 2 — positional counterbalance (2026-11-28, before second rerun)
+
+An independent review found that Amendment 1's prompt template always placed the queried subject's
+fact **first** and the competing subject's fact second. The detected signal could therefore be the
+superfamily of the first fact rather than the queried subject's chain. Before any further run:
+- Emit both orders for every fact/competitor pair: queried-first (`Fact_A Fact_B Is A…?`) and
+  queried-second (`Fact_B Fact_A Is A…?`), with an explicit `position` field.
+- Balance the held-out pool by `(position, superfamily)` so each position is independently
+  balanced; keep subject-disjoint splits, same-split competitors, dedup and the identity control.
+- Capture at the queried subject's second occurrence in **both** orders; the readout position is
+  found by subject span, so it is not a fixed token offset.
+- Record per-position queried accuracy, competing accuracy and case counts.
+- **New positional gate (strengthening, not a relaxation):** a `SUBJECT_INDEXED_BINDING_DETECTED`
+  verdict stands only if, at the selected layer, both positions individually clear queried accuracy
+  `> baseline+0.10` and competing accuracy `≤ baseline+0.05`; otherwise the verdict is
+  `POSITION_CONFOUNDED`. All pre-existing gates and thresholds are unchanged.
+
 ## Interpretation
 
 A detected result is linear decodability of the queried subject's superfamily with a competing fact

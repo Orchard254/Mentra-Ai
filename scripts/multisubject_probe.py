@@ -77,11 +77,14 @@ def build_cases(facts: list[dict], balance: bool = True) -> list[dict]:
             start = rng.randrange(len(others))
             for offset in range(COMPETITORS_PER_FACT):
                 competitor = others[(start + offset) % len(others)]
-                prompt = (f"{fact['passage']} {competitor['passage']} "
-                          f"Is {subject} in the {fact['label']} group?\n")
-                cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
-                              'competitor_label': competitor['label'], 'split': split,
-                              'fact_id': fact['id'], 'competitor_id': competitor['id']})
+                for position, passages in (('first', (fact['passage'], competitor['passage'])),
+                                           ('second', (competitor['passage'], fact['passage']))):
+                    prompt = (f"{passages[0]} {passages[1]} "
+                              f"Is {subject} in the {fact['label']} group?\n")
+                    cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
+                                  'competitor_label': competitor['label'], 'split': split,
+                                  'position': position, 'fact_id': fact['id'],
+                                  'competitor_id': competitor['id']})
     seen_prompts: set[str] = set()
     unique_cases = []
     for case in cases:
@@ -95,15 +98,17 @@ def build_cases(facts: list[dict], balance: bool = True) -> list[dict]:
     balanced = []
     for split in ('train', 'test'):
         subset = [case for case in cases if case['split'] == split]
-        by_label: dict[str, list[dict]] = defaultdict(list)
+        # Balance by (position, superfamily): each order must be independently balanced,
+        # otherwise a single-position effect could be averaged into a false positive.
+        by_group: dict[tuple[str, str], list[dict]] = defaultdict(list)
         for case in subset:
-            by_label[case['label']].append(case)
-        if len(by_label) < 2:
+            by_group[(case['position'], case['label'])].append(case)
+        if len(by_group) < 2:
             continue
-        size = min(len(group) for group in by_label.values())
-        for label in sorted(by_label):
-            group = by_label[label][:]
-            random.Random(SEED + len(label)).shuffle(group)
+        size = min(len(group) for group in by_group.values())
+        for key in sorted(by_group):
+            group = by_group[key][:]
+            random.Random(f'{SEED}:{key[0]}:{key[1]}').shuffle(group)
             balanced.extend(group[:size])
     return balanced
 
@@ -155,6 +160,20 @@ def adjudicate(layers: dict, baseline: float) -> dict:
     return {'verdict': 'INCONCLUSIVE', 'best_layer': best[0], 'margin': margin}
 
 
+def position_specific(layers: dict, baseline: float) -> bool:
+    """Require the detected effect separately in queried-first and queried-second orders."""
+    best = max(layers.items(), key=lambda kv: kv[1]['queried_accuracy'])
+    per_position = best[1].get('per_position')
+    if not isinstance(per_position, dict) or set(per_position) != {'first', 'second'}:
+        return False
+    for stats in per_position.values():
+        if stats['queried_accuracy'] <= baseline + 0.10:
+            return False
+        if stats['competing_accuracy'] > baseline + 0.05:
+            return False
+    return True
+
+
 def main() -> None:
     ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
     if ledger['weights_sha256'] != EXPECTED_WEIGHTS:
@@ -190,7 +209,10 @@ def main() -> None:
               'exposure_sha256': __import__('binding_exposure_audit').build_exposure()['exposure_sha256'],
               'seed': SEED, 'alpha': ALPHA, 'layers_tested': list(LAYERS),
               'case_counts': {'balanced': len(cases), 'train': len(train), 'test': len(test),
-                              'full_pool': len(all_cases)},
+                              'full_pool': len(all_cases),
+                              'test_by_position': {p: sum(1 for case in test
+                                                          if case['position'] == p)
+                                                   for p in ('first', 'second')}},
               'train_subjects': sorted({case['subject'] for case in train}),
               'test_subjects': sorted({case['subject'] for case in test}),
               'identity_half_split': len(all_cases) // 2,
@@ -204,16 +226,32 @@ def main() -> None:
                     'trials': shuffle_accuracies}
         identity_train, identity_test = stratified_half(all_cases, SEED + 100 + layer)
         identity = probe(model, tok, identity_train, identity_test, layer, identity=True)
+        per_position = {}
+        for position in ('first', 'second'):
+            position_train = [case for case in train if case['position'] == position]
+            position_test = [case for case in test if case['position'] == position]
+            if not position_train or not position_test:
+                raise AssertionError(f'missing positional subset: {position}')
+            stats = probe(model, tok, position_train, position_test, layer)
+            per_position[position] = {
+                'queried_accuracy': stats['accuracy'], 'queried_recall': stats['recall'],
+                'competing_accuracy': stats['competing_accuracy'], 'test_n': len(position_test)}
         result['layers'][str(layer)] = {
             'queried_accuracy': queried['accuracy'], 'queried_recall': queried['recall'],
             'competing_accuracy': queried['competing_accuracy'],
             'shuffle_accuracy': shuffled['accuracy'], 'identity_accuracy': identity['accuracy'],
             'identity_train_n': len(identity_train), 'identity_test_n': len(identity_test),
             'shuffle_trials': shuffled['trials'], 'shuffle_trial_count': SHUFFLE_TRIALS,
-            'test_prompts_sample': queried['prompts_sample']}
+            'per_position': per_position, 'test_prompts_sample': queried['prompts_sample']}
         print(f'L{layer} queried={queried["accuracy"]} competing={queried["competing_accuracy"]} '
-              f'shuffle={shuffled["accuracy"]} identity={identity["accuracy"]}', flush=True)
+              f'shuffle={shuffled["accuracy"]} identity={identity["accuracy"]} '
+              f'first={per_position["first"]["queried_accuracy"]} '
+              f'second={per_position["second"]["queried_accuracy"]}', flush=True)
+    positional_ok = position_specific(result['layers'], baseline)
+    result['position_gate_passed'] = positional_ok
     result.update(adjudicate(result['layers'], baseline))
+    if result['verdict'] == 'SUBJECT_INDEXED_BINDING_DETECTED' and not positional_ok:
+        result['verdict'] = 'POSITION_CONFOUNDED'
     out = ROOT / 'output/multisubject-probe'
     out.mkdir(parents=True, exist_ok=True)
     (out / 'result.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')

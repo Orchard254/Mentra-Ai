@@ -19,6 +19,42 @@ def test_cases_join_two_facts_with_opposing_superfamilies():
         assert f"Is {case['subject']} in the {case['label']} group?" in case['prompt']
 
 
+def test_cases_counterbalance_queried_position():
+    facts = load_rows()
+    by_id = {fact['id']: fact['subject'] for fact in facts}
+    cases = probe.build_cases(facts)
+    assert {case['position'] for case in cases} == {'first', 'second'}
+    for case in cases:
+        expected = (case['subject'] if case['position'] == 'first'
+                    else by_id[case['competitor_id']])
+        assert case['prompt'].startswith(expected)
+    labels = sorted({case['label'] for case in cases})
+    for split in ('train', 'test'):
+        for position in ('first', 'second'):
+            counts = [sum(1 for case in cases if case['split'] == split and
+                          case['position'] == position and case['label'] == label)
+                      for label in labels]
+            assert counts and len(set(counts)) == 1
+
+
+def test_positional_gate_requires_effect_in_both_orders():
+    baseline = 0.34
+
+    def layer(first, second):
+        return {'queried_accuracy': 0.65, 'identity_accuracy': 0.95,
+                'shuffle_accuracy': 0.30, 'competing_accuracy': 0.30,
+                'per_position': {
+                    'first': {'queried_accuracy': first[0], 'competing_accuracy': first[1]},
+                    'second': {'queried_accuracy': second[0], 'competing_accuracy': second[1]}}}
+
+    layers = {'0': layer((0.65, 0.30), (0.60, 0.30))}
+    assert probe.position_specific(layers, baseline) is True
+    layers['0'] = layer((0.65, 0.30), (0.36, 0.30))
+    assert probe.position_specific(layers, baseline) is False
+    layers['0'] = layer((0.65, 0.30), (0.60, 0.50))
+    assert probe.position_specific(layers, baseline) is False
+
+
 def test_subject_disjoint_split_and_no_repeated_fact_pairs():
     cases = probe.build_cases(load_rows())
     train = [case for case in cases if case['split'] == 'train']

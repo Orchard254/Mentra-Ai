@@ -186,5 +186,6 @@ per child) before any run.
 ## Governance
 - **Do not re-run** the 14 failed avenues or tune the closed lookahead line (no post-hoc λ/steps/data changes).
 - **Do not widen** any gate; fixed bars stand as pre-registered.
-- Accepted student `98cec6c3…` stays protected; no new lineage without explicit owner direction.
+- Accepted student `c91a3c2d…` stays protected; no new lineage without explicit owner direction.
+  (Corrected from the stale `98cec6c3…` note; the accepted ledger remains authoritative.)
 - Next bounded lesson is pre-registered in [`MULTIFACT_VERIFICATION_PLAN.md`](MULTIFACT_VERIFICATION_PLAN.md) — **not yet run**. Post-review smoke test passed (data/controls); baseline exams unsaturated — see [`MULTIFACT_SMOKE_RESULT.md`](MULTIFACT_SMOKE_RESULT.md). Full run awaits owner notification.

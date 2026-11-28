@@ -42,17 +42,21 @@ def build_cases(facts: list[dict]) -> list[dict]:
 
     cases = []
     for subject in subjects:
+        split = 'train' if subject in train_subjects else 'test'
+        # Competitor facts come from the SAME split, so held-out passages never appear
+        # as context in probe training cases.
+        allowed = train_subjects if split == 'train' else test_subjects
         for fact in by_subject[subject][:PER_SUBJECT]:
             others = [row for row in facts
-                      if row['subject'] != subject and row['label'] != fact['label']]
+                      if row['subject'] in allowed and row['subject'] != subject
+                      and row['label'] != fact['label']]
             if not others:
                 continue
             competitor = others[rng.randrange(len(others))]
             prompt = (f"{fact['passage']} {competitor['passage']} "
                       f"Is {subject} in the {fact['label']} group?\n")
             cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
-                          'competitor_label': competitor['label'],
-                          'split': 'train' if subject in train_subjects else 'test',
+                          'competitor_label': competitor['label'], 'split': split,
                           'fact_id': fact['id'], 'competitor_id': competitor['id']})
     balanced = []
     for split in ('train', 'test'):
@@ -86,11 +90,17 @@ def probe(model, tok, train, test, layer: int, shuffle: bool = False,
                      [row['subject'] for row in test])
     logits = ridge_probe(train_x, onehot, test_x)
     predictions = logits.argmax(axis=1)
-    queried = np.asarray([index[row['label']] for row in test])
+    target = np.asarray([index[row[field]] for row in test])
+    if identity:
+        return {'accuracy': round(accuracy(logits, target), 4),
+                'recall': [round(value, 4) for value in
+                           per_class_recall(predictions, target, len(classes))],
+                'competing_accuracy': None, 'prompts_sample': [row['prompt'] for row in test[:10]]}
     competing = np.asarray([index[row['competitor_label']] for row in test])
-    return {'accuracy': round(accuracy(logits, queried), 4),
-            'recall': [round(value, 4) for value in per_class_recall(predictions, queried, len(classes))],
+    return {'accuracy': round(accuracy(logits, target), 4),
+            'recall': [round(value, 4) for value in per_class_recall(predictions, target, len(classes))],
             'competing_accuracy': round(float(np.mean(predictions == competing)), 4),
+            'shuffle_order': order if shuffle else None,
             'prompts_sample': [row['prompt'] for row in test[:10]]}
 
 
@@ -101,7 +111,8 @@ def adjudicate(layers: dict, baseline: float) -> dict:
         return {'verdict': 'INSTRUMENT_INVALID'}
     best = max(layers.items(), key=lambda kv: kv[1]['queried_accuracy'])
     margin = round(best[1]['queried_accuracy'] - baseline, 4)
-    specific = (best[1]['competing_accuracy'] or 1.0) <= baseline + 0.05
+    competing = best[1]['competing_accuracy']
+    specific = competing is not None and competing <= baseline + 0.05
     if margin > 0.10 and specific:
         return {'verdict': 'SUBJECT_INDEXED_BINDING_DETECTED', 'best_layer': best[0],
                 'margin': margin}
@@ -139,7 +150,13 @@ def main() -> None:
     result = {'schema': 'multisubject-probe-v1', 'accepted_weights': ledger['weights_sha256'],
               'checkpoint_file_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
               'probe_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
-              'seed': SEED, 'baseline': baseline, 'layers': {}}
+              'data_source': 'category_relation_lesson TRAIN facts (receipt-verified)',
+              'exposure_sha256': __import__('binding_exposure_audit').build_exposure()['exposure_sha256'],
+              'seed': SEED, 'alpha': ALPHA, 'layers_tested': list(LAYERS),
+              'train_subjects': sorted({case['subject'] for case in train}),
+              'test_subjects': sorted({case['subject'] for case in test}),
+              'identity_half_split': len(train + test) // 2,
+              'baseline': baseline, 'layers': {}}
     for layer in LAYERS:
         queried = probe(model, tok, train, test, layer)
         shuffled = probe(model, tok, train, test, layer, shuffle=True)
@@ -152,6 +169,7 @@ def main() -> None:
             'queried_accuracy': queried['accuracy'], 'queried_recall': queried['recall'],
             'competing_accuracy': queried['competing_accuracy'],
             'shuffle_accuracy': shuffled['accuracy'], 'identity_accuracy': identity['accuracy'],
+            'shuffle_order': shuffled['shuffle_order'],
             'test_prompts_sample': queried['prompts_sample']}
         print(f'L{layer} queried={queried["accuracy"]} competing={queried["competing_accuracy"]} '
               f'shuffle={shuffled["accuracy"]} identity={identity["accuracy"]}', flush=True)

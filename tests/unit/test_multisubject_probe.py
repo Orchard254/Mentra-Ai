@@ -30,10 +30,25 @@ def test_subject_disjoint_split_and_no_repeated_fact_pairs():
     assert not (train_pairs & test_pairs)
 
 
+def test_identity_probe_does_not_index_superfamily_labels(monkeypatch):
+    import numpy as np
+
+    rows = [{'prompt': f'{subject} is a bird. zog is a tree. Is {subject} in the animal group?\n',
+             'subject': subject, 'label': 'animal', 'competitor_label': 'plant'}
+            for subject in ('blem', 'crut', 'fip', 'gask')]
+    monkeypatch.setattr(probe, 'capture', lambda *args, **kwargs: np.zeros((len(args[2]), 4)))
+    monkeypatch.setattr(probe, 'ridge_probe', lambda *args, **kwargs: np.zeros((len(args[2]), 2)))
+    result = probe.probe(object(), object(), rows[:2], rows[2:], 0, identity=True)
+    assert result['competing_accuracy'] is None
+    assert 'accuracy' in result and 'recall' in result
+
+
 def test_adjudication_requires_specificity_and_valid_controls():
     baseline = 0.34
     good = {'identity_accuracy': 0.95, 'shuffle_accuracy': 0.30, 'competing_accuracy': 0.30}
     layers = {'0': {**good, 'queried_accuracy': 0.65}}
+    assert probe.adjudicate(layers, baseline)['verdict'] == 'SUBJECT_INDEXED_BINDING_DETECTED'
+    layers['0']['competing_accuracy'] = 0.0  # perfect specificity must count as specific
     assert probe.adjudicate(layers, baseline)['verdict'] == 'SUBJECT_INDEXED_BINDING_DETECTED'
     layers['0']['competing_accuracy'] = 0.50
     assert probe.adjudicate(layers, baseline)['verdict'] == 'INCONCLUSIVE'

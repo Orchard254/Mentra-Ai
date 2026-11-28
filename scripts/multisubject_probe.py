@@ -189,6 +189,8 @@ def main() -> None:
               'data_source': 'category_relation_lesson TRAIN facts (receipt-verified)',
               'exposure_sha256': __import__('binding_exposure_audit').build_exposure()['exposure_sha256'],
               'seed': SEED, 'alpha': ALPHA, 'layers_tested': list(LAYERS),
+              'case_counts': {'balanced': len(cases), 'train': len(train), 'test': len(test),
+                              'full_pool': len(all_cases)},
               'train_subjects': sorted({case['subject'] for case in train}),
               'test_subjects': sorted({case['subject'] for case in test}),
               'identity_half_split': len(all_cases) // 2,

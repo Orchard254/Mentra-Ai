@@ -1,0 +1,49 @@
+# Preregistered multi-subject binding probe on accepted `c91a3c2d…` (2026-11-28)
+
+**Status:** preregistered before execution. Read-only; no training, promotion or threshold change.
+
+## Question
+
+When a passage states TWO different subject→category facts, does the hidden state at the queried
+subject's second occurrence encode the superfamily belonging to THAT subject, rather than the
+competing subject's superfamily? This is the missing subject-indexed binding test.
+
+## Stimuli
+
+Built only from receipt-verified `category_relation_lesson` TRAIN facts (`<subject> is a <category>.`),
+deduplicated by passage, with `SUPERFAMILY[category]` giving `animal`/`plant`/`artifact`. Each probe
+passage joins two facts with different subjects and different superfamilies:
+
+`A is a C_A. B is a C_B. Is A in the S_A group?\n`
+
+The superfamily words are **not** stated in either fact, so the queried label cannot be read from
+future tokens; the model must apply the learned category→superfamily map and select the queried
+subject. Both facts are individually trained and semantically valid. Categories overlap across
+train/test; subjects are disjoint, and fact pairs never repeat across partitions.
+
+## Method and controls
+
+- Capture block L residual output at the queried subject's **second occurrence** (after the complete
+  passage), L0–L3, with the accepted checkpoint loaded by expected SHA under `@torch.no_grad()`.
+- Fixed-alpha ridge probe from hidden state to the queried superfamily; balanced classes; split by
+  subject; report accuracy, true per-class recall and per-layer provenance.
+- **Positive control**: subject identity on a row-random HALF-SPLIT over the same subjects (disjoint
+  halves), same position; must reach ≥0.90 at some layer.
+- **Negative control**: shuffled superfamily labels; gate ≤ measured held-out baseline + 0.05.
+- **Competing-label control**: score the same predictions against the OTHER subject's superfamily;
+  must stay ≤ baseline + 0.05 for a subject-specific verdict.
+
+## Fixed gates (declared before execution)
+
+- Identity ≥0.90 at some layer and shuffle ≤ baseline+0.05 at every layer; otherwise
+  `INSTRUMENT_INVALID`.
+- Queried accuracy > baseline+0.10 AND competing accuracy ≤ baseline+0.05 →
+  `SUBJECT_INDEXED_BINDING_DETECTED`.
+- Queried accuracy ≤ baseline+0.05 → `NO_SUBJECT_INDEXED_CODE`.
+- Otherwise `INCONCLUSIVE`. No threshold is widened after the run.
+
+## Interpretation
+
+A detected result is linear decodability of the queried subject's superfamily with a competing fact
+present; it is not proof of a dedicated circuit or causal use at inference. No learning capability
+is claimed. No training, promotion or checkpoint change is authorized.

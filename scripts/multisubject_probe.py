@@ -1,0 +1,166 @@
+"""Read-only multi-subject binding probe on the accepted student.
+
+Preregistered in research/MULTISUBJECT_PROBE_PLAN.md. No training or promotion.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import torch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+from mentra.artifacts.language import load, tokenizer_from_state
+from mentra.modeling.language import LanguageConfig, LanguageModel
+from representation_probe import (load_rows, capture, ridge_probe, accuracy,
+                                   per_class_recall, majority_baseline)
+
+SEED = 27182
+LAYERS = (0, 1, 2, 3)
+ALPHA = 1.0
+POSITIVE_BAR = 0.90
+PER_SUBJECT = 10
+EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+
+
+def build_cases(facts: list[dict]) -> list[dict]:
+    by_subject: dict[str, list[dict]] = defaultdict(list)
+    for fact in facts:
+        by_subject[fact['subject']].append(fact)
+    subjects = sorted(by_subject)
+    rng = random.Random(SEED)
+    rng.shuffle(subjects)
+    cut = int(len(subjects) * 0.8)
+    train_subjects, test_subjects = set(subjects[:cut]), set(subjects[cut:])
+
+    cases = []
+    for subject in subjects:
+        for fact in by_subject[subject][:PER_SUBJECT]:
+            others = [row for row in facts
+                      if row['subject'] != subject and row['label'] != fact['label']]
+            if not others:
+                continue
+            competitor = others[rng.randrange(len(others))]
+            prompt = (f"{fact['passage']} {competitor['passage']} "
+                      f"Is {subject} in the {fact['label']} group?\n")
+            cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
+                          'competitor_label': competitor['label'],
+                          'split': 'train' if subject in train_subjects else 'test',
+                          'fact_id': fact['id'], 'competitor_id': competitor['id']})
+    balanced = []
+    for split in ('train', 'test'):
+        subset = [case for case in cases if case['split'] == split]
+        by_label: dict[str, list[dict]] = defaultdict(list)
+        for case in subset:
+            by_label[case['label']].append(case)
+        if len(by_label) < 2:
+            continue
+        size = min(len(group) for group in by_label.values())
+        for label in sorted(by_label):
+            group = by_label[label][:]
+            random.Random(SEED + len(label)).shuffle(group)
+            balanced.extend(group[:size])
+    return balanced
+
+
+def probe(model, tok, train, test, layer: int, shuffle: bool = False,
+          identity: bool = False) -> dict:
+    field = 'subject' if identity else 'label'
+    classes = sorted({row[field] for row in train + test})
+    index = {name: i for i, name in enumerate(classes)}
+    onehot = np.eye(len(classes))[np.asarray([index[row[field]] for row in train])]
+    if shuffle:
+        order = list(range(len(train)))
+        random.Random(SEED + layer).shuffle(order)
+        onehot = onehot[order]
+    train_x = capture(model, tok, [row['prompt'] for row in train], layer,
+                      [row['subject'] for row in train])
+    test_x = capture(model, tok, [row['prompt'] for row in test], layer,
+                     [row['subject'] for row in test])
+    logits = ridge_probe(train_x, onehot, test_x)
+    predictions = logits.argmax(axis=1)
+    queried = np.asarray([index[row['label']] for row in test])
+    competing = np.asarray([index[row['competitor_label']] for row in test])
+    return {'accuracy': round(accuracy(logits, queried), 4),
+            'recall': [round(value, 4) for value in per_class_recall(predictions, queried, len(classes))],
+            'competing_accuracy': round(float(np.mean(predictions == competing)), 4),
+            'prompts_sample': [row['prompt'] for row in test[:10]]}
+
+
+def adjudicate(layers: dict, baseline: float) -> dict:
+    if not any(value['identity_accuracy'] >= POSITIVE_BAR for value in layers.values()):
+        return {'verdict': 'INSTRUMENT_INVALID'}
+    if any(value['shuffle_accuracy'] > baseline + 0.05 for value in layers.values()):
+        return {'verdict': 'INSTRUMENT_INVALID'}
+    best = max(layers.items(), key=lambda kv: kv[1]['queried_accuracy'])
+    margin = round(best[1]['queried_accuracy'] - baseline, 4)
+    specific = (best[1]['competing_accuracy'] or 1.0) <= baseline + 0.05
+    if margin > 0.10 and specific:
+        return {'verdict': 'SUBJECT_INDEXED_BINDING_DETECTED', 'best_layer': best[0],
+                'margin': margin}
+    if margin <= 0.05:
+        return {'verdict': 'NO_SUBJECT_INDEXED_CODE', 'best_layer': best[0], 'margin': margin}
+    return {'verdict': 'INCONCLUSIVE', 'best_layer': best[0], 'margin': margin}
+
+
+def main() -> None:
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    if ledger['weights_sha256'] != EXPECTED_WEIGHTS:
+        raise AssertionError('ledger weights mismatch')
+    path = Path(ledger['checkpoint'])
+    if not path.is_absolute():
+        path = ROOT / path
+    if hashlib.sha256(path.read_bytes()).hexdigest() != ledger['checkpoint_sha256']:
+        raise AssertionError('checkpoint file SHA mismatch')
+    state = load(path, expected_sha256=ledger['checkpoint_sha256'])
+    tok = tokenizer_from_state(state)
+    model = LanguageModel(LanguageConfig(**state['config']))
+    model.load_state_dict(state['model'], strict=True)
+    model.eval()
+
+    cases = build_cases(load_rows())
+    train = [case for case in cases if case['split'] == 'train']
+    test = [case for case in cases if case['split'] == 'test']
+    if not train or not test:
+        raise AssertionError('empty split')
+    if {(case['fact_id'], case['competitor_id']) for case in train} & \
+       {(case['fact_id'], case['competitor_id']) for case in test}:
+        raise AssertionError('fact pair crosses partitions')
+    baseline = majority_baseline(test)
+    print(f'cases={len(cases)} train={len(train)} test={len(test)} baseline={baseline}', flush=True)
+
+    result = {'schema': 'multisubject-probe-v1', 'accepted_weights': ledger['weights_sha256'],
+              'checkpoint_file_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+              'probe_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'seed': SEED, 'baseline': baseline, 'layers': {}}
+    for layer in LAYERS:
+        queried = probe(model, tok, train, test, layer)
+        shuffled = probe(model, tok, train, test, layer, shuffle=True)
+        identity_rows = train + test
+        random.Random(SEED + 100 + layer).shuffle(identity_rows)
+        cut = len(identity_rows) // 2
+        identity = probe(model, tok, identity_rows[:cut], identity_rows[cut:],
+                         layer, identity=True)
+        result['layers'][str(layer)] = {
+            'queried_accuracy': queried['accuracy'], 'queried_recall': queried['recall'],
+            'competing_accuracy': queried['competing_accuracy'],
+            'shuffle_accuracy': shuffled['accuracy'], 'identity_accuracy': identity['accuracy'],
+            'test_prompts_sample': queried['prompts_sample']}
+        print(f'L{layer} queried={queried["accuracy"]} competing={queried["competing_accuracy"]} '
+              f'shuffle={shuffled["accuracy"]} identity={identity["accuracy"]}', flush=True)
+    result.update(adjudicate(result['layers'], baseline))
+    out = ROOT / 'output/multisubject-probe'
+    out.mkdir(parents=True, exist_ok=True)
+    (out / 'result.json').write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')
+    print(f"verdict={result['verdict']}", flush=True)
+
+
+if __name__ == '__main__':
+    main()

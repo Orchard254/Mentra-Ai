@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import representation_probe as probe
+from binding_pathway_scan import overlap_span
 
 
 def test_trained_rows_are_receipt_verified_and_have_valid_labels():
@@ -19,6 +20,18 @@ def test_trained_rows_are_receipt_verified_and_have_valid_labels():
     assert all(row['prompt'].endswith('\n') and
                (' Is ' in row['prompt'] or ' Does ' in row['prompt']) for row in rows)
     assert all(row['passage'].startswith(row['subject']) for row in rows)
+
+
+def test_second_subject_occurrence_is_after_the_passage():
+    from mentra.tokenization.bpe import ByteBPE
+
+    tok = ByteBPE.load(ROOT / 'tests/fixtures/mentra-frozen-tokenizer.json')
+    row = probe.load_rows()[0]
+    prompt = row['prompt']
+    first = overlap_span(tok, prompt, row['subject'], 0)
+    second = overlap_span(tok, prompt, row['subject'], True)
+    assert first is not None and second is not None and second[0] > first[0]
+    assert prompt.count(row['subject']) >= 2
 
 
 def test_balancing_equalises_classes():

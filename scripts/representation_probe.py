@@ -100,7 +100,7 @@ def capture(model, tok, prompts: list[str], layer: int, subjects: list[str] | No
         if subjects is None:
             position = len(ids) - 1
         else:
-            span = overlap_span(tok, prompt, subjects[index], last=True)
+            span = overlap_span(tok, prompt, subjects[index], True)
             if span is None:
                 raise AssertionError(f'second subject span not found: {subjects[index]}')
             position = span[0]

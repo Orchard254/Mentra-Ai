@@ -125,6 +125,26 @@ def test_premise_preflight_rejects_truncating_window():
         ct.verify_premises(records, tok, length=64)
 
 
+def test_lesson_fingerprints_are_matched_and_immutable(tmp_path, monkeypatch):
+    import run_contrastive_lesson as lesson
+    monkeypatch.setattr(lesson, 'ROOT', tmp_path)
+    monkeypatch.setattr(lesson, 'OUT', tmp_path / 'lesson')
+    monkeypatch.setattr(lesson.trainer, 'build_training_records',
+                        lambda state, seed: [{'id': f'row-{seed}', 'text': 'x'}])
+    monkeypatch.setattr(lesson, 'ledger_sha', lambda: 'ledger')
+    state = {'tokenizer_sha256': 'tokenizer'}
+    correct = lesson.write_fingerprint(state, False)
+    control = lesson.write_fingerprint(state, True)
+    fingerprint = json.loads(correct.read_text())
+    assert fingerprint['seeds'] == list(lesson.SEEDS)
+    assert fingerprint['steps'] == lesson.STEPS and fingerprint['lam'] == lesson.LAM
+    assert fingerprint['random_labels'] is False
+    assert json.loads(control.read_text())['random_labels'] is True
+    assert set(fingerprint['records_by_seed']) == {str(seed) for seed in lesson.SEEDS}
+    with pytest.raises(FileExistsError):
+        lesson.write_fingerprint(state, False)
+
+
 def test_contrastive_provenance_satisfies_fixed_gate_evaluator():
     from mentra.artifacts.language import weights_digest
     model = restore_model(_state())

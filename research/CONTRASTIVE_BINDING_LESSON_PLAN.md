@@ -54,3 +54,27 @@ Pilot first (1 seed × 2 arms, 300 steps) to verify the mechanism engages withou
 or checkpoint corruption. Promotion is impossible on the pilot. Scaling to the full 3-seed grid
 requires a distinct, separately reported run. Failures are preserved as evidence; no corrective
 teaching from evaluation failures.
+
+## Bounded base-level execution — preregistered 2026-11-28, before running
+
+The corrected counterbalanced probe returned `NOT_ESTABLISHED` at 0/3 splits, so the margin lesson
+is **not** being justified by a claimed internal signal. It is a bounded test of a base-level
+learning change against the capacity failure (chance even on training rows), using the measured
+accelerators from the accepted-lesson history:
+
+- **Prerequisite gate:** parent `c91a3c2d…` must score ≥0.95 on the accepted category, two-hop and
+  three-hop exams, verified before any candidate is trained.
+- **Recipe:** `auxiliary_binding_trainer.build_training_records` unchanged — balanced counter-
+  queried binding rows, block/interleaved arrangements, broken-chain rows, 3,000 hold-back rows,
+  full prior rehearsal, vocabulary isolation; 128-token windows with a fail-closed premise check.
+- **Change under test:** only the answer-sequence margin
+  `main_CE + 0.5·softplus(CE_correct − CE_competing + 1)`. No new parameters, no architecture,
+  tokenizer, gate or inference change.
+- **Grid:** 3 seeds (`27182, 314159, 271831`) × 2 arms (correct, fixed random-label control),
+  900 steps each; six candidates; no candidate is promoted and no ledger decision is written.
+- **Adjudication:** unchanged per-seed and line gates from `evaluate_auxiliary_candidates.py`.
+  `PASS` requires all three correct seeds to pass every gate and the correct arm to beat control
+  on ≥2/3 seeds; any failure is `FAIL` and preserved as evidence. No gate widening, no retry with
+  tuned steps or λ, no corrective teaching from evaluation failures.
+- **Integrity:** immutable output directory, matched arm fingerprints verified before training,
+  per-candidate provenance verified before evaluation, final accepted SHA printed and compared.

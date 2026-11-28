@@ -179,7 +179,7 @@ def main() -> None:
               'seed': SEED, 'alpha': ALPHA, 'layers_tested': list(LAYERS),
               'train_subjects': sorted({case['subject'] for case in train}),
               'test_subjects': sorted({case['subject'] for case in test}),
-              'identity_half_split': len(train + test) // 2,
+              'identity_half_split': len(all_cases) // 2,
               'baseline': baseline, 'layers': {}}
     for layer in LAYERS:
         queried = probe(model, tok, train, test, layer)

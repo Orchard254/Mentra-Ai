@@ -44,6 +44,19 @@ train/test; subjects are disjoint, and fact pairs never repeat across partitions
 - Queried accuracy ≤ baseline+0.05 → `NO_SUBJECT_INDEXED_CODE`.
 - Otherwise `INCONCLUSIVE`. No threshold is widened after the run.
 
+## Amendment 1 — larger pool and calibrated controls (2026-11-28, before rerun)
+
+The first run was `INSTRUMENT_INVALID`: only 21 held-out cases, shuffle accuracy 0.4762/0.4286 at
+L0/L1 against a 0.3833 gate, and identity ≥0.90 only at L1. The controls were too noisy at that
+sample size, not evidence about binding. Before any rerun:
+- Generate several distinct competitors per verified fact and cap facts per subject, so the balanced
+  held-out pool is substantially larger while every fact pair stays within its split.
+- Average the shuffled-label control over multiple fixed permutations; gate on the mean.
+- Keep the subject-stratified identity half-split over the full unbalanced pool, with every eligible
+  subject in both halves.
+- Record the case counts, number of shuffle permutations, all accuracies and the checkpoint/source
+  hashes. All scientific gates and the interpretation rule are unchanged.
+
 ## Interpretation
 
 A detected result is linear decodability of the queried subject's superfamily with a competing fact

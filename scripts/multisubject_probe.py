@@ -26,7 +26,9 @@ SEED = 27182
 LAYERS = (0, 1, 2, 3)
 ALPHA = 1.0
 POSITIVE_BAR = 0.90
-PER_SUBJECT = 10
+PER_SUBJECT = 18
+COMPETITORS_PER_FACT = 6
+SHUFFLE_TRIALS = 8
 EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
 
 
@@ -72,12 +74,22 @@ def build_cases(facts: list[dict], balance: bool = True) -> list[dict]:
                       and row['label'] != fact['label']]
             if not others:
                 continue
-            competitor = others[rng.randrange(len(others))]
-            prompt = (f"{fact['passage']} {competitor['passage']} "
-                      f"Is {subject} in the {fact['label']} group?\n")
-            cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
-                          'competitor_label': competitor['label'], 'split': split,
-                          'fact_id': fact['id'], 'competitor_id': competitor['id']})
+            start = rng.randrange(len(others))
+            for offset in range(COMPETITORS_PER_FACT):
+                competitor = others[(start + offset) % len(others)]
+                prompt = (f"{fact['passage']} {competitor['passage']} "
+                          f"Is {subject} in the {fact['label']} group?\n")
+                cases.append({'prompt': prompt, 'subject': subject, 'label': fact['label'],
+                              'competitor_label': competitor['label'], 'split': split,
+                              'fact_id': fact['id'], 'competitor_id': competitor['id']})
+    seen_prompts: set[str] = set()
+    unique_cases = []
+    for case in cases:
+        if case['prompt'] in seen_prompts:
+            continue
+        seen_prompts.add(case['prompt'])
+        unique_cases.append(case)
+    cases = unique_cases
     if not balance:
         return cases
     balanced = []
@@ -97,14 +109,14 @@ def build_cases(facts: list[dict], balance: bool = True) -> list[dict]:
 
 
 def probe(model, tok, train, test, layer: int, shuffle: bool = False,
-          identity: bool = False) -> dict:
+          identity: bool = False, shuffle_seed: int | None = None) -> dict:
     field = 'subject' if identity else 'label'
     classes = sorted({row[field] for row in train + test})
     index = {name: i for i, name in enumerate(classes)}
     onehot = np.eye(len(classes))[np.asarray([index[row[field]] for row in train])]
     if shuffle:
         order = list(range(len(train)))
-        random.Random(SEED + layer).shuffle(order)
+        random.Random(SEED + layer if shuffle_seed is None else shuffle_seed).shuffle(order)
         onehot = onehot[order]
     train_x = capture(model, tok, [row['prompt'] for row in train], layer,
                       [row['subject'] for row in train])
@@ -183,7 +195,11 @@ def main() -> None:
               'baseline': baseline, 'layers': {}}
     for layer in LAYERS:
         queried = probe(model, tok, train, test, layer)
-        shuffled = probe(model, tok, train, test, layer, shuffle=True)
+        shuffle_accuracies = [probe(model, tok, train, test, layer, shuffle=True,
+                                    shuffle_seed=SEED + 1000 * layer + trial)['accuracy']
+                              for trial in range(SHUFFLE_TRIALS)]
+        shuffled = {'accuracy': round(float(np.mean(shuffle_accuracies)), 4),
+                    'trials': shuffle_accuracies}
         identity_train, identity_test = stratified_half(all_cases, SEED + 100 + layer)
         identity = probe(model, tok, identity_train, identity_test, layer, identity=True)
         result['layers'][str(layer)] = {
@@ -191,7 +207,7 @@ def main() -> None:
             'competing_accuracy': queried['competing_accuracy'],
             'shuffle_accuracy': shuffled['accuracy'], 'identity_accuracy': identity['accuracy'],
             'identity_train_n': len(identity_train), 'identity_test_n': len(identity_test),
-            'shuffle_order': shuffled['shuffle_order'],
+            'shuffle_trials': shuffled['trials'], 'shuffle_trial_count': SHUFFLE_TRIALS,
             'test_prompts_sample': queried['prompts_sample']}
         print(f'L{layer} queried={queried["accuracy"]} competing={queried["competing_accuracy"]} '
               f'shuffle={shuffled["accuracy"]} identity={identity["accuracy"]}', flush=True)

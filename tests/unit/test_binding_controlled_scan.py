@@ -43,6 +43,15 @@ def test_pairs_enforce_unique_subjects_and_clear_failure(monkeypatch):
         raise AssertionError('insufficient unique pairs did not fail clearly')
 
 
+def test_closed_scan_execution_is_disabled():
+    try:
+        controlled.main()
+    except RuntimeError as exc:
+        assert 'closed' in str(exc)
+    else:
+        raise AssertionError('closed activation-swap scan can still execute')
+
+
 def test_deviation_is_recorded_in_preregistration():
     text = (ROOT / 'research/BINDING_CONTROLLED_SCAN_PLAN.md').read_text()
     assert 'not claimed as accepted TRAIN examples' in text

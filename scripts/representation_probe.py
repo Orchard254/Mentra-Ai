@@ -130,7 +130,8 @@ def accuracy(predictions: np.ndarray, labels: np.ndarray) -> float:
 
 
 def per_class_recall(predictions: np.ndarray, labels: np.ndarray, classes: int) -> list[float]:
-    return [float(np.mean(labels[predictions == i] == i)) if np.any(predictions == i) else 0.0
+    """Recall: of the examples whose TRUE class is i, the fraction predicted as i."""
+    return [float(np.mean(predictions[labels == i] == i)) if np.any(labels == i) else 0.0
             for i in range(classes)]
 
 
@@ -211,6 +212,9 @@ def main() -> None:
           f'subjects={len(train_subjects)}/{len(test_subjects)}', flush=True)
 
     result = {'schema': 'representation-probe-v1', 'accepted_weights': ledger['weights_sha256'],
+              'checkpoint_file_sha256': hashlib.sha256(path.read_bytes()).hexdigest(),
+              'probe_source_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+              'data_source': 'category_relation_lesson TRAIN rows (amendment from three-hop)',
               'seed': SEED, 'alpha': ALPHA, 'train_fraction': TRAIN_FRACTION,
               'train_subjects': sorted(train_subjects), 'test_subjects': sorted(test_subjects),
               'layers': {}}

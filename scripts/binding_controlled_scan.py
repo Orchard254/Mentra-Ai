@@ -25,6 +25,7 @@ from binding_pathway_scan import (ROLES, LAYERS, PAIRS, execute_scan,
                                   MIN_PREFLIGHT_SAMPLES)
 
 SEED = 27182
+EXECUTION_DISABLED = True  # preregistered closure: no scan result may be produced
 QUERY_GROUP = 'animal'
 OTHER_GROUP = 'tool'  # contextual span length matches 'animal' under the frozen ByteBPE
 DONOR_CATEGORY = 'bird'
@@ -99,6 +100,8 @@ def build_controlled_pairs(tok, limit: int) -> list[dict]:
 
 
 def main() -> None:
+    if EXECUTION_DISABLED:
+        raise RuntimeError('activation-swap line is closed; execution is disabled by preregistration')
     provenance = verify_provenance()
     tok = tokenizer_from_state(provenance['state'])
     pairs = build_controlled_pairs(tok, PAIRS)

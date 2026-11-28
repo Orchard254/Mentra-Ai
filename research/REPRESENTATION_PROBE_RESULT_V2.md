@@ -38,7 +38,13 @@ uses this information to answer. Earlier behavioral and intervention results (fa
 lessons, no passage-role activation transfer) remain unchanged.
 
 This is the first positive internal-representation result on the accepted checkpoint; it does not
-constitute a new learning capability, a promotion, or a change to any acceptance gate.
+constitute a new learning capability, a promotion, or a change to any acceptance gate. As recorded in
+the preregistration, the stimulus type changed from the original three-hop framing to single-fact
+category rows before execution; the result therefore concerns category-context information at a
+query-side subject position for unseen nonce subjects, **not** a three-hop chain computation or a
+subject-specific binding circuit. The archived per-class figures were computed as precision by the
+earlier helper and are superseded by the corrected recall implementation; headline accuracy and the
+verdict are unaffected.
 
 ## Integrity
 

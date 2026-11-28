@@ -59,6 +59,13 @@ def test_ridge_probe_and_accuracy_recover_a_linear_mapping():
     assert probe.accuracy(predictions, np.asarray([0, 1, 2])) == 1.0
 
 
+def test_per_class_recall_is_recall_not_precision():
+    predictions = np.asarray([0, 0, 1])
+    labels = np.asarray([0, 1, 1])
+    recall = probe.per_class_recall(predictions, labels, 2)
+    assert recall == [1.0, 0.5]  # class 0: 1/1 true predicted 0; class 1: 1/2 true predicted 1
+
+
 def test_adjudication_enforces_controls_and_bands():
     good = {'identity_accuracy': 0.95, 'shuffle_accuracy': 0.30}
     baseline = 0.25

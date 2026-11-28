@@ -34,6 +34,14 @@ readout; the positive control below verifies the probe can read subject identity
 - Ten held-out test prompts, the full train/test subject lists and the label permutation are
   recorded in the result.
 
+## Protocol-change record (before first execution)
+
+The question was originally framed around three-hop passages. Before any run, the data source was
+changed to `category_relation_lesson` TRAIN rows because all 900 receipt-verified three-hop `yes`
+rows carry the single superfamily `animal`, which cannot support a three-class probe or a meaningful
+shuffle control. This is a change of **stimulus type**, not just of implementation: the result tests
+category-context information at a query-side subject position, not a three-hop chain computation.
+
 ## Amendment 1 — measurement position and leakage fixes (2026-11-28, before execution)
 
 The first run was `INSTRUMENT_INVALID` (identity 0.8538–0.8793 < 0.90) and its first-subject-token

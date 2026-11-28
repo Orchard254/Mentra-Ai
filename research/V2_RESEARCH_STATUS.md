@@ -4,6 +4,13 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-28 update (corrected multi-subject probe)
+- **Multi-subject probe — SUBJECT_INDEXED_BINDING_DETECTED**
+  (`MULTISUBJECT_PROBE_RESULT_V2.md`, `MULTISUBJECT_PROBE_EVAL_RESULTS_V2.json`): 1,710 balanced
+  cases, 324 held-out, baseline 0.3333; queried 0.5463 at L2 with competing 0.2068, shuffle 0.3341,
+  identity 0.9623. Subject-indexed signal in hidden states only; no behavioral capability claimed;
+  no promotion, `c91a3c2d…` frozen.
+
 ## 2026-11-28 update (multi-subject probe)
 - **Multi-subject binding probe — INSTRUMENT INVALID** (`MULTISUBJECT_PROBE_RESULT.md`,
   `MULTISUBJECT_PROBE_EVAL_RESULTS.json`): shuffle control exceeded the preregistered gate at L0/L1

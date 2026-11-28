@@ -1,0 +1,207 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "alpha": 1.0,
+  "baseline": 0.3333,
+  "best_layer": "2",
+  "case_counts": {
+    "balanced": 1710,
+    "full_pool": 3240,
+    "test": 324,
+    "train": 1386
+  },
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "data_source": "category_relation_lesson TRAIN facts (receipt-verified)",
+  "exposure_sha256": "7e1b12025c4b9424c821b33cf907fd0a08c2ddb7a0f54b211f2b1237948a56a5",
+  "identity_half_split": 1620,
+  "layers": {
+    "0": {
+      "competing_accuracy": 0.3302,
+      "identity_accuracy": 0.892,
+      "identity_test_n": 1620,
+      "identity_train_n": 1620,
+      "queried_accuracy": 0.3642,
+      "queried_recall": [
+        0.2963,
+        0.537,
+        0.2593
+      ],
+      "shuffle_accuracy": 0.3136,
+      "shuffle_trial_count": 8,
+      "shuffle_trials": [
+        0.2716,
+        0.3086,
+        0.3148,
+        0.3179,
+        0.358,
+        0.2963,
+        0.3025,
+        0.3395
+      ],
+      "test_prompts_sample": [
+        "chab belongs to the fish group. spat is a member of the garment group. Is chab in the animal group?\n",
+        "yorp is a member of the mammal group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "yorp is one of the reptile. taz belongs to the garment group. Is yorp in the animal group?\n",
+        "morv is an example of a reptile. spat is one of the flower. Is morv in the animal group?\n",
+        "taz belongs to the amphibian group. yorp belongs to the flower group. Is taz in the animal group?\n",
+        "yorp is a member of the bird group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "spat belongs to the amphibian group. yorp is an example of a tree. Is spat in the animal group?\n",
+        "morv belongs to the fish group. chab is a garment. Is morv in the animal group?\n",
+        "taz is one of the insect. spat belongs to the flower group. Is taz in the animal group?\n",
+        "yorp belongs to the bird group. morv is a member of the garment group. Is yorp in the animal group?\n"
+      ]
+    },
+    "1": {
+      "competing_accuracy": 0.284,
+      "identity_accuracy": 0.9457,
+      "identity_test_n": 1620,
+      "identity_train_n": 1620,
+      "queried_accuracy": 0.4475,
+      "queried_recall": [
+        0.2778,
+        0.6667,
+        0.3981
+      ],
+      "shuffle_accuracy": 0.3503,
+      "shuffle_trial_count": 8,
+      "shuffle_trials": [
+        0.2994,
+        0.3241,
+        0.3611,
+        0.3796,
+        0.3673,
+        0.3302,
+        0.358,
+        0.3827
+      ],
+      "test_prompts_sample": [
+        "chab belongs to the fish group. spat is a member of the garment group. Is chab in the animal group?\n",
+        "yorp is a member of the mammal group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "yorp is one of the reptile. taz belongs to the garment group. Is yorp in the animal group?\n",
+        "morv is an example of a reptile. spat is one of the flower. Is morv in the animal group?\n",
+        "taz belongs to the amphibian group. yorp belongs to the flower group. Is taz in the animal group?\n",
+        "yorp is a member of the bird group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "spat belongs to the amphibian group. yorp is an example of a tree. Is spat in the animal group?\n",
+        "morv belongs to the fish group. chab is a garment. Is morv in the animal group?\n",
+        "taz is one of the insect. spat belongs to the flower group. Is taz in the animal group?\n",
+        "yorp belongs to the bird group. morv is a member of the garment group. Is yorp in the animal group?\n"
+      ]
+    },
+    "2": {
+      "competing_accuracy": 0.2068,
+      "identity_accuracy": 0.9623,
+      "identity_test_n": 1620,
+      "identity_train_n": 1620,
+      "queried_accuracy": 0.5463,
+      "queried_recall": [
+        0.4259,
+        0.5,
+        0.713
+      ],
+      "shuffle_accuracy": 0.3341,
+      "shuffle_trial_count": 8,
+      "shuffle_trials": [
+        0.3179,
+        0.3148,
+        0.3333,
+        0.3858,
+        0.3302,
+        0.3148,
+        0.3519,
+        0.3241
+      ],
+      "test_prompts_sample": [
+        "chab belongs to the fish group. spat is a member of the garment group. Is chab in the animal group?\n",
+        "yorp is a member of the mammal group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "yorp is one of the reptile. taz belongs to the garment group. Is yorp in the animal group?\n",
+        "morv is an example of a reptile. spat is one of the flower. Is morv in the animal group?\n",
+        "taz belongs to the amphibian group. yorp belongs to the flower group. Is taz in the animal group?\n",
+        "yorp is a member of the bird group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "spat belongs to the amphibian group. yorp is an example of a tree. Is spat in the animal group?\n",
+        "morv belongs to the fish group. chab is a garment. Is morv in the animal group?\n",
+        "taz is one of the insect. spat belongs to the flower group. Is taz in the animal group?\n",
+        "yorp belongs to the bird group. morv is a member of the garment group. Is yorp in the animal group?\n"
+      ]
+    },
+    "3": {
+      "competing_accuracy": 0.2407,
+      "identity_accuracy": 0.9691,
+      "identity_test_n": 1620,
+      "identity_train_n": 1620,
+      "queried_accuracy": 0.4722,
+      "queried_recall": [
+        0.3889,
+        0.3704,
+        0.6574
+      ],
+      "shuffle_accuracy": 0.3391,
+      "shuffle_trial_count": 8,
+      "shuffle_trials": [
+        0.3735,
+        0.3704,
+        0.3519,
+        0.3272,
+        0.2963,
+        0.2191,
+        0.392,
+        0.3827
+      ],
+      "test_prompts_sample": [
+        "chab belongs to the fish group. spat is a member of the garment group. Is chab in the animal group?\n",
+        "yorp is a member of the mammal group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "yorp is one of the reptile. taz belongs to the garment group. Is yorp in the animal group?\n",
+        "morv is an example of a reptile. spat is one of the flower. Is morv in the animal group?\n",
+        "taz belongs to the amphibian group. yorp belongs to the flower group. Is taz in the animal group?\n",
+        "yorp is a member of the bird group. taz belongs to the fruit group. Is yorp in the animal group?\n",
+        "spat belongs to the amphibian group. yorp is an example of a tree. Is spat in the animal group?\n",
+        "morv belongs to the fish group. chab is a garment. Is morv in the animal group?\n",
+        "taz is one of the insect. spat belongs to the flower group. Is taz in the animal group?\n",
+        "yorp belongs to the bird group. morv is a member of the garment group. Is yorp in the animal group?\n"
+      ]
+    }
+  },
+  "layers_tested": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "margin": 0.213,
+  "probe_source_sha256": "b4e30f2dc11e903443b8d2d3c622e6fdea45ea6bc911fe3315880abc27f00742",
+  "schema": "multisubject-probe-v1",
+  "seed": 27182,
+  "test_subjects": [
+    "chab",
+    "kex",
+    "morv",
+    "spat",
+    "taz",
+    "yorp"
+  ],
+  "train_subjects": [
+    "blem",
+    "crut",
+    "dap",
+    "drin",
+    "fip",
+    "gask",
+    "glot",
+    "jeb",
+    "kru",
+    "lond",
+    "mep",
+    "plen",
+    "prill",
+    "pux",
+    "quim",
+    "siv",
+    "snib",
+    "thup",
+    "trel",
+    "vond",
+    "vop",
+    "vorn",
+    "wex",
+    "zog"
+  ],
+  "verdict": "SUBJECT_INDEXED_BINDING_DETECTED"
+}

@@ -59,6 +59,29 @@ control, and `fish`/`insect` only as diagnostics — none may be substituted for
 - ≥2 independently chosen mappings must pass before any general claim; one success is a single
   observation, not a mechanism.
 
+## Exam correction — preregistered after the failed screen, before calibration
+
+The first baseline used `X is a category. Is X in the group?`; its known positive control reached
+only 0.633 on held phrasings, so the instrument — not the mapping — was invalid. The mapping stays
+fixed at `reptile → animal`; no diagnostic category may be substituted.
+
+A read-only calibration will compare a **fixed set** of prompt forms, all built from training-
+attested phrasing families:
+
+- F1 direct category statement + superfamily question (the original form).
+- F2 two-hop parent form: `X is a young parent. The parent is a category. Is X in the group?`
+- F3 two-hop form with the category restated: `X is a category. The category is a kind of thing.
+  Is X in the group?`
+- F4 three-hop form with the category→group fact omitted at the answer: the full taught passage
+  except the final third fact.
+
+Selection rule, fixed before running: choose the form with the **highest held-phrasing accuracy on
+the known `mammal → animal` control**, provided that accuracy is ≥0.90 and that `fish`/`insect`
+diagnostics are ≤0.55 with the same form. If no form satisfies both, stop and report; do not
+relax the bar. Tie-break by the smaller gap between trained and held control accuracy. All forms
+and their scores are preserved in an immutable artifact; the selected form is then written into
+the baseline script before the mapping is remeasured.
+
 ## Read-only inspection stage — preregistered before the baseline result
 
 This stage runs only if the baseline screen passes. It produces no edit and no candidate weights.

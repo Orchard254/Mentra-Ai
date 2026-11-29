@@ -149,6 +149,27 @@ category absent, shuffle within bar), the first edit is fixed as follows:
 
 If any gate fails, the edited copy is retained as a negative artifact and the track stops.
 
+## Causal-use test — preregistered before execution
+
+The subject-disjoint inspection found the fixed mapping decodable (1.000) but behaviorally unused
+(0.500). The next bounded step tests **use**, not storage. Read-only, no weight or training change.
+
+- **Position fixed:** block L1, final prompt token — the position selected by the validation
+  control in the subject-disjoint inspection.
+- **Same-query / opposite-answer contrast:** for a fixed subject and fixed question family
+  (`animal`), the source passage uses the category under test and the target passage uses a
+  verified category from a different superfamily. Expected answers: `yes` vs `no`. F1 phrasing,
+  both trained and held variants, unseen `DEV_NONCE` subjects.
+- **Intervention:** replace the L1 final-prompt hidden vector of the target with the vector captured
+  from the source. Measure the next-token logit difference between the `yes` and `no` answer
+  tokens before and after the patch. No generation from another model, no external memory.
+- **Controls:** positive patch from a verified `mammal → animal` source must flip the target;
+  shuffle patch from an unrelated subject/category must not; random-mapping patch (source category
+  assigned a false family) must not.
+- **Fixed gates:** positive-control flip rate ≥0.90; selected `reptile → animal` flip rate ≥0.90;
+  shuffle and random-mapping flip rates ≤0.10 each. All gates must pass; any failure is recorded
+  as a negative result and no further claim is made. No promotion, no weight edit.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

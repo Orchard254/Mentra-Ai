@@ -65,7 +65,7 @@ def answer_logits(model, tok, prompt: str, layer: int, position: str, value: str
     if vector is None:
         with torch.no_grad():
             return model(ids)[0][0, -1]
-    patched = vector.to(next(model.parameters()).dtype)
+    patched = torch.as_tensor(vector, dtype=next(model.parameters()).dtype)
     box = {}
 
     def hook(module, inputs, output):

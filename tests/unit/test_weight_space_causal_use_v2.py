@@ -41,6 +41,23 @@ def test_position_index_uses_final_not_first_token():
     assert causal.position_index(tok, prompt, '', 'last') == len(ids) - 1
 
 
+def test_patched_answer_path_accepts_numpy_capture():
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    tok = tokenizer_from_state(state)
+    model = causal.LanguageModel(causal.LanguageConfig(**state['config']))
+    model.load_state_dict(state['model'], strict=True)
+    model.eval()
+    source = first.prompt_for('blem', 'mammal', 'animal', 'trained')
+    target = first.prompt_for('blem', 'tree', 'animal', 'trained')
+    vector = causal.capture(model, tok, [source], 1, ['blem'], 'subject')[0]
+    assert hasattr(vector, 'shape')
+    patched = causal.answer_logits(model, tok, target, 1, 'subject', 'blem', vector)
+    plain = causal.answer_logits(model, tok, target, 1, 'subject', 'blem')
+    assert patched.shape == plain.shape
+    assert float((patched - plain).abs().sum()) > 0
+
+
 def test_corrected_test_cannot_edit_or_train():
     source = Path(causal.__file__).read_text()
     for forbidden in ('torch.save', 'train_contrastive', 'record_decision'):

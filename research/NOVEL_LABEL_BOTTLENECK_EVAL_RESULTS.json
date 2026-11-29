@@ -1,0 +1,181 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "conditions": {
+    "novel_emission": {
+      "exact_accuracy": 0.0,
+      "hits": 0,
+      "n": 60,
+      "no_recall": 0.0,
+      "samples": [
+        {
+          "expected": "mnyrkz.",
+          "got": "building.",
+          "hit": false
+        },
+        {
+          "expected": "lrsaur.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "zlpsxc.",
+          "got": "ing.",
+          "hit": false
+        },
+        {
+          "expected": "drkjhk.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "dsxtre.",
+          "got": "yes.",
+          "hit": false
+        },
+        {
+          "expected": "rrgokq.",
+          "got": "yes.",
+          "hit": false
+        }
+      ],
+      "termination_rate": 1.0,
+      "yes_recall": 0.0
+    },
+    "novel_forced": {
+      "exact_accuracy": 0.5556,
+      "hits": 200,
+      "n": 360,
+      "no_recall": 0.9278,
+      "samples": [
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        }
+      ],
+      "termination_rate": 1.0,
+      "yes_recall": 0.1833
+    },
+    "novel_shuffle": {
+      "exact_accuracy": 0.4444,
+      "hits": 160,
+      "n": 360,
+      "no_recall": 0.8167,
+      "samples": [
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "no.",
+          "hit": false
+        }
+      ],
+      "termination_rate": 1.0,
+      "yes_recall": 0.0722
+    },
+    "trained_forced": {
+      "exact_accuracy": 1.0,
+      "hits": 240,
+      "n": 240,
+      "no_recall": 1.0,
+      "samples": [
+        {
+          "expected": "yes.",
+          "got": "yes.",
+          "hit": true
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "yes.",
+          "hit": true
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        },
+        {
+          "expected": "yes.",
+          "got": "yes.",
+          "hit": true
+        },
+        {
+          "expected": "no.",
+          "got": "no.",
+          "hit": true
+        }
+      ],
+      "termination_rate": 1.0,
+      "yes_recall": 1.0
+    }
+  },
+  "counts": {
+    "novel_emission": 60,
+    "novel_forced": 360,
+    "trained_forced": 240
+  },
+  "dependency_sha256": {
+    "category_relation_lesson": "3aa0eb9031f21e222d8fa5f9552b80bd28853a4754ad58ff97c2d00789ffda0c",
+    "novel_label_bottleneck": "f24f3f0d7c1abadb356bd0d8bf02d0bdbb5b63aa8be90c6762623ab88ab9e56c",
+    "novel_label_lesson": "9bf08206a1abd99ae236030155a0c6d4b57980c121c3bfc06b3cc6f5a55bbdac",
+    "three_hop_lesson": "54178b4a0e5850b16ec262d9a02fb8df9d0f56acf9ded851bc9e834c3c471bbc"
+  },
+  "exam_valid": true,
+  "schema": "novel-label-bottleneck-v1",
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "trained_bar": 0.9
+}

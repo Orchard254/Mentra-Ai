@@ -4,6 +4,16 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 novel-label bottleneck — measured, lesson designed but not run
+- Read-only diagnostic from frozen `c91a3c2d…`: trained forced choice 1.000 (240 cases), novel
+  forced choice 0.5556 (360), shuffle 0.4444 (360), novel emission 0.000 (60)
+  (`NOVEL_LABEL_BOTTLENECK_RESULT.md`, `..._EVAL_RESULTS.json`). Exam is valid; the student barely
+  distinguishes true novel labels from shuffled ones and cannot emit never-trained tokens.
+- Selected bottleneck: **comprehension**, because emission requires an architecture change that is
+  not authorized. A one-hop novel-label comprehension lesson is preregistered in
+  `NOVEL_LABEL_COMPREHENSION_LESSON_PLAN.md` with unchanged gates, 3 seeds and a random-label
+  control. Design only; no training run, no promotion, accepted student frozen.
+
 ## 2026-11-29 direction decision — weight-space paused, learning research resumed
 - Weight-space programming is **paused, not abandoned**. Notes and failed results are kept; the
   label-free implementation is frozen and unexecuted. No weight edit or further weight-space

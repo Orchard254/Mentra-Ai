@@ -26,13 +26,16 @@ No claim is imported from them.
 
 ## Capability chosen for the first test
 
-One new category→superfamily mapping **not** present in receipt-verified training facts — for
-example `reptile → animal`. It composes two things the student already knows: the category fact
-format, and the `animal` superfamily learned from `mammal`, `bird` and `amphibian`. It is a new
-relationship, not a rehearsal of a taught one.
+The mapping is **fixed before measurement**: `reptile → animal`. The test confirms it is absent
+from receipt-verified category→superfamily facts. It composes two things the student already
+knows: the category fact format, and the `animal` superfamily learned from `mammal`, `bird` and
+`amphibian`. It is a new relationship, not a rehearsal of a taught one.
 
-Baseline must be measured first. If the untouched student already answers it, choose another
-mapping; selecting after seeing the test result is forbidden.
+Baseline is measured with `scripts/weight_space_baseline.py` on development-only names, trained and
+held phrasings, balanced yes/no. Preregistered screen: the selected mapping must score at most
+**0.55** on both phrase sets. If it fails, the stage stops and reports; switching mappings after
+seeing the result is forbidden. `mammal → animal` is measured only as an exam-format positive
+control, and `fish`/`insect` only as diagnostics — none may be substituted for the selected mapping.
 
 ## Stages (declared before any edit)
 

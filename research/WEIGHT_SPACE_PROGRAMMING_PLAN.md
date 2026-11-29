@@ -129,6 +129,26 @@ bar. Corrected design, fixed before execution:
   unseen subjects ≥0.90, selected category ≤ its baseline + 0.05, and shuffle ≤ baseline + 0.05.
   Any failure stops the track with the result preserved.
 
+## Minimal edit program E1 — preregistered before the final inspection result
+
+If and only if the subject-disjoint inspection clears all three gates (control ≥0.90, selected
+category absent, shuffle within bar), the first edit is fixed as follows:
+
+- Work only on a **copy** of `c91a3c2d…`, stored outside Git. Preserve the parent checksum and the
+  full edit program in an immutable artifact.
+- **Edit:** adjust the input embedding rows for the token IDs of the new category string toward the
+  mean of the corresponding rows of verified categories from the SAME superfamily. Interpolation
+  factor α = 1.0, no new parameters, no change to the output head, tokenizer, architecture or
+  inference path. The tokenizer must round-trip the category strings before the edit is applied.
+- **Control arm:** identical procedure using categories from a DIFFERENT superfamily; it must fail
+  the same exam.
+- **Gates, unchanged:** new-mapping exam ≥0.90 on unseen subjects and phrasings, yes/no recall
+  ≥0.95 each, all nine prior skills ≥0.95, letter-loss increase ≤+0.40. A lookup table, external
+  memory or inference-time rule is an automatic failure. No promotion from the edited candidate;
+  one successful mapping is one observation, not a general mechanism.
+
+If any gate fails, the edited copy is retained as a negative artifact and the track stops.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

@@ -190,6 +190,53 @@ Fixed design, before any further run:
 - **Gates, unchanged:** positive ≥0.90, selected ≥0.90, shuffle ≤0.10, random ≤0.10, each with
   ≥10 eligible pairs. No edit, no training, no promotion; `c91a3c2d…` frozen.
 
+## Final causal correction — preregistered before rerun
+
+The zero-eligibility result was caused by a prompt-construction mismatch: causal prompts omitted the
+trailing newline that `detailed_exam` appends, so answer logits were read at the question mark
+instead of the answer position. With the newline, the same target generates `no.` as expected.
+
+Single bounded correction, fixed before the rerun: append `\n` to every source and target prompt in
+the causal test; keep the same 12-candidate grid, disjoint subject halves, eligibility rule,
+≥10 eligible pairs, and all four gates. Eligibility is cross-checked against the greedy generated
+answer for the prompt, not the logit gap alone. If no candidate validates after this correction,
+the weight-space line is stopped permanently and an owner decision is required. No edit, no
+training, no promotion; `c91a3c2d…` frozen.
+
+## Corrected label-free inspection design — preregistered, AWAITS REVIEW (2026-11-29)
+
+The owner-facing review found lexical leakage in the subject-disjoint inspection: the label was the
+superfamily word printed in the question. That positive result is withdrawn. This design replaces
+it and is **not authorized for execution until independently reviewed**.
+
+**Question.** Does the hidden state encode a subject's category→superfamily relationship when the
+superfamily word is absent from the prompt? This tests inferred knowledge, not question wording.
+
+**Stimuli.**
+- Prompt: `{subject} is a {category}.` plus a fixed label-free cue such as `Group:`; the
+  superfamily word appears nowhere in the prompt.
+- Label: the superfamily associated with the category (animal / plant / artifact), inferred from
+  the category. Category words are from receipt-verified mappings only.
+- Lexical-leakage control: replace the category word with a neutral nonce while keeping the same
+  label assignment. A probe that succeeds here is reading prompt artefacts, not a relationship.
+- Balanced labels, trained and held phrasings, subject-disjoint readout splits as before.
+
+**Readout.**
+- Readout trained on `TRAIN_NONCE` subjects, capture position selected on a disjoint validation
+  half, final measurement on unseen `DEV_NONCE` subjects.
+- Fixed candidates: layers 0–3 × positions subject-final / category-final / last prompt token.
+- Position qualifies only if the known-category positive control reaches ≥0.90 on validation.
+
+**Fixed gates, all required.**
+- Known-category positive control ≥0.90 on unseen subjects.
+- Shuffle-label control ≤ measured baseline + 0.05.
+- Lexical-leakage control ≤ measured baseline + 0.05.
+- Only if all three pass may the result be described as relationship information in hidden states.
+
+**Scope.** Read-only, immutable artifact, full provenance and dependency hashes. No weight edit,
+no training, no promotion, no causal intervention until this design passes review and its gates.
+If it fails, the weight-space line closes rather than being re-instrumented again.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

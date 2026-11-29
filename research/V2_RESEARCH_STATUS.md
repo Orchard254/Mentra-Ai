@@ -4,6 +4,20 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## Governance note — approval boundary
+- The contrastive lesson was executed after preregistration and a resumed-task directive, while an
+  earlier review had held execution pending explicit owner approval. No gate was changed and the
+  accepted student was untouched, but the approval boundary was not handled cleanly. Recorded as a
+  process failure; no further training, edit or execution step will start without explicit owner
+  approval.
+
+## 2026-11-29 correction — decodability claim withdrawn
+- The subject-disjoint inspection labels were the superfamily words inside the question itself, so
+  its 0.9884 / 1.000 result may decode the question word rather than a learned relationship. The
+  result is retained as historical evidence but **withdrawn as evidence of representation**
+  (`WEIGHT_SPACE_INSPECTION_DISJOINT_RESULT.md` correction). A corrected label-free design is
+  preregistered in `WEIGHT_SPACE_PROGRAMMING_PLAN.md`; execution awaits review. No edit or training.
+
 ## 2026-11-29 corrected causal-use test — weight-space line stopped, owner decision required
 - Corrected 12-candidate grid (layers × positions) with preregistered eligibility: every candidate
   had 0 eligible pairs because the pre-patch logit gap was already positive, while behavioral F1

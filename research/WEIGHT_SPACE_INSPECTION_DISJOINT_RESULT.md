@@ -1,5 +1,14 @@
 # Subject-disjoint inspection — edit gate not met (2026-11-29)
 
+> **SUPERSEDED / CLAIM WITHDRAWN (2026-11-29 review).** The labels in this inspection were the
+> superfamily words written in the question (`Is X in the animal group?`). A readout at the final
+> prompt token could therefore decode the question's own word instead of the subject's category
+> relationship. The reported 0.9884 / 1.000 decodability is **contaminated by lexical leakage** and
+> must not be used as evidence that Mentra represents `reptile → animal`. Subject-disjoint splits
+> and shuffle controls do not remove this leak. The edit stop stands for a different reason: the
+> instrument is invalid. A corrected design is preregistered in
+> `WEIGHT_SPACE_PROGRAMMING_PLAN.md` and awaits review; no experiment is authorized by it.
+
 Preregistration: [`WEIGHT_SPACE_PROGRAMMING_PLAN.md`](WEIGHT_SPACE_PROGRAMMING_PLAN.md),
 Subject-disjoint inspection. Raw artifact: [`WEIGHT_SPACE_INSPECTION_DISJOINT_EVAL_RESULTS.json`](WEIGHT_SPACE_INSPECTION_DISJOINT_EVAL_RESULTS.json).
 Immutable run: `output/weight-space-inspection-disjoint/20261129T020239Z-b8dad2993de5/result.json`.

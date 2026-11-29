@@ -4,6 +4,15 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 weight-space inspection — edit not authorized
+- Read-only final-token/ridge inspection from frozen `c91a3c2d…`: verified categories 0.4961–0.5039
+  (below the 0.90 instrument bar), selected category 0.6429–0.6667, shuffle 0.3197–0.3546,
+  `edit_eligible=false` (`WEIGHT_SPACE_INSPECTION_RESULT.md`, `..._EVAL_RESULTS.json`). The probe
+  reused development names across its train and test halves, so the selected-category score may be
+  readout memorization. No weight edit, no training, no promotion; accepted student unchanged.
+- A further weight-space step requires a new preregistration with a subject-disjoint probe split
+  and a positive control that clears 0.90 before capture position is chosen.
+
 ## 2026-11-29 weight-space baseline rerun — screen passed
 - The exam was corrected to the preregistered F1 form (known control 0.9667 trained / 0.9000 held)
   and the fixed mapping `reptile → animal` was remeasured: 0.500 / 0.500, yes-recall 0.000 on both;

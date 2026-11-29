@@ -1,0 +1,181 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "controls_ok": true,
+  "dependency_sha256": {
+    "multisubject_probe": "445d9f5ddad49aed7d92ebfcf879f7001aa1314ef13fd6f23713827f8ef0cb0a",
+    "representation_probe": "9743a07ded5fe859ac15b1031b6af8d9f746d8ee1497e4622531a3521c0957d7",
+    "weight_space_exam_calibration": "a5a143c6b1e92c07d160faf2ed549d199359d0c99f2abec0c8f68ad52df289c7",
+    "weight_space_inspect": "ac4e6a8fc0a455bad291e5a2dc1ad81c61bf33f977430c77affa596a6da14a37"
+  },
+  "edit_eligible": false,
+  "exam_form": "F1",
+  "instrument_ok": false,
+  "layers": {
+    "0": {
+      "classes": [
+        "animal",
+        "artifact",
+        "plant"
+      ],
+      "selected": {
+        "accuracy": 0.6667,
+        "baseline": 0.3333,
+        "n": 42,
+        "recall": [
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "shuffle_accuracy": 0.3197,
+      "shuffle_trials": [
+        0.3178,
+        0.3488,
+        0.3333,
+        0.2791
+      ],
+      "subject_token_lengths": [
+        2,
+        3
+      ],
+      "verified": {
+        "accuracy": 0.4961,
+        "baseline": 0.3333,
+        "n": 129,
+        "recall": [
+          0.3256,
+          0.3488,
+          0.814
+        ]
+      }
+    },
+    "1": {
+      "classes": [
+        "animal",
+        "artifact",
+        "plant"
+      ],
+      "selected": {
+        "accuracy": 0.6667,
+        "baseline": 0.3333,
+        "n": 42,
+        "recall": [
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "shuffle_accuracy": 0.345,
+      "shuffle_trials": [
+        0.3411,
+        0.3101,
+        0.3721,
+        0.3566
+      ],
+      "subject_token_lengths": [
+        2,
+        3
+      ],
+      "verified": {
+        "accuracy": 0.4961,
+        "baseline": 0.3333,
+        "n": 129,
+        "recall": [
+          0.2558,
+          0.4651,
+          0.7674
+        ]
+      }
+    },
+    "2": {
+      "classes": [
+        "animal",
+        "artifact",
+        "plant"
+      ],
+      "selected": {
+        "accuracy": 0.6667,
+        "baseline": 0.3333,
+        "n": 42,
+        "recall": [
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "shuffle_accuracy": 0.3546,
+      "shuffle_trials": [
+        0.3411,
+        0.3333,
+        0.3488,
+        0.3953
+      ],
+      "subject_token_lengths": [
+        2,
+        3
+      ],
+      "verified": {
+        "accuracy": 0.4961,
+        "baseline": 0.3333,
+        "n": 129,
+        "recall": [
+          0.3023,
+          0.4651,
+          0.7209
+        ]
+      }
+    },
+    "3": {
+      "classes": [
+        "animal",
+        "artifact",
+        "plant"
+      ],
+      "selected": {
+        "accuracy": 0.6429,
+        "baseline": 0.3333,
+        "n": 42,
+        "recall": [
+          0.0,
+          0.9286,
+          1.0
+        ]
+      },
+      "shuffle_accuracy": 0.3449,
+      "shuffle_trials": [
+        0.3256,
+        0.3411,
+        0.3333,
+        0.3798
+      ],
+      "subject_token_lengths": [
+        2,
+        3
+      ],
+      "verified": {
+        "accuracy": 0.5039,
+        "baseline": 0.3333,
+        "n": 129,
+        "recall": [
+          0.4884,
+          0.4651,
+          0.5581
+        ]
+      }
+    }
+  },
+  "schema": "weight-space-inspection-v1",
+  "selected_absent": false,
+  "selected_category": [
+    "reptile"
+  ],
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "verified_categories": [
+    "mammal",
+    "bird",
+    "amphibian",
+    "tree",
+    "tool"
+  ]
+}

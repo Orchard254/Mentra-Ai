@@ -170,6 +170,26 @@ The subject-disjoint inspection found the fixed mapping decodable (1.000) but be
   shuffle and random-mapping flip rates ≤0.10 each. All gates must pass; any failure is recorded
   as a negative result and no further claim is made. No promotion, no weight edit.
 
+## Corrected causal-use test — preregistered before execution
+
+The first causal test failed its positive control and did not record pre-patch answer eligibility.
+Fixed design, before any further run:
+
+- **Fixed candidate grid:** layers 0–3 × positions `subject` (final token of second occurrence),
+  `category` (final token of the category word), `last` (final prompt token).
+- **Eligibility metric:** for each pair record the pre-patch yes/no logit difference. A pair is
+  eligible only if that difference is ≤0. Flip means eligible and post-patch difference >0. Report
+  eligible count, flip rate over eligible pairs, and mean logit delta. A candidate with fewer than
+  10 eligible validation pairs cannot be selected.
+- **Validation:** on a fixed 8-subject half of `DEV_NONCE`, using the positive source
+  `mammal → animal` against a `tree → animal` target. Select the candidate with the highest
+  validation flip rate; it must be ≥0.90. If no candidate qualifies, report
+  `NO_VALIDATED_INTERVENTION` and stop the weight-space line pending an owner decision.
+- **Final test:** on the disjoint 7-subject half, same procedure for positive, selected
+  `reptile → animal`, shuffle and random-mapping controls.
+- **Gates, unchanged:** positive ≥0.90, selected ≥0.90, shuffle ≤0.10, random ≤0.10, each with
+  ≥10 eligible pairs. No edit, no training, no promotion; `c91a3c2d…` frozen.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

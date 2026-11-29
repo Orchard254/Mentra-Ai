@@ -109,6 +109,26 @@ This stage runs only if the baseline screen passes. It produces no edit and no c
   (instrument works) while the selected category is not, and the shuffle control stays under the
   measured baseline + 0.05. Otherwise the track stops and records why.
 
+## Subject-disjoint inspection — preregistered after the failed inspection, before running
+
+The first inspection reused development names in both probe halves and failed its 0.90 instrument
+bar. Corrected design, fixed before execution:
+
+- **Subjects:** probe readout is trained only on `TRAIN_NONCE` names; capture position is selected
+  on a disjoint `TRAIN_NONCE` validation half; final evaluation uses only `DEV_NONCE` names, never
+  seen by the readout. The three subject sets are asserted disjoint.
+- **Fixed capture candidates:** P1 final token of the queried subject's second occurrence; P2 final
+  token of the category word; P3 final token of the prompt. All read the same F1 prompts at block
+  outputs L0–L3, with the batched final-token helper pattern and no first-token capture.
+- **Position rule:** choose the candidate with the highest validation accuracy on the known
+  `mammal → animal` control. It qualifies only at ≥0.90. If no candidate qualifies, stop; do not
+  lower the bar or test the selected category.
+- **Final readout:** train on the full `TRAIN_NONCE` set with the chosen position, evaluate on
+  `DEV_NONCE` subjects for verified categories and for the fixed `reptile → animal` mapping.
+- **Decision rule:** edit is eligible only if validation control ≥0.90, verified decodability on
+  unseen subjects ≥0.90, selected category ≤ its baseline + 0.05, and shuffle ≤ baseline + 0.05.
+  Any failure stops the track with the result preserved.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

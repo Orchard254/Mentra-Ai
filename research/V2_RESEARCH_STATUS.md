@@ -4,6 +4,16 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 corrected causal-use test — weight-space line stopped, owner decision required
+- Corrected 12-candidate grid (layers × positions) with preregistered eligibility: every candidate
+  had 0 eligible pairs because the pre-patch logit gap was already positive, while behavioral F1
+  exams gave perfect no-recall. No flip rate could be computed; `chosen=null`, all gates false,
+  verdict `NO_VALIDATED_INTERVENTION`
+  (`WEIGHT_SPACE_CAUSAL_USE_V2_RESULT.md`, `..._EVAL_RESULTS.json`). The logit-gap eligibility
+  measure is not aligned with generated answers, so the intervention was never validated.
+- Per preregistration the weight-space line is stopped pending an owner decision on research
+  direction. No edit, no training, no promotion; `c91a3c2d…` frozen.
+
 ## 2026-11-29 causal-use test — intervention not validated
 - Read-only activation patch at L1 final prompt token from frozen `c91a3c2d…`: positive, selected,
   shuffle and random-mapping flip rates all 0.000 (mean logit deltas -0.703, -0.539, -0.549,

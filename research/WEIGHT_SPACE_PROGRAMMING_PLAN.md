@@ -82,6 +82,14 @@ relax the bar. Tie-break by the smaller gap between trained and held control acc
 and their scores are preserved in an immutable artifact; the selected form is then written into
 the baseline script before the mapping is remeasured.
 
+### Calibration outcome — F1 fixed before remeasurement
+
+The fixed-set calibration returned F1 eligible: control 0.900 held / 0.967 trained, diagnostics
+≤0.500, selected `reptile → animal` 0.500 on both phrase sets. F4 was rejected because it states
+the answer in the prompt (diagnostics 0.967). **F1 is now the only exam form used for the baseline
+remeasurement** (`scripts/weight_space_exam_calibration.py`, `WEIGHT_SPACE_CALIBRATION_RESULT.md`).
+The mapping remains fixed at `reptile → animal`; the screen remains ≤0.55.
+
 ## Read-only inspection stage — preregistered before the baseline result
 
 This stage runs only if the baseline screen passes. It produces no edit and no candidate weights.

@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'scripts'))
 
 import weight_space_baseline as wsp
-from category_relation_lesson import (DEV_NONCE, HELD_OUT_FORMS, SUPERFAMILY, TRAIN_FORMS)
+from category_relation_lesson import DEV_NONCE, SUPERFAMILY
 import multisubject_probe as probe
 
 
@@ -22,8 +22,9 @@ def test_selected_mapping_is_fixed_and_not_receipt_verified():
 
 
 def test_mapping_rows_are_balanced_and_hold_out_the_answer_word():
-    for forms in (TRAIN_FORMS, HELD_OUT_FORMS):
-        rows = wsp.mapping_rows(wsp.SELECTED, forms, 'development')
+    assert wsp.EXAM_FORM == 'F1'
+    for variant in ('trained', 'held'):
+        rows = wsp.mapping_rows(wsp.SELECTED, variant)
         assert len(rows) == 2 * len(DEV_NONCE)
         assert sum(r['text'].endswith('yes.') for r in rows) == len(DEV_NONCE)
         assert sum(r['text'].endswith('no.') for r in rows) == len(DEV_NONCE)

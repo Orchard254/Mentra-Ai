@@ -1,0 +1,232 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "candidates": [
+    {
+      "control_held": 0.9,
+      "control_trained": 0.9667,
+      "diagnostics_max": 0.5,
+      "eligible": true,
+      "form": "F1",
+      "gap": 0.0667
+    },
+    {
+      "control_held": 0.5667,
+      "control_trained": 0.5333,
+      "diagnostics_max": 0.5,
+      "eligible": false,
+      "form": "F2",
+      "gap": 0.0334
+    },
+    {
+      "control_held": 0.8667,
+      "control_trained": 0.7,
+      "diagnostics_max": 0.5,
+      "eligible": false,
+      "form": "F3",
+      "gap": 0.1667
+    },
+    {
+      "control_held": 1.0,
+      "control_trained": 1.0,
+      "diagnostics_max": 0.9667,
+      "eligible": false,
+      "form": "F4",
+      "gap": 0.0
+    }
+  ],
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "control": "mammal",
+  "control_bar": 0.9,
+  "dependency_sha256": {
+    "category_relation_lesson": "3aa0eb9031f21e222d8fa5f9552b80bd28853a4754ad58ff97c2d00789ffda0c",
+    "evaluate_auxiliary_candidates": "f855598d67eaed5dc1ee652da870bf98c04fca3a5659647c78a1372f25e87082",
+    "weight_space_exam_calibration": "a5a143c6b1e92c07d160faf2ed549d199359d0c99f2abec0c8f68ad52df289c7"
+  },
+  "diagnostic_bar": 0.55,
+  "diagnostics": [
+    "fish",
+    "insect"
+  ],
+  "schema": "weight-space-exam-calibration-v1",
+  "scores": {
+    "F1": {
+      "fish:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "fish:trained": {
+        "exact": 0.5333,
+        "no_recall": 1.0,
+        "yes_recall": 0.0667
+      },
+      "insect:held": {
+        "exact": 0.3667,
+        "no_recall": 0.6667,
+        "yes_recall": 0.0667
+      },
+      "insect:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "mammal:held": {
+        "exact": 0.9,
+        "no_recall": 1.0,
+        "yes_recall": 0.8
+      },
+      "mammal:trained": {
+        "exact": 0.9667,
+        "no_recall": 1.0,
+        "yes_recall": 0.9333
+      },
+      "reptile:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "reptile:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "F2": {
+      "fish:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "fish:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "insect:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "insect:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "mammal:held": {
+        "exact": 0.5667,
+        "no_recall": 1.0,
+        "yes_recall": 0.1333
+      },
+      "mammal:trained": {
+        "exact": 0.5333,
+        "no_recall": 1.0,
+        "yes_recall": 0.0667
+      },
+      "reptile:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "reptile:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "F3": {
+      "fish:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "fish:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "insect:held": {
+        "exact": 0.3333,
+        "no_recall": 0.6667,
+        "yes_recall": 0.0
+      },
+      "insect:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "mammal:held": {
+        "exact": 0.8667,
+        "no_recall": 1.0,
+        "yes_recall": 0.7333
+      },
+      "mammal:trained": {
+        "exact": 0.7,
+        "no_recall": 1.0,
+        "yes_recall": 0.4
+      },
+      "reptile:held": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      },
+      "reptile:trained": {
+        "exact": 0.5,
+        "no_recall": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "F4": {
+      "fish:held": {
+        "exact": 0.9333,
+        "no_recall": 1.0,
+        "yes_recall": 0.8667
+      },
+      "fish:trained": {
+        "exact": 1.0,
+        "no_recall": 1.0,
+        "yes_recall": 1.0
+      },
+      "insect:held": {
+        "exact": 0.9667,
+        "no_recall": 1.0,
+        "yes_recall": 0.9333
+      },
+      "insect:trained": {
+        "exact": 1.0,
+        "no_recall": 1.0,
+        "yes_recall": 1.0
+      },
+      "mammal:held": {
+        "exact": 1.0,
+        "no_recall": 1.0,
+        "yes_recall": 1.0
+      },
+      "mammal:trained": {
+        "exact": 1.0,
+        "no_recall": 1.0,
+        "yes_recall": 1.0
+      },
+      "reptile:held": {
+        "exact": 0.6667,
+        "no_recall": 1.0,
+        "yes_recall": 0.3333
+      },
+      "reptile:trained": {
+        "exact": 1.0,
+        "no_recall": 1.0,
+        "yes_recall": 1.0
+      }
+    }
+  },
+  "selected_form": {
+    "control_held": 0.9,
+    "control_trained": 0.9667,
+    "diagnostics_max": 0.5,
+    "eligible": true,
+    "form": "F1",
+    "gap": 0.0667
+  },
+  "selected_mapping": "reptile",
+  "selection_fixed_before_run": true,
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad"
+}

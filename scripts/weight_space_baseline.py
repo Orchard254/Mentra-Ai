@@ -19,11 +19,11 @@ sys.path.insert(0, str(ROOT / 'scripts'))
 
 from mentra.artifacts.language import load, tokenizer_from_state
 from mentra.modeling.language import LanguageConfig, LanguageModel
-from category_relation_lesson import (DEV_NONCE, EXAM_SEED, HELD_OUT_FORMS, SUPERFAMILY,
-                                       TRAIN_FORMS, detailed_exam, make_doc)
-import auxiliary_binding_trainer as trainer
+from category_relation_lesson import DEV_NONCE, SUPERFAMILY, detailed_exam
 import evaluate_auxiliary_candidates as evaluator
+import weight_space_exam_calibration as exam
 
+EXAM_FORM = 'F1'               # fixed from calibration, before remeasurement
 SELECTED = 'reptile'           # fixed before any measurement
 CONTROL = 'mammal'             # known mapping, validates the exam format
 DIAGNOSTICS = ('fish', 'insect')
@@ -35,20 +35,9 @@ def file_sha256(path: Path) -> str:
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def mapping_rows(category: str, forms, split: str) -> list[dict]:
-    """Balanced yes/no superfamily questions on development-only names."""
-    superfamily = SUPERFAMILY[category]
-    alternatives = sorted(name for name in set(SUPERFAMILY.values()) if name != superfamily)
-    rows = []
-    usable = [form for form in forms if '{p}' not in form[0]]
-    for index, entity in enumerate(DEV_NONCE):
-        statement = usable[index % len(usable)][0].format(s=entity, c=category)
-        for answer, asked in (('yes', superfamily),
-                              ('no', alternatives[index % len(alternatives)])):
-            text = f"{statement} Is {entity} in the {asked} group?\n{answer}."
-            rows.append(make_doc(f'wsp-{category}-{split}-{len(rows):04d}', text, split,
-                                 f'wsp:{category}:{split}:v1'))
-    return rows
+def mapping_rows(category: str, variant: str) -> list[dict]:
+    """Balanced yes/no questions using only the preregistered calibrated form."""
+    return exam.calibration_rows(category, exam.FORMS[EXAM_FORM][variant], variant)
 
 
 def write_artifact(payload: dict) -> Path:
@@ -83,13 +72,13 @@ def main() -> None:
     for category in (CONTROL, SELECTED) + DIAGNOSTICS:
         mappings[category] = {
             'trained_phrasings': detailed_exam(
-                model, tokenizer, mapping_rows(category, TRAIN_FORMS, 'development')),
+                model, tokenizer, mapping_rows(category, 'trained')),
             'held_phrasings': detailed_exam(
-                model, tokenizer, mapping_rows(category, HELD_OUT_FORMS, 'development')),
+                model, tokenizer, mapping_rows(category, 'held')),
         }
-        for label, exam in mappings[category].items():
-            print(f'{category} {label} exact={exam["exact_accuracy"]} '
-                  f'yes_recall={exam["yes_recall"]} no_recall={exam["no_recall"]}', flush=True)
+        for label, scores in mappings[category].items():
+            print(f'{category} {label} exact={scores["exact_accuracy"]} '
+                  f'yes_recall={scores["yes_recall"]} no_recall={scores["no_recall"]}', flush=True)
 
     selected = mappings[SELECTED]
     screen = max(selected['trained_phrasings']['exact_accuracy'],
@@ -100,6 +89,7 @@ def main() -> None:
         'checkpoint_file_sha256': file_sha256(path),
         'tokenizer_sha256': tokenizer.sha256,
         'selected_mapping': {'category': SELECTED, 'superfamily': SUPERFAMILY[SELECTED]},
+        'exam_form': EXAM_FORM, 'calibration_fixed_before_run': True,
         'selection_fixed_before_run': True,
         'chance_screen': CHANCE_BAR, 'screen_passed': screen,
         'entities': DEV_NONCE, 'prior_skills': prior, 'mappings': mappings,

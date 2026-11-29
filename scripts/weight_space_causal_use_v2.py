@@ -90,8 +90,8 @@ def evaluate(model, tok, yes: int, no: int, subjects, source_category: str,
     for index, subject in enumerate(subjects):
         for variant in ('trained', 'held'):
             source_subject = subjects[(index + 3) % len(subjects)] if shuffle else subject
-            source = first.prompt_for(source_subject, source_category, source_family, variant)
-            target = first.prompt_for(subject, target_category, target_family, variant)
+            source = first.prompt_for(source_subject, source_category, source_family, variant) + '\n'
+            target = first.prompt_for(subject, target_category, target_family, variant) + '\n'
             source_value = (source_subject if position == 'subject' else
                             source_category if position == 'category' else '')
             target_value = (subject if position == 'subject' else

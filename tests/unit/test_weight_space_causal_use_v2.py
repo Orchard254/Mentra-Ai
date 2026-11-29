@@ -58,6 +58,22 @@ def test_patched_answer_path_accepts_numpy_capture():
     assert float((patched - plain).abs().sum()) > 0
 
 
+def test_newline_prompt_alignment_between_logits_and_generated_answer():
+    from mentra.inference.language import sample
+    ledger = json.loads((ROOT / 'output/academy/ledger/accepted.json').read_text())
+    state = load(ledger['checkpoint'], expected_sha256=ledger['checkpoint_sha256'])
+    tok = tokenizer_from_state(state)
+    model = causal.LanguageModel(causal.LanguageConfig(**state['config']))
+    model.load_state_dict(state['model'], strict=True)
+    model.eval()
+    prompt = first.prompt_for('blem', 'tree', 'animal', 'trained') + '\n'
+    generated = tok.decode(sample(model, tok, prompt, max_new_tokens=10, greedy=True)['token_ids'])
+    assert generated in {'yes.', 'no.'}
+    logits = causal.answer_logits(model, tok, prompt, 1, 'last', '')
+    yes_id, no_id = tok.encode('yes.')[0], tok.encode('no.')[0]
+    assert (logits[no_id] > logits[yes_id]) == (generated == 'no.')
+
+
 def test_corrected_test_cannot_edit_or_train():
     source = Path(causal.__file__).read_text()
     for forbidden in ('torch.save', 'train_contrastive', 'record_decision'):

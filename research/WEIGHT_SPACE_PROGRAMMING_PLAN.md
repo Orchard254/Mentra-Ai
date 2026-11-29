@@ -1,5 +1,9 @@
 # Weight-space programming track — preregistered first question (2026-11-29)
 
+> **PAUSED 2026-11-29.** Notes and failures are preserved; the label-free implementation is frozen
+> and unexecuted. No weight-space experiment is authorized. See `V2_RESEARCH_STATUS.md` for the
+> direction decision and `NOVEL_LABEL_BOTTLENECK_PLAN.md` for the active design.
+
 **Status:** preregistered research track, no execution authorized by this document. It runs
 separately from the active margin lesson and never modifies accepted `c91a3c2d…`.
 

@@ -4,6 +4,18 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 direction decision — weight-space paused, learning research resumed
+- Weight-space programming is **paused, not abandoned**. Notes and failed results are kept; the
+  label-free implementation is frozen and unexecuted. No weight edit or further weight-space
+  experiment is authorized without a concrete reason and explicit review.
+- Reason: the strongest representation result was withdrawn for lexical leakage, no causal
+  intervention was validated, and the contrastive lesson falsified 0/3. The direction has consumed
+  research effort without a practical benefit, while ordinary training already produced real
+  two-hop/three-hop, broken-chain and unseen-entity capabilities.
+- Next learning step is a **read-only diagnostic**: separate novel-label comprehension from
+  novel-token emission, so the next teaching experiment targets the actual bottleneck. Design
+  preregistered in `NOVEL_LABEL_BOTTLENECK_PLAN.md`; no training run is authorized by it.
+
 ## Governance note — approval boundary
 - The contrastive lesson was executed after preregistration and a resumed-task directive, while an
   earlier review had held execution pending explicit owner approval. No gate was changed and the

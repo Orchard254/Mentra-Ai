@@ -4,6 +4,15 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 contrastive binding lesson — FALSIFIED
+- The preregistered base-level margin lesson was executed from frozen `c91a3c2d…` (3 seeds × 2
+  arms, 900 steps, matched fingerprints, prerequisites 1.0). **0/3 correct seeds passed**, correct
+  mean held 0.5000 vs random-label control 0.5208, correct beat control 0/3, yes recall 0.00–0.125,
+  condition accuracy 0.000, train accuracy 0.4375–0.500
+  (`CONTRASTIVE_BINDING_LESSON_RESULT.md`, `CONTRASTIVE_BINDING_LESSON_EVAL_RESULTS.jsonl`).
+- No promotion, no ledger decision, accepted weights SHA re-verified unchanged. The separate
+  weight-space programming track remains preregistered and unexecuted.
+
 ## 2026-11-28 final probe verdict — NOT ESTABLISHED
 - The corrected read-only probe was executed against frozen `c91a3c2d…` (`9595fb7f…` file SHA):
   **0/3 splits detected**, overall `NOT_ESTABLISHED`

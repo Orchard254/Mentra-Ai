@@ -4,6 +4,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 weight-space baseline rerun — screen passed
+- The exam was corrected to the preregistered F1 form (known control 0.9667 trained / 0.9000 held)
+  and the fixed mapping `reptile → animal` was remeasured: 0.500 / 0.500, yes-recall 0.000 on both;
+  prior minimum 0.9917 (`WEIGHT_SPACE_BASELINE_F1_RESULT.md`, `..._F1_EVAL_RESULTS.json`).
+  Screen `≤0.55` passed; the earlier failed-screen record is preserved as historical evidence.
+- The read-only inspection stage is now unlocked. No weight edit, no training, no promotion;
+  `c91a3c2d…` unchanged.
+
 ## 2026-11-29 weight-space baseline — screen failed, track stopped
 - Read-only baseline from frozen `c91a3c2d…` (`9595fb7f…` file SHA): prior minimum 0.9917; fixed
   selected mapping `reptile → animal` scored 0.700 trained / 0.500 held against a ≤0.55 screen.

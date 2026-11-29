@@ -1,0 +1,378 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "calibration_fixed_before_run": true,
+  "chance_screen": 0.55,
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "dependency_sha256": {
+    "category_relation_lesson": "3aa0eb9031f21e222d8fa5f9552b80bd28853a4754ad58ff97c2d00789ffda0c",
+    "evaluate_auxiliary_candidates": "f855598d67eaed5dc1ee652da870bf98c04fca3a5659647c78a1372f25e87082",
+    "weight_space_baseline": "99b32340c79c8c07d20bda98728408e414e353043d33f5bf47543b0634fb8857"
+  },
+  "entities": [
+    "brin",
+    "cleg",
+    "dwap",
+    "flim",
+    "gren",
+    "hox",
+    "jisp",
+    "kelt",
+    "miv",
+    "narv",
+    "pelk",
+    "rask",
+    "sken",
+    "torv",
+    "wusp"
+  ],
+  "exam_form": "F1",
+  "mappings": {
+    "fish": {
+      "held_phrasings": {
+        "exact_accuracy": 0.5,
+        "hits": 15,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      },
+      "trained_phrasings": {
+        "exact_accuracy": 0.5333,
+        "hits": 16,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0667
+      }
+    },
+    "insect": {
+      "held_phrasings": {
+        "exact_accuracy": 0.3667,
+        "hits": 11,
+        "n": 30,
+        "no_recall": 0.6667,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0667
+      },
+      "trained_phrasings": {
+        "exact_accuracy": 0.5,
+        "hits": 15,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "mammal": {
+      "held_phrasings": {
+        "exact_accuracy": 0.9,
+        "hits": 27,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.8
+      },
+      "trained_phrasings": {
+        "exact_accuracy": 0.9667,
+        "hits": 29,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.9333
+      }
+    },
+    "reptile": {
+      "held_phrasings": {
+        "exact_accuracy": 0.5,
+        "hits": 15,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      },
+      "trained_phrasings": {
+        "exact_accuracy": 0.5,
+        "hits": 15,
+        "n": 30,
+        "no_recall": 1.0,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      }
+    }
+  },
+  "prior_skills": {
+    "abstain": 0.9917,
+    "agent": 1.0,
+    "category": 1.0,
+    "facts": 1.0,
+    "patient": 1.0,
+    "threehop": 1.0,
+    "threehop_broken": 1.0,
+    "twofact": 1.0,
+    "twohop": 1.0
+  },
+  "schema": "weight-space-baseline-v1",
+  "screen_passed": true,
+  "selected_mapping": {
+    "category": "reptile",
+    "superfamily": "animal"
+  },
+  "selection_fixed_before_run": true,
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad"
+}

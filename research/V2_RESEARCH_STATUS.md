@@ -4,6 +4,15 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 novel-label comprehension lesson — FALSIFIED, revision held
+- Executed 3 seeds × 2 arms, 900 steps, full rehearsal, unchanged gates: correct held 0.6722 /
+  0.6917 / 0.7583, 0/3 passed; correct mean 0.7074 below control mean 0.7241; correct beat control
+  1/3 (`NOVEL_LABEL_COMPREHENSION_LESSON_RESULT.md`, `..._EVAL_RESULTS.jsonl`). Retention regressed
+  on `threehop_broken` for two seeds. No promotion; accepted student unchanged.
+- A revision is preregistered in `NOVEL_LABEL_COMPREHENSION_LESSON_PLAN.md`: 4,000 broken-chain
+  rehearsal rows and fixed class weights (yes 2.0, no 1.0), with a stop rule if control again wins.
+  Design only — not executed and not authorized by this record.
+
 ## 2026-11-29 novel-label bottleneck — measured, lesson designed but not run
 - Read-only diagnostic from frozen `c91a3c2d…`: trained forced choice 1.000 (240 cases), novel
   forced choice 0.5556 (360), shuffle 0.4444 (360), novel emission 0.000 (60)

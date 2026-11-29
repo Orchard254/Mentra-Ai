@@ -38,3 +38,27 @@ no promotion from a partial pass. `c91a3c2d…` frozen on any failure.
 
 If any seed shows the old memorization signature (trained pairs high, held pairs answered "no"),
 record it and stop. Do not convert evaluation failures into teaching data.
+
+## Revised bounded lesson — preregistered 2026-11-29, NOT executed
+
+The executed lesson failed 0/3 with correct mean held 0.7074 below control 0.7241
+(`NOVEL_LABEL_COMPREHENSION_LESSON_RESULT.md`). Two measured bottlenecks, not the held score itself,
+drive the revision:
+
+1. **Retention regression:** `threehop_broken` fell to 0.6375 and 0.9250 on two correct seeds.
+2. **Unstable answer balance:** yes-recall ranged 0.5222–0.9833 and no-recall 0.3611–0.8611.
+
+Fixed revisions, declared before any rerun:
+
+- Extra rehearsal of the broken-chain skill: raise those rows from 2,000 to **4,000** while keeping
+  the rest of the full-recipe composition unchanged.
+- Class-balanced loss weighting: `yes` answer rows weighted **2.0**, `no` rows weighted **1.0**,
+  applied to answer-masked CE only. Weights are fixed now; no post-result tuning.
+- Everything else unchanged: same parent, tokenizer, architecture, 3 seeds, 900 steps, exam
+  vocabulary, matched random-label control, and all gates (held ≥0.90, yes/no ≥0.95, all prior
+  ≥0.95, letter Δ ≤+0.40, correct beats control ≥2/3).
+
+**Stop rule:** if the control arm again matches or exceeds the correct arm on held accuracy, or any
+prior skill regresses below 0.95, this comprehension line closes. No promotion, no gate widening,
+no architecture change; `c91a3c2d…` stays frozen. This document authorizes design only — a training
+run requires a separate explicit decision.

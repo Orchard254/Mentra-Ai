@@ -4,6 +4,16 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 subject-disjoint inspection — representation present, edit not authorized
+- With subject-disjoint readout and capture position selected on validation data (last prompt token,
+  L1, control 1.000), unseen verified category→group decodability was 0.9884 (n=258, shuffle 0.312)
+  and the fixed `reptile → animal` mapping was 1.000 (n=42) from frozen `c91a3c2d…`
+  (`WEIGHT_SPACE_INSPECTION_DISJOINT_RESULT.md`, `..._EVAL_RESULTS.json`). `instrument_ok=true`,
+  `controls_ok=true`, but `selected_absent=false`, so `edit_eligible=false`.
+- The mapping is already decodable even though behavioral accuracy is 0.500; the gap is use of the
+  signal at answer time, not absence of the representation. Preregistered edit E1 is not executed.
+  No training, no edit, no promotion; accepted student unchanged.
+
 ## 2026-11-29 weight-space inspection — edit not authorized
 - Read-only final-token/ridge inspection from frozen `c91a3c2d…`: verified categories 0.4961–0.5039
   (below the 0.90 instrument bar), selected category 0.6429–0.6667, shuffle 0.3197–0.3546,

@@ -1,0 +1,116 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "candidates": [
+    {
+      "accuracy": 0.3333,
+      "layer": 0,
+      "position": "subject"
+    },
+    {
+      "accuracy": 0.4167,
+      "layer": 1,
+      "position": "subject"
+    },
+    {
+      "accuracy": 0.3889,
+      "layer": 2,
+      "position": "subject"
+    },
+    {
+      "accuracy": 0.4167,
+      "layer": 3,
+      "position": "subject"
+    },
+    {
+      "accuracy": 0.4444,
+      "layer": 0,
+      "position": "category"
+    },
+    {
+      "accuracy": 0.4722,
+      "layer": 1,
+      "position": "category"
+    },
+    {
+      "accuracy": 0.5,
+      "layer": 2,
+      "position": "category"
+    },
+    {
+      "accuracy": 0.5,
+      "layer": 3,
+      "position": "category"
+    },
+    {
+      "accuracy": 0.5556,
+      "layer": 0,
+      "position": "last"
+    },
+    {
+      "accuracy": 1.0,
+      "layer": 1,
+      "position": "last"
+    },
+    {
+      "accuracy": 1.0,
+      "layer": 2,
+      "position": "last"
+    },
+    {
+      "accuracy": 1.0,
+      "layer": 3,
+      "position": "last"
+    }
+  ],
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "chosen": {
+    "accuracy": 1.0,
+    "layer": 1,
+    "position": "last"
+  },
+  "controls_ok": true,
+  "dependency_sha256": {
+    "binding_pathway_scan": "6b3bfaf0cf50f576e13f084e163c2947ece5b7ed38ef2f5cd0490ddacb9f0726",
+    "representation_probe": "9743a07ded5fe859ac15b1031b6af8d9f746d8ee1497e4622531a3521c0957d7",
+    "weight_space_exam_calibration": "a5a143c6b1e92c07d160faf2ed549d199359d0c99f2abec0c8f68ad52df289c7",
+    "weight_space_inspect_disjoint": "79e8bba186fcb58e0614cd8f1c0bc989d316298b4db7b9663341c4bf253b57f9"
+  },
+  "edit_eligible": false,
+  "exam_form": "F1",
+  "final": {
+    "selected": {
+      "accuracy": 1.0,
+      "baseline": 0.3333,
+      "n": 42
+    },
+    "verified": {
+      "accuracy": 0.9884,
+      "baseline": 0.3333,
+      "n": 258,
+      "shuffle_accuracy": 0.312,
+      "shuffle_trials": [
+        0.3178,
+        0.2829,
+        0.2713,
+        0.376
+      ]
+    }
+  },
+  "instrument_ok": true,
+  "schema": "weight-space-inspection-disjoint-v1",
+  "selected_absent": false,
+  "selected_category": "reptile",
+  "subject_split": {
+    "final_unseen": 15,
+    "train": 18,
+    "validation": 12
+  },
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "verified_categories": [
+    "mammal",
+    "bird",
+    "amphibian",
+    "tree",
+    "tool"
+  ]
+}

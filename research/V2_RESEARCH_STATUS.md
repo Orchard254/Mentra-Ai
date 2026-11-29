@@ -4,6 +4,16 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 weight-space baseline — screen failed, track stopped
+- Read-only baseline from frozen `c91a3c2d…` (`9595fb7f…` file SHA): prior minimum 0.9917; fixed
+  selected mapping `reptile → animal` scored 0.700 trained / 0.500 held against a ≤0.55 screen.
+  Positive control `mammal` reached 0.767 / 0.633 with low yes-recall, so the exam format has a
+  format-transfer weakness. Diagnostics `fish` and `insect` were 0.500 with zero yes-recall
+  (`WEIGHT_SPACE_BASELINE_RESULT.md`, `WEIGHT_SPACE_BASELINE_EVAL_RESULTS.json`).
+- Preregistered rule applies: no substitute mapping, no read-only inspection stage, no weight edit.
+  This is a failed instrument screen, not a verdict on weight-space programming. Accepted student
+  unchanged; no promotion.
+
 ## 2026-11-29 contrastive binding lesson — FALSIFIED
 - The preregistered base-level margin lesson was executed from frozen `c91a3c2d…` (3 seeds × 2
   arms, 900 steps, matched fingerprints, prerequisites 1.0). **0/3 correct seeds passed**, correct

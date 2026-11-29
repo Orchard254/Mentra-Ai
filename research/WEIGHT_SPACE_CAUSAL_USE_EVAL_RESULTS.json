@@ -1,0 +1,52 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "answer_tokens": {
+    "no": 316,
+    "yes": 125
+  },
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "conditions": {
+    "positive": {
+      "flip_rate": 0.0,
+      "flips": 0,
+      "mean_delta": -0.7029,
+      "pairs": 30
+    },
+    "random_mapping": {
+      "flip_rate": 0.0,
+      "flips": 0,
+      "mean_delta": -0.8053,
+      "pairs": 30
+    },
+    "selected": {
+      "flip_rate": 0.0,
+      "flips": 0,
+      "mean_delta": -0.5387,
+      "pairs": 30
+    },
+    "shuffle": {
+      "flip_rate": 0.0,
+      "flips": 0,
+      "mean_delta": -0.5494,
+      "pairs": 30
+    }
+  },
+  "dependency_sha256": {
+    "weight_space_causal_use": "f76ef7eb375a0878f444bfa0532a751259457ac344b8952957b4b2e6d02cddaf",
+    "weight_space_exam_calibration": "a5a143c6b1e92c07d160faf2ed549d199359d0c99f2abec0c8f68ad52df289c7"
+  },
+  "exam_form": "F1",
+  "gates": {
+    "positive>=0.90": false,
+    "random_mapping<=0.10": true,
+    "selected>=0.90": false,
+    "shuffle<=0.10": true
+  },
+  "position": {
+    "layer": 1,
+    "token": "last_prompt"
+  },
+  "schema": "weight-space-causal-use-v1",
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "verdict": "DOES_NOT_SUPPORT_USE"
+}

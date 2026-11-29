@@ -4,6 +4,15 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-29 causal-use test — intervention not validated
+- Read-only activation patch at L1 final prompt token from frozen `c91a3c2d…`: positive, selected,
+  shuffle and random-mapping flip rates all 0.000 (mean logit deltas -0.703, -0.539, -0.549,
+  -0.805); positive-control gate failed, verdict `DOES_NOT_SUPPORT_USE`
+  (`WEIGHT_SPACE_CAUSAL_USE_RESULT.md`, `..._EVAL_RESULTS.json`). The intervention itself is not
+  validated, so no causal conclusion about the decodable signal is drawn. Metric did not record
+  pre-patch answer eligibility; a follow-up needs a working positive control and that measurement.
+- No edit, no training, no promotion; accepted student unchanged.
+
 ## 2026-11-29 subject-disjoint inspection — representation present, edit not authorized
 - With subject-disjoint readout and capture position selected on validation data (last prompt token,
   L1, control 1.000), unseen verified category→group decodability was 0.9884 (n=258, shuffle 0.312)

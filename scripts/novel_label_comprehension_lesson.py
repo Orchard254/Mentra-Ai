@@ -12,6 +12,7 @@ import sys
 from pathlib import Path
 
 import torch
+import torch.nn.functional as F
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'scripts'))
@@ -21,6 +22,7 @@ from mentra.data.documents import answer_windows, sample_row_indices
 from mentra.evaluation.language import next_token_metrics
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from category_relation_lesson import detailed_exam, make_doc
+from three_hop_lesson import TRAIN_NONCE, build_3hop_broken
 import auxiliary_binding_trainer as trainer
 import evaluate_auxiliary_candidates as evaluator
 import novel_label_lesson as n
@@ -32,6 +34,8 @@ EXAM_VOCAB_SEED = 424242
 OUT = ROOT / 'output/novel-label-comprehension-lesson'
 EXPECTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
 GATES = {'held': 0.90, 'yes': 0.95, 'no': 0.95, 'retention': 0.95, 'letter': 0.40}
+EXTRA_BROKEN_ROWS = 2000          # base recipe already has 2000 -> 4000 total
+YES_WEIGHT, NO_WEIGHT = 2.0, 1.0  # fixed in preregistration, no post-result tuning
 
 
 def file_sha256(path: Path) -> str:
@@ -71,11 +75,27 @@ def build_records(parent_state: dict, seed: int, random_labels: bool = False) ->
     assert not train_vocab.all_strings & held_vocab.all_strings
     novel = novel_rows(TRAIN_VOCAB_SEED, 'train', 720, seed, random_labels)
     seen = {row['id'] for row in records}
+    seen_text = {' '.join(row['text'].casefold().split()) for row in records}
     for row in novel:
         if row['id'] in seen:
             raise AssertionError('novel row id collision')
         seen.add(row['id'])
+        seen_text.add(' '.join(row['text'].casefold().split()))
         records.append(row)
+    added_broken = 0
+    for offset in range(1, 6):
+        for index, row in enumerate(build_3hop_broken(TRAIN_NONCE, 'train', seed + offset, 4000)):
+            key = ' '.join(row['text'].casefold().split())
+            if key in seen_text:
+                continue
+            seen_text.add(key)
+            records.append(make_doc(f'nlc-broken-{seed}-{offset}-{index:04d}', row['text'],
+                                    'train', 'novel-broken-rehearsal:train:v1'))
+            added_broken += 1
+            if added_broken >= EXTRA_BROKEN_ROWS:
+                break
+        if added_broken >= EXTRA_BROKEN_ROWS:
+            break
     return records
 
 
@@ -86,17 +106,27 @@ def train_candidate(records, tokenizer, parent_state, out: Path, *, seed: int,
     opt = torch.optim.AdamW(model.parameters(), lr=1.5e-4, betas=(.9, .95), eps=1e-8,
                             weight_decay=.1)
     gen = torch.Generator().manual_seed(seed)
-    data = answer_windows([row for row in records if row['split'] == 'train'],
-                          tokenizer, 128, split='train')
+    train_records = [row for row in records if row['split'] == 'train']
+    data = answer_windows(train_records, tokenizer, 128, split='train')
+    row_weights = [YES_WEIGHT if row['text'].endswith('yes.') else NO_WEIGHT
+                   for row in train_records]
     for _step in range(1, STEPS + 1):
         rows = sample_row_indices(data, 8, gen)
-        _, loss = model(data.inputs[rows], data.targets[rows])
+        x, y = data.inputs[rows], data.targets[rows]
+        logits, _ = model(x, y)
+        tokens = F.cross_entropy(logits.flatten(0, 1), y.flatten(), ignore_index=0,
+                                 reduction='none').view(len(rows), -1)
+        mask = (y != 0)
+        per_row = (tokens * mask).sum(1) / mask.sum(1).clamp(min=1)
+        batch_weights = torch.tensor([row_weights[int(index)] for index in rows],
+                                     dtype=per_row.dtype)
+        loss = (per_row * batch_weights).sum() / batch_weights.sum()
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         opt.step()
     out.mkdir(parents=True, exist_ok=True)
-    weights = weights_digest(model)
+    digest = weights_digest(model)
     provenance = {
         'schema': 'novel-comprehension-candidate-v1', 'seed': seed,
         'arm': 'control' if random_labels else 'correct',
@@ -105,10 +135,11 @@ def train_candidate(records, tokenizer, parent_state, out: Path, *, seed: int,
         'trainer_sha256': file_sha256(Path(__file__)),
         'tokenizer_sha256': tokenizer.sha256, 'steps': STEPS, 'lam': 0.0,
         'learning_rate': 1.5e-4, 'batch_size': 8, 'clip_norm': 1.0,
-        'weights_sha256': weights,
+        'weights_sha256': digest, 'yes_weight': YES_WEIGHT, 'no_weight': NO_WEIGHT,
+        'extra_broken_rows': EXTRA_BROKEN_ROWS,
     }
     torch.save({'model': model.state_dict(), 'optimizer': opt.state_dict(), 'step': STEPS,
-                'weights_sha256': weights, 'provenance': provenance}, out / 'state.pt')
+                'weights_sha256': digest, 'provenance': provenance}, out / 'state.pt')
     return provenance, len(data.inputs)
 
 
@@ -159,6 +190,7 @@ def write_fingerprint(parent_state: dict, random_labels: bool) -> Path:
     payload = {
         'schema': 'novel-comprehension-fingerprint-v1', 'records_by_seed': by_seed,
         'seeds': list(SEEDS), 'steps': STEPS, 'lam': 0.0,
+        'yes_weight': YES_WEIGHT, 'no_weight': NO_WEIGHT, 'extra_broken_rows': EXTRA_BROKEN_ROWS,
         'parent_checkpoint': 'output/academy/ledger/accepted.json',
         'parent_ledger_sha256': trainer.file_sha256(trainer.LEDGER),
         'trainer_sha256': file_sha256(Path(__file__)),

@@ -14,6 +14,8 @@ import novel_label_comprehension_lesson as lesson
 def test_fixed_recipe_constants_and_vocabulary_isolation():
     assert lesson.SEEDS == (27182, 314159, 271831)
     assert lesson.STEPS == 900 and lesson.GATES['held'] == 0.90
+    assert lesson.YES_WEIGHT == 2.0 and lesson.NO_WEIGHT == 1.0
+    assert lesson.EXTRA_BROKEN_ROWS == 2000
     assert not lesson.n.FreshVocab(lesson.TRAIN_VOCAB_SEED).all_strings & \
         lesson.exam_vocab().all_strings
 
@@ -28,6 +30,17 @@ def test_novel_rows_are_balanced_and_use_train_pool():
         passage = row['text'].splitlines()[0]
         assert any(label in passage for label in vocab.train)
         assert not any(label in passage for label in vocab.held)
+
+
+def test_revision_adds_unique_broken_chain_rows(monkeypatch):
+    monkeypatch.setattr(lesson.trainer, 'build_training_records',
+                        lambda state, seed: [{'id': 'base', 'text': 'base text.', 'split': 'train'}])
+    state = {'tokenizer_sha256': 'tokenizer'}
+    records = lesson.build_records(state, 27182)
+    broken = [row for row in records
+              if row.get('family') == 'novel-broken-rehearsal:train:v1']
+    assert broken and len(broken) <= lesson.EXTRA_BROKEN_ROWS
+    assert len({row['sha256'] for row in broken}) == len(broken)
 
 
 def test_provenance_satisfies_fixed_gate_evaluator():

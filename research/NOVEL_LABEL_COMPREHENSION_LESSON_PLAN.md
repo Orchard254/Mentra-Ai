@@ -50,8 +50,11 @@ drive the revision:
 
 Fixed revisions, declared before any rerun:
 
-- Extra rehearsal of the broken-chain skill: raise those rows from 2,000 to **4,000** while keeping
-  the rest of the full-recipe composition unchanged.
+- Extra rehearsal of the broken-chain skill: target **4,000** rows total. Feasibility check before
+  execution showed the generator yields 600 unique rows per seed and 1,322 across five seeds, so
+  the cap is unattainable with the existing generator. Amended before running: add **all available
+  unique extra rows** from seeds `seed+1…seed+5`, deduplicated against the base recipe, and record
+  the exact achieved count. No new generator or architecture is introduced.
 - Class-balanced loss weighting: `yes` answer rows weighted **2.0**, `no` rows weighted **1.0**,
   applied to answer-masked CE only. Weights are fixed now; no post-result tuning.
 - Everything else unchanged: same parent, tokenizer, architecture, 3 seeds, 900 steps, exam

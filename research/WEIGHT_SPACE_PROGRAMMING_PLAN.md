@@ -59,6 +59,25 @@ control, and `fish`/`insect` only as diagnostics — none may be substituted for
 - ≥2 independently chosen mappings must pass before any general claim; one success is a single
   observation, not a mechanism.
 
+## Read-only inspection stage — preregistered before the baseline result
+
+This stage runs only if the baseline screen passes. It produces no edit and no candidate weights.
+
+- **Capture rule learned from the failed probe:** use the existing final-token, batched, cached
+  capture in `scripts/multisubject_probe.py`; never the first token of a multi-token subject.
+- **Stimuli:** single-fact prompts with development-only names, balanced true/wrong superfamily
+  questions, trained and held phrasings, for verified categories (positive control) and the fixed
+  selected category. No superfamily word appears in the statement.
+- **Measurements per layer (0–3):** ridge decodability of the asked superfamily from the final
+  subject token; shuffle-label control; cross-category transfer (train readout on verified
+  categories, test on the selected one); explicit per-layer provenance, class order and subject
+  token lengths.
+- **Immutable artifact:** timestamped output directory, no overwrite, dependency and tokenizer
+  hashes, source and checkpoint hashes.
+- **Decision rule:** an edit is considered only if verified categories are decodable at some layer
+  (instrument works) while the selected category is not, and the shuffle control stays under the
+  measured baseline + 0.05. Otherwise the track stops and records why.
+
 ## Boundaries
 
 - `c91a3c2d…` is never edited. Edited weights stay in a separate research directory, outside Git.

@@ -343,8 +343,8 @@ def build_development(train_answers: set[str]) -> list[dict]:
     # - AABBC: two pairs + singleton
     # - ABCCBA: palindrome with central pair
     # - AABC: pair + two singletons
-    # - XYZYX: palindrome, different letters
-    # - AABBCC: three pairs
+    # - AABBCCD: three pairs + singleton
+    # - AAABBC: 3+2+1 multiplicity structure
     group_d_items = []
     REPEAT_DEV_PATTERNS = [
         ('a', 'b', 'c', 'b', 'a'),     # abcba - palindrome, 3 distinct

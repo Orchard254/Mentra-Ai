@@ -1,5 +1,8 @@
 # V2 research status — active vs closed (2026-11-23)
 
+The standing model roadmap is [`MODEL_ROADMAP.md`](MODEL_ROADMAP.md) (owner, 2026-11-30, V1–V10).
+Current position: below V1. V1 is the active priority; no later version is being pursued.
+
 Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md) and the frozen
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.

@@ -17,7 +17,7 @@ This builds directly on the completed character-alpha milestone (a-z generation)
 ## 2. Baseline (measured, not assumed)
 
 - Character-alpha results: acquisition 1.0/104, transfer 1.0/104, consistency true, retention 0.9231 (missing 'c' and 's')
-- Starting checkpoint: accepted `c91a3c2d…` or character-alpha trained checkpoint
+- Starting checkpoint: character-alpha trained checkpoint (`output/character-alpha-v1/real_alpha/seed-42/step-00001200.pt`)
 - File SHA of accepted checkpoint: `9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c`
 
 ## 3. Technical decision: character-sequence output units
@@ -310,8 +310,9 @@ For each run and arm:
 2. **Order accuracy:** Are characters in the requested positions?
 3. **Length accuracy:** Does output contain exactly the requested number of characters?
 4. **Repetition accuracy:** Are repeated characters preserved?
-5. **Held-out transfer:** Can Mentra handle sequence patterns not encountered during training?
-6. **Character retention:** After sequence training, can Mentra still generate all 26 lowercase characters? Evaluates against character-alpha training and development rows to detect regression.
+5. **Sequence transfer:** Can Mentra reproduce character sequences not encountered during training? Uses held-out sequences under the familiar `Copy:` instruction.
+6. **Prompt transfer:** Can Mentra respond to unseen instruction phrasings? Uses familiar sequence patterns under unfamiliar instructions (Produce, Output, Spell, Write the sequence, Generate). Reported separately from sequence transfer — no combining scores.
+7. **Character retention:** After sequence training, can Mentra still generate all 26 lowercase characters? Evaluates against character-alpha training and development rows to detect regression.
 
 ### 7.2 Per-example tracking
 
@@ -324,7 +325,8 @@ Track every (sequence, template) pair individually — no aggregation that hides
 
 Per run:
 - Exact-match accuracy ≥ 0.90 on training sequences
-- Exact-match accuracy ≥ 0.90 on held-out sequences
+- Exact-match accuracy ≥ 0.90 on held-out sequences (sequence transfer)
+- Exact-match accuracy ≥ 0.90 on prompt-transfer sequences (unseen instruction templates)
 - Order accuracy ≥ 0.90 (characters in correct positions)
 - Length accuracy ≥ 0.95 (exact output length)
 - Repetition accuracy ≥ 0.90 (repeated chars preserved)
@@ -344,8 +346,9 @@ Line gate: all criteria must pass for the lesson to advance to character-sequenc
 
 After sequence training, Mentra must still generate all 26 lowercase characters at ≥ 0.90 accuracy using character-alpha training and development rows (130 rows: 104 training + 26 retention). Each character must individually pass its evaluation gate:
 
-- **Per-character gate:** each character must produce the correct output for all its retention examples (≥ 0.90 per character). Since each character appears in retention.jsonl once plus multiple training rows, a character passes only if every example for that character is correct.
-- **Overall retention gate:** aggregate accuracy ≥ 0.90 across all retention rows.
+- **Per-character gate:** each character must achieve ≥ 0.90 accuracy on its retention examples. Report every character and example that fails.
+- **Overall retention gate:** aggregate accuracy ≥ 0.90 across all retention rows (character-alpha training + development rows).
+- **Weak-character requirement:** characters `c` and `s` (which failed in character-alpha retention) must each pass their per-character gate.
 
 If character generation degrades (regression), the sequence lesson fails regardless of sequence accuracy. This protects previously acquired capability from being lost during new training.
 

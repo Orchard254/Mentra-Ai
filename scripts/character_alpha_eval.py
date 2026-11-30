@@ -198,10 +198,15 @@ def evaluate_consistency(model, tokenizer, rows: list[dict]) -> dict:
 
 
 def evaluate_retention(model, tokenizer, rows: list[dict]) -> dict:
-    """Test retention: can Mentra still generate characters after subsequent training?
+    """Test retention: can Mentra still generate characters after training?
 
-    Uses retention.jsonl rows with different phrasings than training.
-    These are evaluated AFTER training to check for regression.
+    Uses retention.jsonl rows with phrasings different from training.
+    These are evaluated against the trained checkpoint to check for
+    immediate regression. True retention-after-subsequent-training requires
+    additional training cycles followed by re-evaluation — that is a
+    separate milestone.
+
+    Returns accuracy, hits, total, per-character results, and missing chars.
     """
     hits = 0
     total = 0
@@ -223,44 +228,70 @@ def evaluate_retention(model, tokenizer, rows: list[dict]) -> dict:
         'total': total,
         'by_char': by_char,
         'missing': [ch for ch, h in by_char.items() if not h],
+        'note': 'Evaluated against trained checkpoint without intervening '
+                'training. True retention-after-subsequent-training requires '
+                'additional training cycles followed by re-evaluation.',
     }
 
 
 def verify_checkpoint_derives_from_accepted(state: dict) -> dict:
-    """Verify the checkpoint is derived from the accepted c91a3c2d… weights.
+    """Verify the checkpoint derives from accepted c91a3c2d… weights.
 
-    Returns whether the checkpoint lineage traces back to accepted weights.
+    Walks up the parent chain and independently verifies each parent's
+    actual weight hash matches the hash declared by its child.
     Raises if verification fails — this is enforced, not just reported.
     """
-    parent = state.get('parent', {})
-    parent_weights_sha = parent.get('weights_sha256', '')
-
-    # Walk up the parent chain to find accepted weights
     current_sha = state['weights_sha256']
     visited = set()
     current_state = state
     found_accepted = False
     chain_length = 0
+    parent_chain = []
 
     while current_state and current_sha not in visited:
         visited.add(current_sha)
         chain_length += 1
+
+        # Verify this checkpoint's own weight hash matches its declared hash
+        if current_state.get('weights_sha256') != current_sha:
+            raise ValueError(
+                f'Checkpoint weight hash mismatch at chain position {chain_length}: '
+                f'declared {current_sha}, actual {current_state.get("weights_sha256")}'
+            )
+
+        parent_chain.append({
+            'weights_sha256': current_sha,
+            'lesson_id': current_state.get('lesson_id', 'unknown'),
+        })
+
         if current_sha == ACCEPTED_WEIGHTS:
             found_accepted = True
             break
+
         parent = current_state.get('parent', {})
         parent_sha = parent.get('weights_sha256', '')
         if not parent_sha:
             break
-        current_sha = parent_sha
-        # Load parent state to continue chain
+
+        # Verify child's declared parent hash matches parent's actual hash
         try:
             parent_path = Path(parent.get('path', ''))
             if not parent_path.is_absolute():
                 parent_path = ROOT / parent_path
-            current_state = load(parent_path)
-        except Exception:
-            break
+            parent_state = load(parent_path)
+        except Exception as exc:
+            raise ValueError(
+                f'Cannot load parent checkpoint at {parent_path}: {exc}'
+            ) from exc
+
+        if parent_state.get('weights_sha256') != parent_sha:
+            raise ValueError(
+                f'Parent weight hash mismatch: child declared {parent_sha}, '
+                f'parent actual {parent_state.get("weights_sha256")}'
+            )
+
+        current_sha = parent_sha
+        current_state = parent_state
 
     if not found_accepted:
         raise ValueError(
@@ -273,6 +304,7 @@ def verify_checkpoint_derives_from_accepted(state: dict) -> dict:
         'checkpoint_weights': state['weights_sha256'],
         'lineage_verified': True,
         'chain_length': chain_length,
+        'parent_chain': parent_chain,
         'lesson_id': state.get('lesson_id', 'unknown'),
     }
 

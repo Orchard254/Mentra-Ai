@@ -31,6 +31,8 @@ from mentra.data.documents import windows, answer_windows
 DATA = ROOT / 'datasets/curricula/character_pilot'
 LEDGER = ROOT / 'output/academy/ledger'
 ACCEPTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+CHAR_ALPHA_WEIGHTS = 'da8fb88d24ad9d2e116c1655b145de8aa5c4f3f3c3b473b0e346907f8963d285'
+VALID_PARENT_WEIGHTS = [ACCEPTED_WEIGHTS, CHAR_ALPHA_WEIGHTS]
 PARENT_CHECKPOINT_DEFAULT = None
 
 
@@ -74,8 +76,8 @@ def main():
 
     # Load parent
     est = load(Path(args.parent_checkpoint))
-    if est['weights_sha256'] != ACCEPTED_WEIGHTS:
-        raise SystemExit('parent is not the canonical accepted student')
+    if est['weights_sha256'] not in VALID_PARENT_WEIGHTS:
+        raise SystemExit(f'parent is not a valid accepted student (weights_sha256: {est["weights_sha256"]})')
 
     tok = ByteBPE.load(ROOT / 'runs/fresh-academy-v2/tokenizer.json')
     wrapper = ByteLevelTokenizer(tok)

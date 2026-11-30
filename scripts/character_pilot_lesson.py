@@ -101,6 +101,7 @@ def main():
 
     # Replay data for character-alpha rehearsal
     replay_ids = ()
+    replay_rows = []
     if args.replay_data_dir:
         replay_rows = load_documents(Path(args.replay_data_dir) / 'train.jsonl')
         replay_ids = tuple(r['id'] for r in replay_rows)
@@ -111,10 +112,11 @@ def main():
             replay_rows = load_documents(alpha_data_dir / 'train.jsonl')
             replay_ids = tuple(r['id'] for r in replay_rows)
 
-    records = list(train_rows) + list(real_dev)
+    # Include replay rows in training data so they can be used for rehearsal
+    records = list(train_rows) + list(replay_rows) + list(dev_rows)
 
     training_ids = tuple(r['id'] for r in train_rows)
-    dev_ids = tuple(r['id'] for r in real_dev)
+    dev_ids = tuple(r['id'] for r in dev_rows)
 
     origin = {**est, 'replay_ids': replay_ids, 'retention_ids': (),
               'parent': {'sha256': est.get('parent', {}).get('sha256', ''),
@@ -147,10 +149,10 @@ def main():
 
     # Evaluate
     train_acc, train_hits, train_total = exact_match(model, tokenizer, train_rows)
-    dev_acc, dev_hits, dev_total = exact_match(model, tokenizer, real_dev)
+    dev_acc, dev_hits, dev_total = exact_match(model, tokenizer, dev_rows)
 
     result = {
-        'lesson_id': 'V1/character-pilot' + ('-control' if args.control else ''),
+        'lesson_id': 'V1/character-sequences' + ('-control' if args.control else ''),
         'arm': 'control' if args.control else 'correct',
         'seed': 42,  # actual optimizer seed (LanguageOptions locked to 42)
         'requested_seed': args.seed,

@@ -7,6 +7,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-30 English dataset measurement — V1 language gate
+- Frozen-tokenizer scan of `datasets/curricula/english`: 1,782 raw files / 27.18 MB on disk; loader
+  selects 884 train JSONL files, 17,986 rows, **1,631,609 tokens** (3,187,634 characters). Raw total
+  tokens were not measured because the pure-Python tokenizer could not finish 27 MB in ~2 h; no
+  approximation was substituted. Full report: `ENGLISH_DATASET_MEASUREMENT_REPORT.md`.
+- 1.63M tokens are not enough to justify 30–50M parameters (0.0326 tokens/parameter at 50M). T4
+  benchmark configuration is proposed but not run. No training or model-size commitment.
+
 ## 2026-11-30 revised comprehension lesson — FALSIFIED, line closed
 - Executed revision (988 extra unique broken-chain rows, fixed yes 2.0 / no 1.0 weighting, all else
   unchanged): correct held 0.6833 / 0.7944 / 0.6667, 0/3 passed; correct mean 0.7148 below control

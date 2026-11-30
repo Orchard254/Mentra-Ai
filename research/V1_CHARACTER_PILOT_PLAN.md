@@ -142,12 +142,14 @@ are in training).
 
 ### 5.5 Memorization control
 
-A matched control arm uses the same 148 training documents but with the answer
-swapped: each prompt maps to a different character/sequence than the one it
-requests. For example:
+A matched control arm uses the same 148 training documents with a
+**length-matched derangement** of answers: each prompt receives an incorrect
+answer of the same length as its original answer. No prompt retains its correct
+answer. All 148 training rows appear in both arms; the output-length
+distribution is identical across arms.
 
-- Training: `Write the letter a.` → `a.`
-- Control: `Write the letter a.` → `z.` (random mapping)
+- Training: `Write the letter a.` → `a.` (length 2)
+- Control: `Write the letter a.` → `z.` (length 2, wrong answer)
 
 This tests whether the model learns the character-generation rule or merely
 memorizes input→output pairs. If the control arm achieves similar accuracy on

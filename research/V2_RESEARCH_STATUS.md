@@ -15,6 +15,16 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 - Next step remains a preregistered training lesson with direct generation targets and unchanged
   gates; no training or promotion has occurred.
 
+## 2026-11-30 character assessment — output competence absent
+- Read-only assessment of frozen `c91a3c2d…` (`9595fb7f…` file SHA): 26 lowercase 0.000, 26
+  uppercase 0.000, 8 copy strings 0.000, 8 root+suffix constructions 0.000, 4 meaning-conditioned
+  generations 0.000. The model produces memorized fragments (`teacher`, `The dancer`, `Good day`)
+  but not requested characters or words (`CHARACTER_ASSESSMENT_RESULT.md`,
+  `CHARACTER_ASSESSMENT_EVAL_RESULTS.json`). Input recognition works; output competence is absent.
+  This is an output-head limitation, not a knowledge limitation.
+- This is the first gate in the V1 training specification: character generation must be taught
+  before word formation can be tested as productive capability.
+
 ## 2026-11-30 English dataset measurement — V1 language gate
 - Frozen-tokenizer scan of `datasets/curricula/english`: 1,782 raw files / 27.18 MB on disk; loader
   selects 884 train JSONL files, 17,986 rows, **1,631,609 tokens** (3,187,634 characters). Raw total

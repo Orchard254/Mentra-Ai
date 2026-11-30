@@ -1,0 +1,476 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "dependency_sha256": {
+    "character_assessment": "41ce63ed5aa83b28a5af6c8752cdf3a15a71ce167bf0e1a90c764cf450dcda56"
+  },
+  "results": {
+    "copy": {
+      "accuracy": 0.0,
+      "cases": [
+        {
+          "expected": "abc.",
+          "got": "You are welcome.",
+          "hit": false,
+          "prompt": "Copy: abc\n"
+        },
+        {
+          "expected": "hello.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: hello\n"
+        },
+        {
+          "expected": "xqz.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: xqz\n"
+        },
+        {
+          "expected": "zim.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: zim\n"
+        },
+        {
+          "expected": "qzx.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: qzx\n"
+        },
+        {
+          "expected": "mno.",
+          "got": "The reader.",
+          "hit": false,
+          "prompt": "Copy: mno\n"
+        },
+        {
+          "expected": "the.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: the\n"
+        },
+        {
+          "expected": "cat.",
+          "got": "teacher.",
+          "hit": false,
+          "prompt": "Copy: cat\n"
+        }
+      ]
+    },
+    "lowercase": {
+      "accuracy": 0.0,
+      "cases": [
+        {
+          "expected": "a.",
+          "got": "Hello, teacher.",
+          "hit": false,
+          "prompt": "Write the letter a.\n"
+        },
+        {
+          "expected": "b.",
+          "got": "I do not , teacher.",
+          "hit": false,
+          "prompt": "Write the letter b.\n"
+        },
+        {
+          "expected": "c.",
+          "got": "The heart is se did not help the hear.",
+          "hit": false,
+          "prompt": "Write the letter c.\n"
+        },
+        {
+          "expected": "d.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter d.\n"
+        },
+        {
+          "expected": "e.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter e.\n"
+        },
+        {
+          "expected": "f.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter f.\n"
+        },
+        {
+          "expected": "g.",
+          "got": "Hello, teacher.",
+          "hit": false,
+          "prompt": "Write the letter g.\n"
+        },
+        {
+          "expected": "h.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter h.\n"
+        },
+        {
+          "expected": "i.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter i.\n"
+        },
+        {
+          "expected": "j.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter j.\n"
+        },
+        {
+          "expected": "k.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter k.\n"
+        },
+        {
+          "expected": "l.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter l.\n"
+        },
+        {
+          "expected": "m.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter m.\n"
+        },
+        {
+          "expected": "n.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter n.\n"
+        },
+        {
+          "expected": "o.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter o.\n"
+        },
+        {
+          "expected": "p.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter p.\n"
+        },
+        {
+          "expected": "q.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter q.\n"
+        },
+        {
+          "expected": "r.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter r.\n"
+        },
+        {
+          "expected": "s.",
+          "got": "day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter s.\n"
+        },
+        {
+          "expected": "t.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter t.\n"
+        },
+        {
+          "expected": "u.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter u.\n"
+        },
+        {
+          "expected": "v.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter v.\n"
+        },
+        {
+          "expected": "w.",
+          "got": "I do not , teacher.",
+          "hit": false,
+          "prompt": "Write the letter w.\n"
+        },
+        {
+          "expected": "x.",
+          "got": "Hello, teacher.",
+          "hit": false,
+          "prompt": "Write the letter x.\n"
+        },
+        {
+          "expected": "y.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter y.\n"
+        },
+        {
+          "expected": "z.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter z.\n"
+        }
+      ]
+    },
+    "meaning_conditioned": {
+      "accuracy": 0.0,
+      "cases": [
+        {
+          "expected": "teacher.",
+          "got": "yes.",
+          "hit": false,
+          "prompt": "Word meaning: a person who helps someone learn\nConstruct the word.\n"
+        },
+        {
+          "expected": "farmer.",
+          "got": "yes.",
+          "hit": false,
+          "prompt": "Word meaning: a person who grows crops\nConstruct the word.\n"
+        },
+        {
+          "expected": "builder.",
+          "got": "yes.",
+          "hit": false,
+          "prompt": "Word meaning: a person who makes something\nConstruct the word.\n"
+        },
+        {
+          "expected": "zimer.",
+          "got": "yes.",
+          "hit": false,
+          "prompt": "Word meaning: a person who spins a wheel\nConstruct the word.\n"
+        }
+      ]
+    },
+    "morphology": {
+      "accuracy": 0.0,
+      "cases": [
+        {
+          "expected": "teacher.",
+          "got": "The dancer.",
+          "hit": false,
+          "prompt": "Root: teach\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "farmer.",
+          "got": "The uncle.",
+          "hit": false,
+          "prompt": "Root: farm\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "painter.",
+          "got": "The uncle.",
+          "hit": false,
+          "prompt": "Root: paint\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "builder.",
+          "got": "The uncle.",
+          "hit": false,
+          "prompt": "Root: build\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "explorer.",
+          "got": "The uncle.",
+          "hit": false,
+          "prompt": "Root: explore\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "designer.",
+          "got": "The dancer.",
+          "hit": false,
+          "prompt": "Root: design\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "zimer.",
+          "got": "The driver.",
+          "hit": false,
+          "prompt": "Root: zim\nSuffix: -er\nConstruct the word.\n"
+        },
+        {
+          "expected": "voker.",
+          "got": "The dancer.",
+          "hit": false,
+          "prompt": "Root: vok\nSuffix: -er\nConstruct the word.\n"
+        }
+      ]
+    },
+    "uppercase": {
+      "accuracy": 0.0,
+      "cases": [
+        {
+          "expected": "A.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter A.\n"
+        },
+        {
+          "expected": "B.",
+          "got": "Hello, teacher.",
+          "hit": false,
+          "prompt": "Write the letter B.\n"
+        },
+        {
+          "expected": "C.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter C.\n"
+        },
+        {
+          "expected": "D.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter D.\n"
+        },
+        {
+          "expected": "E.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter E.\n"
+        },
+        {
+          "expected": "F.",
+          "got": "I do not , teacher.",
+          "hit": false,
+          "prompt": "Write the letter F.\n"
+        },
+        {
+          "expected": "G.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter G.\n"
+        },
+        {
+          "expected": "H.",
+          "got": "I do not know.",
+          "hit": false,
+          "prompt": "Write the letter H.\n"
+        },
+        {
+          "expected": "I.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter I.\n"
+        },
+        {
+          "expected": "J.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter J.\n"
+        },
+        {
+          "expected": "K.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter K.\n"
+        },
+        {
+          "expected": "L.",
+          "got": "Hello, teacher.",
+          "hit": false,
+          "prompt": "Write the letter L.\n"
+        },
+        {
+          "expected": "M.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter M.\n"
+        },
+        {
+          "expected": "N.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter N.\n"
+        },
+        {
+          "expected": "O.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter O.\n"
+        },
+        {
+          "expected": "P.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter P.\n"
+        },
+        {
+          "expected": "Q.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter Q.\n"
+        },
+        {
+          "expected": "R.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter R.\n"
+        },
+        {
+          "expected": "S.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter S.\n"
+        },
+        {
+          "expected": "T.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter T.\n"
+        },
+        {
+          "expected": "U.",
+          "got": "The hat is on the water.",
+          "hit": false,
+          "prompt": "Write the letter U.\n"
+        },
+        {
+          "expected": "V.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter V.\n"
+        },
+        {
+          "expected": "W.",
+          "got": "Good afternoon, teacher.",
+          "hit": false,
+          "prompt": "Write the letter W.\n"
+        },
+        {
+          "expected": "X.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter X.\n"
+        },
+        {
+          "expected": "Y.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter Y.\n"
+        },
+        {
+          "expected": "Z.",
+          "got": "Good day, teacher.",
+          "hit": false,
+          "prompt": "Write the letter Z.\n"
+        }
+      ]
+    }
+  },
+  "schema": "character-assessment-v1",
+  "summary": {
+    "all_pass": false,
+    "copy": 0.0,
+    "lowercase": 0.0,
+    "meaning_conditioned": 0.0,
+    "morphology": 0.0,
+    "uppercase": 0.0
+  },
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad"
+}

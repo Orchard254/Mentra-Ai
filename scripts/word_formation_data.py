@@ -60,21 +60,34 @@ def derived(root: str) -> str:
     return root[:-1] + 'er' if root.endswith('e') else root + 'er'
 
 
-GERUNDS = {
-    'help': 'helping', 'grow': 'growing', 'put': 'putting', 'control': 'controlling',
-    'make': 'making', 'move': 'moving', 'do': 'doing', 'keep': 'keeping',
-    'repair': 'repairing', 'cook': 'cooking', 'sit': 'sitting', 'speak': 'speaking',
-    'look': 'looking', 'pay': 'paying', 'stay': 'staying', 'walk': 'walking',
-    'spin': 'spinning', 'call': 'calling', 'press': 'pressing', 'tap': 'tapping',
-    'hold': 'holding', 'send': 'sending', 'roll': 'rolling', 'mark': 'marking',
-    'appear': 'appearing', 'take': 'taking', 'be': 'being', 'stay': 'staying',
+# Explicit gerund forms avoid automatic inflections such as 'planing' or
+# 'growing crops or raise animals'. Every root has a checked phrase here.
+ING = {
+    'teach': 'helping someone learn', 'farm': 'growing crops or raising animals',
+    'paint': 'putting colour on a surface', 'drive': 'controlling a vehicle',
+    'write': 'making words with a pen or keyboard', 'sing': 'making music with the voice',
+    'walk': 'moving on foot', 'work': 'making or achieving something by effort',
+    'play': 'doing something for fun', 'help': 'making something easier for someone',
+    'guard': 'keeping something safe', 'mend': 'repairing something broken',
+    'bake': 'cooking food with dry heat', 'ride': 'sitting on and being carried',
+    'talk': 'speaking with someone', 'read': 'looking at words and understanding them',
+    'smile': 'making a happy face', 'sleep': 'resting with eyes closed',
+    'watch': 'looking at something for time', 'catch': 'taking hold of something moving',
+    'listen': 'paying attention to a sound', 'wait': 'staying until something happens',
+    'wander': 'walking without a fixed route', 'build': 'making something from parts',
+    'explore': 'travelling around a place to learn about it',
+    'design': 'planning how something will look or work',
+    'zim': 'spinning a small wheel quickly', 'vok': 'calling out a short greeting',
+    'gep': 'pressing two things together', 'paf': 'tapping a surface lightly',
+    'tek': 'holding something carefully', 'mit': 'sending a short message',
+    'rol': 'rolling a ball gently', 'dap': 'marking a spot with a dot',
+    'seem': 'appearing to be', 'happen': 'taking place', 'belong': 'being a member of',
+    'consist': 'being made of parts', 'exist': 'being real', 'remain': 'staying in place',
 }
 
 
-def gerund(meaning: str) -> str:
-    """First verb of a meaning phrase in -ing form: 'help someone learn' -> helping..."""
-    first, *rest = meaning.split()
-    return ' '.join([GERUNDS.get(first, first + 'ing'), *rest])
+def gerund(root: str) -> str:
+    return ING[root]
 
 
 def verb(root: str) -> str:
@@ -196,7 +209,7 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
     rows = []
     for index, root in enumerate(roots):
         values = {'r': root, 'f': derived(root), 'm': MEANINGS[root],
-                  'g': gerund(MEANINGS[root]), 'v': verb(root)}
+                  'g': gerund(root), 'v': verb(root)}
         for variant, (statement, question) in enumerate(templates):
             yes_text = f'{statement.format(**values)} {question.format(**values)}\nyes.'
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-y',
@@ -209,15 +222,29 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
     return rows
 
 
+GENERATION_PROMPTS = (
+    'Root: {r}\nSuffix: -er\nMeaning of suffix: a person who performs the action\n'
+    'Construct the resulting word.',
+    'The word part {r} names an action. Add the suffix -er to name the person.\n'
+    'Write the person word.',
+    'Given the root {r} and the person suffix -er, write the word for a person who {v}.',
+    'Root {r} means {m}. Combine it with the suffix -er and write the person noun.',
+    'A suffix -er turns an action into a person noun. Apply it to the root {r}.',
+    'Starting with {r}, add -er to name someone who {v}. Write that word.',
+)
+
+
 def generation_rows(roots, split: str) -> list[dict]:
-    """Direct productive generation: the answer IS the derived word, not yes/no."""
+    """Direct generation: the derived word NEVER appears in the prompt."""
     rows = []
     for index, root in enumerate(roots):
-        for variant, (prompt, _) in enumerate(FORMATION):
-            answer = derived(root)
-            values = {'r': root, 'f': answer, 'm': MEANINGS[root],
-                      'g': gerund(MEANINGS[root]), 'v': verb(root)}
-            text = f'{prompt.format(**values)}\n{answer}.'
+        answer = derived(root)
+        values = {'r': root, 'm': MEANINGS[root], 'g': gerund(root), 'v': verb(root)}
+        for variant, template in enumerate(GENERATION_PROMPTS):
+            prompt = template.format(**values)
+            if answer.casefold() in prompt.casefold():
+                raise AssertionError(f'generation prompt leaks answer: {prompt}')
+            text = f'{prompt}\n{answer}.'
             rows.append(make_doc(f'wf-{split}-generation-{index:03d}-{variant:02d}', text,
                                  split, 'generation', f'root:{root}'))
     return rows

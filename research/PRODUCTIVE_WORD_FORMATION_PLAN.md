@@ -62,6 +62,13 @@ of unseen-root construction; because their answer IDs were never emitted by the 
 are reported but do not serve as the mastery gate. No productive generation claim is made before
 training. The audit execution output is preserved in `research/WORD_FORMATION_EMISSION_AUDIT.json`.
 
+**Final correction — generation leakage.** Generation prompts were rewritten so the derived word
+never appears in the input, e.g. `Root: teach / Suffix: -er / Meaning of suffix: a person who
+performs the action / Construct the resulting word.` → `teacher`. A test rejects any generation row
+whose target appears in its prompt. Meaning phrases use explicit checked gerund forms per root
+(`design → planning how something will look or work`; `farm → growing crops or raising animals`),
+so every generated sentence is grammatical. Training remains unauthorized pending owner approval.
+
 ## Evaluation — separate measurements
 
 | Measurement | Method | Fixed bar |

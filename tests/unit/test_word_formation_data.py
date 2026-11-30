@@ -55,7 +55,8 @@ def test_answers_and_family_isolation():
                     assert groups[key] == split
                 else:
                     groups[key] = split
-            body, answer = row['text'].splitlines()
+            lines = row['text'].splitlines()
+            body, answer = '\n'.join(lines[:-1]), lines[-1]
             assert answer.endswith('.')
             if row['component'] != 'generation':
                 assert answer in {'yes.', 'no.'}
@@ -63,14 +64,28 @@ def test_answers_and_family_isolation():
                 assert 'not ' in body.casefold() or 'cannot' in body.casefold()
 
 
-def test_meanings_are_grammatical_in_context():
+def test_all_meaning_phrases_are_explicit_and_checked():
+    all_roots = (wf.TRAIN_ROOTS + wf.DEV_ROOTS + wf.HELDOUT_ROOTS + wf.INVENTED_ROOTS +
+                 wf.LIMIT_TRAIN_ROOTS + wf.LIMIT_HELDOUT_ROOTS)
+    for root in all_roots:
+        assert root in wf.MEANINGS and wf.MEANINGS[root] != root
+        assert root in wf.ING and wf.ING[root]
+        assert not wf.ING[root].startswith(('planing', 'growing crops or raise'))
+        assert ' or ' not in wf.ING[root] or ' or ' in wf.MEANINGS[root]
+    assert wf.gerund('design') == 'planning how something will look or work'
+    assert wf.gerund('farm') == 'growing crops or raising animals'
+
+
+def test_generation_prompts_never_contain_the_answer():
     for rows in wf.build_all().values():
         for row in rows:
-            body = row['text'].splitlines()[0].casefold()
-            assert 'action of help ' not in body
-            assert 'work of help ' not in body
-            assert 'action of to ' not in body
-            assert wf.gerund('help someone learn') == 'helping someone learn'
+            if row['component'] != 'generation':
+                continue
+            lines = row['text'].splitlines()
+            body, answer = '\n'.join(lines[:-1]), lines[-1]
+            target = answer.rstrip('.')
+            assert target.casefold() not in body.casefold(), row['text']
+            assert ': -er' in body or '-er' in body
 
 
 def test_generation_splits_match_plan():

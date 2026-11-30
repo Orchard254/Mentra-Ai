@@ -73,7 +73,7 @@ def evaluate_exact_match(model, tokenizer, rows: list[dict]) -> dict:
         'all_words_pass': all_words_pass,
         'all_letters_pass': all_letters_pass,
         'per_word': {w: {'all_pass': all(h), 'results': h} for w, h in per_word.items()},
-        'per_letter': {l: {'accuracy': d['hits'] / d['total'], 'hits': d['hits'], 'total': d['total']} for l, d in per_letter.items()},
+        'per_letter': {l: {'accuracy': sum(d) / max(len(d), 1), 'hits': sum(d), 'total': len(d)} for l, d in per_letter.items()},
         'failing_examples': [
             {'word': w, 'results': r}
             for w, r in per_word.items()

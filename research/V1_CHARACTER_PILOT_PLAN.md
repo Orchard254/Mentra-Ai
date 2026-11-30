@@ -269,8 +269,15 @@ Since no prior lesson has been run, retention is measured as:
 
 - Word-formation comprehension/generation (no word-formation training).
 - Sentence construction (Phase 4).
-- Multi-seed statistical significance (3 seeds is a line gate, not a full
-  statistical study).
+- Independent word construction: this pilot tests character reproduction and
+  copying. The target sequence IS present in the prompt (e.g., "Copy: xzq").
+  This establishes whether Mentra can reproduce unfamiliar character sequences,
+  NOT whether it can independently construct an unfamiliar word from learned
+  character relationships. Independent construction is a separate subsequent gate.
+- Multi-seed statistical significance: LanguageOptions locks seed=42. Repeated
+  runs with seed=42 establish reproducibility, not independent-seed
+  generalization. The 2/3 acceptance gate reflects run-to-run consistency,
+  not cross-seed robustness.
 
 ## 8. Preregistered gates (declared before running)
 
@@ -296,6 +303,11 @@ on any failure. Results recorded as research artifacts only.
 
 ## 10. Honest limits
 
+- This pilot tests character reproduction and copying. The target sequence is
+  present in the prompt. It does NOT establish independent word construction
+  from learned character relationships. That is a separate subsequent gate.
+- Repeated runs use seed=42 (locked by LanguageOptions). They establish
+  reproducibility, not independent-seed generalization.
 - Character-level training can still memorize. The memorization control is the
   primary safeguard, not the prediction unit size.
 - Byte-level encoding increases sequence length (each character = 1 token instead

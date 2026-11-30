@@ -48,7 +48,8 @@ def exact_match(model, tokenizer, rows, max_new_tokens=20):
         out = sample_bytes(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
         got = tokenizer.decode(out['token_ids'], errors='replace')
         got = got.rstrip('\x00').rstrip('\n').rstrip('\r')
-        if got.strip() == expected.strip():
+        # Preserve spaces: do not strip. Compare exact generated text to expected.
+        if got == expected:
             hits += 1
         total += 1
     return hits / max(total, 1), hits, total

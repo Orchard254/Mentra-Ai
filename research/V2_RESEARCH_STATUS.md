@@ -15,6 +15,18 @@ archive remain the immutable source of truth for pre-rebuild research; this file
 - Next step remains a preregistered training lesson with direct generation targets and unchanged
   gates; no training or promotion has occurred.
 
+## 2026-11-30 V1 character pilot — implementation complete, pending approval
+- Preregistered pilot plan: `research/V1_CHARACTER_PILOT_PLAN.md` (cognigraph fact 1380).
+- Dataset: `datasets/curricula/character_pilot/` (148 train + 55 dev) + control (148).
+- Byte-level encoding: `src/mentra/tokenization/byte_level.py` — bypasses BPE merges,
+  byte tokens (IDs 4-259) as individual character units. No tokenizer/architecture change.
+- Training script: `scripts/character_pilot_lesson.py` — smoke-tested, pipeline works.
+- Tests: `tests/unit/test_byte_level.py` (5 passed), `tests/unit/test_character_pilot_lesson.py` (4 passed).
+- Smoke result: 50 steps, train reproduction 0.0203, dev transfer 0.0000 (expected for smoke).
+- Full run (1200 steps × real + control) pending owner approval.
+- Seed constraint: LanguageOptions requires seed=42 (locked baseline); "multiple seeds"
+  in the plan must be achieved through other means.
+
 ## 2026-11-30 character assessment — output competence absent
 - Read-only assessment of frozen `c91a3c2d…` (`9595fb7f…` file SHA): 26 lowercase 0.000, 26
   uppercase 0.000, 8 copy strings 0.000, 8 root+suffix constructions 0.000, 4 meaning-conditioned

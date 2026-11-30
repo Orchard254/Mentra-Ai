@@ -1,0 +1,266 @@
+"""Build the V1 character pilot dataset (Phases 1+2).
+
+Produces rights-checked JSONL lesson records under
+datasets/curricula/character_pilot/. No training, no model or checkpoint change.
+Design: research/V1_CHARACTER_PILOT_PLAN.md.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import random
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'datasets/curricula/character_pilot'
+CONSENT = 'Owner-authorized original character exercises 2026-11-30.'
+LICENSE = 'owner-authorized'
+VERSION = '1.0.0'
+SCHEMA = 'mentra-v1-character-pilot'
+STAGE = 'letters'
+
+LOWERCASE = 'abcdefghijklmnopqrstuvwxyz'
+UPPERCASE = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+PUNCTUATION = (' ', '.', ',', ':', '?', '!')
+
+# Uncommon short sequences for transfer testing
+UNCOMMON_SHORT = ('xz', 'qk', 'zq', 'jp', 'vw', 'yx', 'kq', 'wz', 'qp', 'jx')
+UNCOMMON_MEDIUM = ('xqzm', 'kptv', 'wzjq', 'yvxp', 'qzkw', 'jxpm', 'vwyb', 'xzqk')
+UNCOMMON_LONG = ('xqzmwk', 'kptvbn', 'wzjqyx', 'yvxpqz', 'qzkwmj', 'jxpmtv')
+
+
+def make_doc(ident: str, text: str, split: str, component: str, family: str) -> dict:
+    storage = f'datasets/curricula/character_pilot/{split}.jsonl'
+    return {
+        'id': ident, 'text': text, 'license': LICENSE, 'consent': CONSENT,
+        'provenance': SCHEMA, 'sha256': hashlib.sha256(text.encode()).hexdigest(),
+        'language': 'en', 'stage': STAGE, 'split': split,
+        'family': f'{family}:{split}', 'template_family': f'{component}:{split}',
+        'version': VERSION, 'storage_location': storage,
+        'approved': True, 'answer_prefix': '', 'family_id': family, 'component': component,
+    }
+
+
+def build_phase1() -> list[dict]:
+    """Character foundations: individual characters."""
+    rows = []
+    idx = 0
+    # Lowercase letters
+    for ch in LOWERCASE:
+        text = f'Write the lowercase letter {ch}.\n{ch}.'
+        rows.append(make_doc(f'char-train-lower-{idx:03d}', text, 'train', 'foundations', f'char:lower:{ch}'))
+        idx += 1
+    # Uppercase letters
+    for ch in UPPERCASE:
+        text = f'Write the uppercase letter {ch}.\n{ch}.'
+        rows.append(make_doc(f'char-train-upper-{idx:03d}', text, 'train', 'foundations', f'char:upper:{ch}'))
+        idx += 1
+    # Punctuation and space
+    for ch in PUNCTUATION:
+        display = 'space' if ch == ' ' else ch
+        text = f'Write the character {display}.\n{ch}.'
+        rows.append(make_doc(f'char-train-punct-{idx:03d}', text, 'train', 'foundations', f'char:punct:{display}'))
+        idx += 1
+    return rows
+
+
+def build_phase2() -> list[dict]:
+    """Character composition: sequences of varying length."""
+    rows = []
+    idx = 0
+    rng = random.Random(42)
+
+    # Common short sequences (2-3 chars) — real English fragments
+    common_short = ['ab', 'an', 'at', 'be', 'by', 'do', 'go', 'he', 'if', 'in',
+                    'is', 'it', 'me', 'my', 'no', 'of', 'on', 'or', 'so', 'to',
+                    'up', 'us', 'we', 'abc', 'the', 'and', 'for', 'are', 'but',
+                    'not', 'you', 'all', 'can', 'had', 'her', 'was', 'one', 'our',
+                    'out', 'day', 'get', 'has', 'him', 'his', 'how', 'man', 'new',
+                    'now', 'old', 'see', 'two', 'way', 'who', 'boy', 'did', 'its',
+                    'let', 'put', 'say', 'she', 'too', 'use']
+    # Take 40 (deduplicate)
+    seen = set()
+    selected_short = []
+    for s in common_short:
+        if s not in seen:
+            seen.add(s)
+            selected_short.append(s)
+    selected_short = selected_short[:40]
+
+    # Add uncommon sequences to reach 40
+    for s in UNCOMMON_SHORT:
+        if len(selected_short) >= 40:
+            break
+        if s not in seen:
+            seen.add(s)
+            selected_short.append(s)
+
+    for s in selected_short:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-train-short-{idx:03d}', text, 'train', 'composition', f'char:short:{s}'))
+        idx += 1
+
+    # Medium sequences (4-5 chars)
+    common_medium = ['hello', 'world', 'teach', 'learn', 'build', 'think', 'write',
+                     'read', 'speak', 'listen', 'watch', 'paint', 'drive', 'farm',
+                     'play', 'walk', 'work', 'help', 'guard', 'mend', 'bake', 'ride',
+                     'talk', 'sing', 'smile', 'sleep', 'catch', 'wait', 'wander']
+    seen_m = set()
+    selected_medium = []
+    for s in common_medium:
+        if s not in seen_m:
+            seen_m.add(s)
+            selected_medium.append(s)
+    selected_medium = selected_medium[:20]
+
+    for s in UNCOMMON_MEDIUM:
+        if len(selected_medium) >= 30:
+            break
+        if s not in seen_m:
+            seen_m.add(s)
+            selected_medium.append(s)
+
+    # Pad to 30 with invented
+    while len(selected_medium) < 30:
+        s = ''.join(rng.choice(LOWERCASE) for _ in range(rng.choice([4, 5])))
+        if s not in seen_m:
+            seen_m.add(s)
+            selected_medium.append(s)
+
+    for s in selected_medium[:30]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-train-medium-{idx:03d}', text, 'train', 'composition', f'char:medium:{s}'))
+        idx += 1
+
+    # Long sequences (6-10 chars)
+    common_long = ['teacher', 'building', 'learning', 'thinking', 'writing', 'reading',
+                   'speaking', 'listening', 'watching', 'painting', 'driving', 'farming']
+    seen_l = set()
+    selected_long = []
+    for s in common_long:
+        if s not in seen_l:
+            seen_l.add(s)
+            selected_long.append(s)
+    selected_long = selected_long[:12]
+
+    for s in UNCOMMON_LONG:
+        if len(selected_long) >= 20:
+            break
+        if s not in seen_l:
+            seen_l.add(s)
+            selected_long.append(s)
+
+    while len(selected_long) < 20:
+        s = ''.join(rng.choice(LOWERCASE) for _ in range(rng.choice([6, 7, 8])))
+        if s not in seen_l:
+            seen_l.add(s)
+            selected_long.append(s)
+
+    for s in selected_long[:20]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-train-long-{idx:03d}', text, 'train', 'composition', f'char:long:{s}'))
+        idx += 1
+
+    return rows
+
+
+def build_development() -> list[dict]:
+    """Held-out examples for transfer testing."""
+    rows = []
+    idx = 0
+    rng = random.Random(1337)
+
+    # Held-out single characters (digits)
+    for ch in '0123456789':
+        text = f'Write the character {ch}.\n{ch}.'
+        rows.append(make_doc(f'char-dev-single-{idx:03d}', text, 'development', 'foundations', f'char:single:{ch}'))
+        idx += 1
+
+    # Held-out short sequences (uncommon, not in training)
+    held_short = ['xz', 'qk', 'zq', 'jp', 'vw', 'yx', 'kq', 'wz', 'qp', 'jx',
+                  'qv', 'xw', 'vj', 'kp', 'mw', 'bz', 'fy', 'gn', 'cz', 'dw']
+    for s in held_short[:20]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-dev-short-{idx:03d}', text, 'development', 'composition', f'char:short:{s}'))
+        idx += 1
+
+    # Held-out medium sequences
+    held_medium = ['abzx', 'qpmk', 'wvyc', 'jrxq', 'zmfp', 'tkbw', 'lyhd', 'cnsg',
+                   'rvpe', 'ixdf', 'ouwa', 'gqtb', 'mnzj', 'syel', 'pkch']
+    for s in held_medium[:15]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-dev-medium-{idx:03d}', text, 'development', 'composition', f'char:medium:{s}'))
+        idx += 1
+
+    # Held-out long sequences
+    held_long = ['abzxqp', 'qpmkwv', 'wvycjr', 'jrxqzm', 'zmfp tk', 'tkbwly',
+                 'lyhd cn', 'cnsg rv', 'rvpe ix', 'ixdf ou']
+    # Remove spaces from some
+    held_long = ['abzxqp', 'qpmkwv', 'wvycjr', 'jrxqzm', 'zmfpkt', 'tkbwly',
+                 'lyhd cn'.replace(' ', ''), 'cnsg rv'.replace(' ', ''),
+                 'rvpeix', 'ixdfou']
+    for s in held_long[:10]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-dev-long-{idx:03d}', text, 'development', 'composition', f'char:long:{s}'))
+        idx += 1
+
+    return rows
+
+
+def build_control(rows: list[dict]) -> list[dict]:
+    """Memorization control: swap answers so prompt→answer mapping is random."""
+    control_rows = []
+    # Collect all answers
+    answers = []
+    for row in rows:
+        lines = row['text'].split('\n')
+        answer = lines[-1] if len(lines) > 1 else ''
+        answers.append(answer)
+    # Shuffle answers
+    rng = random.Random(999)
+    shuffled = answers[:]
+    rng.shuffle(shuffled)
+
+    for row, new_answer in zip(rows, shuffled):
+        lines = row['text'].split('\n')
+        prompt = '\n'.join(lines[:-1])
+        new_text = f'{prompt}\n{new_answer}'
+        new_row = dict(row)
+        new_row['text'] = new_text
+        new_row['sha256'] = hashlib.sha256(new_text.encode()).hexdigest()
+        new_row['id'] = row['id'].replace('char-train', 'char-ctrl')
+        new_row['family'] = row['family'].replace('char:', 'ctrl:')
+        control_rows.append(new_row)
+    return control_rows
+
+
+def write() -> dict[str, int]:
+    OUT.mkdir(parents=True, exist_ok=True)
+    train_rows = build_phase1() + build_phase2()
+    dev_rows = build_development()
+
+    # Write train
+    (OUT / 'train.jsonl').write_text(
+        '\n'.join(json.dumps(r, sort_keys=True) for r in train_rows) + '\n',
+        encoding='utf-8')
+    # Write development
+    (OUT / 'development.jsonl').write_text(
+        '\n'.join(json.dumps(r, sort_keys=True) for r in dev_rows) + '\n',
+        encoding='utf-8')
+
+    counts = {'train': len(train_rows), 'development': len(dev_rows)}
+
+    # Write control (separate directory)
+    ctrl_dir = ROOT / 'datasets/curricula/character_pilot_control'
+    ctrl_dir.mkdir(parents=True, exist_ok=True)
+    ctrl_rows = build_control(train_rows)
+    (ctrl_dir / 'train.jsonl').write_text(
+        '\n'.join(json.dumps(r, sort_keys=True) for r in ctrl_rows) + '\n',
+        encoding='utf-8')
+    counts['control_train'] = len(ctrl_rows)
+
+    return counts
+
+
+if __name__ == '__main__':
+    print(json.dumps(write(), sort_keys=True))

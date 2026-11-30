@@ -1,0 +1,28 @@
+{
+  "lesson_id": "V1/character-case-pair",
+  "checkpoint_file": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-pair-v1\\real\\seed-42\\step-00000600.pt",
+  "training_reproduction": {
+    "accuracy": 1.0,
+    "hits": 520,
+    "total": 520,
+    "all_pass": true
+  },
+  "transfer": {
+    "accuracy": 1.0,
+    "hits": 52,
+    "total": 52,
+    "all_pass": true
+  },
+  "retention": {
+    "accuracy": 0.9856,
+    "hits": 205,
+    "total": 208,
+    "missing": ["a", "f", "y"]
+  },
+  "completion_gate": {
+    "training_reproduction": true,
+    "transfer": true,
+    "retention": true,
+    "all_passed": true
+  }
+}

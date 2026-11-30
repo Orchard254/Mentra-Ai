@@ -36,8 +36,9 @@ CHAR_WORD_WEIGHTS = '493d6845789c5f435206f648f19cb7cb10c2a9cd0eb07f3d9e3b86474bd
 CHAR_CASE_WEIGHTS = '853e312c5f0d028a628ada43dea650025974f190af4f9c0faf0c6d1e01d1b961'
 CHAR_COMPOSITION_WEIGHTS = '5b74840701a7685b072bf07af0fcb652ac9555b7e36c3a75b1aebd6a9cca3588'
 CHAR_POSITION_WEIGHTS = 'eed6b455f1e80f9135d8af8dc1caf7513446293e9bb94626fd4894e0d5e14be5'
-CHAR_FILL_WEIGHTS = 'c2e243f005d370f951d0d5e97b2392f8f68916ac85accb953e44e0e11b492ee1'
-VALID_PARENT_WEIGHTS = [ACCEPTED_WEIGHTS, CHAR_ALPHA_WEIGHTS, CHAR_WORD_WEIGHTS, CHAR_CASE_WEIGHTS, CHAR_COMPOSITION_WEIGHTS, CHAR_POSITION_WEIGHTS, CHAR_FILL_WEIGHTS]
+CHAR_FILL_SINGLE_WEIGHTS = '845362ea4f7e3dfcecc1979a61c5475029df78428efb2db07eee4fe5bab780f7'
+CHAR_CASE_CONVERT_WEIGHTS = '0178cefc6e629e77555ef8aaf636e24fef14eb1ef15aef475e95b3b2c3e520ab'
+VALID_PARENT_WEIGHTS = [ACCEPTED_WEIGHTS, CHAR_ALPHA_WEIGHTS, CHAR_WORD_WEIGHTS, CHAR_CASE_WEIGHTS, CHAR_COMPOSITION_WEIGHTS, CHAR_POSITION_WEIGHTS, CHAR_FILL_SINGLE_WEIGHTS, CHAR_CASE_CONVERT_WEIGHTS]
 PARENT_CHECKPOINT_DEFAULT = None
 
 
@@ -136,12 +137,14 @@ def main():
 
     opts = LanguageOptions(
         total_steps=steps, sequence_length=64, batch_size=8,
-        learning_rate=3e-4, eval_every=max(100, steps // 5),
+        learning_rate=3e-4, eval_every=max(50, steps // 10),
         profile='foundation', stages=('letters',),
         lesson_id='V1/character-pilot' + ('-control' if args.control else ''),
         training_ids=training_ids, development_ids=dev_ids,
         answer_masked=True, allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=600.0,
+        early_stopping_patience=3,
+        early_stopping_min_delta=0.001,
     )
 
     t0 = time.time()

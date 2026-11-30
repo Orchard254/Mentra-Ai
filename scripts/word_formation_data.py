@@ -166,7 +166,7 @@ def make_doc(ident: str, text: str, split: str, component: str, family: str) -> 
         'language': 'en', 'stage': STAGE, 'split': split,
         'family': f'{family}:{split}', 'template_family': f'{component}:{split}',
         'version': VERSION, 'storage_location': f'datasets/curricula/word_formation/{split}.jsonl',
-        'approved': True, 'family_id': family, 'component': component,
+        'approved': True, 'answer_prefix': '', 'family_id': family, 'component': component,
     }
 
 

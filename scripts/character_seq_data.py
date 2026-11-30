@@ -153,12 +153,13 @@ def build_development() -> list[dict]:
         idx += 1
 
     # Prompt transfer examples (20 rows): unseen phrasings × 4 sequences each
+    # Sequences must NOT appear in training to avoid leakage
     prompt_transfer_templates = [
         ('Produce', ['gh', 'kl', 'pq', 'rs']),
-        ('Output', ['def', 'hij', 'klm', 'nop']),
-        ('Spell', ['pqp', 'rrt', 'vvv', 'yya']),
+        ('Output', ['ghi', 'jkl', 'mno', 'pqr']),
+        ('Spell', ['stu', 'vwx', 'cba', 'fed']),
         ('Write the sequence', ['uvw', 'ijk', 'opq', 'rst']),
-        ('Generate', ['qrs', 'tuv', 'wxy', 'zab']),
+        ('Generate', ['aaa', 'bbb', 'ggg', 'hhh']),
     ]
     for template, seqs in prompt_transfer_templates:
         for seq in seqs:

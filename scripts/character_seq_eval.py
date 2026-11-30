@@ -161,10 +161,15 @@ def evaluate_repetition_accuracy(model, tokenizer, rows: list[dict]) -> dict:
 
 
 def evaluate_retention(model, tokenizer, rows: list[dict]) -> dict:
-    """Test character retention: can Mentra still generate all 26 letters?"""
+    """Test character retention: can Mentra still generate all 26 lowercase characters?
+
+    Uses character-alpha training and development rows to check for regression
+    after sequence training. Each character is evaluated on every example it appears
+    in - not just the last example per character.
+    """
     hits = 0
     total = 0
-    by_char = {}
+    per_char = {}
     for row in rows:
         lines = row['text'].split('\n')
         if len(lines) < 2:
@@ -173,16 +178,31 @@ def evaluate_retention(model, tokenizer, rows: list[dict]) -> dict:
         expected = lines[1]
         ch = expected.strip()
         hit = exact_match_single(model, tokenizer, prompt, expected)
-        by_char[ch] = hit
+        entry = per_char.setdefault(ch, {'hits': 0, 'total': 0, 'results': []})
+        entry['results'].append(hit)
+        entry['hits'] += int(hit)
+        entry['total'] += 1
         hits += int(hit)
         total += 1
+    per_char_pass = {}
+    all_chars_pass = True
+    for ch, data in per_char.items():
+        char_acc = data['hits'] / max(data['total'], 1)
+        per_char_pass[ch] = {
+            'accuracy': round(char_acc, 4),
+            'hits': data['hits'],
+            'total': data['total'],
+            'all_pass': data['hits'] == data['total'],
+        }
+        if data['hits'] != data['total']:
+            all_chars_pass = False
     return {
         'accuracy': round(hits / max(total, 1), 4),
         'hits': hits,
         'total': total,
-        'by_char': by_char,
-        'missing': [ch for ch, h in by_char.items() if not h],
-        'per_char_pass': all(by_char.values()),
+        'per_char': per_char_pass,
+        'per_char_pass': all_chars_pass,
+        'missing': [ch for ch, data in per_char.items() if data['hits'] != data['total']],
     }
 
 

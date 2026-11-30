@@ -67,6 +67,7 @@ def main():
     ap.add_argument('--no-ledger', action='store_true')
     ap.add_argument('--control', action='store_true', help='Run control arm (swapped answers)')
     ap.add_argument('--data-dir', type=str, default=None, help='Override data directory')
+    ap.add_argument('--replay-data-dir', type=str, default=None, help='Override replay data directory for character-alpha rehearsal')
     args = ap.parse_args()
 
     # Enforce seed=42: LanguageOptions locks the optimizer seed to 42.
@@ -98,12 +99,24 @@ def main():
     else:
         dev_rows = real_dev
 
+    # Replay data for character-alpha rehearsal
+    replay_ids = ()
+    if args.replay_data_dir:
+        replay_rows = load_documents(Path(args.replay_data_dir) / 'train.jsonl')
+        replay_ids = tuple(r['id'] for r in replay_rows)
+    elif data_dir != DATA:
+        # Default: load character-alpha training data for replay
+        alpha_data_dir = ROOT / 'datasets/curricula/character_alpha'
+        if (alpha_data_dir / 'train.jsonl').exists():
+            replay_rows = load_documents(alpha_data_dir / 'train.jsonl')
+            replay_ids = tuple(r['id'] for r in replay_rows)
+
     records = list(train_rows) + list(real_dev)
 
     training_ids = tuple(r['id'] for r in train_rows)
     dev_ids = tuple(r['id'] for r in real_dev)
 
-    origin = {**est, 'replay_ids': (), 'retention_ids': (),
+    origin = {**est, 'replay_ids': replay_ids, 'retention_ids': (),
               'parent': {'sha256': est.get('parent', {}).get('sha256', ''),
                          'weights_sha256': est['weights_sha256'],
                          'lesson_id': est['lesson_id'],

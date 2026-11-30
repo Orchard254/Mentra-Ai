@@ -1,0 +1,36 @@
+{
+  "accepted_checkpoint": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "audited_words": 34,
+  "counts": {
+    "development": {
+      "generation": 42,
+      "rows": 378,
+      "sha256": "bc8956fa9cec9374def2bc0d9f5200d24ee7e6a3c1581d246d71a72747bb5d30"
+    },
+    "sealed": {
+      "generation": 48,
+      "rows": 600,
+      "sha256": "51ede2a8848853924954d647d5377a420d9bfadbff487325b51d0235ae6b08a7"
+    },
+    "train": {
+      "generation": 96,
+      "rows": 912,
+      "sha256": "4d28b7d3e193b3a1b37002584f6d642e158e4c07fb85f5638b78258b13cf8e29"
+    }
+  },
+  "emittable_words": [
+    "teacher",
+    "writer"
+  ],
+  "full_suite": "not run per owner directive",
+  "review_fixes": [
+    "natural sentence starts",
+    "explicit meaning forms per root",
+    "committed JSONL parity test",
+    "generation answer-leak test"
+  ],
+  "schema": "word-formation-dataset-validation-v1",
+  "targeted_tests": "13 passed (tests/unit/test_word_formation_data.py)",
+  "train_answer_ids": 249,
+  "training": "not executed"
+}

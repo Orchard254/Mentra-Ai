@@ -64,6 +64,39 @@ def test_answers_and_family_isolation():
                 assert 'not ' in body.casefold() or 'cannot' in body.casefold()
 
 
+def test_every_sentence_starts_with_a_capital():
+    for rows in wf.build_all().values():
+        for row in rows:
+            for line in row['text'].splitlines()[:-1]:  # final line is the answer
+                stripped = line.strip()
+                if stripped and stripped[0].isalpha():
+                    assert stripped[0].isupper(), row['text']
+
+
+def test_committed_data_matches_generator():
+    for name in ('train', 'development', 'sealed'):
+        path = ROOT / 'datasets/curricula/word_formation' / f'{name}.jsonl'
+        committed = [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines()
+                     if line.strip()]
+        generated = wf.build_all()[name]
+        assert committed == generated, f'{name} JSONL is stale relative to generator'
+
+
+def test_every_generated_sentence_has_natural_meaning_form():
+    banned = ('planing', 'action of help ', 'work of help ', 'action of to ',
+              'growing crops or raise', 'looking at something for time',
+              'sitting on and being carried', 'doing effort to make',
+              'looking at words and understand')
+    scanned = 0
+    for rows in wf.build_all().values():
+        for row in rows:
+            body = row['text'].casefold()
+            scanned += 1
+            for phrase in banned:
+                assert phrase not in body, f'{phrase} in {row["text"]}'
+    assert scanned > 1500
+
+
 def test_all_meaning_phrases_are_explicit_and_checked():
     all_roots = (wf.TRAIN_ROOTS + wf.DEV_ROOTS + wf.HELDOUT_ROOTS + wf.INVENTED_ROOTS +
                  wf.LIMIT_TRAIN_ROOTS + wf.LIMIT_HELDOUT_ROOTS)

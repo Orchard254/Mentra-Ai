@@ -33,13 +33,13 @@ MEANINGS = {
     'teach': 'help someone learn', 'farm': 'grow crops or raise animals',
     'paint': 'put colour on a surface', 'drive': 'control and move a vehicle',
     'write': 'make words with a pen or keyboard', 'sing': 'make music with the voice',
-    'walk': 'move on foot', 'work': 'do effort to make or achieve something',
+    'walk': 'move on foot', 'work': 'do tasks to achieve something',
     'play': 'do something for fun', 'help': 'make something easier for someone',
     'guard': 'keep something safe', 'mend': 'repair something broken',
-    'bake': 'cook food with dry heat', 'ride': 'sit on and be carried by a horse or bike',
-    'talk': 'speak with someone', 'read': 'look at words and understand them',
+    'bake': 'cook food with dry heat', 'ride': 'travel on a horse or bicycle',
+    'talk': 'speak with someone', 'read': 'understand written words',
     'smile': 'make a happy face', 'sleep': 'rest with eyes closed',
-    'watch': 'look at something for time', 'catch': 'take hold of something moving',
+    'watch': 'observe something', 'catch': 'take hold of something moving',
     'listen': 'pay attention to a sound', 'wait': 'stay until something happens',
     'wander': 'walk without a fixed route', 'build': 'make something by putting parts together',
     'explore': 'travel around a place to learn about it',
@@ -66,13 +66,13 @@ ING = {
     'teach': 'helping someone learn', 'farm': 'growing crops or raising animals',
     'paint': 'putting colour on a surface', 'drive': 'controlling a vehicle',
     'write': 'making words with a pen or keyboard', 'sing': 'making music with the voice',
-    'walk': 'moving on foot', 'work': 'making or achieving something by effort',
+    'walk': 'moving on foot', 'work': 'doing tasks to achieve something',
     'play': 'doing something for fun', 'help': 'making something easier for someone',
     'guard': 'keeping something safe', 'mend': 'repairing something broken',
-    'bake': 'cooking food with dry heat', 'ride': 'sitting on and being carried',
-    'talk': 'speaking with someone', 'read': 'looking at words and understanding them',
+    'bake': 'cooking food with dry heat', 'ride': 'travelling on a horse or bicycle',
+    'talk': 'speaking with someone', 'read': 'understanding written words',
     'smile': 'making a happy face', 'sleep': 'resting with eyes closed',
-    'watch': 'looking at something for time', 'catch': 'taking hold of something moving',
+    'watch': 'observing something', 'catch': 'taking hold of something moving',
     'listen': 'paying attention to a sound', 'wait': 'staying until something happens',
     'wander': 'walking without a fixed route', 'build': 'making something from parts',
     'explore': 'travelling around a place to learn about it',
@@ -144,6 +144,19 @@ COMPONENTS = {'root': ROOT_LESSON, 'formation': FORMATION,
               'context': CONTEXT, 'contrast': CONTRAST, 'limits': LIMITS}
 
 
+def natural(text: str) -> str:
+    """Capitalise sentence starts without altering the derivation answer."""
+    result = list(text)
+    capitalise = True
+    for index, char in enumerate(result):
+        if capitalise and char.isalpha():
+            result[index] = char.upper()
+            capitalise = False
+        if char in '.?!\n':
+            capitalise = True
+    return ''.join(result)
+
+
 def make_doc(ident: str, text: str, split: str, component: str, family: str) -> dict:
     return {
         'id': ident, 'text': text, 'license': LICENSE, 'consent': CONSENT,
@@ -211,12 +224,12 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
         values = {'r': root, 'f': derived(root), 'm': MEANINGS[root],
                   'g': gerund(root), 'v': verb(root)}
         for variant, (statement, question) in enumerate(templates):
-            yes_text = f'{statement.format(**values)} {question.format(**values)}\nyes.'
+            yes_text = natural(f'{statement.format(**values)} {question.format(**values)}') + '\nyes.'
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-y',
                                  yes_text, split, component, f'root:{root}'))
             false_statement, false_question = false_variants[variant % len(false_variants)]
-            no_text = (f'{false_statement.format(**values)} '
-                       f'{false_question.format(**values)}\nno.')
+            no_text = natural(f'{false_statement.format(**values)} '
+                              f'{false_question.format(**values)}') + '\nno.'
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-n',
                                  no_text, split, component, f'root:{root}'))
     return rows

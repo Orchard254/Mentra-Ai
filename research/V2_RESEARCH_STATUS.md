@@ -4,6 +4,16 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-30 revised comprehension lesson — FALSIFIED, line closed
+- Executed revision (988 extra unique broken-chain rows, fixed yes 2.0 / no 1.0 weighting, all else
+  unchanged): correct held 0.6833 / 0.7944 / 0.6667, 0/3 passed; correct mean 0.7148 below control
+  mean 0.7537; correct beat control 1/3 (`NOVEL_LABEL_COMPREHENSION_REVISED_RESULT.md`,
+  `..._REVISED_EVAL_RESULTS.jsonl`). Retention fixed (minimum 0.9500), but held comprehension did not
+  improve and the control arm won again.
+- The preregistered stop rule applied: this comprehension line is **closed**, with no further tuning
+  of this recipe. Model V1's unseen-label row remains unmet. No promotion, no promotion path,
+  accepted student unchanged.
+
 ## 2026-11-29 novel-label comprehension lesson — FALSIFIED, revision held
 - Executed 3 seeds × 2 arms, 900 steps, full rehearsal, unchanged gates: correct held 0.6722 /
   0.6917 / 0.7583, 0/3 passed; correct mean 0.7074 below control mean 0.7241; correct beat control

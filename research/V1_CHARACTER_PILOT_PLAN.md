@@ -129,13 +129,10 @@ common words (`teacher`, `building`) and invented strings (`xqzmwk`, `kptvbn`).
 
 For each training category, generate held-out examples that test transfer:
 
-**Held-out short sequences:** 10 two-letter sequences not in training (e.g., `zy`,
-`hr`, `ts`). These test transfer to unseen letter combinations, not to
-unseen single characters (all 26 lowercase and 26 uppercase are in training).
-
-**Held-out short sequences (2–3 chars):** 20 sequences not in training, including
-both common and invented strings. Test whether character knowledge transfers to
-new combinations.
+**Held-out short sequences:** 30 two-letter and three-letter sequences not in training
+(e.g., `zy`, `hr`, `ts`, `xqzm`, `kptv`). These test transfer to unseen letter
+combinations, not to unseen single characters (all 26 lowercase and 26 uppercase
+are in training).
 
 **Held-out medium sequences (4–5 chars):** 15 sequences not in training.
 
@@ -241,7 +238,6 @@ For each seed and arm, measure:
    - Short, medium, long sequences from training.
 
 2. **Character composition (transfer):** exact match on held-out (development) examples.
-   - Held-out single characters.
    - Held-out short, medium, long sequences.
 
 3. **Memorization control comparison:** compare real arm vs control arm on held-out

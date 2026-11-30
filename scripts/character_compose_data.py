@@ -335,15 +335,24 @@ def build_development(train_answers: set[str]) -> list[dict]:
                      train_answers, used_dev_answers)
 
     # ---- Group D: Unseen repetition patterns, familiar phrasing ----
-    # Different repetition patterns than training.
+    # Genuinely unseen repetition arrangements not taught in training.
+    # Training teaches: all-identical (AAA), 2+1 (AAB/ABB), sandwich (ABA),
+    # alternating (ABAB), 2+2 (AABB), 3+1 (AAAB/ABBB).
+    # Group D uses structures NOT taught:
+    # - ABCBA: palindrome with 3 distinct letters
+    # - AABBC: two pairs + singleton
+    # - ABCCBA: palindrome with central pair
+    # - AABC: pair + two singletons
+    # - XYZYX: palindrome, different letters
+    # - AABBCC: three pairs
     group_d_items = []
     REPEAT_DEV_PATTERNS = [
-        ('a', 'b', 'b', 'a'),   # abba
-        ('b', 'a', 'a'),        # baa
-        ('c', 'c', 'c', 'c'),   # cccc
-        ('x', 'y', 'x'),        # xyx
-        ('a', 'a', 'a', 'a', 'a'),  # aaaaa
-        ('m', 'n', 'm', 'n'),   # mnmn
+        ('a', 'b', 'c', 'b', 'a'),    # abcba - palindrome, 3 distinct
+        ('a', 'a', 'b', 'b', 'c'),    # aabbc - two pairs + singleton
+        ('a', 'b', 'c', 'c', 'b', 'a'),  # abccba - palindrome with central pair
+        ('a', 'a', 'b', 'c'),         # aabc - pair + two singletons
+        ('x', 'y', 'z', 'y', 'x'),    # xyz yx - palindrome, different letters
+        ('a', 'a', 'b', 'b', 'c', 'c'),  # aabbcc - three pairs
     ]
     for letters in REPEAT_DEV_PATTERNS:
         answer = ''.join(letters)

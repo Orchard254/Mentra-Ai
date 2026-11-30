@@ -30,33 +30,58 @@ TOKENIZER_PATH = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
 
 
 def _element_position_acc(got: str, expected: str) -> dict[str, float]:
-    """Element-level and position-level accuracy between generated and expected."""
+    """Element-level (with multiplicity), position-level, and length accuracy.
+
+    Element accuracy uses multiset intersection: counts how many of each
+    expected character appear in the generated output, capped at the expected
+    count. This correctly penalizes under-generation of repeated characters
+    (e.g. expected aaaaa, generated a → 20% element accuracy).
+    """
+    from collections import Counter
+
     exp_chars = list(expected.strip())
     got_chars = list(got.strip())
     if not exp_chars:
-        return {'element_acc': 0.0, 'position_acc': 0.0, 'order_acc': 0.0}
-    # Element accuracy: fraction of expected elements found in generated output
-    found = sum(1 for c in exp_chars if c in got_chars)
+        return {
+            'element_acc': 0.0,
+            'position_acc': 0.0,
+            'length_acc': 0.0,
+            'excess_chars': 0,
+        }
+    exp_counter = Counter(exp_chars)
+    got_counter = Counter(got_chars)
+    # Element accuracy: sum of min(expected_count, got_count) per character,
+    # divided by total expected characters.
+    found = sum(min(exp_counter[c], got_counter[c]) for c in exp_counter)
     element_acc = found / len(exp_chars)
-    # Position accuracy: fraction of positions where character matches exactly
+    # Position accuracy: fraction of positions where character matches exactly.
     pos_matches = sum(1 for i, c in enumerate(exp_chars) if i < len(got_chars) and got_chars[i] == c)
     position_acc = pos_matches / len(exp_chars)
-    # Order accuracy: exact sequence match
-    order_acc = 1.0 if got.strip() == expected.strip() else 0.0
-    return {'element_acc': element_acc, 'position_acc': position_acc, 'order_acc': order_acc}
+    # Length accuracy: 1.0 if generated length equals expected length, else
+    # ratio of shorter to longer (penalizes both under- and over-generation).
+    len_acc = min(len(exp_chars), len(got_chars)) / max(len(exp_chars), len(got_chars))
+    # Excess characters: generated characters beyond expected length.
+    excess_chars = max(0, len(got_chars) - len(exp_chars))
+    return {
+        'element_acc': element_acc,
+        'position_acc': position_acc,
+        'length_acc': len_acc,
+        'excess_chars': excess_chars,
+    }
 
 
 def evaluate_group(model, tokenizer, rows: list[dict], max_new_tokens: int = 10,
                    label: str = 'group') -> dict:
     """Evaluate one development group with independent metrics.
 
-    Returns per-group exact match plus element/position/order breakdown.
+    Returns per-group exact match plus element, position, and length breakdown.
     """
     hits = 0
     total = 0
     element_sum = 0.0
     position_sum = 0.0
-    order_sum = 0.0
+    length_sum = 0.0
+    excess_total = 0
     failing = []
 
     for row in rows:
@@ -76,7 +101,8 @@ def evaluate_group(model, tokenizer, rows: list[dict], max_new_tokens: int = 10,
         metrics = _element_position_acc(got, expected)
         element_sum += metrics['element_acc']
         position_sum += metrics['position_acc']
-        order_sum += metrics['order_acc']
+        length_sum += metrics['length_acc']
+        excess_total += metrics['excess_chars']
 
     return {
         'group': label,
@@ -85,7 +111,8 @@ def evaluate_group(model, tokenizer, rows: list[dict], max_new_tokens: int = 10,
         'total': total,
         'element_acc': round(element_sum / max(total, 1), 4),
         'position_acc': round(position_sum / max(total, 1), 4),
-        'order_acc': round(order_sum / max(total, 1), 4),
+        'length_acc': round(length_sum / max(total, 1), 4),
+        'excess_chars_avg': round(excess_total / max(total, 1), 4),
         'failing': failing[:10],  # cap for readability
     }
 
@@ -170,12 +197,15 @@ def main():
     if args.control:
         data_dir = Path(args.replay_data_dir) if args.replay_data_dir else RETENTION_DATA
         lesson_id = 'V1/character-compose-control'
-        # Control: character-alpha retention/replay training only
-        replay_rows = load_documents(data_dir / 'train.jsonl')
-        records = list(replay_rows)
-        training_ids = tuple(r['id'] for r in replay_rows)
-        dev_rows = load_documents(data_dir / 'development.jsonl')
-        dev_ids = tuple(r['id'] for r in dev_rows)
+        # Control: character-alpha retention/replay training only.
+        # Train on alpha train rows, evaluate on alpha dev rows.
+        # No replay: replay_ids is empty to avoid train/replay ID overlap.
+        alpha_train_rows = load_documents(data_dir / 'train.jsonl')
+        alpha_dev_rows = load_documents(data_dir / 'development.jsonl')
+        records = list(alpha_train_rows) + list(alpha_dev_rows)
+        training_ids = tuple(r['id'] for r in alpha_train_rows)
+        dev_ids = tuple(r['id'] for r in alpha_dev_rows)
+        replay_rows = []
     else:
         data_dir = Path(args.data_dir) if args.data_dir else DATA
         lesson_id = 'V1/character-compose'
@@ -277,23 +307,42 @@ def main():
             'retention': retention,
         })
     else:
-        # Control arm: evaluate retention only (no composition expected)
+        # Control arm: evaluate retention AND all five composition groups,
+        # using the same group separation as the composition arm for direct
+        # comparison.
         alpha_train = load_documents(RETENTION_DATA / 'train.jsonl')
         alpha_dev = load_documents(RETENTION_DATA / 'development.jsonl')
         retention = evaluate_retention(model, tokenizer, alpha_train + alpha_dev)
 
-        # Also evaluate on composition dev to confirm control doesn't learn composition
-        data_dir = DATA
-        dev_rows = load_documents(data_dir / 'development.jsonl')
-        dev_acc, dev_hits, dev_total = evaluate_group(
-            model, tokenizer, dev_rows, label='control-dev-composition')
+        # Evaluate on composition dev, split into the same five groups.
+        comp_dev_rows = load_documents(DATA / 'development.jsonl')
+        comp_dev_by_group = {}
+        for row in comp_dev_rows:
+            gid = row['id'].split('-')[3]
+            comp_dev_by_group.setdefault(gid, []).append(row)
+
+        comp_group_results = {}
+        for gid in sorted(comp_dev_by_group.keys()):
+            comp_group_results[gid] = evaluate_group(
+                model, tokenizer, comp_dev_by_group[gid],
+                label=f'control-Group {gid}')
+
+        # Aggregate composition dev transfer for control.
+        comp_dev_acc = 0
+        comp_dev_hits = 0
+        comp_dev_total = 0
+        for gid, gres in comp_group_results.items():
+            comp_dev_acc += gres['hits']
+            comp_dev_hits += gres['hits']
+            comp_dev_total += gres['total']
+        comp_dev_acc = round(comp_dev_acc / max(comp_dev_total, 1), 4)
 
         result.update({
             'train_reproduction': None,
             'dev_transfer': {
-                'acc': round(dev_acc, 4), 'hits': dev_hits, 'total': dev_total,
+                'acc': comp_dev_acc, 'hits': comp_dev_hits, 'total': comp_dev_total,
             },
-            'dev_groups': None,
+            'dev_groups': comp_group_results,
             'retention': retention,
         })
 

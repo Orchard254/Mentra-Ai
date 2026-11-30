@@ -67,6 +67,11 @@ def main():
     ap.add_argument('--data-dir', type=str, default=None, help='Override data directory')
     args = ap.parse_args()
 
+    # Enforce seed=42: LanguageOptions locks the optimizer seed to 42.
+    # Reject any other value to prevent misleading metadata.
+    if args.seed != 42:
+        raise SystemExit('LanguageOptions requires seed=42; --seed must be 42')
+
     # Load parent
     est = load(Path(args.parent_checkpoint))
     if est['weights_sha256'] != ACCEPTED_WEIGHTS:
@@ -132,7 +137,8 @@ def main():
     result = {
         'lesson_id': 'V1/character-pilot' + ('-control' if args.control else ''),
         'arm': 'control' if args.control else 'correct',
-        'seed': args.seed,
+        'seed': 42,  # actual optimizer seed (LanguageOptions locked to 42)
+        'requested_seed': args.seed,
         'steps': steps,
         'wall_time_sec': wall,
         'train_reproduction': {'acc': round(train_acc, 4), 'hits': train_hits, 'total': train_total},

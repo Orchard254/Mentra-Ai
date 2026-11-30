@@ -129,9 +129,9 @@ common words (`teacher`, `building`) and invented strings (`xqzmwk`, `kptvbn`).
 
 For each training category, generate held-out examples that test transfer:
 
-**Held-out single characters:** 10 characters not in training (e.g., digits `0-9`,
-or a subset of punctuation). Test whether the model can emit characters it was
-not explicitly taught.
+**Held-out short sequences:** 10 two-letter sequences not in training (e.g., `zy`,
+`hr`, `ts`). These test transfer to unseen letter combinations, not to
+unseen single characters (all 26 lowercase and 26 uppercase are in training).
 
 **Held-out short sequences (2–3 chars):** 20 sequences not in training, including
 both common and invented strings. Test whether character knowledge transfers to

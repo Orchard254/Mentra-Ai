@@ -89,8 +89,9 @@ def sample_bytes(model, tokenizer, prompt: str, *, max_new_tokens: int = 40,
     """Sample with output restricted to byte tokens (4-259) and EOS.
 
     Unlike the standard sample(), this masks all BPE merge tokens (260-4095)
-    so that generation is strictly character-by-character. Only valid UTF-8
-    byte sequences and the EOS terminator can be emitted.
+    so that generation is strictly byte-by-byte. Only byte tokens and the EOS
+    terminator can be emitted. UTF-8 validity is not enforced beyond ASCII;
+    multibyte character handling is deferred to a later phase.
     """
     if not 0 <= max_new_tokens <= 4096 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')

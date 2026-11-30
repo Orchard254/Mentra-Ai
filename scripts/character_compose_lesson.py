@@ -264,6 +264,22 @@ def main():
         'checkpoint': str(report['checkpoint']),
         'parent_weights': est['weights_sha256'],
         'parent_path': args.parent_checkpoint,
+        'comparison_metadata': {
+            'parent_weights_sha256': est['weights_sha256'],
+            'parent_checkpoint_path': args.parent_checkpoint,
+            'steps': steps,
+            'batch_size': args.batch_size,
+            'learning_rate': args.lr,
+            'sequence_length': args.seq_len,
+            'profile': args.profile,
+            'eval_every': eval_every,
+            'early_stopping_patience': args.patience,
+            'early_stopping_min_delta': args.min_delta,
+            'max_runtime_seconds': args.max_runtime,
+            'answer_masked': True,
+            'stages': ('letters',),
+            'seed': 42,
+        },
     }
 
     if not args.control:
@@ -314,8 +330,10 @@ def main():
         alpha_dev = load_documents(RETENTION_DATA / 'development.jsonl')
         retention = evaluate_retention(model, tokenizer, alpha_train + alpha_dev)
 
-        # Evaluate on composition dev, split into the same five groups.
-        comp_dev_rows = load_documents(DATA / 'development.jsonl')
+        # Evaluate on composition dev from the same data directory as the
+        # composition arm, split into the same five groups.
+        comp_dev_data_dir = Path(args.data_dir) if args.data_dir else DATA
+        comp_dev_rows = load_documents(comp_dev_data_dir / 'development.jsonl')
         comp_dev_by_group = {}
         for row in comp_dev_rows:
             gid = row['id'].split('-')[3]

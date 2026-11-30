@@ -347,12 +347,12 @@ def build_development(train_answers: set[str]) -> list[dict]:
     # - AABBCC: three pairs
     group_d_items = []
     REPEAT_DEV_PATTERNS = [
-        ('a', 'b', 'c', 'b', 'a'),    # abcba - palindrome, 3 distinct
-        ('a', 'a', 'b', 'b', 'c'),    # aabbc - two pairs + singleton
+        ('a', 'b', 'c', 'b', 'a'),     # abcba - palindrome, 3 distinct
+        ('a', 'a', 'b', 'b', 'c'),     # aabbc - two pairs + singleton
         ('a', 'b', 'c', 'c', 'b', 'a'),  # abccba - palindrome with central pair
-        ('a', 'a', 'b', 'c'),         # aabc - pair + two singletons
-        ('x', 'y', 'z', 'y', 'x'),    # xyz yx - palindrome, different letters
-        ('a', 'a', 'b', 'b', 'c', 'c'),  # aabbcc - three pairs
+        ('a', 'a', 'b', 'c'),          # aabc - pair + two singletons
+        ('a', 'a', 'b', 'b', 'c', 'c', 'd'),  # aabbccd - three pairs + singleton
+        ('a', 'a', 'a', 'b', 'b', 'c'),  # aaabbc - 3+2+1 structure
     ]
     for letters in REPEAT_DEV_PATTERNS:
         answer = ''.join(letters)

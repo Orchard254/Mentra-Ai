@@ -5,6 +5,10 @@ Examples:
   "Which UPPERCASE letter is missing: _ B C D?" -> "A"
   "Which lowercase letter is missing: _ b c d?" -> "a"
 
+Training uses consecutive sequences (A B C _ E). Development uses non-consecutive
+skip-pattern sequences (A C E _ I) to test structural generalisation beyond the
+training sequence structure.
+
 Covers all 26 letters as the missing letter, in multiple positions and sequence
 lengths. Uses concatenated output without commas.
 
@@ -26,7 +30,7 @@ STAGE = 'letters'
 
 LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 
-# Sequence lengths: 4 to 7 consecutive letters with one missing
+# Sequence lengths: 4 to 7 letters with one missing
 SEQ_LENGTHS = [4, 5, 6, 7]
 
 # Training phrasings per case (7 diverse phrasings each).
@@ -37,7 +41,6 @@ TRAIN_TEMPLATES_UPPER = [
     'Which UPPERCASE letter is missing: {SEQ_WITH_GAP}?',
     'Complete the UPPERCASE sequence: {SEQ_WITH_GAP}',
     'Missing UPPERCASE letter in {SEQ_WITH_GAP}:',
-    'What UPPERCASE letter comes between {BEFORE} and {AFTER}?',
     'Fill in the UPPERCASE blank: {SEQ_WITH_GAP}',
     'The missing UPPERCASE letter in {SEQ_WITH_GAP} is:',
     'Identify the missing UPPERCASE letter: {SEQ_WITH_GAP}',
@@ -47,7 +50,6 @@ TRAIN_TEMPLATES_LOWER = [
     'Which lowercase letter is missing: {SEQ_WITH_GAP}?',
     'Complete the lowercase sequence: {SEQ_WITH_GAP}',
     'Missing lowercase letter in {SEQ_WITH_GAP}:',
-    'What lowercase letter comes between {BEFORE} and {AFTER}?',
     'Fill in the lowercase blank: {SEQ_WITH_GAP}',
     'The missing lowercase letter in {SEQ_WITH_GAP} is:',
     'Identify the missing lowercase letter: {SEQ_WITH_GAP}',
@@ -63,8 +65,12 @@ HELDOUT_TEMPLATES_LOWER = [
 ]
 
 
-def _make_sequence(start: int, length: int, missing_idx: int) -> tuple[str, str, str, str]:
+def _make_sequence(start: int, length: int, missing_idx: int, step: int = 1) -> tuple[str, str, str, str]:
     """Build an alphabet sequence with one letter missing.
+
+    step=1: consecutive letters (A B C D) — used for training.
+    step=2: every-other-letter sequence (A C E G) — used for development
+            to test structural generalisation to unfamiliar sequence patterns.
 
     Returns:
         seq_display: letters separated by spaces with the missing letter shown as _
@@ -72,7 +78,7 @@ def _make_sequence(start: int, length: int, missing_idx: int) -> tuple[str, str,
         before: letter before the gap (or empty if gap is first)
         after: letter after the gap (or empty if gap is last)
     """
-    letters = [LETTERS[start + i] for i in range(length)]
+    letters = [LETTERS[start + i * step] for i in range(length)]
     missing_letter = letters[missing_idx]
     display_letters = list(letters)
     display_letters[missing_idx] = '_'
@@ -103,9 +109,12 @@ def _norm(text: str) -> str:
 def build_training() -> list[dict]:
     """Build training rows covering all 26 letters as missing letters.
 
-    For each sequence length (4-7) and each valid (start, missing_idx) combo,
-    generates 7 training phrasings per case. Covers every letter as the missing
-    letter across multiple positions and sequence lengths.
+    Uses consecutive sequences (step=1). For each sequence length (4-7) and
+    each valid (start, missing_idx) combo, generates phrasings per case.
+
+    The "between" template is skipped when BEFORE or AFTER is empty (missing
+    letter at sequence boundary) to avoid invalid questions like
+    "What letter comes between and B?".
 
     Different combos can yield identical text (e.g. A B _ D and B _ D E both
     give gap context "B _ D" with missing "C"). Duplicates are skipped so every
@@ -115,23 +124,32 @@ def build_training() -> list[dict]:
     idx = 0
     seen_texts: set[str] = set()
 
+    # Training templates that require BEFORE and AFTER (skip if either is empty)
+    TEMPLATES_NEEDING_CONTEXT_UPPER = [
+        ('What UPPERCASE letter comes between {BEFORE} and {AFTER}?', True),
+    ]
+    TEMPLATES_NEEDING_CONTEXT_LOWER = [
+        ('What lowercase letter comes between {BEFORE} and {AFTER}?', True),
+    ]
+
+    SIMPLE_TEMPLATES_UPPER = [t for t in TRAIN_TEMPLATES_UPPER if '{BEFORE}' not in t]
+    SIMPLE_TEMPLATES_LOWER = [t for t in TRAIN_TEMPLATES_LOWER if '{BEFORE}' not in t]
+
     for length in SEQ_LENGTHS:
         for start in range(0, len(LETTERS) - length + 1):
             for missing_idx in range(length):
                 seq_display, missing_letter, before, after = \
-                    _make_sequence(start, length, missing_idx)
+                    _make_sequence(start, length, missing_idx, step=1)
 
                 # Uppercase version
                 seq_upper = seq_display.upper()
                 before_upper = before.upper()
                 after_upper = after.upper()
                 ans_upper = missing_letter.upper()
-                for template in TRAIN_TEMPLATES_UPPER:
-                    instruction = template.format(
-                        SEQ_WITH_GAP=seq_upper,
-                        BEFORE=before_upper,
-                        AFTER=after_upper,
-                    )
+
+                # Simple templates (no BEFORE/AFTER needed)
+                for template in SIMPLE_TEMPLATES_UPPER:
+                    instruction = template.format(SEQ_WITH_GAP=seq_upper)
                     text = f'{instruction}\n{ans_upper}'
                     if _norm(text) in seen_texts:
                         continue
@@ -143,17 +161,34 @@ def build_training() -> list[dict]:
                     ))
                     idx += 1
 
+                # Between template (only when both BEFORE and AFTER exist)
+                if before_upper and after_upper:
+                    for template, _ in TEMPLATES_NEEDING_CONTEXT_UPPER:
+                        instruction = template.format(
+                            SEQ_WITH_GAP=seq_upper,
+                            BEFORE=before_upper,
+                            AFTER=after_upper,
+                        )
+                        text = f'{instruction}\n{ans_upper}'
+                        if _norm(text) in seen_texts:
+                            continue
+                        seen_texts.add(_norm(text))
+                        rows.append(make_doc(
+                            f'char-missing-train-upper-{start}-{length}-{missing_idx}-{idx:03d}',
+                            text, 'train', 'character-generation',
+                            f'char:missing:{length}:{start}:{missing_idx}',
+                        ))
+                        idx += 1
+
                 # Lowercase version
                 seq_lower = seq_display
                 before_lower = before
                 after_lower = after
                 ans_lower = missing_letter
-                for template in TRAIN_TEMPLATES_LOWER:
-                    instruction = template.format(
-                        SEQ_WITH_GAP=seq_lower,
-                        BEFORE=before_lower,
-                        AFTER=after_lower,
-                    )
+
+                # Simple templates (no BEFORE/AFTER needed)
+                for template in SIMPLE_TEMPLATES_LOWER:
+                    instruction = template.format(SEQ_WITH_GAP=seq_lower)
                     text = f'{instruction}\n{ans_lower}'
                     if _norm(text) in seen_texts:
                         continue
@@ -165,23 +200,48 @@ def build_training() -> list[dict]:
                     ))
                     idx += 1
 
+                # Between template (only when both BEFORE and AFTER exist)
+                if before_lower and after_lower:
+                    for template, _ in TEMPLATES_NEEDING_CONTEXT_LOWER:
+                        instruction = template.format(
+                            SEQ_WITH_GAP=seq_lower,
+                            BEFORE=before_lower,
+                            AFTER=after_lower,
+                        )
+                        text = f'{instruction}\n{ans_lower}'
+                        if _norm(text) in seen_texts:
+                            continue
+                        seen_texts.add(_norm(text))
+                        rows.append(make_doc(
+                            f'char-missing-train-lower-{start}-{length}-{missing_idx}-{idx:03d}',
+                            text, 'train', 'character-generation',
+                            f'char:missing:{length}:{start}:{missing_idx}',
+                        ))
+                        idx += 1
+
     return rows
 
 
 def build_development() -> list[dict]:
-    """Build development rows: same combos, held-out phrasing for transfer testing.
+    """Build development rows using non-consecutive skip-pattern sequences.
 
-    Duplicates skipped for the same reason as training.
+    Uses step=2 sequences (A C E G I) with one missing letter, which is a
+    genuinely different sequence structure from training's consecutive sequences.
+    This tests structural generalisation, not just prompt-phrasing transfer.
+
+    Held-out phrasings (case-distinguishing) are used for all dev rows.
     """
     rows = []
     idx = 0
     seen_texts: set[str] = set()
 
     for length in SEQ_LENGTHS:
-        for start in range(0, len(LETTERS) - length + 1):
+        # For step=2, the last valid start must allow start + (length-1)*2 <= 25
+        max_start = len(LETTERS) - (length - 1) * 2 - 1
+        for start in range(0, max_start + 1):
             for missing_idx in range(length):
                 seq_display, missing_letter, before, after = \
-                    _make_sequence(start, length, missing_idx)
+                    _make_sequence(start, length, missing_idx, step=2)
 
                 # Uppercase version (held-out phrasing)
                 seq_upper = seq_display.upper()
@@ -193,7 +253,7 @@ def build_development() -> list[dict]:
                 rows.append(make_doc(
                     f'char-missing-dev-upper-{start}-{length}-{missing_idx}-{idx:03d}',
                     text, 'development', 'character-generation',
-                    f'char:missing:{length}:{start}:{missing_idx}',
+                    f'char:missing-step2:{length}:{start}:{missing_idx}',
                 ))
                 idx += 1
 
@@ -206,7 +266,7 @@ def build_development() -> list[dict]:
                 rows.append(make_doc(
                     f'char-missing-dev-lower-{start}-{length}-{missing_idx}-{idx:03d}',
                     text, 'development', 'character-generation',
-                    f'char:missing:{length}:{start}:{missing_idx}',
+                    f'char:missing-step2:{length}:{start}:{missing_idx}',
                 ))
                 idx += 1
 

@@ -1,0 +1,40 @@
+{
+  "lesson_id": "V1/character-case-convert-retry",
+  "checkpoint_file": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-convert-retry-v1\\real\\seed-42\\step-00001200.pt",
+  "training_reproduction": {
+    "accuracy": 1.0,
+    "hits": 1276,
+    "total": 1276,
+    "all_pass": true,
+    "per_group_size": {
+      "3": {"accuracy": 1.0, "hits": 240, "total": 240, "all_pass": true},
+      "4": {"accuracy": 1.0, "hits": 276, "total": 276, "all_pass": true},
+      "5": {"accuracy": 1.0, "hits": 308, "total": 308, "all_pass": true},
+      "6": {"accuracy": 1.0, "hits": 252, "total": 252, "all_pass": true},
+      "7": {"accuracy": 1.0, "hits": 200, "total": 200, "all_pass": true}
+    }
+  },
+  "transfer": {
+    "accuracy": 0.9955,
+    "hits": 219,
+    "total": 220,
+    "all_pass": false,
+    "per_group_size": {
+      "3": {"accuracy": 0.9792, "hits": 47, "total": 48, "all_pass": false},
+      "4": {"accuracy": 1.0, "hits": 46, "total": 46, "all_pass": true},
+      "5": {"accuracy": 1.0, "hits": 44, "total": 44, "all_pass": true},
+      "6": {"accuracy": 1.0, "hits": 42, "total": 42, "all_pass": true},
+      "7": {"accuracy": 1.0, "hits": 40, "total": 40, "all_pass": true}
+    },
+    "failing": [
+      {"prompt": "Give me the uppercase letters for bcd.", "expected": "BCD"}
+    ]
+  },
+  "retention": {
+    "accuracy": 0.9183,
+    "hits": 191,
+    "total": 208,
+    "missing": ["a", "b", "e", "f", "g", "i", "j", "n", "o", "p", "q", "t", "u", "v", "x", "y"]
+  },
+  "key_finding": "Retraining with 5-7x repetition on failing letter groups dramatically improved transfer: 0.875 → 0.9955. Groups 4-7 letters all achieve 1.0 transfer. Only 1 failure out of 220 dev examples. Retention dropped to 0.9183 due to retraining focus on conversion task."
+}

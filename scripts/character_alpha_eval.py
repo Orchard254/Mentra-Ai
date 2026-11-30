@@ -11,7 +11,10 @@ No training, no checkpoint change. Read-only evaluation only.
 """
 from __future__ import annotations
 
+import argparse
+import hashlib
 import json
+import random
 import sys
 from pathlib import Path
 
@@ -29,6 +32,10 @@ ACCEPTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29
 DATA = ROOT / 'datasets/curricula/character_alpha'
 
 
+def load_rows(path: Path) -> list[dict]:
+    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
+
+
 def exact_match_single(model, tokenizer, prompt: str, expected: str) -> bool:
     """Run sample_bytes on a prompt and check if generated text matches expected."""
     out = sample_bytes(model, tokenizer, prompt, max_new_tokens=5, greedy=True)
@@ -36,10 +43,6 @@ def exact_match_single(model, tokenizer, prompt: str, expected: str) -> bool:
     # Strip only trailing EOS/null/newline, preserve spaces
     got = got.rstrip('\x00').rstrip('\n').rstrip('\r')
     return got.strip() == expected.strip()
-
-
-def load_rows(path: Path) -> list[dict]:
-    return [json.loads(l) for l in path.read_text().splitlines() if l.strip()]
 
 
 def evaluate_coverage(model, tokenizer, rows: list[dict]) -> dict:
@@ -74,19 +77,24 @@ def evaluate_prompt_transfer(model, tokenizer, rows: list[dict]) -> dict:
     """
     hits = 0
     total = 0
+    by_char = {}
     for row in rows:
         lines = row['text'].split('\n')
         if len(lines) < 2:
             continue
         prompt = lines[0] + '\n'
         expected = lines[1]
+        ch = expected.strip()
         hit = exact_match_single(model, tokenizer, prompt, expected)
+        by_char[ch] = hit
         hits += int(hit)
         total += 1
     return {
         'accuracy': round(hits / max(total, 1), 4),
         'hits': hits,
         'total': total,
+        'by_char': by_char,
+        'missing': [ch for ch, h in by_char.items() if not h],
     }
 
 
@@ -95,7 +103,6 @@ def evaluate_consistency(model, tokenizer, rows: list[dict]) -> dict:
 
     Evaluates the same rows twice with different random orderings.
     """
-    import random
     rng1 = random.Random(42)
     rng2 = random.Random(999)
 
@@ -133,45 +140,92 @@ def evaluate_consistency(model, tokenizer, rows: list[dict]) -> dict:
     }
 
 
+def evaluate_retention(model, tokenizer, rows: list[dict]) -> dict:
+    """Test retention: can Mentra still generate characters after training?
+
+    Uses retention.jsonl rows with different phrasings than training.
+    These are evaluated AFTER training to check for regression.
+    """
+    hits = 0
+    total = 0
+    by_char = {}
+    for row in rows:
+        lines = row['text'].split('\n')
+        if len(lines) < 2:
+            continue
+        prompt = lines[0] + '\n'
+        expected = lines[1]
+        ch = expected.strip()
+        hit = exact_match_single(model, tokenizer, prompt, expected)
+        by_char[ch] = hit
+        hits += int(hit)
+        total += 1
+    return {
+        'accuracy': round(hits / max(total, 1), 4),
+        'hits': hits,
+        'total': total,
+        'by_char': by_char,
+        'missing': [ch for ch, h in by_char.items() if not h],
+    }
+
+
+def verify_checkpoint_derives_from_accepted(state: dict) -> dict:
+    """Verify the checkpoint is derived from the accepted c91a3c2d… weights."""
+    return {
+        'accepted_weights': ACCEPTED_WEIGHTS,
+        'checkpoint_weights': state['weights_sha256'],
+        'is_accepted_weights': state['weights_sha256'] == ACCEPTED_WEIGHTS,
+        'lesson_id': state.get('lesson_id', 'unknown'),
+        'parent': state.get('parent', {}),
+    }
+
+
 def main():
-    # Load checkpoint (accepted baseline or trained checkpoint)
-    import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument('--checkpoint', required=True, help='Path to trained checkpoint .pt file')
     args = ap.parse_args()
     ckpt = Path(args.checkpoint)
     if not ckpt.is_absolute():
         ckpt = ROOT / ckpt
+
     state = load(ckpt)
     tokenizer = ByteLevelTokenizer(tokenizer_from_state(state))
     model = restore_model(state)
+
+    # Verify checkpoint derives from accepted weights
+    checkpoint_verification = verify_checkpoint_derives_from_accepted(state)
 
     # Load data
     train_rows = load_rows(DATA / 'train.jsonl')
     dev_rows = load_rows(DATA / 'development.jsonl')
     retention_rows = load_rows(DATA / 'retention.jsonl')
 
-    # 1. Coverage: train rows (taught phrasings)
-    coverage = evaluate_coverage(model, tokenizer, train_rows)
+    # 1. Acquisition: can Mentra generate taught characters?
+    acquisition = evaluate_coverage(model, tokenizer, train_rows)
 
-    # 2. Prompt transfer: dev rows (unseen phrasings)
+    # 2. Transfer: can Mentra respond to UNSEEN phrasings?
     transfer = evaluate_prompt_transfer(model, tokenizer, dev_rows)
 
-    # 3. Consistency: train rows in two random orders
+    # 3. Consistency: randomized order doesn't change results
     consistency = evaluate_consistency(model, tokenizer, train_rows)
 
-    # 4. Retention: same as coverage on training data (baseline before further training)
-    retention = evaluate_coverage(model, tokenizer, train_rows)
+    # 4. Retention: can Mentra still generate after training?
+    #    Uses retention.jsonl rows with different phrasings than training.
+    retention = evaluate_retention(model, tokenizer, retention_rows)
 
     result = {
         'lesson_id': 'V1/character-alpha',
-        'checkpoint_weights': state['weights_sha256'],
         'checkpoint_file': str(ckpt),
-        'accepted_weights': ACCEPTED_WEIGHTS,
-        'coverage': coverage,
-        'prompt_transfer': transfer,
+        'checkpoint_verification': checkpoint_verification,
+        'acquisition': acquisition,
+        'transfer': transfer,
         'consistency': consistency,
-        'retention_baseline': retention,
+        'retention': retention,
+        'completion_gate': {
+            'reliable_a_to_z': acquisition['accuracy'] >= 0.90 and transfer['accuracy'] >= 0.90,
+            'unfamiliar_phrasings': transfer['accuracy'] >= 0.90,
+            'retention_after_training': retention['accuracy'] >= 0.90,
+        },
     }
     print(json.dumps(result, indent=2))
     return result

@@ -195,19 +195,38 @@ Copy: mnopqr → mnopqr
 
 **Prompt transfer (unseen instruction templates):**
 
-In addition to `Copy: {seq}` templates used in training, the development set includes unseen instruction phrasings to test whether Mentra can generalize to new ways of requesting sequence generation:
+In addition to `Copy: {seq}` templates used in training, the development set includes unseen instruction phrasings tested against multiple sequences each:
 
 ```
-Produce: ab → ab
-Output: xyz → xyz
-Spell: aab → aab
-Write the sequence: qmv → qmv
-Generate: mnopq → mnopq
+Produce: gh → gh
+Produce: kl → kl
+Produce: pq → pq
+Produce: rs → rs
+
+Output: def → def
+Output: hij → hij
+Output: klm → klm
+Output: nop → nop
+
+Spell: pqp → pqp
+Spell: rrt → rrt
+Spell: vvv → vvv
+Spell: yya → yya
+
+Write the sequence: uvw → uvw
+Write the sequence: ijk → ijk
+Write the sequence: opq → opq
+Write the sequence: rst → rst
+
+Generate: qrs → qrs
+Generate: tuv → tuv
+Generate: wxy → wxy
+Generate: zab → zab
 ```
 
-These 5 prompt-transfer examples are evaluated alongside the 40 held-out sequence examples. A character-sequence capability is only established if Mentra can generate sequences regardless of instruction phrasing.
+These 20 prompt-transfer examples (4 sequences × 5 unseen templates) are evaluated alongside the 40 held-out sequence examples. A character-sequence capability is only established if Mentra can generate sequences regardless of instruction phrasing.
 
-**Total development examples: 40 sequence rows + 5 prompt-transfer rows**
+**Total development examples: 40 sequence rows + 20 prompt-transfer rows = 60 rows**
 
 ### 5.4 Memorization control
 
@@ -310,7 +329,7 @@ Per run:
 - Length accuracy ≥ 0.95 (exact output length)
 - Repetition accuracy ≥ 0.90 (repeated chars preserved)
 - Real arm transfer > control arm transfer by ≥ 0.20
-- Character retention ≥ 0.90 — all 26 lowercase characters still reproducible after sequence training (evaluated on character-alpha train+development rows)
+- Character retention ≥ 0.90 — each individual lowercase character passes its own evaluation gate (0.90 per character) AND aggregate accuracy ≥ 0.90 across all retention rows (character-alpha train+development rows)
 
 Line gate: all criteria must pass for the lesson to advance to character-sequence construction.
 
@@ -323,7 +342,14 @@ Line gate: all criteria must pass for the lesson to advance to character-sequenc
 
 ### 7.5 Character retention requirement
 
-After sequence training, all 26 lowercase characters must still be reproducible at ≥ 0.90 accuracy using character-alpha training and development rows. If character generation degrades (regression), the sequence lesson fails regardless of sequence accuracy. This protects previously acquired capability from being lost during new training.
+After sequence training, Mentra must still generate all 26 lowercase characters at ≥ 0.90 accuracy using character-alpha training and development rows (130 rows: 104 training + 26 retention). Each character must individually pass its evaluation gate:
+
+- **Per-character gate:** each character must produce the correct output for all its retention examples (≥ 0.90 per character). Since each character appears in retention.jsonl once plus multiple training rows, a character passes only if every example for that character is correct.
+- **Overall retention gate:** aggregate accuracy ≥ 0.90 across all retention rows.
+
+If character generation degrades (regression), the sequence lesson fails regardless of sequence accuracy. This protects previously acquired capability from being lost during new training.
+
+**Retention weaknesses carried forward:** characters `c` and `s` failed in character-alpha retention (0.9231 overall, missing `c` and `s`). These require special attention — they must pass after sequence training.
 
 ## 8. Preregistered gates
 
@@ -334,7 +360,7 @@ Per run:
 - Length accuracy ≥ 0.95
 - Repetition accuracy ≥ 0.90
 - Real arm > control arm transfer by ≥ 0.20
-- Character retention ≥ 0.90 (all 26 lowercase characters still reproducible after sequence training)
+- Character retention ≥ 0.90 overall AND per-character: every one of the 26 lowercase characters passes its individual evaluation gate (≥ 0.90 per character)
 
 Line gate: all criteria must pass. No promotion to accepted ledger. No checkpoint overwrite.
 

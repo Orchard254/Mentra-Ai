@@ -1,0 +1,20 @@
+{
+  "lesson_id": "V1/character-pilot",
+  "arm": "correct",
+  "seed": 42,
+  "requested_seed": 42,
+  "steps": 1200,
+  "wall_time_sec": 364.81,
+  "train_reproduction": {
+    "acc": 0.9932,
+    "hits": 147,
+    "total": 148
+  },
+  "dev_transfer": {
+    "acc": 0.2182,
+    "hits": 12,
+    "total": 55
+  },
+  "weights": "fd6c117d942164449e3c99a2471f2aad31bc0ee9f91470c1b8e3ed190d31af76",
+  "checkpoint": "C:\\PROJECT\\Mentra-Ai\\output\\character-pilot-v1\\real_run2\\seed-42\\step-00001200.pt"
+}

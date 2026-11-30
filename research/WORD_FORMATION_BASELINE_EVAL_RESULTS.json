@@ -1,0 +1,254 @@
+{
+  "accepted_weights": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "checkpoint_file_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "schema": "word-formation-baseline-v1",
+  "splits": {
+    "development": {
+      "comprehension": {
+        "exact_accuracy": 0.4315,
+        "hits": 145,
+        "n": 336,
+        "no_recall": 0.3214,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.5417
+      },
+      "generation": {
+        "exact_accuracy": 0.0,
+        "hits": 0,
+        "n": 42,
+        "no_recall": 0.0,
+        "samples": [
+          {
+            "expected": "smiler.",
+            "got": "The food .",
+            "hit": false
+          },
+          {
+            "expected": "smiler.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "smiler.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "smiler.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "smiler.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "smiler.",
+            "got": "no.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "sealed": {
+      "comprehension": {
+        "exact_accuracy": 0.404,
+        "hits": 223,
+        "n": 552,
+        "no_recall": 0.3877,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "no.",
+            "hit": true
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.4203
+      },
+      "generation": {
+        "exact_accuracy": 0.0,
+        "hits": 0,
+        "n": 48,
+        "no_recall": 0.0,
+        "samples": [
+          {
+            "expected": "zimer.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "zimer.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "zimer.",
+            "got": "",
+            "hit": false
+          },
+          {
+            "expected": "zimer.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "zimer.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "zimer.",
+            "got": "yes.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      }
+    },
+    "train": {
+      "comprehension": {
+        "exact_accuracy": 0.424,
+        "hits": 346,
+        "n": 816,
+        "no_recall": 0.3407,
+        "samples": [
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "yes.",
+            "got": "yes.",
+            "hit": true
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "yes.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "no.",
+            "got": "yes.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.5074
+      },
+      "generation": {
+        "exact_accuracy": 0.0,
+        "hits": 0,
+        "n": 96,
+        "no_recall": 0.0,
+        "samples": [
+          {
+            "expected": "teacher.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "teacher.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "teacher.",
+            "got": "yes.",
+            "hit": false
+          },
+          {
+            "expected": "teacher.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "teacher.",
+            "got": "no.",
+            "hit": false
+          },
+          {
+            "expected": "teacher.",
+            "got": "yes.",
+            "hit": false
+          }
+        ],
+        "termination_rate": 1.0,
+        "yes_recall": 0.0
+      }
+    }
+  },
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad"
+}

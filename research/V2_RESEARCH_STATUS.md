@@ -7,6 +7,14 @@ Pointer document for the current V2 track. The historical [`INDEX.md`](INDEX.md)
 archive remain the immutable source of truth for pre-rebuild research; this file only indexes
 **new** V2 records and marks which lines are closed so they no longer occupy active planning.
 
+## 2026-11-30 word-formation baseline — measured starting point
+- Read-only baseline on the corrected productive word-formation dataset: comprehension 0.4240 train /
+  0.4315 development / 0.4040 sealed; direct generation 0.000 on every split, including training
+  rows (`WORD_FORMATION_BASELINE_RESULT.md`, `WORD_FORMATION_BASELINE_EVAL_RESULTS.json`).
+  Prior skills were not measured in this baseline; accepted `c91a3c2d…` unchanged.
+- Next step remains a preregistered training lesson with direct generation targets and unchanged
+  gates; no training or promotion has occurred.
+
 ## 2026-11-30 English dataset measurement — V1 language gate
 - Frozen-tokenizer scan of `datasets/curricula/english`: 1,782 raw files / 27.18 MB on disk; loader
   selects 884 train JSONL files, 17,986 rows, **1,631,609 tokens** (3,187,634 characters). Raw total

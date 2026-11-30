@@ -105,8 +105,6 @@ Copy: ddd → ddd
 
 **Level 4 — Non-consecutive characters (10 rows):**
 ```
-Copy: qmv → qmv
-Copy: zpk → zpk
 Copy: bdf → bdf
 Copy: hjl → hjl
 Copy: npr → npr
@@ -115,6 +113,8 @@ Copy: aei → aei
 Copy: ouo → ouo
 Copy: wqk → wqk
 Copy: nmz → nmz
+Copy: ygk → ygk
+Copy: zpr → zpr
 ```
 
 **Level 5 — Longer sequences (10 rows):**
@@ -145,10 +145,10 @@ Copy: pq → pq
 Copy: rs → rs
 Copy: tu → tu
 Copy: vw → vw
-Copy: ab → ab   (held-out: same chars, unseen order pairing)
-Copy: ba → ba
-Copy: cd → cd   (same chars as training, different context)
-Copy: dc → dc
+Copy: ba → ba   (reverse of training ab)
+Copy: dc → dc   (reverse of training cd)
+Copy: ff → ff   (same-char pair not in training)
+Copy: gg → gg   (same-char pair not in training)
 ```
 
 **Held-out three-character sequences (10 rows):**
@@ -183,7 +183,7 @@ Copy: jj → jj
 ```
 Copy: mnopq → mnopq
 Copy: rstuvw → rstuvw
-Copy: xyzabc → xyzabc
+Copy: wxyzab → wxyzab
 Copy: ababab → ababab
 Copy: cdcdcd → cdcdcd
 Copy: efefef → efefef
@@ -193,7 +193,21 @@ Copy: klklkl → klklkl
 Copy: mnopqr → mnopqr
 ```
 
-**Total development examples: 40 rows**
+**Prompt transfer (unseen instruction templates):**
+
+In addition to `Copy: {seq}` templates used in training, the development set includes unseen instruction phrasings to test whether Mentra can generalize to new ways of requesting sequence generation:
+
+```
+Produce: ab → ab
+Output: xyz → xyz
+Spell: aab → aab
+Write the sequence: qmv → qmv
+Generate: mnopq → mnopq
+```
+
+These 5 prompt-transfer examples are evaluated alongside the 40 held-out sequence examples. A character-sequence capability is only established if Mentra can generate sequences regardless of instruction phrasing.
+
+**Total development examples: 40 sequence rows + 5 prompt-transfer rows**
 
 ### 5.4 Memorization control
 
@@ -240,7 +254,8 @@ Each document follows the standard Mentra document schema:
 ### 6.1 Model
 - Profile: `foundation` (4,458,752 parameters, 512 context, 4 layers, 256 d_model)
 - Tokenizer: frozen ByteBPE, 4,096 tokens (byte-level encoding path)
-- Starting weights: accepted `c91a3c2d…` or character-alpha experimental checkpoint
+- Starting weights: **verified character-alpha experimental checkpoint** (`output/character-alpha-v1/real_alpha/seed-42/step-00001200.pt`), not the accepted `c91a3c2d…` checkpoint directly
+- Parent checkpoint verified: lineage traces back to accepted `c91a3c2d…` via verified checkpoint lineage check
 
 ### 6.2 Optimizer
 - AdamW, learning rate 3e-4, betas (.9, .95), weight decay .1, clip 1.0
@@ -253,9 +268,9 @@ Each document follows the standard Mentra document schema:
 - Answer-masked: True (supervise only the answer, not the prompt)
 
 ### 6.3 Rehearsal
-- No prior lesson has been run at this stage; `replay_ids = ()`
-- The character-alpha checkpoint is the parent; no 15% rehearsal from prior lessons
-- Development rows used for retention measurement only (not training)
+- `replay_ids` = character-alpha training IDs (all 104 rows) — character-alpha rehearsal included to protect character-generation capability during sequence training
+- The character-alpha experimental checkpoint is the parent
+- Development rows used for evaluation only (not training)
 
 ### 6.4 Random seeds
 - Seed: 42 (locked by LanguageOptions baseline)
@@ -277,6 +292,7 @@ For each run and arm:
 3. **Length accuracy:** Does output contain exactly the requested number of characters?
 4. **Repetition accuracy:** Are repeated characters preserved?
 5. **Held-out transfer:** Can Mentra handle sequence patterns not encountered during training?
+6. **Character retention:** After sequence training, can Mentra still generate all 26 lowercase characters? Evaluates against character-alpha training and development rows to detect regression.
 
 ### 7.2 Per-example tracking
 
@@ -289,11 +305,12 @@ Track every (sequence, template) pair individually — no aggregation that hides
 
 Per run:
 - Exact-match accuracy ≥ 0.90 on training sequences
-- Exact-match accuracy ≥ 0.70 on held-out sequences
+- Exact-match accuracy ≥ 0.90 on held-out sequences
 - Order accuracy ≥ 0.90 (characters in correct positions)
 - Length accuracy ≥ 0.95 (exact output length)
 - Repetition accuracy ≥ 0.90 (repeated chars preserved)
 - Real arm transfer > control arm transfer by ≥ 0.20
+- Character retention ≥ 0.90 — all 26 lowercase characters still reproducible after sequence training (evaluated on character-alpha train+development rows)
 
 Line gate: all criteria must pass for the lesson to advance to character-sequence construction.
 
@@ -304,15 +321,20 @@ Line gate: all criteria must pass for the lesson to advance to character-sequenc
 - Character sequences longer than 10 characters
 - Multi-seed statistical significance
 
+### 7.5 Character retention requirement
+
+After sequence training, all 26 lowercase characters must still be reproducible at ≥ 0.90 accuracy using character-alpha training and development rows. If character generation degrades (regression), the sequence lesson fails regardless of sequence accuracy. This protects previously acquired capability from being lost during new training.
+
 ## 8. Preregistered gates
 
 Per run:
 - Training exact-match ≥ 0.90
-- Held-out transfer exact-match ≥ 0.70
+- Held-out transfer exact-match ≥ 0.90
 - Order accuracy ≥ 0.90
 - Length accuracy ≥ 0.95
 - Repetition accuracy ≥ 0.90
-- Real arm > control arm by ≥ 0.20
+- Real arm > control arm transfer by ≥ 0.20
+- Character retention ≥ 0.90 (all 26 lowercase characters still reproducible after sequence training)
 
 Line gate: all criteria must pass. No promotion to accepted ledger. No checkpoint overwrite.
 
@@ -320,8 +342,8 @@ Line gate: all criteria must pass. No promotion to accepted ledger. No checkpoin
 
 1. Create dataset: `datasets/curricula/character_sequences/` with train.jsonl and development.jsonl
 2. Validate dataset with `validate_documents()` and focused tests
-3. Train from accepted `c91a3c2d…` or character-alpha checkpoint
-4. Evaluate: acquisition, transfer, order, length, repetition, control comparison
+3. Train from verified character-alpha experimental checkpoint (`output/character-alpha-v1/real_alpha/seed-42/step-00001200.pt`)
+4. Evaluate: acquisition, transfer, order, length, repetition, control comparison, character retention (all 26 lowercase characters after training)
 5. Record results without promoting
 6. Advance to character-sequence construction only if all gates pass
 

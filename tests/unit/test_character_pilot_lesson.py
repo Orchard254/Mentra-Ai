@@ -88,3 +88,34 @@ def test_exact_match_preserves_space_behaviorally():
     acc, hits, total = cpl.exact_match(model, tok, rows, max_new_tokens=5)
     assert hits == 1, f'space answer not scored: hits={hits}, total={total}'
     assert acc == 1.0, f'space accuracy not 1.0: acc={acc}'
+
+
+def test_control_dataset_length_matched():
+    """Control answers must have the same length as training answers,
+    and no control answer may equal its training answer."""
+    import json
+    from pathlib import Path
+    train = {}
+    for l in Path('datasets/curricula/character_pilot/train.jsonl').read_text().splitlines():
+        if l.strip():
+            r = json.loads(l)
+            train[r['id']] = r
+    ctrl = {}
+    for l in Path('datasets/curricula/character_pilot_control/train.jsonl').read_text().splitlines():
+        if l.strip():
+            r = json.loads(l)
+            ctrl[r['id']] = r
+
+    # Every control row maps to a train row
+    for ctrl_id, crow in ctrl.items():
+        train_id = ctrl_id.replace('char-ctrl', 'char-train')
+        assert train_id in train, f'orphan control id: {ctrl_id}'
+        trow = train[train_id]
+        t_ans = trow['text'].split('\n')[-1]
+        c_ans = crow['text'].split('\n')[-1]
+        # No correct answer retained
+        assert t_ans != c_ans, f'control retains correct answer: {train_id} -> {t_ans!r}'
+        # Length matched
+        assert len(t_ans) == len(c_ans), (
+            f'length mismatch: {train_id} train={len(t_ans)} ctrl={len(c_ans)} '
+            f'{t_ans!r} vs {c_ans!r}')

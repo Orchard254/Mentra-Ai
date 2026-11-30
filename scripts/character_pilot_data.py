@@ -194,12 +194,8 @@ def build_development() -> list[dict]:
         idx += 1
 
     # Held-out long sequences
-    held_long = ['abzxqp', 'qpmkwv', 'wvycjr', 'jrxqzm', 'zmfp tk', 'tkbwly',
-                 'lyhd cn', 'cnsg rv', 'rvpe ix', 'ixdf ou']
-    # Remove spaces from some
     held_long = ['abzxqp', 'qpmkwv', 'wvycjr', 'jrxqzm', 'zmfpkt', 'tkbwly',
-                 'lyhd cn'.replace(' ', ''), 'cnsg rv'.replace(' ', ''),
-                 'rvpeix', 'ixdfou']
+                 'lyhdcn', 'cnsgrv', 'rvpeix', 'ixdfou']
     for s in held_long[:10]:
         text = f'Copy: {s}\n{s}.'
         rows.append(make_doc(f'char-dev-long-{idx:03d}', text, 'development', 'composition', f'char:long:{s}'))
@@ -209,23 +205,70 @@ def build_development() -> list[dict]:
 
 
 def build_control(rows: list[dict]) -> list[dict]:
-    """Memorization control: swap answers so prompt→answer mapping is random."""
-    control_rows = []
-    # Collect all answers
-    answers = []
-    for row in rows:
-        lines = row['text'].split('\n')
-        answer = lines[-1] if len(lines) > 1 else ''
-        answers.append(answer)
-    # Shuffle answers
-    rng = random.Random(999)
-    shuffled = answers[:]
-    rng.shuffle(shuffled)
+    """Memorization control: length-matched derangement of answers.
 
-    for row, new_answer in zip(rows, shuffled):
-        lines = row['text'].split('\n')
-        prompt = '\n'.join(lines[:-1])
-        new_text = f'{prompt}\n{new_answer}'
+    Each prompt receives an incorrect answer of the same length as its
+    original answer. No prompt retains its correct answer. This preserves
+    the output-length distribution across arms so a performance difference
+    cannot be attributed to answer-length confounding.
+
+    Rows whose answer length has only one occurrence are excluded from the
+    control dataset (no same-length wrong answer exists).
+    """
+    rng = random.Random(999)
+
+    # Group row indices by answer length
+    by_length: dict[int, list[int]] = {}
+    answers_by_idx: list[str] = []
+    newline = chr(10)
+    for row in rows:
+        lines = row['text'].split(newline)
+        answer = lines[-1] if len(lines) > 1 else ''
+        answers_by_idx.append(answer)
+        by_length.setdefault(len(answer), []).append(len(answers_by_idx) - 1)
+
+    # Find indices to exclude (length groups of size 1)
+    excluded = set()
+    for length, indices in by_length.items():
+        if len(indices) < 2:
+            excluded.update(indices)
+
+    new_answers = list(answers_by_idx)
+
+    # Derange within each length group of size >= 2
+    for length, indices in sorted(by_length.items()):
+        if len(indices) < 2:
+            continue
+        group_answers = [answers_by_idx[i] for i in indices]
+        shuffled = group_answers[:]
+        max_attempts = 1000
+        for attempt in range(max_attempts):
+            rng.shuffle(shuffled)
+            if all(shuffled[j] != group_answers[j] for j in range(len(group_answers))):
+                break
+        else:
+            raise ValueError(f'cannot derange answer group of length {length}')
+        for j, idx in enumerate(indices):
+            new_answers[idx] = shuffled[j]
+
+    # Verify no included answer matches its original
+    for i in range(len(rows)):
+        if i in excluded:
+            continue
+        if answers_by_idx[i] == new_answers[i]:
+            raise ValueError(
+                f'row {i} retained its correct answer: {answers_by_idx[i]!r}')
+
+    # Build control rows (excluding unique-length rows)
+    control_rows = []
+    for i, row in enumerate(rows):
+        if i in excluded:
+            continue
+        newline = chr(10)
+        lines = row['text'].split(newline)
+        prompt = newline.join(lines[:-1])
+        new_answer = new_answers[i]
+        new_text = f'{prompt}{newline}{new_answer}'
         new_row = dict(row)
         new_row['text'] = new_text
         new_row['sha256'] = hashlib.sha256(new_text.encode()).hexdigest()

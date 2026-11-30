@@ -1,0 +1,21 @@
+{
+  "lesson_id": "V1/character-case-convert-multi",
+  "checkpoint_file": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-convert-multi-v1\\real\\seed-42\\step-00000840.pt",
+  "training_reproduction": {
+    "accuracy": 0.875,
+    "hits": 70,
+    "total": 80
+  },
+  "transfer": {
+    "accuracy": 0.875,
+    "hits": 14,
+    "total": 16
+  },
+  "retention": {
+    "accuracy": 0.9952,
+    "hits": 207,
+    "total": 208,
+    "missing": ["f"]
+  },
+  "notes": "3-letter groups (A,B,C through U,V,W): 1.0 transfer on all groups. 5-letter group (V,W,X,Y,Z): 0.0 transfer — comma-separated 5-letter output exceeds byte-level generation capability. Retention excellent at 0.9952."
+}

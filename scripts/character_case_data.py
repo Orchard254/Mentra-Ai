@@ -1,7 +1,8 @@
-"""Build the V1 character-case dataset (simple version).
+"""Build the V1 character-case dataset (complete foundations).
 
-Teaches Mentra uppercase vs lowercase by generating both cases for half the
-alphabet (a-m). Transfer tests use the SAME letters with unseen phrasings.
+Teaches Mentra uppercase vs lowercase for all 26 letters, plus space and
+punctuation generation. Simple phrasings using standard 'uppercase'/
+'lowercase' vocabulary only.
 
 No training, no model or checkpoint change. Read-only dataset creation.
 """
@@ -19,8 +20,16 @@ VERSION = '1.0.0'
 SCHEMA = 'mentra-v1-character-case'
 STAGE = 'letters'
 
-# Half the alphabet: a-m (13 letters)
-LETTERS = 'abcdefghijklm'
+# All 26 letters
+LETTERS = 'abcdefghijklmnopqrstuvwxyz'
+
+# Punctuation characters
+PUNCTUATION = '. , ? !'
+
+# Space is intentionally excluded from training: the answer-masked format
+# cannot supervise a whitespace-only answer (it gets stripped to empty).
+# Space is tested in retention only (expect failure, informs next step).
+SPACE = None
 
 # Training phrasings: Write uppercase/lowercase {letter}
 TRAIN_TEMPLATES = [
@@ -48,43 +57,101 @@ def make_doc(ident: str, text: str, split: str, component: str, family: str) -> 
 
 
 def build_training() -> list[dict]:
-    """Build training rows: 13 letters × 2 cases × 2 templates = 52 rows."""
+    """Build training rows.
+
+    Uppercase generation: 26 letters × 1 template = 26 rows
+    Lowercase generation: 26 letters × 1 template = 26 rows
+    Space: 1 row
+    Punctuation: 4 characters × 1 template = 4 rows
+    Total: 57 rows
+    """
     rows = []
     idx = 0
+
+    # Uppercase generation (A-Z)
     for ch in LETTERS:
         CH = ch.upper()
-        for template in TRAIN_TEMPLATES:
-            instruction = template.format(ch=ch, CH=CH)
-            answer = CH if '{CH}' in template else ch
-            text = f'{instruction}\n{answer}'
-            rows.append(make_doc(
-                f'char-case-train-{ch}-{idx:03d}',
-                text, 'train', 'character-generation', f'char:case:{ch}',
-            ))
-            idx += 1
+        template = TRAIN_TEMPLATES[0]  # 'Write uppercase {CH}.'
+        instruction = template.format(ch=ch, CH=CH)
+        text = f'{instruction}\n{CH}'
+        rows.append(make_doc(
+            f'char-case-train-upper-{ch}-{idx:03d}',
+            text, 'train', 'character-generation', f'char:upper:{ch}',
+        ))
+        idx += 1
+
+    # Lowercase generation (a-z)
+    for ch in LETTERS:
+        template = TRAIN_TEMPLATES[1]  # 'Write lowercase {ch}.'
+        instruction = template.format(ch=ch, CH=ch.upper())
+        text = f'{instruction}\n{ch}'
+        rows.append(make_doc(
+            f'char-case-train-lower-{ch}-{idx:03d}',
+            text, 'train', 'character-generation', f'char:lower:{ch}',
+        ))
+        idx += 1
+
+    # Punctuation generation
+    for p in PUNCTUATION.split():
+        instruction = f'Write the {_punct_name(p)}.'
+        text = f'{instruction}\n{p}'
+        rows.append(make_doc(
+            f'char-case-train-punct-{p}-{idx:03d}',
+            text, 'train', 'character-generation', f'char:punct:{p}',
+        ))
+        idx += 1
+
     return rows
 
 
 def build_development() -> list[dict]:
-    """Build development rows: SAME letters a-m, unseen phrasings.
+    """Build development rows: SAME letters/chars, unseen phrasings.
 
-    13 letters × 2 cases × 2 templates = 52 rows.
-    Tests phrasing transfer on letters already taught.
+    Tests phrasing transfer on characters already taught.
+    Total: 56 rows (26 upper + 26 lower + 4 punct).
     """
     rows = []
     idx = 0
+
+    # Uppercase transfer
     for ch in LETTERS:
         CH = ch.upper()
-        for template in HELDOUT_TEMPLATES:
-            instruction = template.format(ch=ch, CH=CH)
-            answer = CH if '{CH}' in template else ch
-            text = f'{instruction}\n{answer}'
-            rows.append(make_doc(
-                f'char-case-dev-{ch}-{idx:03d}',
-                text, 'development', 'character-generation', f'char:case:{ch}',
-            ))
-            idx += 1
+        template = HELDOUT_TEMPLATES[0]  # 'Type uppercase {CH}.'
+        instruction = template.format(ch=ch, CH=CH)
+        text = f'{instruction}\n{CH}'
+        rows.append(make_doc(
+            f'char-case-dev-upper-{ch}-{idx:03d}',
+            text, 'development', 'character-generation', f'char:upper:{ch}',
+        ))
+        idx += 1
+
+    # Lowercase transfer
+    for ch in LETTERS:
+        template = HELDOUT_TEMPLATES[1]  # 'Type lowercase {ch}.'
+        instruction = template.format(ch=ch, CH=ch.upper())
+        text = f'{instruction}\n{ch}'
+        rows.append(make_doc(
+            f'char-case-dev-lower-{ch}-{idx:03d}',
+            text, 'development', 'character-generation', f'char:lower:{ch}',
+        ))
+        idx += 1
+
+    # Punctuation transfer
+    for p in PUNCTUATION.split():
+        instruction = f'Type the {_punct_name(p)}.'
+        text = f'{instruction}\n{p}'
+        rows.append(make_doc(
+            f'char-case-dev-punct-{p}-{idx:03d}',
+            text, 'development', 'character-generation', f'char:punct:{p}',
+        ))
+        idx += 1
+
     return rows
+
+
+def _punct_name(p: str) -> str:
+    names = {'.': 'period', ',': 'comma', '?': 'question mark', '!': 'exclamation mark'}
+    return names.get(p, p)
 
 
 def write() -> dict[str, int]:

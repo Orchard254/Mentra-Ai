@@ -37,7 +37,7 @@ def exact_match_single(model, tokenizer, prompt: str, expected: str) -> bool:
     out = sample_bytes(model, tokenizer, prompt, max_new_tokens=10, greedy=True)
     got = tokenizer.decode(out['token_ids'], errors='replace')
     got = got.rstrip('\x00').rstrip('\n').rstrip('\r')
-    return got.strip() == expected.strip()
+    return got == expected
 
 
 def evaluate_exact_match(model, tokenizer, rows: list[dict]) -> dict:

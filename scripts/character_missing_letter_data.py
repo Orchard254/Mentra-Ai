@@ -2,9 +2,8 @@
 
 Teaches Mentra to identify which letter is missing from an alphabet sequence.
 Examples:
-  "Which letter is missing: A B C E F G" -> "D"
-  "Complete the sequence: A B C _ E F G" -> "D"
-  "Missing letter in A B C D F G:" -> "E"
+  "Which UPPERCASE letter is missing: _ B C D?" -> "A"
+  "Which lowercase letter is missing: _ b c d?" -> "a"
 
 Covers all 26 letters as the missing letter, in multiple positions and sequence
 lengths. Uses concatenated output without commas.
@@ -30,46 +29,57 @@ LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 # Sequence lengths: 4 to 7 consecutive letters with one missing
 SEQ_LENGTHS = [4, 5, 6, 7]
 
-# Starting positions: cover all possible missing letters
-# For a sequence of length L starting at position s, the missing letter can be
-# at any position within the sequence. We cover all (start, missing_idx) combos.
-
-# Training phrasings per direction (7 diverse phrasings)
-TRAIN_TEMPLATES = [
-    'Which letter is missing: {SEQ}?',
-    'Complete the sequence: {SEQ_WITH_GAP}',
-    'Missing letter in {SEQ_WITH_GAP}:',
-    'What letter comes between {BEFORE} and {AFTER}?',
-    'Fill in the blank: {SEQ_WITH_GAP}',
-    'The missing letter in {SEQ_WITH_GAP} is:',
-    'Identify the missing letter: {SEQ_WITH_GAP}',
+# Training phrasings per case (7 diverse phrasings each).
+# Uppercase templates include "UPPERCASE" word; lowercase templates include
+# "lowercase" word. This ensures normalized text differs between cases after
+# casefolding (validate_documents requires unique casefolded text).
+TRAIN_TEMPLATES_UPPER = [
+    'Which UPPERCASE letter is missing: {SEQ_WITH_GAP}?',
+    'Complete the UPPERCASE sequence: {SEQ_WITH_GAP}',
+    'Missing UPPERCASE letter in {SEQ_WITH_GAP}:',
+    'What UPPERCASE letter comes between {BEFORE} and {AFTER}?',
+    'Fill in the UPPERCASE blank: {SEQ_WITH_GAP}',
+    'The missing UPPERCASE letter in {SEQ_WITH_GAP} is:',
+    'Identify the missing UPPERCASE letter: {SEQ_WITH_GAP}',
 ]
 
-# Held-out phrasings for transfer (unseen sentence structure)
-HELDOUT_TEMPLATES = [
-    'Tell me the missing letter: {SEQ_WITH_GAP}',
+TRAIN_TEMPLATES_LOWER = [
+    'Which lowercase letter is missing: {SEQ_WITH_GAP}?',
+    'Complete the lowercase sequence: {SEQ_WITH_GAP}',
+    'Missing lowercase letter in {SEQ_WITH_GAP}:',
+    'What lowercase letter comes between {BEFORE} and {AFTER}?',
+    'Fill in the lowercase blank: {SEQ_WITH_GAP}',
+    'The missing lowercase letter in {SEQ_WITH_GAP} is:',
+    'Identify the missing lowercase letter: {SEQ_WITH_GAP}',
+]
+
+# Held-out phrasings for transfer (unseen sentence structure, case-distinguishing)
+HELDOUT_TEMPLATES_UPPER = [
+    'Tell me the missing UPPERCASE letter: {SEQ_WITH_GAP}',
+]
+
+HELDOUT_TEMPLATES_LOWER = [
+    'Tell me the missing lowercase letter: {SEQ_WITH_GAP}',
 ]
 
 
-def _make_sequence(start: int, length: int, missing_idx: int) -> tuple[str, str, str, str, str]:
+def _make_sequence(start: int, length: int, missing_idx: int) -> tuple[str, str, str, str]:
     """Build an alphabet sequence with one letter missing.
 
     Returns:
         seq_display: letters separated by spaces with the missing letter shown as _
-        seq_answer: the missing letter
+        missing_letter: the missing letter (lowercase)
         before: letter before the gap (or empty if gap is first)
         after: letter after the gap (or empty if gap is last)
-        seq_compact: letters separated by spaces without the missing letter
     """
     letters = [LETTERS[start + i] for i in range(length)]
     missing_letter = letters[missing_idx]
     display_letters = list(letters)
     display_letters[missing_idx] = '_'
     seq_display = ' '.join(display_letters)
-    seq_compact = ' '.join(l for i, l in enumerate(letters) if i != missing_idx)
     before = letters[missing_idx - 1] if missing_idx > 0 else ''
     after = letters[missing_idx + 1] if missing_idx < length - 1 else ''
-    return seq_display, missing_letter.upper(), before.upper(), after.upper(), seq_compact
+    return seq_display, missing_letter, before, after
 
 
 def make_doc(ident: str, text: str, split: str, component: str, family: str) -> dict:
@@ -84,34 +94,48 @@ def make_doc(ident: str, text: str, split: str, component: str, family: str) -> 
     }
 
 
+def _norm(text: str) -> str:
+    """Casefold + whitespace-collapse for duplicate detection."""
+    import unicodedata
+    return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
+
+
 def build_training() -> list[dict]:
     """Build training rows covering all 26 letters as missing letters.
 
     For each sequence length (4-7) and each valid (start, missing_idx) combo,
-    generates 7 training phrasings. Covers every letter as the missing letter
-    across multiple positions and sequence lengths.
+    generates 7 training phrasings per case. Covers every letter as the missing
+    letter across multiple positions and sequence lengths.
 
-    Total: sum over lengths of (valid_combos * 7 phrasings * 2 cases)
+    Different combos can yield identical text (e.g. A B _ D and B _ D E both
+    give gap context "B _ D" with missing "C"). Duplicates are skipped so every
+    row has unique normalized text, as required by validate_documents.
     """
     rows = []
     idx = 0
+    seen_texts: set[str] = set()
 
     for length in SEQ_LENGTHS:
         for start in range(0, len(LETTERS) - length + 1):
             for missing_idx in range(length):
-                seq_display, missing_letter, before, after, seq_compact = \
+                seq_display, missing_letter, before, after = \
                     _make_sequence(start, length, missing_idx)
 
                 # Uppercase version
-                for template_idx in range(len(TRAIN_TEMPLATES)):
-                    template = TRAIN_TEMPLATES[template_idx]
+                seq_upper = seq_display.upper()
+                before_upper = before.upper()
+                after_upper = after.upper()
+                ans_upper = missing_letter.upper()
+                for template in TRAIN_TEMPLATES_UPPER:
                     instruction = template.format(
-                        SEQ=seq_display.upper().replace('_', '_'),
-                        SEQ_WITH_GAP=seq_display.upper(),
-                        BEFORE=before,
-                        AFTER=after,
+                        SEQ_WITH_GAP=seq_upper,
+                        BEFORE=before_upper,
+                        AFTER=after_upper,
                     )
-                    text = f'{instruction}\\n{missing_letter}'
+                    text = f'{instruction}\n{ans_upper}'
+                    if _norm(text) in seen_texts:
+                        continue
+                    seen_texts.add(_norm(text))
                     rows.append(make_doc(
                         f'char-missing-train-upper-{start}-{length}-{missing_idx}-{idx:03d}',
                         text, 'train', 'character-generation',
@@ -120,17 +144,20 @@ def build_training() -> list[dict]:
                     idx += 1
 
                 # Lowercase version
-                seq_display_lower, missing_letter_lower, before_lower, after_lower, _ = \
-                    _make_sequence(start, length, missing_idx)
-                for template_idx in range(len(TRAIN_TEMPLATES)):
-                    template = TRAIN_TEMPLATES[template_idx]
+                seq_lower = seq_display
+                before_lower = before
+                after_lower = after
+                ans_lower = missing_letter
+                for template in TRAIN_TEMPLATES_LOWER:
                     instruction = template.format(
-                        SEQ=seq_display_lower.replace('_', '_'),
-                        SEQ_WITH_GAP=seq_display_lower,
+                        SEQ_WITH_GAP=seq_lower,
                         BEFORE=before_lower,
                         AFTER=after_lower,
                     )
-                    text = f'{instruction}\\n{missing_letter_lower}'
+                    text = f'{instruction}\n{ans_lower}'
+                    if _norm(text) in seen_texts:
+                        continue
+                    seen_texts.add(_norm(text))
                     rows.append(make_doc(
                         f'char-missing-train-lower-{start}-{length}-{missing_idx}-{idx:03d}',
                         text, 'train', 'character-generation',
@@ -142,19 +169,27 @@ def build_training() -> list[dict]:
 
 
 def build_development() -> list[dict]:
-    """Build development rows: same combos, held-out phrasing for transfer testing."""
+    """Build development rows: same combos, held-out phrasing for transfer testing.
+
+    Duplicates skipped for the same reason as training.
+    """
     rows = []
     idx = 0
+    seen_texts: set[str] = set()
 
     for length in SEQ_LENGTHS:
         for start in range(0, len(LETTERS) - length + 1):
             for missing_idx in range(length):
-                seq_display, missing_letter, before, after, _ = \
+                seq_display, missing_letter, before, after = \
                     _make_sequence(start, length, missing_idx)
 
                 # Uppercase version (held-out phrasing)
-                instruction = HELDOUT_TEMPLATES[0].format(SEQ_WITH_GAP=seq_display.upper())
-                text = f'{instruction}\\n{missing_letter}'
+                seq_upper = seq_display.upper()
+                instruction = HELDOUT_TEMPLATES_UPPER[0].format(SEQ_WITH_GAP=seq_upper)
+                text = f'{instruction}\n{missing_letter.upper()}'
+                if _norm(text) in seen_texts:
+                    continue
+                seen_texts.add(_norm(text))
                 rows.append(make_doc(
                     f'char-missing-dev-upper-{start}-{length}-{missing_idx}-{idx:03d}',
                     text, 'development', 'character-generation',
@@ -163,10 +198,11 @@ def build_development() -> list[dict]:
                 idx += 1
 
                 # Lowercase version (held-out phrasing)
-                seq_display_lower, missing_letter_lower, _, _, _ = \
-                    _make_sequence(start, length, missing_idx)
-                instruction = HELDOUT_TEMPLATES[0].format(SEQ_WITH_GAP=seq_display_lower)
-                text = f'{instruction}\\n{missing_letter_lower}'
+                instruction = HELDOUT_TEMPLATES_LOWER[0].format(SEQ_WITH_GAP=seq_display)
+                text = f'{instruction}\n{missing_letter}'
+                if _norm(text) in seen_texts:
+                    continue
+                seen_texts.add(_norm(text))
                 rows.append(make_doc(
                     f'char-missing-dev-lower-{start}-{length}-{missing_idx}-{idx:03d}',
                     text, 'development', 'character-generation',

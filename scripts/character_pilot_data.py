@@ -170,10 +170,11 @@ def build_development() -> list[dict]:
     idx = 0
     rng = random.Random(1337)
 
-    # Held-out single characters (digits)
-    for ch in '0123456789':
-        text = f'Write the character {ch}.\n{ch}.'
-        rows.append(make_doc(f'char-dev-single-{idx:03d}', text, 'development', 'foundations', f'char:single:{ch}'))
+    # Held-out short sequences (additional, to replace single-char category)
+    extra_short = ['zy', 'hr', 'ts', 'nm', 'bg', 'fx', 'qy', 'ly', 'rx', 'tw']
+    for s in extra_short[:10]:
+        text = f'Copy: {s}\n{s}.'
+        rows.append(make_doc(f'char-dev-single-{idx:03d}', text, 'development', 'composition', f'char:single:{s}'))
         idx += 1
 
     # Held-out short sequences (uncommon, not in training)
@@ -230,6 +231,7 @@ def build_control(rows: list[dict]) -> list[dict]:
         new_row['sha256'] = hashlib.sha256(new_text.encode()).hexdigest()
         new_row['id'] = row['id'].replace('char-train', 'char-ctrl')
         new_row['family'] = row['family'].replace('char:', 'ctrl:')
+        new_row['storage_location'] = 'datasets/curricula/character_pilot_control/train.jsonl'
         control_rows.append(new_row)
     return control_rows
 

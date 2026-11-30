@@ -18,7 +18,13 @@ def test_no_promotion_or_ledger_write():
 def test_uses_byte_level_wrapper():
     source = Path(cpl.__file__).read_text()
     assert 'ByteLevelTokenizer' in source
-    assert 'byte_level' in source.lower() or 'ByteLevel' in source
+    assert 'sample_bytes' in source
+
+
+def test_supports_control_arm():
+    source = Path(cpl.__file__).read_text()
+    assert '--control' in source
+    assert 'character_pilot_control' in source
 
 
 def test_accepted_weights_frozen():

@@ -44,12 +44,11 @@ def exact_match(model, tokenizer, rows, max_new_tokens=20):
             continue
         prompt = '\n'.join(lines[:-1]) + '\n'
         expected = lines[-1].strip()
-        from mentra.inference.language import sample
-        out = sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
-        got = tokenizer.decode(out['token_ids'], errors='replace').strip()
-        # Remove trailing EOS
-        got = got.rstrip('\x00').strip()
-        if got == expected:
+        from mentra.tokenization.byte_level import sample_bytes
+        out = sample_bytes(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
+        got = tokenizer.decode(out['token_ids'], errors='replace')
+        got = got.rstrip('\x00').rstrip('\n').rstrip('\r')
+        if got.strip() == expected.strip():
             hits += 1
         total += 1
     return hits / max(total, 1), hits, total
@@ -63,6 +62,8 @@ def main():
     ap.add_argument('--parent-checkpoint', required=True)
     ap.add_argument('--out-base', required=True)
     ap.add_argument('--no-ledger', action='store_true')
+    ap.add_argument('--control', action='store_true', help='Run control arm (swapped answers)')
+    ap.add_argument('--data-dir', type=str, default=None, help='Override data directory')
     args = ap.parse_args()
 
     # Load parent
@@ -74,13 +75,25 @@ def main():
     wrapper = ByteLevelTokenizer(tok)
 
     # Load data
-    train_rows = load_documents(DATA / 'train.jsonl')
-    dev_rows = load_documents(DATA / 'development.jsonl')
+    if args.data_dir:
+        data_dir = Path(args.data_dir)
+    elif args.control:
+        data_dir = ROOT / 'datasets/curricula/character_pilot_control'
+    else:
+        data_dir = DATA
 
-    records = list(train_rows) + list(dev_rows)
+    train_rows = load_documents(data_dir / 'train.jsonl')
+    # Development rows always from the real dataset (for evaluation)
+    real_dev = load_documents(DATA / 'development.jsonl')
+    if (data_dir / 'development.jsonl').exists():
+        dev_rows = load_documents(data_dir / 'development.jsonl')
+    else:
+        dev_rows = real_dev
+
+    records = list(train_rows) + list(real_dev)
 
     training_ids = tuple(r['id'] for r in train_rows)
-    dev_ids = tuple(r['id'] for r in dev_rows)
+    dev_ids = tuple(r['id'] for r in real_dev)
 
     origin = {**est, 'replay_ids': (), 'retention_ids': (),
               'parent': {'sha256': est.get('parent', {}).get('sha256', ''),
@@ -97,7 +110,7 @@ def main():
         total_steps=steps, sequence_length=64, batch_size=8,
         learning_rate=3e-4, eval_every=max(100, steps // 5),
         profile='foundation', stages=('letters',),
-        lesson_id='V1/character-pilot',
+        lesson_id='V1/character-pilot' + ('-control' if args.control else ''),
         training_ids=training_ids, development_ids=dev_ids,
         answer_masked=True, allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=600.0,
@@ -113,10 +126,11 @@ def main():
 
     # Evaluate
     train_acc, train_hits, train_total = exact_match(model, tokenizer, train_rows)
-    dev_acc, dev_hits, dev_total = exact_match(model, tokenizer, dev_rows)
+    dev_acc, dev_hits, dev_total = exact_match(model, tokenizer, real_dev)
 
     result = {
-        'lesson_id': 'V1/character-pilot',
+        'lesson_id': 'V1/character-pilot' + ('-control' if args.control else ''),
+        'arm': 'control' if args.control else 'correct',
         'seed': args.seed,
         'steps': steps,
         'wall_time_sec': wall,

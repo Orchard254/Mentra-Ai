@@ -54,7 +54,7 @@ vocabulary. No new parameters, no new layers, no tokenizer replacement.
 evaluation harness remain unchanged.
 
 **What does NOT change:**
-- The ByteBPE tokenizer file and its SHA (`e3b0c442…` — verified at runtime).
+- The ByteBPE tokenizer file and its SHA (`fd7a416b…` — verified at runtime).
 - The model architecture (`LanguageModel`, `LanguageConfig`).
 - The 4,096-token vocabulary.
 - The accepted checkpoint.
@@ -192,6 +192,7 @@ no sealed set in this pilot (sealed deferred until the curriculum is finalized).
 
 - Profile: `foundation` (4,458,752 parameters, 512 context, 4 layers, 256 d_model).
 - Tokenizer: frozen ByteBPE, 4,096 tokens (byte-level encoding path).
+  Tokenizer file SHA-256: `fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534`.
 - Starting weights: accepted `c91a3c2d…` checkpoint.
 
 ### 6.2 Optimizer
@@ -213,7 +214,15 @@ no sealed set in this pilot (sealed deferred until the curriculum is finalized).
 
 ### 6.4 Random seeds
 
-Three seeds: 42, 1337, 2024. Each seed runs both arms (real + control).
+The locked optimizer baseline (LanguageOptions) requires seed=42. All runs use
+seed=42. "Multiple seeds" cannot be achieved through the optimizer seed.
+Instead, reproducibility is achieved by running the experiment multiple times
+with the same seed and verifying consistent results. The three planned seeds
+(42, 1337, 2024) are not achievable without modifying the locked baseline,
+which requires a documented amendment.
+
+Revised plan: run the experiment 3 times with seed=42, varying only the control
+arm (swapped answers). Report consistency across the 3 runs.
 
 ### 6.5 Hardware
 

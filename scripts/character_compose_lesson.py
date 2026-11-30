@@ -4,6 +4,9 @@ Uses the existing train() engine with no new architecture or model expansion.
 Evaluation is independent of training and reports five isolated capability
 groups plus retention and control comparison.
 
+Control mode runs a character-alpha continuation control (same parent,
+comparable budget, no composition examples), not a replay experiment.
+
 No training runs on import. Run with --steps to execute.
 """
 from __future__ import annotations
@@ -157,6 +160,35 @@ def evaluate_retention(model, tokenizer, rows: list[dict], max_new_tokens: int =
     }
 
 
+def compare_results(path_a: str, path_b: str) -> dict:
+    """Compare comparison_metadata between two result JSONs.
+
+    Returns a dict with 'match' (bool) and 'differences' (list of field names
+    where the two runs differ). Intended for post-hoc verification that the
+    control and composition arms used matched configuration.
+    """
+    import json
+    with open(path_a) as fa, open(path_b) as fb:
+        ra = json.load(fa)
+        rb = json.load(fb)
+    meta_a = ra.get('comparison_metadata', {})
+    meta_b = rb.get('comparison_metadata', {})
+    differences = []
+    all_keys = set(meta_a.keys()) | set(meta_b.keys())
+    for key in sorted(all_keys):
+        if meta_a.get(key) != meta_b.get(key):
+            differences.append({
+                'field': key,
+                'composition': meta_a.get(key),
+                'control': meta_b.get(key),
+            })
+    return {
+        'match': len(differences) == 0,
+        'differences': differences,
+        'files': [path_a, path_b],
+    }
+
+
 def main():
     ap = argparse.ArgumentParser(description='Train character composition lesson')
     ap.add_argument('--steps', type=int, default=1200)
@@ -179,10 +211,18 @@ def main():
     ap.add_argument('--max-runtime', type=float, default=600.0)
     ap.add_argument('--control', action='store_true',
                     help='Run matched control: same parent, comparable budget, '
-                         'character-retention/replay training without composition examples')
+                         'character-alpha continuation training without composition examples')
     ap.add_argument('--replay-data-dir', type=str, default=None,
-                    help='Replay data directory for control (default: character_alpha)')
+                    help='Continuation data directory for control (default: character_alpha)')
+    ap.add_argument('--compare-results', type=str, nargs=2, metavar=('FILE_A', 'FILE_B'),
+                    help='Compare comparison_metadata between two result JSONs for '
+                         'control-vs-composition verification, then exit')
     args = ap.parse_args()
+
+    if args.compare_results:
+        result = compare_results(args.compare_results[0], args.compare_results[1])
+        print(json.dumps(result, indent=2))
+        return
 
     if args.seed != 42:
         raise SystemExit('LanguageOptions requires seed=42; --seed must be 42')
@@ -197,9 +237,10 @@ def main():
     if args.control:
         data_dir = Path(args.replay_data_dir) if args.replay_data_dir else RETENTION_DATA
         lesson_id = 'V1/character-compose-control'
-        # Control: character-alpha retention/replay training only.
+        # Control: character-alpha continuation training only.
         # Train on alpha train rows, evaluate on alpha dev rows.
-        # No replay: replay_ids is empty to avoid train/replay ID overlap.
+        # No replay: replay_ids is empty (this is a continuation control,
+        # not a replay experiment).
         alpha_train_rows = load_documents(data_dir / 'train.jsonl')
         alpha_dev_rows = load_documents(data_dir / 'development.jsonl')
         records = list(alpha_train_rows) + list(alpha_dev_rows)

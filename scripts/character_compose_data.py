@@ -7,7 +7,7 @@ Training:
 Development (5 isolated groups with non-overlapping examples):
 - A: Familiar structure (consecutive groups), unseen phrasing
 - B: Unseen structure (step-2 only), familiar phrasing
-- C: Unseen structure (step-2 only), unseen phrasing
+- C: Unseen structure (step-3 sequences), unseen phrasing
 - D: Unseen repetition patterns, familiar phrasing
 - E: Unseen longer sequences (lengths 6-8), familiar phrasing
 
@@ -277,7 +277,7 @@ def build_development(train_answers: set[str]) -> list[dict]:
 
     Group A: Familiar structure (consecutive groups), unseen phrasing
     Group B: Unseen structure (step-2 only), familiar phrasing
-    Group C: Unseen structure (step-3 only), unseen phrasing
+    Group C: Unseen structure (step-3 sequences), unseen phrasing
     Group D: Unseen repetition patterns, familiar phrasing
     Group E: Unseen longer sequences (lengths 6-8), familiar phrasing
 

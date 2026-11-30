@@ -63,6 +63,28 @@ def test_answers_and_family_isolation():
                 assert 'not ' in body.casefold() or 'cannot' in body.casefold()
 
 
+def test_meanings_are_grammatical_in_context():
+    for rows in wf.build_all().values():
+        for row in rows:
+            body = row['text'].splitlines()[0].casefold()
+            assert 'action of help ' not in body
+            assert 'work of help ' not in body
+            assert 'action of to ' not in body
+            assert wf.gerund('help someone learn') == 'helping someone learn'
+
+
+def test_generation_splits_match_plan():
+    rows = wf.build_all()
+    real_sealed = [r for r in rows['sealed'] if r['component'] == 'generation'
+                   and not r['family_id'].split(':', 1)[1] in wf.INVENTED_ROOTS]
+    invented_sealed = [r for r in rows['sealed'] if r['component'] == 'generation'
+                       and r['family_id'].split(':', 1)[1] in wf.INVENTED_ROOTS]
+    assert not real_sealed
+    assert invented_sealed
+    assert any(r['component'] == 'generation' for r in rows['train'])
+    assert any(r['component'] == 'generation' for r in rows['development'])
+
+
 def test_direct_generation_rows_exist():
     for split in ('train', 'development', 'sealed'):
         rows = [row for row in wf.build_all()[split] if row['component'] == 'generation']

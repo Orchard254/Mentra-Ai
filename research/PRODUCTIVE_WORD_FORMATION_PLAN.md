@@ -56,8 +56,11 @@ If held answers require unseen merge IDs, the exam must score them with a **trai
 in accepted TRAIN receipts. Of the derived words, only `teacher.` and `writer.` have every answer
 token already seen; `explorer.`, `designer.`, `builder.` and all invented forms contain at least one
 never-emitted ID (commonly `2775`). Therefore the sealed exam uses trained-token comprehension and
-selection; direct generation rows are included as TRAIN/DEVELOPMENT targets so a future lesson can
-teach the missing emissions. No claim of productive generation is made before that training.
+selection for the three heldout real roots; direct generation rows for them remain only in TRAIN
+and DEVELOPMENT. Invented roots additionally receive sealed direct-generation rows as a diagnostic
+of unseen-root construction; because their answer IDs were never emitted by the parent, these rows
+are reported but do not serve as the mastery gate. No productive generation claim is made before
+training. The audit execution output is preserved in `research/WORD_FORMATION_EMISSION_AUDIT.json`.
 
 ## Evaluation — separate measurements
 

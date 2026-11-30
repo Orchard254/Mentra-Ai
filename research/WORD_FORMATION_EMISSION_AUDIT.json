@@ -1,0 +1,270 @@
+{
+  "tokenizer_sha256": "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad",
+  "train_answer_ids": 249,
+  "words": {
+    "baker": {
+      "all_seen": false,
+      "ids": [
+        2695,
+        50
+      ]
+    },
+    "builder": {
+      "all_seen": false,
+      "ids": [
+        2040,
+        104,
+        2775
+      ]
+    },
+    "catcher": {
+      "all_seen": false,
+      "ids": [
+        103,
+        791,
+        2775
+      ]
+    },
+    "daper": {
+      "all_seen": false,
+      "ids": [
+        104,
+        358,
+        2775
+      ]
+    },
+    "designer": {
+      "all_seen": false,
+      "ids": [
+        440,
+        1487,
+        114,
+        2775
+      ]
+    },
+    "driver": {
+      "all_seen": false,
+      "ids": [
+        104,
+        1213,
+        50
+      ]
+    },
+    "explorer": {
+      "all_seen": false,
+      "ids": [
+        346,
+        288,
+        273,
+        2775
+      ]
+    },
+    "farmer": {
+      "all_seen": false,
+      "ids": [
+        1088,
+        2775
+      ]
+    },
+    "geper": {
+      "all_seen": false,
+      "ids": [
+        107,
+        417,
+        2775
+      ]
+    },
+    "guarder": {
+      "all_seen": false,
+      "ids": [
+        107,
+        121,
+        518,
+        2775
+      ]
+    },
+    "helper": {
+      "all_seen": false,
+      "ids": [
+        588,
+        2775
+      ]
+    },
+    "listener": {
+      "all_seen": false,
+      "ids": [
+        1492,
+        2775
+      ]
+    },
+    "mender": {
+      "all_seen": false,
+      "ids": [
+        113,
+        419,
+        2775
+      ]
+    },
+    "miter": {
+      "all_seen": false,
+      "ids": [
+        113,
+        322,
+        2775
+      ]
+    },
+    "pafer": {
+      "all_seen": false,
+      "ids": [
+        480,
+        423,
+        50
+      ]
+    },
+    "painter": {
+      "all_seen": false,
+      "ids": [
+        2449,
+        390,
+        50
+      ]
+    },
+    "player": {
+      "all_seen": false,
+      "ids": [
+        869,
+        2775
+      ]
+    },
+    "reader": {
+      "all_seen": false,
+      "ids": [
+        403,
+        2775
+      ]
+    },
+    "rider": {
+      "all_seen": false,
+      "ids": [
+        297,
+        104,
+        2775
+      ]
+    },
+    "roler": {
+      "all_seen": false,
+      "ids": [
+        402,
+        112,
+        2775
+      ]
+    },
+    "singer": {
+      "all_seen": false,
+      "ids": [
+        1028,
+        2775
+      ]
+    },
+    "sleeper": {
+      "all_seen": false,
+      "ids": [
+        1631,
+        2775
+      ]
+    },
+    "smiler": {
+      "all_seen": false,
+      "ids": [
+        2961,
+        2775
+      ]
+    },
+    "talker": {
+      "all_seen": false,
+      "ids": [
+        120,
+        764,
+        2775
+      ]
+    },
+    "teacher": {
+      "all_seen": true,
+      "ids": [
+        2191,
+        50
+      ]
+    },
+    "teker": {
+      "all_seen": false,
+      "ids": [
+        497,
+        111,
+        2775
+      ]
+    },
+    "voker": {
+      "all_seen": false,
+      "ids": [
+        122,
+        115,
+        111,
+        2775
+      ]
+    },
+    "waiter": {
+      "all_seen": false,
+      "ids": [
+        2513,
+        2775
+      ]
+    },
+    "walker": {
+      "all_seen": false,
+      "ids": [
+        1110,
+        2775
+      ]
+    },
+    "wanderer": {
+      "all_seen": false,
+      "ids": [
+        123,
+        618,
+        263,
+        2775
+      ]
+    },
+    "watcher": {
+      "all_seen": false,
+      "ids": [
+        1649,
+        2775
+      ]
+    },
+    "worker": {
+      "all_seen": false,
+      "ids": [
+        972,
+        2775
+      ]
+    },
+    "writer": {
+      "all_seen": true,
+      "ids": [
+        123,
+        297,
+        390,
+        50
+      ]
+    },
+    "zimer": {
+      "all_seen": false,
+      "ids": [
+        126,
+        450,
+        2775
+      ]
+    }
+  }
+}

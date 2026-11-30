@@ -60,6 +60,23 @@ def derived(root: str) -> str:
     return root[:-1] + 'er' if root.endswith('e') else root + 'er'
 
 
+GERUNDS = {
+    'help': 'helping', 'grow': 'growing', 'put': 'putting', 'control': 'controlling',
+    'make': 'making', 'move': 'moving', 'do': 'doing', 'keep': 'keeping',
+    'repair': 'repairing', 'cook': 'cooking', 'sit': 'sitting', 'speak': 'speaking',
+    'look': 'looking', 'pay': 'paying', 'stay': 'staying', 'walk': 'walking',
+    'spin': 'spinning', 'call': 'calling', 'press': 'pressing', 'tap': 'tapping',
+    'hold': 'holding', 'send': 'sending', 'roll': 'rolling', 'mark': 'marking',
+    'appear': 'appearing', 'take': 'taking', 'be': 'being', 'stay': 'staying',
+}
+
+
+def gerund(meaning: str) -> str:
+    """First verb of a meaning phrase in -ing form: 'help someone learn' -> helping..."""
+    first, *rest = meaning.split()
+    return ' '.join([GERUNDS.get(first, first + 'ing'), *rest])
+
+
 def verb(root: str) -> str:
     """Third-person verb form: -es after ch/sh/s/x/z, otherwise -s."""
     if root.endswith(('ch', 'sh', 's', 'x', 'z')):
@@ -69,10 +86,10 @@ def verb(root: str) -> str:
 
 ROOT_LESSON = (
     ('To {r} means to {m}.', 'Does to {r} mean to {m}?'),
-    ('The word {r} names the action of {m}.', 'Does {r} name the action of {m}?'),
+    ('The word {r} names the action of {g}.', 'Does {r} name the action of {g}?'),
     ('When you {r}, you {m}.', 'When you {r}, do you {m}?'),
     ('A person who wants to {m} will {r}.', 'Will a person who wants to {m} {r}?'),
-    ('The action of {m} is called {r}.', 'Is the action of {m} called {r}?'),
+    ('The action of {g} is called {r}.', 'Is the action of {g} called {r}?'),
     ('To {r} is to {m}, not to sleep.', 'Is to {r} to {m}, or to sleep?'),
 )
 FORMATION = (
@@ -84,10 +101,10 @@ FORMATION = (
     ('From {r} we form {f}.', 'From {r}, do we form {f}?'),
 )
 CONTEXT = (
-    ('A {f} is a person who {v}.', 'Is a {f} a person who {v}?'),
+    ('The {f} is known for {g}.', 'Is the {f} known for {g}?'),
     ('The {f} likes to {r}.', 'Does the {f} like to {r}?'),
     ('We call someone who {v} a {f}.', 'Do we call someone who {v} a {f}?'),
-    ('A {f} does the work of {m}.', 'Does a {f} do the work of {m}?'),
+    ('A {f} is a person who {v}.', 'Is a {f} a person who {v}?'),
     ('The {f} is a person, not an object.', 'Is the {f} a person?'),
     ('Someone who {v} is a {f}.', 'Is someone who {v} a {f}?'),
 )
@@ -178,7 +195,8 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
     false_variants = FALSE_QUESTIONS[template_key]
     rows = []
     for index, root in enumerate(roots):
-        values = {'r': root, 'f': derived(root), 'm': MEANINGS[root], 'v': verb(root)}
+        values = {'r': root, 'f': derived(root), 'm': MEANINGS[root],
+                  'g': gerund(MEANINGS[root]), 'v': verb(root)}
         for variant, (statement, question) in enumerate(templates):
             yes_text = f'{statement.format(**values)} {question.format(**values)}\nyes.'
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-y',
@@ -197,7 +215,9 @@ def generation_rows(roots, split: str) -> list[dict]:
     for index, root in enumerate(roots):
         for variant, (prompt, _) in enumerate(FORMATION):
             answer = derived(root)
-            text = f'{prompt.format(r=root, f=answer, m=MEANINGS[root], v=verb(root))}\n{answer}.'
+            values = {'r': root, 'f': answer, 'm': MEANINGS[root],
+                      'g': gerund(MEANINGS[root]), 'v': verb(root)}
+            text = f'{prompt.format(**values)}\n{answer}.'
             rows.append(make_doc(f'wf-{split}-generation-{index:03d}-{variant:02d}', text,
                                  split, 'generation', f'root:{root}'))
     return rows
@@ -216,7 +236,9 @@ def build_all() -> dict[str, list[dict]]:
                 continue
             name = component if split != 'invented' else f'{component}_invented'
             out[target].extend(build_rows(roots, target, name))
-        if split != 'invented':  # generated words are audited separately below
+        # Direct generation is train/development only for real roots; invented roots
+        # get sealed generation rows as a diagnostic for unseen-root construction.
+        if split in ('train', 'development', 'invented'):
             out[target].extend(generation_rows(roots, target))
     out['train'].extend(build_rows(LIMIT_TRAIN_ROOTS, 'train', 'limits'))
     out['sealed'].extend(build_rows(LIMIT_HELDOUT_ROOTS, 'sealed', 'limits'))

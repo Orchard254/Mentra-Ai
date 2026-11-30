@@ -134,7 +134,8 @@ def build_phase2() -> list[dict]:
 
     # Long sequences (6-10 chars)
     common_long = ['teacher', 'building', 'learning', 'thinking', 'writing', 'reading',
-                   'speaking', 'listening', 'watching', 'painting', 'driving', 'farming']
+                   'speaking', 'listening', 'interview', 'watching', 'painting', 'driving',
+                   'farming']
     seen_l = set()
     selected_long = []
     for s in common_long:

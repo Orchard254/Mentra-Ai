@@ -106,6 +106,15 @@ def test_control_dataset_length_matched():
             r = json.loads(l)
             ctrl[r['id']] = r
 
+    # Equal dataset sizes
+    assert len(train) == len(ctrl) == 148, (
+        f'size mismatch: train={len(train)} control={len(ctrl)}')
+
+    # Complete ID coverage: every training row has a control counterpart
+    for train_id in train:
+        ctrl_id = train_id.replace('char-train', 'char-ctrl')
+        assert ctrl_id in ctrl, f'missing control row for: {train_id}'
+
     # Every control row maps to a train row
     for ctrl_id, crow in ctrl.items():
         train_id = ctrl_id.replace('char-ctrl', 'char-train')

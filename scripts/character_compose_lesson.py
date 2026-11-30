@@ -12,6 +12,7 @@ No training runs on import. Run with --steps to execute.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 import time
@@ -160,31 +161,95 @@ def evaluate_retention(model, tokenizer, rows: list[dict], max_new_tokens: int =
     }
 
 
-def compare_results(path_a: str, path_b: str) -> dict:
-    """Compare comparison_metadata between two result JSONs.
+def _file_sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open('rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
 
-    Returns a dict with 'match' (bool) and 'differences' (list of field names
-    where the two runs differ). Intended for post-hoc verification that the
-    control and composition arms used matched configuration.
-    """
-    import json
-    with open(path_a) as fa, open(path_b) as fb:
+
+def _dataset_fingerprint(directory: Path) -> dict[str, str]:
+    files = {name: _file_sha256(directory / name)
+             for name in ('train.jsonl', 'development.jsonl')}
+    combined = hashlib.sha256()
+    for name, digest in sorted(files.items()):
+        combined.update(name.encode('utf-8'))
+        combined.update(digest.encode('ascii'))
+    return {'files': files, 'sha256': combined.hexdigest()}
+
+
+_COMPARISON_SHARED_FIELDS = (
+    'parent_weights_sha256', 'requested_steps', 'batch_size', 'learning_rate',
+    'sequence_length', 'profile', 'eval_every', 'early_stopping_patience',
+    'early_stopping_min_delta', 'max_runtime_seconds', 'answer_masked',
+    'stages', 'seed', 'composition_dataset_sha256',
+    'continuation_dataset_sha256', 'retention_dataset_sha256',
+    'tokenizer_sha256',
+)
+
+
+def compare_results(path_a: str, path_b: str) -> dict:
+    """Validate composition/control metadata and compare shared run conditions."""
+    with open(path_a, encoding='utf-8') as fa:
         ra = json.load(fa)
+    with open(path_b, encoding='utf-8') as fb:
         rb = json.load(fb)
-    meta_a = ra.get('comparison_metadata', {})
-    meta_b = rb.get('comparison_metadata', {})
     differences = []
-    all_keys = set(meta_a.keys()) | set(meta_b.keys())
-    for key in sorted(all_keys):
-        if meta_a.get(key) != meta_b.get(key):
-            differences.append({
-                'field': key,
-                'composition': meta_a.get(key),
-                'control': meta_b.get(key),
-            })
+    metadata = []
+    for result, expected_arm in ((ra, 'composition'), (rb, 'control')):
+        meta = result.get('comparison_metadata')
+        if not isinstance(meta, dict):
+            differences.append({'field': 'comparison_metadata',
+                                'expected': 'complete object',
+                                'actual': type(meta).__name__})
+            metadata.append({})
+            continue
+        metadata.append(meta)
+        if result.get('arm') != expected_arm or meta.get('arm') != expected_arm:
+            differences.append({'field': 'arm', 'expected': expected_arm,
+                                'actual': result.get('arm'),
+                                'metadata_arm': meta.get('arm')})
+        required = (*_COMPARISON_SHARED_FIELDS, 'completed_steps',
+                    'checkpoint_global_step', 'training_dataset_sha256')
+        for key in required:
+            if key not in meta or meta[key] in (None, ''):
+                differences.append({'field': key,
+                                    'expected': 'present and non-empty',
+                                    'actual': meta.get(key)})
+        parent_hash = meta.get('parent_weights_sha256')
+        if (not isinstance(parent_hash, str) or len(parent_hash) != 64 or
+                any(char not in '0123456789abcdef' for char in parent_hash)):
+            differences.append({'field': 'parent_weights_sha256',
+                                'expected': '64-character lowercase SHA-256',
+                                'actual': parent_hash})
+        for key in ('completed_steps', 'checkpoint_global_step'):
+            if type(meta.get(key)) is not int or meta[key] < 1:
+                differences.append({'field': key,
+                                    'expected': 'positive integer',
+                                    'actual': meta.get(key)})
+        for key in ('training_dataset_sha256', 'composition_dataset_sha256',
+                    'continuation_dataset_sha256', 'retention_dataset_sha256',
+                    'tokenizer_sha256'):
+            value = meta.get(key)
+            if (not isinstance(value, str) or len(value) != 64 or
+                    any(char not in '0123456789abcdef' for char in value)):
+                differences.append({'field': key,
+                                    'expected': '64-character lowercase SHA-256',
+                                    'actual': value})
+    if len(metadata) == 2 and all(metadata):
+        for key in _COMPARISON_SHARED_FIELDS:
+            if metadata[0].get(key) != metadata[1].get(key):
+                differences.append({'field': key,
+                                    'composition': metadata[0].get(key),
+                                    'control': metadata[1].get(key)})
     return {
-        'match': len(differences) == 0,
+        'match': not differences,
         'differences': differences,
+        'completed_steps': {
+            'composition': metadata[0].get('completed_steps'),
+            'control': metadata[1].get('completed_steps'),
+        },
         'files': [path_a, path_b],
     }
 
@@ -194,9 +259,9 @@ def main():
     ap.add_argument('--steps', type=int, default=1200)
     ap.add_argument('--seed', type=int, default=42)
     ap.add_argument('--smoke', action='store_true', help='50-step smoke test')
-    ap.add_argument('--parent-checkpoint', required=True,
+    ap.add_argument('--parent-checkpoint', required=False,
                     help='Path to authorized parent checkpoint .pt file')
-    ap.add_argument('--out-base', required=True,
+    ap.add_argument('--out-base', required=False,
                     help='Base output directory for run artifacts')
     ap.add_argument('--data-dir', type=str, default=None,
                     help='Dataset directory (default: datasets/curricula/character_compose)')
@@ -222,7 +287,12 @@ def main():
     if args.compare_results:
         result = compare_results(args.compare_results[0], args.compare_results[1])
         print(json.dumps(result, indent=2))
+        if not result['match']:
+            raise SystemExit(1)
         return
+
+    if not args.parent_checkpoint or not args.out_base:
+        ap.error('--parent-checkpoint and --out-base are required unless --compare-results is used')
 
     if args.seed != 42:
         raise SystemExit('LanguageOptions requires seed=42; --seed must be 42')
@@ -292,12 +362,19 @@ def main():
     model = restore_model(state)
     tokenizer = ByteLevelTokenizer(tokenizer_from_state(state))
 
+    completed_steps = int(report['step'])
+    checkpoint_global_step = int(state['global_step'])
+    composition_data_dir = Path(args.data_dir) if args.data_dir else DATA
+    continuation_data_dir = (Path(args.replay_data_dir)
+                             if args.control and args.replay_data_dir else RETENTION_DATA)
     result = {
         'lesson_id': lesson_id,
         'arm': 'control' if args.control else 'composition',
         'seed': 42,
         'requested_seed': args.seed,
         'steps': steps,
+        'completed_steps': completed_steps,
+        'checkpoint_global_step': checkpoint_global_step,
         'wall_time_sec': wall,
         'train_reproduction': None,
         'dev_transfer': None,
@@ -306,9 +383,16 @@ def main():
         'parent_weights': est['weights_sha256'],
         'parent_path': args.parent_checkpoint,
         'comparison_metadata': {
+            'arm': 'control' if args.control else 'composition',
             'parent_weights_sha256': est['weights_sha256'],
-            'parent_checkpoint_path': args.parent_checkpoint,
-            'steps': steps,
+            'requested_steps': steps,
+            'completed_steps': completed_steps,
+            'checkpoint_global_step': checkpoint_global_step,
+            'training_dataset_sha256': _dataset_fingerprint(data_dir)['sha256'],
+            'composition_dataset_sha256': _dataset_fingerprint(composition_data_dir)['sha256'],
+            'continuation_dataset_sha256': _dataset_fingerprint(continuation_data_dir)['sha256'],
+            'retention_dataset_sha256': _dataset_fingerprint(RETENTION_DATA)['sha256'],
+            'tokenizer_sha256': _file_sha256(TOKENIZER_PATH),
             'batch_size': args.batch_size,
             'learning_rate': args.lr,
             'sequence_length': args.seq_len,

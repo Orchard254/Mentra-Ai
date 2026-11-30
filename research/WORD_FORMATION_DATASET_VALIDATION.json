@@ -4,18 +4,24 @@
   "counts": {
     "development": {
       "generation": 42,
+      "no": 168,
       "rows": 378,
-      "sha256": "bc8956fa9cec9374def2bc0d9f5200d24ee7e6a3c1581d246d71a72747bb5d30"
+      "sha256": "bc8956fa9cec9374def2bc0d9f5200d24ee7e6a3c1581d246d71a72747bb5d30",
+      "yes": 168
     },
     "sealed": {
       "generation": 48,
+      "no": 276,
       "rows": 600,
-      "sha256": "51ede2a8848853924954d647d5377a420d9bfadbff487325b51d0235ae6b08a7"
+      "sha256": "51ede2a8848853924954d647d5377a420d9bfadbff487325b51d0235ae6b08a7",
+      "yes": 276
     },
     "train": {
       "generation": 96,
+      "no": 408,
       "rows": 912,
-      "sha256": "4d28b7d3e193b3a1b37002584f6d642e158e4c07fb85f5638b78258b13cf8e29"
+      "sha256": "4d28b7d3e193b3a1b37002584f6d642e158e4c07fb85f5638b78258b13cf8e29",
+      "yes": 408
     }
   },
   "emittable_words": [
@@ -25,9 +31,10 @@
   "full_suite": "not run per owner directive",
   "review_fixes": [
     "natural sentence starts",
-    "explicit meaning forms per root",
+    "explicit checked gerund forms per root",
     "committed JSONL parity test",
-    "generation answer-leak test"
+    "generation answer-leak test",
+    "reviewed template allowlist removed in favor of generator parity"
   ],
   "schema": "word-formation-dataset-validation-v1",
   "targeted_tests": "13 passed (tests/unit/test_word_formation_data.py)",

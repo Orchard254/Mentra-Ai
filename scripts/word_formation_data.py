@@ -143,6 +143,8 @@ LIMITS = (
 COMPONENTS = {'root': ROOT_LESSON, 'formation': FORMATION,
               'context': CONTEXT, 'contrast': CONTRAST, 'limits': LIMITS}
 
+# APPROVED_TEMPLATES is built after FALSE_QUESTIONS is defined below.
+
 
 def natural(text: str) -> str:
     """Capitalise sentence starts without altering the derivation answer."""
@@ -213,6 +215,10 @@ FALSE_QUESTIONS = {
          'Is er added to {r} in ordinary English?'),
     ],
 }
+
+
+APPROVED_TEMPLATES = {(s, q) for templates in COMPONENTS.values() for s, q in templates}
+APPROVED_TEMPLATES |= {(s, q) for variants in FALSE_QUESTIONS.values() for s, q in variants}
 
 
 def build_rows(roots, split: str, component: str) -> list[dict]:
@@ -296,8 +302,9 @@ def build_all() -> dict[str, list[dict]]:
 
 def write() -> dict[str, int]:
     OUT.mkdir(parents=True, exist_ok=True)
+    rows_by_split = build_all()
     counts = {}
-    for split, rows in build_all().items():
+    for split, rows in rows_by_split.items():
         path = OUT / f'{split}.jsonl'
         path.write_text('\n'.join(json.dumps(row, sort_keys=True) for row in rows) + '\n',
                         encoding='utf-8')

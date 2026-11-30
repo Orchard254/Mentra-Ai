@@ -35,3 +35,13 @@ def test_answer_masked():
     # The script should use answer_masked=True (supervise only the answer)
     source = Path(cpl.__file__).read_text()
     assert 'answer_masked=True' in source
+
+
+def test_space_not_stripped_in_evaluator():
+    """The evaluator must not strip spaces, or space generation cannot be scored."""
+    source = Path(cpl.__file__).read_text()
+    # The expected line must not use .strip() (which removes leading space)
+    import re
+    # Find the exact_match function
+    assert "expected = lines[-1]" in source, "expected must preserve spaces"
+    assert "expected = lines[-1].strip()" not in source, "strip() on expected removes spaces"

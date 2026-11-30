@@ -43,7 +43,7 @@ def exact_match(model, tokenizer, rows, max_new_tokens=20):
         if len(lines) < 2:
             continue
         prompt = '\n'.join(lines[:-1]) + '\n'
-        expected = lines[-1].strip()
+        expected = lines[-1]
         from mentra.tokenization.byte_level import sample_bytes
         out = sample_bytes(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
         got = tokenizer.decode(out['token_ids'], errors='replace')

@@ -1,0 +1,39 @@
+{
+  "lesson_id": "V1/character-case-concat",
+  "checkpoint_file": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-concat-v1\\real\\seed-42\\step-00001200.pt",
+  "training_reproduction": {
+    "accuracy": 1.0,
+    "hits": 280,
+    "total": 280,
+    "all_pass": true,
+    "per_group_size": {
+      "3": {"accuracy": 1.0, "hits": 50, "total": 50, "all_pass": true},
+      "4": {"accuracy": 1.0, "hits": 50, "total": 50, "all_pass": true},
+      "5": {"accuracy": 1.0, "hits": 50, "total": 50, "all_pass": true},
+      "6": {"accuracy": 1.0, "hits": 50, "total": 50, "all_pass": true},
+      "7": {"accuracy": 1.0, "hits": 40, "total": 40, "all_pass": true},
+      "8": {"accuracy": 1.0, "hits": 40, "total": 40, "all_pass": true}
+    }
+  },
+  "transfer": {
+    "accuracy": 0.8571,
+    "hits": 48,
+    "total": 56,
+    "all_pass": false,
+    "per_group_size": {
+      "3": {"accuracy": 0.8, "hits": 8, "total": 10, "all_pass": false},
+      "4": {"accuracy": 0.8, "hits": 8, "total": 10, "all_pass": false},
+      "5": {"accuracy": 0.9, "hits": 9, "total": 10, "all_pass": false},
+      "6": {"accuracy": 0.9, "hits": 9, "total": 10, "all_pass": false},
+      "7": {"accuracy": 1.0, "hits": 8, "total": 8, "all_pass": true},
+      "8": {"accuracy": 0.75, "hits": 6, "total": 8, "all_pass": false}
+    }
+  },
+  "retention": {
+    "accuracy": 0.9952,
+    "hits": 207,
+    "total": 208,
+    "missing": ["a", "f", "j", "l", "o", "p", "u", "v", "y"]
+  },
+  "key_finding": "Removing commas extended the byte-level generation ceiling: 3-7 letters work at 0.8-1.0 transfer, 8 letters at 0.75. Without commas (concatenated), up to 7 letters works reliably, vs ~3 letters with commas."
+}

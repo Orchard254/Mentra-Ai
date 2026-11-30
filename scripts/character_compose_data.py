@@ -1,15 +1,15 @@
 """Build the V1 character-compose dataset (construct sequences from supplied letters).
 
-Teaches Mentra to construct a character sequence from individual supplied letters.
-Examples:
-  "Compose: c a t" -> "cat"
-  "Make a sequence from: a b c" -> "abc"
-  "Combine these letters: x y z" -> "xyz"
-  "Write these letters together: m n o p" -> "mnop"
+Training:
+- Consecutive letter groups (lengths 3-5), in-order and shuffled
+- Repetition patterns (lengths 3-5), e.g. A A B → AAB
 
-Training uses consecutive letter groups (possibly shuffled). Development uses
-genuinely different structures: non-consecutive letters, reverse order, and
-repetitions — testing structural generalisation, not just phrasing transfer.
+Development (5 isolated groups with non-overlapping examples):
+- A: Familiar structure (consecutive groups), unseen phrasing
+- B: Unseen structure (step-2 only), familiar phrasing
+- C: Unseen structure (step-2 only), unseen phrasing
+- D: Unseen repetition patterns, familiar phrasing
+- E: Unseen longer sequences (lengths 6-8), familiar phrasing
 
 Uses concatenated output without commas.
 
@@ -32,8 +32,11 @@ STAGE = 'letters'
 
 LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 
-# Number of letters per sequence: 3 to 5
-SEQ_LENGTHS = [3, 4, 5]
+# Training sequence lengths: 3 to 5
+TRAIN_LENGTHS = [3, 4, 5]
+
+# Length-transfer evaluation lengths: 6 to 8
+LTRANSFER_LENGTHS = [6, 7, 8]
 
 # Training phrasings per case (6 diverse phrasings each)
 TRAIN_TEMPLATES_UPPER = [
@@ -54,13 +57,17 @@ TRAIN_TEMPLATES_LOWER = [
     'Assemble: {SEQ}',
 ]
 
-# Held-out phrasings for transfer (unseen sentence structure, case-distinguishing)
-HELDOUT_TEMPLATES_UPPER = [
+# Unseen phrasings (for Groups A and C)
+UNSEEN_TEMPLATES_UPPER = [
     'What UPPERCASE sequence do these letters make: {SEQ}',
+    'Produce this UPPERCASE sequence: {SEQ}',
+    'Turn these UPPERCASE letters into a sequence: {SEQ}',
 ]
 
-HELDOUT_TEMPLATES_LOWER = [
+UNSEEN_TEMPLATES_LOWER = [
     'What sequence do these letters make: {SEQ}',
+    'Produce this sequence: {SEQ}',
+    'Turn these letters into a sequence: {SEQ}',
 ]
 
 
@@ -87,32 +94,42 @@ def _norm(text: str) -> str:
     return ' '.join(unicodedata.normalize('NFKC', text).casefold().split())
 
 
-def build_training() -> list[dict]:
-    """Build training rows covering letter composition.
+def _upper_template_set(templates: list[str]) -> list[str]:
+    """Return templates with UPPERCASE distinguishing word."""
+    return [t.replace('letters:', 'UPPERCASE letters:') if 'letters:' in t
+            else t.replace('sequence from:', 'UPPERCASE sequence from:')
+            for t in templates]
 
-    Uses consecutive letter groups from the alphabet, presented in shuffled
-    order. For each starting position and length, generates phrasings per case.
-    Covers all 26 letters across multiple positions and sequence lengths.
 
-    Duplicates skipped so every row has unique normalized text.
+def _lower_template_set(templates: list[str]) -> list[str]:
+    """Return lowercase templates."""
+    return templates
+
+
+def build_training() -> tuple[list[dict], set[str]]:
+    """Build training rows covering consecutive groups and repetition patterns.
+
+    Returns (rows, train_answers) where train_answers is the set of all
+    answer strings produced in training, for dev non-overlap checking.
     """
     rows = []
     idx = 0
     seen_texts: set[str] = set()
+    train_answers: set[str] = set()
 
     rng = random.Random(20261130)
 
-    for length in SEQ_LENGTHS:
+    # --- Consecutive groups (in-order and shuffled) ---
+    for length in TRAIN_LENGTHS:
         for start in range(0, len(LETTERS) - length + 1):
-            # Consecutive letter group
             group = [LETTERS[start + i] for i in range(length)]
-            # Shuffled version for variety
             shuffled = list(group)
             rng.shuffle(shuffled)
 
             for letters in (group, shuffled):
                 seq_spaced = _letters_spaced(letters)
                 answer = ''.join(letters)
+                train_answers.add(answer)
 
                 # Uppercase version
                 seq_upper = seq_spaced.upper()
@@ -126,7 +143,7 @@ def build_training() -> list[dict]:
                     rows.append(make_doc(
                         f'char-compose-train-upper-{start}-{length}-{idx:03d}',
                         text, 'train', 'character-generation',
-                        f'char:compose:{length}:{start}',
+                        f'char:compose-train:{length}:{start}',
                     ))
                     idx += 1
 
@@ -142,143 +159,219 @@ def build_training() -> list[dict]:
                     rows.append(make_doc(
                         f'char-compose-train-lower-{start}-{length}-{idx:03d}',
                         text, 'train', 'character-generation',
-                        f'char:compose:{length}:{start}',
+                        f'char:compose-train:{length}:{start}',
                     ))
                     idx += 1
 
-    return rows
+    # --- Repetition patterns ---
+    REPEAT_PATTERNS = [
+        ('a', 'a', 'b'),      # aab
+        ('a', 'b', 'b'),      # abb
+        ('a', 'a', 'a'),      # aaa
+        ('b', 'b', 'a'),      # bba
+        ('a', 'b', 'a'),      # aba
+        ('a', 'a', 'b', 'b'), # aabb
+        ('a', 'b', 'b', 'b'), # abbb
+        ('a', 'a', 'a', 'b'), # aaab
+        ('a', 'b', 'a', 'b'), # abab
+        ('x', 'x', 'y'),      # xxy
+        ('m', 'm', 'm'),      # mmm
+        ('p', 'q', 'q'),      # pqq
+        ('r', 'r', 'r', 'r'), # rrrr
+        ('t', 't', 'u', 't'), # ttut
+    ]
+
+    for letters in REPEAT_PATTERNS:
+        seq_spaced = _letters_spaced(list(letters))
+        answer = ''.join(letters)
+        train_answers.add(answer)
+
+        # Uppercase version
+        seq_upper = seq_spaced.upper()
+        ans_upper = answer.upper()
+        for template in TRAIN_TEMPLATES_UPPER:
+            instruction = template.format(SEQ=seq_upper)
+            text = f'{instruction}\n{ans_upper}'
+            if _norm(text) in seen_texts:
+                continue
+            seen_texts.add(_norm(text))
+            rows.append(make_doc(
+                f'char-compose-train-upper-repeat-{"".join(letters)}-{idx:03d}',
+                text, 'train', 'character-generation',
+                f'char:compose-train-repeat:{"".join(letters)}',
+            ))
+            idx += 1
+
+        # Lowercase version
+        for template in TRAIN_TEMPLATES_LOWER:
+            instruction = template.format(SEQ=seq_spaced)
+            text = f'{instruction}\n{answer}'
+            if _norm(text) in seen_texts:
+                continue
+            seen_texts.add(_norm(text))
+            rows.append(make_doc(
+                f'char-compose-train-lower-repeat-{"".join(letters)}-{idx:03d}',
+                text, 'train', 'character-generation',
+                f'char:compose-train-repeat:{"".join(letters)}',
+            ))
+            idx += 1
+
+    return rows, train_answers
 
 
-def build_development() -> list[dict]:
-    """Build development rows using structurally different combinations.
+def _dev_group(rows: list[dict], seen_texts: set[str], idx: int, group_letter: str,
+               items: list[tuple[list[str], str]], templates_upper: list[str],
+               templates_lower: list[str], train_answers: set[str],
+               used_dev_answers: set[str]) -> int:
+    """Add dev rows for one evaluation group. Returns updated idx.
 
-    Three categories NOT seen in training:
-    1. Non-consecutive letters (skip pattern): a c e g → "aceg"
-    2. Reverse order: c b a → "cba"
-    3. Repetitions: a a b b → "aabb"
+    Skips items whose answer is already in training or already used in dev.
+    """
+    for letters, answer in items:
+        # Skip if answer already used in training or another dev group
+        if answer in train_answers or answer in used_dev_answers:
+            continue
+        used_dev_answers.add(answer)
 
-    Held-out phrasings used for all dev rows.
+        seq_spaced = _letters_spaced(letters)
+
+        # Group D gets a repeat-focused family tag
+        fam = f'char:compose-dev-{group_letter}:repeat' if group_letter == 'D' \
+            else f'char:compose-dev-{group_letter}:{group_letter}'
+
+        # Uppercase version
+        seq_upper = seq_spaced.upper()
+        ans_upper = answer.upper()
+        for template in templates_upper:
+            instruction = template.format(SEQ=seq_upper)
+            text = f'{instruction}\n{ans_upper}'
+            if _norm(text) in seen_texts:
+                continue
+            seen_texts.add(_norm(text))
+            rows.append(make_doc(
+                f'char-compose-dev-{group_letter}-upper-{"".join(letters)}-{idx:03d}',
+                text, 'development', 'character-generation',
+                fam,
+            ))
+            idx += 1
+
+        # Lowercase version
+        for template in templates_lower:
+            instruction = template.format(SEQ=seq_spaced)
+            text = f'{instruction}\n{answer}'
+            if _norm(text) in seen_texts:
+                continue
+            seen_texts.add(_norm(text))
+            rows.append(make_doc(
+                f'char-compose-dev-{group_letter}-lower-{"".join(letters)}-{idx:03d}',
+                text, 'development', 'character-generation',
+                fam,
+            ))
+            idx += 1
+
+    return idx
+
+
+def build_development(train_answers: set[str]) -> list[dict]:
+    """Build development rows in 5 isolated groups with non-overlapping examples.
+
+    Group A: Familiar structure (consecutive groups), unseen phrasing
+    Group B: Unseen structure (step-2 only), familiar phrasing
+    Group C: Unseen structure (step-3 only), unseen phrasing
+    Group D: Unseen repetition patterns, familiar phrasing
+    Group E: Unseen longer sequences (lengths 6-8), familiar phrasing
+
+    All groups use non-overlapping examples — no shared (sequence, answer)
+    pairs across groups or with training.
     """
     rows = []
     idx = 0
     seen_texts: set[str] = set()
+    used_dev_answers: set[str] = set()
 
-    # Category 1: Non-consecutive step-2 sequences
-    for length in SEQ_LENGTHS:
-        max_start = len(LETTERS) - (length - 1) * 2 - 1
-        for start in range(0, max_start + 1):
-            letters = [LETTERS[start + i * 2] for i in range(length)]
-            seq_spaced = _letters_spaced(letters)
-            answer = ''.join(letters)
-
-            # Uppercase
-            instruction = HELDOUT_TEMPLATES_UPPER[0].format(SEQ=seq_spaced.upper())
-            text = f'{instruction}\n{answer.upper()}'
-            if _norm(text) in seen_texts:
-                continue
-            seen_texts.add(_norm(text))
-            rows.append(make_doc(
-                f'char-compose-dev-upper-step2-{start}-{length}-{idx:03d}',
-                text, 'development', 'character-generation',
-                f'char:compose-step2:{length}:{start}',
-            ))
-            idx += 1
-
-            # Lowercase
-            instruction = HELDOUT_TEMPLATES_LOWER[0].format(SEQ=seq_spaced)
-            text = f'{instruction}\n{answer}'
-            if _norm(text) in seen_texts:
-                continue
-            seen_texts.add(_norm(text))
-            rows.append(make_doc(
-                f'char-compose-dev-lower-step2-{start}-{length}-{idx:03d}',
-                text, 'development', 'character-generation',
-                f'char:compose-step2:{length}:{start}',
-            ))
-            idx += 1
-
-    # Category 2: Reverse-order consecutive sequences
-    for length in SEQ_LENGTHS:
+    # ---- Group A: Familiar structure, unseen phrasing ----
+    # Consecutive groups (lengths 3-5), using reversed order as the
+    # "familiar structure" with unseen phrasing templates.
+    group_a_items = []
+    for length in TRAIN_LENGTHS:
         for start in range(0, len(LETTERS) - length + 1):
             group = [LETTERS[start + i] for i in range(length)]
             letters = list(reversed(group))
-            seq_spaced = _letters_spaced(letters)
             answer = ''.join(letters)
+            group_a_items.append((letters, answer))
 
-            # Uppercase
-            instruction = HELDOUT_TEMPLATES_UPPER[0].format(SEQ=seq_spaced.upper())
-            text = f'{instruction}\n{answer.upper()}'
-            if _norm(text) in seen_texts:
-                continue
-            seen_texts.add(_norm(text))
-            rows.append(make_doc(
-                f'char-compose-dev-upper-reverse-{start}-{length}-{idx:03d}',
-                text, 'development', 'character-generation',
-                f'char:compose-reverse:{length}:{start}',
-            ))
-            idx += 1
+    idx = _dev_group(rows, seen_texts, idx, 'A', group_a_items,
+                     UNSEEN_TEMPLATES_UPPER, UNSEEN_TEMPLATES_LOWER,
+                     train_answers, used_dev_answers)
 
-            # Lowercase
-            instruction = HELDOUT_TEMPLATES_LOWER[0].format(SEQ=seq_spaced)
-            text = f'{instruction}\n{answer}'
-            if _norm(text) in seen_texts:
-                continue
-            seen_texts.add(_norm(text))
-            rows.append(make_doc(
-                f'char-compose-dev-lower-reverse-{start}-{length}-{idx:03d}',
-                text, 'development', 'character-generation',
-                f'char:compose-reverse:{length}:{start}',
-            ))
-            idx += 1
+    # ---- Group B: Unseen structure, familiar phrasing ----
+    # Step-2 sequences only (not reverse consecutive, to avoid overlap
+    # with training shuffles). Familiar phrasing templates.
+    group_b_items = []
+    for length in TRAIN_LENGTHS:
+        max_start = len(LETTERS) - (length - 1) * 2 - 1
+        for start in range(0, max_start + 1):
+            letters = [LETTERS[start + i * 2] for i in range(length)]
+            answer = ''.join(letters)
+            group_b_items.append((letters, answer))
 
-    # Category 3: Repetitions (letters repeated within sequence)
-    REPEAT_PATTERNS = [
-        ('a', 'a', 'b'),        # aab
-        ('a', 'b', 'b'),        # abb
-        ('a', 'a', 'a', 'b'),   # aaab
-        ('a', 'b', 'b', 'b'),   # abbb
-        ('a', 'a', 'b', 'b'),   # aabb
-        ('a', 'b', 'a', 'b'),   # abab
-        ('x', 'x', 'y'),        # xxy
-        ('m', 'm', 'm'),        # mmm
+    idx = _dev_group(rows, seen_texts, idx, 'B', group_b_items,
+                     TRAIN_TEMPLATES_UPPER, TRAIN_TEMPLATES_LOWER,
+                     train_answers, used_dev_answers)
+
+    # ---- Group C: Unseen structure, unseen phrasing ----
+    # Step-3 sequences (A D G J...) — a different unseen structure from
+    # Group B's step-2. Unseen phrasing templates.
+    group_c_items = []
+    for length in TRAIN_LENGTHS:
+        max_start = len(LETTERS) - (length - 1) * 3 - 1
+        for start in range(0, max_start + 1):
+            letters = [LETTERS[start + i * 3] for i in range(length)]
+            answer = ''.join(letters)
+            group_c_items.append((letters, answer))
+
+    idx = _dev_group(rows, seen_texts, idx, 'C', group_c_items,
+                     UNSEEN_TEMPLATES_UPPER, UNSEEN_TEMPLATES_LOWER,
+                     train_answers, used_dev_answers)
+
+    # ---- Group D: Unseen repetition patterns, familiar phrasing ----
+    # Different repetition patterns than training.
+    group_d_items = []
+    REPEAT_DEV_PATTERNS = [
+        ('a', 'b', 'b', 'a'),   # abba
+        ('b', 'a', 'a'),        # baa
+        ('c', 'c', 'c', 'c'),   # cccc
+        ('x', 'y', 'x'),        # xyx
+        ('a', 'a', 'a', 'a', 'a'),  # aaaaa
+        ('m', 'n', 'm', 'n'),   # mnmn
     ]
-    for letters in REPEAT_PATTERNS:
-        seq_spaced = _letters_spaced(list(letters))
+    for letters in REPEAT_DEV_PATTERNS:
         answer = ''.join(letters)
+        group_d_items.append((list(letters), answer))
 
-        # Uppercase
-        instruction = HELDOUT_TEMPLATES_UPPER[0].format(SEQ=seq_spaced.upper())
-        text = f'{instruction}\n{answer.upper()}'
-        if _norm(text) in seen_texts:
-            continue
-        seen_texts.add(_norm(text))
-        rows.append(make_doc(
-            f'char-compose-dev-upper-repeat-{"".join(letters)}-{idx:03d}',
-            text, 'development', 'character-generation',
-            f'char:compose-repeat:{"".join(letters)}',
-        ))
-        idx += 1
+    idx = _dev_group(rows, seen_texts, idx, 'D', group_d_items,
+                     TRAIN_TEMPLATES_UPPER, TRAIN_TEMPLATES_LOWER,
+                     train_answers, used_dev_answers)
 
-        # Lowercase
-        instruction = HELDOUT_TEMPLATES_LOWER[0].format(SEQ=seq_spaced)
-        text = f'{instruction}\n{answer}'
-        if _norm(text) in seen_texts:
-            continue
-        seen_texts.add(_norm(text))
-        rows.append(make_doc(
-            f'char-compose-dev-lower-repeat-{"".join(letters)}-{idx:03d}',
-            text, 'development', 'character-generation',
-            f'char:compose-repeat:{"".join(letters)}',
-        ))
-        idx += 1
+    # ---- Group E: Unseen longer sequences (lengths 6-8), familiar phrasing ----
+    group_e_items = []
+    for length in LTRANSFER_LENGTHS:
+        for start in range(0, len(LETTERS) - length + 1):
+            letters = [LETTERS[start + i] for i in range(length)]
+            answer = ''.join(letters)
+            group_e_items.append((letters, answer))
+
+    idx = _dev_group(rows, seen_texts, idx, 'E', group_e_items,
+                     TRAIN_TEMPLATES_UPPER, TRAIN_TEMPLATES_LOWER,
+                     train_answers, used_dev_answers)
 
     return rows
 
 
 def write() -> dict[str, int]:
     OUT.mkdir(parents=True, exist_ok=True)
-    train_rows = build_training()
-    dev_rows = build_development()
+    train_rows, train_answers = build_training()
+    dev_rows = build_development(train_answers)
 
     (OUT / 'train.jsonl').write_text(
         '\n'.join(json.dumps(r, sort_keys=True) for r in train_rows) + '\n',

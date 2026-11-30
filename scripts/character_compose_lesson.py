@@ -1,7 +1,8 @@
 """Thin composition lesson runner: teaches Mentra to construct character sequences.
 
 Uses the existing train() engine with no new architecture or model expansion.
-Evaluation is independent of training and uses held-out development rows.
+Evaluation is independent of training and reports five isolated capability
+groups plus retention and control comparison.
 
 No training runs on import. Run with --steps to execute.
 """
@@ -24,17 +25,40 @@ from mentra.tokenization.byte_level import ByteLevelTokenizer, sample_bytes
 from mentra.training.language import LanguageOptions, train
 
 DATA = ROOT / 'datasets/curricula/character_compose'
+RETENTION_DATA = ROOT / 'datasets/curricula/character_alpha'
 TOKENIZER_PATH = ROOT / 'runs/fresh-academy-v2/tokenizer.json'
 
 
-def exact_match_compose(model, tokenizer, rows, max_new_tokens=10) -> tuple[float, int, int]:
-    """Exact-match evaluation for character composition: supplied letters -> sequence.
+def _element_position_acc(got: str, expected: str) -> dict[str, float]:
+    """Element-level and position-level accuracy between generated and expected."""
+    exp_chars = list(expected.strip())
+    got_chars = list(got.strip())
+    if not exp_chars:
+        return {'element_acc': 0.0, 'position_acc': 0.0, 'order_acc': 0.0}
+    # Element accuracy: fraction of expected elements found in generated output
+    found = sum(1 for c in exp_chars if c in got_chars)
+    element_acc = found / len(exp_chars)
+    # Position accuracy: fraction of positions where character matches exactly
+    pos_matches = sum(1 for i, c in enumerate(exp_chars) if i < len(got_chars) and got_chars[i] == c)
+    position_acc = pos_matches / len(exp_chars)
+    # Order accuracy: exact sequence match
+    order_acc = 1.0 if got.strip() == expected.strip() else 0.0
+    return {'element_acc': element_acc, 'position_acc': position_acc, 'order_acc': order_acc}
 
-    Each row's text is 'instruction\\nanswer'. The prompt is the instruction,
-    the expected output is the answer line (no spaces between letters).
+
+def evaluate_group(model, tokenizer, rows: list[dict], max_new_tokens: int = 10,
+                   label: str = 'group') -> dict:
+    """Evaluate one development group with independent metrics.
+
+    Returns per-group exact match plus element/position/order breakdown.
     """
     hits = 0
     total = 0
+    element_sum = 0.0
+    position_sum = 0.0
+    order_sum = 0.0
+    failing = []
+
     for row in rows:
         lines = row['text'].split('\n')
         if len(lines) < 2:
@@ -44,10 +68,66 @@ def exact_match_compose(model, tokenizer, rows, max_new_tokens=10) -> tuple[floa
         out = sample_bytes(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
         got = tokenizer.decode(out['token_ids'], errors='replace')
         got = got.rstrip('\x00').rstrip('\n').rstrip('\r').strip()
-        if got == expected:
-            hits += 1
+        exact = got == expected
+        hits += int(exact)
         total += 1
-    return hits / max(total, 1), hits, total
+        if not exact:
+            failing.append({'prompt': prompt.strip(), 'expected': expected, 'got': got})
+        metrics = _element_position_acc(got, expected)
+        element_sum += metrics['element_acc']
+        position_sum += metrics['position_acc']
+        order_sum += metrics['order_acc']
+
+    return {
+        'group': label,
+        'exact_acc': round(hits / max(total, 1), 4),
+        'hits': hits,
+        'total': total,
+        'element_acc': round(element_sum / max(total, 1), 4),
+        'position_acc': round(position_sum / max(total, 1), 4),
+        'order_acc': round(order_sum / max(total, 1), 4),
+        'failing': failing[:10],  # cap for readability
+    }
+
+
+def evaluate_retention(model, tokenizer, rows: list[dict], max_new_tokens: int = 5) -> dict:
+    """Evaluate character retention on character-alpha rows (individual letter generation)."""
+    hits = 0
+    total = 0
+    per_char = {}
+    for row in rows:
+        lines = row['text'].split('\n')
+        if len(lines) < 2:
+            continue
+        prompt = lines[0] + '\n'
+        expected = lines[1].strip()
+        ch = expected.lower()
+        out = sample_bytes(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True)
+        got = tokenizer.decode(out['token_ids'], errors='replace')
+        got = got.rstrip('\x00').rstrip('\n').rstrip('\r').strip()
+        exact = got == expected
+        hits += int(exact)
+        total += 1
+        entry = per_char.setdefault(ch, {'hits': 0, 'total': 0})
+        entry['hits'] += int(exact)
+        entry['total'] += 1
+
+    per_char_summary = {}
+    for ch, data in sorted(per_char.items()):
+        per_char_summary[ch] = {
+            'acc': round(data['hits'] / max(data['total'], 1), 4),
+            'hits': data['hits'],
+            'total': data['total'],
+            'all_pass': data['hits'] == data['total'],
+        }
+
+    return {
+        'retention_acc': round(hits / max(total, 1), 4),
+        'hits': hits,
+        'total': total,
+        'per_char': per_char_summary,
+        'all_chars_pass': all(d['hits'] == d['total'] for d in per_char.values()),
+    }
 
 
 def main():
@@ -70,6 +150,11 @@ def main():
     ap.add_argument('--patience', type=int, default=3)
     ap.add_argument('--min-delta', type=float, default=0.001)
     ap.add_argument('--max-runtime', type=float, default=600.0)
+    ap.add_argument('--control', action='store_true',
+                    help='Run matched control: same parent, comparable budget, '
+                         'character-retention/replay training without composition examples')
+    ap.add_argument('--replay-data-dir', type=str, default=None,
+                    help='Replay data directory for control (default: character_alpha)')
     args = ap.parse_args()
 
     if args.seed != 42:
@@ -81,18 +166,29 @@ def main():
     tok = ByteBPE.load(TOKENIZER_PATH)
     wrapper = ByteLevelTokenizer(tok)
 
-    # Load data
-    data_dir = Path(args.data_dir) if args.data_dir else DATA
-    train_rows = load_documents(data_dir / 'train.jsonl')
-    dev_rows = load_documents(data_dir / 'development.jsonl')
+    # Determine training data based on control vs composition arm
+    if args.control:
+        data_dir = Path(args.replay_data_dir) if args.replay_data_dir else RETENTION_DATA
+        lesson_id = 'V1/character-compose-control'
+        # Control: character-alpha retention/replay training only
+        replay_rows = load_documents(data_dir / 'train.jsonl')
+        records = list(replay_rows)
+        training_ids = tuple(r['id'] for r in replay_rows)
+        dev_rows = load_documents(data_dir / 'development.jsonl')
+        dev_ids = tuple(r['id'] for r in dev_rows)
+    else:
+        data_dir = Path(args.data_dir) if args.data_dir else DATA
+        lesson_id = 'V1/character-compose'
+        # Composition: training on composition dataset
+        train_rows = load_documents(data_dir / 'train.jsonl')
+        dev_rows = load_documents(data_dir / 'development.jsonl')
+        records = list(train_rows) + list(dev_rows)
+        training_ids = tuple(r['id'] for r in train_rows)
+        dev_ids = tuple(r['id'] for r in dev_rows)
+        replay_rows = []
 
-    # Combine train + dev for record tracking (train_ids and dev_ids tracked separately)
-    records = list(train_rows) + list(dev_rows)
-
-    training_ids = tuple(r['id'] for r in train_rows)
-    dev_ids = tuple(r['id'] for r in dev_rows)
-
-    origin = {**est, 'replay_ids': (), 'retention_ids': (),
+    origin = {**est, 'replay_ids': tuple(r['id'] for r in replay_rows) if args.control else (),
+              'retention_ids': (),
               'parent': {'sha256': est.get('parent', {}).get('sha256', ''),
                          'weights_sha256': est['weights_sha256'],
                          'lesson_id': est.get('lesson_id', 'unknown'),
@@ -108,7 +204,7 @@ def main():
         total_steps=steps, sequence_length=args.seq_len, batch_size=args.batch_size,
         learning_rate=args.lr, eval_every=eval_every,
         profile=args.profile, stages=('letters',),
-        lesson_id='V1/character-compose',
+        lesson_id=lesson_id,
         training_ids=training_ids, development_ids=dev_ids,
         answer_masked=True,
         allow_new_sources_with_frozen_tokenizer=True,
@@ -125,26 +221,91 @@ def main():
     model = restore_model(state)
     tokenizer = ByteLevelTokenizer(tokenizer_from_state(state))
 
-    # Independent evaluation on held-out development rows
-    train_acc, train_hits, train_total = exact_match_compose(model, tokenizer, train_rows)
-    dev_acc, dev_hits, dev_total = exact_match_compose(model, tokenizer, dev_rows)
-
     result = {
-        'lesson_id': 'V1/character-compose',
+        'lesson_id': lesson_id,
+        'arm': 'control' if args.control else 'composition',
         'seed': 42,
         'requested_seed': args.seed,
         'steps': steps,
         'wall_time_sec': wall,
-        'train_reproduction': {'acc': round(train_acc, 4), 'hits': train_hits, 'total': train_total},
-        'dev_transfer': {'acc': round(dev_acc, 4), 'hits': dev_hits, 'total': dev_total},
+        'train_reproduction': None,
+        'dev_transfer': None,
         'weights': state['weights_sha256'],
         'checkpoint': str(report['checkpoint']),
         'parent_weights': est['weights_sha256'],
         'parent_path': args.parent_checkpoint,
     }
+
+    if not args.control:
+        # Independent evaluation on the five development groups
+        dev_rows_by_group = {}
+        for row in dev_rows:
+            gid = row['id'].split('-')[3]  # extract group letter from id
+            dev_rows_by_group.setdefault(gid, []).append(row)
+
+        group_results = {}
+        for gid in sorted(dev_rows_by_group.keys()):
+            group_results[gid] = evaluate_group(
+                model, tokenizer, dev_rows_by_group[gid],
+                label=f'Group {gid}')
+
+        # Overall dev transfer (aggregate)
+        dev_acc, dev_hits, dev_total = 0, 0, 0
+        for gid, gres in group_results.items():
+            dev_acc += gres['hits']
+            dev_hits += gres['hits']
+            dev_total += gres['total']
+        dev_acc = round(dev_acc / max(dev_total, 1), 4)
+
+        # Training reproduction
+        train_acc, train_hits, train_total = evaluate_group(
+            model, tokenizer, train_rows, label='train')
+
+        # Character retention on character-alpha data
+        alpha_train = load_documents(RETENTION_DATA / 'train.jsonl')
+        alpha_dev = load_documents(RETENTION_DATA / 'development.jsonl')
+        retention = evaluate_retention(model, tokenizer, alpha_train + alpha_dev)
+
+        result.update({
+            'train_reproduction': {
+                'acc': round(train_acc, 4), 'hits': train_hits, 'total': train_total,
+            },
+            'dev_transfer': {
+                'acc': dev_acc, 'hits': dev_hits, 'total': dev_total,
+            },
+            'dev_groups': group_results,
+            'retention': retention,
+        })
+    else:
+        # Control arm: evaluate retention only (no composition expected)
+        alpha_train = load_documents(RETENTION_DATA / 'train.jsonl')
+        alpha_dev = load_documents(RETENTION_DATA / 'development.jsonl')
+        retention = evaluate_retention(model, tokenizer, alpha_train + alpha_dev)
+
+        # Also evaluate on composition dev to confirm control doesn't learn composition
+        data_dir = DATA
+        dev_rows = load_documents(data_dir / 'development.jsonl')
+        dev_acc, dev_hits, dev_total = evaluate_group(
+            model, tokenizer, dev_rows, label='control-dev-composition')
+
+        result.update({
+            'train_reproduction': None,
+            'dev_transfer': {
+                'acc': round(dev_acc, 4), 'hits': dev_hits, 'total': dev_total,
+            },
+            'dev_groups': None,
+            'retention': retention,
+        })
+
     (out / 'eval_results.json').write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
-    print(f'train_reproduction={train_acc:.4f} ({train_hits}/{train_total})')
-    print(f'dev_transfer={dev_acc:.4f} ({dev_hits}/{dev_total})')
+    print(f'arm={result["arm"]}')
+    if result['train_reproduction']:
+        print(f'train_reproduction={result["train_reproduction"]["acc"]:.4f} '
+              f'({result["train_reproduction"]["hits"]}/{result["train_reproduction"]["total"]})')
+    print(f'dev_transfer={result["dev_transfer"]["acc"]:.4f} '
+          f'({result["dev_transfer"]["hits"]}/{result["dev_transfer"]["total"]})')
+    print(f'retention={result["retention"]["retention_acc"]:.4f} '
+          f'({result["retention"]["hits"]}/{result["retention"]["total"]})')
     print(f'checkpoint={report["checkpoint"]}')
 
 

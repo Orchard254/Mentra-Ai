@@ -345,8 +345,11 @@ def main():
         dev_acc = round(dev_acc / max(dev_total, 1), 4)
 
         # Training reproduction
-        train_acc, train_hits, train_total = evaluate_group(
+        train_result = evaluate_group(
             model, tokenizer, train_rows, label='train')
+        train_acc = train_result['exact_acc']
+        train_hits = train_result['hits']
+        train_total = train_result['total']
 
         # Character retention on character-alpha data
         alpha_train = load_documents(RETENTION_DATA / 'train.jsonl')

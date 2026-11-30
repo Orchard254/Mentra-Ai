@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'scripts'))
+sys.path.insert(0, str(ROOT))
 
 from mentra.artifacts.language import load, tokenizer_from_state
 from mentra.modeling.language import LanguageConfig, LanguageModel

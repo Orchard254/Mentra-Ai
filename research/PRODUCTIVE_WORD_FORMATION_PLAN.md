@@ -3,6 +3,13 @@
 **Status:** dataset design and construction authorized by owner. **No training run is authorized.**
 This is V1 objective 2 (language modeling) and the first controlled language-learning dataset.
 
+> **Revision 2 — review corrections (2026-11-30).** The first draft was retained but corrected:
+> roots with irregular `-er` forms (`cook`, `sail`, `milk`) were removed; tautologies such as
+> "to teach means to teach" were replaced with explicit meanings; `-s`/`-es` agreement was fixed
+> (`teach → teaches`, `watch → watches`); and direct generation rows were added, where the answer
+> is the derived word itself rather than `yes`/`no`. A real token-emission audit now records which
+> derived-word token IDs were ever targets in the accepted student's TRAIN receipts.
+
 ## Capability
 
 English derivational morphology with the agent suffix `-er`: `teach → teacher`, a person who teaches.
@@ -44,6 +51,13 @@ Therefore every required answer string in the dataset must satisfy:
 
 If held answers require unseen merge IDs, the exam must score them with a **trained-token paraphrase**
 (e.g. `yes/no` to "is a builder a person who builds?") rather than demanding emission of `builder`.
+
+**Measured audit (`scripts/word_formation_audit.py`):** 249 token IDs ever appeared as answer targets
+in accepted TRAIN receipts. Of the derived words, only `teacher.` and `writer.` have every answer
+token already seen; `explorer.`, `designer.`, `builder.` and all invented forms contain at least one
+never-emitted ID (commonly `2775`). Therefore the sealed exam uses trained-token comprehension and
+selection; direct generation rows are included as TRAIN/DEVELOPMENT targets so a future lesson can
+teach the missing emissions. No claim of productive generation is made before that training.
 
 ## Evaluation — separate measurements
 

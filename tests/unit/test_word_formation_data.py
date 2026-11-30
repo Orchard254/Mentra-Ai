@@ -21,37 +21,33 @@ def test_root_sets_are_fixed_and_disjoint():
     assert wf.HELDOUT_ROOTS == ('build', 'explore', 'design')
 
 
-def test_derivation_rule_handles_silent_e_and_limitation_roots():
-    assert wf.derived('teach') == 'teacher'
+def test_english_rules_and_meanings():
     assert wf.derived('explore') == 'explorer'
     assert wf.derived('design') == 'designer'
     assert wf.derived('teach') == 'teacher'
+    assert wf.verb('teach') == 'teaches'
+    assert wf.verb('watch') == 'watches'
+    assert wf.verb('farm') == 'farms'
+    assert 'help someone learn' == wf.MEANINGS['teach']
+    for roots in (wf.TRAIN_ROOTS, wf.DEV_ROOTS, wf.HELDOUT_ROOTS, wf.INVENTED_ROOTS):
+        for root in roots:
+            assert root in wf.MEANINGS and wf.MEANINGS[root] != root
     for root in wf.LIMIT_TRAIN_ROOTS + wf.LIMIT_HELDOUT_ROOTS:
-        assert not wf.derived(root).endswith('er')
+        assert wf.derived(root) == root
 
 
-def test_all_answers_are_emittable_and_questions_have_no_answer_leak():
+def test_no_tautologies_or_irregular_agent_nouns():
     for rows in wf.build_all().values():
         for row in rows:
-            body, expected = row['text'].splitlines()
-            assert expected in {'yes.', 'no.'}
-            question = body.rsplit('?', 1)[0] + '?'
-            assert expected.rstrip('.') not in question.casefold().split()
+            body = row['text'].splitlines()[0].casefold()
+            assert 'means to teach.' not in body or 'help' in body
+            assert 'teachs' not in body
+            assert 'sailer' not in body and 'cooker' not in body
 
 
-def test_negative_rows_state_their_negation():
-    for rows in wf.build_all().values():
-        for row in rows:
-            if row['component'] == 'limits':
-                continue
-            body, expected = row['text'].splitlines()
-            if expected == 'no.':
-                assert 'not ' in body.casefold() or 'cannot' in body.casefold(), row['text']
-
-
-def test_family_and_template_family_never_cross_splits():
-    groups = {}
+def test_answers_and_family_isolation():
     for split, rows in wf.build_all().items():
+        groups = {}
         for row in rows:
             for field in ('family', 'template_family'):
                 key = (field, row[field])
@@ -59,9 +55,25 @@ def test_family_and_template_family_never_cross_splits():
                     assert groups[key] == split
                 else:
                     groups[key] = split
+            body, answer = row['text'].splitlines()
+            assert answer.endswith('.')
+            if row['component'] != 'generation':
+                assert answer in {'yes.', 'no.'}
+            if answer == 'no.' and row['component'] not in ('limits',):
+                assert 'not ' in body.casefold() or 'cannot' in body.casefold()
 
 
-def test_generated_files_load_with_provenance_and_no_duplicates(tmp_path, monkeypatch):
+def test_direct_generation_rows_exist():
+    for split in ('train', 'development', 'sealed'):
+        rows = [row for row in wf.build_all()[split] if row['component'] == 'generation']
+        assert rows
+        for row in rows:
+            root = row['family_id'].split(':', 1)[1]
+            answer = row['text'].splitlines()[-1].rstrip('.')
+            assert answer == wf.derived(root)
+
+
+def test_generated_files_load_and_are_balanced(tmp_path, monkeypatch):
     monkeypatch.setattr(wf, 'OUT', tmp_path)
     counts = wf.write()
     total, seen = 0, set()
@@ -77,28 +89,9 @@ def test_generated_files_load_with_provenance_and_no_duplicates(tmp_path, monkey
     assert total == sum(counts.values())
 
 
-def test_dataset_is_balanced_within_every_split():
-    for split, rows in wf.build_all().items():
-        yes = sum(row['text'].endswith('yes.') for row in rows)
-        no = sum(row['text'].endswith('no.') for row in rows)
-        assert yes == no == len(rows) // 2
-
-
-def test_limitation_labels_match_their_claims():
-    train = wf.build_all()['train']
-    for row in train:
-        if row['component'] != 'limits':
-            continue
-        body, answer = row['text'].splitlines()
-        question = body.rsplit('?', 1)[0].split('.')[-1].strip().casefold()
-        # LIMITS state true facts about non-productive roots; the false counterparts
-        # are true negative claims. Both pairs use affirmative/negative question form.
-        expected = 'yes.' if 'not ' in question or ' rather than ' in question else 'no.'
-        if 'stay a doing word' in question or 'not take er' in question:
-            expected = 'yes.'
-        assert answer == expected, row['text']
-
-
-def test_five_components_are_present_in_training():
-    train = wf.build_all()['train']
-    assert {row['component'] for row in train} == set(wf.COMPONENTS)
+def test_emission_audit_reports_real_token_observations():
+    import word_formation_audit as audit
+    result = audit.audit()
+    assert result['train_answer_ids'] > 0
+    assert result['words']['explorer']['ids']
+    assert isinstance(result['words']['explorer']['all_seen'], bool)

@@ -15,34 +15,65 @@ OUT = ROOT / 'datasets/curricula/word_formation'
 CONSENT = 'Owner-authorized original deterministic morphology exercises 2026-11-30.'
 LICENSE = 'owner-authorized'
 VERSION = '1.0.0'
-SCHEMA = 'mentra-word-formation-v1'
+SCHEMA = 'mentra-word-formation-v2'
 STAGE = 'sentences'
 
-# Root sets are fixed here, before any item is generated or measured.
-TRAIN_ROOTS = ('teach', 'farm', 'paint', 'cook', 'clean', 'drive', 'write', 'sing',
-               'walk', 'work', 'play', 'help', 'guard', 'mend', 'milk', 'sail')
-DEV_ROOTS = ('dance', 'garden', 'travel', 'listen', 'speak', 'learn', 'manage')
+# Roots are fixed before generation. Unambiguous -er agent nouns only.
+TRAIN_ROOTS = ('teach', 'farm', 'paint', 'drive', 'write', 'sing', 'walk', 'work',
+               'play', 'help', 'guard', 'mend', 'bake', 'ride', 'talk', 'read')
+DEV_ROOTS = ('smile', 'sleep', 'watch', 'catch', 'listen', 'wait', 'wander')
 HELDOUT_ROOTS = ('build', 'explore', 'design')
 INVENTED_ROOTS = ('zim', 'vok', 'gep', 'paf', 'tek', 'mit', 'rol', 'dap')
 LIMIT_TRAIN_ROOTS = ('seem', 'happen', 'belong', 'consist')
 LIMIT_HELDOUT_ROOTS = ('exist', 'remain')
 LIMIT_STEMS = set(LIMIT_TRAIN_ROOTS + LIMIT_HELDOUT_ROOTS)
 
+# Explicit meanings replace the earlier tautologies ('to teach means to teach').
+MEANINGS = {
+    'teach': 'help someone learn', 'farm': 'grow crops or raise animals',
+    'paint': 'put colour on a surface', 'drive': 'control and move a vehicle',
+    'write': 'make words with a pen or keyboard', 'sing': 'make music with the voice',
+    'walk': 'move on foot', 'work': 'do effort to make or achieve something',
+    'play': 'do something for fun', 'help': 'make something easier for someone',
+    'guard': 'keep something safe', 'mend': 'repair something broken',
+    'bake': 'cook food with dry heat', 'ride': 'sit on and be carried by a horse or bike',
+    'talk': 'speak with someone', 'read': 'look at words and understand them',
+    'smile': 'make a happy face', 'sleep': 'rest with eyes closed',
+    'watch': 'look at something for time', 'catch': 'take hold of something moving',
+    'listen': 'pay attention to a sound', 'wait': 'stay until something happens',
+    'wander': 'walk without a fixed route', 'build': 'make something by putting parts together',
+    'explore': 'travel around a place to learn about it',
+    'design': 'plan how something will look or work',
+    'zim': 'spin a small wheel quickly', 'vok': 'call out a short greeting',
+    'gep': 'press two things together', 'paf': 'tap a surface lightly',
+    'tek': 'hold something carefully', 'mit': 'send a short message',
+    'rol': 'roll a ball gently', 'dap': 'mark a spot with a dot',
+    'seem': 'appear to be', 'happen': 'take place', 'belong': 'be a member of',
+    'consist': 'be made of parts', 'exist': 'be real', 'remain': 'stay in the same place',
+}
+
 
 def derived(root: str) -> str:
-    """English agent-noun rule for this lesson: final silent e drops before -er."""
+    """Agent-noun rule: final silent e drops before -er; limits do not form one."""
     if root in LIMIT_STEMS:
         return root
     return root[:-1] + 'er' if root.endswith('e') else root + 'er'
 
 
+def verb(root: str) -> str:
+    """Third-person verb form: -es after ch/sh/s/x/z, otherwise -s."""
+    if root.endswith(('ch', 'sh', 's', 'x', 'z')):
+        return root + 'es'
+    return root + 's'
+
+
 ROOT_LESSON = (
-    ('{r} is a doing word.', 'Is {r} a doing word?'),
-    ('To {r} means to {r}.', 'Does to {r} mean to {r}?'),
-    ('The word {r} names an action.', 'Does the word {r} name an action?'),
-    ('We use {r} when we {r}.', 'Do we use {r} when we {r}?'),
-    ('A person can {r}.', 'Can a person {r}?'),
-    ('The action is to {r}.', 'Is the action to {r}?'),
+    ('To {r} means to {m}.', 'Does to {r} mean to {m}?'),
+    ('The word {r} names the action of {m}.', 'Does {r} name the action of {m}?'),
+    ('When you {r}, you {m}.', 'When you {r}, do you {m}?'),
+    ('A person who wants to {m} will {r}.', 'Will a person who wants to {m} {r}?'),
+    ('The action of {m} is called {r}.', 'Is the action of {m} called {r}?'),
+    ('To {r} is to {m}, not to sleep.', 'Is to {r} to {m}, or to sleep?'),
 )
 FORMATION = (
     ('{r} plus er becomes {f}.', 'Does {r} plus er become {f}?'),
@@ -53,17 +84,17 @@ FORMATION = (
     ('From {r} we form {f}.', 'From {r}, do we form {f}?'),
 )
 CONTEXT = (
-    ('A {f} is a person who {r}s.', 'Is a {f} a person who {r}s?'),
+    ('A {f} is a person who {v}.', 'Is a {f} a person who {v}?'),
     ('The {f} likes to {r}.', 'Does the {f} like to {r}?'),
-    ('We call someone who {r}s a {f}.', 'Do we call someone who {r}s a {f}?'),
-    ('A {f} does the {r} work.', 'Does a {f} do the {r} work?'),
+    ('We call someone who {v} a {f}.', 'Do we call someone who {v} a {f}?'),
+    ('A {f} does the work of {m}.', 'Does a {f} do the work of {m}?'),
     ('The {f} is a person, not an object.', 'Is the {f} a person?'),
-    ('Someone who {r}s is a {f}.', 'Is someone who {r}s a {f}?'),
+    ('Someone who {v} is a {f}.', 'Is someone who {v} a {f}?'),
 )
 CONTRAST = (
-    ('A {f} is a person. A {r} is an action.', 'Is a {f} a person?'),
+    ('A {f} is a person. {r} is an action.', 'Is a {f} a person?'),
     ('The word {f}s means more than one {f}.', 'Does {f}s mean more than one {f}?'),
-    ('Only a person who {r}s is called a {f}.', 'Is a table called a {f}?'),
+    ('Only a person who {v} is called a {f}.', 'Is a table called a {f}?'),
     ('A {f} is not the same thing as {r}.', 'Is a {f} the same as {r}?'),
     ('To {r} is an action; a {f} is a person.', 'Is to {r} a person?'),
     ('We do not add every suffix to every word like {f}.',
@@ -75,8 +106,7 @@ LIMITS = (
     ('The word {r} does not take er to name a person.', 'Does {r} not take er to name a person?'),
     ('The word {r} names an action rather than a person.',
      'Does {r} name an action rather than a person?'),
-    ('A person who {r}s is not called a {r}er.',
-     'Is a person who {r}s not called a {r}er?'),
+    ('A person who {v} is not called a {r}er.', 'Is a person who {v} not called a {r}er?'),
     ('The suffix er is not added to {r} in ordinary English.',
      'Is er not added to {r} in ordinary English?'),
 )
@@ -115,7 +145,7 @@ FALSE_QUESTIONS = {
     'context': [
         ('A {f} is not an object; it names a person.', 'Is a {f} an object?'),
         ('The {f} does not work at all.', 'Does the {f} work at all?'),
-        ('We do not call a table that {r}s a {f}.', 'Do we call a table that {r}s a {f}?'),
+        ('We do not call a table that {v} a {f}.', 'Do we call a table that {v} a {f}?'),
         ('The {f} is a person, not a thing.', 'Is the {f} a thing?'),
         ('Someone who sleeps is not a {f}.', 'Is someone who sleeps a {f}?'),
         ('A {f} does not name an action itself.', 'Does a {f} name an action itself?'),
@@ -127,16 +157,15 @@ FALSE_QUESTIONS = {
          'Do we add every suffix to a word like {f}?'),
         ('The word {f}s does not mean one {f}.', 'Does {f}s mean one {f}?'),
         ('Only a table called a {f} cannot {r}.', 'Is a table called a {f}?'),
-        ('The word {r} is not a person who {r}s.', 'Is the word {r} a person who {r}s?'),
+        ('The word {r} is not a person who {v}.', 'Is the word {r} a person who {v}?'),
     ],
     'limits': [
         ('The word {r} forms a person noun with er.', 'Does {r} form a person noun with er?'),
-        ('We do say {r}er for a person who {r}s.', 'Do we say {r}er for a person who {r}s?'),
+        ('We do say {r}er for a person who {v}.', 'Do we say {r}er for a person who {v}?'),
         ('Every doing word, including {r}, takes er to name a person.',
          'Does every doing word, including {r}, take er to name a person?'),
         ('The word {r} names the person who does it.', 'Does {r} name the person who does it?'),
-        ('A person who {r}s is always called a {r}er.',
-         'Is a person who {r}s always called a {r}er?'),
+        ('A person who {v} is always called a {r}er.', 'Is a person who {v} always called a {r}er?'),
         ('The suffix er is added to {r} in ordinary English.',
          'Is er added to {r} in ordinary English?'),
     ],
@@ -149,7 +178,7 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
     false_variants = FALSE_QUESTIONS[template_key]
     rows = []
     for index, root in enumerate(roots):
-        values = {'r': root, 'f': derived(root)}
+        values = {'r': root, 'f': derived(root), 'm': MEANINGS[root], 'v': verb(root)}
         for variant, (statement, question) in enumerate(templates):
             yes_text = f'{statement.format(**values)} {question.format(**values)}\nyes.'
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-y',
@@ -159,6 +188,18 @@ def build_rows(roots, split: str, component: str) -> list[dict]:
                        f'{false_question.format(**values)}\nno.')
             rows.append(make_doc(f'wf-{split}-{component}-{index:03d}-{variant:02d}-n',
                                  no_text, split, component, f'root:{root}'))
+    return rows
+
+
+def generation_rows(roots, split: str) -> list[dict]:
+    """Direct productive generation: the answer IS the derived word, not yes/no."""
+    rows = []
+    for index, root in enumerate(roots):
+        for variant, (prompt, _) in enumerate(FORMATION):
+            answer = derived(root)
+            text = f'{prompt.format(r=root, f=answer, m=MEANINGS[root], v=verb(root))}\n{answer}.'
+            rows.append(make_doc(f'wf-{split}-generation-{index:03d}-{variant:02d}', text,
+                                 split, 'generation', f'root:{root}'))
     return rows
 
 
@@ -175,6 +216,8 @@ def build_all() -> dict[str, list[dict]]:
                 continue
             name = component if split != 'invented' else f'{component}_invented'
             out[target].extend(build_rows(roots, target, name))
+        if split != 'invented':  # generated words are audited separately below
+            out[target].extend(generation_rows(roots, target))
     out['train'].extend(build_rows(LIMIT_TRAIN_ROOTS, 'train', 'limits'))
     out['sealed'].extend(build_rows(LIMIT_HELDOUT_ROOTS, 'sealed', 'limits'))
     for rows in out.values():

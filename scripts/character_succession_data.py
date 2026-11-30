@@ -1,12 +1,14 @@
 """Build the V1 character-succession dataset (what letter comes between).
 
 Teaches Mentra letter succession: given two letters with one missing in
-between, predict the middle letter. Answers are single characters so
-byte-level generation handles them easily.
+between, predict the middle letter. Multiple training phrasings so the model
+learns the succession rule, not one sentence structure. Answers are single
+characters so byte-level generation handles them easily.
 
 Examples:
   "Write uppercase: A _ C." → "B"
-  "Write lowercase: a _ c." → "b"
+  "The letter between A and C is:" → "B"
+  "Fill in the blank: A _ C." → "b"
 
 No training, no model or checkpoint change. Read-only dataset creation.
 """
@@ -26,16 +28,26 @@ STAGE = 'letters'
 
 LETTERS = 'abcdefghijklmnopqrstuvwxyz'
 
-# Train phrasings. 'uppercase'/'lowercase' prefix prevents casefold collision
-# between upper and lower versions of the same triple.
-TRAIN_TEMPLATES = [
+# Three training phrasings per case so the model learns the succession rule,
+# not one sentence structure.
+TRAIN_TEMPLATES_UPPER = [
     'Write uppercase: {PREV} _ {NXT}.',
-    'Write lowercase: {prev} _ {nxt}.',
+    'The uppercase letter between {PREV} and {NXT} is:',
+    'Fill in the blank uppercase: {PREV} _ {NXT}.',
 ]
 
-# Held-out phrasings for transfer: same pairs, unseen phrasing.
-HELDOUT_TEMPLATES = [
+TRAIN_TEMPLATES_LOWER = [
+    'Write lowercase: {prev} _ {nxt}.',
+    'The lowercase letter between {prev} and {nxt} is:',
+    'Fill in the blank lowercase: {prev} _ {nxt}.',
+]
+
+# Held-out phrasings for transfer: unseen sentence structure.
+HELDOUT_TEMPLATES_UPPER = [
     'What is the uppercase letter between {PREV} and {NXT}?',
+]
+
+HELDOUT_TEMPLATES_LOWER = [
     'What is the lowercase letter between {prev} and {nxt}?',
 ]
 
@@ -56,9 +68,9 @@ def build_training() -> list[dict]:
     """Build training rows.
 
     For each adjacent triple (a,b,c), (b,c,d), ... (x,y,z):
-      - Uppercase: "Write uppercase: A _ C." → "B"
-      - Lowercase: "Write lowercase: a _ c." → "b"
-    Total: 24 triples × 2 cases = 48 rows.
+      - Uppercase × 3 phrasings = 72 rows
+      - Lowercase × 3 phrasings = 72 rows
+    Total: 24 triples × 3 phrasings × 2 cases = 144 rows.
     """
     rows = []
     idx = 0
@@ -67,26 +79,29 @@ def build_training() -> list[dict]:
         mid = LETTERS[i + 1]
         nxt = LETTERS[i + 2]
 
-        # Uppercase
         PREV = prev.upper()
         MID = mid.upper()
         NXT = nxt.upper()
-        instruction = TRAIN_TEMPLATES[0].format(PREV=PREV, NXT=NXT)
-        text = f'{instruction}\n{MID}'
-        rows.append(make_doc(
-            f'char-succ-train-upper-{prev}-{idx:03d}',
-            text, 'train', 'character-generation', f'char:succ:{prev}{mid}{nxt}',
-        ))
-        idx += 1
 
-        # Lowercase
-        instruction = TRAIN_TEMPLATES[1].format(prev=prev, nxt=nxt)
-        text = f'{instruction}\n{mid}'
-        rows.append(make_doc(
-            f'char-succ-train-lower-{prev}-{idx:03d}',
-            text, 'train', 'character-generation', f'char:succ:{prev}{mid}{nxt}',
-        ))
-        idx += 1
+        # Uppercase × 3 phrasings
+        for template in TRAIN_TEMPLATES_UPPER:
+            instruction = template.format(PREV=PREV, NXT=NXT)
+            text = f'{instruction}\n{MID}'
+            rows.append(make_doc(
+                f'char-succ-train-upper-{prev}-{idx:03d}',
+                text, 'train', 'character-generation', f'char:succ:{prev}{mid}{nxt}',
+            ))
+            idx += 1
+
+        # Lowercase × 3 phrasings
+        for template in TRAIN_TEMPLATES_LOWER:
+            instruction = template.format(prev=prev, nxt=nxt)
+            text = f'{instruction}\n{mid}'
+            rows.append(make_doc(
+                f'char-succ-train-lower-{prev}-{idx:03d}',
+                text, 'train', 'character-generation', f'char:succ:{prev}{mid}{nxt}',
+            ))
+            idx += 1
 
     return rows
 
@@ -97,7 +112,7 @@ def build_development() -> list[dict]:
     For each adjacent triple:
       - Uppercase: "What is the uppercase letter between A and C?" → "B"
       - Lowercase: "What is the lowercase letter between a and c?" → "b"
-    Total: 24 triples × 2 cases = 48 rows.
+    Total: 24 triples × 1 phrasing × 2 cases = 48 rows.
     """
     rows = []
     idx = 0
@@ -106,11 +121,12 @@ def build_development() -> list[dict]:
         mid = LETTERS[i + 1]
         nxt = LETTERS[i + 2]
 
-        # Uppercase
         PREV = prev.upper()
         MID = mid.upper()
         NXT = nxt.upper()
-        instruction = HELDOUT_TEMPLATES[0].format(PREV=PREV, NXT=NXT)
+
+        # Uppercase
+        instruction = HELDOUT_TEMPLATES_UPPER[0].format(PREV=PREV, NXT=NXT)
         text = f'{instruction}\n{MID}'
         rows.append(make_doc(
             f'char-succ-dev-upper-{prev}-{idx:03d}',
@@ -119,7 +135,7 @@ def build_development() -> list[dict]:
         idx += 1
 
         # Lowercase
-        instruction = HELDOUT_TEMPLATES[1].format(prev=prev, nxt=nxt)
+        instruction = HELDOUT_TEMPLATES_LOWER[0].format(prev=prev, nxt=nxt)
         text = f'{instruction}\n{mid}'
         rows.append(make_doc(
             f'char-succ-dev-lower-{prev}-{idx:03d}',

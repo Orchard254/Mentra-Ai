@@ -102,13 +102,14 @@ def write():
     
     # Generate training strings (20k, lengths 2-8)
     train_strings = gen_unique_strings(20000, 2, 8)
-    train_strings = list(train_strings)
+    # deterministic: sort before assigning records + sampling (set order not guaranteed across processes)
+    train_strings = sorted(train_strings)
     
     # Generate dev strings
-    # Type A: 1000 unseen (2-5)
-    unseen_strings = gen_unique_strings(1000, 2, 5, set(train_strings))
-    # Type B: 500 longer (6-8)
-    longer_strings = gen_unique_strings(500, 6, 8, set(train_strings))
+    # Type A: 1000 unseen (2-5) ; sorted for cross-process determinism
+    unseen_strings = sorted(gen_unique_strings(1000, 2, 5, set(train_strings)))
+    # Type B: 500 longer (6-8) ; sorted
+    longer_strings = sorted(gen_unique_strings(500, 6, 8, set(train_strings)))
     # Type C: 1000 seen strings (for phrasing generalization)
     seen_sample = random.sample(train_strings, 1000)
     

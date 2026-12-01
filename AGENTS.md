@@ -98,3 +98,38 @@ positive transfer findings and failed/inconclusive results with their original s
   without the owner's authorization.
 - Never force-push, falsify measurements, rewrite past research verdicts or alter
   `archive/pre-rebuild-2026-11-12`. Keep changes focused and reversible.
+
+## CogniGraph context rules (added by CogniGraph upgrade)
+
+How to read what you see (applies to every injected briefing and tool result):
+- Read the text word by word. Quote the exact line you rely on before you
+  interpret it. A heading is not evidence; the lines under it are.
+- Label every claim you use: STORED CLAIM (came from memory text) or
+  SOURCE-VERIFIED (you opened the current file). Repetition does not promote
+  one into the other.
+- If two parts of a briefing disagree, quote both and name the conflict. Do not
+  quietly pick the one that fits your plan.
+- A count like `KNOWN (2 of 8)` means six lines were dropped. Say that the
+  visible set is partial instead of treating it as the whole picture.
+- "Verify against current source" is an instruction to verify, not boilerplate.
+  A stale anchor warns that code moved; it does not prove a stored fact false.
+- A digest is a front page over the verbatim briefing below it. Read both: the
+  digest gives direction, the verbatim lines carry the evidence and IDs.
+
+What CogniGraph is for:
+- It is the project's PERSISTENT MEMORY across sessions: decisions, constraints,
+  components, freshness warnings, goals and check state. Use it to keep track of
+  the project, not as a checklist to satisfy.
+- It is also YOUR memory of mistakes. When you get something wrong — a wrong
+  flag, a stale fact you trusted, a test result you misread, a dead end — record
+  it immediately as negative knowledge: `memory_checkpoint_task(failures=...)`,
+  `memory_supersede` when you know the correction, `memory_flag_fact` when you
+  only suspect it. Tag a standalone mistake fact `known-failure` so the
+  guardrails lane and pre-coding briefing can surface it. That is how the next
+  session starts less mistaken.
+- Before a similar task, look for those failures and constraints first. An agent
+  that re-derives the same dead end has not learned from its memory.
+- "Evolving" means the corpus the next session reads gets better. It does NOT
+  mean the model's weights train: `evidence_type='agent'` never trains ranking,
+  and a green test alone is not proof that a fact helped.
+

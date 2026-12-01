@@ -196,12 +196,22 @@ def main():
         })
 
     # ---------- K0_FIRST / K0_LAST ----------
+    # Use varied synthetic tokens drawn from the shared KICD letter inventory.
+    # Train and dev tokens are DISJOINT strings, but every character is familiar,
+    # so the student must learn the positional rule (output first/last character),
+    # not memorize word->letter pairs. The answer is a copyable character already
+    # in the prompt — the operation that generalized in the copy experiments.
+    import random as _rng
+    trng = _rng.Random(20261118)
+    letters = LETTERS
+    tokens = sorted({''.join(trng.choice(letters) for _ in range(trng.randint(2, 5)))
+                     for _ in range(600)})
+    any_src = next(iter(sorted(source_ids))) if source_ids else ""
     for rule, ans in (("K0_FIRST", lambda w: w[0]), ("K0_LAST", lambda w: w[-1])):
-        src = {w: next(iter(word_sources.get(w, set())), "") for w in WORDS}
-        out = build_rows("k0", rule, WORDS, lambda w: (w,), ans,
+        out = build_rows("k0", rule, tokens, lambda w: (w,), ans,
                          lambda w, t: t.format(w=w),
                          lambda w, t: {"word": w, "template": t},
-                         lambda w: src.get(w, ""))
+                         lambda w: next(iter(sorted(word_sources.get(w[:2], set()))), any_src))
         for s in ("train", "development"):
             rows_by_level["k0"][s] += out[s]
 

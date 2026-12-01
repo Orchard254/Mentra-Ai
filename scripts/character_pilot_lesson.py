@@ -30,7 +30,7 @@ from mentra.data.documents import windows, answer_windows
 
 DATA = ROOT / 'datasets/curricula/character_pilot'
 LEDGER = ROOT / 'output/academy/ledger'
-ACCEPTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+ACCEPTED_WEIGHTS = 'cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4'
 CHAR_ALPHA_WEIGHTS = 'da8fb88d24ad9d2e116c1655b145de8aa5c4f3f3c3b473b0e346907f8963d285'
 CHAR_WORD_WEIGHTS = '493d6845789c5f435206f648f19cb7cb10c2a9cd0eb07f3d9e3b86474bd49125'
 CHAR_CASE_WEIGHTS = '853e312c5f0d028a628ada43dea650025974f190af4f9c0faf0c6d1e01d1b961'
@@ -41,7 +41,10 @@ CHAR_CASE_CONVERT_WEIGHTS = '0178cefc6e629e77555ef8aaf636e24fef14eb1ef15aef475e9
 CHAR_CASE_PAIR_WEIGHTS = 'ad8fd2634d7ada9173c26343a3a20266dabb2964e5e0a081cef0766658840bdf'
 CHAR_CASE_CONCAT_WEIGHTS = 'b1e371e3b28f5975bdd1f975dd27d894c9b17045101227990d6762836507add1'
 CHAR_CASE_CONVERT_FULL_WEIGHTS = '651ad51b8a430c688f416bf9478e2eaa2dcb98826f9d750fbbc90887d2250280'
-VALID_PARENT_WEIGHTS = [ACCEPTED_WEIGHTS, CHAR_ALPHA_WEIGHTS, CHAR_WORD_WEIGHTS, CHAR_CASE_WEIGHTS, CHAR_COMPOSITION_WEIGHTS, CHAR_POSITION_WEIGHTS, CHAR_FILL_SINGLE_WEIGHTS, CHAR_CASE_CONVERT_WEIGHTS, CHAR_CASE_PAIR_WEIGHTS, CHAR_CASE_CONCAT_WEIGHTS, CHAR_CASE_CONVERT_FULL_WEIGHTS]
+CHAR_BLEND_VC_CV_WEIGHTS = '2365c1ca1fd54ff1158d3062c43c9594c4481022779a5c92cb17c3579de875c7'
+CHAR_CVC_ASSEMBLY_WEIGHTS = 'cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4'
+VALID_PARENT_WEIGHTS = [ACCEPTED_WEIGHTS, CHAR_ALPHA_WEIGHTS, CHAR_WORD_WEIGHTS, CHAR_CASE_WEIGHTS, CHAR_COMPOSITION_WEIGHTS, CHAR_POSITION_WEIGHTS, CHAR_FILL_SINGLE_WEIGHTS, CHAR_CASE_CONVERT_WEIGHTS, CHAR_CASE_PAIR_WEIGHTS, CHAR_CASE_CONCAT_WEIGHTS, CHAR_CASE_CONVERT_FULL_WEIGHTS,
+CHAR_BLEND_VC_CV_WEIGHTS, CHAR_CVC_ASSEMBLY_WEIGHTS]
 PARENT_CHECKPOINT_DEFAULT = None
 
 
@@ -77,6 +80,8 @@ def main():
     ap.add_argument('--control', action='store_true', help='Run control arm (swapped answers)')
     ap.add_argument('--data-dir', type=str, default=None, help='Override data directory')
     ap.add_argument('--replay-data-dir', type=str, default=None, help='Override replay data directory for character-alpha rehearsal')
+    ap.add_argument('--replay-percent', type=int, default=15, help='Rehearsal replay percentage (default 15)')
+    ap.add_argument('--early-stopping-patience', type=int, default=3, help='Early stopping patience (default 3; set high to disable)')
     args = ap.parse_args()
 
     # Enforce seed=42: LanguageOptions locks the optimizer seed to 42.
@@ -127,8 +132,11 @@ def main():
     training_ids = tuple(r['id'] for r in train_rows)
     dev_ids = tuple(r['id'] for r in dev_rows)
 
+    # Parent checkpoint file sha (not the grandparent's). Required for ledger
+    # parent verification (review_candidate / record_decision).
+    from mentra.artifacts.checkpoints import file_sha256 as _fsha
     origin = {**est, 'replay_ids': replay_ids, 'retention_ids': (),
-              'parent': {'sha256': est.get('parent', {}).get('sha256', ''),
+              'parent': {'sha256': _fsha(args.parent_checkpoint),
                          'weights_sha256': est['weights_sha256'],
                          'lesson_id': est['lesson_id'],
                          'path': args.parent_checkpoint}}
@@ -146,8 +154,9 @@ def main():
         training_ids=training_ids, development_ids=dev_ids,
         answer_masked=True, allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=600.0,
-        early_stopping_patience=3,
+        early_stopping_patience=args.early_stopping_patience,
         early_stopping_min_delta=0.001,
+        replay_percent=args.replay_percent,
     )
 
     t0 = time.time()

@@ -42,6 +42,7 @@ class LanguageOptions:
     development_ids: tuple[str, ...] = ()
     early_stopping_patience: int = 5
     early_stopping_min_delta: float = 0.001
+    replay_percent: int = 15
 
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 1024
@@ -68,6 +69,8 @@ class LanguageOptions:
             raise ValueError('early_stopping_patience must be a positive integer')
         if not math.isfinite(self.early_stopping_min_delta) or self.early_stopping_min_delta < 0:
             raise ValueError('early_stopping_min_delta must be a non-negative finite number')
+        if type(self.replay_percent) is not int or not (0 <= self.replay_percent <= 50):
+            raise ValueError('replay_percent must be an int in [0, 50]')
 
 
 def engine_fingerprint() -> str:
@@ -248,7 +251,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
         budget = options.batch_size if options.answer_masked else options.batch_size * options.sequence_length
-        old_budget = (step * budget * 15 // 100 - replay_presented) if replay_data else 0
+        old_budget = (step * budget * options.replay_percent // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
         if options.answer_masked:
             x, y = sample_rows(micro_train_data, new_budget, rng) if new_budget else (None, None)
@@ -287,6 +290,15 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                             'development': next_token_metrics(model, dev_data),
                             **({'teacher_update': _teacher_update} if _teacher_update else {})})
             current_updates = [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]
+            # Early stopping: stop if development loss has not improved for
+            # early_stopping_patience consecutive evaluations.
+            dev_loss = history[-1]['development'].get('loss', float('inf'))
+            if dev_loss < es_best_loss - options.early_stopping_min_delta:
+                es_best_loss = dev_loss
+                es_patience_count = 0
+            else:
+                es_patience_count += 1
+            early_stopped = es_patience_count >= options.early_stopping_patience
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
@@ -300,19 +312,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'max_new_tokens': 40, 'prompt': 'The'}, 'replay_presented': replay_presented,
                           'new_presented': new_presented, 'replay_ids': replay_ids,
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
-                          bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': 15 if replay else 0,
-                          'instructional_updates': current_updates}
+                          bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': options.replay_percent if replay else 0,
+                          'instructional_updates': current_updates, 'early_stopped': early_stopped}
             last_checkpoint = save(checkpoint, output)
-
-            # Early stopping: stop if development loss has not improved for
-            # early_stopping_patience consecutive evaluations.
-            dev_loss = history[-1]['development'].get('loss', float('inf'))
-            if dev_loss < es_best_loss - options.early_stopping_min_delta:
-                es_best_loss = dev_loss
-                es_patience_count = 0
-            else:
-                es_patience_count += 1
-            if es_patience_count >= options.early_stopping_patience:
+            if early_stopped:
                 stop = step
                 break
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,

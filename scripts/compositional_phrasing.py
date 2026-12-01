@@ -20,7 +20,6 @@ from dataclasses import dataclass, field
 from enum import Enum
 from typing import Optional
 
-
 class StringPosition(Enum):
     """Where the string appears in the prompt."""
     AFTER_VERB = "after_verb"       # Verb {w}...
@@ -31,7 +30,6 @@ class StringPosition(Enum):
     DUPLICATED = "duplicated"       # {w}... {w}...
     END = "end"                     # ... {w}
     START = "start"                 # {w} ...verb...
-
 
 class TrailingWords(Enum):
     """Trailing words after the string."""
@@ -46,7 +44,6 @@ class TrailingWords(Enum):
     UNCHANGED = "unchanged"         # "unchanged"
     NO_CHANGES = "no_changes"       # "no changes"
 
-
 class Punctuation(Enum):
     """Ending punctuation."""
     PERIOD = "period"               # .
@@ -54,7 +51,6 @@ class Punctuation(Enum):
     EXCLAMATION = "exclamation"     # !
     NONE = "none"                   # no punctuation
     COMMA = "comma"                 # ,
-
 
 class Verb(Enum):
     """Action verb."""
@@ -70,7 +66,6 @@ class Verb(Enum):
     PRODUCE = "produce"
     REWRITE = "rewrite"
     MAKE_COPY = "make_copy"         # "Make an exact copy of"
-
 
 @dataclass(frozen=True)
 class PhrasingTemplate:
@@ -120,7 +115,6 @@ class PhrasingTemplate:
         punct = _PUNCTUATION_STRINGS[self.punctuation]
         return f"{core}{punct}"
 
-
 # String representations
 _VERB_STRINGS = {
     Verb.COPY: "Copy",
@@ -158,23 +152,14 @@ _PUNCTUATION_STRINGS = {
     Punctuation.COMMA: ",",
 }
 
-
 # Structure families for held-out evaluation
+_N = TrailingWords.NONE
 STRUCTURE_FAMILIES = {
-    "as_is": [TrailingWords.AS_IS],
+    "as_is": [TrailingWords.AS_IS], "please": [TrailingWords.PLEASE], "verbatim": [TrailingWords.VERBATIM],
     "exactly": [TrailingWords.EXACTLY, TrailingWords.AS_WRITTEN, TrailingWords.WORD_FOR_WORD],
-    "please": [TrailingWords.PLEASE],
-    "verbatim": [TrailingWords.VERBATIM],
-    "exact_copy": [TrailingWords.EXACT_COPY],
-    "unchanged": [TrailingWords.UNCHANGED, TrailingWords.NO_CHANGES],
-    "no_trailing": [TrailingWords.NONE],
-    "arrow": [TrailingWords.NONE],  # arrow structure uses ARROW position
-    "duplicated": [TrailingWords.NONE],  # duplicated structure
-    "quoted": [TrailingWords.NONE],  # quoted structure
-    "colon": [TrailingWords.NONE],  # colon structure
-    "before_verb": [TrailingWords.NONE],  # string before verb
+    "exact_copy": [TrailingWords.EXACT_COPY], "unchanged": [TrailingWords.UNCHANGED, TrailingWords.NO_CHANGES],
+    "no_trailing": [_N], "arrow": [_N], "duplicated": [_N], "quoted": [_N], "colon": [_N], "before_verb": [_N],
 }
-
 
 def generate_all_templates() -> list[PhrasingTemplate]:
     """Generate all compositional phrasing templates (100+ structures).
@@ -209,7 +194,6 @@ def generate_all_templates() -> list[PhrasingTemplate]:
     
     return templates
 
-
 def _get_structure_family(verb: Verb, pos: StringPosition, trailing: TrailingWords) -> str:
     """Assign a structure family for held-out evaluation."""
     if trailing == TrailingWords.AS_IS:
@@ -235,7 +219,6 @@ def _get_structure_family(verb: Verb, pos: StringPosition, trailing: TrailingWor
     if pos in (StringPosition.BEFORE_VERB, StringPosition.START):
         return "before_verb"
     return "no_trailing"
-
 
 def all_families(template: PhrasingTemplate) -> set[str]:
     """ALL structure-family memberships of a template (not just one).
@@ -272,17 +255,14 @@ def all_families(template: PhrasingTemplate) -> set[str]:
         fams.add("no_trailing")
     return fams
 
-
 # Families whose answer is NOT unambiguously defined; keep only if caller defines
 # expected output explicitly. `duplicated` (string appears twice) risks w vs w w.
 AMBIGUOUS_FAMILIES = {"duplicated"}
-
 
 def generate_structure_family(family: str, w: str = "{w}") -> list[str]:
     """Generate all phrasings in a specific structure family."""
     templates = generate_all_templates()
     return [t.format(w) for t in templates if family in all_families(t)]
-
 
 def assert_no_leakage(
     training_templates: list[PhrasingTemplate],
@@ -308,7 +288,6 @@ def assert_no_leakage(
         for s in train_strings:
             if s.strip() in eval_set:
                 raise AssertionError(f"eval template leaked into training: {s!r}")
-
 
 def generate_training_phrasings(
     n: int = 100,
@@ -343,7 +322,6 @@ def generate_training_phrasings(
     sampled = rng.sample(available, n)
     assert_no_leakage(sampled, held_out_families)
     return [t.format("{w}") for t in sampled]
-
 
 def generate_heldout_eval(
     families: list[str],
@@ -386,52 +364,23 @@ def generate_heldout_eval(
     
     return eval_rows
 
-
 def main():
-    """Print statistics about generated phrasings."""
-    templates = generate_all_templates()
-    print(f"Total templates generated: {len(templates)}")
-    print(f"Unique phrasings (with {{w}}): {len(set(t.format('{w}') for t in templates))}")
-    
-    # Count by structure family
+    """Print statistics about generated phrasings (demo; core APIs above)."""
     from collections import Counter
-    family_counts = Counter(t.structure_family for t in templates)
-    print(f"\nStructure families ({len(family_counts)}):")
-    for family, count in sorted(family_counts.items()):
-        print(f"  {family}: {count}")
-    
-    # Count by verb
-    verb_counts = Counter(t.verb.value for t in templates)
-    print(f"\nVerbs ({len(verb_counts)}):")
-    for verb, count in sorted(verb_counts.items()):
-        print(f"  {verb}: {count}")
-    
-    # Count by position
-    pos_counts = Counter(t.string_position.value for t in templates)
-    print(f"\nString positions ({len(pos_counts)}):")
-    for pos, count in sorted(pos_counts.items()):
-        print(f"  {pos}: {count}")
-    
-    # Count by trailing
-    trail_counts = Counter(t.trailing_words.value for t in templates)
-    print(f"\nTrailing words ({len(trail_counts)}):")
-    for trail, count in sorted(trail_counts.items()):
-        print(f"  {trail}: {count}")
-    
-    # Show samples
-    print(f"\nSample phrasings:")
+    templates = generate_all_templates()
+    print(f"Total templates generated: {len(templates)}; "
+          f"unique {{w}}: {len({t.format('{w}') for t in templates})}")
+    for label, keyfn in [("structure family", lambda t: t.structure_family),
+                         ("verb", lambda t: t.verb.value),
+                         ("string position", lambda t: t.string_position.value),
+                         ("trailing words", lambda t: t.trailing_words.value)]:
+        counts = Counter(keyfn(t) for t in templates)
+        print(f"\n{label} ({len(counts)}):")
+        for k, n in sorted(counts.items()):
+            print(f"  {k}: {n}")
+    print("\nSample phrasings:")
     for t in templates[:10]:
         print(f"  {t.format('test')}")
-    
-    # Show held-out families
-    print(f"\n'as_is' family samples:")
-    for s in generate_structure_family("as_is", "test")[:5]:
-        print(f"  {s}")
-    
-    print(f"\n'exactly' family samples:")
-    for s in generate_structure_family("exactly", "test")[:5]:
-        print(f"  {s}")
-
 
 if __name__ == '__main__':
     main()

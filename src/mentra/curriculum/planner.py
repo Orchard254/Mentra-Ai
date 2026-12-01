@@ -26,7 +26,12 @@ class RetentionPolicy:
 def verdict(state: dict, before: dict, after: dict, policy: RetentionPolicy) -> tuple[bool, list[str]]:
     first, last = state['loss_history'][0], state['loss_history'][-1]
     reasons = []
-    if state['step'] != state['protocol']['total_steps'] or state['step'] < 1:
+    # A lesson that converged early (early_stopped=True) is complete even if
+    # it did not consume the full declared budget. Otherwise the declared budget
+    # must be fully consumed.
+    budget_complete = (state.get('early_stopped') is True) or (
+        state['step'] == state['protocol']['total_steps'] and state['step'] >= 1)
+    if not budget_complete or state['step'] < 1:
         reasons.append('incomplete_lesson_budget')
     if state['weights_sha256'] == state['initial_weights_sha256']:
         reasons.append('no_native_update')

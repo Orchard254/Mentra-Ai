@@ -30,7 +30,7 @@ from mentra.tokenization.bpe import ByteBPE
 from mentra.tokenization.byte_level import ByteLevelTokenizer, sample_bytes
 
 
-ACCEPTED_WEIGHTS = 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+ACCEPTED_WEIGHTS = 'cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4'
 DATA = ROOT / 'datasets/curricula/character_sequences'
 CHAR_ALPHA_DATA = ROOT / 'datasets/curricula/character_alpha'
 

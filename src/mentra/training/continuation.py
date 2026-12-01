@@ -87,7 +87,8 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
             raise ValueError('candidate sources changed')
         presentations = child['step'] * child['protocol']['batch_size'] * child['protocol']['sequence_length']
-        if (child['replay_presented'] != presentations * 15 // 100 or
+        replay_pct = child.get('replay_policy_percent', 15)
+        if (child['replay_presented'] != presentations * replay_pct // 100 or
             child['replay_presented'] + child['new_presented'] != presentations):
             raise ValueError('recovered candidate replay accounting mismatch')
         ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))

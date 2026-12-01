@@ -1,0 +1,21 @@
+{
+  "schema": "mentra-v2-development-acceptance",
+  "status": "accepted_development",
+  "checkpoint": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-convert-full-v1\\real\\seed-42\\step-00001200.pt",
+  "checkpoint_sha256": "b598883157054250d3902321c1271326fd7c116206cbab7804f6b34b6170a6e7",
+  "weights_sha256": "651ad51b8a430c688f416bf9478e2eaa2dcb98826f9d750fbbc90887d2250280",
+  "lesson_id": "V1/character-pilot",
+  "parent_checkpoint_sha256": null,
+  "previous_decision_digest": null,
+  "policy": {
+    "max_loss_increase": 0.25,
+    "min_new_improvement": 0.0
+  },
+  "retention_before": {},
+  "retention_after": {},
+  "reasons": [],
+  "profile": "foundation",
+  "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+  "review": "owner-authorized self-review, not independent confirmation",
+  "digest": "beb608781e76f872fa37a1f894b6746d0a54cd786ad593645126f4cc1e9306cf"
+}

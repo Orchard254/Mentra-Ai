@@ -102,14 +102,10 @@ class PhrasingTemplate:
         else:
             core = f"{v} {w}"
         
-        # Add trailing words
+        # Add trailing words (always at end; no-op if empty)
         trailing = _TRAILING_STRINGS[self.trailing_words]
         if trailing:
-            if self.string_position in (StringPosition.BEFORE_VERB, StringPosition.START, StringPosition.DUPLICATED):
-                # For before-verb positions, trailing goes at end
-                core = f"{core} {trailing}"
-            else:
-                core = f"{core} {trailing}"
+            core = f"{core} {trailing}"
         
         # Add punctuation
         punct = _PUNCTUATION_STRINGS[self.punctuation]
@@ -306,20 +302,26 @@ def generate_training_phrasings(
     """
     if held_out_families is None:
         held_out_families = set()
+    if n < 100:
+        raise ValueError(f"n>=100 required for 100+ compositional training phrasings, got n={n}")
     
     rng = random.Random(seed)
     templates = generate_all_templates()
     
-    # Filter out held-out families: exclude templates in ANY held-out family
+    # Exclude ANY held-out family; dedup normalized strings; NO replacement.
     available = [t for t in templates if not (all_families(t) & held_out_families)]
-    
-    if len(available) < n:
-        # Generate enough by sampling with replacement
-        chosen = available[:] + [rng.choice(available) for _ in range(n - len(available))]
-        assert_no_leakage(chosen, held_out_families)
-        return [t.format("{w}") for t in chosen][:n]
-    
-    sampled = rng.sample(available, n)
+    seen: set[str] = set()
+    uniq: list[PhrasingTemplate] = []
+    for t in available:
+        k = t.format("{w}").strip()
+        if k not in seen:
+            seen.add(k)
+            uniq.append(t)
+    if not uniq:
+        raise ValueError("no available training templates after held-out filtering")
+    if len(uniq) < n:
+        raise ValueError(f"requested n={n} but only {len(uniq)} unique non-held-out templates")
+    sampled = rng.sample(uniq, n)
     assert_no_leakage(sampled, held_out_families)
     return [t.format("{w}") for t in sampled]
 

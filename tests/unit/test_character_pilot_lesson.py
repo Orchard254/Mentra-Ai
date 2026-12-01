@@ -30,7 +30,8 @@ def test_supports_control_arm():
 
 
 def test_accepted_weights_frozen():
-    assert cpl.ACCEPTED_WEIGHTS == 'c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990'
+    # accepted V2 baseline is cd29634 (committed + runtime + AGENTS); was stale c91a3c2d
+    assert cpl.ACCEPTED_WEIGHTS == 'cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4'
 
 
 def test_answer_masked():

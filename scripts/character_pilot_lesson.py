@@ -133,7 +133,7 @@ def main():
     dev_ids = tuple(r['id'] for r in dev_rows)
 
     # Parent checkpoint file sha (not the grandparent's). Required for ledger
-    # parent verification (review_candidate / record_decision).
+    # parent verification (review_candidate; no ledger write here).
     from mentra.artifacts.checkpoints import file_sha256 as _fsha
     origin = {**est, 'replay_ids': replay_ids, 'retention_ids': (),
               'parent': {'sha256': _fsha(args.parent_checkpoint),

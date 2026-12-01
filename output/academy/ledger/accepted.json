@@ -1,21 +1,57 @@
 {
-  "schema": "mentra-v2-development-acceptance",
-  "status": "accepted_development",
-  "checkpoint": "C:\\PROJECT\\Mentra-Ai\\output\\character-case-convert-full-v1\\real\\seed-42\\step-00001200.pt",
-  "checkpoint_sha256": "b598883157054250d3902321c1271326fd7c116206cbab7804f6b34b6170a6e7",
-  "weights_sha256": "651ad51b8a430c688f416bf9478e2eaa2dcb98826f9d750fbbc90887d2250280",
-  "lesson_id": "V1/character-pilot",
-  "parent_checkpoint_sha256": null,
-  "previous_decision_digest": null,
+  "academy_qualification": {
+    "passed": true,
+    "plan_sha256": "fa230feba88afe49fe038a6a354f48aac90e7485bc2fc912f68888b2b3b8b651",
+    "reasons": [],
+    "schema": "mentra-academy-qualification-v1",
+    "unseen_exams": {
+      "broken_chain": {
+        "exact_accuracy": 1.0,
+        "termination_rate": 1.0
+      },
+      "held_template": {
+        "exact_accuracy": 0.9875,
+        "termination_rate": 1.0
+      },
+      "sealed_threehop": {
+        "exact_accuracy": 1.0,
+        "termination_rate": 1.0
+      }
+    }
+  },
+  "checkpoint": "C:\\PROJECT\\Mentra-Ai\\output\\three-hop-v1\\seed-27182\\step-00002800.pt",
+  "checkpoint_sha256": "9595fb7f88a79612b161822d8bce402a0fb73b9b640a4557e65fca86e16e558c",
+  "lesson_id": "V2/comprehension/three-hop-integration",
+  "parent_checkpoint_sha256": "2284a6a14b4545e27c78668dbd82827c79fae047f803d5f1fdbfed04179f2850",
   "policy": {
-    "max_loss_increase": 0.25,
+    "max_loss_increase": 0.4,
     "min_new_improvement": 0.0
   },
-  "retention_before": {},
-  "retention_after": {},
-  "reasons": [],
+  "previous_decision_digest": "90bdb57d1477132f400b7be5a372293d3b99ce6210a6e47428b683ab94fed3fa",
   "profile": "foundation",
-  "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+  "reasons": [],
+  "retention_after": {
+    "letters": {
+      "loss": 4.943299710903412,
+      "perplexity": 140.2322127297448,
+      "scope": "public development, not sealed qualification; bounded deterministic row sample",
+      "source_sha256": "f40fb9d7de55d727a29d2780c5534fcdec37bd8f49864e6c60bc0c77e872bbf8",
+      "tokens": 4680
+    }
+  },
+  "retention_before": {
+    "letters": {
+      "loss": 4.936704205091183,
+      "perplexity": 139.31035376050866,
+      "scope": "public development, not sealed qualification; bounded deterministic row sample",
+      "source_sha256": "f40fb9d7de55d727a29d2780c5534fcdec37bd8f49864e6c60bc0c77e872bbf8",
+      "tokens": 4680
+    }
+  },
   "review": "owner-authorized self-review, not independent confirmation",
-  "digest": "beb608781e76f872fa37a1f894b6746d0a54cd786ad593645126f4cc1e9306cf"
+  "schema": "mentra-v2-development-acceptance",
+  "scope": "development continuation only; not V1/F2/K0 or sentence mastery",
+  "status": "accepted_development",
+  "weights_sha256": "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990",
+  "digest": "d5af9b170e3e171c6ab42efc9f56692d35dfa566ff77dfa3a4eec77fa08095da"
 }

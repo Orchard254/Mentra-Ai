@@ -1,0 +1,521 @@
+{
+  "lesson_id": "V1/character-compose-control",
+  "arm": "control",
+  "seed": 42,
+  "requested_seed": 42,
+  "steps": 1200,
+  "completed_steps": 600,
+  "checkpoint_global_step": 87020,
+  "wall_time_sec": 141.64,
+  "train_reproduction": null,
+  "dev_transfer": {
+    "acc": 0.0,
+    "hits": 0,
+    "total": 2058
+  },
+  "weights": "6edd7b6489ad87963ec2ccc589448ddbb70bed615852ac57d9d3c4cd439da141",
+  "checkpoint": "output\\character-compose-v1-control\\real\\seed-42\\step-00000600.pt",
+  "parent_weights": "651ad51b8a430c688f416bf9478e2eaa2dcb98826f9d750fbbc90887d2250280",
+  "parent_path": "output/character-case-convert-full-v1/real/seed-42/step-00001200.pt",
+  "comparison_metadata": {
+    "arm": "control",
+    "parent_weights_sha256": "651ad51b8a430c688f416bf9478e2eaa2dcb98826f9d750fbbc90887d2250280",
+    "requested_steps": 1200,
+    "completed_steps": 600,
+    "checkpoint_global_step": 87020,
+    "training_dataset_sha256": "c0f2fa5eeaf247925d81fc5c3df5c189bc8cf9759cac3be50744b664e2f94bb0",
+    "composition_dataset_sha256": "70f624fd972458f9ca4b0e4cf589d624469f6267937fef9bd6eca85ffd049c4f",
+    "continuation_dataset_sha256": "c0f2fa5eeaf247925d81fc5c3df5c189bc8cf9759cac3be50744b664e2f94bb0",
+    "retention_dataset_sha256": "c0f2fa5eeaf247925d81fc5c3df5c189bc8cf9759cac3be50744b664e2f94bb0",
+    "tokenizer_sha256": "fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534",
+    "batch_size": 8,
+    "learning_rate": 0.0003,
+    "sequence_length": 64,
+    "profile": "foundation",
+    "eval_every": 120,
+    "early_stopping_patience": 3,
+    "early_stopping_min_delta": 0.001,
+    "max_runtime_seconds": 600.0,
+    "answer_masked": true,
+    "stages": [
+      "letters"
+    ],
+    "seed": 42
+  },
+  "dev_groups": {
+    "A": {
+      "group": "control-Group A",
+      "exact_acc": 0.0,
+      "hits": 0,
+      "total": 366,
+      "element_acc": 0.1197,
+      "position_acc": 0.1086,
+      "length_acc": 0.3824,
+      "excess_chars_avg": 0.2896,
+      "failing": [
+        {
+          "prompt": "What UPPERCASE sequence do these letters make: C B A",
+          "expected": "CBA",
+          "got": "c"
+        },
+        {
+          "prompt": "Produce this UPPERCASE sequence: C B A",
+          "expected": "CBA",
+          "got": "cdefg"
+        },
+        {
+          "prompt": "Turn these UPPERCASE letters into a sequence: C B A",
+          "expected": "CBA",
+          "got": "c"
+        },
+        {
+          "prompt": "What sequence do these letters make: c b a",
+          "expected": "cba",
+          "got": "c"
+        },
+        {
+          "prompt": "Produce this sequence: c b a",
+          "expected": "cba",
+          "got": "c"
+        },
+        {
+          "prompt": "Turn these letters into a sequence: c b a",
+          "expected": "cba",
+          "got": "c"
+        },
+        {
+          "prompt": "What UPPERCASE sequence do these letters make: D C B",
+          "expected": "DCB",
+          "got": "de"
+        },
+        {
+          "prompt": "Produce this UPPERCASE sequence: D C B",
+          "expected": "DCB",
+          "got": "defgh"
+        },
+        {
+          "prompt": "Turn these UPPERCASE letters into a sequence: D C B",
+          "expected": "DCB",
+          "got": "defgh"
+        },
+        {
+          "prompt": "What sequence do these letters make: d c b",
+          "expected": "dcb",
+          "got": "d"
+        }
+      ]
+    },
+    "B": {
+      "group": "control-Group B",
+      "exact_acc": 0.0,
+      "hits": 0,
+      "total": 660,
+      "element_acc": 0.1241,
+      "position_acc": 0.1138,
+      "length_acc": 0.499,
+      "excess_chars_avg": 0.7727,
+      "failing": [
+        {
+          "prompt": "Compose these UPPERCASE letters: A C E",
+          "expected": "ACE",
+          "got": "aefg"
+        },
+        {
+          "prompt": "Make a UPPERCASE sequence from: A C E",
+          "expected": "ACE",
+          "got": "a"
+        },
+        {
+          "prompt": "Combine these UPPERCASE letters: A C E",
+          "expected": "ACE",
+          "got": "aefgh"
+        },
+        {
+          "prompt": "Write these UPPERCASE letters together: A C E",
+          "expected": "ACE",
+          "got": "a"
+        },
+        {
+          "prompt": "Form a UPPERCASE sequence: A C E",
+          "expected": "ACE",
+          "got": "abcdefgh"
+        },
+        {
+          "prompt": "Assemble: A C E",
+          "expected": "ACE",
+          "got": "a"
+        },
+        {
+          "prompt": "Compose these lowercase letters: a c e",
+          "expected": "ace",
+          "got": "a"
+        },
+        {
+          "prompt": "Make a sequence from: a c e",
+          "expected": "ace",
+          "got": "a"
+        },
+        {
+          "prompt": "Combine these lowercase letters: a c e",
+          "expected": "ace",
+          "got": "a"
+        },
+        {
+          "prompt": "Write these letters together: a c e",
+          "expected": "ace",
+          "got": "a"
+        }
+      ]
+    },
+    "C": {
+      "group": "control-Group C",
+      "exact_acc": 0.0,
+      "hits": 0,
+      "total": 306,
+      "element_acc": 0.1315,
+      "position_acc": 0.1257,
+      "length_acc": 0.4343,
+      "excess_chars_avg": 0.7124,
+      "failing": [
+        {
+          "prompt": "What UPPERCASE sequence do these letters make: A D G",
+          "expected": "ADG",
+          "got": "a"
+        },
+        {
+          "prompt": "Produce this UPPERCASE sequence: A D G",
+          "expected": "ADG",
+          "got": "a"
+        },
+        {
+          "prompt": "Turn these UPPERCASE letters into a sequence: A D G",
+          "expected": "ADG",
+          "got": "a"
+        },
+        {
+          "prompt": "What sequence do these letters make: a d g",
+          "expected": "adg",
+          "got": "a"
+        },
+        {
+          "prompt": "Produce this sequence: a d g",
+          "expected": "adg",
+          "got": "a"
+        },
+        {
+          "prompt": "Turn these letters into a sequence: a d g",
+          "expected": "adg",
+          "got": "a"
+        },
+        {
+          "prompt": "What UPPERCASE sequence do these letters make: B E H",
+          "expected": "BEH",
+          "got": "bcdefgh"
+        },
+        {
+          "prompt": "Produce this UPPERCASE sequence: B E H",
+          "expected": "BEH",
+          "got": "bcdefgh"
+        },
+        {
+          "prompt": "Turn these UPPERCASE letters into a sequence: B E H",
+          "expected": "BEH",
+          "got": "bc"
+        },
+        {
+          "prompt": "What sequence do these letters make: b e h",
+          "expected": "beh",
+          "got": "b"
+        }
+      ]
+    },
+    "D": {
+      "group": "control-Group D",
+      "exact_acc": 0.0,
+      "hits": 0,
+      "total": 66,
+      "element_acc": 0.0853,
+      "position_acc": 0.0853,
+      "length_acc": 0.3209,
+      "excess_chars_avg": 0.197,
+      "failing": [
+        {
+          "prompt": "Compose these UPPERCASE letters: A B C B A",
+          "expected": "ABCBA",
+          "got": "aefgh"
+        },
+        {
+          "prompt": "Make a UPPERCASE sequence from: A B C B A",
+          "expected": "ABCBA",
+          "got": "a"
+        },
+        {
+          "prompt": "Combine these UPPERCASE letters: A B C B A",
+          "expected": "ABCBA",
+          "got": "aefgh"
+        },
+        {
+          "prompt": "Write these UPPERCASE letters together: A B C B A",
+          "expected": "ABCBA",
+          "got": "a"
+        },
+        {
+          "prompt": "Form a UPPERCASE sequence: A B C B A",
+          "expected": "ABCBA",
+          "got": "abcdefg"
+        },
+        {
+          "prompt": "Assemble: A B C B A",
+          "expected": "ABCBA",
+          "got": "a"
+        },
+        {
+          "prompt": "Compose these lowercase letters: a b c b a",
+          "expected": "abcba",
+          "got": "a"
+        },
+        {
+          "prompt": "Make a sequence from: a b c b a",
+          "expected": "abcba",
+          "got": "a"
+        },
+        {
+          "prompt": "Combine these lowercase letters: a b c b a",
+          "expected": "abcba",
+          "got": "a"
+        },
+        {
+          "prompt": "Write these letters together: a b c b a",
+          "expected": "abcba",
+          "got": "a"
+        }
+      ]
+    },
+    "E": {
+      "group": "control-Group E",
+      "exact_acc": 0.0,
+      "hits": 0,
+      "total": 660,
+      "element_acc": 0.0751,
+      "position_acc": 0.0694,
+      "length_acc": 0.5892,
+      "excess_chars_avg": 0.103,
+      "failing": [
+        {
+          "prompt": "Compose these UPPERCASE letters: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "aefgh"
+        },
+        {
+          "prompt": "Make a UPPERCASE sequence from: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "aefgh"
+        },
+        {
+          "prompt": "Combine these UPPERCASE letters: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "aefghefg"
+        },
+        {
+          "prompt": "Write these UPPERCASE letters together: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "aefghef"
+        },
+        {
+          "prompt": "Form a UPPERCASE sequence: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "abcdefg"
+        },
+        {
+          "prompt": "Assemble: A B C D E F",
+          "expected": "ABCDEF",
+          "got": "abcdef"
+        },
+        {
+          "prompt": "Compose these lowercase letters: a b c d e f",
+          "expected": "abcdef",
+          "got": "a"
+        },
+        {
+          "prompt": "Make a sequence from: a b c d e f",
+          "expected": "abcdef",
+          "got": "a"
+        },
+        {
+          "prompt": "Combine these lowercase letters: a b c d e f",
+          "expected": "abcdef",
+          "got": "a"
+        },
+        {
+          "prompt": "Write these letters together: a b c d e f",
+          "expected": "abcdef",
+          "got": "a"
+        }
+      ]
+    }
+  },
+  "retention": {
+    "retention_acc": 1.0,
+    "hits": 208,
+    "total": 208,
+    "per_char": {
+      "a": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "b": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "c": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "d": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "e": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "f": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "g": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "h": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "i": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "j": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "k": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "l": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "m": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "n": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "o": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "p": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "q": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "r": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "s": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "t": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "u": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "v": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "w": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "x": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "y": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      },
+      "z": {
+        "acc": 1.0,
+        "hits": 8,
+        "total": 8,
+        "all_pass": true
+      }
+    },
+    "all_chars_pass": true
+  }
+}

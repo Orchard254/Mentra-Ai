@@ -308,8 +308,10 @@ def generate_training_phrasings(
     rng = random.Random(seed)
     templates = generate_all_templates()
     
-    # Exclude ANY held-out family; dedup normalized strings; NO replacement.
-    available = [t for t in templates if not (all_families(t) & held_out_families)]
+    # Exclude ANY held-out family; DROP ambiguous `duplicated`; dedup; NO replacement.
+    available = [t for t in templates
+                 if not (all_families(t) & held_out_families)
+                 and 'duplicated' not in all_families(t)]  # duplicated output not provably unambiguous
     seen: set[str] = set()
     uniq: list[PhrasingTemplate] = []
     for t in available:

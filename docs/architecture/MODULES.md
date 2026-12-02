@@ -26,7 +26,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
 | Teachers | `teachers` | Implemented (provider-neutral decision engine; two deterministic local policies, wired into the native lesson runner) | independently verified new lesson catalogs and real retention evidence after training; external paid provider adapters require owner approval; V2 TRAIN answer-key adapter is not a mastery evaluator |
 | Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
-| Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
+| Continual memory | `memory` | Experimental implementation | frozen-base adaptive residual sidecar; compare retention/adaptation against shared fine-tuning and replay before any product integration |
 | Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
 | Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
 | Interfaces | `interfaces` | Implemented (CLI with config-driven `v2 adaptive-lesson`, local V2 student, grading and sealed transfer/retention assessor adapters) | HTTP API only after security and model readiness |

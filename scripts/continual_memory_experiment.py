@@ -9,7 +9,7 @@ from pathlib import Path
 
 import torch
 
-from mentra.artifacts.checkpoints import file_sha256
+from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256
 from mentra.artifacts.language import atomic_json, load, restore_model, tokenizer_from_state, weights_digest
 from mentra.data.documents import STAGES, load_documents, select, windows
 from mentra.memory.continual import (
@@ -129,7 +129,7 @@ def run(args) -> dict:
                 "config": state["config"],
                 "model": {key: value.detach().cpu() for key, value in model.state_dict().items()},
             }
-            torch.save(payload, candidate)
+            atomic_torch_save(payload, candidate)
             adapter_sha = file_sha256(candidate)
             candidate_kind = "full_model_candidate"
         report["conditions"][condition] = {

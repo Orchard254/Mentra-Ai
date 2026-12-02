@@ -121,7 +121,8 @@ class LanguageModel(nn.Module):
         if isinstance(module, (nn.Linear, nn.Embedding)):
             nn.init.normal_(module.weight, std=0.02)
 
-    def forward(self, tokens: torch.Tensor, targets: torch.Tensor | None = None):
+    def forward_hidden(self, tokens: torch.Tensor) -> torch.Tensor:
+        """Return normalized contextual states without changing checkpoint parameters."""
         if tokens.ndim != 2 or tokens.dtype != torch.long or not 1 <= tokens.shape[1] <= self.cfg.context_size:
             raise ValueError("expected long tokens [batch, sequence] within configured context")
         if tokens.shape[0] == 0 or bool((tokens[:, 0] == 0).any()):
@@ -130,7 +131,11 @@ class LanguageModel(nn.Module):
         x = self.embedding(tokens)
         for block in self.blocks:
             x = block(x, valid)
-        logits = self.head(self.norm(x))
+        return self.norm(x)
+
+    def forward(self, tokens: torch.Tensor, targets: torch.Tensor | None = None):
+        hidden = self.forward_hidden(tokens)
+        logits = self.head(hidden)
         loss = None
         if targets is not None:
             if targets.shape != tokens.shape or targets.dtype != torch.long or not bool((targets != 0).any()):

@@ -14,7 +14,8 @@
         "codes.py",
         "copying.py",
         "documents.py",
-        "academy.py"
+        "academy.py",
+        "next_token.py"
       ]
     },
     "tokenization": {
@@ -24,7 +25,8 @@
       "test_module": "tests/unit/test_tokenization.py",
       "allowed_initial_py": [
         "byte.py",
-        "bpe.py"
+        "bpe.py",
+        "byte_level.py"
       ]
     },
     "modeling": {
@@ -51,7 +53,8 @@
         "language.py",
         "continuation.py",
         "academy_language.py",
-        "teacher_updates.py"
+        "teacher_updates.py",
+        "next_token.py"
       ]
     },
     "evaluation": {
@@ -65,7 +68,9 @@
         "readiness.py",
         "diagnosis.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "next_token.py",
+        "progression.py"
       ]
     },
     "curriculum": {

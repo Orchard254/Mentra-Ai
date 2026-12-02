@@ -36,7 +36,8 @@ def validate_documents(records: list[dict]) -> list[dict]:
             raise ValueError("invalid stage/split")
         if hashlib.sha256(doc["text"].encode()).hexdigest() != doc["sha256"]:
             raise ValueError("document content hash mismatch")
-        normalized = " ".join(unicodedata.normalize("NFKC", doc["text"]).casefold().split())
+        # Case is lexical content in V2; uppercase/lowercase documents are distinct.
+        normalized = " ".join(unicodedata.normalize("NFKC", doc["text"]).split())
         normalized_hash = hashlib.sha256(normalized.encode()).hexdigest()
         if doc["id"] in ids or normalized_hash in hashes:
             raise ValueError("duplicate document ID or normalized text")

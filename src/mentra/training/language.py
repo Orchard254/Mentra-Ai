@@ -16,6 +16,7 @@ from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
+from ..tokenization.byte_level import ByteLevelTokenizer
 
 
 @dataclass(frozen=True)
@@ -76,7 +77,8 @@ class LanguageOptions:
 def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+    for name in ("training/language.py", "data/documents.py", "data/next_token.py",
+                 "modeling/language.py", "tokenization/bpe.py", "tokenization/byte_level.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
@@ -90,7 +92,7 @@ def learning_rate(step: int, options: LanguageOptions) -> float:
                                      .5 * (1 + math.cos(math.pi * progress)))
 
 
-def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
+def train(records: list[dict], tokenizer: ByteBPE | ByteLevelTokenizer, output: str | Path, options: LanguageOptions,
           *, resume_from: str | Path | None = None, stop_after: int | None = None,
           _continuation: dict | None = None, _micro_training_ids: tuple[str, ...] | None = None,
           _teacher_update: dict | None = None) -> dict:

@@ -1,0 +1,439 @@
+{
+  "answer_masked": false,
+  "answer_prefix": "",
+  "bare_sequences": true,
+  "case_folding_for_tokens": false,
+  "heldout_documents": 52,
+  "heldout_split": "development (separate file; not used for teaching)",
+  "lesson_id": "V2/foundational-next-token",
+  "lowercase_preserved": true,
+  "max_stage": 26,
+  "native_tokenization": "frozen V2 ByteBPE payload; ByteLevelTokenizer bypasses merges; no case folding",
+  "no_accepted_ledger_changes": true,
+  "no_model_weights_or_checkpoint_changes": true,
+  "objective": "causal autoregressive next-token prediction; no instruction tuning",
+  "progression_gate": {
+    "finite_loss_required": true,
+    "max_memorization_gap": 0.05,
+    "max_retention_loss_increase": 0.25,
+    "memorization_gap_definition": "heldout next-token accuracy minus separate training next-token accuracy at same stage",
+    "min_eos_accuracy": 1.0,
+    "min_lowercase_accuracy": 0.95,
+    "min_next_token_accuracy": 0.95,
+    "min_non_eos_next_token_accuracy": 0.95,
+    "min_sequence_completion_accuracy": 0.95,
+    "min_unfamiliar_prefix_accuracy": 0.95,
+    "min_uppercase_accuracy": 0.95,
+    "not_sufficient_for_checkpoint_acceptance": true,
+    "retention_and_prior_skill_review_required_separately": true,
+    "schema": "mentra-foundational-next-token-gate-v1"
+  },
+  "provenance": "Mentra original deterministic ASCII; no external or pretrained source",
+  "recommended_training_order": "stage 1 through 26; uppercase/lowercase each stage; no automatic advancement",
+  "schema": "mentra-foundational-next-token-v1",
+  "seed": 42,
+  "source_license": "CC0-1.0",
+  "special_tokens": {
+    "BOS": 1,
+    "BYTE_OFFSET": 4,
+    "DOCSEP": 3,
+    "EOS": 2,
+    "PAD": 0
+  },
+  "stage_count": 26,
+  "stages": [
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s01-uppercase",
+        "foundational-heldout-s01-lowercase"
+      ],
+      "lowercase_example": "a",
+      "native_document_stage": "letters",
+      "sequence_length": 1,
+      "stage": 1,
+      "training_document_ids": [
+        "foundational-train-s01-uppercase",
+        "foundational-train-s01-lowercase"
+      ],
+      "uppercase_example": "A"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s02-uppercase",
+        "foundational-heldout-s02-lowercase"
+      ],
+      "lowercase_example": "ab",
+      "native_document_stage": "letters",
+      "sequence_length": 2,
+      "stage": 2,
+      "training_document_ids": [
+        "foundational-train-s02-uppercase",
+        "foundational-train-s02-lowercase"
+      ],
+      "uppercase_example": "AB"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s03-uppercase",
+        "foundational-heldout-s03-lowercase"
+      ],
+      "lowercase_example": "abc",
+      "native_document_stage": "letters",
+      "sequence_length": 3,
+      "stage": 3,
+      "training_document_ids": [
+        "foundational-train-s03-uppercase",
+        "foundational-train-s03-lowercase"
+      ],
+      "uppercase_example": "ABC"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s04-uppercase",
+        "foundational-heldout-s04-lowercase"
+      ],
+      "lowercase_example": "abcd",
+      "native_document_stage": "letters",
+      "sequence_length": 4,
+      "stage": 4,
+      "training_document_ids": [
+        "foundational-train-s04-uppercase",
+        "foundational-train-s04-lowercase"
+      ],
+      "uppercase_example": "ABCD"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s05-uppercase",
+        "foundational-heldout-s05-lowercase"
+      ],
+      "lowercase_example": "abcde",
+      "native_document_stage": "letters",
+      "sequence_length": 5,
+      "stage": 5,
+      "training_document_ids": [
+        "foundational-train-s05-uppercase",
+        "foundational-train-s05-lowercase"
+      ],
+      "uppercase_example": "ABCDE"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s06-uppercase",
+        "foundational-heldout-s06-lowercase"
+      ],
+      "lowercase_example": "abcdef",
+      "native_document_stage": "letters",
+      "sequence_length": 6,
+      "stage": 6,
+      "training_document_ids": [
+        "foundational-train-s06-uppercase",
+        "foundational-train-s06-lowercase"
+      ],
+      "uppercase_example": "ABCDEF"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s07-uppercase",
+        "foundational-heldout-s07-lowercase"
+      ],
+      "lowercase_example": "abcdefg",
+      "native_document_stage": "letters",
+      "sequence_length": 7,
+      "stage": 7,
+      "training_document_ids": [
+        "foundational-train-s07-uppercase",
+        "foundational-train-s07-lowercase"
+      ],
+      "uppercase_example": "ABCDEFG"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s08-uppercase",
+        "foundational-heldout-s08-lowercase"
+      ],
+      "lowercase_example": "abcdefgh",
+      "native_document_stage": "letters",
+      "sequence_length": 8,
+      "stage": 8,
+      "training_document_ids": [
+        "foundational-train-s08-uppercase",
+        "foundational-train-s08-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGH"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s09-uppercase",
+        "foundational-heldout-s09-lowercase"
+      ],
+      "lowercase_example": "abcdefghi",
+      "native_document_stage": "letters",
+      "sequence_length": 9,
+      "stage": 9,
+      "training_document_ids": [
+        "foundational-train-s09-uppercase",
+        "foundational-train-s09-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHI"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s10-uppercase",
+        "foundational-heldout-s10-lowercase"
+      ],
+      "lowercase_example": "abcdefghij",
+      "native_document_stage": "letters",
+      "sequence_length": 10,
+      "stage": 10,
+      "training_document_ids": [
+        "foundational-train-s10-uppercase",
+        "foundational-train-s10-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJ"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s11-uppercase",
+        "foundational-heldout-s11-lowercase"
+      ],
+      "lowercase_example": "abcdefghijk",
+      "native_document_stage": "letters",
+      "sequence_length": 11,
+      "stage": 11,
+      "training_document_ids": [
+        "foundational-train-s11-uppercase",
+        "foundational-train-s11-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJK"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s12-uppercase",
+        "foundational-heldout-s12-lowercase"
+      ],
+      "lowercase_example": "abcdefghijkl",
+      "native_document_stage": "letters",
+      "sequence_length": 12,
+      "stage": 12,
+      "training_document_ids": [
+        "foundational-train-s12-uppercase",
+        "foundational-train-s12-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKL"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s13-uppercase",
+        "foundational-heldout-s13-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklm",
+      "native_document_stage": "letters",
+      "sequence_length": 13,
+      "stage": 13,
+      "training_document_ids": [
+        "foundational-train-s13-uppercase",
+        "foundational-train-s13-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLM"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s14-uppercase",
+        "foundational-heldout-s14-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmn",
+      "native_document_stage": "letters",
+      "sequence_length": 14,
+      "stage": 14,
+      "training_document_ids": [
+        "foundational-train-s14-uppercase",
+        "foundational-train-s14-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMN"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s15-uppercase",
+        "foundational-heldout-s15-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmno",
+      "native_document_stage": "letters",
+      "sequence_length": 15,
+      "stage": 15,
+      "training_document_ids": [
+        "foundational-train-s15-uppercase",
+        "foundational-train-s15-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNO"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s16-uppercase",
+        "foundational-heldout-s16-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnop",
+      "native_document_stage": "letters",
+      "sequence_length": 16,
+      "stage": 16,
+      "training_document_ids": [
+        "foundational-train-s16-uppercase",
+        "foundational-train-s16-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOP"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s17-uppercase",
+        "foundational-heldout-s17-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopq",
+      "native_document_stage": "letters",
+      "sequence_length": 17,
+      "stage": 17,
+      "training_document_ids": [
+        "foundational-train-s17-uppercase",
+        "foundational-train-s17-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQ"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s18-uppercase",
+        "foundational-heldout-s18-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqr",
+      "native_document_stage": "letters",
+      "sequence_length": 18,
+      "stage": 18,
+      "training_document_ids": [
+        "foundational-train-s18-uppercase",
+        "foundational-train-s18-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQR"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s19-uppercase",
+        "foundational-heldout-s19-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrs",
+      "native_document_stage": "letters",
+      "sequence_length": 19,
+      "stage": 19,
+      "training_document_ids": [
+        "foundational-train-s19-uppercase",
+        "foundational-train-s19-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRS"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s20-uppercase",
+        "foundational-heldout-s20-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrst",
+      "native_document_stage": "letters",
+      "sequence_length": 20,
+      "stage": 20,
+      "training_document_ids": [
+        "foundational-train-s20-uppercase",
+        "foundational-train-s20-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRST"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s21-uppercase",
+        "foundational-heldout-s21-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstu",
+      "native_document_stage": "letters",
+      "sequence_length": 21,
+      "stage": 21,
+      "training_document_ids": [
+        "foundational-train-s21-uppercase",
+        "foundational-train-s21-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTU"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s22-uppercase",
+        "foundational-heldout-s22-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstuv",
+      "native_document_stage": "letters",
+      "sequence_length": 22,
+      "stage": 22,
+      "training_document_ids": [
+        "foundational-train-s22-uppercase",
+        "foundational-train-s22-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTUV"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s23-uppercase",
+        "foundational-heldout-s23-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstuvw",
+      "native_document_stage": "letters",
+      "sequence_length": 23,
+      "stage": 23,
+      "training_document_ids": [
+        "foundational-train-s23-uppercase",
+        "foundational-train-s23-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTUVW"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s24-uppercase",
+        "foundational-heldout-s24-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstuvwx",
+      "native_document_stage": "letters",
+      "sequence_length": 24,
+      "stage": 24,
+      "training_document_ids": [
+        "foundational-train-s24-uppercase",
+        "foundational-train-s24-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTUVWX"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s25-uppercase",
+        "foundational-heldout-s25-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstuvwxy",
+      "native_document_stage": "letters",
+      "sequence_length": 25,
+      "stage": 25,
+      "training_document_ids": [
+        "foundational-train-s25-uppercase",
+        "foundational-train-s25-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTUVWXY"
+    },
+    {
+      "heldout_document_ids": [
+        "foundational-heldout-s26-uppercase",
+        "foundational-heldout-s26-lowercase"
+      ],
+      "lowercase_example": "abcdefghijklmnopqrstuvwxyz",
+      "native_document_stage": "letters",
+      "sequence_length": 26,
+      "stage": 26,
+      "training_document_ids": [
+        "foundational-train-s26-uppercase",
+        "foundational-train-s26-lowercase"
+      ],
+      "uppercase_example": "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    }
+  ],
+  "training_documents": 52,
+  "training_split": "train",
+  "uppercase_preserved": true
+}

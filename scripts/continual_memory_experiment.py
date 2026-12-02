@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256
-from mentra.artifacts.language import atomic_json, load, restore_model, tokenizer_from_state, weights_digest
+from mentra.artifacts.language import atomic_json, load, restore_model, tokenizer_from_state
 from mentra.data.documents import STAGES, load_documents, select, validate_documents, windows
 from mentra.tokenization.bpe import digest
 from mentra.memory.continual import (
@@ -54,6 +54,8 @@ def run(args) -> dict:
         raise ValueError("unknown, empty or duplicated condition list")
     if not 0 <= args.replay_fraction <= 0.5:
         raise ValueError("replay fraction must be in [0, 0.5]")
+    if any(condition.endswith("replay") for condition in args.conditions) and args.replay_fraction == 0:
+        raise ValueError("replay conditions require a positive replay fraction")
     torch.set_num_threads(args.threads)
     state = load(args.checkpoint)
     base_sha = file_sha256(args.checkpoint)

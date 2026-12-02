@@ -12,6 +12,7 @@ import torch
 from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256
 from mentra.artifacts.language import atomic_json, load, restore_model, tokenizer_from_state, weights_digest
 from mentra.data.documents import STAGES, load_documents, select, windows
+from mentra.tokenization.bpe import digest
 from mentra.memory.continual import (
     AdaptiveMemoryModel,
     evaluate_windows,
@@ -53,6 +54,12 @@ def run(args) -> dict:
     exposed = set(state.get("curriculum_exposure", state["protocol"]["stages"]))
     if not set(args.retention_stages).issubset(exposed):
         raise ValueError("retention stages are not recorded in the base student's exposure")
+    if args.new_stage in exposed:
+        raise ValueError("new stage is already recorded in the base student's exposure")
+    new_train_records = select(records, "train", (args.new_stage,))
+    used_training = {(row[0], row[1]) for row in state["sources"]["receipts"] if row[2] == "train"}
+    if any((document["id"], document["sha256"]) in used_training for document in new_train_records):
+        raise ValueError("new-stage training data overlaps previously trained sources")
     new_train = _public_data(records, tokenizer, args.new_stage, "train", length)
     new_dev = _public_data(records, tokenizer, args.new_stage, "development", length)
     old_train_parts = [_public_data(records, tokenizer, stage, "train", length)
@@ -65,7 +72,7 @@ def run(args) -> dict:
             torch.cat([part.inputs for part in old_train_parts]),
             torch.cat([part.targets for part in old_train_parts]),
             tuple(identity for part in old_train_parts for identity in part.document_ids),
-            json.dumps([part.source_sha256 for part in old_train_parts], sort_keys=True),
+            digest([part.source_sha256 for part in old_train_parts]),
         )
     for document in select(records, "train", (args.new_stage, *args.retention_stages)):
         encoded = tokenizer.encode(document["text"], boundaries=True)

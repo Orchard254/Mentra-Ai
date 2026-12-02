@@ -56,7 +56,7 @@ def test_training_changes_adapter_without_changing_base():
     before = {name: value.detach().clone() for name, value in base.state_dict().items()}
     model = AdaptiveMemoryModel(base, bottleneck=8)
     losses = train_condition(model, tiny_windows(), steps=2, token_budget=12,
-                             learning_rate=1e-3, seed=9)
+                             learning_rate=1e-3, replay_fraction=0.0, seed=9)
     assert len(losses) == 2 and all(torch.isfinite(torch.tensor(loss)) for loss in losses)
     assert any(not torch.equal(before[name], value) for name, value in model.state_dict().items()
                if name.startswith(("down.", "up.")))

@@ -18,10 +18,10 @@
 Install the project in editable mode, then run from the repository root:
 
 ```powershell
-python scripts/continual_memory_experiment.py --checkpoint "PATH_TO_ACCEPTED_CHECKPOINT.pt" --documents "PATH_TO_VALIDATED_V2_DOCUMENTS.jsonl" --new-stage sentences --retention-stages letters --output output/memory-experiment-01 --steps 100 --batch-size 1
+python scripts/continual_memory_experiment.py --checkpoint "PATH_TO_ACCEPTED_CHECKPOINT.pt" --documents "PATH_TO_PRIOR_AND_NEW_TRAIN.jsonl" "PATH_TO_PRIOR_AND_NEW_DEVELOPMENT.jsonl" --new-stage sentences --retention-stages letters --output output/memory-experiment-01 --steps 100 --batch-size 1
 ```
 
-The documents file must be a single rights-checked V2 JSONL corpus with independent train and development records, valid provenance, family separation and stage labels. Do not point this experiment at sealed examination data. Choose a new stage and retention stages actually represented in the base checkpoint's recorded exposure.
+Supply one or more rights-checked V2 JSONL files. Together they must contain independent train and development records, valid provenance, family separation and stage labels. The runner combines and revalidates them. Prior-skill train/development rows are included only when their exact IDs and hashes appear in the base checkpoint receipts; the new stage must be unexposed, its train rows must be new, and its development rows must not appear in the checkpoint history. Do not point this experiment at sealed examination data.
 
 The report and candidate sidecars are written beneath the new output directory. Compare new-stage loss change and each retention loss change; lower is not always better for both, so inspect absolute before/after losses and perplexities too. The runner does not claim mastery from next-token loss.
 

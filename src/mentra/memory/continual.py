@@ -50,8 +50,9 @@ class AdaptiveMemoryModel(nn.Module):
         logits = self.base.head(adapted)
         loss = None
         if targets is not None:
-            if targets.shape != tokens.shape or targets.dtype != torch.long:
-                raise ValueError("targets must be long and match token shape")
+            if (targets.shape != tokens.shape or targets.dtype != torch.long or
+                not bool((targets != 0).any())):
+                raise ValueError("targets must match tokens and contain non-PAD labels")
             loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=0)
         return logits, loss
 

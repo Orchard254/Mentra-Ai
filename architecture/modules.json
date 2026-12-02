@@ -96,11 +96,13 @@
       "allowed_initial_py": []
     },
     "memory": {
-      "responsibility": "Selective cross-lesson retention, transfer, safe integration and measured forgetting (currently reserved)",
-      "status": "reserved",
+      "responsibility": "Experimental frozen-base adaptive memory sidecars for retention/adaptation comparisons; no accepted-checkpoint mutation or automatic promotion",
+      "status": "active",
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
-      "allowed_initial_py": []
+      "allowed_initial_py": [
+        "continual.py"
+      ]
     },
     "artifacts": {
       "responsibility": "Persist and restore native student checkpoints; develop verified accepted parent/child lesson-lineage and rollback records",

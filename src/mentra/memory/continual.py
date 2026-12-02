@@ -1,0 +1,202 @@
+"""Frozen-base adaptive memory for isolated V2 continual-learning experiments."""
+from __future__ import annotations
+
+import hashlib
+import os
+import re
+import tempfile
+from dataclasses import asdict
+from pathlib import Path
+
+import torch
+from torch import nn
+from torch.nn import functional as F
+
+from ..artifacts.language import weights_digest
+from ..data.documents import Windows, sample_tokens
+from ..modeling.language import LanguageModel
+
+SCHEMA = "mentra-adaptive-memory-v1"
+_SHA256 = re.compile(r"^[0-9a-f]{64}$")
+
+
+class AdaptiveMemoryModel(nn.Module):
+    """Keep accepted knowledge frozen; learn a small residual over its hidden states."""
+
+    def __init__(self, base: LanguageModel, bottleneck: int = 16):
+        super().__init__()
+        if type(bottleneck) is not int or not 1 <= bottleneck <= base.cfg.d_model:
+            raise ValueError("bottleneck must be between 1 and d_model")
+        self.base = base
+        self.bottleneck = bottleneck
+        for parameter in self.base.parameters():
+            parameter.requires_grad_(False)
+        self.base.eval()
+        self.down = nn.Linear(base.cfg.d_model, bottleneck, bias=False)
+        self.activation = nn.GELU()
+        self.up = nn.Linear(bottleneck, base.cfg.d_model, bias=False)
+        nn.init.normal_(self.down.weight, std=0.02)
+        nn.init.zeros_(self.up.weight)
+
+    def train(self, mode: bool = True):
+        super().train(mode)
+        self.base.eval()
+        return self
+
+    def forward(self, tokens: torch.Tensor, targets: torch.Tensor | None = None):
+        with torch.no_grad():
+            hidden = self.base.forward_hidden(tokens)
+        adapted = hidden + self.up(self.activation(self.down(hidden)))
+        logits = self.base.head(adapted)
+        loss = None
+        if targets is not None:
+            if targets.shape != tokens.shape or targets.dtype != torch.long:
+                raise ValueError("targets must be long and match token shape")
+            loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=0)
+        return logits, loss
+
+    def trainable_parameter_count(self) -> int:
+        return sum(parameter.numel() for parameter in self.parameters() if parameter.requires_grad)
+
+
+def _pad_width(inputs: torch.Tensor, targets: torch.Tensor, width: int):
+    amount = width - inputs.shape[1]
+    if amount <= 0:
+        return inputs, targets
+    return F.pad(inputs, (0, amount)), F.pad(targets, (0, amount))
+
+
+def train_condition(
+    model: nn.Module,
+    current: Windows,
+    *,
+    steps: int,
+    token_budget: int,
+    learning_rate: float = 2e-4,
+    replay: Windows | None = None,
+    replay_fraction: float = 0.15,
+    seed: int = 42,
+) -> list[float]:
+    """Train one research condition with a fixed token budget and optional old-skill replay."""
+    if (type(steps) is not int or steps < 1 or type(token_budget) is not int or token_budget < 2 or
+        not 0 < learning_rate <= 1e-2 or not 0 <= replay_fraction <= 0.5 or
+        (replay is None and replay_fraction != 0)):
+        raise ValueError("invalid memory-training budget or replay configuration")
+    parameters = [parameter for parameter in model.parameters() if parameter.requires_grad]
+    if not parameters:
+        raise ValueError("condition has no trainable parameters")
+    optimizer = torch.optim.AdamW(parameters, lr=learning_rate, weight_decay=0.01)
+    generator = torch.Generator(device="cpu").manual_seed(seed)
+    replay_budget = int(token_budget * replay_fraction) if replay is not None else 0
+    current_budget = token_budget - replay_budget
+    if current_budget < 1 or (replay is not None and replay_budget < 1):
+        raise ValueError("token budget is too small for the requested replay fraction")
+    history = []
+    for _ in range(steps):
+        x, y = sample_tokens(current, current_budget, generator)
+        if replay is not None:
+            old_x, old_y = sample_tokens(replay, replay_budget, generator)
+            width = max(x.shape[1], old_x.shape[1])
+            x, y = _pad_width(x, y, width)
+            old_x, old_y = _pad_width(old_x, old_y, width)
+            x, y = torch.cat((x, old_x)), torch.cat((y, old_y))
+        model.train()
+        optimizer.zero_grad(set_to_none=True)
+        _, loss = model(x, y)
+        if loss is None or not bool(torch.isfinite(loss)):
+            raise RuntimeError("non-finite or missing training loss")
+        loss.backward()
+        torch.nn.utils.clip_grad_norm_(parameters, 1.0)
+        optimizer.step()
+        history.append(float(loss.detach()))
+    return history
+
+
+@torch.no_grad()
+def evaluate_windows(model: nn.Module, data: Windows) -> dict:
+    """Token-weighted next-token loss on a named public split."""
+    was_training = model.training
+    model.eval()
+    total_loss, total_tokens = 0.0, 0
+    try:
+        for inputs, targets in zip(data.inputs, data.targets):
+            _, loss = model(inputs[None], targets[None])
+            count = int((targets != 0).sum())
+            if count:
+                total_loss += float(loss) * count
+                total_tokens += count
+    finally:
+        model.train(was_training)
+    if not total_tokens:
+        raise ValueError("evaluation split contains no target tokens")
+    mean_loss = total_loss / total_tokens
+    return {"loss": mean_loss, "perplexity": float(torch.exp(torch.tensor(min(mean_loss, 80.0)))),
+            "tokens": total_tokens, "source_sha256": data.source_sha256}
+
+
+def save_adapter(
+    path: str | Path,
+    model: AdaptiveMemoryModel,
+    *,
+    base_checkpoint_sha256: str,
+    tokenizer_sha256: str,
+) -> str:
+    """Atomically save only the adaptive sidecar; never rewrite the accepted base checkpoint."""
+    if not _SHA256.fullmatch(base_checkpoint_sha256) or not _SHA256.fullmatch(tokenizer_sha256):
+        raise ValueError("base checkpoint and tokenizer fingerprints must be SHA-256")
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if path.exists():
+        raise FileExistsError(path)
+    payload = {
+        "schema": SCHEMA,
+        "base_checkpoint_sha256": base_checkpoint_sha256,
+        "base_weights_sha256": weights_digest(model.base),
+        "tokenizer_sha256": tokenizer_sha256,
+        "config": asdict(model.base.cfg),
+        "bottleneck": model.bottleneck,
+        "adapter": {key: value.detach().cpu() for key, value in model.state_dict().items()
+                    if key.startswith(("down.", "up."))},
+    }
+    descriptor, temporary = tempfile.mkstemp(prefix=".mentra-adapter-", dir=path.parent)
+    try:
+        with os.fdopen(descriptor, "wb") as handle:
+            torch.save(payload, handle)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_adapter(
+    path: str | Path,
+    base: LanguageModel,
+    *,
+    base_checkpoint_sha256: str,
+    tokenizer_sha256: str,
+) -> AdaptiveMemoryModel:
+    """Load an adapter only onto the exact base checkpoint/config/tokenizer it was trained with."""
+    state = torch.load(Path(path), map_location="cpu", weights_only=True)
+    required = {"schema", "base_checkpoint_sha256", "base_weights_sha256", "tokenizer_sha256",
+                "config", "bottleneck", "adapter"}
+    if not isinstance(state, dict) or set(state) != required or state["schema"] != SCHEMA:
+        raise ValueError("unsupported or incomplete adaptive-memory sidecar")
+    if (state["base_checkpoint_sha256"] != base_checkpoint_sha256 or
+        state["tokenizer_sha256"] != tokenizer_sha256 or state["config"] != asdict(base.cfg) or
+        state["base_weights_sha256"] != weights_digest(base)):
+        raise ValueError("adaptive-memory sidecar belongs to a different base student")
+    model = AdaptiveMemoryModel(base, state["bottleneck"])
+    expected = model.state_dict()
+    adapter = state["adapter"]
+    if set(adapter) != {"down.weight", "up.weight"}:
+        raise ValueError("invalid adaptive-memory parameter set")
+    for name, value in adapter.items():
+        if (not isinstance(value, torch.Tensor) or value.shape != expected[name].shape or
+            value.dtype != expected[name].dtype or not bool(torch.isfinite(value).all())):
+            raise ValueError("invalid adaptive-memory tensor: " + name)
+    model.load_state_dict({"base." + key: value for key, value in base.state_dict().items()} |
+                          adapter, strict=True)
+    return model

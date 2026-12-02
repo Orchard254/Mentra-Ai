@@ -64,7 +64,14 @@ def test_v2_curriculum_does_not_claim_legacy_academy_or_memory():
     assert "no V1 mastery transfer" in curriculum["responsibility"]
     assert (ROOT / curriculum["entry_module"]).is_file()
     assert (ROOT / curriculum["test_module"]).is_file()
-    assert manifest["domains"]["memory"]["status"] == "reserved"
+    memory = manifest["domains"]["memory"]
+    assert memory["status"] in {"reserved", "active"}
+    if memory["status"] == "active":
+        # An implemented memory domain stays experimental: no accepted-student
+        # integration, no checkpoint mutation, no automatic promotion.
+        responsibility = memory["responsibility"].lower()
+        assert "experimental" in responsibility
+        assert "no accepted" in responsibility or "not part of" in responsibility
     doc = (ROOT / "docs/product/LEARNING_CONTRACT.md").read_text(encoding="utf-8")
     assert "new-lesson continuation" in doc
     assert "does **not** implement" in doc

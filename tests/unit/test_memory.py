@@ -53,14 +53,20 @@ def test_adaptive_memory_starts_as_exact_identity_and_freezes_base():
 def test_training_changes_adapter_without_changing_base():
     torch.manual_seed(42)
     base = LanguageModel(LanguageConfig.smoke()).eval()
-    before = {name: value.detach().clone() for name, value in base.state_dict().items()}
+    base_before = {name: value.detach().clone() for name, value in base.state_dict().items()}
     model = AdaptiveMemoryModel(base, bottleneck=8)
+    adapter_before = {name: value.detach().clone() for name, value in model.state_dict().items()
+                      if name.startswith(("down.", "up."))}
     losses = train_condition(model, tiny_windows(), steps=2, token_budget=12,
                              learning_rate=1e-3, replay_fraction=0.0, seed=9)
+    adapter_after = {name: value for name, value in model.state_dict().items()
+                     if name.startswith(("down.", "up."))}
     assert len(losses) == 2 and all(torch.isfinite(torch.tensor(loss)) for loss in losses)
-    assert any(not torch.equal(before[name], value) for name, value in model.state_dict().items()
-               if name.startswith(("down.", "up.")))
-    assert all(torch.equal(before[name], value) for name, value in base.state_dict().items())
+    assert adapter_after.keys() == adapter_before.keys()
+    assert any(not torch.equal(adapter_before[name], adapter_after[name]) for name in adapter_before)
+    assert all(torch.equal(base_before[name], base.state_dict()[name]) for name in base_before)
+    assert all(torch.equal(base_before[name], value)
+               for name, value in model.base.state_dict().items() if name in base_before)
 
 
 def test_adapter_sidecar_round_trip_is_bound_to_exact_base(tmp_path):

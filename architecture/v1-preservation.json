@@ -160,7 +160,7 @@
     "src/mentra/inference/README.md": "08d10ab647480d47f9010af3dc44d55a803e5890ac8fc2f9fc91d8d5f4090958",
     "src/mentra/inference/__init__.py": "ceddf3c0702f766c5754c728bf83880b723e3315394c63debe38c2ad9a0f3b05",
     "src/mentra/inference/generate.py": "12b82e86761ee89690c2d4b5aa38cb3ae117db27415d70c62390bf44f00bcd8e",
-    "src/mentra/memory/README.md": "729a3289d845fd3dbbb3016a71ba42b4ee6808daabdfa135b2e034193e0362ea",
+    "src/mentra/memory/README.md": "49d3b134e4ea867c3efb42388985a09bb60eb1fd10daeaae3ac2e9eb225c5a5e",
     "src/mentra/modeling/README.md": "8d38c67533710cf548586556b7e0d93a88867f704adb8fe89361543322c178af",
     "src/mentra/modeling/__init__.py": "d6d3e434475945ebdacb8905db9ba8654ec2ecca23d150f38a1bdf98e9af151e",
     "src/mentra/modeling/transformer.py": "64bac9eab0edd8e9dcb6005a4b57667a7e685d96bd4fdd8398e87b0e24553410",

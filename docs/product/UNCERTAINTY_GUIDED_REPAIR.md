@@ -1,6 +1,6 @@
 # Uncertainty-guided retention repair — pre-registered
 
-Status: **accepted** (2026-11-21, `V2/comprehension/uncertainty-repair`, `98cec6c3…`). Written before any candidate was trained.
+Status: **accepted at time** (2026-11-21, `V2/comprehension/uncertainty-repair`, `98cec6c3…`). Written before any candidate was trained. **Not current accepted identity:** current accepted is verified from `output/academy/ledger/accepted.json` + `accepted()`, currently `output/character-cvc-assembly-v1/seed-42/step-00000720.pt` `cd29634…` on `main`; see [`docs/operations/CURRENT_ACCEPTED_CHECKPOINT.md`](../operations/CURRENT_ACCEPTED_CHECKPOINT.md).
 
 ## Evidence (read-only probe of the accepted student)
 
@@ -54,9 +54,9 @@ evidence, addressed here at the curriculum level, with no architecture change.
 
 ## Outcome (2026-11-21)
 
-**Accepted:** `V2/comprehension/uncertainty-repair`, weights `98cec6c3…`,
+**Accepted at time (2026-11-21):** `V2/comprehension/uncertainty-repair`, weights `98cec6c3…`,
 checkpoint `output/uncertainty-guided/step-00003500.pt`, ledger
-`accepted_development`. The student's own answers selected the lesson: 300
+`accepted_development`. **Not current accepted:** current accepted on `main` is `output/character-cvc-assembly-v1/seed-42/step-00000720.pt` `cd29634…`, verified `accepted.json` + `accepted()`; this historical outcome is not rewritten. The student's own answers selected the lesson: 300
 patient false-abstentions and 108 two-fact errors from the parent probe. The
 first run (error-selected rows only) was rejected — verify 83.3% because 108
 items were too few to carry the two-fact skill. The accepted run added a full

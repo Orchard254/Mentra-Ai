@@ -66,7 +66,11 @@ A program fails for a REASON; there is no machine limit. Every failure was debug
 
 ## 7. Recording state (avoid re-deriving every session)
 - Authoritative accepted student: `output/academy/ledger/accepted.json` — always READ it, never
-  assume from docs. Current: `c91a3c2d…` three-hop (verify SHA each turn).
+  assume from docs. Current on `main`: `output/character-cvc-assembly-v1/seed-42/step-00000720.pt`,
+  `cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4`
+  (`checkpoint_sha256=3269dfed82b7f762ba0c4914f41f9f193fbbc6f91d889b26ad5c632b83a29248`,
+  `accepted_development`; verify `accepted()` + SHA each turn; historical `c91a3c2d…` / `98cec6c3…` / `651ad51b…` notes are not current).
+  Canonical note: [`docs/operations/CURRENT_ACCEPTED_CHECKPOINT.md`](../operations/CURRENT_ACCEPTED_CHECKPOINT.md).
 - Durable records: `research/V2_RESEARCH_STATUS.md` (active/closed lines), `WORKING_MEMORY.md`
   (operational index), `research/INDEX.md` (immutable archive). Update the status doc at each turn.
 - **Cognigraph is an owner-built project** (2026-11-24): intended as my external brain and hands —
@@ -75,6 +79,7 @@ A program fails for a REASON; there is no machine limit. Every failure was debug
   availability is live development, not failure. Use it when available (`memory_get_context`,
   `memory_get_file_context`, `memory_blast_radius`, `memory_prepare_task`, validators) — but keep
   git-tracked repo docs as the deterministic source of truth; memory writes are best-effort.
+  For current accepted identity specifically, `accepted.json` + `accepted()` verification wins over docs/memory.
 
 ## 8. Known open capabilities (do not claim as met)
 - Transfer: unmeasured/negative (V0.45 negative, V0.46-a2 inconclusive, plans unrun).

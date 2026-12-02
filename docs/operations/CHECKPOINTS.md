@@ -2,6 +2,8 @@
 
 **Academy-specific requirements:** see [binding lesson progression](../product/LEARNING_CONTRACT.md). There is ONE evolving student lineage; after each K0/K1/… lesson, preserve the last **accepted** checkpoint separately from any in-progress candidate. Record parent and child checkpoint checksums, lesson/data/config hashes, previous competency results and next-skill exam. Do not overwrite the accepted checkpoint with a failed update. An explicit optimizer reset between lessons may be audited; resetting student weights silently is never allowed.
 
+**Current accepted identity:** see [CURRENT_ACCEPTED_CHECKPOINT.md](CURRENT_ACCEPTED_CHECKPOINT.md). Runtime truth is `output/academy/ledger/accepted.json` verified by `src/mentra/curriculum/planner.py accepted()`; currently `output/character-cvc-assembly-v1/seed-42/step-00000720.pt`, `weights_sha256=cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4`, `checkpoint_sha256=3269dfed82b7f762ba0c4914f41f9f193fbbc6f91d889b26ad5c632b83a29248`, `accepted_development`, development scope only, no promotion. Stale/historical accepted-student notes are not current accepted; accepted ledger wins.
+
 **Current limitation:** the existing `--resume-from` command rejects changed datasets and provides **same-corpus recovery only**. Do not call it continual new-lesson training until a distinct verified operation is implemented and evaluated.
 
 - **Live active runs:** `output/` (ignored by Git). `best.pt` selected by validation, `latest.pt` for resumption, JSON report records config/dataset SHA and cost.

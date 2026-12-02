@@ -4,8 +4,9 @@
 
 A self-selecting, uncertainty-guided learning loop **has accepted evidence** in
 V2: `V2/comprehension/uncertainty-repair` (`98cec6c3…`, ledger
-`accepted_development`). Training content was chosen by the student's own
+`accepted_development` **at time 2026-11-21**). Training content was chosen by the student's own
 measured errors, then verified on unseen exams and gated by the ledger.
+**Not current accepted identity:** current accepted on `main` is `output/character-cvc-assembly-v1/seed-42/step-00000720.pt` `cd29634…`, verified `accepted.json` + `accepted()`; historical accepted evidence is not rewritten; see [`docs/operations/CURRENT_ACCEPTED_CHECKPOINT.md`](../operations/CURRENT_ACCEPTED_CHECKPOINT.md).
 
 ## What was done (verifiable artifacts)
 

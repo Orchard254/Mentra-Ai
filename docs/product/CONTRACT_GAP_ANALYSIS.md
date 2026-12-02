@@ -20,7 +20,10 @@ lookups would pass every gate we have. This is the difference between "has
 skills" and "learns better" — the stated objective.
 
 **Needed experiment (designed, not yet run):** matched acquisition curves.
-- Arm A: accepted student (`98cec6c3…`), train on a novel target skill with a
+- Arm A: accepted student (`output/character-cvc-assembly-v1/seed-42/step-00000720.pt`,
+  `cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4`;
+  verify `output/academy/ledger/accepted.json` + `accepted()`; current `accepted_development`,
+  not historical `98cec6c3…`), train on a novel target skill with a
   fixed data set and step schedule; record accuracy at intervals.
 - Arm B: fresh foundation-initialized student, identical target data, seed,
   steps and hardware; record the same curve.

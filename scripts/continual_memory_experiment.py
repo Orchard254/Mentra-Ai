@@ -31,6 +31,15 @@ def _public_data(records: list[dict], tokenizer, stage: str, split: str, length:
     return windows(selected, tokenizer, length, split=split)
 
 
+def _historical_data(records: list[dict], tokenizer, stage: str, split: str, length: int, receipts: set):
+    candidates = select(records, split, (stage,))
+    matched = [document for document in candidates
+               if (document["id"], document["sha256"], split) in receipts]
+    if not matched:
+        raise ValueError(f"no exact historical {split} receipts for retention stage {stage}")
+    return windows(matched, tokenizer, length, split=split)
+
+
 def run(args) -> dict:
     if args.new_stage not in STAGES or not args.retention_stages:
         raise ValueError("new stage and at least one prior retention stage are required")
@@ -40,8 +49,11 @@ def run(args) -> dict:
         raise ValueError("retention stages must be unique")
     if any(STAGES.index(stage) >= STAGES.index(args.new_stage) for stage in args.retention_stages):
         raise ValueError("retention stages must precede the new stage")
-    if not set(args.conditions).issubset(CONDITIONS) or not args.conditions:
-        raise ValueError("unknown or empty condition list")
+    if (not set(args.conditions).issubset(CONDITIONS) or not args.conditions or
+        len(set(args.conditions)) != len(args.conditions)):
+        raise ValueError("unknown, empty or duplicated condition list")
+    if not 0 <= args.replay_fraction <= 0.5:
+        raise ValueError("replay fraction must be in [0, 0.5]")
     torch.set_num_threads(args.threads)
     state = load(args.checkpoint)
     base_sha = file_sha256(args.checkpoint)
@@ -65,18 +77,11 @@ def run(args) -> dict:
         raise ValueError("new-stage training data overlaps previously trained sources")
     if any((document["id"], document["sha256"], "development") in receipts for document in new_dev_records):
         raise ValueError("new-stage development data was already recorded in the base checkpoint")
-    for stage in args.retention_stages:
-        prior_train = select(records, "train", (stage,))
-        prior_dev = select(records, "development", (stage,))
-        if any((document["id"], document["sha256"], "train") not in receipts for document in prior_train):
-            raise ValueError("retention TRAIN sources do not match the base student's history: " + stage)
-        if any((document["id"], document["sha256"], "development") not in receipts for document in prior_dev):
-            raise ValueError("retention DEVELOPMENT sources do not match the base student's history: " + stage)
     new_train = _public_data(records, tokenizer, args.new_stage, "train", length)
     new_dev = _public_data(records, tokenizer, args.new_stage, "development", length)
-    old_train_parts = [_public_data(records, tokenizer, stage, "train", length)
+    old_train_parts = [_historical_data(records, tokenizer, stage, "train", length, receipts)
                        for stage in args.retention_stages]
-    old_dev = {stage: _public_data(records, tokenizer, stage, "development", length)
+    old_dev = {stage: _historical_data(records, tokenizer, stage, "development", length, receipts)
                for stage in args.retention_stages}
     old_train = old_train_parts[0]
     if len(old_train_parts) > 1:

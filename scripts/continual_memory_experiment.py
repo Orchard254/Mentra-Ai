@@ -11,7 +11,7 @@ import torch
 
 from mentra.artifacts.checkpoints import atomic_torch_save, file_sha256
 from mentra.artifacts.language import atomic_json, load, restore_model, tokenizer_from_state, weights_digest
-from mentra.data.documents import STAGES, load_documents, select, windows
+from mentra.data.documents import STAGES, load_documents, select, validate_documents, windows
 from mentra.tokenization.bpe import digest
 from mentra.memory.continual import (
     AdaptiveMemoryModel,
@@ -47,7 +47,8 @@ def run(args) -> dict:
     base_sha = file_sha256(args.checkpoint)
     tokenizer = tokenizer_from_state(state)
     base = restore_model(state)
-    records = load_documents(args.documents)
+    records = validate_documents([document for filename in args.documents
+                                  for document in load_documents(filename)])
     length = args.sequence_length or min(128, state["config"]["context_size"])
     if not 2 <= length <= state["config"]["context_size"]:
         raise ValueError("sequence length exceeds the accepted model context")
@@ -56,10 +57,21 @@ def run(args) -> dict:
         raise ValueError("retention stages are not recorded in the base student's exposure")
     if args.new_stage in exposed:
         raise ValueError("new stage is already recorded in the base student's exposure")
+    receipts = {(row[0], row[1], row[2]) for row in state["sources"]["receipts"]}
     new_train_records = select(records, "train", (args.new_stage,))
-    used_training = {(row[0], row[1]) for row in state["sources"]["receipts"] if row[2] == "train"}
+    new_dev_records = select(records, "development", (args.new_stage,))
+    used_training = {(identity, sha) for identity, sha, split in receipts if split == "train"}
     if any((document["id"], document["sha256"]) in used_training for document in new_train_records):
         raise ValueError("new-stage training data overlaps previously trained sources")
+    if any((document["id"], document["sha256"], "development") in receipts for document in new_dev_records):
+        raise ValueError("new-stage development data was already recorded in the base checkpoint")
+    for stage in args.retention_stages:
+        prior_train = select(records, "train", (stage,))
+        prior_dev = select(records, "development", (stage,))
+        if any((document["id"], document["sha256"], "train") not in receipts for document in prior_train):
+            raise ValueError("retention TRAIN sources do not match the base student's history: " + stage)
+        if any((document["id"], document["sha256"], "development") not in receipts for document in prior_dev):
+            raise ValueError("retention DEVELOPMENT sources do not match the base student's history: " + stage)
     new_train = _public_data(records, tokenizer, args.new_stage, "train", length)
     new_dev = _public_data(records, tokenizer, args.new_stage, "development", length)
     old_train_parts = [_public_data(records, tokenizer, stage, "train", length)
@@ -92,6 +104,7 @@ def run(args) -> dict:
         "tokenizer_sha256": tokenizer.sha256,
         "new_stage": args.new_stage,
         "retention_stages": list(args.retention_stages),
+        "document_files": [str(path) for path in args.documents],
         "sequence_length": length,
         "steps": args.steps,
         "token_budget_per_step": args.batch_size * length,
@@ -162,7 +175,7 @@ def run(args) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--checkpoint", required=True)
-    parser.add_argument("--documents", required=True, help="one validated V2 documents JSONL file")
+    parser.add_argument("--documents", required=True, nargs="+", help="one or more validated V2 documents JSONL files")
     parser.add_argument("--new-stage", required=True, choices=STAGES)
     parser.add_argument("--retention-stages", nargs="+", required=True, choices=STAGES)
     parser.add_argument("--output", required=True)

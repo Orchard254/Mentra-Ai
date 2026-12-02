@@ -31,20 +31,21 @@ def test_progressive_stages_are_length_one_through_26_and_case_preserving():
     assert curriculum.manifest["answer_masked"] is False
     assert curriculum.manifest["answer_prefix"] == ""
     assert curriculum.manifest["case_folding_for_tokens"] is False
-    assert len(curriculum.train) == len(curriculum.heldout) == 52
+    # Stage 1 (covered separately): 52 individual letters. Multi-letter stages + held-out below.
     for stage in range(1, 27):
         for case, alphabet in (("uppercase", UPPERCASE), ("lowercase", LOWERCASE)):
-            train = next(row for row in curriculum.train
-                         if row["curriculum_stage"] == stage and row["case"] == case)
-            heldout = next(row for row in curriculum.heldout
-                           if row["curriculum_stage"] == stage and row["case"] == case)
-            assert train["text"] == alphabet[:stage]
-            assert len(train["text"]) == stage
-            assert train["split"] == "train" and heldout["split"] == "development"
-            assert train["answer_prefix"] == heldout["answer_prefix"] == ""
-            assert train["text"] != heldout["text"]
-    assert curriculum.train[0]["text"] == "A" and curriculum.train[1]["text"] == "a"
-    assert curriculum.train[-2]["text"] == UPPERCASE and curriculum.train[-1]["text"] == LOWERCASE
+            train = [row for row in curriculum.train
+                     if row["curriculum_stage"] == stage and row["case"] == case]
+            assert train and all(len(row["text"]) == stage for row in train)
+            assert all(row["split"] == "train" and row["answer_prefix"] == "" for row in train)
+            for row in train:
+                assert set(row["text"]) <= set(alphabet)  # no case folding
+    # Stage 26 full-length canonical prefixes are taught (held-out disjoint rotations separate).
+    assert any(row["text"] == UPPERCASE for row in curriculum.train if row["curriculum_stage"] == 26)
+    assert any(row["text"] == LOWERCASE for row in curriculum.train if row["curriculum_stage"] == 26)
+    # ordering A a B b ... at stage 1; nothing trained leaks into held-out
+    assert [r["text"] for r in curriculum.train if r["curriculum_stage"] == 1][:4] == ["A", "a", "B", "b"]
+    assert_no_training_overlap(list(curriculum.train), list(curriculum.heldout))
 
 
 def test_causal_target_alignment_for_abc_and_single_letters_without_identity_copy_task():
@@ -81,7 +82,8 @@ def test_read_only_native_evaluation_raw_outputs_metrics_and_state_restoration()
     model.train()
     tokenizer = _tokenizer()
     curriculum = make_foundational_curriculum()
-    heldout = list(curriculum.heldout[:4])
+    s2 = [r for r in curriculum.heldout if r["curriculum_stage"] == 2]
+    heldout = [r for r in s2 if r["case"] == "uppercase"][:2] + [r for r in s2 if r["case"] == "lowercase"][:2]
     training = list(curriculum.train)
     before = {name: value.detach().clone() for name, value in model.state_dict().items()}
     before_training = model.training
@@ -96,7 +98,7 @@ def test_read_only_native_evaluation_raw_outputs_metrics_and_state_restoration()
     assert 0.0 <= next_token["eos_accuracy"] <= 1.0
     assert next_token["loss"] >= 0.0 and next_token["finite_loss"]
     assert next_token["padded_positions_ignored"] and next_token["no_cross_document_windows"]
-    assert set(next_token["by_stage"]) == {"1", "2"}
+    assert set(next_token["by_stage"]) == {"2"}
     assert set(next_token["by_case"]) == {"uppercase", "lowercase"}
     assert next_token["by_length"] and next_token["by_stage_case"]
     generation = result["generation"]
@@ -156,3 +158,141 @@ def test_existing_next_token_metrics_still_use_real_shifted_windows():
     metrics = evaluate_next_token(model, _tokenizer(), list(curriculum.heldout[:2]), windows_length=32)
     assert metrics["tokens"] == int((data.targets != PAD).sum())
     assert metrics["token_predictions"]
+
+
+def test_stage_one_teaches_all_26_upper_and_lower_individual_letters_with_causal_targets():
+    curriculum = make_foundational_curriculum()
+    s1 = [r for r in curriculum.train if r["curriculum_stage"] == 1]
+    assert len(s1) == 52
+    upper = [r["text"] for r in s1 if r["case"] == "uppercase"]
+    lower = [r["text"] for r in s1 if r["case"] == "lowercase"]
+    assert sorted(upper) == sorted(UPPERCASE) and len(upper) == 26
+    assert sorted(lower) == sorted(LOWERCASE) and len(lower) == 26
+    assert len({r["text"] for r in s1}) == 52 and all(len(r["text"]) == 1 for r in s1)
+    order = [r["text"] for r in s1]
+    assert order[:8] == ["A", "a", "B", "b", "C", "c", "D", "d"]
+    tokenizer = _tokenizer()
+    for letter in ("A", "a", "Z", "z"):
+        row = next(r for r in s1 if r["text"] == letter)
+        data = windows([row], tokenizer, 8, split="train")
+        x = [v for v in data.inputs[0].tolist() if v != PAD]
+        y = [v for v in data.targets[0].tolist() if v != PAD]
+        assert x == [BOS, ord(letter) + 4] and y == [ord(letter) + 4, EOS]
+        assert y == x[1:] + [EOS] and 3 not in x and 3 not in y
+    assert not [r for r in curriculum.heldout if r["curriculum_stage"] == 1]
+    assert curriculum.manifest["answer_masked"] is False and curriculum.manifest["answer_prefix"] == ""
+
+
+def test_stage_two_adjacent_case_preserving_pairs_and_progressive_lengths():
+    curriculum = make_foundational_curriculum()
+    s2 = [r for r in curriculum.train if r["curriculum_stage"] == 2]
+    up = [r["text"] for r in s2 if r["case"] == "uppercase"]
+    lo = [r["text"] for r in s2 if r["case"] == "lowercase"]
+    assert up == [UPPERCASE[i] + UPPERCASE[i + 1] for i in range(25)]  # AB BC ... YZ
+    assert lo == [LOWERCASE[i] + LOWERCASE[i + 1] for i in range(25)]  # ab bc ... yz
+    assert len(up) == len(lo) == 25 and up[0] == "AB" and lo[0] == "ab" and up[-1] == "YZ" and lo[-1] == "yz"
+    for stage in range(3, 27):
+        s = [r for r in curriculum.train if r["curriculum_stage"] == stage]
+        assert {r["text"] for r in s if r["case"] == "uppercase"} == {UPPERCASE[:stage]}
+        assert {r["text"] for r in s if r["case"] == "lowercase"} == {LOWERCASE[:stage]}
+        assert all(len(r["text"]) == stage for r in s)
+    assert any(r["text"] == UPPERCASE for r in curriculum.train)
+    assert any(r["text"] == LOWERCASE for r in curriculum.train)
+    assert any(r["curriculum_stage"] == 2 and r["text"] not in set(up + lo) for r in curriculum.heldout)
+    assert len([r for r in curriculum.heldout if r["curriculum_stage"] == 2]) > 4
+    tokenizer = _tokenizer()
+    ab = next(r for r in s2 if r["text"] == "AB")
+    d = windows([ab], tokenizer, 8, split="train")
+    x = [v for v in d.inputs[0].tolist() if v != PAD]
+    y = [v for v in d.targets[0].tolist() if v != PAD]
+    assert x == [BOS, ord("A") + 4, ord("B") + 4] and y == [ord("A") + 4, ord("B") + 4, EOS]
+
+
+def test_uppercase_lowercase_token_identities_remain_distinct():
+    tokenizer = _tokenizer()
+    assert tokenizer.encode("A") != tokenizer.encode("a")
+    assert tokenizer.encode("ABC") != tokenizer.encode("abc")
+    assert tokenizer.encode("ABC") == [ord(c) + 4 for c in "ABC"]
+    assert tokenizer.encode("abc") == [ord(c) + 4 for c in "abc"]
+    curriculum = make_foundational_curriculum()
+    assert len({r["text"] for r in curriculum.train}) == len(curriculum.train)
+    assert any(r["text"] == "AB" for r in curriculum.train) and any(r["text"] == "ab" for r in curriculum.train)
+    assert_no_training_overlap(list(curriculum.train), list(curriculum.heldout))
+
+
+def test_shifted_next_token_labels_are_aligned_within_document():
+    tokenizer = _tokenizer()
+    curriculum = make_foundational_curriculum()
+    abc = next(r for r in curriculum.train if r["text"] == "ABC")
+    data = windows([abc], tokenizer, 8, split="train")
+    x = [v for v in data.inputs[0].tolist() if v != PAD]
+    y = [v for v in data.targets[0].tolist() if v != PAD]
+    assert x == [BOS, ord("A") + 4, ord("B") + 4, ord("C") + 4]
+    assert y == [ord("A") + 4, ord("B") + 4, ord("C") + 4, EOS]
+    assert y == x[1:] + [EOS]  # BOS->A, A->B, AB->C, ABC->EOS
+    assert y[-1] == EOS and PAD == 0 and not any(v == PAD for v in y)
+    assert 3 not in x and 3 not in y
+
+
+def test_stage1_evaluation_not_applicable_unfamiliar_prefix_and_does_not_fail():
+    from mentra.evaluation.next_token import evaluate_stage
+    model = _model()
+    tokenizer = _tokenizer()
+    curriculum = make_foundational_curriculum()
+    stage1 = [r for r in curriculum.train if r["curriculum_stage"] == 1]
+    result = evaluate_stage(model, tokenizer, stage1, stage=1, windows_length=32)
+    gen = result["generation"]
+    assert result["not_applicable"] == "not_applicable"
+    assert gen["unfamiliar_prefix"]["count"] == 0
+    assert gen["unfamiliar_prefix"]["sequence_completion_accuracy"] == "not_applicable"
+    assert gen["unfamiliar_prefix_applicable"] is False
+    assert gen["unfamiliar_prefix_by_stage"] == {}
+    nt = result["next_token"]
+    assert nt["tokens"] == 104 and nt["eos_targets"] == 52 and nt["non_eos_targets"] == 52
+    assert set(nt["by_stage_case"]) == {"1:uppercase", "1:lowercase"}
+    gate = progression_gate(result, 1)
+    assert gate["unfamiliar_prefix_accuracy"] == "not_applicable"
+    assert gate["unfamiliar_prefix_applicable"] is False and gate["unfamiliar_prefix_not_applicable_at_stage_1"] is True
+    assert not any("unfamiliar" in r for r in gate["reasons"])
+    assert gate["promotion"] is False and gate["automatic_advancement"] is False
+
+
+def test_not_applicable_metrics_never_zero_or_silently_passed():
+    from mentra.evaluation.next_token import NOT_APPLICABLE, evaluate_generation
+    assert NOT_APPLICABLE == "not_applicable"
+    model = _model()
+    tokenizer = _tokenizer()
+    curriculum = make_foundational_curriculum()
+    stage1 = [r for r in curriculum.train if r["curriculum_stage"] == 1]
+    gen_result = evaluate_generation(model, tokenizer, stage1, split="train")
+    assert gen_result["unfamiliar_prefix"]["count"] == 0
+    assert gen_result["unfamiliar_prefix"]["sequence_completion_accuracy"] == NOT_APPLICABLE
+    assert gen_result["unfamiliar_prefix"]["eos_accuracy"] == NOT_APPLICABLE
+    assert gen_result["unfamiliar_prefix"]["termination_accuracy"] == NOT_APPLICABLE
+    assert gen_result["unfamiliar_prefix"]["sequence_completion_accuracy"] != 0
+    gate = progression_gate({"next_token": {"next_token_accuracy": 1.0, "by_stage": {"1": {"accuracy": 1.0}},
+                                            "by_stage_case": {}, "loss": 0.0, "non_eos_next_token_accuracy": 1.0},
+                             "generation": {"by_stage": {}, "unfamiliar_prefix": {"sequence_completion_accuracy": NOT_APPLICABLE}}},
+                            1)
+    assert gate["memorization_gap"] == NOT_APPLICABLE and gate["memorization_gap_checked"] is False
+    assert gate["unfamiliar_prefix_accuracy"] == NOT_APPLICABLE
+
+
+def test_heldout_cannot_leak_into_training_or_replay():
+    curriculum = make_foundational_curriculum()
+    assert_no_training_overlap(list(curriculum.train), list(curriculum.heldout))
+    train_ids = {r["id"] for r in curriculum.train}
+    train_text = {r["text"] for r in curriculum.train}
+    assert not ({r["id"] for r in curriculum.heldout} & train_ids)
+    assert not ({r["text"] for r in curriculum.heldout} & train_text)
+    assert not ({r["family"] for r in curriculum.heldout} & {r["family"] for r in curriculum.train})
+    assert all(r["split"] == "development" for r in curriculum.heldout)
+    leaked = copy.deepcopy(list(curriculum.heldout))
+    leaked[0]["split"] = "train"
+    with pytest.raises(ValueError):
+        assert_no_training_overlap(list(curriculum.train), leaked)
+    leaked2 = copy.deepcopy(list(curriculum.heldout))
+    leaked2[0]["text"] = curriculum.train[0]["text"]
+    leaked2[0]["sha256"] = curriculum.train[0]["sha256"]
+    with pytest.raises(ValueError, match="overlap"):
+        assert_no_training_overlap(list(curriculum.train), leaked2)

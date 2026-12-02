@@ -3,6 +3,8 @@
 No expected answer is inserted into the model prompt, no retry/correction or
 grammar/UTF-8 output restriction is applied, and no checkpoint or weights are
 written.  Targets are used only after generation to score model outputs.
+Unavailable metrics are explicitly ``not_applicable`` (never 0, never silently
+passed); separate direct first-token / non-EOS / EOS / full-completion signals.
 """
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ import torch
 from ..artifacts.checkpoints import file_sha256
 from ..artifacts.language import load, restore_model, tokenizer_from_state
 from ..data.documents import source_digest, validate_documents, windows
+from ..data.next_token import NOT_APPLICABLE
 from ..modeling.language import LanguageModel
 from ..tokenization.bpe import SPECIALS
 from ..tokenization.byte_level import ByteLevelTokenizer
@@ -81,8 +84,9 @@ def _new_aggregate() -> dict:
     return {"count": 0, "correct": 0}
 
 
-def _ratio(numerator: int, denominator: int) -> float:
-    return numerator / denominator if denominator else 0.0
+def _ratio(numerator: int, denominator: int):
+    """Accuracy, or explicit not_applicable when no evidence exists."""
+    return numerator / denominator if denominator else NOT_APPLICABLE
 
 
 def _finish_bucket(bucket: dict) -> dict:
@@ -97,7 +101,9 @@ def evaluate_next_token(model: LanguageModel, tokenizer: Tokenizer, records: lis
 
     The existing ``windows`` function creates independent BOS/EOS-delimited,
     left-to-right rows, pads only at row ends, and never crosses documents.
-    PAD targets are ignored.  No row sampling/truncation is applied here.
+    PAD targets are ignored. No row sampling/truncation. Direct first-token
+    prediction, non-EOS continuation, EOS termination and loss stay separate;
+    empty-denominator metrics are ``not_applicable``.
     """
     if split not in {"train", "development"}:
         raise ValueError("next-token evaluation split must be train or development")
@@ -149,34 +155,30 @@ def evaluate_next_token(model: LanguageModel, tokenizer: Tokenizer, records: lis
                     "is_eos_target": is_eos, "correct": is_correct,
                     "curriculum_stage": stage, "case": case, "sequence_length": seq_len,
                 })
-                bucket_keys = ((by_stage, str(stage)), (by_case, case), (by_length, seq_len),
-                               (by_stage_case, f"{stage}:{case}"))
-                for bucket, key in bucket_keys:
+                for bucket, key in ((by_stage, str(stage)), (by_case, case),
+                                    (by_length, seq_len), (by_stage_case, f"{stage}:{case}")):
                     entry = bucket[key]
                     entry["count"] += 1
                     entry["correct"] += int(is_correct)
-            # model loss is token-weighted exactly as in LanguageModel.forward
-            nonpad = sum(target != PAD for target in target_list)
+            nonpad = sum(target != PAD for target in target_list)  # token-weighted as in LanguageModel
             total_loss += float(loss.detach()) * nonpad
     finally:
         model.train(was_training)
     if not total:
         raise ValueError("no non-PAD evaluation targets")
     loss_value = total_loss / total
-    # Explicit accuracy buckets; raw model loss remains separate and unedited.
-    accuracy = correct / total
     return {
         "schema": SCHEMA, "read_only": True, "no_retries": True, "no_answer_correction": True,
         "no_grammar_constraints": True, "no_model_or_checkpoint_writes": True,
         "split": split, "document_count": len(records), "source_sha256": source_digest(records),
         "windows": len(data.inputs), "windows_length": length,
         "tokenization": "ByteLevelTokenizer-compatible shifted IDs; PAD ignored; no case folding",
-        "tokens": total, "correct": correct, "next_token_accuracy": accuracy,
+        "tokens": total, "correct": correct, "next_token_accuracy": correct / total,
         "non_eos_targets": non_eos_total, "non_eos_correct": non_eos_correct,
         "non_eos_next_token_accuracy": _ratio(non_eos_correct, non_eos_total),
         "eos_targets": eos_total, "eos_correct": eos_correct, "eos_accuracy": _ratio(eos_correct, eos_total),
         "loss": loss_value, "perplexity": math.exp(min(loss_value, 80.0)), "finite_loss": math.isfinite(loss_value),
-        "padded_positions_ignored": True, "no_cross_document_windows": True,
+        "padded_positions_ignored": True, "no_cross_document_windows": True, "not_applicable": NOT_APPLICABLE,
         "token_predictions": token_predictions,
         "by_stage": {key: _finish_bucket(value) for key, value in sorted(by_stage.items())},
         "by_case": {key: _finish_bucket(value) for key, value in sorted(by_case.items())},
@@ -193,8 +195,7 @@ def generate_sequence(model: LanguageModel, tokenizer: Tokenizer, text: str, *, 
     """One raw greedy autoregressive attempt; stop only on EOS or budget.
 
     No target is added to context, no output token is masked, no UTF-8/grammar
-    repair or answer correction is used, and no retry is performed.  Scoring
-    fields are computed afterwards from the untouched generated IDs.
+    repair or answer correction is used, and no retry is performed.
     """
     if type(prefix_length) is not int or not 0 <= prefix_length <= len(text):
         raise ValueError("prefix_length outside text")
@@ -206,10 +207,8 @@ def generate_sequence(model: LanguageModel, tokenizer: Tokenizer, text: str, *, 
     budget = len(expected) if max_new_tokens is None else max_new_tokens
     if type(budget) is not int or budget < 1:
         raise ValueError("max_new_tokens must be a positive integer")
-    if training_records is not None:
-        training_text = {_normalized(row["text"]) for row in training_records}
-        if _normalized(text) in training_text:
-            raise ValueError("generation target overlaps training")
+    if training_records is not None and _normalized(text) in {_normalized(r["text"]) for r in training_records}:
+        raise ValueError("generation target overlaps training")
     ids = [BOS, *tokenizer.encode(prompt)]
     generated: list[int] = []
     stage = curriculum_stage if curriculum_stage is not None else len(text)
@@ -219,8 +218,7 @@ def generate_sequence(model: LanguageModel, tokenizer: Tokenizer, text: str, *, 
     try:
         for _ in range(budget):
             context = torch.tensor([ids[-model.cfg.context_size:]], dtype=torch.long)
-            logits = model(context)[0][0, -1]
-            next_id = int(logits.argmax().item())  # raw full-vocabulary argmax; no masks/constraints
+            next_id = int(model(context)[0][0, -1].argmax().item())  # raw argmax; no masks/constraints
             generated.append(next_id)
             ids.append(next_id)
             if next_id == EOS:
@@ -228,12 +226,8 @@ def generate_sequence(model: LanguageModel, tokenizer: Tokenizer, text: str, *, 
     finally:
         model.train(was_training)
     completion = generated[:-1] if generated and generated[-1] == EOS else generated
-    raw_text = tokenizer.decode(completion, errors="replace")
-    expected_completion = tokenizer.encode(expected_text)
-    exact = generated == expected
     eos_generated = bool(generated and generated[-1] == EOS)
-    # `exact` includes EOS and therefore also checks no extra output before EOS.
-    raw_generated = tokenizer.decode(generated, errors="replace")
+    exact = generated == expected
     return {
         "schema": SCHEMA, "read_only": True, "no_retries": True, "attempts": 1,
         "no_answer_correction": True, "no_grammar_constraints": True, "no_hardcoded_expected_outputs": True,
@@ -242,10 +236,10 @@ def generate_sequence(model: LanguageModel, tokenizer: Tokenizer, text: str, *, 
         "input_prompt": prompt, "expected_continuation": expected_text, "prefix_length": prefix_length,
         "unfamiliar_prefix": prefix_length > 0, "max_new_tokens": budget,
         "generated_token_ids": generated, "completion_token_ids": completion,
-        "expected_token_ids": expected, "expected_completion_token_ids": expected_completion,
-        "generated_token_count": len(generated), "raw_output_text": raw_text,
-        "raw_output_with_specials_text": raw_generated, "raw_generated_output": generated,
-        "eos_generated": eos_generated, "terminated": eos_generated,
+        "expected_token_ids": expected, "expected_completion_token_ids": tokenizer.encode(expected_text),
+        "generated_token_count": len(generated), "raw_output_text": tokenizer.decode(completion, errors="replace"),
+        "raw_output_with_specials_text": tokenizer.decode(generated, errors="replace"),
+        "raw_generated_output": generated, "eos_generated": eos_generated, "terminated": eos_generated,
         "termination_correct": eos_generated, "eos_accuracy": int(eos_generated),
         "stop_reason": "eos" if eos_generated else "max_new_tokens",
         "sequence_completion_accuracy": int(exact), "exact_sequence_accuracy": int(exact),
@@ -261,7 +255,8 @@ def _finish_generation_aggregate(bucket: dict) -> dict:
     count = bucket["count"]
     return {"count": count, "sequence_completion_accuracy": _ratio(bucket["exact"], count),
             "eos_accuracy": _ratio(bucket["eos_correct"], count),
-            "termination_accuracy": _ratio(bucket["termination_correct"], count)}
+            "termination_accuracy": _ratio(bucket["termination_correct"], count),
+            "not_applicable": NOT_APPLICABLE if not count else None}
 
 
 def _add_generation(bucket: dict, result: dict) -> None:
@@ -272,10 +267,16 @@ def _add_generation(bucket: dict, result: dict) -> None:
 
 
 def evaluate_generation(model: LanguageModel, tokenizer: Tokenizer, records: list[dict], *,
-                        training_records: list[dict] | None = None) -> dict:
-    """Score all prefixes of separate held-out documents, including k=0."""
-    if not records or any(row["split"] != "development" for row in records):
-        raise ValueError("generation evaluation requires separate development records")
+                        training_records: list[dict] | None = None, split: str = "development") -> dict:
+    """Score all prefixes of separate documents, including k=0 (k=0 vs k>=1 split).
+
+    Unfamiliar-prefix metrics are ``not_applicable`` when no k>=1 prefix
+    exists (e.g. stage-1 single-letter documents); never 0 or silently passed.
+    """
+    if split not in {"train", "development"}:
+        raise ValueError("generation split must be train or development")
+    if not records or any(row["split"] != split for row in records):
+        raise ValueError("generation evaluation requires separate records of the requested split")
     validate_documents(records)
     if training_records is not None:
         assert_no_training_overlap(training_records, records)
@@ -291,32 +292,58 @@ def evaluate_generation(model: LanguageModel, tokenizer: Tokenizer, records: lis
     for row in records:
         text, stage, case = row["text"], _stage(row), _case(row)
         for prefix_length in range(len(text)):
-            result = generate_sequence(model, tokenizer, text, prefix_length=prefix_length,
-                                       document_id=row["id"], curriculum_stage=stage, case=case,
-                                       training_records=training_records)
+            result = generate_sequence(model, tokenizer, text, prefix_length=prefix_length, document_id=row["id"],
+                                       curriculum_stage=stage, case=case, training_records=training_records)
             outputs.append(result)
             _add_generation(overall, result)
             _add_generation(by_stage[stage], result)
             _add_generation(by_case[case], result)
             _add_generation(by_length[len(text)], result)
             _add_generation(by_stage_case[f"{stage}:{case}"], result)
-            if prefix_length > 0:
+            if prefix_length > 0:  # k>=1 == unfamiliar non-empty prefix
                 _add_generation(unfamiliar, result)
                 _add_generation(unfamiliar_by_stage[stage], result)
                 _add_generation(unfamiliar_by_stage_case[f"{stage}:{case}"], result)
     return {
         "schema": SCHEMA, "read_only": True, "no_retries": True, "no_answer_correction": True,
         "no_grammar_constraints": True, "no_hardcoded_expected_outputs": True, "no_model_or_checkpoint_writes": True,
-        "all_prefixes": True, "raw_generated_outputs": outputs,
+        "all_prefixes": True, "raw_generated_outputs": outputs, "not_applicable": NOT_APPLICABLE,
         **_finish_generation_aggregate(overall),
         "unfamiliar_prefix": _finish_generation_aggregate(unfamiliar),
-        "unfamiliar_prefix_by_stage": {key: _finish_generation_aggregate(value) for key, value in sorted(unfamiliar_by_stage.items())},
-        "unfamiliar_prefix_by_stage_case": {key: _finish_generation_aggregate(value) for key, value in sorted(unfamiliar_by_stage_case.items())},
-        "by_stage": {key: _finish_generation_aggregate(value) for key, value in sorted(by_stage.items())},
-        "by_case": {key: _finish_generation_aggregate(value) for key, value in sorted(by_case.items())},
-        "by_length": {key: _finish_generation_aggregate(value) for key, value in sorted(by_length.items())},
-        "by_stage_case": {key: _finish_generation_aggregate(value) for key, value in sorted(by_stage_case.items())},
+        "unfamiliar_prefix_applicable": bool(unfamiliar["count"]),
+        "unfamiliar_prefix_by_stage": {k: _finish_generation_aggregate(v) for k, v in sorted(unfamiliar_by_stage.items())},
+        "unfamiliar_prefix_by_stage_case": {k: _finish_generation_aggregate(v) for k, v in sorted(unfamiliar_by_stage_case.items())},
+        "by_stage": {k: _finish_generation_aggregate(v) for k, v in sorted(by_stage.items())},
+        "by_case": {k: _finish_generation_aggregate(v) for k, v in sorted(by_case.items())},
+        "by_length": {k: _finish_generation_aggregate(v) for k, v in sorted(by_length.items())},
+        "by_stage_case": {k: _finish_generation_aggregate(v) for k, v in sorted(by_stage_case.items())},
     }
+
+
+def evaluate_stage(model: LanguageModel, tokenizer: Tokenizer, records: list[dict], *, stage: int,
+                   training_records: list[dict] | None = None, split: str | None = None,
+                   windows_length: int | None = None) -> dict:
+    """Read-only stage eval; stage-1 measures all 52 letters, unfamiliar N/A.
+
+    Stage 1 has no non-empty unfamiliar prefix and no disjoint single-letter
+    held-out; it evaluates every individual uppercase/lowercase letter as a
+    memorization check (``split='train'``, not a claim of generalization) and
+    marks unfamiliar-prefix metrics ``not_applicable``. Multi-letter stages use
+    separate held-out records and reject training overlap.
+    """
+    if type(stage) is not int or not 1 <= stage <= 26:
+        raise ValueError("stage must be 1..26")
+    if not records or any(_stage(row) != stage for row in records):
+        raise ValueError("records must be non-empty and match the requested stage")
+    split = split or ("train" if stage == 1 else "development")
+    next_token = evaluate_next_token(model, tokenizer, records, split=split, windows_length=windows_length)
+    if stage == 1:
+        generation = evaluate_generation(model, tokenizer, records, training_records=None, split=split)
+    else:
+        generation = evaluate_generation(model, tokenizer, records, training_records=training_records, split=split)
+    return {"schema": SCHEMA, "read_only": True, "stage": stage, "split": split,
+            "not_applicable": NOT_APPLICABLE, "next_token": next_token, "generation": generation,
+            "no_model_or_checkpoint_writes": True}
 
 
 def evaluate_foundational(model: LanguageModel, tokenizer: Tokenizer, records: list[dict], *,

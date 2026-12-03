@@ -101,7 +101,8 @@
       "entry_module": "src/mentra/memory/continual.py",
       "test_module": "tests/unit/test_memory.py",
       "allowed_initial_py": [
-        "continual.py"
+        "continual.py",
+        "compositional.py"
       ]
     },
     "artifacts": {

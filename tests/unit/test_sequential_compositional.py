@@ -12,7 +12,7 @@ import torch
 from mentra.artifacts.checkpoints import file_sha256
 from mentra.artifacts.language import load, restore_model, tokenizer_from_state, weights_digest
 from mentra.data.documents import Windows, answer_windows, sample_row_indices, sample_rows, select, validate_documents
-from mentra.memory.calibration import CalibrationExample, assert_calibration_isolation, fit_calibrator
+from mentra.memory.calibration import CalibrationExample, assert_calibration_isolation, fit_calibrator, model_calibration_report
 from mentra.memory.compositional import (
     CALIBRATION_SPLIT,
     CONDITIONS,
@@ -38,6 +38,8 @@ from mentra.memory.compositional import (
     validate_template_splits,
 )
 from mentra.memory.continual import _sample_rows_to_budget
+from mentra.memory.balancing import balanced_attribute_pairs
+from mentra.memory.shortcuts import shortcut_baselines
 from mentra.memory.guardrails import (
     NON_INFERIORITY_MARGIN,
     macro_averaged_retention,
@@ -56,6 +58,7 @@ from mentra.memory.sequential import (
 )
 from mentra.memory.synthetic import (
     ATTRIBUTES,
+    RELATION_SYMBOLS,
     TRANSFORM,
     attribute,
     composition_reference,
@@ -229,6 +232,44 @@ def test_independent_s1_s2_s3_evaluation():
     assert all(e.answer == TRANSFORM[e.identity] for e in s2 if e.identity in TRANSFORM)
     assert all(e.answer in (SAME, DIFFERENT) for e in s3)
     assert {e.skill for e in s1} == {"S1"} and {e.skill for e in s2} == {"S2"} and {e.skill for e in s3} == {"S3"}
+
+
+
+def test_s3_relation_inputs_are_disjoint_and_outcome_balanced():
+    d = generate_synthetic(per_stage_train=8, per_stage_eval=4)
+    train = d.stage_training("S3")
+    evaluation = d.stage_eval("S3")
+    train_pairs = {tuple(e.identity.split("/", 1)) for e in train}
+    eval_pairs = {tuple(e.identity.split("/", 1)) for e in evaluation}
+    assert train_pairs.isdisjoint(eval_pairs)
+    assert len(train_pairs) == len(train)
+    assert len(eval_pairs) == len(evaluation)
+    assert len(RELATION_SYMBOLS) > len(ATTRIBUTES)
+    for split in (train, evaluation):
+        labels = [e.answer for e in split]
+        assert abs(labels.count(SAME) - labels.count(DIFFERENT)) <= 1
+    assert set(x for e in train + evaluation for x in e.identity.split("/")) <= set(RELATION_SYMBOLS)
+    with pytest.raises(ValueError):
+        balanced_attribute_pairs(("a", "b"), 5, exclude=(("a", "a"), ("b", "b")))
+
+
+def test_composition_shortcut_controls_match_composition_formula():
+    d = generate_synthetic(composition=8)
+    baselines = shortcut_baselines(d.composition, attribute_of=attribute, transform_of=transform)
+    required = {
+        "constant_same", "constant_different", "identity_x_majority", "identity_y_majority",
+        "attribute_x_majority", "attribute_y_majority", "transformed_attribute_x_majority",
+        "attribute_pair_majority", "ordering_majority", "symbol_frequency_majority",
+        "template_majority", "transformation_majority",
+    }
+    assert required <= set(baselines)
+    assert baselines["n"] == float(len(d.composition))
+    assert baselines["same_rate"] == 0.5
+    assert baselines["different_rate"] == 0.5
+    # Controls are task-matched feature-only baselines; ordering/frequency are reported,
+    # not assumed to be chance for this non-symmetric relation.
+    assert 0.0 <= baselines["ordering_majority"] <= 1.0
+    assert 0.0 <= baselines["symbol_frequency_majority"] <= 1.0
 
 
 def test_unfamiliar_identity_rejection_separate_from_composition():
@@ -458,6 +499,28 @@ def test_calibration_isolation():
         fit_calibrator(examples, kind="knownness", split=CALIBRATION_SPLIT, calibration_identities=sorted(cal_ids),
                        training_identities=sorted(cal_ids), eval_identities=[])  # overlap
     assert CALIBRATION_SPLIT == "calibration"
+
+
+
+def test_model_knownness_calibration_targets_ground_truth_knownness():
+    # Recognition correctness is NOT the target of knownness confidence.
+    # A wrong recognition with high P(known) on a known identity is still
+    # a high-confidence knownness prediction and must be scored against label 1.
+    known_wrong = StrictEval(
+        "response", False, True, "UNFAMILIAR", "ABSTAIN", 0.9, None,
+        False, None, True,
+    )
+    unfamiliar_correct = StrictEval(
+        "response", False, True, "UNFAMILIAR", "ABSTAIN", 0.1, None,
+        False, None, False,
+    )
+    report = model_calibration_report(
+        [known_wrong, unfamiliar_correct],
+        calibration_identities=["cal_known", "cal_unfamiliar"],
+        training_identities=[], eval_identities=[],
+    )
+    assert report["knownness_pairs"] == [(0.9, 1), (0.1, 0)]
+    assert math.isclose(report["knownness"]["brier"], 0.01, abs_tol=1e-9)
 
 
 # ---- checkpoint + tokenizer fingerprint integrity ----

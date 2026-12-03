@@ -248,7 +248,10 @@ def test_s3_relation_inputs_are_disjoint_and_outcome_balanced():
     for split in (train, evaluation):
         labels = [e.answer for e in split]
         assert abs(labels.count(SAME) - labels.count(DIFFERENT)) <= 1
-    assert set(x for e in train + evaluation for x in e.identity.split("/")) <= set(RELATION_SYMBOLS)
+    train_symbols = {x for e in train for x in e.identity.split("/")}
+    eval_symbols = {x for e in evaluation for x in e.identity.split("/")}
+    assert train_symbols <= set(RELATION_SYMBOLS)
+    assert eval_symbols <= train_symbols  # held-out pairs, not wholly unseen symbol vocabulary
     with pytest.raises(ValueError):
         balanced_attribute_pairs(("a", "b"), 5, exclude=(("a", "a"), ("b", "b")))
 

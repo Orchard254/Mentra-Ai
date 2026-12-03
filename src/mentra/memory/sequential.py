@@ -173,6 +173,7 @@ class ConditionSeedEvidence:
     base_weights_sha256_before: str
     base_weights_sha256_after: str
     calibration: dict | None = None  # calibration metrics from ACTUAL model-generated outputs (disjoint split)
+    composition_shortcut_baselines: dict | None = None  # task-matched feature-only baselines; not model predictions
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -272,7 +273,8 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
     return ConditionSeedEvidence(
         condition, seed, stages, accuracy(composition), _rate(composition, "malformed"), _rate(composition, "abstained"),
         composition, _unfamiliar_rejection(unfamiliar), unfamiliar, accuracy(neg), retention_macro,
-        total_supervised, trainable, base_weights_sha256 or before, after, calibration)
+        total_supervised, trainable, base_weights_sha256 or before, after, calibration,
+        shortcut_baselines(dataset.composition, attribute_of=attribute, transform_of=transform))
 
 def _rate(results: list[StrictEval], attr: str) -> float:
     return sum(1 for r in results if getattr(r, attr)) / len(results) if results else 0.0
@@ -317,6 +319,9 @@ def sequential_paired_report(*, evidences: list[ConditionSeedEvidence], base_che
     if any(t != per_pair_totals[0] for t in per_pair_totals):
         raise ValueError(f"comparable total budgets across conditions required; got {per_pair_totals}")
     cand, ref = PRIMARY_LEFT, PRIMARY_RIGHT
+    composition_controls = [e.composition_shortcut_baselines for e in evidences]
+    if any(value != composition_controls[0] for value in composition_controls[1:]):
+        raise ValueError("composition shortcut baselines must be identical across paired conditions/seeds")
 
     # co-primary endpoints: transfer + composition, stable-adaptive minus shared-small, per seed
     # transfer = mean held-out acquisition accuracy across S1->S2->S3; composition = unseen-combination accuracy
@@ -348,6 +353,7 @@ def sequential_paired_report(*, evidences: list[ConditionSeedEvidence], base_che
         "base_checkpoint_sha256": base_checkpoint_sha256, "tokenizer_sha256": tokenizer_sha256,
         "token_budget": token_budget, "steps": steps, "length": length,
         "per_seed_per_stage_raw": [e.as_dict() for e in evidences],
+        "composition_shortcut_baselines": composition_controls[0],
         "paired": {"transfer": transfer, "composition": composition, "retention": retention, "acquisition": acquisition},
         "retention_per_stage_raw": retention_per_stage_raw, "retention_macro": "macro_averaged_multi_stage_retention",
         "budget_accounting": {"comparable_totals_across_conditions": True, "total_supervised_tokens_per_pair": per_pair_totals[0],

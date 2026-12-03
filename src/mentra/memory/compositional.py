@@ -371,7 +371,7 @@ def _validated_paired_test(pt: PairedTestResult) -> None:
     if not isinstance(pt, PairedTestResult): raise ValueError("paired_test result object required; bare significance boolean not accepted")
     _prob(pt.p_value, "p_value")
     _prob(pt.adjusted_p_value, "adjusted_p_value")
-    if isinstance(pt.achieved_power, bool) or not isinstance(pt.achieved_power, (int, float)): raise ValueError("achieved_power must be a number")
+    if isinstance(pt.achieved_power, bool) or not isinstance(pt.achieved_power, (int, float)) or not math.isfinite(pt.achieved_power): raise ValueError("achieved_power must be a finite number (diagnostic only, not a gate)")
     if pt.direction not in ("positive", "negative", "none"): raise ValueError("direction must be positive|negative|none")
     if not isinstance(pt.procedure, str) or not pt.procedure.strip(): raise ValueError("procedure name required")
     if type(pt.n) is not int or pt.n < 2 or type(pt.family_size) is not int or pt.family_size < 1: raise ValueError("invalid n/family_size")
@@ -389,8 +389,7 @@ def classify_result(*, transfer_effect: float, composition_effect: float, retent
     if isinstance(mme, bool) or not isinstance(mme, (int, float)) or not math.isfinite(mme): raise ValueError("mme must be finite")
     if not MIN_MEANINGFUL_EFFECT <= mme <= 1.0: raise ValueError("invalid mme: need MIN_MEANINGFUL_EFFECT<=mme<=1")
     _validated_paired_test(paired_test)
-    powered = math.isfinite(paired_test.achieved_power) and paired_test.achieved_power >= POWER
-    if not powered: return UNDERPOWERED
+    # NOTE: post-hoc achieved power is NOT a gate; `achieved_power` + `paired_power`/`required_paired_n` are clearly-labelled descriptive/planning diagnostics only. Classification uses observed effects + uncertainty + prespecified criteria; nonsignificant/uncertain is NOT no effect; no confirmatory claim.
     if not (leakage_clear and negative_controls_flat): return FALSIFIES
     adjusted = paired_test.adjusted_p_value <= ALPHA and paired_test.paired and paired_test.holm_applied
     directed_positive = paired_test.direction == "positive" and transfer >= mme and composition >= mme

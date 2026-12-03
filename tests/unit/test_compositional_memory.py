@@ -29,6 +29,7 @@ from mentra.memory.compositional import (
     MIN_MEANINGFUL_EFFECT,
     NO_CONFIDENCE,
     N_SEEDS,
+    POWER,
     PRIMARY_LEFT,
     PRIMARY_RIGHT,
     REHEARSAL_BENCHMARK,
@@ -41,7 +42,7 @@ from mentra.memory.compositional import (
     TPL_TRAIN,
     UNCERTAIN,
     UNFAMILIAR,
-    UNDERPOWERED,
+    WEAKENS,
     RecognitionRecord,
     SkillTask,
     ReplayAccounting,
@@ -492,7 +493,7 @@ def test_absolute_mme_not_dz_and_paired_variance_power_holm():
     assert 0.0 <= power5 <= 1.0
     adj = holm_adjust({"transfer": 0.01, "composition": 0.04, "retention": 0.03, "unknown": 0.20})
     assert adj["transfer"] <= adj["composition"] <= 1.0
-    # p<0.05 not proof; underpowered distinct from falsified
+    # p<0.05 not proof; classification rests on effect + uncertainty, NOT post-hoc achieved power
     pt = paired_t_result(d, adjusted_p_value=0.01, family_size=4, achieved_power=0.4)
     assert (
         classify_result(
@@ -508,29 +509,19 @@ def test_absolute_mme_not_dz_and_paired_variance_power_holm():
             negative_controls_flat=True,
             not_compute_only=True,
         )
-        == UNDERPOWERED
+        == "SUPPORTS-EXPLORATORY"
     )
 
 
 def test_reviewer_fixes_nan_power_f1_calibration_isolation():
-    # NaN achieved_power must not become SUPPORTS-EXPLORATORY
+    # NaN achieved_power rejected; power is a diagnostic, NOT a classification gate
     pt = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, float("nan"), "paired_t+holm")
-    assert (
+    with pytest.raises(ValueError):  # NaN power rejected; not silently classified
         classify_result(
-            transfer_effect=0.5,
-            composition_effect=0.5,
-            retention_effect=0.0,
-            acquisition_effect=0.0,
-            mme=MIN_MEANINGFUL_EFFECT,
-            paired_test=pt,
-            no_worse_retention=True,
-            non_inferior_acquisition=True,
-            leakage_clear=True,
-            negative_controls_flat=True,
-            not_compute_only=True,
+            transfer_effect=0.5, composition_effect=0.5, retention_effect=0.0, acquisition_effect=0.0,
+            mme=MIN_MEANINGFUL_EFFECT, paired_test=pt, no_worse_retention=True, non_inferior_acquisition=True,
+            leakage_clear=True, negative_controls_flat=True, not_compute_only=True,
         )
-        == UNDERPOWERED
-    )
     # f1_unfamiliar standard F1 with UNFAMILIAR positive; known->UNCERTAIN not 'fp_unfamiliar'
     recs = [
         RecognitionRecord(False, make_response(UNFAMILIAR, ABSTAIN, 0.1, None)),  # tp_u
@@ -599,13 +590,10 @@ def test_classification_hardened_directed_stats_distinct_endpoints():
         )
     with pytest.raises(ValueError):
         classify_result(**{**base, "paired_test": True})
-    # negative correctly directed + adjusted -> FALSIFIES, but underpowered wins
+    # negative correctly directed + adjusted -> FALSIFIES; achieved power NOT a gate
     neg = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.9, "paired_t+holm")
     assert classify_result(**{**base, "paired_test": neg}) == FALSIFIES
-    assert (
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.1)})
-        == UNDERPOWERED
-    )
+    assert classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.1)}) == FALSIFIES
     # leakage + negative controls + compute-only
     assert classify_result(**{**base, "leakage_clear": False}) == FALSIFIES
     assert classify_result(**{**base, "negative_controls_flat": False}) == FALSIFIES
@@ -628,3 +616,31 @@ def test_exploratory_not_confirmatory_and_skill_structure():
     assert SKILL_TASKS["S1"].reusable_component.startswith("identity")
     assert SKILL_TASKS["S2"].reusable_component.startswith("context-independent")
     assert SKILL_TASKS["S3"].reusable_component.startswith("relation operator")
+
+
+def test_achieved_power_not_a_gate_classification_uses_effect_and_uncertainty():
+    # post-hoc achieved power must NOT determine classification; observed effect + uncertainty + prespecified criteria do.
+    assert POWER == 0.80
+    low_power = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.50, "paired_t+holm")  # achieved_power < 0.80
+    base = dict(transfer_effect=0.12, composition_effect=0.12, retention_effect=0.0, acquisition_effect=0.0,
+                mme=MIN_MEANINGFUL_EFFECT, paired_test=low_power, no_worse_retention=True, non_inferior_acquisition=True,
+                leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
+    # low achieved power + observed effect meets MME + adjusted-significant + prespecified criteria -> SUPPORTS-EXPLORATORY (not UNDERPOWERED)
+    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"
+    # low achieved power does NOT rescue a nonsignificant result; nonsignificant != no effect -> WEAKENS (not UNDERPOWERED, not FALSIFIES)
+    nonsig = PairedTestResult(0.01, 0.50, "positive", 5, True, True, 4, 0.50, "paired_t+holm")
+    assert classify_result(**{**base, "paired_test": nonsig}) == WEAKENS
+    assert classify_result(**{**base, "paired_test": nonsig}) != "SUPPORTS-EXPLORATORY"
+    # high achieved power does NOT rescue a weak observed effect
+    high_power = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 1.0, "paired_t+holm")
+    assert classify_result(**{**base, "composition_effect": 0.0, "paired_test": high_power}) != "SUPPORTS-EXPLORATORY"
+    # achieved power below 0.80 + correctly directed adjusted negative effect -> FALSIFIES (effect/uncertainty, not power)
+    neg = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.30, "paired_t+holm")
+    assert classify_result(**{**base, "paired_test": neg}) == FALSIFIES
+    # leakage/failed negative controls dominate regardless of achieved power
+    assert classify_result(**{**base, "leakage_clear": False}) == FALSIFIES
+    # power remains available as clearly-labelled descriptive/planning diagnostic, NOT a classification gate
+    sd = 0.1
+    assert paired_power(MIN_MEANINGFUL_EFFECT, sd, N_SEEDS, alpha_adj=alpha_adj_family(ALPHA, 4)) < POWER
+    assert required_paired_n(MIN_MEANINGFUL_EFFECT, sd, alpha_adj=alpha_adj_family(ALPHA, 4)) > 0.0
+    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"  # still classified without any powered>=POWER check

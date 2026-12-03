@@ -121,3 +121,33 @@ def risk_coverage(pairs: Sequence[tuple[float, int]], thresholds: Sequence[float
         rows.append({"threshold": thr, "answered": float(len(answered)), "coverage": len(answered) / n,
                      "selective_accuracy": acc, "selective_risk": (1.0 - acc) if answered else math.nan, "overall_risk": overall_risk})
     return rows
+
+
+def model_calibration_report(results, *, calibration_identities=(), training_identities=(), eval_identities=()) -> dict:
+    """Calibration metrics derived from ACTUAL model-generated predictions (never synthetic reference confidence).
+
+    `results` are strict model-output records (e.g. StrictEval) with fields: recognition, knownness_confidence,
+    answer_confidence, correct, malformed, abstained, identity_known. Calibration identities must be disjoint
+    from training + eval. Malformed responses count as not-known / no answer confidence; nothing is dropped.
+    """
+    cal = set(calibration_identities)
+    if cal & (set(training_identities) | set(eval_identities)):
+        # calibration split must be disjoint from training + eval identities (not train/eval mutual disjointness:
+        # S1 known identities legitimately appear in both training and held-out eval)
+        raise ValueError("leakage in calibration: calibration identities overlap training/eval")
+    known_pairs = []
+    answer_pairs = []
+    for r in results:
+        truth = 1 if getattr(r, "identity_known", False) else 0
+        pred_known = 1 if (not getattr(r, "malformed", True) and getattr(r, "recognition", None) == KNOWN) else 0
+        known_conf = getattr(r, "knownness_confidence", None)
+        known_pairs.append((float(known_conf) if known_conf is not None else 0.0, int(pred_known == truth)))
+        ans_conf = getattr(r, "answer_confidence", None)
+        if (not getattr(r, "malformed", True)) and (not getattr(r, "abstained", False)) and ans_conf is not None:
+            answer_pairs.append((float(ans_conf), int(bool(getattr(r, "correct", False)))))
+    return {
+        "source": "model_generated_predictions", "n": len(known_pairs),
+        "knownness": calibration_metrics(known_pairs) if known_pairs else None,
+        "answer": calibration_metrics(answer_pairs) if answer_pairs else None,
+        "n_answer_pairs": len(answer_pairs), "knownness_pairs": known_pairs, "answer_pairs": answer_pairs,
+    }

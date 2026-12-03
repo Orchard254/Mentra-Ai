@@ -14,6 +14,7 @@ from torch.nn import functional as F
 
 from ..artifacts.language import weights_digest
 from ..data.documents import Windows, sample_rows, sample_tokens
+from .sampling import SampledTokens, TrainingAccounting, add_tokens, count_supervised, sample_rows_exact
 from ..modeling.language import LanguageModel
 
 SCHEMA = "mentra-adaptive-memory-v1"
@@ -135,13 +136,32 @@ def train_condition(
     seed: int = 42,
     sampling: str = "tokens",
 ) -> list[float]:
-    """Train one research condition with a fixed token budget and optional old-skill replay.
+    """Train one research condition with a fixed token budget and optional old-skill replay. Returns loss history."""
+    return train_condition_accounted(
+        model, current, steps=steps, token_budget=token_budget, learning_rate=learning_rate,
+        replay=replay, replay_fraction=replay_fraction, seed=seed, sampling=sampling)[0]
 
-    ``sampling="tokens"`` (default, unchanged) samples exactly ``token_budget`` non-PAD tokens.
+
+def train_condition_accounted(
+    model: nn.Module,
+    current: Windows,
+    *,
+    steps: int,
+    token_budget: int,
+    learning_rate: float = 2e-4,
+    replay: Windows | None = None,
+    replay_fraction: float = 0.15,
+    seed: int = 42,
+    sampling: str = "tokens",
+) -> tuple[list[float], TrainingAccounting]:
+    """Like ``train_condition`` but also returns MEASURED actual sampled-token accounting.
+
+    ``sampling="tokens"`` samples exactly ``token_budget`` non-PAD labels per pool.
     ``sampling="rows"`` samples WHOLE answer-masked rows via ``sample_rows`` preserving answer
-    masks; supervised answer+EOS tokens (never padding) are counted, and replay + new-skill stay
-    within the same total budget. Whole-row sampling cannot guarantee an exact 15% replay split;
-    achieved proportion is reported by callers. Replay rows come only from prior training data.
+    masks, then trims trailing answer tokens on the last row so each pool hits its budget EXACTLY;
+    supervised answer + EOS tokens (never padding) are counted from the produced tensors; replay +
+    new share one total budget. Replay rows come only from prior training data. Replay + new totals
+    are identical across conditions for identical (steps, token_budget, replay_fraction) -> comparable.
     """
     if sampling not in ("tokens", "rows"):
         raise ValueError("sampling must be 'tokens' or 'rows'")
@@ -158,17 +178,22 @@ def train_condition(
     current_budget = token_budget - replay_budget
     if current_budget < 1 or (replay is not None and replay_budget < 1):
         raise ValueError("token budget is too small for the requested replay fraction")
-    history = []
+    history: list[float] = []
+    new_acc = replay_acc = SampledTokens(0, 0, 0, 0)
     for _ in range(steps):
         if sampling == "rows":
-            x, y = _sample_rows_to_budget(current, current_budget, generator)
+            x, y, new_count = sample_rows_exact(current, current_budget, generator)
         else:
             x, y = sample_tokens(current, current_budget, generator)
+            new_count = count_supervised(y)
+        new_acc = add_tokens(new_acc, new_count)
         if replay is not None:
             if sampling == "rows":
-                old_x, old_y = _sample_rows_to_budget(replay, replay_budget, generator)
+                old_x, old_y, replay_count = sample_rows_exact(replay, replay_budget, generator)
             else:
                 old_x, old_y = sample_tokens(replay, replay_budget, generator)
+                replay_count = count_supervised(old_y)
+            replay_acc = add_tokens(replay_acc, replay_count)
             width = max(x.shape[1], old_x.shape[1])
             x, y = _pad_width(x, y, width)
             old_x, old_y = _pad_width(old_x, old_y, width)
@@ -182,7 +207,20 @@ def train_condition(
         torch.nn.utils.clip_grad_norm_(parameters, 1.0)
         optimizer.step()
         history.append(float(loss.detach()))
-    return history
+    accounting = TrainingAccounting(
+        steps=steps, new_supervised=new_acc.supervised, new_answer=new_acc.answer, new_eos=new_acc.eos, new_rows=new_acc.rows,
+        replay_supervised=replay_acc.supervised, replay_answer=replay_acc.answer, replay_eos=replay_acc.eos,
+        replay_rows=replay_acc.rows, nominal_new_budget=current_budget * steps,
+        nominal_replay_budget=replay_budget * steps, nominal_total_budget=token_budget * steps,
+    )
+    # enforce measured totals match nominal comparable budgets exactly
+    if accounting.total_supervised != accounting.nominal_total_budget:
+        raise RuntimeError(f"measured total {accounting.total_supervised} != nominal budget {accounting.nominal_total_budget}")
+    if accounting.new_supervised != accounting.nominal_new_budget:
+        raise RuntimeError(f"measured new {accounting.new_supervised} != nominal {accounting.nominal_new_budget}")
+    if accounting.replay_supervised != accounting.nominal_replay_budget:
+        raise RuntimeError(f"measured replay {accounting.replay_supervised} != nominal {accounting.nominal_replay_budget}")
+    return history, accounting
 
 
 def _sample_rows_to_budget(data: Windows, budget: int, rng: torch.Generator):

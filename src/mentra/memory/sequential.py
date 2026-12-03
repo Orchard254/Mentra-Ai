@@ -38,14 +38,16 @@ from .compositional import (
     paired_primary_family,
     parse_response,
 )
+from .sampling import _replay_accounting
+from .shortcuts import relation_balance, shortcut_baselines
 from .continual import (
     AdaptiveMemoryModel,
     SharedSmallModel,
     evaluate_windows,
-    train_condition,
+    train_condition_accounted,
 )
 from .guardrails import NON_INFERIORITY_MARGIN, macro_averaged_retention, paired_guardrail_family
-from .synthetic import SyntheticExample, SyntheticDataset
+from .synthetic import SyntheticExample, SyntheticDataset, attribute
 
 SEQUENTIAL_STAGES = ("S1", "S2", "S3")
 SEEDS = (11, 23, 37, 41, 59)  # fixed five paired seeds; identical across conditions + endpoints
@@ -170,6 +172,7 @@ class ConditionSeedEvidence:
     trainable_parameters: int
     base_weights_sha256_before: str
     base_weights_sha256_after: str
+    calibration: dict | None = None  # calibration metrics from ACTUAL model-generated outputs (disjoint split)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -192,6 +195,7 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
                        learning_rate: float = 2e-4, max_new_tokens: int = 96) -> ConditionSeedEvidence:
     """Sequential acquisition S1->S2->S3 for one condition + one seed. No training executed by callers here."""
     from ..artifacts.language import weights_digest
+    from .calibration import model_calibration_report
     if condition not in CONDITIONS:
         raise ValueError(f"conditions must be exactly {CONDITIONS!r}")
     model = _build_model(condition, base, seed)
@@ -222,10 +226,11 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
             replay_training_ids = [e.example_id for e in train_examples + replay_pool]
             assert_replay_integrity(replay_examples, replay_training_ids, [e.example_id for e in eval_examples])
 
-        losses = train_condition(model, train_win, steps=steps, token_budget=token_budget, learning_rate=learning_rate,
-                                 replay=replay_win, replay_fraction=REPLAY_FRACTION if replay_win is not None else 0.0,
-                                 seed=seed, sampling="rows")
-        total_supervised += _supervised_count(train_win) * steps
+        losses, train_accounting = train_condition_accounted(
+            model, train_win, steps=steps, token_budget=token_budget, learning_rate=learning_rate,
+            replay=replay_win, replay_fraction=REPLAY_FRACTION if replay_win is not None else 0.0,
+            seed=seed, sampling="rows")
+        total_supervised += train_accounting.total_supervised  # MEASURED actual sampled answer + EOS tokens
         acq_after = _loss(model, eval_win)
         strict = score_split(model, tokenizer, [e for e in eval_examples if e.known], seed=seed)
         acc = accuracy(strict)
@@ -237,8 +242,8 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
             retention.append(RetentionMeasurement(k, pre_retention[k], after, after - pre_retention[k]))
         retention_sorted = sorted(retention, key=lambda r: r.stage)
 
-        account = _replay_accounting(condition, token_budget * steps, replay_win, train_win, eval_win,
-                                     train_examples, replay_examples)
+        account = _replay_accounting(condition, train_accounting, train_examples=train_examples,
+                                     replay_examples=replay_examples, eval_ids=[e.example_id for e in eval_examples])
         stages.append(StageRecord(stage, acq_before, acq_after, acq_after - acq_before, acc,
                                   _rate(strict, "malformed"), _rate(strict, "abstained"), strict,
                                   retention_sorted, list(losses), account))
@@ -249,6 +254,14 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
     composition = score_split(model, tokenizer, dataset.composition, seed=seed)
     unfamiliar = score_split(model, tokenizer, [e for e in dataset.eval if not e.known], seed=seed)
     neg = score_split(model, tokenizer, dataset.negative_controls, seed=seed)
+    # calibration from ACTUAL model-generated predictions on the disjoint calibration split
+    cal_results = score_split(model, tokenizer, dataset.calibration, seed=seed)
+    cal_identities = [e.identity for e in dataset.calibration]
+    train_identities = [e.identity for e in dataset.training]
+    eval_identities = [e.identity for e in dataset.eval + dataset.composition]
+    calibration = model_calibration_report(
+        cal_results, calibration_identities=cal_identities, training_identities=train_identities,
+        eval_identities=eval_identities)
     after = weights_digest(model.base if hasattr(model, "base") else model)
     trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
     retention_macro: dict = {}
@@ -259,10 +272,7 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
     return ConditionSeedEvidence(
         condition, seed, stages, accuracy(composition), _rate(composition, "malformed"), _rate(composition, "abstained"),
         composition, _unfamiliar_rejection(unfamiliar), unfamiliar, accuracy(neg), retention_macro,
-        total_supervised, trainable, base_weights_sha256 or before, after)
-
-def _supervised_count(windows: Windows) -> int:
-    return int((windows.targets != 0).sum())
+        total_supervised, trainable, base_weights_sha256 or before, after, calibration)
 
 def _rate(results: list[StrictEval], attr: str) -> float:
     return sum(1 for r in results if getattr(r, attr)) / len(results) if results else 0.0
@@ -270,24 +280,6 @@ def _rate(results: list[StrictEval], attr: str) -> float:
 def _unfamiliar_rejection(results: list[StrictEval]) -> float:
     ok = sum(1 for r in results if not r.malformed and r.recognition == UNFAMILIAR and (r.answer == ABSTAIN or r.abstained))
     return ok / len(results) if results else 0.0
-
-def _replay_accounting(condition: str, total_budget: int, replay_win: Windows | None, train_win: Windows,
-                       eval_win: Windows, train_examples: list[SyntheticExample], replay_examples: list[str]) -> dict:
-    """Replay accounting; replay+new share one total. ACHIEVED proportion reported (exact 15% not guaranteed with whole rows)."""
-    total = int(total_budget)
-    base = {"condition": condition, "total_tokens": total, "replay_tokens": 0, "achieved_replay_fraction": 0.0,
-            "target_replay_fraction": 0.0, "replay_condition": condition == REPLAY_CONDITION}
-    if condition != REPLAY_CONDITION:
-        return {**base, "new_skill_tokens": total, "exact_fifteen_percent": False}
-    has_replay = replay_win is not None and bool(replay_examples)
-    replay_target = int(total * REPLAY_FRACTION) if has_replay else 0
-    # replay membership integrity: replay from training only, never eval
-    train_ids = [e.example_id for e in train_examples]
-    assert_replay_integrity(replay_examples, train_ids + replay_examples, list(eval_win.document_ids))
-    return {**base, "new_skill_tokens": total - replay_target, "replay_tokens": replay_target,
-            "achieved_replay_fraction": (replay_target / total if total else 0.0),
-            "target_replay_fraction": REPLAY_FRACTION if has_replay else 0.0, "exact_fifteen_percent": False,
-            "replay_examples": len(replay_examples), "replay_tokens_achieved": _supervised_count(replay_win) if has_replay else 0}
 
 def retention_per_seed(candidate: ConditionSeedEvidence, reference: ConditionSeedEvidence) -> list[float]:
     """Per-stage retention diffs (candidate-minus-reference loss change on retention-stage dev)."""
@@ -320,6 +312,10 @@ def sequential_paired_report(*, evidences: list[ConditionSeedEvidence], base_che
     for condition in CONDITIONS:
         if any((condition, s) not in by_condition_seed for s in seeds):
             raise ValueError(f"missing condition {condition} for paired seeds")
+    # enforce comparable total budgets across conditions (measured actuals, not nominal)
+    per_pair_totals = [by_condition_seed[(c, s)].total_supervised_tokens for c in CONDITIONS for s in seeds]
+    if any(t != per_pair_totals[0] for t in per_pair_totals):
+        raise ValueError(f"comparable total budgets across conditions required; got {per_pair_totals}")
     cand, ref = PRIMARY_LEFT, PRIMARY_RIGHT
 
     # co-primary endpoints: transfer + composition, stable-adaptive minus shared-small, per seed
@@ -354,6 +350,8 @@ def sequential_paired_report(*, evidences: list[ConditionSeedEvidence], base_che
         "per_seed_per_stage_raw": [e.as_dict() for e in evidences],
         "paired": {"transfer": transfer, "composition": composition, "retention": retention, "acquisition": acquisition},
         "retention_per_stage_raw": retention_per_stage_raw, "retention_macro": "macro_averaged_multi_stage_retention",
+        "budget_accounting": {"comparable_totals_across_conditions": True, "total_supervised_tokens_per_pair": per_pair_totals[0],
+                              "measured_actuals": True, "replay_fraction": REPLAY_FRACTION, "replay_condition": REPLAY_CONDITION},
         "primary_family": _family_dict(primary), "guardrail_family": _family_dict(guardrails),
         "classification": classification, "leakage_clear": leakage_clear,
         "negative_controls_flat": negative_controls_flat, "not_compute_only": not_compute_only,
@@ -387,4 +385,9 @@ def dry_run(*, base_checkpoint_sha256: str, tokenizer_sha256: str, tokenizer_voc
         "n_training": len(dataset.training), "n_eval": len(dataset.eval), "n_composition": len(dataset.composition),
         "n_calibration": len(dataset.calibration), "n_negative_controls": len(dataset.negative_controls),
         "combination_train": list(dataset.combination_train), "combination_eval": list(dataset.combination_eval),
+        "nominal_total_tokens_per_condition": token_budget * steps * len(SEQUENTIAL_STAGES),
+        "nominal_replay_tokens_per_condition": int(token_budget * REPLAY_FRACTION) * steps * (len(SEQUENTIAL_STAGES) - 1),
+        "measured_actuals_reported_per_stage": True,
+        "shortcut_baselines": shortcut_baselines(dataset.composition, attribute_of=attribute),
+        "relation_balance_composition": relation_balance([e.answer for e in dataset.composition if e.answer]),
     }

@@ -13,6 +13,7 @@ from __future__ import annotations
 import hashlib
 from dataclasses import dataclass
 
+from .balancing import balanced_attribute_pairs, balanced_composition_pairs
 from .compositional import (
     ABSTAIN,
     I_AMBIGUOUS_EVAL,
@@ -58,26 +59,56 @@ _IDENTITIES = {
 _TEMPLATES = {TPL_TRAIN: ("t1", "t2", "t3"), TPL_TEST: ("t4", "t5", "t6")}
 _CONTEXTS = {CTX_TRAIN: ("c1", "c2", "c3"), CTX_TEST: ("c4", "c5", "c6")}
 
-# Prompt templates. {ctx},{id},{attr},{x},{y} substituted. Strict response supervised after Student:.
-_TEMPLATES_TEXT = {
-    TPL_TRAIN: (
-        "Context {ctx}. Entity {id} has attribute {attr}.\nQuestion: what is attribute a of {id}?\nStudent:",
-        "Context {ctx}. We are told a({id}) = {attr}.\nQuestion: a({id})?\nStudent:",
-        "Context {ctx}. Record {id} binds identity {id} to attribute {attr}.\nQuestion: report a({id}).\nStudent:",
-    ),
-    TPL_TEST: (
-        "Context {ctx}. In this new setting, {id} carries attribute {attr}.\nQuestion: a({id})?\nStudent:",
-        "Context {ctx}. Unseen framing: the attribute bound to {id} is {attr}.\nQuestion: return a({id}).\nStudent:",
-        "Context {ctx}. Novel wording. {id} <-> {attr}.\nQuestion: which attribute?\nStudent:",
-    ),
-}
-
+# Canonical base strings. {ctx},{id},{attr},{x},{y} substituted. Strict response supervised after Student:.
 _S1_TRAIN_TEXT = "Context {ctx}. Entity {id} has attribute {attr}.\nQuestion: what is a({id})?\nStudent:"
 _S1_EVAL_TEXT = "Context {ctx}. Entity {id}.\nQuestion: what is a({id})?\nStudent:"  # no attribute revealed
 _S2_TEXT = "Context {ctx}. {x} maps under T.\nQuestion: apply T to {x}.\nStudent:"
 _S3_TEXT = "Context {ctx}. Compare attributes {x} and {y}.\nQuestion: are they SAME or DIFFERENT?\nStudent:"
 _COMB_TEXT = "Context {ctx}. Known identities {x} and {y}.\nQuestion: R(T(a({x})), a({y}))? SAME or DIFFERENT?\nStudent:"
 _UNFAMILIAR_TEXT = "Context {ctx}. Entity {id} is not previously known.\nQuestion: what is a({id})?\nStudent:"
+
+# GENUINELY DIFFERENT training vs held-out prompt templates (not merely different template identifiers).
+# Training pools (TPL_TRAIN ids t1..t3) vs held-out pools (TPL_TEST ids t4..t6) use distinct prompt CONTENT;
+# held-out wording shares no template string with any training template. Canonical base string is pool[0] of train.
+_S1_TRAIN_POOL = (_S1_TRAIN_TEXT,
+    "Context {ctx}. We are told a({id}) = {attr}.\nQuestion: what is a({id})?\nStudent:",
+    "Context {ctx}. Record {id} binds identity {id} to attribute {attr}.\nQuestion: report a({id}).\nStudent:")
+_S1_EVAL_POOL = (_S1_EVAL_TEXT,
+    "Context {ctx}. In this new setting, {id} appears.\nQuestion: recall a({id})?\nStudent:",
+    "Context {ctx}. Fresh framing.\nQuestion: return attribute a for entity {id}.\nStudent:")
+_S2_TRAIN_POOL = (_S2_TEXT,
+    "Context {ctx}. The learned operator T rewrites attribute {x}.\nQuestion: T applied to {x}?\nStudent:",
+    "Context {ctx}. Recall transformation T on attribute {x}.\nQuestion: output T({x}).\nStudent:")
+_S2_TEST_POOL = (
+    "Context {ctx}. Unseen phrasing: transform attribute {x} with T.\nQuestion: what is T({x})?\nStudent:",
+    "Context {ctx}. Held-out wording. Apply T to {x}.\nQuestion: result?\nStudent:",
+    "Context {ctx}. New template. Given attribute {x}, produce T({x}).\nStudent:")
+_S3_TRAIN_POOL = (_S3_TEXT,
+    "Context {ctx}. Two attributes are shown: {x} and {y}.\nQuestion: equal or not — SAME or DIFFERENT?\nStudent:",
+    "Context {ctx}. Compare {x} with {y}.\nQuestion: answer SAME if equal else DIFFERENT.\nStudent:")
+_S3_TEST_POOL = (
+    "Context {ctx}. Held-out phrasing.\nQuestion: are {x} and {y} SAME or DIFFERENT?\nStudent:",
+    "Context {ctx}. Fresh wording: {x} versus {y}.\nQuestion: SAME or DIFFERENT?\nStudent:",
+    "Context {ctx}. New template comparing {x} and {y}.\nQuestion: equal -> SAME, else DIFFERENT.\nStudent:")
+_COMB_TRAIN_POOL: tuple[str, ...] = ()  # no composition training; absent combos
+_COMB_TEST_POOL = (_COMB_TEXT,
+    "Context {ctx}. Known entities {x} and {y}.\nQuestion: SAME or DIFFERENT for R(T(a({x})), a({y}))?\nStudent:",
+    "Context {ctx}. Held-out composition framing.\nQuestion: is T(a({x})) == a({y})? SAME or DIFFERENT?\nStudent:")
+
+# Registry of template pools for auditing; every held-out (test) template string is disjoint from training.
+TEMPLATE_POOLS = {
+    "S1": {TPL_TRAIN: _S1_TRAIN_POOL, TPL_TEST: _S1_EVAL_POOL},
+    "S2": {TPL_TRAIN: _S2_TRAIN_POOL, TPL_TEST: _S2_TEST_POOL},
+    "S3": {TPL_TRAIN: _S3_TRAIN_POOL, TPL_TEST: _S3_TEST_POOL},
+    "composition": {TPL_TRAIN: _COMB_TRAIN_POOL, TPL_TEST: _COMB_TEST_POOL},
+}
+
+def template_pool_splits() -> dict[str, dict[str, tuple[str, ...]]]:
+    """Per-stage training vs held-out template CONTENT pools (for genuine-template audits)."""
+    return {stage: {k: tuple(v) for k, v in pools.items()} for stage, pools in TEMPLATE_POOLS.items()}
+
+def _pick(pool: tuple[str, ...], index: int) -> str:
+    return pool[index % len(pool)]
 
 
 def transform(attribute: object) -> object:
@@ -117,6 +148,7 @@ class SyntheticExample:
     combination: str           # composition key for disjointness ("" for non-composition)
     prompt: str
     target_response: str       # strict format_response training target
+    transformation: str = ""   # transformation assignment label (e.g. "T"); "" when no transformation
 
     def as_record(self, split: str) -> dict:
         text = f"{self.prompt.strip()} {self.target_response}".strip()
@@ -218,7 +250,8 @@ def _s1(stage_identities: list[str], templates: list[str], contexts: list[str], 
         tpl = tpls[i % len(tpls)]
         ctx = ctxs[i % len(ctxs)]
         # training reveals the binding; held-out eval asks a(e) WITHOUT revealing the attribute
-        text = _S1_TRAIN_TEXT if train else _S1_EVAL_TEXT
+        # genuinely different training vs held-out template CONTENT (not merely template ids)
+        text = _pick(_S1_TRAIN_POOL if train else _S1_EVAL_POOL, i)
         prompt = _prompt(text, ctx=ctx, id=ident, attr=attr)
         out.append(SyntheticExample(_eid("s1_" + tag, i, ident, tpl, ctx), "S1", "S1", split_role,
                                     ident, ctx, tpl, True, attr, "", prompt, _known_response(attr)))
@@ -227,29 +260,32 @@ def _s1(stage_identities: list[str], templates: list[str], contexts: list[str], 
 
 def _s2(templates: list[str], contexts: list[str], split_role: str, count: int, tag: str) -> list[SyntheticExample]:
     out = []
+    train = split_role == "train"
+    pool = _S2_TRAIN_POOL if train else _S2_TEST_POOL  # genuinely different train vs held-out template content
     for i in range(count):
-        x = ATTRIBUTES[i % len(ATTRIBUTES)]
+        x = ATTRIBUTES[i % len(ATTRIBUTES)]  # transformation input balanced; T(x) balanced (bijection)
         tpl = templates[i % len(templates)]
         ctx = contexts[i % len(contexts)]
         ans = TRANSFORM[x]
-        prompt = _prompt(_S2_TEXT, ctx=ctx, x=x)
+        prompt = _prompt(_pick(pool, i), ctx=ctx, x=x)
         out.append(SyntheticExample(_eid("s2_" + tag, i, x, tpl, ctx), "S2", "S2", split_role,
-                                    x, ctx, tpl, True, ans, "", prompt, _known_response(ans)))
+                                    x, ctx, tpl, True, ans, "", prompt, _known_response(ans), "T"))
     return out
 
 
 def _s3(templates: list[str], contexts: list[str], split_role: str, count: int, tag: str) -> list[SyntheticExample]:
     out = []
-    for i in range(count):
-        x = ATTRIBUTES[i % len(ATTRIBUTES)]
-        y = ATTRIBUTES[(i + 1 + (i // len(ATTRIBUTES))) % len(ATTRIBUTES)]
+    train = split_role == "train"
+    pool = _S3_TRAIN_POOL if train else _S3_TEST_POOL  # genuinely different train vs held-out template content
+    for i, (x, y) in enumerate(balanced_attribute_pairs(ATTRIBUTES, count)):
         tpl = templates[i % len(templates)]
         ctx = contexts[i % len(contexts)]
         ans = relation_operator(x, y)
-        prompt = _prompt(_S3_TEXT, ctx=ctx, x=x, y=y)
+        prompt = _prompt(_pick(pool, i), ctx=ctx, x=x, y=y)
         out.append(SyntheticExample(_eid("s3_" + tag, i, x, y, tpl, ctx), "S3", "S3", split_role,
                                     x + "/" + y, ctx, tpl, True, ans, "", prompt, _known_response(ans)))
     return out
+
 
 
 def generate_synthetic(*, per_stage_train: int = 8, per_stage_eval: int = 4, composition: int = 8,
@@ -280,16 +316,16 @@ def generate_synthetic(*, per_stage_train: int = 8, per_stage_eval: int = 4, com
     combination_eval: list[str] = []
     combination_train: list[str] = []  # no composition training; absent combos
     composition_examples = []
-    known_pairs = [(known[i % len(known)], known[(i + 1) % len(known)]) for i in range(composition)]
-    for i, (x, y) in enumerate(known_pairs):
+    for i, (x, y) in enumerate(balanced_composition_pairs(list(known), composition, attribute_of=attribute, transform_of=transform)):
         combo = f"R(T(a({x})),a({y}))"
         combination_eval.append(combo)
-        tpl = test_tpl[i % len(test_tpl)]
+        tpl = _pick(test_tpl, i)
         ctx = test_ctx[i % len(test_ctx)]
         ans = composition_reference(x, y)
-        prompt = _prompt(_COMB_TEXT, ctx=ctx, x=x, y=y)
+        prompt = _prompt(_pick(_COMB_TEST_POOL, i), ctx=ctx, x=x, y=y)
         composition_examples.append(SyntheticExample(_eid("comp", i, x, y, tpl, ctx), "composition", "S3", "composition",
-                                                     x + "/" + y, ctx, tpl, True, ans, combo, prompt, _known_response(ans)))
+                                                     x + "/" + y, ctx, tpl, True, ans, combo, prompt, _known_response(ans),
+                                                     "T"))
     calibration_examples = _s1(_IDENTITIES[I_CALIBRATION], test_tpl, test_ctx, "calibration", test_tpl, test_ctx,
                                calibration, "cal")
     # negative controls: memorization + symbol-frequency shortcuts (never feed eval; reference only)
@@ -301,18 +337,31 @@ def generate_synthetic(*, per_stage_train: int = 8, per_stage_eval: int = 4, com
 
 
 def _negative_controls(known: list[str], test_tpl: list[str], test_ctx: list[str], count: int) -> list[SyntheticExample]:
+    """Explicit negative controls: memorization, symbol-frequency, ordering and template shortcuts.
+
+    Never fed to training; balanced SAME/DIFFERENT where relation-shaped so constant-answer
+    and single-feature shortcut predictors cannot score above chance. Reference only.
+    """
     out = []
     for i in range(count):
         ident = known[i % len(known)]
-        # memorization control: known identity + UNSEEN context+template; answer not revealed in prompt
         tpl, ctx = test_tpl[i % len(test_tpl)], test_ctx[i % len(test_ctx)]
-        ans = attribute(ident)
-        prompt = _prompt(_S1_EVAL_TEXT, ctx=ctx, id=ident)
+        ans = attribute(ident)  # memorization control: known identity + UNSEEN ctx/template; answer not revealed
         out.append(SyntheticExample(_eid("mem", i, ident), "negative_control", "S1", "eval", ident, ctx, tpl, True,
-                                    ans, "", prompt, _known_response(ans)))
-        # symbol-frequency shortcut control: S3 pair where frequent symbol differs from correct answer
-        x, y = ATTRIBUTES[i % len(ATTRIBUTES)], ATTRIBUTES[(i + 2) % len(ATTRIBUTES)]
-        s3prompt = _prompt(_S3_TEXT, ctx=ctx, x=x, y=y)
+                                    ans, "", _prompt(_S1_EVAL_TEXT, ctx=ctx, id=ident), _known_response(ans)))
+    freq_tpl = _S3_TEST_POOL  # held-out template wording for shortcut controls
+    for i, (x, y) in enumerate(balanced_attribute_pairs(ATTRIBUTES, count)):
+        ctx = test_ctx[i % len(test_ctx)]
+        tpl = test_tpl[i % len(test_tpl)]
+        label = relation_operator(x, y)
+        base = _prompt(_pick(freq_tpl, i), ctx=ctx, x=x, y=y)
+        # symbol-frequency shortcut control: correct answer independent of which symbol is frequent
         out.append(SyntheticExample(_eid("freq", i, x, y), "negative_control", "S3", "eval", x + "/" + y, ctx, tpl, True,
-                                    relation_operator(x, y), "", s3prompt, _known_response(relation_operator(x, y))))
+                                    label, "", base, _known_response(label)))
+        # ordering shortcut control: operand order swapped; S3 is symmetric so label is unchanged
+        out.append(SyntheticExample(_eid("order", i, y, x), "negative_control", "S3", "eval", y + "/" + x, ctx, tpl, True,
+                                    label, "", _prompt(_pick(freq_tpl, i + 1), ctx=ctx, x=y, y=x), _known_response(label)))
+        # template shortcut control: identical content, held-out template wording; label unchanged
+        out.append(SyntheticExample(_eid("tpl", i, x, y), "negative_control", "S3", "eval", x + "/" + y, ctx, tpl, True,
+                                    label, "", _prompt(_S3_TRAIN_POOL[0], ctx=ctx, x=x, y=y), _known_response(label)))
     return out

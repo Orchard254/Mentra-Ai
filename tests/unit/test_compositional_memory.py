@@ -474,90 +474,248 @@ def test_comparison_hierarchy():
     assert CONDITIONS == ("shared", "shared-replay", "shared-small", "stable-adaptive")
 
 
-_SEEDS=(11,23,37,41,59)
-def _seed_map(values): return dict(zip(_SEEDS,values))
-def _primary_family(transfer,composition):
-    return paired_primary_family({"transfer":_seed_map(transfer),"composition":_seed_map(composition)})
+_SEEDS = (11, 23, 37, 41, 59)
+
+
+def _seed_map(values):
+    return dict(zip(_SEEDS, values))
+
+
+def _primary_family(transfer, composition):
+    return paired_primary_family(
+        {
+            "transfer": _seed_map(transfer),
+            "composition": _seed_map(composition),
+        }
+    )
+
+
 def _classification_args(family):
-    return dict(primary_family=family,retention_effect=0.0,acquisition_effect=0.0,mme=MIN_MEANINGFUL_EFFECT,
-                no_worse_retention=True,non_inferior_acquisition=True,leakage_clear=True,
-                negative_controls_flat=True,not_compute_only=True)
+    return dict(
+        primary_family=family,
+        retention_effect=0.0,
+        acquisition_effect=0.0,
+        mme=MIN_MEANINGFUL_EFFECT,
+        no_worse_retention=True,
+        non_inferior_acquisition=True,
+        leakage_clear=True,
+        negative_controls_flat=True,
+        not_compute_only=True,
+    )
+
+
 def _strong_primary_family():
-    return _primary_family([0.18,0.19,0.20,0.21,0.22],[0.17,0.19,0.21,0.20,0.23])
+    return _primary_family(
+        [0.18, 0.19, 0.20, 0.21, 0.22],
+        [0.17, 0.19, 0.21, 0.20, 0.23],
+    )
+
+
 def test_fixed_co_primary_family_computes_holm_and_simultaneous_intervals():
-    family=_strong_primary_family(); assert family.endpoint_names==PRIMARY_ENDPOINTS==("transfer","composition")
-    assert len(family.endpoint_results)==2; rows=dict(family.endpoint_results)
-    expected=holm_adjust({n:rows[n].p_value for n in PRIMARY_ENDPOINTS})
-    for n in PRIMARY_ENDPOINTS:
-        result=rows[n]; assert result.seed_ids==_SEEDS and len(result.differences)==N_SEEDS==5
-        assert result.adjusted_p_value==pytest.approx(expected[n])
-        assert result.mean_effect==pytest.approx(sum(result.differences)/N_SEEDS)
-        assert result.ci_low<result.mean_effect<result.ci_high
-    assert alpha_adj_family(ALPHA,len(PRIMARY_ENDPOINTS))==ALPHA/2
-    assert comparison_hierarchy()["co_primary_family_size"]==2
+    family = _strong_primary_family()
+    assert family.endpoint_names == PRIMARY_ENDPOINTS == ("transfer", "composition")
+    assert len(family.endpoint_results) == 2
+    rows = dict(family.endpoint_results)
+    expected = holm_adjust({name: rows[name].p_value for name in PRIMARY_ENDPOINTS})
+
+    for name in PRIMARY_ENDPOINTS:
+        result = rows[name]
+        assert result.seed_ids == _SEEDS
+        assert len(result.differences) == N_SEEDS == 5
+        assert result.adjusted_p_value == pytest.approx(expected[name])
+        assert result.mean_effect == pytest.approx(sum(result.differences) / N_SEEDS)
+        assert result.ci_low < result.mean_effect < result.ci_high
+
+    assert alpha_adj_family(ALPHA, len(PRIMARY_ENDPOINTS)) == ALPHA / 2
+    assert comparison_hierarchy()["co_primary_family_size"] == 2
+
+
 def test_co_primary_family_rejects_missing_extra_mismatched_seed_sets_and_wrong_count():
-    with pytest.raises(ValueError,match="exactly"): paired_primary_family({"transfer":_seed_map([0.1]*5)})
-    with pytest.raises(ValueError,match="exactly"):
-        paired_primary_family({"transfer":_seed_map([0.1]*5),"composition":_seed_map([0.1]*5),"retention":_seed_map([0.1]*5)})
-    mismatched=_seed_map([0.1]*5); mismatched[61]=mismatched.pop(59)
-    with pytest.raises(ValueError,match="same five"):
-        paired_primary_family({"transfer":_seed_map([0.1]*5),"composition":mismatched})
-    with pytest.raises(ValueError,match="same five"):
-        paired_primary_family({"transfer":_seed_map([0.1]*4),"composition":_seed_map([0.1]*5)})
-    bad=_seed_map([0.1]*5); bad[11]=math.nan
-    with pytest.raises(ValueError,match="finite"):
-        paired_primary_family({"transfer":bad,"composition":_seed_map([0.1]*5)})
-    with pytest.raises(ValueError): holm_adjust({})
+    with pytest.raises(ValueError, match="exactly"):
+        paired_primary_family({"transfer": _seed_map([0.1] * 5)})
+
+    with pytest.raises(ValueError, match="exactly"):
+        paired_primary_family(
+            {
+                "transfer": _seed_map([0.1] * 5),
+                "composition": _seed_map([0.1] * 5),
+                "retention": _seed_map([0.1] * 5),
+            }
+        )
+
+    mismatched = _seed_map([0.1] * 5)
+    mismatched[61] = mismatched.pop(59)
+    with pytest.raises(ValueError, match="same five"):
+        paired_primary_family(
+            {
+                "transfer": _seed_map([0.1] * 5),
+                "composition": mismatched,
+            }
+        )
+
+    with pytest.raises(ValueError, match="same five"):
+        paired_primary_family(
+            {
+                "transfer": _seed_map([0.1] * 4),
+                "composition": _seed_map([0.1] * 5),
+            }
+        )
+
+    bad = _seed_map([0.1] * 5)
+    bad[11] = math.nan
+    with pytest.raises(ValueError, match="finite"):
+        paired_primary_family(
+            {
+                "transfer": bad,
+                "composition": _seed_map([0.1] * 5),
+            }
+        )
+
+    with pytest.raises(ValueError):
+        holm_adjust({})
+
+
 def test_classifier_recomputes_family_and_rejects_fabricated_adjustments_or_intervals():
-    family=_strong_primary_family(); rows=dict(family.endpoint_results); original=rows["transfer"]
-    forged=PairedEndpointEvidence(original.seed_ids,original.differences,original.mean_effect,original.p_value,0.80,
-                                  original.direction,original.ci_low,original.ci_high)
-    forged_family=PairedPrimaryFamily(family.endpoint_names,(("transfer",forged),("composition",rows["composition"])))
-    with pytest.raises(ValueError,match="recomputation"): classify_result(**_classification_args(forged_family))
-    forged_ci=PairedEndpointEvidence(original.seed_ids,original.differences,original.mean_effect,original.p_value,original.adjusted_p_value,
-                                     original.direction,original.mean_effect-0.001,original.mean_effect+0.001)
-    bad_ci=PairedPrimaryFamily(family.endpoint_names,(("transfer",forged_ci),("composition",rows["composition"])))
-    with pytest.raises(ValueError,match="recomputation"): classify_result(**_classification_args(bad_ci))
-    incomplete=PairedPrimaryFamily(("transfer",),(("transfer",original),))
-    with pytest.raises(ValueError,match="complete"): classify_result(**_classification_args(incomplete))
+    family = _strong_primary_family()
+    rows = dict(family.endpoint_results)
+    original = rows["transfer"]
+    forged = PairedEndpointEvidence(
+        original.seed_ids,
+        original.differences,
+        original.mean_effect,
+        original.p_value,
+        0.80,
+        original.direction,
+        original.ci_low,
+        original.ci_high,
+    )
+    forged_family = PairedPrimaryFamily(
+        family.endpoint_names,
+        (("transfer", forged), ("composition", rows["composition"])),
+    )
+    with pytest.raises(ValueError, match="recomputation"):
+        classify_result(**_classification_args(forged_family))
+
+    forged_ci = PairedEndpointEvidence(
+        original.seed_ids,
+        original.differences,
+        original.mean_effect,
+        original.p_value,
+        original.adjusted_p_value,
+        original.direction,
+        original.mean_effect - 0.001,
+        original.mean_effect + 0.001,
+    )
+    bad_ci = PairedPrimaryFamily(
+        family.endpoint_names,
+        (("transfer", forged_ci), ("composition", rows["composition"])),
+    )
+    with pytest.raises(ValueError, match="recomputation"):
+        classify_result(**_classification_args(bad_ci))
+
+    incomplete = PairedPrimaryFamily(("transfer",), (("transfer", original),))
+    with pytest.raises(ValueError, match="complete"):
+        classify_result(**_classification_args(incomplete))
+
+
 def test_both_co_primary_endpoints_must_exceed_mme_and_guardrails_must_pass():
-    family=_strong_primary_family(); assert classify_result(**_classification_args(family))=="SUPPORTS-EXPLORATORY"
-    for gate in ("no_worse_retention","non_inferior_acquisition","not_compute_only"):
-        args=_classification_args(family); args[gate]=False; assert classify_result(**args)!="SUPPORTS-EXPLORATORY"
-    args=_classification_args(family); args["leakage_clear"]=False; assert classify_result(**args)==FALSIFIES
-    args=_classification_args(family); args["negative_controls_flat"]=False; assert classify_result(**args)==FALSIFIES
+    family = _strong_primary_family()
+    assert classify_result(**_classification_args(family)) == "SUPPORTS-EXPLORATORY"
+
+    for gate in ("no_worse_retention", "non_inferior_acquisition", "not_compute_only"):
+        args = _classification_args(family)
+        args[gate] = False
+        assert classify_result(**args) != "SUPPORTS-EXPLORATORY"
+
+    args = _classification_args(family)
+    args["leakage_clear"] = False
+    assert classify_result(**args) == FALSIFIES
+
+    args = _classification_args(family)
+    args["negative_controls_flat"] = False
+    assert classify_result(**args) == FALSIFIES
+
+
 def test_significant_positive_but_uncertain_against_mme_is_inconclusive():
-    family=_primary_family([0.02,0.18,0.11,0.09,0.10],[0.17,0.19,0.21,0.20,0.23])
-    transfer=dict(family.endpoint_results)["transfer"]
-    assert transfer.adjusted_p_value<=ALPHA and transfer.ci_low<=MIN_MEANINGFUL_EFFECT<transfer.ci_high
-    assert classify_result(**_classification_args(family))==UNDERPOWERED
+    family = _primary_family(
+        [0.02, 0.18, 0.11, 0.09, 0.10],
+        [0.17, 0.19, 0.21, 0.20, 0.23],
+    )
+    transfer = dict(family.endpoint_results)["transfer"]
+    assert transfer.adjusted_p_value <= ALPHA
+    assert transfer.ci_low <= MIN_MEANINGFUL_EFFECT < transfer.ci_high
+    assert classify_result(**_classification_args(family)) == UNDERPOWERED
+
+
 def test_interval_that_rules_out_mme_weakens_even_if_effect_is_positive():
-    family=_primary_family([0.01,0.02,0.03,0.04,0.05],[0.17,0.19,0.21,0.20,0.23])
-    assert dict(family.endpoint_results)["transfer"].ci_high<MIN_MEANINGFUL_EFFECT
-    assert classify_result(**_classification_args(family))==WEAKENS
+    family = _primary_family(
+        [0.01, 0.02, 0.03, 0.04, 0.05],
+        [0.17, 0.19, 0.21, 0.20, 0.23],
+    )
+    assert dict(family.endpoint_results)["transfer"].ci_high < MIN_MEANINGFUL_EFFECT
+    assert classify_result(**_classification_args(family)) == WEAKENS
+
+
 def test_significant_negative_composition_endpoint_is_not_hidden_by_transfer():
-    family=_primary_family([0.17,0.19,0.21,0.20,0.23],[-0.22,-0.20,-0.21,-0.19,-0.18])
-    assert classify_result(**_classification_args(family))==FALSIFIES
+    family = _primary_family(
+        [0.17, 0.19, 0.21, 0.20, 0.23],
+        [-0.22, -0.20, -0.21, -0.19, -0.18],
+    )
+    assert classify_result(**_classification_args(family)) == FALSIFIES
+
+
 def test_paired_planning_diagnostics_and_absolute_mme_remain_distinct():
-    assert MIN_MEANINGFUL_EFFECT==0.10 and N_SEEDS==5 and ALPHA==0.05
-    diffs=[0.30,-0.10,0.25,0.05,0.15]; var=paired_variance(diffs); sd=math.sqrt(var)
-    assert var==pytest.approx(sum((x-sum(diffs)/5)**2 for x in diffs)/4)
-    assert d_z(diffs)==pytest.approx((sum(diffs)/5)/sd) and MIN_MEANINGFUL_EFFECT!=d_z(diffs)
-    assert required_paired_n(MIN_MEANINGFUL_EFFECT,sd,alpha_adj=alpha_adj_family(ALPHA,2))>N_SEEDS
-    power5=paired_power(MIN_MEANINGFUL_EFFECT,sd,N_SEEDS,alpha_adj=alpha_adj_family(ALPHA,2))
-    assert 0.0<=power5<=1.0
-    adjusted=holm_adjust({"transfer":0.01,"composition":0.04,"retention":0.03,"unknown":0.20})
-    assert adjusted["transfer"]<=adjusted["composition"]<=1.0
+    assert MIN_MEANINGFUL_EFFECT == 0.10
+    assert N_SEEDS == 5
+    assert ALPHA == 0.05
+    diffs = [0.30, -0.10, 0.25, 0.05, 0.15]
+    var = paired_variance(diffs)
+    sd = math.sqrt(var)
+    assert var == pytest.approx(sum((x - sum(diffs) / 5) ** 2 for x in diffs) / 4)
+    assert d_z(diffs) == pytest.approx((sum(diffs) / 5) / sd)
+    assert MIN_MEANINGFUL_EFFECT != d_z(diffs)
+    assert required_paired_n(
+        MIN_MEANINGFUL_EFFECT,
+        sd,
+        alpha_adj=alpha_adj_family(ALPHA, 2),
+    ) > N_SEEDS
+    power5 = paired_power(
+        MIN_MEANINGFUL_EFFECT,
+        sd,
+        N_SEEDS,
+        alpha_adj=alpha_adj_family(ALPHA, 2),
+    )
+    assert 0.0 <= power5 <= 1.0
+    adjusted = holm_adjust(
+        {
+            "transfer": 0.01,
+            "composition": 0.04,
+            "retention": 0.03,
+            "unknown": 0.20,
+        }
+    )
+    assert adjusted["transfer"] <= adjusted["composition"] <= 1.0
+
+
 def test_unfamiliar_f1_and_invalid_holm_inputs():
-    records=[RecognitionRecord(False,make_response(UNFAMILIAR,ABSTAIN,0.1,None)),
-             RecognitionRecord(True,make_response(KNOWN,"p",0.9,0.9)),
-             RecognitionRecord(True,make_response(UNFAMILIAR,ABSTAIN,0.2,None))]
-    assert recognition_metrics(records)["f1_unfamiliar"]==pytest.approx(2*(1/2)*1/((1/2)+1))
-    with pytest.raises(ValueError): holm_adjust({"x":float("nan")})
-    with pytest.raises(ValueError): holm_adjust({"x":1.5})
+    records = [
+        RecognitionRecord(False, make_response(UNFAMILIAR, ABSTAIN, 0.1, None)),
+        RecognitionRecord(True, make_response(KNOWN, "p", 0.9, 0.9)),
+        RecognitionRecord(True, make_response(UNFAMILIAR, ABSTAIN, 0.2, None)),
+    ]
+    assert recognition_metrics(records)["f1_unfamiliar"] == pytest.approx(
+        2 * (1 / 2) * 1 / ((1 / 2) + 1)
+    )
+    with pytest.raises(ValueError):
+        holm_adjust({"x": float("nan")})
+    with pytest.raises(ValueError):
+        holm_adjust({"x": 1.5})
+
+
 def test_exploratory_not_confirmatory_and_skill_structure():
-    assert EXPLORATORY=="exploratory" and isinstance(SKILL_TASKS["S1"],SkillTask)
-    assert set(SKILL_TASKS)=={"S1","S2","S3"}
+    assert EXPLORATORY == "exploratory"
+    assert isinstance(SKILL_TASKS["S1"], SkillTask)
+    assert set(SKILL_TASKS) == {"S1", "S2", "S3"}
     assert SKILL_TASKS["S1"].reusable_component.startswith("identity")
     assert SKILL_TASKS["S2"].reusable_component.startswith("context-independent")
     assert SKILL_TASKS["S3"].reusable_component.startswith("relation operator")

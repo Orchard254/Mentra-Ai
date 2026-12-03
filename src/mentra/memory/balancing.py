@@ -13,37 +13,58 @@ AttributeOf = Callable[[str], object]
 TransformOf = Callable[[object], object]
 
 
-def balanced_attribute_pairs(attributes: Sequence[str], count: int) -> list[tuple[str, str]]:
-    """Counterbalanced attribute pairs; half SAME half DIFFERENT; balanced symbols; no ordering shortcut."""
+def balanced_attribute_pairs(attributes: Sequence[str], count: int, *,
+                             exclude: Sequence[tuple[str, str]] = ()) -> list[tuple[str, str]]:
+    """Return unique, outcome-balanced ordered pairs, excluding previously used inputs.
+
+    Selection is deterministic and greedily spreads left/right symbol exposure. This
+    permits genuinely held-out relation inputs while preserving SAME/DIFFERENT balance.
+    """
     if type(count) is not int or count < 0:
         raise ValueError("count must be a non-negative integer")
-    n = len(attributes)
-    if n < 1:
+    values = tuple(dict.fromkeys(attributes))
+    if not values:
         raise ValueError("need at least one attribute")
+    excluded = set(exclude)
+    same_candidates = [(a, a) for a in values if (a, a) not in excluded]
+    diff_candidates = [(a, b) for a in values for b in values if a != b and (a, b) not in excluded]
+    same_count = (count + 1) // 2
+    diff_count = count // 2
+
+    def choose(candidates: list[tuple[str, str]], needed: int) -> list[tuple[str, str]]:
+        if len(candidates) < needed:
+            raise ValueError(
+                f"not enough unique relation pairs: need {needed}, have {len(candidates)}"
+            )
+        remaining = set(candidates)
+        left_counts: dict[str, int] = {}
+        right_counts: dict[str, int] = {}
+        chosen: list[tuple[str, str]] = []
+        for _ in range(needed):
+            pair = min(
+                remaining,
+                key=lambda p: (
+                    max(left_counts.get(p[0], 0), right_counts.get(p[1], 0)),
+                    left_counts.get(p[0], 0) + right_counts.get(p[1], 0),
+                    abs(left_counts.get(p[0], 0) - right_counts.get(p[1], 0)),
+                    p,
+                ),
+            )
+            remaining.remove(pair)
+            chosen.append(pair)
+            left_counts[pair[0]] = left_counts.get(pair[0], 0) + 1
+            right_counts[pair[1]] = right_counts.get(pair[1], 0) + 1
+        return chosen
+
+    same_pairs = choose(same_candidates, same_count)
+    diff_pairs = choose(diff_candidates, diff_count)
     pairs: list[tuple[str, str]] = []
-    same = different = 0
-    for i in range(count):
-        a = attributes[i % n]
-        if same <= different:
-            pairs.append((a, a))
-            same += 1
-        else:
-            shift = 1 + (different % (n - 1)) if n > 1 else 1
-            b = attributes[(i % n + shift) % n]
-            if b == a:
-                b = attributes[(i % n + 1) % n]
-            pairs.append((a, b))
-            different += 1
-    # ordering counterbalance: swap operands on alternating DIFFERENT pairs (label-preserving for S3)
-    out: list[tuple[str, str]] = []
-    diff_seen = 0
-    for x, y in pairs:
-        if x != y:
-            out.append((y, x) if diff_seen % 2 == 1 else (x, y))
-            diff_seen += 1
-        else:
-            out.append((x, y))
-    return out
+    for i in range(max(same_count, diff_count)):
+        if i < same_count:
+            pairs.append(same_pairs[i])
+        if i < diff_count:
+            pairs.append(diff_pairs[i])
+    return pairs
 
 
 def _entity_with_attribute(known: Sequence[str], attribute_of: AttributeOf, attr: object, exclude: str | None) -> str | None:

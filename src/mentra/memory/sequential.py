@@ -47,7 +47,7 @@ from .continual import (
     train_condition_accounted,
 )
 from .guardrails import NON_INFERIORITY_MARGIN, macro_averaged_retention, paired_guardrail_family
-from .synthetic import SyntheticExample, SyntheticDataset, attribute
+from .synthetic import SyntheticExample, SyntheticDataset, attribute, transform
 
 SEQUENTIAL_STAGES = ("S1", "S2", "S3")
 SEEDS = (11, 23, 37, 41, 59)  # fixed five paired seeds; identical across conditions + endpoints

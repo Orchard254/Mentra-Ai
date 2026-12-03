@@ -17,8 +17,9 @@ def balanced_attribute_pairs(attributes: Sequence[str], count: int, *,
                              exclude: Sequence[tuple[str, str]] = ()) -> list[tuple[str, str]]:
     """Return unique, outcome-balanced ordered pairs, excluding previously used inputs.
 
-    Selection is deterministic and greedily spreads left/right symbol exposure. This
-    permits genuinely held-out relation inputs while preserving SAME/DIFFERENT balance.
+    Selection is deterministic and greedily spreads left/right symbol exposure. Previously
+    used pairs contribute to exposure counts, helping held-out pairs reuse familiar symbols
+    without repeating the same relation input.
     """
     if type(count) is not int or count < 0:
         raise ValueError("count must be a non-negative integer")
@@ -31,7 +32,8 @@ def balanced_attribute_pairs(attributes: Sequence[str], count: int, *,
     same_count = (count + 1) // 2
     diff_count = count // 2
 
-    def choose(candidates: list[tuple[str, str]], needed: int) -> list[tuple[str, str]]:
+    def choose(candidates: list[tuple[str, str]], needed: int,
+               history: Sequence[tuple[str, str]]) -> list[tuple[str, str]]:
         if len(candidates) < needed:
             raise ValueError(
                 f"not enough unique relation pairs: need {needed}, have {len(candidates)}"
@@ -39,6 +41,9 @@ def balanced_attribute_pairs(attributes: Sequence[str], count: int, *,
         remaining = set(candidates)
         left_counts: dict[str, int] = {}
         right_counts: dict[str, int] = {}
+        for x, y in history:
+            left_counts[x] = left_counts.get(x, 0) + 1
+            right_counts[y] = right_counts.get(y, 0) + 1
         chosen: list[tuple[str, str]] = []
         for _ in range(needed):
             pair = min(
@@ -56,8 +61,8 @@ def balanced_attribute_pairs(attributes: Sequence[str], count: int, *,
             right_counts[pair[1]] = right_counts.get(pair[1], 0) + 1
         return chosen
 
-    same_pairs = choose(same_candidates, same_count)
-    diff_pairs = choose(diff_candidates, diff_count)
+    same_pairs = choose(same_candidates, same_count, tuple(excluded))
+    diff_pairs = choose(diff_candidates, diff_count, tuple(excluded) + tuple(same_pairs))
     pairs: list[tuple[str, str]] = []
     for i in range(max(same_count, diff_count)):
         if i < same_count:

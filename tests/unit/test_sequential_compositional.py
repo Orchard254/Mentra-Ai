@@ -457,7 +457,10 @@ def test_sequential_paired_report_recomputes_paired_stats_and_guardrails():
             stage("S2", acc, acq, [RetentionMeasurement("S1", 0.4, 0.4, 0.0)]),
             stage("S3", acc, acq, [RetentionMeasurement("S1", 0.4, 0.4, 0.0), RetentionMeasurement("S2", 0.4, 0.4, 0.0)]),
         ]
-        return ConditionSeedEvidence(condition, seed, stages, acc, 0.0, 0.0, [], 1.0, [], 1.0, {}, 0, 0, "a" * 64, "a" * 64)
+        return ConditionSeedEvidence(
+            condition, seed, stages, acc, 0.0, 0.0, [], 1.0, [], 1.0, {}, 0, 0,
+            "a" * 64, "a" * 64, composition_shortcut_baselines={"n": 8.0},
+        )
 
     evidences = [ev(c, s) for c in CONDITIONS for s in SEEDS]
     report = sequential_paired_report(evidences=evidences, base_checkpoint_sha256="a" * 64, tokenizer_sha256="b" * 64,
@@ -470,6 +473,7 @@ def test_sequential_paired_report_recomputes_paired_stats_and_guardrails():
     assert len(report["paired"]["transfer"]) == 5 and len(report["retention_per_stage_raw"]) == 5
     # paired stats recomputed; guardrails recomputed; not caller-passed
     assert report["primary_family"]["endpoint_names"] == ["transfer", "composition"]
+    assert report["composition_shortcut_baselines"] == {"n": 8.0}
     assert report["guardrail_family"]["endpoint_names"] == ["retention", "acquisition"]
     assert math.isclose(report["paired"]["transfer"][SEEDS[0]], 0.3)
     assert len(report["retention_per_stage_raw"][str(SEEDS[0])]) == 3  # S1 after S2 + S1,S2 after S3
@@ -579,6 +583,8 @@ def test_dry_run_safety_and_no_training_side_effects(tmp_path):
     assert len(report["seed_ids"]) == 5 and report["sequential_stages"] == ["S1", "S2", "S3"]
     assert report["replay_condition"] == REPLAY_CONDITION and report["replay_fraction"] == REPLAY_FRACTION
     assert report["exact_fifteen_percent_guaranteed"] is False
+    assert "transformed_attribute_x_majority" in report["shortcut_baselines"]
+    assert "ordering_majority" in report["shortcut_baselines"]
     assert len(list(tmp_path.iterdir())) == before  # nothing written
     # invalid inputs rejected
     with pytest.raises(ValueError):

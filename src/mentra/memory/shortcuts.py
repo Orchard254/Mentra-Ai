@@ -79,13 +79,13 @@ def relation_balance(labels: Sequence[str]) -> dict[str, float | int]:
             "same_rate": n_same / n if n else 0.0, "different_rate": n_diff / n if n else 0.0}
 
 
-def shortcut_baselines(examples: Sequence, *, attribute_of: Callable[[str], str] | None = None) -> dict[str, float]:
-    """Accuracy of trivial shortcut predictors; none may exceed chance on counterbalanced data.
-
-    Covers constant-SAME, constant-DIFFERENT, identity, symbol-frequency, ordering,
-    template and transformation shortcuts. `attribute_of` maps a raw symbol/identity to
-    its attribute for symbol-assignment auditing (defaults to identity).
-    """
+def shortcut_baselines(examples: Sequence, *, attribute_of: Callable[[str], str] | None = None,
+                       transform_of: Callable[[str], str] | None = None) -> dict[str, float]:
+    """Dispatch to task-matched shortcut controls for relation or composition examples."""
+    if examples and all(getattr(e, "skill", None) == "composition" for e in examples):
+        if attribute_of is None or transform_of is None:
+            raise ValueError("composition shortcut audit requires attribute_of and transform_of")
+        return composition_shortcut_baselines(examples, attribute_of=attribute_of, transform_of=transform_of)
     labels = [_label(e) for e in examples]
     raw = [_raw_pair(e) for e in examples]
     attr = attribute_of or (lambda s: s)
@@ -109,6 +109,47 @@ def shortcut_baselines(examples: Sequence, *, attribute_of: Callable[[str], str]
         "symbol_y_majority": _majority_accuracy(sym_y, labels),
         "symbol_frequency_majority": _symbol_frequency_accuracy(sym_either, labels),
         "ordering_majority": _majority_accuracy(ordering, labels),
+        "template_majority": _majority_accuracy(template, labels),
+        "transformation_majority": _majority_accuracy(transformation, labels) if any(transformation) else 0.5,
+    }
+
+
+
+def composition_shortcut_baselines(examples: Sequence, *, attribute_of: Callable[[str], str],
+                                   transform_of: Callable[[str], str]) -> dict[str, float]:
+    """Task-matched feature-only baselines for R(T(a(x)), a(y)) composition examples.
+
+    These are diagnostic negative controls, not model predictions. Each feature is
+    evaluated independently with leave-one-out keyed-majority prediction. Ordering
+    and frequency are reported, not assumed to be at chance.
+    """
+    labels = [_label(e) for e in examples]
+    raw = [_raw_pair(e) for e in examples]
+    if not labels:
+        return {"n": 0.0}
+    ax = [attribute_of(x) for x, _ in raw]
+    ay = [attribute_of(y) for _, y in raw]
+    tax = [transform_of(v) for v in ax]
+    ordering = [("x_before_y" if x < y else "y_before_x" if y < x else "equal") for x, y in raw]
+    template = [getattr(e, "template", "") or "" for e in examples]
+    transformation = [getattr(e, "transformation", "") or "" for e in examples]
+    symbol_frequency = _symbol_frequency_accuracy(tax + ay, labels)
+    balance = relation_balance(labels)
+    return {
+        "n": float(len(labels)),
+        "same_rate": balance["same_rate"],
+        "different_rate": balance["different_rate"],
+        "constant_same": constant_answer_accuracy(labels, SAME),
+        "constant_different": constant_answer_accuracy(labels, DIFFERENT),
+        "identity_x_majority": _majority_accuracy([x for x, _ in raw], labels),
+        "identity_y_majority": _majority_accuracy([y for _, y in raw], labels),
+        "identity_either_majority": _identity_either_accuracy(raw, labels),
+        "attribute_x_majority": _majority_accuracy(ax, labels),
+        "attribute_y_majority": _majority_accuracy(ay, labels),
+        "transformed_attribute_x_majority": _majority_accuracy(tax, labels),
+        "attribute_pair_majority": _majority_accuracy([f"{x}|{y}" for x, y in zip(ax, ay)], labels),
+        "ordering_majority": _majority_accuracy(ordering, labels),
+        "symbol_frequency_majority": symbol_frequency,
         "template_majority": _majority_accuracy(template, labels),
         "transformation_majority": _majority_accuracy(transformation, labels) if any(transformation) else 0.5,
     }

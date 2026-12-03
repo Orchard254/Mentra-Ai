@@ -379,6 +379,13 @@ def _validated_primary_family(family: PairedPrimaryFamily) -> dict[str,PairedEnd
         if a.seed_ids!=e.seed_ids or a.direction!=e.direction or any(not _same_stat(getattr(a,f),getattr(e,f)) for f in ("mean_effect","p_value","adjusted_p_value","ci_low","ci_high")):
             raise ValueError("statistical family values do not match recomputation from paired data")
     return expected
+def _mme_bound(result: PairedEndpointEvidence, mme: float) -> int:
+    """Classify whether paired evidence clears, rules out, or leaves MME unresolved."""
+    if result.adjusted_p_value <= ALPHA and result.direction == "positive" and result.ci_low > mme:
+        return 1
+    return -1 if result.ci_high < mme else 0
+
+
 def classify_result(*, primary_family: PairedPrimaryFamily, guardrail_family: GuardrailFamily, mme: float,
                     leakage_clear: bool, negative_controls_flat: bool, not_compute_only: bool) -> str:
     if isinstance(mme,bool) or not isinstance(mme,(int,float)) or not math.isfinite(mme) or not MIN_MEANINGFUL_EFFECT<=mme<=1.0: raise ValueError("invalid MME")

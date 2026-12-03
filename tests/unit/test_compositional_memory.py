@@ -651,10 +651,13 @@ def test_both_co_primary_endpoints_must_exceed_mme_and_guardrails_must_pass():
     family = _strong_primary_family()
     assert classify_result(**_classification_args(family)) == "SUPPORTS-EXPLORATORY"
 
-    for gate in ("no_worse_retention", "non_inferior_acquisition", "not_compute_only"):
-        args = _classification_args(family)
-        args[gate] = False
-        assert classify_result(**args) != "SUPPORTS-EXPLORATORY"
+    args = _classification_args(family)
+    args["not_compute_only"] = False
+    assert classify_result(**args) != "SUPPORTS-EXPLORATORY"
+
+    # Retention/acquisition decisions come from paired evidence, not pass booleans.
+    failed_guardrails = _guardrail_family(retention=[0.06, 0.07, 0.05, 0.08, 0.06])
+    assert classify_result(**_classification_args(family, failed_guardrails)) == WEAKENS
 
     args = _classification_args(family)
     args["leakage_clear"] = False

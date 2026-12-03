@@ -69,11 +69,13 @@ def _make_fake_runner(calls: list, *, total_supervised: int, fail_on=None):
     return fake
 
 
-def _run(tmp_path, calls, *, runner, report_fn=sequential_paired_report, run_id="rid"):
+def _run(tmp_path, calls, *, runner, report_fn=sequential_paired_report, run_id="rid",
+         negative_controls_flat=None, not_compute_only=None):
     return exec_mod.execute(checkpoint=ACCEPTED, accepted_ledger=LEDGER, output_dir=tmp_path,
                             steps=STEPS, token_budget=TOKEN_BUDGET, length=LENGTH, learning_rate=2e-4,
                             max_new_tokens=96, per_stage_train=8, per_stage_eval=4, composition=8,
-                            calibration=4, negative_controls=4, negative_controls_flat=True, not_compute_only=True,
+                            calibration=4, negative_controls=4, 
+                            negative_controls_flat=negative_controls_flat, not_compute_only=not_compute_only,
                             run_condition_seed_fn=runner, sequential_paired_report_fn=report_fn, run_id=run_id)
 
 
@@ -106,7 +108,9 @@ def test_execution_orchestration_runs_four_conditions_x_five_seeds_x_three_stage
     # Phase-1: negative_control_gate is unadjudicated, final_classification not_finalized
     assert manifest["negative_control_gate"] == "unadjudicated"
     assert manifest["final_classification"] == "not_finalized"
-    assert manifest["negative_controls_flat_asserted"] is False
+    # When not asserted (None passed), the manifest should show None (unadjudicated)
+    assert manifest["negative_controls_flat_asserted"] is None
+    assert manifest["not_compute_only_asserted"] is None
     assert manifest["learned_composition"] == "UNVERIFIED"
     assert manifest["classification"] is None
 
@@ -135,7 +139,9 @@ def test_phase1_stops_before_final_classification_negative_control_gate_unadjudi
     # negative-control gate unadjudicated
     assert manifest["negative_control_gate"] == "unadjudicated"
     assert manifest["final_classification"] == "not_finalized"
-    assert manifest["negative_controls_flat_asserted"] is False
+    # When not asserted (None passed), the manifest should show None (unadjudicated)
+    assert manifest["negative_controls_flat_asserted"] is None
+    assert manifest["not_compute_only_asserted"] is None
     # raw evidence preserved
     evidence = (out_dir / "evidence.json").read_text()
     assert '"schema":"mentra-sequential-composition-execution-v1"' in evidence

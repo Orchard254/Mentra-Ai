@@ -77,24 +77,39 @@ _ACCEPTED = accepted                                    # injectable for tests
 def _examine_negative_controls(evidences: list, n_expected: int) -> dict:
     """Examine MODEL-GENERATED negative-control results from all 20 condition-seed pairs.
     Does NOT assert negative_controls_flat=true; returns raw evidence for human review.
-    Note: ConditionSeedEvidence does not store negative_control_raw; uses negative_control_accuracy metric.
+    Uses actual negative_control_raw StrictEval results when available.
     """
     results = {}
     for ev in evidences:
         pair_key = f"{ev.condition}/{ev.seed}"
-        # Use the computed accuracy metric; raw responses not stored in ConditionSeedEvidence
-        acc = getattr(ev, "negative_control_accuracy", 0.0)
+        # Use actual raw StrictEval results when available
+        neg_raw = getattr(ev, "negative_control_raw", None)
+        if neg_raw is None:
+            # Fallback to accuracy metric if raw not available (legacy)
+            acc = getattr(ev, "negative_control_accuracy", 0.0)
+            total = n_expected
+            correct = int(acc * total) if total > 0 else 0
+            malformed = 0
+            abstained = 0
+            note = "Raw responses not stored in ConditionSeedEvidence; accuracy from evaluate_strict aggregation."
+        else:
+            # Calculate from actual StrictEval results
+            total = len(neg_raw)
+            correct = sum(1 for r in neg_raw if getattr(r, "correct", False))
+            malformed = sum(1 for r in neg_raw if getattr(r, "malformed", False))
+            abstained = sum(1 for r in neg_raw if getattr(r, "abstained", False))
+            note = "Calculated from preserved negative_control_raw StrictEval results."
         results[pair_key] = {
             "condition": ev.condition,
             "seed": ev.seed,
-            "negative_controls_total": n_expected,
-            "negative_controls_correct": int(acc * n_expected) if n_expected > 0 else 0,
-            "negative_controls_malformed": 0,
-            "negative_controls_abstained": 0,
-            "accuracy": acc,
-            "malformed_rate": 0.0,
-            "abstention_rate": 0.0,
-            "note": "Raw responses not stored in ConditionSeedEvidence; accuracy from evaluate_strict aggregation."
+            "negative_controls_total": total,
+            "negative_controls_correct": correct,
+            "negative_controls_malformed": malformed,
+            "negative_controls_abstained": abstained,
+            "accuracy": correct / total if total > 0 else 0.0,
+            "malformed_rate": malformed / total if total > 0 else 0.0,
+            "abstention_rate": abstained / total if total > 0 else 0.0,
+            "note": note
         }
     # Aggregate across all 20 pairs
     all_total = sum(r["negative_controls_total"] for r in results.values())
@@ -118,7 +133,7 @@ def _examine_negative_controls(evidences: list, n_expected: int) -> dict:
         "note": "Negative-control gate NOT asserted; requires human examination of model-generated outputs. "
                 "If any pair shows unexpected behavior (e.g., high accuracy on negative controls), "
                 "do NOT set negative_controls_flat=true without justification. Final adjudication separate. "
-                "Raw model-generated negative-control responses not stored in evidence; only aggregate accuracy available."
+                "Raw model-generated negative-control responses preserved in evidence where available."
     }
 
 
@@ -208,7 +223,8 @@ def _report_assembly_prerequisites(*, evidences: list, ordered_pairs: list, pair
         issues.append("composition shortcut baselines not identical")
         ready = False
 
-    # 11. Retention macro + acquisition per seed computable
+    # 11. Retention macro + acquisition per seed computable (derive from actual checks)
+    guardrails_computable = True
     try:
         cand, ref = PRIMARY_LEFT, PRIMARY_RIGHT
         by_cs = {(e.condition, e.seed): e for e in evidences}
@@ -220,6 +236,7 @@ def _report_assembly_prerequisites(*, evidences: list, ordered_pairs: list, pair
             if not acq_c or not acq_r:
                 issues.append(f"seed {s}: missing acquisition loss change for guardrail")
                 ready = False
+                guardrails_computable = False
             # retention per seed
             for cand_stage in c.stages:
                 for rc in cand_stage.retention:
@@ -235,11 +252,14 @@ def _report_assembly_prerequisites(*, evidences: list, ordered_pairs: list, pair
                     if not found:
                         issues.append(f"seed {s}: retention stage {rc.stage} not found in reference")
                         ready = False
+                        guardrails_computable = False
     except Exception as exc:
         issues.append(f"guardrail pre-check failed: {exc}")
         ready = False
+        guardrails_computable = False
 
-    # 12. Primary endpoints computable (transfer + composition accuracy per seed)
+    # 12. Primary endpoints computable (transfer + composition accuracy per seed) (derive from actual checks)
+    primary_endpoints_computable = True
     try:
         by_cs = {(e.condition, e.seed): e for e in evidences}
         for s in SEEDS:
@@ -249,12 +269,15 @@ def _report_assembly_prerequisites(*, evidences: list, ordered_pairs: list, pair
             if not cand_transfer or not ref_transfer:
                 issues.append(f"seed {s}: missing transfer data")
                 ready = False
+                primary_endpoints_computable = False
             if cand_e.composition_accuracy is None or ref_e.composition_accuracy is None:
                 issues.append(f"seed {s}: missing composition accuracy")
                 ready = False
+                primary_endpoints_computable = False
     except Exception as exc:
         issues.append(f"primary endpoint pre-check failed: {exc}")
         ready = False
+        primary_endpoints_computable = False
 
     return {
         "ready_for_final_adjudication": ready,
@@ -272,8 +295,8 @@ def _report_assembly_prerequisites(*, evidences: list, ordered_pairs: list, pair
             "all_pairs_present": all((c, s) in by_cs for c in CONDITIONS for s in SEEDS),
             "identical_shortcut_baselines": all(v == composition_controls[0] for v in composition_controls),
             "required_report_args_present": not missing_args,
-            "guardrails_computable": True,
-            "primary_endpoints_computable": True,
+            "guardrails_computable": guardrails_computable,
+            "primary_endpoints_computable": primary_endpoints_computable,
         },
         "note": "If ready_for_final_adjudication is true, all prerequisites for final report assembly are met. "
                 "Final scientific classification is STILL NOT PERFORMED; negative-control gate remains "
@@ -399,6 +422,10 @@ def execute(*, checkpoint: str | Path, accepted_ledger: str | Path, output_dir: 
         raise FileExistsError(f"output run dir already exists: {out_dir}")
     out_dir.mkdir(parents=True, exist_ok=False)
 
+    # Preserve explicit CLI assertions; None means unadjudicated/unasserted
+    negative_controls_flat_asserted = negative_controls_flat if negative_controls_flat is not None else None
+    not_compute_only_asserted = not_compute_only if not_compute_only is not None else None
+    
     config = {"checkpoint": str(checkpoint), "accepted_ledger": str(ledger_dir),
               "base_checkpoint_sha256": base_checkpoint_sha256, "base_weights_sha256": base_weights_sha256,
               "tokenizer_sha256": tokenizer_sha, "tokenizer_vocab_size": tokenizer.vocab_size,
@@ -411,8 +438,8 @@ def execute(*, checkpoint: str | Path, accepted_ledger: str | Path, output_dir: 
               "dataset_fingerprint_sha256": dataset_fingerprint, "n_training": len(dataset.training),
               "n_eval": len(dataset.eval), "n_composition": len(dataset.composition),
               "n_calibration": len(dataset.calibration), "n_negative_controls": len(dataset.negative_controls),
-              "leakage_clear": leakage_clear, "negative_controls_flat": negative_controls_flat,
-              "not_compute_only": not_compute_only, "sampling": "rows", "optimizer": "AdamW",
+              "leakage_clear": leakage_clear, "negative_controls_flat": negative_controls_flat_asserted,
+              "not_compute_only": not_compute_only_asserted, "sampling": "rows", "optimizer": "AdamW",
               "nominal_total_supervised_tokens_per_pair": token_budget * steps * len(SEQUENTIAL_STAGES)}
     ordered_pairs = [(c, s) for c in CONDITIONS for s in SEEDS]
 
@@ -516,7 +543,8 @@ def execute(*, checkpoint: str | Path, accepted_ledger: str | Path, output_dir: 
                     "exploratory_only": EXPLORATORY_ONLY, "experiment_executed": True, "run_id": run_id,
                     "output_dir": str(out_dir), "configuration": config,
                     "final_classification": FINAL_CLASSIFICATION, "negative_control_gate": NEGATIVE_CONTROL_GATE,
-                    "negative_controls_flat_asserted": False, "not_compute_only_asserted": not_compute_only,
+                    "negative_controls_flat_asserted": negative_controls_flat_asserted,
+                    "not_compute_only_asserted": not_compute_only_asserted,
                     "learned_composition": "UNVERIFIED", "classification": None,
                     "supervised_tokens": {"per_pair": pair_totals[0], "total": total_supervised,
                                           "per_condition_seed": per_condition_seed,
@@ -536,8 +564,8 @@ def execute(*, checkpoint: str | Path, accepted_ledger: str | Path, output_dir: 
                     "note": "Raw evidence + manifest saved; report-assembly prerequisites checked; STOPPED before "
                             "final classification; negative-control gate UNADJUDICATED; no scientific adjudication."}
         manifest_sha = _write_new(out_dir / MANIFEST_NAME, manifest)
-        manifest["output_hashes"][MANIFEST_NAME] = manifest_sha  # returned; file holds pre-manifest hashes
-        return manifest
+        # Return manifest with its own hash added for the return value only; the file does not contain its own hash
+        return {**manifest, "output_hashes": {**manifest["output_hashes"], MANIFEST_NAME: manifest_sha}}
     except Exception:
         try:
             protected_unchanged = before == _snapshot(checkpoint, accepted_json)

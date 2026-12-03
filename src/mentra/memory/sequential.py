@@ -174,6 +174,7 @@ class ConditionSeedEvidence:
     base_weights_sha256_after: str
     calibration: dict | None = None  # calibration metrics from ACTUAL model-generated outputs (disjoint split)
     composition_shortcut_baselines: dict | None = None  # task-matched feature-only baselines; not model predictions
+    negative_control_raw: list[StrictEval] | None = None  # raw model-generated negative-control evaluations (added after to maintain field order)
 
     def as_dict(self) -> dict:
         return asdict(self)
@@ -274,7 +275,8 @@ def run_condition_seed(*, base: LanguageModel, base_weights_sha256: str, tokeniz
         condition, seed, stages, accuracy(composition), _rate(composition, "malformed"), _rate(composition, "abstained"),
         composition, _unfamiliar_rejection(unfamiliar), unfamiliar, accuracy(neg), retention_macro,
         total_supervised, trainable, base_weights_sha256 or before, after, calibration,
-        shortcut_baselines(dataset.composition, attribute_of=attribute, transform_of=transform))
+        shortcut_baselines(dataset.composition, attribute_of=attribute, transform_of=transform),
+        negative_control_raw=neg)
 
 def _rate(results: list[StrictEval], attr: str) -> float:
     return sum(1 for r in results if getattr(r, attr)) / len(results) if results else 0.0

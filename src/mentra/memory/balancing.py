@@ -1,7 +1,8 @@
-"""Counterbalancing helpers for generated relation data (research-only; no model/data access).
+"""Pair-generation helpers for synthetic relation data (research-only; no model/data access).
 
-Produce deterministic counterbalanced SAME/DIFFERENT pairs: balanced outcomes, balanced
-left/right symbol assignment, no identity / symbol-frequency / ordering / template shortcut.
+Produce deterministic, unique SAME/DIFFERENT pairs with outcome balance and spread left/right
+symbol exposure. Pair generation alone does not prove that ordering or frequency shortcuts are absent;
+those are separately measured on the task-specific evaluation distribution.
 """
 from __future__ import annotations
 

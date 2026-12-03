@@ -1,0 +1,1 @@
+{"accepted_ledger":"output/academy/ledger","checkpoint":"output/character-cvc-assembly-v1/seed-42/step-00000720.pt","condition":"stable-adaptive","learning_rate":0.0002,"length":512,"max_new_tokens":1,"per_stage_eval":4,"per_stage_train":8,"seed":11,"steps":4,"token_budget":256}

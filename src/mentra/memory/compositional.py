@@ -367,7 +367,7 @@ def paired_t_result(diffs: Sequence[float], *, adjusted_p_value: float, family_s
     if type(family_size) is not int or family_size < 1: raise ValueError("family_size must be int >=1")
     if isinstance(achieved_power, bool) or not isinstance(achieved_power, (int, float)): raise ValueError("achieved_power must be a number")
     if type(holm_applied) is not bool or type(paired) is not bool: raise ValueError("holm_applied/paired must be bool")
-    half = _z(1.0 - ALPHA / 2.0) * sd / math.sqrt(n) if sd > 0 else 0.0
+    half = _z(1.0 - alpha_adj_family(ALPHA, family_size) / 2.0) * sd / math.sqrt(n) if sd > 0 else 0.0  # multiplicity-adjusted CI: z_{1-alpha_adj/2}, alpha_adj=ALPHA/family_size (Holm-consistent); boundary vs MME tested in classify_result
     return PairedTestResult(p_value, adjusted, direction, n, paired, holm_applied, family_size, float(achieved_power), "paired_t_normal_approx+holm", mean - half, mean + half)
 def _validated_paired_test(pt: PairedTestResult) -> None:
     if not isinstance(pt, PairedTestResult): raise ValueError("paired_test result object required; bare significance boolean not accepted")
@@ -381,19 +381,18 @@ def _validated_paired_test(pt: PairedTestResult) -> None:
 def _effect(value: object, name: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0: raise ValueError(f"{name} must be a finite number >= 0")
     return float(value)
+def _mme_bound(pt: PairedTestResult, mme: float) -> int:
+    if not (math.isfinite(pt.ci_low) and math.isfinite(pt.ci_high)): return 0
+    if pt.adjusted_p_value <= ALPHA and pt.direction == "positive" and pt.ci_low > mme: return 1
+    return -1 if pt.ci_high < mme else 0
 def classify_result(*, transfer_effect: float, composition_effect: float, retention_effect: float, acquisition_effect: float, mme: float,
                     paired_test: PairedTestResult, no_worse_retention: bool, non_inferior_acquisition: bool, leakage_clear: bool,
-                    negative_controls_flat: bool, not_compute_only: bool) -> str:
-    transfer = _effect(transfer_effect, "transfer_effect")
-    composition = _effect(composition_effect, "composition_effect")
-    _effect(retention_effect, "retention_effect")
-    _effect(acquisition_effect, "acquisition_effect")
-    if isinstance(mme, bool) or not isinstance(mme, (int, float)) or not math.isfinite(mme): raise ValueError("mme must be finite")
-    if not MIN_MEANINGFUL_EFFECT <= mme <= 1.0: raise ValueError("invalid mme: need MIN_MEANINGFUL_EFFECT<=mme<=1")
-    _validated_paired_test(paired_test)
+                    negative_controls_flat: bool, not_compute_only: bool, transfer_test: PairedTestResult | None = None, composition_test: PairedTestResult | None = None) -> str:
+    transfer = _effect(transfer_effect, "transfer_effect"); composition = _effect(composition_effect, "composition_effect"); _effect(retention_effect, "retention_effect"); _effect(acquisition_effect, "acquisition_effect")
+    if isinstance(mme, bool) or not isinstance(mme, (int, float)) or not math.isfinite(mme) or not MIN_MEANINGFUL_EFFECT <= mme <= 1.0: raise ValueError("invalid mme: need MIN_MEANINGFUL_EFFECT<=mme<=1")
+    _validated_paired_test(paired_test); t_pt = transfer_test or paired_test; c_pt = composition_test or paired_test; _validated_paired_test(t_pt); _validated_paired_test(c_pt)
     if not (leakage_clear and negative_controls_flat): return FALSIFIES
-    adjusted = paired_test.adjusted_p_value <= ALPHA and paired_test.paired and paired_test.holm_applied
-    directed_positive = paired_test.direction == "positive" and transfer >= mme and composition >= mme
-    if directed_positive and adjusted and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
-    if adjusted and paired_test.direction == "negative": return FALSIFIES
-    return WEAKENS if (math.isfinite(paired_test.ci_low) and math.isfinite(paired_test.ci_high) and paired_test.ci_high < mme) else UNDERPOWERED
+    if paired_test.adjusted_p_value <= ALPHA and paired_test.direction == "negative": return FALSIFIES
+    t_b = _mme_bound(t_pt, mme); c_b = _mme_bound(c_pt, mme)
+    if t_b == 1 and c_b == 1 and transfer >= mme and composition >= mme and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
+    return WEAKENS if t_b == -1 or c_b == -1 else UNDERPOWERED

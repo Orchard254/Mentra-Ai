@@ -39,7 +39,8 @@ proposed compute budget. No training has been started; no sealed data; no accept
 - **`steps` and `token_budget` are REQUIRED; no silent 4-step default research configuration.** Existing
   dry-run 4-step default is separate and unchanged.
 - `leakage_clear` computed (split validation; calibration isolation); `negative_controls_flat` and
-  `not_compute_only` are **explicit boolean protocol gates** the caller must assert; nothing infers them.
+  `not_compute_only` are **OPTIONAL protocol gates** (Phase-1: NOT asserted before examining model-generated
+  negative-control results; left UNADJUDICATED for later human review; not required for Phase-1 completion).
 - `scientifically_accepted` is always **false**; research-only.
 
 ## Accepted base (read-only)
@@ -64,22 +65,39 @@ in `scripts/sequential_compositional_experiment.py` preserved; no sealed access.
 
 ## Outputs (`<output_dir>/sequential-composition-<run_id>/`)
 
-- `report.json` — unmodified `sequential_paired_report` output (`mentra-sequential-composition-report-v1`).
-- `evidence.json` — raw `ConditionSeedEvidence` per condition×seed (`as_dict`): per-stage acquisition loss
-  before/after + change, acquisition accuracy/malformed/abstention + raw, retention measurements, training
+**Phase-1 (raw evidence collection + report-assembly prerequisites; NOT final scientific classification):**
+
+- `evidence.json` — complete raw `ConditionSeedEvidence` per condition×seed (`as_dict`): per-stage acquisition
+  loss before/after + change, acquisition accuracy/malformed/abstention + raw, retention measurements, training
   losses, replay accounting (measured supervised/answer/EOS/rows, new/replay, achieved fraction, nominal,
   replay membership), composition + unfamiliar + negative-control raw, rates, calibration (knownness+answer
   pairs, Brier/ECE, n), shortcut baselines, `total_supervised_tokens`, `trainable_parameters`, base sha
-  before/after.
-- `manifest.json` — schema, `complete`, `scientifically_accepted=false`, `research_only`, `exploratory_only`,
+  before/after. Schema `mentra-sequential-composition-execution-v1`; flags `executed=true`,
+  `negative_control_gate="unadjudicated"`, `final_classification="not_finalized"`, `scientifically_accepted=false`.
+- `negative_control_examination.json` — examination of MODEL-GENERATED negative-control results from all 20
+  condition-seed pairs; **gate NOT asserted** (`negative_controls_flat_asserted=false`); includes per-pair and
+  aggregate accuracy/malformed/abstention rates; `note` documents that raw model-generated responses are not
+  stored in `ConditionSeedEvidence`; only aggregate `negative_control_accuracy` metric is available.
+- `report_assembly_prerequisites.json` — checklist of prerequisites for final report assembly (NOT the final
+  adjudication): `ready_for_final_adjudication` boolean, detailed `issues` list, `checklist` of all conditions
+  (complete evidence matrix, comparable budgets, leakage clear, protected artifacts unchanged, evidence saved,
+  final adjudicator available, negative-control gate unadjudicated, all conditions/seeds/pairs present,
+  identical shortcut baselines, required report args present, guardrails computable, primary endpoints computable).
+- `manifest.json` — schema, `complete=true`, `scientifically_accepted=false`, `research_only`, `exploratory_only`,
   **exact configuration** (all knobs, fixed protocol, dataset sizes + sha256 dataset fingerprint, gates),
-  checkpoint/tokenizer/weights fingerprints, **seed ids**, `protocol_report_status`, classification,
-  `learned_composition`, **actual supervised-token counts** (per pair + total + per 4×5; comparable;
-  measured-not-nominal; `nominal_total_supervised_tokens_per_pair`), **runtime** (total + per-pair wall-clock;
-  not reproducible), **output hashes** (sha256 of `evidence.json`, `report.json`, `manifest.json`),
+  checkpoint/tokenizer/weights fingerprints, **seed ids**, `final_classification="not_finalized"`,
+  `negative_control_gate="unadjudicated"`, `negative_controls_flat_asserted=false`,
+  `learned_composition="UNVERIFIED"`, `classification=null`, **actual supervised-token counts** (per pair + total +
+  per 4×5; comparable; measured-not-nominal; `nominal_total_supervised_tokens_per_pair`), **runtime** (total +
+  per-pair wall-clock; not reproducible), **output hashes** (sha256 of `evidence.json`,
+  `negative_control_examination.json`, `report_assembly_prerequisites.json`, `manifest.json`),
   `protected_unchanged`, `accepted_artifacts_modified=false`, `sealed_access=false`, **provenance** (repo
-  HEAD, python, platform, torch version, `torch_num_threads`, `torch_cuda_available`, dropout=0, report schema).
+  HEAD, python, platform, torch version, `torch_num_threads`, `torch_cuda_available`, dropout=0, report schema),
+  `report_assembly_ready` (boolean from prerequisites check).
 - `PARTIAL_FAILURE.json` / `evidence.partial.json` — on any partial failure; no complete report.
+
+**NOT produced in Phase-1:** `report.json` (final scientific classification). Final adjudication via
+`sequential_paired_report` is separated and requires human review of negative-control examination first.
 
 ## Proposed compute budget (defensible; EXPLORATORY ONLY; **not** silently the 4-step default)
 
@@ -169,8 +187,10 @@ python scripts/sequential_compositional_experiment.py --dry-run \
   --checkpoint-sha256 3269dfed82b7f762ba0c4914f41f9f193fbbc6f91d889b26ad5c632b83a29248 \
   --steps 8 --token-budget 512 --length 512 --learning-rate 2e-4
 
-# 1. NEW research-only execution path (REQUIRES explicit --execute; steps + token-budget REQUIRED; not run here;
-#    separate explicit owner authorization required before any training; do not use sealed data; do not promote):
+# 1. NEW Phase-1 research-only execution path (REQUIRES explicit --execute; steps + token-budget REQUIRED;
+#    not run here; separate explicit owner authorization required before any training; do not use sealed data;
+#    do not promote; negative-controls-flat and not-compute-only are OPTIONAL for Phase-1 and NOT passed here;
+#    they remain UNADJUDICATED until human examines negative_control_examination.json):
 python scripts/sequential_compositional_experiment_execution.py --execute \
   --checkpoint output/character-cvc-assembly-v1/seed-42/step-00000720.pt \
   --accepted-ledger output/academy/ledger \
@@ -178,26 +198,27 @@ python scripts/sequential_compositional_experiment_execution.py --execute \
   --tokenizer-sha256 f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad \
   --output-dir output/sequential-composition-research \
   --steps 8 --token-budget 512 --length 512 --learning-rate 2e-4 --max-new-tokens 96 \
-  --per-stage-train 8 --per-stage-eval 4 --composition 8 --calibration 4 --negative-controls 4 \
-  --negative-controls-flat --not-compute-only
+  --per-stage-train 8 --per-stage-eval 4 --composition 8 --calibration 4 --negative-controls 4
 ```
 
-`--negative-controls-flat` and `--not-compute-only` are explicit protocol assertions the caller must make;
-leakage-clear is computed; scientifically-accepted is always false. Conditions + seeds are fixed and not
-passed. A uniquely-named `output/sequential-composition-research/sequential-composition-<run_id>/` dir receives
-`report.json`, `evidence.json`, `manifest.json` (or `PARTIAL_FAILURE.json` + `evidence.partial.json`); the
-accepted checkpoint, tokenizer, `accepted.json`, curriculum and source are untouched; nothing is pushed/merged.
+**Phase-1 outputs** (no `report.json`): `evidence.json`, `negative_control_examination.json`,
+`report_assembly_prerequisites.json`, `manifest.json`. The accepted checkpoint, tokenizer, `accepted.json`,
+curriculum and source are untouched; nothing is pushed/merged. Final scientific classification via
+`sequential_paired_report` is separated and requires human review of `negative_control_examination.json` first.
 
 ## Tests
 
 `tests/unit/test_sequential_compositional_experiment_execution.py` (no real training; deterministic fake
 `run_condition_seed`; real read-only accepted checkpoint; real `sequential_paired_report`): orchestration
-(4×5×3; identical splits/budgets; fixed protocol; measured totals; replay 15%; no caller overrides), preserved
-report schema + research-only, per-stage + control + calibration + shortcut raw evidence, reproducibility
-(byte-identical `report.json`/`evidence.json`; matching sha256 output hashes; recorded config/fingerprints/
+(4×5×3; identical splits/budgets; fixed protocol; measured totals; replay 15%; no caller overrides), **Phase-1
+outputs** (`evidence.json`, `negative_control_examination.json`, `report_assembly_prerequisites.json`,
+`manifest.json`; **no `report.json` in Phase-1**), `negative_control_gate="unadjudicated"`,
+`final_classification="not_finalized"`, `negative_controls_flat_asserted=false`, per-stage + control +
+calibration + shortcut raw evidence, reproducibility (byte-identical `evidence.json`/`negative_control_examination.json`/
+`report_assembly_prerequisites.json`; matching sha256 output hashes; recorded config/fingerprints/
 seeds/token counts/runtime; unique dirs), fingerprint + accepted immutability, **failure handling** (pair
 failure; report failure; unequal totals → no complete/accepted report; `PARTIAL_FAILURE.json`; protected
-unchanged), **output isolation** (unique; no overwrite; refuses protected roots; only `report/evidence/
-manifest`; nothing accepted written; no `record_decision`), no silent 4-step, explicit `--execute`, **preserved
+unchanged), **output isolation** (unique; no overwrite; refuses protected roots; only Phase-1 outputs;
+nothing accepted written; no `record_decision`), no silent 4-step, explicit `--execute`, **preserved
 existing dry-run + `--execute` rejection**. Run:
 `python scripts/run_affected_tests.py scripts/sequential_compositional_experiment_execution.py`.

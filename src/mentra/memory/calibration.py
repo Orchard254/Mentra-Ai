@@ -141,7 +141,9 @@ def model_calibration_report(results, *, calibration_identities=(), training_ide
         truth = 1 if getattr(r, "identity_known", False) else 0
         pred_known = 1 if (not getattr(r, "malformed", True) and getattr(r, "recognition", None) == KNOWN) else 0
         known_conf = getattr(r, "knownness_confidence", None)
-        known_pairs.append((float(known_conf) if known_conf is not None else 0.0, int(pred_known == truth)))
+        # Knownness confidence estimates P(identity is known), so calibrate against the
+        # ground-truth known/unfamiliar status, not whether the recognition decision was correct.
+        known_pairs.append((float(known_conf) if known_conf is not None else 0.0, truth))
         ans_conf = getattr(r, "answer_confidence", None)
         if (not getattr(r, "malformed", True)) and (not getattr(r, "abstained", False)) and ans_conf is not None:
             answer_pairs.append((float(ans_conf), int(bool(getattr(r, "correct", False)))))

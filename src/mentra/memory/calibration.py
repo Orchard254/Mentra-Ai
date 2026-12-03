@@ -34,7 +34,11 @@ class Calibrator:
     bin_values: tuple[float, ...]
     base_rate: float
 def assert_calibration_isolation(calibration_identities: Iterable[str], training_identities: Iterable[str], eval_identities: Iterable[str]) -> None:
-    assert_disjoint("calibration", set(calibration_identities), set(training_identities), set(eval_identities))
+    calibration = set(calibration_identities)
+    training = set(training_identities)
+    evaluation = set(eval_identities)
+    if calibration & (training | evaluation) or training & evaluation:
+        raise ValueError("leakage in calibration: identities overlap across calibration, training and evaluation")
 def _binned(pairs: Sequence[tuple[float, int]], n_bins: int) -> tuple[tuple[float, ...], tuple[float, ...], float]:
     edges = tuple(i / n_bins for i in range(n_bins + 1))
     base = sum(label for _, label in pairs) / len(pairs)

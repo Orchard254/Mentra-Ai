@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from statistics import NormalDist, fmean, stdev
 from typing import Callable, Iterable, Mapping, Sequence
 from .guardrails import GuardrailFamily, validate_guardrail_family
-from .calibration import CalibrationExample, Calibrator, assert_calibration_isolation, fit_calibrator, apply_calibrator, calibration_metrics, risk_coverage
+from .calibration import (CalibrationExample as CalibrationExample, Calibrator as Calibrator, assert_calibration_isolation as assert_calibration_isolation, fit_calibrator as fit_calibrator, apply_calibrator as apply_calibrator, calibration_metrics as calibration_metrics, risk_coverage as risk_coverage)
 SAME = "SAME"
 DIFFERENT = "DIFFERENT"
 Attribute = Callable[[str], object]

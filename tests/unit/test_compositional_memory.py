@@ -34,7 +34,9 @@ from mentra.memory.compositional import (
     PRIMARY_RIGHT,
     REHEARSAL_BENCHMARK,
     FULL_MODEL_REFERENCE,
-    PairedTestResult,
+    PairedEndpointEvidence,
+    PairedPrimaryFamily,
+    PRIMARY_ENDPOINTS,
     REPLAY_CONDITION,
     REPLAY_FRACTION,
     SAME,
@@ -68,7 +70,7 @@ from mentra.memory.compositional import (
     make_response,
     paired_differences,
     paired_power,
-    paired_t_result,
+    paired_primary_family,
     paired_variance,
     parse_response,
     recognition_metrics,
@@ -474,264 +476,90 @@ def test_comparison_hierarchy():
     assert CONDITIONS == ("shared", "shared-replay", "shared-small", "stable-adaptive")
 
 
-def test_absolute_mme_not_dz_and_paired_variance_power_holm():
-    assert MIN_MEANINGFUL_EFFECT == 0.10 and N_SEEDS == 5 and ALPHA == 0.05
-    diffs = [0.30, -0.10, 0.25, 0.05, 0.15]
-    d = paired_differences([1.0] * 5, [1.0 - x for x in diffs])
-    assert len(d) == 5
-    var = paired_variance(d)
-    sd = math.sqrt(var)
-    assert var == pytest.approx(sum((x - sum(d) / 5) ** 2 for x in d) / 4)
-    # absolute MME separate from standardized d_z; can't convert without sd_d
-    assert d_z(d) == pytest.approx((sum(d) / 5) / sd)
-    assert MIN_MEANINGFUL_EFFECT != d_z(d)
-    # power uses absolute MME / sd_d, NOT d_z=0.5 interchangeably
-    n_needed = required_paired_n(MIN_MEANINGFUL_EFFECT, sd, alpha_adj=alpha_adj_family(ALPHA, 4))
-    assert n_needed > N_SEEDS  # n=5 typically underpowered
-    k = alpha_adj_family(ALPHA, 4)
-    assert k == ALPHA / 4  # multiple primary endpoints reduce per-test alpha
-    power5 = paired_power(MIN_MEANINGFUL_EFFECT, sd, N_SEEDS, alpha_adj=k)
-    assert 0.0 <= power5 <= 1.0
-    adj = holm_adjust({"transfer": 0.01, "composition": 0.04, "retention": 0.03, "unknown": 0.20})
-    assert adj["transfer"] <= adj["composition"] <= 1.0
-    # p<0.05 not proof; classification rests on effect + uncertainty, NOT post-hoc achieved power
-    pt = paired_t_result([x + 0.5 for x in d], adjusted_p_value=0.01, family_size=4, achieved_power=0.4)
-    assert (
-        classify_result(
-            transfer_effect=0.12,
-            composition_effect=0.12,
-            retention_effect=0.0,
-            acquisition_effect=0.0,
-            mme=MIN_MEANINGFUL_EFFECT,
-            paired_test=pt,
-            no_worse_retention=True,
-            non_inferior_acquisition=True,
-            leakage_clear=True,
-            negative_controls_flat=True,
-            not_compute_only=True,
-        )
-        == "SUPPORTS-EXPLORATORY"
-    )
-
-
-def test_reviewer_fixes_nan_power_f1_calibration_isolation():
-    # NaN achieved_power rejected; power is a diagnostic, NOT a classification gate
-    pt = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, float("nan"), "paired_t+holm")
-    with pytest.raises(ValueError):  # NaN power rejected; not silently classified
-        classify_result(
-            transfer_effect=0.5, composition_effect=0.5, retention_effect=0.0, acquisition_effect=0.0,
-            mme=MIN_MEANINGFUL_EFFECT, paired_test=pt, no_worse_retention=True, non_inferior_acquisition=True,
-            leakage_clear=True, negative_controls_flat=True, not_compute_only=True,
-        )
-    # f1_unfamiliar standard F1 with UNFAMILIAR positive; known->UNCERTAIN not 'fp_unfamiliar'
-    recs = [
-        RecognitionRecord(False, make_response(UNFAMILIAR, ABSTAIN, 0.1, None)),  # tp_u
-        RecognitionRecord(True, make_response(KNOWN, "p", 0.9, 0.9)),  # ok known
-        RecognitionRecord(True, make_response(UNFAMILIAR, ABSTAIN, 0.2, None)),  # fp_u (known->UNFAMILIAR)
-    ]
-    f1 = recognition_metrics(recs)["f1_unfamiliar"]
-    assert f1 == pytest.approx(2 * (1 / 2) * 1 / ((1 / 2) + 1))
-    # Holm validates p-values
-    with pytest.raises(ValueError):
-        holm_adjust({"x": float("nan")})
-    with pytest.raises(ValueError):
-        holm_adjust({"x": 1.5})
-
-
-def test_classification_hardened_directed_stats_distinct_endpoints():
-    base_pt = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.9, "paired_t+holm", 0.11, 0.20)
-    base = dict(
-        transfer_effect=0.12,
-        composition_effect=0.12,
-        retention_effect=0.0,
-        acquisition_effect=0.0,
-        mme=MIN_MEANINGFUL_EFFECT,
-        paired_test=base_pt,
-        no_worse_retention=True,
-        non_inferior_acquisition=True,
-        leakage_clear=True,
-        negative_controls_flat=True,
-        not_compute_only=True,
-    )
-    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"
-    # transfer + composition + retention + acquisition NOT merged/lost
-    assert classify_result(**{**base, "transfer_effect": 0.5, "composition_effect": 0.0}) != "SUPPORTS-EXPLORATORY"
-    assert classify_result(**{**base, "composition_effect": 0.5, "transfer_effect": 0.0}) != "SUPPORTS-EXPLORATORY"
-    assert classify_result(**{**base, "no_worse_retention": False}) != "SUPPORTS-EXPLORATORY"
-    assert classify_result(**{**base, "non_inferior_acquisition": False}) != "SUPPORTS-EXPLORATORY"
-    # reject NaN/infinite effect sizes + invalid MME
-    for key in ("transfer_effect", "composition_effect", "retention_effect", "acquisition_effect"):
-        for bad in (float("nan"), float("inf"), -1.0):
-            with pytest.raises(ValueError):
-                classify_result(**{**base, key: bad})
-    for bad_mme in (float("nan"), float("inf"), 0.0, -0.1, 1.5, 0.01, True):
-        with pytest.raises(ValueError):
-            classify_result(**{**base, "mme": bad_mme})
-    # no significance without correctly directed effect + real procedure; no bare boolean
-    assert (
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.5, "positive", 5, True, True, 4, 0.9)})
-        != "SUPPORTS-EXPLORATORY"
-    )
-    assert (
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "none", 5, True, True, 4, 0.9)})
-        != "SUPPORTS-EXPLORATORY"
-    )
-    # procedure name cannot be blank
-    with pytest.raises(ValueError):
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.9, "")})
-    with pytest.raises(ValueError):
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "positive", 1, True, True, 4, 0.9)})
-    with pytest.raises(ValueError):
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "positive", 5, False, True, 4, 0.9)})
-    with pytest.raises(ValueError):
-        classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "positive", 5, True, False, 4, 0.9)})
-    with pytest.raises(ValueError):
-        classify_result(
-            **{**base, "paired_test": PairedTestResult(float("nan"), 0.02, "positive", 5, True, True, 4, 0.9)}
-        )
-    with pytest.raises(ValueError):
-        classify_result(**{**base, "paired_test": True})
-    # negative correctly directed + adjusted -> FALSIFIES; achieved power NOT a gate
-    neg = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.9, "paired_t+holm")
-    assert classify_result(**{**base, "paired_test": neg}) == FALSIFIES
-    assert classify_result(**{**base, "paired_test": PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.1)}) == FALSIFIES
-    # leakage + negative controls + compute-only
-    assert classify_result(**{**base, "leakage_clear": False}) == FALSIFIES
-    assert classify_result(**{**base, "negative_controls_flat": False}) == FALSIFIES
-    assert classify_result(**{**base, "not_compute_only": False}) != "SUPPORTS-EXPLORATORY"
-    # paired_t_result computes direction/p-value; adjusted p + Holm + family required
-    pt = paired_t_result(
-        [0.12, 0.11, 0.13, 0.10, 0.14], adjusted_p_value=0.02, family_size=4, achieved_power=0.9, holm_applied=True
-    )
-    assert pt.direction == "positive" and pt.paired and pt.holm_applied and pt.n == 5 and pt.p_value >= 0.0
-    with pytest.raises(ValueError):
-        paired_t_result([0.12], adjusted_p_value=0.02, family_size=4, achieved_power=0.9)
-    with pytest.raises(ValueError):
-        paired_t_result([0.12, float("nan")], adjusted_p_value=0.02, family_size=4, achieved_power=0.9)
-
-
+_SEEDS=(11,23,37,41,59)
+def _seed_map(values): return dict(zip(_SEEDS,values))
+def _primary_family(transfer,composition):
+    return paired_primary_family({"transfer":_seed_map(transfer),"composition":_seed_map(composition)})
+def _classification_args(family):
+    return dict(primary_family=family,retention_effect=0.0,acquisition_effect=0.0,mme=MIN_MEANINGFUL_EFFECT,
+                no_worse_retention=True,non_inferior_acquisition=True,leakage_clear=True,
+                negative_controls_flat=True,not_compute_only=True)
+def _strong_primary_family():
+    return _primary_family([0.18,0.19,0.20,0.21,0.22],[0.17,0.19,0.21,0.20,0.23])
+def test_fixed_co_primary_family_computes_holm_and_simultaneous_intervals():
+    family=_strong_primary_family(); assert family.endpoint_names==PRIMARY_ENDPOINTS==("transfer","composition")
+    assert len(family.endpoint_results)==2; rows=dict(family.endpoint_results)
+    expected=holm_adjust({n:rows[n].p_value for n in PRIMARY_ENDPOINTS})
+    for n in PRIMARY_ENDPOINTS:
+        result=rows[n]; assert result.seed_ids==_SEEDS and len(result.differences)==N_SEEDS==5
+        assert result.adjusted_p_value==pytest.approx(expected[n])
+        assert result.mean_effect==pytest.approx(sum(result.differences)/N_SEEDS)
+        assert result.ci_low<result.mean_effect<result.ci_high
+    assert alpha_adj_family(ALPHA,len(PRIMARY_ENDPOINTS))==ALPHA/2
+    assert comparison_hierarchy()["co_primary_family_size"]==2
+def test_co_primary_family_rejects_missing_extra_mismatched_seed_sets_and_wrong_count():
+    with pytest.raises(ValueError,match="exactly"): paired_primary_family({"transfer":_seed_map([0.1]*5)})
+    with pytest.raises(ValueError,match="exactly"):
+        paired_primary_family({"transfer":_seed_map([0.1]*5),"composition":_seed_map([0.1]*5),"retention":_seed_map([0.1]*5)})
+    mismatched=_seed_map([0.1]*5); mismatched[61]=mismatched.pop(59)
+    with pytest.raises(ValueError,match="same five"):
+        paired_primary_family({"transfer":_seed_map([0.1]*5),"composition":mismatched})
+    with pytest.raises(ValueError,match="same five"):
+        paired_primary_family({"transfer":_seed_map([0.1]*4),"composition":_seed_map([0.1]*5)})
+    bad=_seed_map([0.1]*5); bad[11]=math.nan
+    with pytest.raises(ValueError,match="finite"):
+        paired_primary_family({"transfer":bad,"composition":_seed_map([0.1]*5)})
+    with pytest.raises(ValueError): holm_adjust({})
+def test_classifier_recomputes_family_and_rejects_fabricated_adjustments_or_intervals():
+    family=_strong_primary_family(); rows=dict(family.endpoint_results); original=rows["transfer"]
+    forged=PairedEndpointEvidence(original.seed_ids,original.differences,original.mean_effect,original.p_value,0.80,
+                                  original.direction,original.ci_low,original.ci_high)
+    forged_family=PairedPrimaryFamily(family.endpoint_names,(("transfer",forged),("composition",rows["composition"])))
+    with pytest.raises(ValueError,match="recomputation"): classify_result(**_classification_args(forged_family))
+    forged_ci=PairedEndpointEvidence(original.seed_ids,original.differences,original.mean_effect,original.p_value,original.adjusted_p_value,
+                                     original.direction,original.mean_effect-0.001,original.mean_effect+0.001)
+    bad_ci=PairedPrimaryFamily(family.endpoint_names,(("transfer",forged_ci),("composition",rows["composition"])))
+    with pytest.raises(ValueError,match="recomputation"): classify_result(**_classification_args(bad_ci))
+    incomplete=PairedPrimaryFamily(("transfer",),(("transfer",original),))
+    with pytest.raises(ValueError,match="complete"): classify_result(**_classification_args(incomplete))
+def test_both_co_primary_endpoints_must_exceed_mme_and_guardrails_must_pass():
+    family=_strong_primary_family(); assert classify_result(**_classification_args(family))=="SUPPORTS-EXPLORATORY"
+    for gate in ("no_worse_retention","non_inferior_acquisition","not_compute_only"):
+        args=_classification_args(family); args[gate]=False; assert classify_result(**args)!="SUPPORTS-EXPLORATORY"
+    args=_classification_args(family); args["leakage_clear"]=False; assert classify_result(**args)==FALSIFIES
+    args=_classification_args(family); args["negative_controls_flat"]=False; assert classify_result(**args)==FALSIFIES
+def test_significant_positive_but_uncertain_against_mme_is_inconclusive():
+    family=_primary_family([0.02,0.18,0.11,0.09,0.10],[0.17,0.19,0.21,0.20,0.23])
+    transfer=dict(family.endpoint_results)["transfer"]
+    assert transfer.adjusted_p_value<=ALPHA and transfer.ci_low<=MIN_MEANINGFUL_EFFECT<transfer.ci_high
+    assert classify_result(**_classification_args(family))==UNDERPOWERED
+def test_interval_that_rules_out_mme_weakens_even_if_effect_is_positive():
+    family=_primary_family([0.01,0.02,0.03,0.04,0.05],[0.17,0.19,0.21,0.20,0.23])
+    assert dict(family.endpoint_results)["transfer"].ci_high<MIN_MEANINGFUL_EFFECT
+    assert classify_result(**_classification_args(family))==WEAKENS
+def test_significant_negative_composition_endpoint_is_not_hidden_by_transfer():
+    family=_primary_family([0.17,0.19,0.21,0.20,0.23],[-0.22,-0.20,-0.21,-0.19,-0.18])
+    assert classify_result(**_classification_args(family))==FALSIFIES
+def test_paired_planning_diagnostics_and_absolute_mme_remain_distinct():
+    assert MIN_MEANINGFUL_EFFECT==0.10 and N_SEEDS==5 and ALPHA==0.05
+    diffs=[0.30,-0.10,0.25,0.05,0.15]; var=paired_variance(diffs); sd=math.sqrt(var)
+    assert var==pytest.approx(sum((x-sum(diffs)/5)**2 for x in diffs)/4)
+    assert d_z(diffs)==pytest.approx((sum(diffs)/5)/sd) and MIN_MEANINGFUL_EFFECT!=d_z(diffs)
+    assert required_paired_n(MIN_MEANINGFUL_EFFECT,sd,alpha_adj=alpha_adj_family(ALPHA,2))>N_SEEDS
+    power5=paired_power(MIN_MEANINGFUL_EFFECT,sd,N_SEEDS,alpha_adj=alpha_adj_family(ALPHA,2))
+    assert 0.0<=power5<=1.0
+    adjusted=holm_adjust({"transfer":0.01,"composition":0.04,"retention":0.03,"unknown":0.20})
+    assert adjusted["transfer"]<=adjusted["composition"]<=1.0
+def test_unfamiliar_f1_and_invalid_holm_inputs():
+    records=[RecognitionRecord(False,make_response(UNFAMILIAR,ABSTAIN,0.1,None)),
+             RecognitionRecord(True,make_response(KNOWN,"p",0.9,0.9)),
+             RecognitionRecord(True,make_response(UNFAMILIAR,ABSTAIN,0.2,None))]
+    assert recognition_metrics(records)["f1_unfamiliar"]==pytest.approx(2*(1/2)*1/((1/2)+1))
+    with pytest.raises(ValueError): holm_adjust({"x":float("nan")})
+    with pytest.raises(ValueError): holm_adjust({"x":1.5})
 def test_exploratory_not_confirmatory_and_skill_structure():
-    assert EXPLORATORY == "exploratory"
-    assert isinstance(SKILL_TASKS["S1"], SkillTask)
-    assert set(SKILL_TASKS) == {"S1", "S2", "S3"}
+    assert EXPLORATORY=="exploratory" and isinstance(SKILL_TASKS["S1"],SkillTask)
+    assert set(SKILL_TASKS)=={"S1","S2","S3"}
     assert SKILL_TASKS["S1"].reusable_component.startswith("identity")
     assert SKILL_TASKS["S2"].reusable_component.startswith("context-independent")
     assert SKILL_TASKS["S3"].reusable_component.startswith("relation operator")
-
-
-def test_achieved_power_not_a_gate_classification_uses_effect_and_uncertainty():
-    # post-hoc achieved power must NOT determine classification; observed effect + uncertainty + prespecified criteria do.
-    assert POWER == 0.80
-    low_power = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.50, "paired_t+holm", 0.11, 0.20)  # achieved_power < 0.80
-    base = dict(transfer_effect=0.12, composition_effect=0.12, retention_effect=0.0, acquisition_effect=0.0,
-                mme=MIN_MEANINGFUL_EFFECT, paired_test=low_power, no_worse_retention=True, non_inferior_acquisition=True,
-                leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
-    # low achieved power + observed effect meets MME + adjusted-significant + prespecified criteria -> SUPPORTS-EXPLORATORY (not UNDERPOWERED)
-    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"
-    # low achieved power does NOT rescue a nonsignificant result; nonsignificant != no effect
-    nonsig = PairedTestResult(0.01, 0.50, "positive", 5, True, True, 4, 0.50, "paired_t+holm")
-    assert classify_result(**{**base, "paired_test": nonsig}) == UNDERPOWERED
-    assert classify_result(**{**base, "paired_test": nonsig}) != "SUPPORTS-EXPLORATORY"
-    # high achieved power does NOT rescue a weak observed effect
-    high_power = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 1.0, "paired_t+holm")
-    assert classify_result(**{**base, "composition_effect": 0.0, "paired_test": high_power}) != "SUPPORTS-EXPLORATORY"
-    # achieved power below 0.80 + correctly directed adjusted negative effect -> FALSIFIES (effect/uncertainty, not power)
-    neg = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.30, "paired_t+holm")
-    assert classify_result(**{**base, "paired_test": neg}) == FALSIFIES
-    # leakage/failed negative controls dominate regardless of achieved power
-    assert classify_result(**{**base, "leakage_clear": False}) == FALSIFIES
-    # power remains available as clearly-labelled descriptive/planning diagnostic, NOT a classification gate
-    sd = 0.1
-    assert paired_power(MIN_MEANINGFUL_EFFECT, sd, N_SEEDS, alpha_adj=alpha_adj_family(ALPHA, 4)) < POWER
-    assert required_paired_n(MIN_MEANINGFUL_EFFECT, sd, alpha_adj=alpha_adj_family(ALPHA, 4)) > 0.0
-    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"  # still classified without any powered>=POWER check
-
-
-def test_confidence_interval_vs_mme_four_way_classification():
-    mme = MIN_MEANINGFUL_EFFECT  # 0.10
-    base = dict(transfer_effect=0.12, composition_effect=0.12, retention_effect=0.0, acquisition_effect=0.0, mme=mme,
-                no_worse_retention=True, non_inferior_acquisition=True, leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
-    # 1. positive significant effect satisfying MME -> SUPPORTS-EXPLORATORY
-    pos = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.11, 0.20)
-    assert classify_result(**base, paired_test=pos) == "SUPPORTS-EXPLORATORY"
-    # 2. nonsignificant result whose interval still includes MME -> UNDERPOWERED-INCONCLUSIVE (NOT no effect)
-    nonsig_incl_mme = PairedTestResult(0.30, 0.50, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.02, 0.20)
-    assert classify_result(**base, paired_test=nonsig_incl_mme) == UNDERPOWERED
-    assert classify_result(**base, paired_test=nonsig_incl_mme) != "WEAKENS"
-    assert classify_result(**base, paired_test=nonsig_incl_mme) != "FALSIFIES"
-    # 3. interval that rules out the MME (hi < mme) -> WEAKENS; nonsignificant p alone is not no effect
-    rules_out = PairedTestResult(0.30, 0.50, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.0, 0.05)
-    assert classify_result(**base, paired_test=rules_out) == WEAKENS
-    # 4. meaningful negative effect -> appropriate negative classification (correctly directed + adjusted)
-    negative = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.5, "paired_t+holm", -0.20, -0.11)
-    assert classify_result(**base, paired_test=negative) == FALSIFIES
-    # achieved power < 0.80 does not itself trigger UNDERPOWERED when effect + uncertainty criteria hold
-    low_power_pos = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.3, "paired_t+holm", 0.11, 0.20)
-    assert classify_result(**base, paired_test=low_power_pos) == "SUPPORTS-EXPLORATORY"
-
-
-
-def _mme_base(mme=MIN_MEANINGFUL_EFFECT):
-    return dict(transfer_effect=0.12, composition_effect=0.12, retention_effect=0.0, acquisition_effect=0.0, mme=mme,
-                no_worse_retention=True, non_inferior_acquisition=True, leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
-
-
-def test_significant_vs_zero_but_not_above_mme_is_underpowered():
-    mme = MIN_MEANINGFUL_EFFECT  # 0.10
-    # adjusted-significant positive vs ZERO + scalar point >= MME, BUT adjusted interval not demonstrably ABOVE MME
-    pt = PairedTestResult(0.001, 0.01, "positive", 5, True, True, 4, 0.9, "paired_t_normal_approx+holm", mme - 0.02, mme + 0.10)
-    assert pt.adjusted_p_value <= ALPHA and pt.direction == "positive"  # significant vs zero
-    assert pt.ci_low <= mme < pt.ci_high  # interval still includes MME -> not demonstrably above MME
-    out = classify_result(**_mme_base(mme), paired_test=pt)
-    assert out == UNDERPOWERED and out != "SUPPORTS-EXPLORATORY" and out != WEAKENS and out != FALSIFIES
-
-
-def test_adjusted_lower_bound_above_mme_supports_if_all_other_criteria_pass():
-    mme = MIN_MEANINGFUL_EFFECT
-    pt = PairedTestResult(0.001, 0.01, "positive", 5, True, True, 4, 0.9, "paired_t_normal_approx+holm", mme + 0.01, mme + 0.10)
-    assert pt.ci_low > mme
-    assert classify_result(**_mme_base(mme), paired_test=pt) == "SUPPORTS-EXPLORATORY"
-    # ...and every prespecified non-statistical criterion still required
-    assert classify_result(**{**_mme_base(mme), "paired_test": pt, "no_worse_retention": False}) != "SUPPORTS-EXPLORATORY"
-    assert classify_result(**{**_mme_base(mme), "paired_test": pt, "non_inferior_acquisition": False}) != "SUPPORTS-EXPLORATORY"
-    assert classify_result(**{**_mme_base(mme), "paired_test": pt, "not_compute_only": False}) != "SUPPORTS-EXPLORATORY"
-
-
-def test_adjusted_upper_bound_below_mme_weakens():
-    mme = MIN_MEANINGFUL_EFFECT
-    pt = PairedTestResult(0.30, 0.50, "positive", 5, True, True, 4, 0.9, "paired_t_normal_approx+holm", 0.0, mme - 0.01)
-    assert pt.ci_high < mme and pt.adjusted_p_value > ALPHA  # rules out MME; nonsignificant vs zero is NOT 'no effect'
-    assert classify_result(**_mme_base(mme), paired_test=pt) == WEAKENS
-
-
-def test_multiplicity_adjustment_changes_otherwise_significant_mme_decision():
-    mme = MIN_MEANINGFUL_EFFECT
-    diffs = [0.11, 0.19, 0.11, 0.19, 0.15]
-    base = _mme_base(mme)
-    base.update(transfer_effect=0.15, composition_effect=0.15)
-    # same paired data + same significant adjusted p; ONLY Holm family size differs -> adjusted interval width differs
-    small = paired_t_result(diffs, adjusted_p_value=0.01, family_size=8, achieved_power=0.9)
-    large = paired_t_result(diffs, adjusted_p_value=0.01, family_size=16, achieved_power=0.9)
-    assert small.adjusted_p_value == large.adjusted_p_value <= ALPHA
-    assert small.family_size == 8 and large.family_size == 16
-    assert small.ci_low > mme and large.ci_low <= mme  # multiplicity-adjusted lower bound crosses MME
-    assert classify_result(**base, paired_test=small) == "SUPPORTS-EXPLORATORY"
-    assert classify_result(**base, paired_test=large) == UNDERPOWERED
-
-
-def test_transfer_and_composition_applied_independently_one_uncertain_blocks_support():
-    mme = MIN_MEANINGFUL_EFFECT
-    transfer_pt = PairedTestResult(0.001, 0.01, "positive", 5, True, True, 2, 0.9, "paired_t_normal_approx+holm", mme + 0.01, mme + 0.10)
-    # composition endpoint INDEPENDENTLY remains uncertain around MME -> not concealed by strong transfer
-    composition_pt = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 2, 0.9, "paired_t_normal_approx+holm", mme - 0.02, mme + 0.10)
-    base = _mme_base(mme)
-    base.update(paired_test=transfer_pt)
-    assert classify_result(**base) == "SUPPORTS-EXPLORATORY"  # shared test for both endpoints + scalars
-    out = classify_result(**base, composition_test=composition_pt)
-    assert out == UNDERPOWERED and out != "SUPPORTS-EXPLORATORY"  # one endpoint meeting MME, other uncertain
-    # symmetric: transfer uncertain while composition meets MME
-    out2 = classify_result(**base, transfer_test=composition_pt, composition_test=transfer_pt)
-    assert out2 == UNDERPOWERED and out2 != "SUPPORTS-EXPLORATORY"
-    # per-endpoint family_size/multiplicity validated independently
-    with pytest.raises(ValueError):
-        classify_result(**base, composition_test=PairedTestResult(0.01, 0.02, "positive", 5, True, False, 2, 0.9, "x", mme + 0.01, mme + 0.10))

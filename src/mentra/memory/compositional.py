@@ -1,5 +1,5 @@
 # ruff: noqa: E701,E702
-"""Dataset-free pure harness for reviewed sequential compositional-learning design. Research-only `memory`; no torch/IO/dataset/training/accepted-artifact access. S1/S2/S3 + R(x,y); identity x template x context x combination splits; unknown/uncertainty; separate knownness vs answer calibration on disjoint `calibration`; replay accounting + integrity; absolute MME; paired+Holm EXPLORATORY stats. NOT executed. Actual learned composition + held-out evaluation UNVERIFIED until later integration."""
+"""Dataset-free research harness; no training, data or accepted-artifact access. S1/S2/S3 composition, disjoint splits, uncertainty, calibration and replay checks. The primary claim has exactly two co-primary endpoints: paired transfer and composition. One procedure computes both raw p-values, Holm adjustment and Bonferroni simultaneous intervals for that family. Five paired seeds are exploratory, not confirmatory. Actual learned composition remains unverified."""
 from __future__ import annotations
 import math
 from dataclasses import dataclass
@@ -294,20 +294,17 @@ PRIMARY_LEFT = "stable-adaptive"
 PRIMARY_RIGHT = "shared-small"
 FULL_MODEL_REFERENCE = "shared"
 REHEARSAL_BENCHMARK = "shared-replay"
+PRIMARY_ENDPOINTS = ("transfer", "composition")
+PRIMARY_FAMILY_SIZE = len(PRIMARY_ENDPOINTS)
 def comparison_hierarchy() -> dict[str, object]:
     return {"primary_architectural": f"{PRIMARY_LEFT} vs {PRIMARY_RIGHT}", "full_model_reference": FULL_MODEL_REFERENCE,
             "practical_rehearsal_benchmark": REHEARSAL_BENCHMARK, "not_required_to_beat_replay_every_endpoint": True,
             "separate_axes": ("acquisition", "transfer", "composition", "retention/forgetting", "unknown/uncertain", "efficiency"),
+            "co_primary_endpoints": PRIMARY_ENDPOINTS, "co_primary_family_size": PRIMARY_FAMILY_SIZE,
             "transfer_composition_separate_from_retention": True}
-MIN_MEANINGFUL_EFFECT = 0.10
-N_SEEDS = 5
-ALPHA = 0.05
-POWER = 0.80
-EXPLORATORY = "exploratory"
-SUPPORTS = "SUPPORTS-EXPLORATORY"
-WEAKENS = "WEAKENS"
-FALSIFIES = "FALSIFIES"
-UNDERPOWERED = "UNDERPOWERED-INCONCLUSIVE"
+MIN_MEANINGFUL_EFFECT = 0.10; N_SEEDS = 5; ALPHA = 0.05; POWER = 0.80
+EXPLORATORY = "exploratory"; SUPPORTS = "SUPPORTS-EXPLORATORY"; WEAKENS = "WEAKENS"
+FALSIFIES = "FALSIFIES"; UNDERPOWERED = "UNDERPOWERED-INCONCLUSIVE"; PRIMARY_FAMILY_PROCEDURE = "paired_normal_approx+holm_p+bonferroni_simultaneous_ci"
 def paired_differences(left: Sequence[float], right: Sequence[float]) -> list[float]:
     if len(left) != len(right) or not left: raise ValueError("paired comparison needs equal non-empty sequences")
     return [a - b for a, b in zip(left, right)]
@@ -316,83 +313,87 @@ def paired_variance(diffs: Sequence[float]) -> float:
     return stdev(diffs) ** 2
 def d_z(diffs: Sequence[float]) -> float:
     if len(diffs) < 2: raise ValueError("d_z needs >=2 paired seeds")
-    sd = stdev(diffs)
-    return (fmean(diffs) / sd) if sd > 0 else math.nan
+    sd = stdev(diffs); return fmean(diffs) / sd if sd > 0 else math.nan
 def _z(p: float) -> float: return NormalDist().inv_cdf(p)
 def required_paired_n(mme: float, sd_d: float, *, alpha_adj: float, power: float = POWER) -> float:
     if mme <= 0 or sd_d <= 0 or not 0 < alpha_adj < 1: return math.inf
-    dz = mme / sd_d
-    return (_z(1 - alpha_adj / 2) + _z(power)) ** 2 / dz ** 2
+    return (_z(1-alpha_adj/2) + _z(power)) ** 2 / (mme/sd_d) ** 2
 def paired_power(mme: float, sd_d: float, n: int, *, alpha_adj: float) -> float:
     if sd_d <= 0 or n < 2 or not 0 < alpha_adj < 1: return float("nan")
-    return NormalDist().cdf(math.sqrt(n) * (mme / sd_d) - _z(1 - alpha_adj / 2))
+    return NormalDist().cdf(math.sqrt(n)*(mme/sd_d) - _z(1-alpha_adj/2))
 def holm_adjust(pvalues: Mapping[str, float]) -> dict[str, float]:
-    for name, p in pvalues.items(): _prob(p, f"p-value for {name!r}")
-    items = sorted(pvalues.items(), key=lambda kv: kv[1])
-    m = len(items)
-    out: dict[str, float] = {}
-    running = 0.0
-    for i, (name, p) in enumerate(items):
-        running = max(running, min(1.0, (m - i) * p))
-        out[name] = running
+    if not isinstance(pvalues, Mapping) or not pvalues: raise ValueError("non-empty p-value family required")
+    for name,p in pvalues.items():
+        if not isinstance(name,str) or not name.strip(): raise ValueError("endpoint names must be non-empty strings")
+        _prob(p,f"p-value for {name!r}")
+    items=sorted(pvalues.items(),key=lambda kv:kv[1]); m=len(items); out={}; running=0.0
+    for i,(name,p) in enumerate(items): running=max(running,min(1.0,(m-i)*p)); out[name]=running
     return out
 def alpha_adj_family(alpha: float, k_endpoints: int) -> float:
-    if k_endpoints < 1: raise ValueError("k_endpoints>=1")
-    return alpha / k_endpoints
+    if isinstance(alpha,bool) or not isinstance(alpha,(int,float)) or not math.isfinite(alpha) or not 0<alpha<1: raise ValueError("alpha must be in (0,1)")
+    if type(k_endpoints) is not int or k_endpoints<1: raise ValueError("k_endpoints must be int >=1")
+    return float(alpha)/k_endpoints
 @dataclass(frozen=True)
-class PairedTestResult:
-    p_value: float
-    adjusted_p_value: float
-    direction: str
-    n: int
-    paired: bool
-    holm_applied: bool
-    family_size: int
-    achieved_power: float
-    procedure: str = "paired_t_normal_approx+holm"
-    ci_low: float = math.nan; ci_high: float = math.nan
-def paired_t_result(diffs: Sequence[float], *, adjusted_p_value: float, family_size: int, achieved_power: float,
-                    holm_applied: bool = True, paired: bool = True) -> PairedTestResult:
-    if len(diffs) < 2: raise ValueError("paired test needs >=2 paired differences")
-    values = []
-    for d in diffs:
-        if isinstance(d, bool) or not isinstance(d, (int, float)) or not math.isfinite(d): raise ValueError("paired differences must be finite numbers")
-        values.append(float(d))
-    n = len(values)
-    mean = fmean(values)
-    sd = stdev(values)
-    p_value = min(1.0, max(0.0, 2.0 * (1.0 - NormalDist().cdf(abs(mean / (sd / math.sqrt(n))))) if sd > 0 else (0.0 if mean != 0 else 1.0)))
-    direction = "positive" if mean > 0 else "negative" if mean < 0 else "none"
-    adjusted = _prob(adjusted_p_value, "adjusted_p_value")
-    if type(family_size) is not int or family_size < 1: raise ValueError("family_size must be int >=1")
-    if isinstance(achieved_power, bool) or not isinstance(achieved_power, (int, float)): raise ValueError("achieved_power must be a number")
-    if type(holm_applied) is not bool or type(paired) is not bool: raise ValueError("holm_applied/paired must be bool")
-    half = _z(1.0 - alpha_adj_family(ALPHA, family_size) / 2.0) * sd / math.sqrt(n) if sd > 0 else 0.0  # multiplicity-adjusted CI: z_{1-alpha_adj/2}, alpha_adj=ALPHA/family_size (Holm-consistent); boundary vs MME tested in classify_result
-    return PairedTestResult(p_value, adjusted, direction, n, paired, holm_applied, family_size, float(achieved_power), "paired_t_normal_approx+holm", mean - half, mean + half)
-def _validated_paired_test(pt: PairedTestResult) -> None:
-    if not isinstance(pt, PairedTestResult): raise ValueError("paired_test result object required; bare significance boolean not accepted")
-    _prob(pt.p_value, "p_value")
-    _prob(pt.adjusted_p_value, "adjusted_p_value")
-    if isinstance(pt.achieved_power, bool) or not isinstance(pt.achieved_power, (int, float)) or not math.isfinite(pt.achieved_power): raise ValueError("achieved_power must be a finite number (diagnostic only, not a gate)")
-    if pt.direction not in ("positive", "negative", "none"): raise ValueError("direction must be positive|negative|none")
-    if not isinstance(pt.procedure, str) or not pt.procedure.strip(): raise ValueError("procedure name required")
-    if type(pt.n) is not int or pt.n < 2 or type(pt.family_size) is not int or pt.family_size < 1: raise ValueError("invalid n/family_size")
-    if pt.paired is not True or pt.holm_applied is not True: raise ValueError("paired + Holm-adjusted statistical procedure required")
+class PairedEndpointEvidence:
+    seed_ids: tuple[int,...]
+    differences: tuple[float,...]
+    mean_effect: float; p_value: float; adjusted_p_value: float
+    direction: str; ci_low: float; ci_high: float
+@dataclass(frozen=True)
+class PairedPrimaryFamily:
+    endpoint_names: tuple[str,...]
+    endpoint_results: tuple[tuple[str,PairedEndpointEvidence],...]
+    alpha: float = ALPHA
+    procedure: str = PRIMARY_FAMILY_PROCEDURE
+def _paired_summary(diffs: Sequence[float]) -> tuple[tuple[float,...],float,float,float,str]:
+    if not isinstance(diffs,Sequence) or isinstance(diffs,(str,bytes)) or len(diffs)!=N_SEEDS: raise ValueError(f"exactly {N_SEEDS} paired seed differences required")
+    if any(isinstance(d,bool) or not isinstance(d,(int,float)) or not math.isfinite(d) or not -1.0<=d<=1.0 for d in diffs): raise ValueError("paired accuracy differences must be finite and in [-1,1]")
+    values=tuple(float(d) for d in diffs); mean=fmean(values); sd=stdev(values); se=sd/math.sqrt(N_SEEDS)
+    p=min(1.0,max(0.0,2.0*(1.0-NormalDist().cdf(abs(mean/se))) if se>0 else (0.0 if mean else 1.0)))
+    return values,mean,sd,p,"positive" if mean>0 else "negative" if mean<0 else "none"
+def paired_primary_family(differences: Mapping[str,Mapping[int,float]]) -> PairedPrimaryFamily:
+    """Compute the complete fixed paired transfer+composition family from seed-keyed evidence."""
+    if not isinstance(differences,Mapping) or set(differences)!=set(PRIMARY_ENDPOINTS): raise ValueError(f"family must contain exactly {PRIMARY_ENDPOINTS!r}")
+    if any(not isinstance(differences[n],Mapping) for n in PRIMARY_ENDPOINTS): raise ValueError("each endpoint must map seed IDs to paired differences")
+    seed_sets=[set(differences[n]) for n in PRIMARY_ENDPOINTS]
+    if len(seed_sets[0])!=N_SEEDS or seed_sets[0]!=seed_sets[1] or any(type(seed) is not int or seed<0 for seed in seed_sets[0]): raise ValueError("co-primary endpoints require the same five non-negative integer seed IDs")
+    seeds=tuple(sorted(seed_sets[0])); summaries={n:_paired_summary(tuple(differences[n][seed] for seed in seeds)) for n in PRIMARY_ENDPOINTS}
+    adjusted=holm_adjust({n:summaries[n][3] for n in PRIMARY_ENDPOINTS}); alpha_ci=alpha_adj_family(ALPHA,PRIMARY_FAMILY_SIZE); rows=[]
+    for name in PRIMARY_ENDPOINTS:
+        values,mean,sd,raw_p,direction=summaries[name]; half=_z(1.0-alpha_ci/2.0)*sd/math.sqrt(N_SEEDS) if sd>0 else 0.0
+        rows.append((name,PairedEndpointEvidence(seeds,values,mean,raw_p,adjusted[name],direction,mean-half,mean+half)))
+    return PairedPrimaryFamily(PRIMARY_ENDPOINTS,tuple(rows))
+def _same_stat(actual: object, expected: float) -> bool:
+    return not isinstance(actual,bool) and isinstance(actual,(int,float)) and math.isfinite(actual) and math.isclose(float(actual),expected,rel_tol=1e-12,abs_tol=1e-12)
+def _validated_primary_family(family: PairedPrimaryFamily) -> dict[str,PairedEndpointEvidence]:
+    if type(family) is not PairedPrimaryFamily or family.endpoint_names!=PRIMARY_ENDPOINTS: raise ValueError("complete co-primary transfer+composition family required")
+    if family.alpha!=ALPHA or family.procedure!=PRIMARY_FAMILY_PROCEDURE: raise ValueError("unexpected co-primary statistical protocol")
+    if type(family.endpoint_results) is not tuple or tuple(n for n,_ in family.endpoint_results)!=PRIMARY_ENDPOINTS: raise ValueError("co-primary results must be complete and ordered")
+    supplied=dict(family.endpoint_results)
+    if any(type(r) is not PairedEndpointEvidence or type(r.seed_ids) is not tuple or type(r.differences) is not tuple for r in supplied.values()): raise ValueError("immutable seed-keyed paired evidence required")
+    if supplied[PRIMARY_ENDPOINTS[0]].seed_ids!=supplied[PRIMARY_ENDPOINTS[1]].seed_ids: raise ValueError("co-primary seed pairing differs")
+    expected=dict(paired_primary_family({n:dict(zip(supplied[n].seed_ids,supplied[n].differences)) for n in PRIMARY_ENDPOINTS}).endpoint_results)
+    for n in PRIMARY_ENDPOINTS:
+        a,e=supplied[n],expected[n]
+        if a.seed_ids!=e.seed_ids or a.direction!=e.direction or any(not _same_stat(getattr(a,f),getattr(e,f)) for f in ("mean_effect","p_value","adjusted_p_value","ci_low","ci_high")):
+            raise ValueError("statistical family values do not match recomputation from paired data")
+    return expected
 def _effect(value: object, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) or value < 0: raise ValueError(f"{name} must be a finite number >= 0")
+    if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<0: raise ValueError(f"{name} must be a finite number >= 0")
     return float(value)
-def _mme_bound(pt: PairedTestResult, mme: float) -> int:
-    if not (math.isfinite(pt.ci_low) and math.isfinite(pt.ci_high)): return 0
-    if pt.adjusted_p_value <= ALPHA and pt.direction == "positive" and pt.ci_low > mme: return 1
-    return -1 if pt.ci_high < mme else 0
-def classify_result(*, transfer_effect: float, composition_effect: float, retention_effect: float, acquisition_effect: float, mme: float,
-                    paired_test: PairedTestResult, no_worse_retention: bool, non_inferior_acquisition: bool, leakage_clear: bool,
-                    negative_controls_flat: bool, not_compute_only: bool, transfer_test: PairedTestResult | None = None, composition_test: PairedTestResult | None = None) -> str:
-    transfer = _effect(transfer_effect, "transfer_effect"); composition = _effect(composition_effect, "composition_effect"); _effect(retention_effect, "retention_effect"); _effect(acquisition_effect, "acquisition_effect")
-    if isinstance(mme, bool) or not isinstance(mme, (int, float)) or not math.isfinite(mme) or not MIN_MEANINGFUL_EFFECT <= mme <= 1.0: raise ValueError("invalid mme: need MIN_MEANINGFUL_EFFECT<=mme<=1")
-    _validated_paired_test(paired_test); t_pt = transfer_test or paired_test; c_pt = composition_test or paired_test; _validated_paired_test(t_pt); _validated_paired_test(c_pt)
-    if not (leakage_clear and negative_controls_flat): return FALSIFIES
-    if paired_test.adjusted_p_value <= ALPHA and paired_test.direction == "negative": return FALSIFIES
-    t_b = _mme_bound(t_pt, mme); c_b = _mme_bound(c_pt, mme)
-    if t_b == 1 and c_b == 1 and transfer >= mme and composition >= mme and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
-    return WEAKENS if t_b == -1 or c_b == -1 else UNDERPOWERED
+def _mme_bound(result: PairedEndpointEvidence, mme: float) -> int:
+    if result.adjusted_p_value<=ALPHA and result.direction=="positive" and result.ci_low>mme: return 1
+    return -1 if result.ci_high<mme else 0
+def classify_result(*, primary_family: PairedPrimaryFamily, retention_effect: float, acquisition_effect: float, mme: float,
+                    no_worse_retention: bool, non_inferior_acquisition: bool, leakage_clear: bool,
+                    negative_controls_flat: bool, not_compute_only: bool) -> str:
+    _effect(retention_effect,"retention_effect"); _effect(acquisition_effect,"acquisition_effect")
+    if isinstance(mme,bool) or not isinstance(mme,(int,float)) or not math.isfinite(mme) or not MIN_MEANINGFUL_EFFECT<=mme<=1.0: raise ValueError("invalid MME")
+    gates=(no_worse_retention,non_inferior_acquisition,leakage_clear,negative_controls_flat,not_compute_only)
+    if any(type(g) is not bool for g in gates): raise ValueError("classification gates must be explicit booleans")
+    endpoints=_validated_primary_family(primary_family)
+    if not leakage_clear or not negative_controls_flat: return FALSIFIES
+    if any(r.adjusted_p_value<=ALPHA and r.direction=="negative" for r in endpoints.values()): return FALSIFIES
+    bounds=[_mme_bound(endpoints[n],float(mme)) for n in PRIMARY_ENDPOINTS]
+    if all(b==1 for b in bounds) and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
+    return WEAKENS if any(b==-1 for b in bounds) else UNDERPOWERED

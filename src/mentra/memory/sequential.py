@@ -389,6 +389,6 @@ def dry_run(*, base_checkpoint_sha256: str, tokenizer_sha256: str, tokenizer_voc
         "nominal_total_tokens_per_condition": token_budget * steps * len(SEQUENTIAL_STAGES),
         "nominal_replay_tokens_per_condition": int(token_budget * REPLAY_FRACTION) * steps * (len(SEQUENTIAL_STAGES) - 1),
         "measured_actuals_reported_per_stage": True,
-        "shortcut_baselines": shortcut_baselines(dataset.composition, attribute_of=attribute),
+        "shortcut_baselines": shortcut_baselines(dataset.composition, attribute_of=attribute, transform_of=transform),
         "relation_balance_composition": relation_balance([e.answer for e in dataset.composition if e.answer]),
     }

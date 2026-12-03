@@ -1,4 +1,4 @@
-# ruff: noqa: E701
+# ruff: noqa: E701,E702
 """Dataset-free pure harness for reviewed sequential compositional-learning design. Research-only `memory`; no torch/IO/dataset/training/accepted-artifact access. S1/S2/S3 + R(x,y); identity x template x context x combination splits; unknown/uncertainty; separate knownness vs answer calibration on disjoint `calibration`; replay accounting + integrity; absolute MME; paired+Holm EXPLORATORY stats. NOT executed. Actual learned composition + held-out evaluation UNVERIFIED until later integration."""
 from __future__ import annotations
 import math
@@ -31,7 +31,7 @@ def _prob(value: object, name: str) -> float:
     if not 0.0 <= float(value) <= 1.0: raise ValueError(f"{name} must be in [0,1]")
     return float(value)
 def _answer_value(answer: object) -> str:
-    if not isinstance(answer, str) or not answer.strip() or answer.strip() != answer: raise ValueError("answer must be a non-empty string without surrounding whitespace")
+    if not isinstance(answer, str) or not answer.strip() or answer != answer.strip(): raise ValueError("answer must be a non-empty string without surrounding whitespace")
     return answer
 def _validate_response(response: Response) -> None:
     if not isinstance(response, Response) or response.recognition not in RECOGNITIONS: raise ValueError("recognition must be KNOWN|UNFAMILIAR|UNCERTAIN")
@@ -350,6 +350,7 @@ class PairedTestResult:
     family_size: int
     achieved_power: float
     procedure: str = "paired_t_normal_approx+holm"
+    ci_low: float = math.nan; ci_high: float = math.nan
 def paired_t_result(diffs: Sequence[float], *, adjusted_p_value: float, family_size: int, achieved_power: float,
                     holm_applied: bool = True, paired: bool = True) -> PairedTestResult:
     if len(diffs) < 2: raise ValueError("paired test needs >=2 paired differences")
@@ -366,7 +367,8 @@ def paired_t_result(diffs: Sequence[float], *, adjusted_p_value: float, family_s
     if type(family_size) is not int or family_size < 1: raise ValueError("family_size must be int >=1")
     if isinstance(achieved_power, bool) or not isinstance(achieved_power, (int, float)): raise ValueError("achieved_power must be a number")
     if type(holm_applied) is not bool or type(paired) is not bool: raise ValueError("holm_applied/paired must be bool")
-    return PairedTestResult(p_value, adjusted, direction, n, paired, holm_applied, family_size, float(achieved_power), "paired_t_normal_approx+holm")
+    half = _z(1.0 - ALPHA / 2.0) * sd / math.sqrt(n) if sd > 0 else 0.0
+    return PairedTestResult(p_value, adjusted, direction, n, paired, holm_applied, family_size, float(achieved_power), "paired_t_normal_approx+holm", mean - half, mean + half)
 def _validated_paired_test(pt: PairedTestResult) -> None:
     if not isinstance(pt, PairedTestResult): raise ValueError("paired_test result object required; bare significance boolean not accepted")
     _prob(pt.p_value, "p_value")
@@ -389,10 +391,9 @@ def classify_result(*, transfer_effect: float, composition_effect: float, retent
     if isinstance(mme, bool) or not isinstance(mme, (int, float)) or not math.isfinite(mme): raise ValueError("mme must be finite")
     if not MIN_MEANINGFUL_EFFECT <= mme <= 1.0: raise ValueError("invalid mme: need MIN_MEANINGFUL_EFFECT<=mme<=1")
     _validated_paired_test(paired_test)
-    # NOTE: post-hoc achieved power is NOT a gate; `achieved_power` + `paired_power`/`required_paired_n` are clearly-labelled descriptive/planning diagnostics only. Classification uses observed effects + uncertainty + prespecified criteria; nonsignificant/uncertain is NOT no effect; no confirmatory claim.
     if not (leakage_clear and negative_controls_flat): return FALSIFIES
     adjusted = paired_test.adjusted_p_value <= ALPHA and paired_test.paired and paired_test.holm_applied
     directed_positive = paired_test.direction == "positive" and transfer >= mme and composition >= mme
     if directed_positive and adjusted and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
     if adjusted and paired_test.direction == "negative": return FALSIFIES
-    return WEAKENS
+    return WEAKENS if (math.isfinite(paired_test.ci_low) and math.isfinite(paired_test.ci_high) and paired_test.ci_high < mme) else UNDERPOWERED

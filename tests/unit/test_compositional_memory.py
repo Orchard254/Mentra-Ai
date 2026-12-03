@@ -42,6 +42,7 @@ from mentra.memory.compositional import (
     TPL_TRAIN,
     UNCERTAIN,
     UNFAMILIAR,
+    UNDERPOWERED,
     WEAKENS,
     RecognitionRecord,
     SkillTask,
@@ -627,9 +628,9 @@ def test_achieved_power_not_a_gate_classification_uses_effect_and_uncertainty():
                 leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
     # low achieved power + observed effect meets MME + adjusted-significant + prespecified criteria -> SUPPORTS-EXPLORATORY (not UNDERPOWERED)
     assert classify_result(**base) == "SUPPORTS-EXPLORATORY"
-    # low achieved power does NOT rescue a nonsignificant result; nonsignificant != no effect -> WEAKENS (not UNDERPOWERED, not FALSIFIES)
+    # low achieved power does NOT rescue a nonsignificant result; nonsignificant != no effect
     nonsig = PairedTestResult(0.01, 0.50, "positive", 5, True, True, 4, 0.50, "paired_t+holm")
-    assert classify_result(**{**base, "paired_test": nonsig}) == WEAKENS
+    assert classify_result(**{**base, "paired_test": nonsig}) == UNDERPOWERED
     assert classify_result(**{**base, "paired_test": nonsig}) != "SUPPORTS-EXPLORATORY"
     # high achieved power does NOT rescue a weak observed effect
     high_power = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 1.0, "paired_t+holm")
@@ -644,3 +645,26 @@ def test_achieved_power_not_a_gate_classification_uses_effect_and_uncertainty():
     assert paired_power(MIN_MEANINGFUL_EFFECT, sd, N_SEEDS, alpha_adj=alpha_adj_family(ALPHA, 4)) < POWER
     assert required_paired_n(MIN_MEANINGFUL_EFFECT, sd, alpha_adj=alpha_adj_family(ALPHA, 4)) > 0.0
     assert classify_result(**base) == "SUPPORTS-EXPLORATORY"  # still classified without any powered>=POWER check
+
+
+def test_confidence_interval_vs_mme_four_way_classification():
+    mme = MIN_MEANINGFUL_EFFECT  # 0.10
+    base = dict(transfer_effect=0.12, composition_effect=0.12, retention_effect=0.0, acquisition_effect=0.0, mme=mme,
+                no_worse_retention=True, non_inferior_acquisition=True, leakage_clear=True, negative_controls_flat=True, not_compute_only=True)
+    # 1. positive significant effect satisfying MME -> SUPPORTS-EXPLORATORY
+    pos = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.11, 0.20)
+    assert classify_result(**base, paired_test=pos) == "SUPPORTS-EXPLORATORY"
+    # 2. nonsignificant result whose interval still includes MME -> UNDERPOWERED-INCONCLUSIVE (NOT no effect)
+    nonsig_incl_mme = PairedTestResult(0.30, 0.50, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.02, 0.20)
+    assert classify_result(**base, paired_test=nonsig_incl_mme) == UNDERPOWERED
+    assert classify_result(**base, paired_test=nonsig_incl_mme) != "WEAKENS"
+    assert classify_result(**base, paired_test=nonsig_incl_mme) != "FALSIFIES"
+    # 3. interval that rules out the MME (hi < mme) -> WEAKENS; nonsignificant p alone is not no effect
+    rules_out = PairedTestResult(0.30, 0.50, "positive", 5, True, True, 4, 0.5, "paired_t+holm", 0.0, 0.05)
+    assert classify_result(**base, paired_test=rules_out) == WEAKENS
+    # 4. meaningful negative effect -> appropriate negative classification (correctly directed + adjusted)
+    negative = PairedTestResult(0.01, 0.02, "negative", 5, True, True, 4, 0.5, "paired_t+holm", -0.20, -0.11)
+    assert classify_result(**base, paired_test=negative) == FALSIFIES
+    # achieved power < 0.80 does not itself trigger UNDERPOWERED when effect + uncertainty criteria hold
+    low_power_pos = PairedTestResult(0.01, 0.02, "positive", 5, True, True, 4, 0.3, "paired_t+holm", 0.11, 0.20)
+    assert classify_result(**base, paired_test=low_power_pos) == "SUPPORTS-EXPLORATORY"

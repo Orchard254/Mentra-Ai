@@ -6,6 +6,8 @@ import math
 
 import pytest
 
+from mentra.memory.guardrails import GuardrailEvidence, GuardrailFamily, paired_guardrail_family
+
 from mentra.memory.compositional import (
     ABSTAIN,
     ALPHA,
@@ -490,14 +492,17 @@ def _primary_family(transfer, composition):
     )
 
 
-def _classification_args(family):
+def _guardrail_family(retention=None, acquisition=None):
+    retention = retention or [-0.03, -0.02, -0.04, -0.01, -0.03]
+    acquisition = acquisition or [-0.02, -0.01, -0.03, -0.02, -0.01]
+    return paired_guardrail_family({"retention": _seed_map(retention), "acquisition": _seed_map(acquisition)})
+
+
+def _classification_args(family, guardrails=None):
     return dict(
         primary_family=family,
-        retention_effect=0.0,
-        acquisition_effect=0.0,
+        guardrail_family=guardrails or _guardrail_family(),
         mme=MIN_MEANINGFUL_EFFECT,
-        no_worse_retention=True,
-        non_inferior_acquisition=True,
         leakage_clear=True,
         negative_controls_flat=True,
         not_compute_only=True,
@@ -573,6 +578,30 @@ def test_co_primary_family_rejects_missing_extra_mismatched_seed_sets_and_wrong_
 
     with pytest.raises(ValueError):
         holm_adjust({})
+
+
+def test_retention_and_acquisition_guardrails_are_derived_from_paired_loss_deltas():
+    family = _strong_primary_family()
+    assert classify_result(**_classification_args(family)) == "SUPPORTS-EXPLORATORY"
+    retention_worse = _guardrail_family(retention=[0.06, 0.07, 0.05, 0.08, 0.06])
+    assert classify_result(**_classification_args(family, retention_worse)) == WEAKENS
+    acquisition_uncertain = _guardrail_family(acquisition=[-0.01, 0.01, 0.03, -0.02, 0.02])
+    assert classify_result(**_classification_args(family, acquisition_uncertain)) == UNDERPOWERED
+
+
+def test_guardrail_family_rejects_mismatched_seeds_and_fabricated_intervals():
+    family = _guardrail_family()
+    rows = dict(family.endpoint_results)
+    original = rows["retention"]
+    forged = GuardrailEvidence(original.seed_ids, original.differences, original.mean_difference,
+                               original.mean_difference - 0.001, original.mean_difference + 0.001)
+    forged_family = GuardrailFamily(family.endpoint_names, (("retention", forged), ("acquisition", rows["acquisition"])))
+    with pytest.raises(ValueError, match="recomputation"):
+        classify_result(**_classification_args(_strong_primary_family(), forged_family))
+    mismatched = _seed_map([-0.02] * 5)
+    mismatched[61] = mismatched.pop(59)
+    with pytest.raises(ValueError, match="same five"):
+        paired_guardrail_family({"retention": _seed_map([-0.02] * 5), "acquisition": mismatched})
 
 
 def test_classifier_recomputes_family_and_rejects_fabricated_adjustments_or_intervals():

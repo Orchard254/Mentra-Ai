@@ -5,6 +5,7 @@ import math
 from dataclasses import dataclass
 from statistics import NormalDist, fmean, stdev
 from typing import Callable, Iterable, Mapping, Sequence
+from .guardrails import GuardrailFamily, validate_guardrail_family
 SAME = "SAME"
 DIFFERENT = "DIFFERENT"
 Attribute = Callable[[str], object]
@@ -378,22 +379,16 @@ def _validated_primary_family(family: PairedPrimaryFamily) -> dict[str,PairedEnd
         if a.seed_ids!=e.seed_ids or a.direction!=e.direction or any(not _same_stat(getattr(a,f),getattr(e,f)) for f in ("mean_effect","p_value","adjusted_p_value","ci_low","ci_high")):
             raise ValueError("statistical family values do not match recomputation from paired data")
     return expected
-def _effect(value: object, name: str) -> float:
-    if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isfinite(value) or value<0: raise ValueError(f"{name} must be a finite number >= 0")
-    return float(value)
-def _mme_bound(result: PairedEndpointEvidence, mme: float) -> int:
-    if result.adjusted_p_value<=ALPHA and result.direction=="positive" and result.ci_low>mme: return 1
-    return -1 if result.ci_high<mme else 0
-def classify_result(*, primary_family: PairedPrimaryFamily, retention_effect: float, acquisition_effect: float, mme: float,
-                    no_worse_retention: bool, non_inferior_acquisition: bool, leakage_clear: bool,
-                    negative_controls_flat: bool, not_compute_only: bool) -> str:
-    _effect(retention_effect,"retention_effect"); _effect(acquisition_effect,"acquisition_effect")
+def classify_result(*, primary_family: PairedPrimaryFamily, guardrail_family: GuardrailFamily, mme: float,
+                    leakage_clear: bool, negative_controls_flat: bool, not_compute_only: bool) -> str:
     if isinstance(mme,bool) or not isinstance(mme,(int,float)) or not math.isfinite(mme) or not MIN_MEANINGFUL_EFFECT<=mme<=1.0: raise ValueError("invalid MME")
-    gates=(no_worse_retention,non_inferior_acquisition,leakage_clear,negative_controls_flat,not_compute_only)
+    gates=(leakage_clear,negative_controls_flat,not_compute_only)
     if any(type(g) is not bool for g in gates): raise ValueError("classification gates must be explicit booleans")
     endpoints=_validated_primary_family(primary_family)
+    guardrail_status,_=validate_guardrail_family(guardrail_family,endpoints[PRIMARY_ENDPOINTS[0]].seed_ids)
     if not leakage_clear or not negative_controls_flat: return FALSIFIES
     if any(r.adjusted_p_value<=ALPHA and r.direction=="negative" for r in endpoints.values()): return FALSIFIES
+    if guardrail_status=="WEAKENS": return WEAKENS
     bounds=[_mme_bound(endpoints[n],float(mme)) for n in PRIMARY_ENDPOINTS]
-    if all(b==1 for b in bounds) and no_worse_retention and non_inferior_acquisition and not_compute_only: return SUPPORTS
+    if all(b==1 for b in bounds) and guardrail_status=="PASS" and not_compute_only: return SUPPORTS
     return WEAKENS if any(b==-1 for b in bounds) else UNDERPOWERED

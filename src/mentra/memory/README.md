@@ -32,3 +32,7 @@ The report and candidate sidecars are written beneath the new output directory. 
 - Compare all four conditions from the same base checkpoint, tokenizer, corpus, seed and token budget.
 - This first experiment tests stable/adaptive parameter separation only. It does not implement autonomous identity discovery, relational consolidation, reliability estimation or task-free routing.
 - Replay remains a serious baseline; the adapter must demonstrate a useful advantage on held-out Mentra language skills before it is considered for integration.
+
+## Evidence-derived statistical guardrails
+
+The co-primary transfer/composition family is separate from two non-inferiority guardrails. Retention is the per-seed difference between conditions in prior-skill loss change (after minus before); acquisition is the corresponding difference in new-skill loss change. For both, stable-adaptive minus shared-small is used, so negative values favour the candidate. Both guardrails use the same five seed IDs as the primary family. The fixed non-inferiority margin is +0.02 loss units. Simultaneous Bonferroni two-sided normal-approximation intervals control family-wise coverage across the two guardrails. The classifier accepts neither pass booleans nor caller-supplied intervals; it recomputes the intervals from seed-keyed differences. A guardrail is established as worse only when its lower bound exceeds the margin; otherwise a non-passing result remains inconclusive.

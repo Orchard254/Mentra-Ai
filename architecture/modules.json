@@ -102,7 +102,8 @@
       "test_module": "tests/unit/test_memory.py",
       "allowed_initial_py": [
         "continual.py",
-        "compositional.py"
+        "compositional.py",
+        "guardrails.py"
       ]
     },
     "artifacts": {

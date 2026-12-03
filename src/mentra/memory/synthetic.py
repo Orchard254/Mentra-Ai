@@ -41,6 +41,7 @@ from .compositional import (
 
 STAGES = ("S1", "S2", "S3")  # sequential acquisition order
 ATTRIBUTES = ("p", "q", "r", "s")  # context-independent attribute vocabulary
+RELATION_SYMBOLS = ("p", "q", "r", "s", "t", "u", "v", "w")  # broader equality alphabet for disjoint S3 inputs
 # Context-independent bijection T on attributes (S2). Reference only; never a model answer.
 TRANSFORM = {"p": "q", "q": "r", "r": "s", "s": "p"}
 KNOWNNESS_TRAIN = 1.0
@@ -215,6 +216,13 @@ def validate_synthetic_splits(dataset: "SyntheticDataset") -> None:
     # sequential stage isolation: composition combos absent from composition training
     if set(dataset.combination_train) & set(dataset.combination_eval):
         raise ValueError("composition combination leakage")
+    # S3 held-out relation inputs must be genuinely unseen, not merely new prompt/context.
+    s3_train_pairs = {tuple(e.identity.split("/", 1)) for e in dataset.stage_training("S3")}
+    s3_eval_pairs = {tuple(e.identity.split("/", 1)) for e in dataset.stage_eval("S3")}
+    if s3_train_pairs & s3_eval_pairs:
+        raise ValueError("S3 relation-input leakage between training and evaluation")
+    if len(s3_train_pairs) != len(dataset.stage_training("S3")) or len(s3_eval_pairs) != len(dataset.stage_eval("S3")):
+        raise ValueError("duplicate S3 relation inputs within a split")
     # no eval/dev/composition/calibration record may be in a training split
     for e in dataset.training:
         if e.split_role != "train":
@@ -273,11 +281,15 @@ def _s2(templates: list[str], contexts: list[str], split_role: str, count: int, 
     return out
 
 
-def _s3(templates: list[str], contexts: list[str], split_role: str, count: int, tag: str) -> list[SyntheticExample]:
+def _s3(templates: list[str], contexts: list[str], split_role: str, count: int, tag: str,
+         pairs: list[tuple[str, str]] | None = None) -> list[SyntheticExample]:
     out = []
     train = split_role == "train"
     pool = _S3_TRAIN_POOL if train else _S3_TEST_POOL  # genuinely different train vs held-out template content
-    for i, (x, y) in enumerate(balanced_attribute_pairs(ATTRIBUTES, count)):
+    relation_pairs = pairs if pairs is not None else balanced_attribute_pairs(RELATION_SYMBOLS, count)
+    if len(relation_pairs) != count:
+        raise ValueError("S3 pair count must match requested example count")
+    for i, (x, y) in enumerate(relation_pairs):
         tpl = templates[i % len(templates)]
         ctx = contexts[i % len(contexts)]
         ans = relation_operator(x, y)
@@ -295,16 +307,19 @@ def generate_synthetic(*, per_stage_train: int = 8, per_stage_eval: int = 4, com
     train_tpl, test_tpl = template_splits()
     train_ctx, test_ctx = context_splits()
     known = _IDENTITIES[I_KNOWN]
+    # Reserve disjoint, outcome-balanced S3 relation pairs for held-out evaluation.
+    s3_train_pairs = balanced_attribute_pairs(RELATION_SYMBOLS, per_stage_train)
+    s3_eval_pairs = balanced_attribute_pairs(RELATION_SYMBOLS, per_stage_eval, exclude=s3_train_pairs)
     training = (
         _s1(known, train_tpl, train_ctx, "train", train_tpl, train_ctx, per_stage_train, "train")
         + _s2(train_tpl, train_ctx, "train", per_stage_train, "train")
-        + _s3(train_tpl, train_ctx, "train", per_stage_train, "train")
+        + _s3(train_tpl, train_ctx, "train", per_stage_train, "train", s3_train_pairs)
     )
     # held-out eval on UNSEEN templates + contexts; known identities retained for S1 transfer
     eval_examples = (
         _s1(known, test_tpl, test_ctx, "eval", test_tpl, test_ctx, per_stage_eval, "eval")
         + _s2(test_tpl, test_ctx, "eval", per_stage_eval, "eval")
-        + _s3(test_tpl, test_ctx, "eval", per_stage_eval, "eval")
+        + _s3(test_tpl, test_ctx, "eval", per_stage_eval, "eval", s3_eval_pairs)
     )
     # unfamiliar-identity rejection, separate from composition over known identities
     for i, ident in enumerate(_IDENTITIES[I_EVAL_UNFAMILIAR]):

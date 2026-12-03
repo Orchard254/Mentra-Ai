@@ -126,9 +126,10 @@ def risk_coverage(pairs: Sequence[tuple[float, int]], thresholds: Sequence[float
 def model_calibration_report(results, *, calibration_identities=(), training_identities=(), eval_identities=()) -> dict:
     """Calibration metrics derived from ACTUAL model-generated predictions (never synthetic reference confidence).
 
-    `results` are strict model-output records (e.g. StrictEval) with fields: recognition, knownness_confidence,
+    `results` are strict model-output records (e.g. StrictEval) with fields: knownness_confidence,
     answer_confidence, correct, malformed, abstained, identity_known. Calibration identities must be disjoint
-    from training + eval. Malformed responses count as not-known / no answer confidence; nothing is dropped.
+    from training + eval. Knownness confidence is scored against ground-truth identity_known; missing or malformed
+    confidence is represented as 0.0 and therefore remains penalized rather than silently dropped.
     """
     cal = set(calibration_identities)
     if cal & (set(training_identities) | set(eval_identities)):
@@ -139,7 +140,6 @@ def model_calibration_report(results, *, calibration_identities=(), training_ide
     answer_pairs = []
     for r in results:
         truth = 1 if getattr(r, "identity_known", False) else 0
-        pred_known = 1 if (not getattr(r, "malformed", True) and getattr(r, "recognition", None) == KNOWN) else 0
         known_conf = getattr(r, "knownness_confidence", None)
         # Knownness confidence estimates P(identity is known), so calibrate against the
         # ground-truth known/unfamiliar status, not whether the recognition decision was correct.

@@ -111,7 +111,8 @@ def risk_coverage(pairs: Sequence[tuple[float, int]], thresholds: Sequence[float
     checked = _checked_pairs(pairs)
     n = len(checked)
     overall_risk = 1.0 - sum(lab for _, lab in checked) / n
-    if thresholds is None: thresholds = sorted({0.0, 1.0, *(c for c, _ in checked)})
+    if thresholds is None:
+        thresholds = sorted({0.0, 1.0, *(c for c, _ in checked)})
     rows = []
     for t in thresholds:
         thr = _prob(t, "threshold")

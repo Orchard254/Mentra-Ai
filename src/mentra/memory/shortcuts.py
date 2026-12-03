@@ -197,8 +197,9 @@ _HARD_NO_LEAK = (
     "constant_same", "constant_different", "identity_x_majority", "identity_y_majority", "identity_either_majority",
     "symbol_x_majority", "symbol_y_majority", "template_majority", "transformation_majority",
 )
-# Audited (reported) but not asserted <= chance: inherent ordering/frequency signal in non-symmetric composition;
-# explicit negative controls target these, and raw ordering/frequency alone cannot recover the task semantics.
+# Audited (reported) but NOT asserted <= chance: ordering/frequency carry task-inherent signal for non-symmetric
+# composition (SAME => attribute(y)==T(attribute(x))); explicit negative controls are provided; raw ordering/frequency
+# alone (without learned S1/S2/S3 semantics) cannot recover the label. Identity/symbol ASSIGNMENT and constant cannot.
 _AUDIT_ONLY = ("symbol_frequency_majority", "ordering_majority")
 
 

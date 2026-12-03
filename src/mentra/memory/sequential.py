@@ -379,7 +379,8 @@ def dry_run(*, base_checkpoint_sha256: str, tokenizer_sha256: str, tokenizer_voc
         "sequential_stages": list(SEQUENTIAL_STAGES), "token_budget": token_budget, "steps": steps, "length": length,
         "learning_rate": learning_rate, "replay_condition": REPLAY_CONDITION, "replay_fraction": REPLAY_FRACTION,
         "replay_target_tokens": int(token_budget * REPLAY_FRACTION), "exact_fifteen_percent_guaranteed": False,
-        "note": "whole-row sampling (sample_rows) cannot guarantee exactly 15%; achieved proportion reported at runtime",
+        "note": "replay + new share one total; nominal target vs MEASURED actual reported per stage; "
+                "replay totals use per-step int(token_budget*0.15) (not guaranteed == int(total*0.15)); achieved fraction measured",
         "base_checkpoint_sha256": base_checkpoint_sha256, "base_weights_sha256": base_weights_sha256,
         "tokenizer_sha256": tokenizer_sha256, "tokenizer_vocab_size": tokenizer_vocab_size,
         "n_training": len(dataset.training), "n_eval": len(dataset.eval), "n_composition": len(dataset.composition),

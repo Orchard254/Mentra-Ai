@@ -55,7 +55,7 @@ def _entity_with_attribute(known: Sequence[str], attribute_of: AttributeOf, attr
 
 def balanced_composition_pairs(known: Sequence[str], count: int, *, attribute_of: AttributeOf,
                                transform_of: TransformOf) -> list[tuple[str, str]]:
-    """Counterbalanced composition pairs; half SAME half DIFFERENT; balanced identity/attribute/ordering/transformation.
+    """Counterbalanced composition pairs; half SAME half DIFFERENT; balanced identity/attribute/transformation; ordering audited.
 
     SAME: attribute(y) == transform(attribute(x)). DIFFERENT: distinct identity AND attribute(y) != transform(attribute(x)).
     """

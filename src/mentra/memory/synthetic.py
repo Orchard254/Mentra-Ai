@@ -328,6 +328,14 @@ def generate_synthetic(*, per_stage_train: int = 8, per_stage_eval: int = 4, com
                                                      "T"))
     calibration_examples = _s1(_IDENTITIES[I_CALIBRATION], test_tpl, test_ctx, "calibration", test_tpl, test_ctx,
                                calibration, "cal")
+    # knownness calibration needs both classes: add disjoint UNFAMILIAR calibration identities (never in training/eval)
+    for i in range(max(1, calibration // 4)):
+        ident = f"e_calibration_unfamiliar_{i}"
+        ctx = test_ctx[i % len(test_ctx)]
+        prompt = _prompt(_UNFAMILIAR_TEXT, ctx=ctx, id=ident)
+        calibration_examples.append(SyntheticExample(_eid("cal_unfam", i, ident), "unfamiliar", "S1", "calibration",
+                                                     ident, ctx, test_tpl[i % len(test_tpl)], False, None, "",
+                                                     prompt, _unfamiliar_response()))
     # negative controls: memorization + symbol-frequency shortcuts (never feed eval; reference only)
     neg = _negative_controls(known, test_tpl, test_ctx, negative_controls)
     dataset = SyntheticDataset(training, eval_examples, composition_examples, calibration_examples,
@@ -361,7 +369,7 @@ def _negative_controls(known: list[str], test_tpl: list[str], test_ctx: list[str
         # ordering shortcut control: operand order swapped; S3 is symmetric so label is unchanged
         out.append(SyntheticExample(_eid("order", i, y, x), "negative_control", "S3", "eval", y + "/" + x, ctx, tpl, True,
                                     label, "", _prompt(_pick(freq_tpl, i + 1), ctx=ctx, x=y, y=x), _known_response(label)))
-        # template shortcut control: identical content, held-out template wording; label unchanged
+        # template shortcut control: identical content, held-out template wording (NOT training template); label unchanged
         out.append(SyntheticExample(_eid("tpl", i, x, y), "negative_control", "S3", "eval", x + "/" + y, ctx, tpl, True,
-                                    label, "", _prompt(_S3_TRAIN_POOL[0], ctx=ctx, x=x, y=y), _known_response(label)))
+                                    label, "", _prompt(_pick(_S3_TEST_POOL, i), ctx=ctx, x=x, y=y), _known_response(label)))
     return out

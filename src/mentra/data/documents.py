@@ -173,6 +173,21 @@ def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.
     return data.inputs[index], data.targets[index]
 
 
+def _trim_supervised(y: torch.Tensor, excess: int) -> torch.Tensor:
+    """Remove `excess` supervised tokens (prefer trailing ANSWER; preserve EOS, PAD and prompt masks); inputs untouched."""
+    if excess <= 0:
+        return y
+    out = y.clone()
+    idx = torch.nonzero(out != 0, as_tuple=False).flatten().tolist()
+    answer_idx = idx[:-1] if len(idx) > 1 else []  # last supervised is EOS; keep it
+    for pos in answer_idx[-excess:]:
+        out[pos] = 0
+    if excess > len(answer_idx):  # still over: only removable supervised is EOS itself
+        for pos in idx[::-1][: excess - len(answer_idx)]:
+            out[pos] = 0
+    return out
+
+
 def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
     """Present exactly budget non-PAD labels; no context crosses document rows."""
     if budget < 1:
@@ -181,12 +196,16 @@ def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[tor
     while budget:
         index = int(torch.randint(len(data.inputs), (1,), generator=rng).item())
         x, y = data.inputs[index].clone(), data.targets[index].clone()
-        count = min(int((y != 0).sum()), budget)
-        y[count:] = 0
+        supervised = int((y != 0).sum())
+        count = min(supervised, budget)
+        if supervised > count:
+            y = _trim_supervised(y, supervised - count)  # reduce supervision to `count`; preserve masks + EOS + inputs
         rows.append(x)
         labels.append(y)
         budget -= count
     x, y = torch.stack(rows), torch.stack(labels)
-    # Avoid projecting a full padded context when BPE compresses short documents.
-    width = int((x != 0).sum(1).max())
+    # Avoid projecting a full padded context when BPE compresses short documents; never slice off supervised labels.
+    width = int(max(int((x != 0).sum(1).max()), int((y != 0).sum(1).max()),
+                   int(torch.nonzero((y != 0).any(0), as_tuple=False).flatten().max().item()) + 1
+                   if bool((y != 0).any()) else 0, 1))
     return x[:, :width], y[:, :width]

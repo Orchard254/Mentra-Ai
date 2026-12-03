@@ -60,6 +60,62 @@ class AdaptiveMemoryModel(nn.Module):
         return sum(parameter.numel() for parameter in self.parameters() if parameter.requires_grad)
 
 
+class _SharedSmallOutput(nn.Module):
+    """Reconstructed existing linear weight with a small zero-init trainable slice (no separate residual)."""
+
+    def __init__(self, original: nn.Linear, trainable: int):
+        super().__init__()
+        self.in_features = original.in_features
+        self.out_features = original.out_features
+        weight = original.weight.detach().reshape(-1).clone()
+        self.register_buffer("base_flat", weight)
+        self.trainable = min(max(int(trainable), 0), weight.numel())
+        self.delta = nn.Parameter(torch.zeros(self.trainable))
+
+    def forward(self, x: torch.Tensor) -> torch.Tensor:
+        weight = torch.cat((self.base_flat[:self.trainable] + self.delta, self.base_flat[self.trainable:]))
+        return F.linear(x, weight.view(self.out_features, self.in_features))
+
+
+class SharedSmallModel(nn.Module):
+    """Shared-learning model with ~N trainable params inside an existing base weight.
+
+    Distinct from ``AdaptiveMemoryModel``: no separate hidden-state residual is added
+    and output is ``head(forward_hidden(...))``. All base params are frozen EXCEPT a
+    fresh zero-init ``delta`` slice reconstructed into the last block's
+    ``attention.output.weight``. ``delta=0`` gives exact identity == accepted base.
+    Parameter-matched capacity control (~8192 trainable) for comparison with the
+    8192-parameter adaptive adapter; not a memory-separation mechanism.
+    """
+
+    def __init__(self, base: LanguageModel, trainable: int = 8192):
+        super().__init__()
+        if type(trainable) is not int or trainable < 1:
+            raise ValueError("trainable must be a positive integer")
+        self.base = base
+        for parameter in self.base.parameters():
+            parameter.requires_grad_(False)
+        original = self.base.blocks[-1].attention.output
+        if not isinstance(original, nn.Linear) or original.bias is not None:
+            raise ValueError("expected bias-free attention.output Linear to replace")
+        replacement = _SharedSmallOutput(original, trainable)
+        self.base.blocks[-1].attention.output = replacement
+
+    def forward(self, tokens: torch.Tensor, targets: torch.Tensor | None = None):
+        hidden = self.base.forward_hidden(tokens)
+        logits = self.base.head(hidden)
+        loss = None
+        if targets is not None:
+            if (targets.shape != tokens.shape or targets.dtype != torch.long or
+                not bool((targets != 0).any())):
+                raise ValueError("targets must match tokens and contain non-PAD labels")
+            loss = F.cross_entropy(logits.flatten(0, 1), targets.flatten(), ignore_index=0)
+        return logits, loss
+
+    def trainable_parameter_count(self) -> int:
+        return sum(parameter.numel() for parameter in self.parameters() if parameter.requires_grad)
+
+
 def _pad_width(inputs: torch.Tensor, targets: torch.Tensor, width: int):
     amount = width - inputs.shape[1]
     if amount <= 0:

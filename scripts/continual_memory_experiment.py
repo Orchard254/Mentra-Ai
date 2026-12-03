@@ -15,13 +15,14 @@ from mentra.data.documents import STAGES, load_documents, select, validate_docum
 from mentra.tokenization.bpe import digest
 from mentra.memory.continual import (
     AdaptiveMemoryModel,
+    SharedSmallModel,
     evaluate_windows,
     save_adapter,
     train_condition,
 )
 
 
-CONDITIONS = ("shared", "shared-replay", "stable-adaptive", "stable-adaptive-replay")
+CONDITIONS = ("shared", "shared-replay", "stable-adaptive", "stable-adaptive-replay", "shared-small")
 
 
 def _public_data(records: list[dict], tokenizer, stage: str, split: str, length: int):
@@ -131,7 +132,12 @@ def run(args) -> dict:
         torch.manual_seed(args.seed)
         model_base = copy.deepcopy(base)
         adaptive = condition.startswith("stable-adaptive")
-        model = AdaptiveMemoryModel(model_base, args.bottleneck) if adaptive else model_base
+        if adaptive:
+            model = AdaptiveMemoryModel(model_base, args.bottleneck)
+        elif condition == "shared-small":
+            model = SharedSmallModel(model_base, args.shared_small_trainable)
+        else:
+            model = model_base
         use_replay = condition.endswith("replay")
         started = time.perf_counter()
         losses = train_condition(
@@ -158,7 +164,7 @@ def run(args) -> dict:
             }
             atomic_torch_save(payload, candidate)
             adapter_sha = file_sha256(candidate)
-            candidate_kind = "full_model_candidate"
+            candidate_kind = "shared_small_candidate" if condition == "shared-small" else "full_model_candidate"
         report["conditions"][condition] = {
             "candidate": candidate.name,
             "candidate_sha256": adapter_sha,
@@ -191,6 +197,8 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--sequence-length", type=int)
     parser.add_argument("--bottleneck", type=int, default=16)
+    parser.add_argument("--shared-small-trainable", type=int, default=8192,
+                        help="trainable slice size for the 'shared-small' parameter-matched control")
     parser.add_argument("--learning-rate", type=float, default=2e-4)
     parser.add_argument("--replay-fraction", type=float, default=0.15)
     parser.add_argument("--seed", type=int, default=42)

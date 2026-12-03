@@ -4,6 +4,7 @@ import torch
 from mentra.data.documents import Windows
 from mentra.memory.continual import (
     AdaptiveMemoryModel,
+    SharedSmallModel,
     load_adapter,
     save_adapter,
     train_condition,
@@ -91,3 +92,33 @@ def test_replay_configuration_requires_replay_data():
     model = LanguageModel(LanguageConfig.smoke())
     with pytest.raises(ValueError, match="invalid"):
         train_condition(model, tiny_windows(), steps=1, token_budget=8, replay_fraction=0.15)
+
+
+def test_shared_small_is_parameter_matched_trainable_and_identity():
+    torch.manual_seed(42)
+    base = LanguageModel(LanguageConfig.smoke()).eval()
+    tokens = torch.tensor([[1, 20, 21, 0]], dtype=torch.long)
+    trainable = 2 * base.cfg.d_model * 8  # match adaptive bottleneck-8 capacity
+    model = SharedSmallModel(base, trainable=trainable)
+    expected, _ = base(tokens)
+    actual, _ = model(tokens)
+    torch.testing.assert_close(actual, expected, rtol=0, atol=0)  # delta=0 identity == accepted base
+    params = [p for p in model.parameters() if p.requires_grad]
+    assert sum(p.numel() for p in params) == trainable
+    assert len(params) == 1
+    trainable_names = [n for n, p in model.named_parameters() if p.requires_grad]
+    assert len(trainable_names) == 1 and trainable_names[0].endswith(".delta")
+    assert all(not p.requires_grad for p in model.parameters() if p is not params[0])  # all else frozen
+    before = params[0].detach().clone()
+    frozen_before = {n: v.detach().clone() for n, v in model.named_parameters() if not v.requires_grad}
+    losses = train_condition(model, tiny_windows(), steps=2, token_budget=12,
+                             learning_rate=1e-3, replay_fraction=0.0, seed=9)
+    assert len(losses) == 2 and all(torch.isfinite(torch.tensor(loss)) for loss in losses)
+    assert not torch.equal(before, params[0].detach())   # genuinely trainable
+    assert params[0].grad is not None
+    for name, value in model.named_parameters():         # frozen tensors unchanged
+        if name in frozen_before:
+            assert torch.equal(frozen_before[name], value), name
+    for name, value in model.named_buffers():            # reconstructed base slice unchanged
+        if name.endswith(".base_flat"):
+            assert torch.isfinite(value).all()

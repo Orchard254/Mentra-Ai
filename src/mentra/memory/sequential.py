@@ -279,14 +279,15 @@ def _replay_accounting(condition: str, total_budget: int, replay_win: Windows | 
             "target_replay_fraction": 0.0, "replay_condition": condition == REPLAY_CONDITION}
     if condition != REPLAY_CONDITION:
         return {**base, "new_skill_tokens": total, "exact_fifteen_percent": False}
-    replay_target = int(total * REPLAY_FRACTION)
+    has_replay = replay_win is not None and bool(replay_examples)
+    replay_target = int(total * REPLAY_FRACTION) if has_replay else 0
     # replay membership integrity: replay from training only, never eval
     train_ids = [e.example_id for e in train_examples]
     assert_replay_integrity(replay_examples, train_ids + replay_examples, list(eval_win.document_ids))
     return {**base, "new_skill_tokens": total - replay_target, "replay_tokens": replay_target,
-            "achieved_replay_fraction": (replay_target / total if total else 0.0), "target_replay_fraction": REPLAY_FRACTION,
-            "exact_fifteen_percent": True, "replay_examples": len(replay_examples),
-            "replay_tokens_achieved": _supervised_count(replay_win) if replay_win is not None else 0}
+            "achieved_replay_fraction": (replay_target / total if total else 0.0),
+            "target_replay_fraction": REPLAY_FRACTION if has_replay else 0.0, "exact_fifteen_percent": False,
+            "replay_examples": len(replay_examples), "replay_tokens_achieved": _supervised_count(replay_win) if has_replay else 0}
 
 def retention_per_seed(candidate: ConditionSeedEvidence, reference: ConditionSeedEvidence) -> list[float]:
     """Per-stage retention diffs (candidate-minus-reference loss change on retention-stage dev)."""

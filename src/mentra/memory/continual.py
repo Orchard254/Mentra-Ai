@@ -13,7 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 
 from ..artifacts.language import weights_digest
-from ..data.documents import Windows, sample_tokens
+from ..data.documents import Windows, sample_rows, sample_tokens
 from ..modeling.language import LanguageModel
 
 SCHEMA = "mentra-adaptive-memory-v1"
@@ -133,8 +133,18 @@ def train_condition(
     replay: Windows | None = None,
     replay_fraction: float = 0.15,
     seed: int = 42,
+    sampling: str = "tokens",
 ) -> list[float]:
-    """Train one research condition with a fixed token budget and optional old-skill replay."""
+    """Train one research condition with a fixed token budget and optional old-skill replay.
+
+    ``sampling="tokens"`` (default, unchanged) samples exactly ``token_budget`` non-PAD tokens.
+    ``sampling="rows"`` samples WHOLE answer-masked rows via ``sample_rows`` preserving answer
+    masks; supervised answer+EOS tokens (never padding) are counted, and replay + new-skill stay
+    within the same total budget. Whole-row sampling cannot guarantee an exact 15% replay split;
+    achieved proportion is reported by callers. Replay rows come only from prior training data.
+    """
+    if sampling not in ("tokens", "rows"):
+        raise ValueError("sampling must be 'tokens' or 'rows'")
     if (type(steps) is not int or steps < 1 or type(token_budget) is not int or token_budget < 2 or
         not 0 < learning_rate <= 1e-2 or not 0 <= replay_fraction <= 0.5 or
         (replay is None and replay_fraction != 0)):
@@ -150,9 +160,15 @@ def train_condition(
         raise ValueError("token budget is too small for the requested replay fraction")
     history = []
     for _ in range(steps):
-        x, y = sample_tokens(current, current_budget, generator)
+        if sampling == "rows":
+            x, y = _sample_rows_to_budget(current, current_budget, generator)
+        else:
+            x, y = sample_tokens(current, current_budget, generator)
         if replay is not None:
-            old_x, old_y = sample_tokens(replay, replay_budget, generator)
+            if sampling == "rows":
+                old_x, old_y = _sample_rows_to_budget(replay, replay_budget, generator)
+            else:
+                old_x, old_y = sample_tokens(replay, replay_budget, generator)
             width = max(x.shape[1], old_x.shape[1])
             x, y = _pad_width(x, y, width)
             old_x, old_y = _pad_width(old_x, old_y, width)
@@ -167,6 +183,22 @@ def train_condition(
         optimizer.step()
         history.append(float(loss.detach()))
     return history
+
+
+def _sample_rows_to_budget(data: Windows, budget: int, rng: torch.Generator):
+    """Whole-row sample (masks preserved); total supervised may exceed budget; achieved reported.
+
+    ``sample_rows`` selects indivisible rows; we draw whole rows until supervised answer+EOS
+    tokens (labels != 0, never padding) reach ``budget`` without truncating any row.
+    """
+    rows_x, rows_y, total = [], [], 0
+    while total < budget:
+        sx, sy = sample_rows(data, 1, rng)
+        rows_x.append(sx[0])
+        rows_y.append(sy[0])
+        total += int((sy != 0).sum())
+    x, y = torch.stack(rows_x), torch.stack(rows_y)
+    return x, y
 
 
 @torch.no_grad()

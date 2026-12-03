@@ -103,7 +103,10 @@
       "allowed_initial_py": [
         "continual.py",
         "compositional.py",
-        "guardrails.py"
+        "guardrails.py",
+        "calibration.py",
+        "sequential.py",
+        "synthetic.py"
       ]
     },
     "artifacts": {

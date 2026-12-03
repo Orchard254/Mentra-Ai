@@ -55,6 +55,28 @@ def paired_guardrail_family(differences: Mapping[str, Mapping[int, float]]) -> G
         (n, _summary(tuple(differences[n][seed] for seed in seeds), seeds)) for n in ENDPOINTS
     ))
 
+def macro_averaged_retention(per_stage_differences: Mapping[int, list[float] | tuple[float, ...]]) -> dict[int, float]:
+    """Macro-averaged multi-stage retention: per-seed mean over retention stages.
+
+    Each seed maps to its per-stage paired retention loss-change differences
+    ((candidate after - before) - (reference after - before)); the per-seed
+    retention scalar is the UNWEIGHTED MEAN over retention stages (macro, not
+    per-token micro). Retention-stage set + stage weighting is an unresolved
+    design decision; per-stage raw evidence is retained by callers.
+    """
+    out: dict[int, float] = {}
+    for seed, diffs in per_stage_differences.items():
+        if type(seed) is not int or seed < 0:
+            raise ValueError("retention seed IDs must be non-negative integers")
+        values = [d for d in diffs]
+        if not values or any(isinstance(d, bool) or not isinstance(d, (int, float)) or not math.isfinite(d) for d in values):
+            raise ValueError("retention needs at least one finite per-stage difference per seed")
+        out[seed] = sum(float(d) for d in values) / len(values)
+    if len(out) != N_SEEDS:
+        raise ValueError(f"macro retention needs exactly {N_SEEDS} paired seeds")
+    return out
+
+
 def validate_guardrail_family(family: GuardrailFamily, expected_seed_ids: tuple[int, ...]) -> tuple[str, dict[str, GuardrailEvidence]]:
     """Recompute intervals and return PASS, WEAKENS or INCONCLUSIVE."""
     if (type(family) is not GuardrailFamily or family.endpoint_names != ENDPOINTS or

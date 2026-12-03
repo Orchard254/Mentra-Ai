@@ -116,18 +116,28 @@ def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, spli
         cue = doc.get('answer_prefix', answer_prefix)
         if not isinstance(cue, str):
             raise ValueError('answer prefix must be a string: ' + doc['id'])
-        if not lines or not lines[-1].strip():
+        if not lines or not any(line.strip() for line in lines):
             raise ValueError('answer-masked source must end with a student turn: ' + doc['id'])
         last = lines[-1].strip()
         if cue:
-            if not last.startswith(cue) or ':' not in last:
+            # final student turn begins at the last line starting with cue; answer may span lines
+            start = None
+            for index, line in enumerate(lines):
+                if line.strip().startswith(cue) and ':' in line:
+                    start = index
+            if start is None:
                 raise ValueError('answer-masked source must end with a student turn: ' + doc['id'])
-            answer = last.split(':', 1)[1].strip()
-            prompt = '\n'.join(lines[:-1]) + '\n' + cue
+            first = lines[start].strip()
+            remainder = first.split(':', 1)[1].lstrip() if first.startswith(cue) else first.split(':', 1)[1].strip()
+            answer = '\n'.join([remainder, *lines[start + 1:]]).strip()
+            prefix = '\n'.join(lines[:start])
+            prompt = (prefix + '\n' if prefix else '') + cue
         else:
             # Cue-free row: the entire final line is the supervised answer.
             answer = last
             prompt = '\n'.join(lines[:-1]) + '\n'
+        if not answer:
+            raise ValueError('answer-masked source has empty supervised answer: ' + doc['id'])
         prompt_ids = tokenizer.encode(prompt)
         answer_ids = tokenizer.encode(answer)
         full = [1, *prompt_ids, *answer_ids, 2]

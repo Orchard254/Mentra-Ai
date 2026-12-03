@@ -1,8 +1,8 @@
-"""Shortcut / negative-control auditing for generated composition data (research-only).
+"""Shortcut / negative-control auditing for synthetic relation and composition tasks.
 
-Detects trivial shortcuts that could let a constant-answer or single-feature predictor
-score above chance on balanced SAME/DIFFERENT relation tasks. No training, no model
-predictions, no sealed access; operates purely on generated reference examples.
+Reports feature-only baselines on the exact task distribution. Relation-task controls
+and R(T(a(x)),a(y)) composition controls are distinct; ordering/frequency are measured
+rather than presumed to be at chance. No training, no model predictions, no sealed access.
 """
 from __future__ import annotations
 
@@ -196,10 +196,10 @@ def _identity_either_accuracy(raw: Sequence[tuple[str, str]], labels: Sequence[s
 
 
 def _symbol_frequency_accuracy(symbols: Sequence[str], labels: Sequence[str]) -> float:
-    """Predict SAME iff the two symbols share the global symbol-frequency ordering; keyed majority fallback.
+    """Keyed-majority accuracy using global symbol-frequency ordering as the feature.
 
-    Concretely: majority label among examples grouped by which of the pair's symbols is
-    globally more frequent (or `equal`). Scored in-sample; cannot beat chance if balanced.
+    This is a diagnostic feature baseline. Its expected accuracy depends on the task
+    distribution; callers must report it rather than assume it is at chance.
     """
     if not labels:
         return 0.0

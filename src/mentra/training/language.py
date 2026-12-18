@@ -130,6 +130,7 @@ def _advance_validation_control(control: dict, dev_loss: float, step: int,
         raise RuntimeError('nonfinite development loss')
     state = dict(control)
     best_loss = float(state.get('best_development_loss', float('inf')))
+    patience_best_loss = float(state.get('patience_best_loss', best_loss))
     best_step = int(state.get('best_step', 0))
     current_lr = float(state.get('current_learning_rate', options.learning_rate))
     bad_evaluations = int(state.get('bad_evaluations', 0))
@@ -139,11 +140,13 @@ def _advance_validation_control(control: dict, dev_loss: float, step: int,
         raise ValueError('invalid saved plateau learning rate')
 
     is_new_best = dev_loss < best_loss
-    meaningful_improvement = best_step == 0 or dev_loss < best_loss - options.early_stopping_min_delta
+    meaningful_improvement = (not math.isfinite(patience_best_loss) or
+                               dev_loss < patience_best_loss - options.early_stopping_min_delta)
     if is_new_best:
         best_loss = dev_loss
         best_step = step
     if meaningful_improvement:
+        patience_best_loss = dev_loss
         bad_evaluations = 0
         lr_bad_evaluations = 0
     else:
@@ -158,6 +161,7 @@ def _advance_validation_control(control: dict, dev_loss: float, step: int,
 
     state.update({
         'best_development_loss': best_loss,
+        'patience_best_loss': patience_best_loss,
         'best_step': best_step,
         'bad_evaluations': bad_evaluations,
         'lr_bad_evaluations': lr_bad_evaluations,

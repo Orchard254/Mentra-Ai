@@ -185,7 +185,8 @@ def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[tor
         original = data.targets[index]
         positions = torch.nonzero(original != 0, as_tuple=False).flatten()
         count = min(int(positions.numel()), budget)
-        selected = positions[:count]
+        selected = positions[torch.randperm(positions.numel(), generator=rng)[:count]]
+        selected = selected.sort().values
         y = torch.zeros_like(original)
         y[selected] = original[selected]
         rows.append(x)

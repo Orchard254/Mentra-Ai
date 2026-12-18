@@ -111,3 +111,9 @@ checkpoint and both old and new corpus receipts.
 - Checkpoints are serialized with device-independent verified weight hashes.
 - Training uses float32; mixed precision is deliberately not added without
   numerical-path and recovery tests.
+- If the new material is a worked arithmetic/reasoning set, store each example's
+  full prompt and worked trace in the text, end it with a line such as
+  "Worked answer: Start at 3. Count forward one, two steps. The answer is 5.",
+  and set that record's optional answer_prefix field to "Worked answer:".
+  Then use --answer-masked so only the complete trace/result is supervised.
+  Keep this distinct from generic language pretraining.

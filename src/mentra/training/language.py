@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 from ..artifacts.language import SCHEMA, atomic_json, load, restore_model, save, weights_digest
-from ..data.documents import STAGES, answer_windows, sample_rows, sample_tokens, select, source_digest, windows
+from ..data.documents import STAGES, answer_windows, sample_tokens, select, source_digest, windows
 from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel

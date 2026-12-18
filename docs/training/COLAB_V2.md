@@ -20,7 +20,7 @@ Clone the implementation branch and install the project:
 !git clone --branch experiment/answer-masked-replay-colab https://github.com/Orchard254/Mentra-Ai.git
 %cd Mentra-Ai
 !pip install -e '.[dev]'
-!python -m compileall -q src
+!python -m compileall -q src tests
 !pytest -q tests/unit/test_documents.py tests/unit/test_language_training.py tests/unit/test_continuation.py
 ```
 
@@ -90,6 +90,10 @@ objective:
 ```
 
 Replay and current lesson are now budgeted in actual supervised target tokens.
+The declared 500-step budget presents up to 1,024,000 target tokens (about
+870,400 current-lesson tokens and 153,600 replay tokens at 15%); repeated draws
+are counted as presentations, not unique corpus tokens. Development early
+stopping may end the run earlier.
 Replay keeps the previous causal-text objective; current examples can use either
 full-text prediction or answer-only supervision.
 
@@ -116,6 +120,7 @@ checkpoint and both old and new corpus receipts.
 - If the new material is a worked arithmetic/reasoning set, store each example's
   full prompt and worked trace in the text, end it with a line such as
   "Worked answer: Start at 3. Count forward one, two steps. The answer is 5.",
-  and set that record's optional answer_prefix field to "Worked answer:".
+  and set that record's optional answer_prefix field to "Worked answer: " (including
+the final space so the generated response begins with a word boundary).
   Then use --answer-masked so only the complete trace/result is supervised.
   Keep this distinct from generic language pretraining.

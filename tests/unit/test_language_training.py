@@ -189,3 +189,8 @@ def test_cuda_training_and_device_aware_public_evaluation(language_fixture, tmp_
     model = restore_model(state).cuda()
     sample_result = sample(model, tokenizer, 'A', max_new_tokens=2)
     assert sample_result['source'] == 'unedited native V2 model output'
+
+
+def test_sequence_length_cannot_exceed_student_context():
+    with pytest.raises(ValueError, match='sequence length'):
+        LanguageOptions(profile='foundation', sequence_length=513)

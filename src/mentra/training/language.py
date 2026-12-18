@@ -46,7 +46,7 @@ class LanguageOptions:
     replay_percent: int = 15
 
     def __post_init__(self) -> None:
-        limit = 128 if self.profile == 'smoke' else 1024
+        limit = 128 if self.profile == 'smoke' else 512
         if self.profile not in {'target', 'smoke', 'foundation'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
         if self.device not in {'cpu', 'cuda', 'auto'}:

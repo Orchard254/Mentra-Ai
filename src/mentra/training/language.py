@@ -44,6 +44,9 @@ class LanguageOptions:
     development_ids: tuple[str, ...] = ()
     early_stopping_patience: int = 5
     early_stopping_min_delta: float = 0.001
+    lr_plateau_patience: int = 3
+    lr_plateau_factor: float = 0.5
+    min_learning_rate: float = 1e-5
     replay_percent: int = 15
 
     def __post_init__(self) -> None:
@@ -73,6 +76,14 @@ class LanguageOptions:
             raise ValueError('early_stopping_patience must be a positive integer')
         if not math.isfinite(self.early_stopping_min_delta) or self.early_stopping_min_delta < 0:
             raise ValueError('early_stopping_min_delta must be a non-negative finite number')
+        if type(self.lr_plateau_patience) is not int or self.lr_plateau_patience < 1:
+            raise ValueError('lr_plateau_patience must be a positive integer')
+        if (not math.isfinite(self.lr_plateau_factor) or
+            not 0 < self.lr_plateau_factor < 1):
+            raise ValueError('lr_plateau_factor must be in (0, 1)')
+        if (not math.isfinite(self.min_learning_rate) or
+            not 0 < self.min_learning_rate <= self.learning_rate):
+            raise ValueError('min_learning_rate must be positive and no greater than learning_rate')
         if type(self.replay_percent) is not int or not (0 <= self.replay_percent <= 50):
             raise ValueError('replay_percent must be an int in [0, 50]')
 
@@ -106,6 +117,54 @@ def learning_rate(step: int, options: LanguageOptions) -> float:
     progress = (step - warmup) / max(1, options.total_steps - warmup)
     return options.learning_rate * (options.final_lr_ratio + (1 - options.final_lr_ratio) *
                                      .5 * (1 + math.cos(math.pi * progress)))
+
+
+def _advance_validation_control(control: dict, dev_loss: float, step: int,
+                                options: LanguageOptions) -> tuple[dict, bool, bool]:
+    """Update foundation LR/early-stop state from development loss.
+
+    A strict new minimum selects the checkpoint. A minimum-delta improvement
+    resets patience. Repeated plateaus reduce the LR before stopping.
+    """
+    if not math.isfinite(dev_loss):
+        raise RuntimeError('nonfinite development loss')
+    state = dict(control)
+    best_loss = float(state.get('best_development_loss', float('inf')))
+    best_step = int(state.get('best_step', 0))
+    current_lr = float(state.get('current_learning_rate', options.learning_rate))
+    bad_evaluations = int(state.get('bad_evaluations', 0))
+    lr_bad_evaluations = int(state.get('lr_bad_evaluations', 0))
+    lr_reductions = int(state.get('lr_reductions', 0))
+    if not math.isfinite(current_lr) or current_lr <= 0:
+        raise ValueError('invalid saved plateau learning rate')
+
+    is_new_best = dev_loss < best_loss
+    meaningful_improvement = best_step == 0 or dev_loss < best_loss - options.early_stopping_min_delta
+    if is_new_best:
+        best_loss = dev_loss
+        best_step = step
+    if meaningful_improvement:
+        bad_evaluations = 0
+        lr_bad_evaluations = 0
+    else:
+        bad_evaluations += 1
+        lr_bad_evaluations += 1
+        if lr_bad_evaluations >= options.lr_plateau_patience:
+            reduced_lr = max(options.min_learning_rate, current_lr * options.lr_plateau_factor)
+            if reduced_lr < current_lr:
+                current_lr = reduced_lr
+                lr_reductions += 1
+            lr_bad_evaluations = 0
+
+    state.update({
+        'best_development_loss': best_loss,
+        'best_step': best_step,
+        'bad_evaluations': bad_evaluations,
+        'lr_bad_evaluations': lr_bad_evaluations,
+        'current_learning_rate': current_lr,
+        'lr_reductions': lr_reductions,
+    })
+    return state, is_new_best, bad_evaluations >= options.early_stopping_patience
 
 
 def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
@@ -271,9 +330,23 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     replay_presented = state.get('replay_presented', 0) if saved else 0
     new_presented = state.get('new_presented', 0) if saved else 0
     last_checkpoint = None
-    # Early stopping state: reset for each training call
-    es_best_loss = float('inf')
-    es_patience_count = 0
+    stopping_reason = 'max_steps'
+    legacy_best_loss = float('inf')
+    legacy_patience_count = 0
+    validation_control = {
+        'best_development_loss': float('inf'),
+        'best_step': 0,
+        'bad_evaluations': 0,
+        'lr_bad_evaluations': 0,
+        'current_learning_rate': options.learning_rate,
+        'lr_reductions': 0,
+    }
+    if cfg.profile == 'foundation' and saved:
+        validation_control.update(saved.get('validation_control', {}))
+    best_step = int(validation_control['best_step'])
+    best_checkpoint_path = (output / f"step-{best_step:08d}.pt") if best_step else None
+    if best_checkpoint_path is not None and not best_checkpoint_path.is_file():
+        raise ValueError('saved best-checkpoint reference is missing')
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
@@ -291,8 +364,14 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
         x, y = x.to(device), y.to(device)
         model.train()
+        if cfg.profile == 'foundation':
+            warmup_steps = max(1, math.ceil(options.total_steps * options.warmup_fraction))
+            step_lr = (options.learning_rate * step / warmup_steps
+                       if step <= warmup_steps else validation_control['current_learning_rate'])
+        else:
+            step_lr = learning_rate(step, options)
         for group in optimizer.param_groups:
-            group['lr'] = learning_rate(step, options)
+            group['lr'] = step_lr
         optimizer.zero_grad(set_to_none=True)
         _, loss = model(x, y)
         if not bool(torch.isfinite(loss)):
@@ -315,15 +394,19 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                             'development': next_token_metrics(model, dev_data),
                             **({'teacher_update': _teacher_update} if _teacher_update else {})})
             current_updates = [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]
-            # Early stopping: stop if development loss has not improved for
-            # early_stopping_patience consecutive evaluations.
             dev_loss = history[-1]['development'].get('loss', float('inf'))
-            if dev_loss < es_best_loss - options.early_stopping_min_delta:
-                es_best_loss = dev_loss
-                es_patience_count = 0
+            if cfg.profile == 'foundation':
+                validation_control, is_new_best, early_stopped = _advance_validation_control(
+                    validation_control, dev_loss, step, options)
             else:
-                es_patience_count += 1
-            early_stopped = es_patience_count >= options.early_stopping_patience
+                # Preserve the existing target/smoke stopping behavior.
+                if dev_loss < legacy_best_loss - options.early_stopping_min_delta:
+                    legacy_best_loss = dev_loss
+                    legacy_patience_count = 0
+                else:
+                    legacy_patience_count += 1
+                is_new_best = False
+                early_stopped = legacy_patience_count >= options.early_stopping_patience
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
@@ -338,12 +421,31 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'new_presented': new_presented, 'replay_ids': replay_ids,
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': options.replay_percent if replay else 0,
-                          'instructional_updates': current_updates, 'early_stopped': early_stopped}
+                          'instructional_updates': current_updates, 'early_stopped': early_stopped,
+                          **({'validation_control': validation_control} if cfg.profile == 'foundation' else {})}
             last_checkpoint = save(checkpoint, output)
+            if cfg.profile == 'foundation' and is_new_best:
+                best_checkpoint_path = last_checkpoint
+                from ..artifacts.checkpoints import file_sha256
+                atomic_json({
+                    'checkpoint': last_checkpoint.name,
+                    'sha256': file_sha256(last_checkpoint),
+                    'step': step,
+                    'development_loss': dev_loss,
+                }, output / 'best.json')
             if early_stopped:
+                stopping_reason = 'early_stopping'
                 stop = step
                 break
-    report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
+    selected_checkpoint = (best_checkpoint_path if cfg.profile == 'foundation' else last_checkpoint)
+    report = {'status': 'candidate_only', 'checkpoint': str(selected_checkpoint or last_checkpoint),
+              'last_checkpoint': str(last_checkpoint), 'step': stop,
+              'stopping_reason': stopping_reason,
+              **({'best_step': validation_control['best_step'],
+                  'best_development_loss': validation_control['best_development_loss'],
+                  'learning_rate_after_plateau': validation_control['current_learning_rate'],
+                  'learning_rate_reductions': validation_control['lr_reductions']}
+                 if cfg.profile == 'foundation' else {}),
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'replay_objective': 'full_causal_text',
               'new_objective': 'answer_only_response' if options.answer_masked else 'full_causal_text',

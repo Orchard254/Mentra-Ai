@@ -78,3 +78,45 @@ def test_foundation_checkpoint_uses_stable_tensor_digest(tmp_path):
     torch.save(state_dict, tmp_path / "weights.pt")
     recovered = torch.load(tmp_path / "weights.pt", map_location="cpu", weights_only=True)
     assert stable_weights_digest(recovered) == expected
+
+def test_foundation_validation_control_reduces_lr_then_stops(tmp_path):
+    from mentra.training.language import LanguageOptions, _advance_validation_control
+
+    options = LanguageOptions(
+        profile="foundation",
+        total_steps=10000,
+        sequence_length=128,
+        device="cpu",
+        early_stopping_patience=3,
+        early_stopping_min_delta=0.01,
+        lr_plateau_patience=2,
+        lr_plateau_factor=0.5,
+        min_learning_rate=1e-5,
+    )
+    state = {
+        "best_development_loss": float("inf"),
+        "patience_best_loss": float("inf"),
+        "best_step": 0,
+        "bad_evaluations": 0,
+        "lr_bad_evaluations": 0,
+        "current_learning_rate": options.learning_rate,
+        "lr_reductions": 0,
+    }
+
+    state, is_best, should_stop = _advance_validation_control(state, 1.0, 50, options)
+    assert is_best and not should_stop
+
+    state, is_best, should_stop = _advance_validation_control(state, 0.995, 100, options)
+    assert is_best and not should_stop
+    assert state["bad_evaluations"] == 1
+
+    state, is_best, should_stop = _advance_validation_control(state, 0.994, 150, options)
+    assert is_best and not should_stop
+    assert state["current_learning_rate"] == options.learning_rate * 0.5
+    assert state["lr_reductions"] == 1
+
+    state, is_best, should_stop = _advance_validation_control(state, 1.001, 200, options)
+    assert not is_best and should_stop
+    assert state["best_step"] == 150
+    assert state["best_development_loss"] == 0.994
+

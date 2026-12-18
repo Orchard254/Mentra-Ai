@@ -49,6 +49,9 @@ def test_greedy_sample_never_starts_with_a_raw_utf8_continuation_byte():
         training = False
         cfg = type("Cfg", (), {"context_size": 16})()
 
+        def parameters(self):
+            return iter([torch.zeros(1)])
+
         def train(self, mode):
             self.training = bool(mode)
 

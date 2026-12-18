@@ -1,0 +1,28 @@
+# English Pretraining Corpus V5.0 — isolated Mentra run
+
+This is a fresh-weight causal-language-model experiment, separate from the accepted Academy lineage.
+
+## Initialization boundary
+
+- Neural-network parameters are randomly initialized by LanguageModel(LanguageConfig.foundation()) with seed 42.
+- No accepted checkpoint is loaded, read, uploaded, restored, or used as a parent.
+- The run does not read or write output/academy/ledger/accepted.json and does not promote its result.
+- Tokenization uses the committed standalone Mentra frozen ByteBPE fixture at tests/fixtures/mentra-frozen-tokenizer.json. It is a tokenizer artifact only; it contains no neural-network weights. This avoids the slow Python-time BPE fitting path and preserves Mentra's 4,096-ID interface.
+- V5 training documents are checked for exact byte-round-trip through this tokenizer.
+
+## Source scope
+
+Only train.jsonl (202 documents) is optimized. validation.jsonl (26 documents) is mapped to Mentra development evaluation. test.jsonl (20 documents) is mapped to sealed and is never used by the optimizer or development evaluator. The separate worked-reasoning auxiliary JSONL streams and legacy archive are deliberately excluded from this first run.
+
+The importer validates the original ZIP SHA-256, manifest version, record schema, split labels, content hashes, duplicate text, and expected split counts. Its authorization receipt records user-requested internal training; it is not a third-party redistribution licence.
+
+## Run
+
+    python scripts/pretrain_english_v5.py --dry-run --device cuda
+    python scripts/pretrain_english_v5.py --device cuda --steps 500 --eval-every 50 --batch-size 1 --sequence-length 512
+
+Outputs are candidate-only under output/pretraining/english-v5/. The output contains the native Mentra checkpoint, run report, tokenizer identity, source receipts and initial/final weight hashes. It must pass separate held-out evaluation and regression review before any promotion is considered.
+
+## Corpus limitation
+
+The V5 main training split contains 29,401 words. This is useful for a small pipeline/learning experiment, not enough for complete general-purpose language pretraining.

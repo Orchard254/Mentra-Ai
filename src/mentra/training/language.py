@@ -371,7 +371,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         x, y = x.to(device), y.to(device)
         model.train()
         if cfg.profile == 'foundation':
-            warmup_steps = max(1, math.ceil(options.total_steps * options.warmup_fraction))
+            warmup_steps = max(1, min(100, math.ceil(options.total_steps * options.warmup_fraction)))
             step_lr = (options.learning_rate * step / warmup_steps
                        if step <= warmup_steps else validation_control['current_learning_rate'])
         else:

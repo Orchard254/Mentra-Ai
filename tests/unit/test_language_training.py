@@ -165,3 +165,27 @@ def test_teacher_micro_update_rejects_sources_outside_lesson_scope(language_fixt
     with pytest.raises(ValueError, match='inside the fixed current TRAIN lesson'):
         train(docs, tokenizer, tmp_path / 'unsafe', options, _continuation=origin,
               _micro_training_ids=(outside_id,), _teacher_update=bad)
+
+
+def test_invalid_device_is_rejected():
+    with pytest.raises(ValueError, match='device'):
+        LanguageOptions(device='tpu')
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason='CUDA runtime unavailable')
+def test_cuda_training_and_device_aware_public_evaluation(language_fixture, tmp_path):
+    from mentra.artifacts.language import restore_model
+    from mentra.inference.language import sample
+
+    docs, tokenizer = language_fixture
+    options = LanguageOptions(
+        profile='smoke', sequence_length=16, total_steps=2, eval_every=1,
+        device='cuda',
+    )
+    report = train(docs, tokenizer, tmp_path / 'cuda-run', options)
+    state = load(report['checkpoint'])
+    assert state['hardware']['device'] == 'cuda'
+    assert report['loss_history'][-1]['development']['tokens'] > 0
+    model = restore_model(state).cuda()
+    sample_result = sample(model, tokenizer, 'A', max_new_tokens=2)
+    assert sample_result['source'] == 'unedited native V2 model output'

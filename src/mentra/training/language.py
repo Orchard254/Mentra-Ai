@@ -33,6 +33,7 @@ class LanguageOptions:
     warmup_fraction: float = .02
     final_lr_ratio: float = .1
     profile: str = 'target'
+    device: str = 'cpu'
     stages: tuple[str, ...] = ('letters',)
     lesson_id: str = 'V2/letters-001'
     training_ids: tuple[str, ...] = ()
@@ -48,6 +49,8 @@ class LanguageOptions:
         limit = 128 if self.profile == 'smoke' else 1024
         if self.profile not in {'target', 'smoke', 'foundation'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
+        if self.device not in {'cpu', 'cuda', 'auto'}:
+            raise ValueError('device must be cpu, cuda or auto')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
         if not self.stages or any(stage not in STAGES for stage in self.stages):
@@ -73,10 +76,24 @@ class LanguageOptions:
             raise ValueError('replay_percent must be an int in [0, 50]')
 
 
+def resolve_device(requested: str) -> torch.device:
+    """Resolve the training device; an explicit CUDA request never falls back silently."""
+    if requested == 'auto':
+        return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    if requested == 'cuda':
+        if not torch.cuda.is_available():
+            raise RuntimeError('CUDA was requested but is not available in this runtime')
+        return torch.device('cuda')
+    if requested == 'cpu':
+        return torch.device('cpu')
+    raise ValueError('device must be cpu, cuda or auto')
+
+
 def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+    for name in ("training/language.py", "data/documents.py", "modeling/language.py",
+                 "tokenization/bpe.py", "evaluation/language.py", "inference/language.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 
@@ -98,6 +115,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     output = Path(output)
     cfg = (LanguageConfig.smoke() if options.profile == 'smoke' else
            LanguageConfig.foundation() if options.profile == 'foundation' else LanguageConfig())
+    device = resolve_device(options.device)
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
         raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)
@@ -187,9 +205,15 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             raise ValueError('exact recovery protocol/source/tokenizer/config mismatch')
     if stop_after is not None and (stop_after < 1 or stop_after > options.total_steps):
         raise ValueError('stop_after must be within predeclared total-step schedule')
-    hardware = {'scope': 'disposable CPU smoke only', 'canonical_initialized': False}
-    if cfg.profile == 'target':
+    hardware = {'scope': 'native V2 development training', 'device': str(device),
+                'initialized_from_parent': bool(_continuation or resume_from), 'precision': 'float32'}
+    if device.type == 'cuda':
+        properties = torch.cuda.get_device_properties(device)
+        hardware.update({'accelerator': properties.name, 'accelerator_memory_bytes': properties.total_memory})
+    if cfg.profile == 'target' and device.type == 'cpu':
         hardware = probe(length=options.sequence_length)
+        hardware.update({'device': str(device), 'precision': 'float32',
+                         'initialized_from_parent': bool(_continuation or resume_from)})
         estimated = hardware.get('seconds_per_step', float('inf')) * options.total_steps * options.batch_size
         if not hardware['feasible'] or estimated > options.max_runtime_seconds:
             atomic_json({'status': 'hardware_blocked', 'hardware': hardware,
@@ -199,7 +223,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     random.seed(options.seed)
     if _continuation and _continuation['config'] != asdict(cfg):
         raise ValueError('new lesson cannot change target/smoke lineage shape')
-    model = restore_model(origin) if origin else LanguageModel(cfg)
+    model = (restore_model(origin) if origin else LanguageModel(cfg)).to(device)
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
@@ -250,22 +274,19 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
-        budget = options.batch_size if options.answer_masked else options.batch_size * options.sequence_length
+        # Replay quotas are measured in supervised target tokens for every loss mode.
+        # Answer-only rows can be much shorter than ordinary causal-text rows.
+        budget = options.batch_size * options.sequence_length
         old_budget = (step * budget * options.replay_percent // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
-        if options.answer_masked:
-            x, y = sample_rows(micro_train_data, new_budget, rng) if new_budget else (None, None)
-            if old_budget:
-                old_x, old_y = sample_rows(replay_data, old_budget, rng)
-                x, y = (old_x, old_y) if x is None else (torch.cat((x, old_x)), torch.cat((y, old_y)))
-        else:
-            x, y = sample_tokens(micro_train_data, new_budget, rng)
-            if old_budget:
-                old_x, old_y = sample_tokens(replay_data, old_budget, rng)
-                width = max(x.shape[1], old_x.shape[1])
-                pad = torch.nn.functional.pad
-                x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
-                y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        x, y = sample_tokens(micro_train_data, new_budget, rng)
+        if old_budget:
+            old_x, old_y = sample_tokens(replay_data, old_budget, rng)
+            width = max(x.shape[1], old_x.shape[1])
+            pad = torch.nn.functional.pad
+            x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
+            y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        x, y = x.to(device), y.to(device)
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
@@ -320,6 +341,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 break
     report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
+              'replay_objective': 'full_causal_text',
+              'new_objective': 'answer_only_response' if options.answer_masked else 'full_causal_text',
               'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
               'tokenizer_source_coverage': {
                   'train_sources_total': len(training),

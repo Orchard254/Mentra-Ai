@@ -37,6 +37,7 @@ def add_commands(sub) -> None:
     run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs'])
     run.add_argument('--lesson-id', default='V2/letters-001')
     run.add_argument('--max-runtime', type=float, default=600.)
+    run.add_argument('--device', choices=['cpu', 'cuda', 'auto'], default='cpu')
     run.add_argument('--allow-new-sources-with-frozen-tokenizer', action='store_true',
                      help='reuse the frozen tokenizer for new TRAIN sources after byte-exact round-trip validation')
     run.add_argument('--smoke', action='store_true', help='disposable tests ONLY; never an accepted student')
@@ -55,7 +56,15 @@ def add_commands(sub) -> None:
     lesson.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
     lesson.add_argument('--steps', type=int, default=40)
     lesson.add_argument('--length', type=int, default=128)
+    lesson.add_argument('--batch-size', type=int, default=1)
+    lesson.add_argument('--eval-every', type=int, default=10)
     lesson.add_argument('--max-runtime', type=float, default=600.)
+    lesson.add_argument('--device', choices=['cpu', 'cuda', 'auto'], default='cpu')
+    lesson.add_argument('--replay-percent', type=int, default=15)
+    lesson.add_argument('--answer-masked', action='store_true',
+                        help='supervise only the final student response in verified worked-answer dialogue data')
+    lesson.add_argument('--training-id', action='append', default=[])
+    lesson.add_argument('--development-id', action='append', default=[])
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
@@ -126,7 +135,11 @@ def execute(args: argparse.Namespace) -> dict:
         from ..training.continuation import continue_lesson
         profile = accepted(args.ledger)['profile']
         options = LanguageOptions(total_steps=args.steps, sequence_length=args.length,
-            profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime)
+            batch_size=args.batch_size, eval_every=args.eval_every, profile=profile,
+            device=args.device, stages=(args.stage,), lesson_id=args.lesson_id,
+            max_runtime_seconds=args.max_runtime, replay_percent=args.replay_percent,
+            answer_masked=args.answer_masked, training_ids=tuple(args.training_id),
+            development_ids=tuple(args.development_id))
         return continue_lesson(records, tokenizer, args.output, options, args.ledger)
     if args.operation == 'recover':
         state = load(args.checkpoint)
@@ -135,6 +148,6 @@ def execute(args: argparse.Namespace) -> dict:
     options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
                                eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
                                stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,
-                               max_runtime_seconds=args.max_runtime,
+                               max_runtime_seconds=args.max_runtime, device=args.device,
                                allow_new_sources_with_frozen_tokenizer=args.allow_new_sources_with_frozen_tokenizer)
     return train(records, tokenizer, args.output, options, stop_after=args.stop_after)

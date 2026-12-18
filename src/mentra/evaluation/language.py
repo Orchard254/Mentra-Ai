@@ -12,6 +12,7 @@ from ..modeling.language import LanguageModel
 @torch.no_grad()
 def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | None = 256) -> dict:
     total_loss, count = 0.0, 0
+    device = next(model.parameters()).device
     inputs, targets = data.inputs, data.targets
     scope = 'public development, not sealed qualification'
     if max_rows is not None:
@@ -25,7 +26,8 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
     model.eval()
     try:
         for x, y in zip(inputs, targets):
-            _, loss = model(x[None], y[None])
+            x, y = x[None].to(device), y[None].to(device)
+            _, loss = model(x, y)
             tokens = int((y != 0).sum())
             total_loss += float(loss) * tokens
             count += tokens

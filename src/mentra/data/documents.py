@@ -164,15 +164,30 @@ def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.
 
 
 def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
-    """Present exactly budget non-PAD labels; no context crosses document rows."""
+    """Present an exact count of supervised labels while preserving their positions.
+
+    Answer-only training masks prompt labels, so valid targets can be sparse and
+    right-aligned. Select actual nonzero target positions rather than clearing
+    every position after the number of labels.
+    """
     if budget < 1:
         raise ValueError("positive token budget required")
+    if data.inputs.ndim != 2 or data.targets.shape != data.inputs.shape or len(data.inputs) == 0:
+        raise ValueError("invalid token-window batch")
+    eligible = torch.nonzero((data.targets != 0).any(dim=1), as_tuple=False).flatten()
+    if eligible.numel() == 0:
+        raise ValueError("token windows contain no supervised labels")
     rows, labels = [], []
     while budget:
-        index = int(torch.randint(len(data.inputs), (1,), generator=rng).item())
-        x, y = data.inputs[index].clone(), data.targets[index].clone()
-        count = min(int((y != 0).sum()), budget)
-        y[count:] = 0
+        choice = int(torch.randint(eligible.numel(), (1,), generator=rng).item())
+        index = int(eligible[choice].item())
+        x = data.inputs[index].clone()
+        original = data.targets[index]
+        positions = torch.nonzero(original != 0, as_tuple=False).flatten()
+        count = min(int(positions.numel()), budget)
+        selected = positions[:count]
+        y = torch.zeros_like(original)
+        y[selected] = original[selected]
         rows.append(x)
         labels.append(y)
         budget -= count

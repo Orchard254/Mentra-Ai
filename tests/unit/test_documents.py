@@ -112,3 +112,28 @@ def test_invalid_sources_and_leakage_fail(fault):
         docs[1]['split'] = 'development' if docs[0]['split'] == 'train' else 'train'
     with pytest.raises(ValueError):
         validate_documents(docs)
+
+
+def test_sample_tokens_preserves_sparse_answer_labels():
+    import hashlib
+
+    base = dict(load_documents(PATH)[0])
+    text = 'Question: What is the answer?\\nStudent: A longer worked response.'
+    doc = dict(base)
+    doc.update({
+        'id': 'sparse-answer-sampler',
+        'text': text,
+        'family': 'sparse-answer-family',
+        'template_family': 'sparse-answer-template',
+        'split': 'train',
+    })
+    doc['sha256'] = hashlib.sha256(text.encode()).hexdigest()
+    tokenizer = ByteBPE.fit([doc], vocab_size=270)
+    data = answer_windows([doc], tokenizer, 64, split='train')
+
+    x, y = sample_tokens(data, 1, torch.Generator().manual_seed(9))
+    positions = torch.nonzero(y[0] != 0, as_tuple=False).flatten()
+    assert int((y != 0).sum()) == 1
+    assert positions.numel() == 1
+    assert int(positions[0]) > 1
+    assert int(x[0, 0]) == 1

@@ -223,3 +223,25 @@ def resolve_latest(output: str | Path) -> Path:
         return path
     except (KeyError, TypeError) as error:
         raise ValueError('malformed latest checkpoint pointer') from error
+
+
+def resolve_best(output: str | Path) -> Path:
+    """Resolve the best-development checkpoint and verify its immutable file hash."""
+    output = Path(output)
+    pointer = json.loads((output / 'best.json').read_text(encoding='utf-8'))
+    try:
+        name = pointer['checkpoint']
+        if not isinstance(name, str) or Path(name).name != name:
+            raise ValueError('best checkpoint pointer escapes run directory')
+        path = output / name
+        if path.resolve().parent != output.resolve():
+            raise ValueError('best checkpoint pointer escapes run directory')
+        state = load(path, expected_sha256=pointer['sha256'])
+        if name != f"step-{state['step']:08d}.pt" or pointer['step'] != state['step']:
+            raise ValueError('best checkpoint pointer metadata mismatch')
+        loss = pointer['development_loss']
+        if isinstance(loss, bool) or not isinstance(loss, (int, float)):
+            raise ValueError('invalid best checkpoint development loss')
+        return path
+    except (KeyError, TypeError) as error:
+        raise ValueError('malformed best checkpoint pointer') from error

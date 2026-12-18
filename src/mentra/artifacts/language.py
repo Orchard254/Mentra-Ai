@@ -239,6 +239,8 @@ def resolve_best(output: str | Path) -> Path:
         state = load(path, expected_sha256=pointer['sha256'])
         if name != f"step-{state['step']:08d}.pt" or pointer['step'] != state['step']:
             raise ValueError('best checkpoint pointer metadata mismatch')
+        if pointer.get('weights_sha256') != state['weights_sha256']:
+            raise ValueError('best checkpoint weights metadata mismatch')
         loss = pointer['development_loss']
         if isinstance(loss, bool) or not isinstance(loss, (int, float)):
             raise ValueError('invalid best checkpoint development loss')

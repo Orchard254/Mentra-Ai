@@ -28,7 +28,7 @@ Clone the implementation branch and install the project:
 
 Upload these files to /content:
 
-- The exact accepted accepted.json from output/academy/ledger/.
+- The exact accepted.json from output/academy/ledger/.
 - The exact checkpoint file referenced by that record.
 - The previous accepted lesson corpus (unchanged, including its TRAIN and DEVELOPMENT documents).
 - The new lesson corpus as V2 JSONL documents.

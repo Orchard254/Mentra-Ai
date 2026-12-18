@@ -59,3 +59,22 @@ def test_wrong_archive_hash_is_rejected(tmp_path):
     path.write_bytes(b"not the V5 archive")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         load_english_v5_archive(path)
+
+
+
+def test_foundation_checkpoint_uses_stable_tensor_digest(tmp_path):
+    import torch
+    from mentra.artifacts.language import (
+        SCHEMA, restore_model, stable_weights_digest, tokenizer_from_state,
+    )
+    from mentra.modeling.language import LanguageConfig, LanguageModel
+
+    from mentra.tokenization.bpe import ByteBPE
+
+    # Exercise the same content hash before and after state-dict serialization.
+    model = LanguageModel(LanguageConfig.foundation())
+    state_dict = {name: tensor.detach().clone() for name, tensor in model.state_dict().items()}
+    expected = stable_weights_digest(state_dict)
+    torch.save(state_dict, tmp_path / "weights.pt")
+    recovered = torch.load(tmp_path / "weights.pt", map_location="cpu", weights_only=True)
+    assert stable_weights_digest(recovered) == expected

@@ -10,7 +10,8 @@ from pathlib import Path
 
 import torch
 
-from ..artifacts.language import SCHEMA, atomic_json, load, restore_model, save, weights_digest
+from ..artifacts.language import (SCHEMA, atomic_json, load, restore_model, save,
+                                  stable_weights_digest, weights_digest)
 from ..data.documents import STAGES, answer_windows, sample_tokens, select, source_digest, windows
 from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
@@ -231,7 +232,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     parent = state.get('parent')
     global_step = state.get('global_step', 0)
     tokens_seen = state.get('tokens', 0)
-    initial_hash = state.get('initial_weights_sha256') if saved else weights_digest(model)
+    digest_model = stable_weights_digest if cfg.profile == 'foundation' else weights_digest
+    digest_algorithm = 'stable-tensor-v1' if cfg.profile == 'foundation' else 'torch-save-v1'
+    initial_hash = state.get('initial_weights_sha256') if saved else digest_model(model.state_dict()) if cfg.profile == 'foundation' else digest_model(model)
     start = saved['step'] if saved else 0
     history = list(saved['loss_history']) if saved else []
     if saved:
@@ -302,7 +305,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         new_presented += new_budget
         replay_presented += old_budget
         if step % options.eval_every == 0 or step == stop:
-            current_hash = weights_digest(model)
+            current_hash = (stable_weights_digest(model.state_dict()) if cfg.profile == 'foundation'
+                            else weights_digest(model))
             if current_hash == initial_hash:
                 raise RuntimeError('no native weight update; refusing candidate checkpoint')
             history.append({'step': step, 'batch_loss': float(loss.detach()), 'grad_norm': float(norm),
@@ -325,7 +329,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
                           'tokens': tokens_seen, 'cpu_rng': torch.get_rng_state(), 'sampler_rng': rng.get_state(),
                           'python_rng': random.getstate(), 'protocol': protocol, 'sources': sources,
-                          'loss_history': history, 'weights_sha256': current_hash, 'parent': parent,
+                          'loss_history': history, 'weights_sha256': current_hash, 'weight_digest_algorithm': digest_algorithm, 'parent': parent,
                           'lesson_id': options.lesson_id, 'initial_weights_sha256': initial_hash,
                           'curriculum_exposure': tuple(sorted(set(state.get('curriculum_exposure',
                           state.get('protocol', {}).get('stages', ()))) | set(options.stages))),

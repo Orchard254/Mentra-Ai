@@ -158,7 +158,14 @@ def restore_model(state: dict) -> LanguageModel:
         model.load_state_dict(tensors, strict=True)
     except (KeyError, TypeError, RuntimeError) as error:
         raise ValueError('invalid native V2 model state') from error
-    if weights_digest(model) != state['weights_sha256']:
+    digest_algorithm = state.get('weight_digest_algorithm', 'torch-save-v1')
+    if digest_algorithm == 'stable-tensor-v1':
+        actual_digest = stable_weights_digest(model.state_dict())
+    elif digest_algorithm == 'torch-save-v1':
+        actual_digest = weights_digest(model)
+    else:
+        raise ValueError('unsupported checkpoint weight digest algorithm')
+    if actual_digest != state['weights_sha256']:
         raise ValueError('checkpoint weight hash mismatch')
     return model
 

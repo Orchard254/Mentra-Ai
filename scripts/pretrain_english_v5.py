@@ -10,7 +10,7 @@ from pathlib import Path
 import torch
 
 from mentra.artifacts.language import stable_weights_digest
-from mentra.data.pretraining import load_english_archive
+from mentra.data.pretraining import holdout_curriculum_development, load_english_archive
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.tokenization.bpe import ByteBPE
 from mentra.training.language import LanguageOptions, train
@@ -42,6 +42,10 @@ def main() -> None:
     parser.add_argument("--sequence-length", type=int, default=512)
     parser.add_argument("--device", choices=("cpu", "cuda", "auto"), default="cuda")
     parser.add_argument("--max-runtime-seconds", type=float, default=10800)
+    parser.add_argument("--languages", default="en",
+                        help="comma-separated language tags to train on, or 'all' to keep every language")
+    parser.add_argument("--curriculum-development-fraction", type=float, default=0.1,
+                        help="fraction of curriculum train documents held out for development; 0 disables")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -50,6 +54,13 @@ def main() -> None:
     archive_hash = hashlib.sha256(args.archive.read_bytes()).hexdigest()
     records = load_english_archive(args.archive)
     version = records[0]["version"]
+    excluded_by_language = 0
+    if args.languages.strip().lower() != "all":
+        wanted = {part.strip() for part in args.languages.split(",") if part.strip()}
+        kept = [row for row in records if row["language"] in wanted]
+        excluded_by_language = len(records) - len(kept)
+        records = kept
+    records = holdout_curriculum_development(records, fraction=args.curriculum_development_fraction)
     output = args.output or ROOT / f"output/pretraining/english-v{version.split('.')[0]}-adaptive"
     tokenizer = verify_tokenizer(TOKENIZER_PATH)
     config = LanguageConfig.foundation()
@@ -71,6 +82,9 @@ def main() -> None:
         "model_parameters": parameter_count,
         "initial_weights_sha256_seed42_probe": initial_weights_sha256,
         "corpus_version": version,
+        "languages": sorted({row["language"] for row in records}),
+        "excluded_by_language": excluded_by_language,
+        "curriculum_development_fraction": args.curriculum_development_fraction,
         "archive_sha256": archive_hash,
         "tokenizer_sha256": tokenizer.sha256,
         "tokenizer_artifact": str(TOKENIZER_PATH.relative_to(ROOT)),

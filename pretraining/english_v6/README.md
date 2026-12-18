@@ -32,6 +32,20 @@ verified with zero mismatches. The importer additionally pins the archive SHA-25
 checks the manifest version, document count, split labels, record schema, content
 hashes, duplicate text and split counts.
 
+## Training policy
+
+- **Language scope**: English-only by default (`--languages en`). The 94 Kiswahili
+  documents stay in the archive with their real tags; `--languages all` trains on
+  every language.
+- **Development set**: 10% of the curriculum train documents are held out as
+  development (`--curriculum-development-fraction`, deterministic, source-group
+  disjoint; chapters of one book move together). Early stopping therefore measures
+  the added curriculum material instead of only the older synthetic development set.
+  The sealed split is never touched.
+- **Rights**: every imported record keeps its source metadata (`origin`,
+  `source_path`, `grade`, `sha256`) and carries an owner-authorized,
+  internal-use-only consent receipt. No redistribution is implied.
+
 ## Run
 
     python scripts/pretrain_english_v5.py --dry-run --device cuda

@@ -6,12 +6,13 @@ from pathlib import Path
 import pytest
 
 from mentra.data.pretraining import (
-    V5_ROOT, V6_ROOT, load_english_archive, load_english_v5_archive, load_english_v6_archive,
+    V5_ROOT, V6_ROOT, holdout_curriculum_development, load_english_archive,
+    load_english_v5_archive, load_english_v6_archive,
 )
 
 
 def _synthetic_archive(path: Path, *, root: str = V5_ROOT, version: str = "5.0",
-                       splits: dict[str, int] | None = None) -> Path:
+                       splits: dict[str, int] | None = None, curriculum: bool = False) -> Path:
     splits = splits or {"train": 202, "validation": 26, "test": 20}
     files = {}
     for source_name, count in splits.items():
@@ -19,10 +20,13 @@ def _synthetic_archive(path: Path, *, root: str = V5_ROOT, version: str = "5.0",
         for index in range(count):
             identity = f"{source_name}-{index:04d}"
             language = "sw" if version == "6.0" and source_name == "train" and index == 0 else "en"
+            metadata = {"language": language, "split": source_name, "origin": "original_synthetic"}
+            if curriculum and source_name == "train":
+                metadata["source_path"] = f"cleaned/unit/lesson-{index // 10:03d}.txt"
             rows.append({
                 "id": identity,
                 "text": f"A unique V{version[0]} test paragraph {identity} describes a simple event and its result.",
-                "metadata": {"language": language, "split": source_name, "origin": "original_synthetic"},
+                "metadata": metadata,
             })
         member = f"{root}/{source_name}.jsonl"
         files[member] = "".join(json.dumps(row) + "\n" for row in rows).encode()
@@ -97,6 +101,56 @@ def test_unsupported_manifest_version_is_rejected(tmp_path):
     path = _synthetic_archive(tmp_path / "v7.zip", version="7.0")
     with pytest.raises(ValueError, match="unsupported English pretraining corpus version"):
         load_english_archive(path, verify_sha256=False)
+
+
+def test_archive_loader_detects_v5_version(tmp_path):
+    records = load_english_archive(_synthetic_archive(tmp_path / "v5.zip"), verify_sha256=False)
+    assert records[0]["version"] == "5.0"
+    assert all(row["id"].startswith("english-v5:") for row in records)
+
+
+def test_unrecognized_archive_hash_is_rejected_before_manifest_parse(tmp_path):
+    path = tmp_path / "tampered.zip"
+    with zipfile.ZipFile(path, "w") as archive:
+        archive.writestr(f"{V5_ROOT}/manifest.json", b"not json")
+    with pytest.raises(ValueError, match="unrecognized English pretraining archive SHA-256"):
+        load_english_archive(path)
+
+
+def test_non_string_manifest_version_is_rejected(tmp_path):
+    path = _synthetic_archive(tmp_path / "v6.zip", root=V6_ROOT, version=["6.0"])
+    with pytest.raises(ValueError, match="unsupported English pretraining corpus version"):
+        load_english_archive(path, verify_sha256=False)
+
+
+def test_curriculum_holdout_is_source_disjoint_and_deterministic(tmp_path):
+    records = load_english_v6_archive(
+        _synthetic_archive(
+            tmp_path / "v6.zip", root=V6_ROOT, version="6.0",
+            splits={"train": 2704, "validation": 26, "test": 20}, curriculum=True,
+        ),
+        verify_sha256=False,
+    )
+    held = holdout_curriculum_development(records, fraction=0.1)
+    again = holdout_curriculum_development(records, fraction=0.1)
+    assert [(row["id"], row["split"]) for row in held] == [(row["id"], row["split"]) for row in again]
+    counts = {name: sum(row["split"] == name for row in held)
+              for name in ("train", "development", "sealed")}
+    moved = counts["development"] - 26
+    assert counts["sealed"] == 20
+    assert counts["train"] == 2704 - moved
+    assert 271 <= moved <= 281
+    groups: dict[str, set[str]] = {}
+    for row in held:
+        source = row["metadata"].get("source_path")
+        if source:
+            groups.setdefault(source, set()).add(row["split"])
+    assert groups and all(len(splits) == 1 for splits in groups.values())
+
+
+def test_curriculum_holdout_rejects_invalid_fraction():
+    with pytest.raises(ValueError, match="fraction"):
+        holdout_curriculum_development([], fraction=1.0)
 
 
 

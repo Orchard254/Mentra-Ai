@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
+import re
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -98,7 +100,7 @@ def _read_jsonl(raw: bytes, *, split: str, corpus: _Corpus) -> list[dict]:
             "id": f"{corpus.prefix}:{identity}",
             "text": text,
             "license": "owner-authorized",
-            "consent": receipt,
+            "consent": f"{receipt} Source origin={origin}; internal use only.",
             "approved": True,
             "provenance": (
                 f"English Pretraining Corpus V{corpus.version}; origin={origin}; "
@@ -165,14 +167,25 @@ def _manifest(path: Path) -> dict:
 
 
 def load_english_archive(path: str | Path, *, verify_sha256: bool = True) -> list[dict]:
-    """Load any supported English pretraining archive, detecting its version from the manifest."""
+    """Load any supported English pretraining archive, detecting its version from the manifest.
+
+    With hash verification enabled the archive content is checked against the pinned
+    hashes before any JSON is parsed, so a tampered archive never reaches the manifest.
+    """
     path = Path(path)
     if not path.is_file():
         raise FileNotFoundError(path)
-    version = _manifest(path).get("version")
-    if version not in _CORPORA:
-        raise ValueError(f"unsupported English pretraining corpus version: {version}")
-    return _load_archive(path, _CORPORA[version], verify_sha256=verify_sha256)
+    if verify_sha256:
+        archive_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+        for corpus in _CORPORA.values():
+            if archive_hash == corpus.archive_sha256:
+                return _load_archive(path, corpus, verify_sha256=True)
+        raise ValueError(f"unrecognized English pretraining archive SHA-256: {archive_hash}")
+    manifest = _manifest(path)
+    version = manifest.get("version") if isinstance(manifest, dict) else None
+    if not isinstance(version, str) or version not in _CORPORA:
+        raise ValueError(f"unsupported English pretraining corpus version: {version!r}")
+    return _load_archive(path, _CORPORA[version], verify_sha256=False)
 
 
 def load_english_v5_archive(path: str | Path, *, verify_sha256: bool = True) -> list[dict]:
@@ -183,3 +196,56 @@ def load_english_v5_archive(path: str | Path, *, verify_sha256: bool = True) -> 
 def load_english_v6_archive(path: str | Path, *, verify_sha256: bool = True) -> list[dict]:
     """Load only the V6 main text stream; map test to sealed and exclude auxiliary reasoning."""
     return _load_archive(Path(path), _CORPORA["6.0"], verify_sha256=verify_sha256)
+
+
+_GROUP_PATTERNS = (
+    (re.compile(r"mod_book_view\.php_id=(\d+)"), "book"),
+    (re.compile(r"mod_page_view\.php_id=(\d+)"), "page"),
+)
+
+
+def _source_group(record: dict) -> str:
+    """Group related curriculum documents so a holdout never splits one source family."""
+    metadata = record.get("metadata", {})
+    source_path = metadata.get("source_path") if isinstance(metadata, dict) else None
+    if not isinstance(source_path, str) or not source_path.strip():
+        return f"document:{record['id']}"
+    path = PurePosixPath(source_path)
+    for pattern, label in _GROUP_PATTERNS:
+        match = pattern.search(path.name)
+        if match:
+            return f"{path.parent}/{label}:{match.group(1)}"
+    return f"{path.parent}/{path.stem}"
+
+
+def holdout_curriculum_development(records: list[dict], *, fraction: float = 0.1, seed: int = 42) -> list[dict]:
+    """Move a deterministic, source-group-disjoint slice of curriculum train documents to development.
+
+    The sealed split is never touched. Documents sharing a source family (for example
+    all chapters of one book) move together, so early stopping measures the added
+    curriculum material instead of only the older synthetic development set.
+    """
+    if not 0 <= fraction < 1:
+        raise ValueError("holdout fraction must be in [0, 1)")
+    if fraction == 0:
+        return records
+    candidates = [row for row in records
+                  if row["split"] == "train" and isinstance(row.get("metadata"), dict)
+                  and row["metadata"].get("source_path")]
+    if not candidates:
+        return records
+    groups: dict[str, list[str]] = {}
+    for row in candidates:
+        groups.setdefault(_source_group(row), []).append(row["id"])
+    target = math.ceil(fraction * len(candidates))
+    ranked = sorted(groups, key=lambda group: hashlib.sha256(f"{seed}:{group}".encode()).hexdigest())
+    selected: set[str] = set()
+    count = 0
+    for group in ranked:
+        if count >= target:
+            break
+        selected.add(group)
+        count += len(groups[group])
+    held_out = {identity for group in selected for identity in groups[group]}
+    moved = [{**row, "split": "development"} if row["id"] in held_out else row for row in records]
+    return validate_documents(moved)

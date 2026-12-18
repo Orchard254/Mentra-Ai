@@ -9,7 +9,7 @@ from pathlib import Path
 
 import torch
 
-from mentra.artifacts.language import weights_digest
+from mentra.artifacts.language import stable_weights_digest
 from mentra.data.pretraining import V5_ARCHIVE_SHA256, load_english_v5_archive
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.tokenization.bpe import ByteBPE
@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_ARCHIVE = ROOT / "pretraining/english_v5/english_pretraining_corpus_v5.zip"
 TOKENIZER_PATH = ROOT / "tests/fixtures/mentra-frozen-tokenizer.json"
 TOKENIZER_SHA256 = "fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534"
-DEFAULT_OUTPUT = ROOT / "output/pretraining/english-v5"
+DEFAULT_OUTPUT = ROOT / "output/pretraining/english-v5-adaptive"
 
 
 def verify_tokenizer(path: Path) -> ByteBPE:
@@ -36,7 +36,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
-    parser.add_argument("--steps", type=int, default=500)
+    parser.add_argument("--steps", type=int, default=10000, help="maximum optimizer steps; validation early stopping usually ends earlier")
     parser.add_argument("--eval-every", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=1)
     parser.add_argument("--sequence-length", type=int, default=512)
@@ -57,7 +57,7 @@ def main() -> None:
     # The dry run proves a fresh model can be initialized without a checkpoint.
     torch.manual_seed(42)
     fresh_model = LanguageModel(config)
-    initial_weights_sha256 = weights_digest(fresh_model)
+    initial_weights_sha256 = stable_weights_digest(fresh_model.state_dict())
     parameter_count = fresh_model.parameter_count()
     del fresh_model
 
@@ -95,7 +95,10 @@ def main() -> None:
         allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=args.max_runtime_seconds,
         early_stopping_patience=10,
-        early_stopping_min_delta=0.0005,
+        early_stopping_min_delta=0.001,
+        lr_plateau_patience=3,
+        lr_plateau_factor=0.5,
+        min_learning_rate=1e-5,
         replay_percent=0,
     )
     report = train(records, tokenizer, args.output, options)

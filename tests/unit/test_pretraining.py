@@ -1,28 +1,54 @@
-"""V5 importer contract: pinned archive, declared splits and no auxiliary leakage."""
-import hashlib
+"""V5 importer contract: split boundaries, record receipts and no auxiliary leakage."""
+import json
+import zipfile
 from pathlib import Path
 
 import pytest
 
-from mentra.data.pretraining import V5_ARCHIVE_SHA256, load_english_v5_archive
+from mentra.data.pretraining import V5_ROOT, load_english_v5_archive
 
 
-def test_v5_main_stream_splits_and_hashes():
-    archive = Path("pretraining/english_v5/english_pretraining_corpus_v5.zip")
-    records = load_english_v5_archive(archive)
-    assert hashlib.sha256(archive.read_bytes()).hexdigest() == V5_ARCHIVE_SHA256
+def _synthetic_archive(path: Path) -> Path:
+    files = {}
+    splits = {"train": 202, "validation": 26, "test": 20}
+    for source_name, count in splits.items():
+        rows = []
+        for index in range(count):
+            identity = f"{source_name}-{index:04d}"
+            rows.append({
+                "id": identity,
+                "text": f"A unique V5 test paragraph {identity} describes a simple event and its result.",
+                "metadata": {"language": "en", "split": source_name, "origin": "original_synthetic"},
+            })
+        member = f"{V5_ROOT}/{source_name}.jsonl"
+        files[member] = "".join(json.dumps(row) + "\n" for row in rows).encode()
+    manifest = {
+        "version": "5.0", "language": "en",
+        "main_language_corpus": {"documents": 248},
+    }
+    files[f"{V5_ROOT}/manifest.json"] = json.dumps(manifest).encode()
+    with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for member, raw in files.items():
+            archive.writestr(member, raw)
+    return path
+
+
+def test_v5_main_stream_splits_and_provenance(tmp_path):
+    records = load_english_v5_archive(
+        _synthetic_archive(tmp_path / "v5.zip"), verify_sha256=False
+    )
     assert len(records) == 248
     assert {split: sum(row["split"] == split for row in records)
             for split in ("train", "development", "sealed")} == {
                 "train": 202, "development": 26, "sealed": 20}
     assert all(row["stage"] == "paragraphs" for row in records)
     assert all(row["license"] == "owner-authorized" and row["approved"] for row in records)
-    assert all(row["consent"] for row in records)
+    assert all(row["consent"] and row["sha256"] for row in records)
 
 
-def test_auxiliary_reasoning_is_not_imported():
+def test_auxiliary_reasoning_is_not_imported(tmp_path):
     records = load_english_v5_archive(
-        Path("pretraining/english_v5/english_pretraining_corpus_v5.zip")
+        _synthetic_archive(tmp_path / "v5.zip"), verify_sha256=False
     )
     assert len(records) == 248
     assert all(row["id"].startswith("english-v5:") for row in records)

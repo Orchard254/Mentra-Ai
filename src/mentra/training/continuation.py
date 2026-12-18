@@ -56,7 +56,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         before = retention_metrics(model, records, tokenizer, retention_ids, options.sequence_length)
         prior_sample = sample(model, tokenizer, 'The', max_new_tokens=24)
         atomic_json({'parent': parent, 'policy': asdict(policy), 'options': asdict(options),
-                     'retention_before': before, 'replay_percent': 15, 'optimizer_reset': True},
+                     'retention_before': before, 'replay_percent': options.replay_percent, 'optimizer_reset': True},
                     Path(output) / 'continuation-preregistration.json')
         report = train(records, tokenizer, output, options, _continuation=origin)
         child = load(report['checkpoint'])

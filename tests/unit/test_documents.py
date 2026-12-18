@@ -118,7 +118,7 @@ def test_sample_tokens_preserves_sparse_answer_labels():
     import hashlib
 
     base = dict(load_documents(PATH)[0])
-    text = 'Question: What is the answer?\\nStudent: A longer worked response.'
+    text = 'Question: What is the answer?\nStudent: A longer worked response.'
     doc = dict(base)
     doc.update({
         'id': 'sparse-answer-sampler',

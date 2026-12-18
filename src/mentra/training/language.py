@@ -154,7 +154,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             'initial teaching sources absent from tokenizer fitting receipts; '
             'explicit frozen-tokenizer reuse is required for new TRAIN sources'
         )
-    if options.allow_new_sources_with_frozen_tokenizer:
+    if options.allow_new_sources_with_frozen_tokenizer or (_continuation and unseen_train):
         for document in unseen_train:
             encoded = tokenizer.encode(document['text'])
             if tokenizer.decode(encoded) != document['text']:

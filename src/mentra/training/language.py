@@ -163,6 +163,7 @@ def _advance_validation_control(control: dict, dev_loss: float, step: int,
         'best_development_loss': best_loss,
         'patience_best_loss': patience_best_loss,
         'best_step': best_step,
+        'best_weights_sha256': state.get('best_weights_sha256'),
         'bad_evaluations': bad_evaluations,
         'lr_bad_evaluations': lr_bad_evaluations,
         'current_learning_rate': current_lr,
@@ -340,6 +341,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     validation_control = {
         'best_development_loss': float('inf'),
         'best_step': 0,
+        'best_weights_sha256': None,
         'bad_evaluations': 0,
         'lr_bad_evaluations': 0,
         'current_learning_rate': options.learning_rate,
@@ -402,6 +404,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             if cfg.profile == 'foundation':
                 validation_control, is_new_best, early_stopped = _advance_validation_control(
                     validation_control, dev_loss, step, options)
+                if is_new_best:
+                    validation_control['best_weights_sha256'] = current_hash
             else:
                 # Preserve the existing target/smoke stopping behavior.
                 if dev_loss < legacy_best_loss - options.early_stopping_min_delta:
@@ -436,6 +440,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                     'sha256': file_sha256(last_checkpoint),
                     'step': step,
                     'development_loss': dev_loss,
+                    'weights_sha256': current_hash,
                 }, output / 'best.json')
             if early_stopped:
                 stopping_reason = 'early_stopping'
@@ -453,7 +458,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
               'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
               'replay_objective': 'full_causal_text',
               'new_objective': 'answer_only_response' if options.answer_masked else 'full_causal_text',
-              'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
+              'weights_sha256': (validation_control.get('best_weights_sha256')
+                                  if cfg.profile == 'foundation' else current_hash),
+              'last_weights_sha256': current_hash,
+              'initial_weights_sha256': initial_hash,
               'tokenizer_source_coverage': {
                   'train_sources_total': len(training),
                   'train_sources_in_tokenizer_receipts': len(training) - len(unseen_train),

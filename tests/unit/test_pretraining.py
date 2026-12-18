@@ -79,7 +79,7 @@ def test_foundation_checkpoint_uses_stable_tensor_digest(tmp_path):
     recovered = torch.load(tmp_path / "weights.pt", map_location="cpu", weights_only=True)
     assert stable_weights_digest(recovered) == expected
 
-def test_foundation_validation_control_reduces_lr_then_stops(tmp_path):
+def test_foundation_validation_control_reduces_lr_then_stops():
     from mentra.training.language import LanguageOptions, _advance_validation_control
 
     options = LanguageOptions(
@@ -119,4 +119,26 @@ def test_foundation_validation_control_reduces_lr_then_stops(tmp_path):
     assert not is_best and should_stop
     assert state["best_step"] == 150
     assert state["best_development_loss"] == 0.994
+
+def test_resolve_best_uses_verified_best_pointer(tmp_path, monkeypatch):
+    import mentra.artifacts.language as artifacts
+
+    output = tmp_path / "run"
+    output.mkdir()
+    checkpoint = output / "step-00000007.pt"
+    checkpoint.write_bytes(b"test checkpoint placeholder")
+    weights_sha = "a" * 64
+    (output / "best.json").write_text(json.dumps({
+        "checkpoint": checkpoint.name,
+        "sha256": "b" * 64,
+        "step": 7,
+        "development_loss": 0.42,
+        "weights_sha256": weights_sha,
+    }), encoding="utf-8")
+    monkeypatch.setattr(
+        artifacts, "load",
+        lambda path, expected_sha256: {"step": 7, "weights_sha256": weights_sha},
+    )
+
+    assert artifacts.resolve_best(output) == checkpoint
 

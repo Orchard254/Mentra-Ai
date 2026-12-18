@@ -5,28 +5,32 @@ from pathlib import Path
 
 import pytest
 
-from mentra.data.pretraining import V5_ROOT, load_english_v5_archive
+from mentra.data.pretraining import (
+    V5_ROOT, V6_ROOT, load_english_archive, load_english_v5_archive, load_english_v6_archive,
+)
 
 
-def _synthetic_archive(path: Path) -> Path:
+def _synthetic_archive(path: Path, *, root: str = V5_ROOT, version: str = "5.0",
+                       splits: dict[str, int] | None = None) -> Path:
+    splits = splits or {"train": 202, "validation": 26, "test": 20}
     files = {}
-    splits = {"train": 202, "validation": 26, "test": 20}
     for source_name, count in splits.items():
         rows = []
         for index in range(count):
             identity = f"{source_name}-{index:04d}"
+            language = "sw" if version == "6.0" and source_name == "train" and index == 0 else "en"
             rows.append({
                 "id": identity,
-                "text": f"A unique V5 test paragraph {identity} describes a simple event and its result.",
-                "metadata": {"language": "en", "split": source_name, "origin": "original_synthetic"},
+                "text": f"A unique V{version[0]} test paragraph {identity} describes a simple event and its result.",
+                "metadata": {"language": language, "split": source_name, "origin": "original_synthetic"},
             })
-        member = f"{V5_ROOT}/{source_name}.jsonl"
+        member = f"{root}/{source_name}.jsonl"
         files[member] = "".join(json.dumps(row) + "\n" for row in rows).encode()
     manifest = {
-        "version": "5.0", "language": "en",
-        "main_language_corpus": {"documents": 248},
+        "version": version, "language": "en",
+        "main_language_corpus": {"documents": sum(splits.values())},
     }
-    files[f"{V5_ROOT}/manifest.json"] = json.dumps(manifest).encode()
+    files[f"{root}/manifest.json"] = json.dumps(manifest).encode()
     with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for member, raw in files.items():
             archive.writestr(member, raw)
@@ -59,6 +63,40 @@ def test_wrong_archive_hash_is_rejected(tmp_path):
     path.write_bytes(b"not the V5 archive")
     with pytest.raises(ValueError, match="SHA-256 mismatch"):
         load_english_v5_archive(path)
+
+
+def test_v6_main_stream_keeps_appended_documents_and_languages(tmp_path):
+    records = load_english_v6_archive(
+        _synthetic_archive(
+            tmp_path / "v6.zip", root=V6_ROOT, version="6.0",
+            splits={"train": 2704, "validation": 26, "test": 20},
+        ),
+        verify_sha256=False,
+    )
+    assert len(records) == 2750
+    assert {split: sum(row["split"] == split for row in records)
+            for split in ("train", "development", "sealed")} == {
+                "train": 2704, "development": 26, "sealed": 20}
+    assert all(row["id"].startswith("english-v6:") for row in records)
+    assert all(row["version"] == "6.0" for row in records)
+    assert {row["language"] for row in records} == {"en", "sw"}
+
+
+def test_archive_loader_detects_manifest_version(tmp_path):
+    records = load_english_archive(
+        _synthetic_archive(
+            tmp_path / "v6.zip", root=V6_ROOT, version="6.0",
+            splits={"train": 2704, "validation": 26, "test": 20},
+        ),
+        verify_sha256=False,
+    )
+    assert records[0]["version"] == "6.0"
+
+
+def test_unsupported_manifest_version_is_rejected(tmp_path):
+    path = _synthetic_archive(tmp_path / "v7.zip", version="7.0")
+    with pytest.raises(ValueError, match="unsupported English pretraining corpus version"):
+        load_english_archive(path, verify_sha256=False)
 
 
 

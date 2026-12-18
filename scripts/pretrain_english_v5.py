@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train a fresh Mentra foundation model on English Corpus V5. No parent checkpoint."""
+"""Train a fresh Mentra foundation model on an English pretraining corpus (V5 or V6). No parent checkpoint."""
 from __future__ import annotations
 
 import argparse
@@ -10,16 +10,15 @@ from pathlib import Path
 import torch
 
 from mentra.artifacts.language import stable_weights_digest
-from mentra.data.pretraining import V5_ARCHIVE_SHA256, load_english_v5_archive
+from mentra.data.pretraining import load_english_archive
 from mentra.modeling.language import LanguageConfig, LanguageModel
 from mentra.tokenization.bpe import ByteBPE
 from mentra.training.language import LanguageOptions, train
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_ARCHIVE = ROOT / "pretraining/english_v5/english_pretraining_corpus_v5.zip"
+DEFAULT_ARCHIVE = ROOT / "pretraining/english_v6/english_pretraining_corpus_v6.zip"
 TOKENIZER_PATH = ROOT / "tests/fixtures/mentra-frozen-tokenizer.json"
 TOKENIZER_SHA256 = "fd7a416bbdeec0f48daf3fcd79182ee066c92808ff92535737dd078c3dd8c534"
-DEFAULT_OUTPUT = ROOT / "output/pretraining/english-v5-adaptive"
 
 
 def verify_tokenizer(path: Path) -> ByteBPE:
@@ -35,7 +34,8 @@ def verify_tokenizer(path: Path) -> ByteBPE:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, default=DEFAULT_ARCHIVE)
-    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--output", type=Path, default=None,
+                        help="defaults to output/pretraining/english-v<corpus version>-adaptive")
     parser.add_argument("--steps", type=int, default=10000, help="maximum optimizer steps; validation early stopping usually ends earlier")
     parser.add_argument("--eval-every", type=int, default=50)
     parser.add_argument("--batch-size", type=int, default=1)
@@ -48,9 +48,9 @@ def main() -> None:
     if args.device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA requested but unavailable; enable a Colab GPU runtime.")
     archive_hash = hashlib.sha256(args.archive.read_bytes()).hexdigest()
-    if archive_hash != V5_ARCHIVE_SHA256:
-        raise ValueError("wrong V5 archive; re-upload the original V5 ZIP")
-    records = load_english_v5_archive(args.archive)
+    records = load_english_archive(args.archive)
+    version = records[0]["version"]
+    output = args.output or ROOT / f"output/pretraining/english-v{version.split('.')[0]}-adaptive"
     tokenizer = verify_tokenizer(TOKENIZER_PATH)
     config = LanguageConfig.foundation()
 
@@ -70,13 +70,14 @@ def main() -> None:
         "model_config": config.__dict__,
         "model_parameters": parameter_count,
         "initial_weights_sha256_seed42_probe": initial_weights_sha256,
+        "corpus_version": version,
         "archive_sha256": archive_hash,
         "tokenizer_sha256": tokenizer.sha256,
         "tokenizer_artifact": str(TOKENIZER_PATH.relative_to(ROOT)),
         "tokenizer_policy": "reuse frozen standalone tokenizer; no neural weights reused",
         "splits": {name: sum(row["split"] == name for row in records)
                    for name in ("train", "development", "sealed")},
-        "training_stream": "main English text only; worked-reasoning auxiliary stream excluded",
+        "training_stream": "main corpus text only; worked-reasoning auxiliary stream excluded",
         "test_policy": "sealed; never used for tokenizer, optimization or development evaluation",
     }
     print(json.dumps(summary, indent=2))
@@ -91,7 +92,7 @@ def main() -> None:
         profile="foundation",
         device=args.device,
         stages=("paragraphs",),
-        lesson_id="pretraining/english-v5.0",
+        lesson_id=f"pretraining/english-v{version}",
         allow_new_sources_with_frozen_tokenizer=True,
         max_runtime_seconds=args.max_runtime_seconds,
         early_stopping_patience=10,
@@ -101,15 +102,15 @@ def main() -> None:
         min_learning_rate=1e-5,
         replay_percent=0,
     )
-    report = train(records, tokenizer, args.output, options)
+    report = train(records, tokenizer, output, options)
     report["initialization"] = "random_from_scratch"
     report["accepted_checkpoint_loaded"] = False
     report["accepted_ledger_read_or_modified"] = False
     report["archive_sha256"] = archive_hash
     report["tokenizer_sha256"] = tokenizer.sha256
     report["tokenizer_policy"] = "reuse frozen standalone tokenizer; no neural weights reused"
-    report["training_stream"] = "main English text only; worked-reasoning auxiliary stream excluded"
-    (args.output / "pretraining_receipt.json").write_text(
+    report["training_stream"] = "main corpus text only; worked-reasoning auxiliary stream excluded"
+    (output / "pretraining_receipt.json").write_text(
         json.dumps(report, indent=2, sort_keys=True, default=str) + "\n",
         encoding="utf-8",
     )

@@ -19,9 +19,11 @@ The importer validates the original ZIP SHA-256, manifest version, record schema
 ## Run
 
     python scripts/pretrain_english_v5.py --dry-run --device cuda
-    python scripts/pretrain_english_v5.py --device cuda --steps 500 --eval-every 50 --batch-size 1 --sequence-length 512
+    python scripts/pretrain_english_v5.py --device cuda --steps 10000 --eval-every 50 --batch-size 1 --sequence-length 512
 
-Outputs are candidate-only under output/pretraining/english-v5/. The output contains the native Mentra checkpoint, run report, tokenizer identity, source receipts and initial/final weight hashes. It must pass separate held-out evaluation and regression review before any promotion is considered.
+The 10,000 steps are a hard ceiling, not a target. Foundation training uses a 100-step-or-2%-of-budget warm-up, then validation-driven learning-rate reductions (halve after three evaluations without a meaningful improvement). It stops after ten such evaluations without improvement. Every strict development-loss minimum is retained; run.json and pretraining_receipt.json point to the best checkpoint, while latest.json continues to identify the latest recovery checkpoint. The sealed test remains untouched.
+
+Outputs are candidate-only under output/pretraining/english-v5-adaptive/. The output contains the native Mentra checkpoint, run report, tokenizer identity, source receipts and initial/final weight hashes. It must pass separate sealed evaluation and regression review before any promotion is considered.
 
 ## Corpus limitation
 

@@ -366,3 +366,14 @@ per child) before any run.
 - Accepted student `output/character-cvc-assembly-v1/seed-42/step-00000720.pt` (`cd29634deec72170f6db75fe38b487920afd3811fb8111b148bd8b46a94380b4`, `checkpoint_sha256=3269dfed82b7f762ba0c4914f41f9f193fbbc6f91d889b26ad5c632b83a29248`, `accepted_development`) stays protected; no new lineage without explicit owner direction.
   (Corrected from stale `98cec6c3…` / `c91a3c2d…` notes; **accepted ledger `output/academy/ledger/accepted.json` remains authoritative**; `accepted()` verified on `main`; current canonical note [`docs/operations/CURRENT_ACCEPTED_CHECKPOINT.md`](../docs/operations/CURRENT_ACCEPTED_CHECKPOINT.md); scope development only, no promotion.)
 - Next bounded lesson is pre-registered in [`MULTIFACT_VERIFICATION_PLAN.md`](MULTIFACT_VERIFICATION_PLAN.md) — **not yet run**. Post-review smoke test passed (data/controls); baseline exams unsaturated — see [`MULTIFACT_SMOKE_RESULT.md`](MULTIFACT_SMOKE_RESULT.md). Full run awaits owner notification.
+
+
+## 2026-12-18 — Colab continuation implementation
+
+- Owner authorized implementation for the next V2 training run using the available user dataset.
+- Working branch: `experiment/answer-masked-replay-colab` (separate from `main`).
+- Added CUDA-aware native continuation, GPU evaluation/generation, exact supervised-token replay accounting, sparse answer-mask sampling repair, frozen-tokenizer round-trip checks for new TRAIN sources, and answer-only trace supervision for explicitly formatted worked-answer dialogues.
+- Added a Colab runbook at `docs/training/COLAB_V2.md` and regression tests for sparse targets, device validation, and CUDA execution (CUDA test skips on CPU-only runners).
+- No model weights were trained and no accepted pointer was changed. The accepted checkpoint and previous lesson sources are external/ignored artifacts and must be uploaded to Colab with the new corpus.
+- Local test execution was unavailable in this session; the repository CI workflow only triggers on pushes to `main` or pull requests to `main`, so branch-push CI did not run. Treat tests as added, not passed.
+- The accepted checkpoint records `letters`; the next legal V2 text stage is `sentences`. New data must be converted to the existing V2 source schema and kept separate by family/template across TRAIN and DEVELOPMENT. Do not refit the tokenizer.

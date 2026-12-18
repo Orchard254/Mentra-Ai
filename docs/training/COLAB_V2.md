@@ -19,7 +19,9 @@ Clone the implementation branch and install the project:
 ```bash
 !git clone --branch experiment/answer-masked-replay-colab https://github.com/Orchard254/Mentra-Ai.git
 %cd Mentra-Ai
-!pip install -e .
+!pip install -e '.[dev]'
+!python -m compileall -q src
+!pytest -q tests/unit/test_documents.py tests/unit/test_language_training.py tests/unit/test_continuation.py
 ```
 
 ## 2. Upload the inputs
@@ -83,7 +85,7 @@ objective:
   --output /content/mentra-runs/sentences-pretrain-001 \
   --lesson-id V2/sentences-pretrain-001 \
   --stage sentences \
-  --steps 40 --length 128 --batch-size 1 --eval-every 10 \
+  --steps 500 --length 256 --batch-size 8 --eval-every 25 \
   --replay-percent 15 --device cuda --max-runtime 3600
 ```
 

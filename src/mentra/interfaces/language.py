@@ -49,7 +49,7 @@ def add_commands(sub) -> None:
     accept = commands.add_parser('accept-root', help='accept development root; no Academy mastery')
     accept.add_argument('--checkpoint', type=Path, required=True)
     accept.add_argument('--ledger', type=Path, required=True)
-    lesson = commands.add_parser('continue', help='NEW lesson from accepted weights with 15% replay')
+    lesson = commands.add_parser('continue', help='NEW lesson from accepted weights with configurable supervised-token replay')
     for flag in ('corpus', 'tokenizer', 'output', 'ledger'):
         lesson.add_argument('--' + flag, type=Path, required=True)
     lesson.add_argument('--lesson-id', required=True)

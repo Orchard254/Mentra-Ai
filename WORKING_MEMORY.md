@@ -8,8 +8,7 @@ places below. Do not grow this file — update the authoritative records instead
 - **Working rules:** `docs/engineering/WORKING_RULES.md` (six owner rules, experiment hygiene,
   debug-not-blame, cross-domain reasoning, governance). Read before designing experiments.
 - **Accepted student (authoritative):** `output/academy/ledger/accepted.json` — always READ and
-  verify SHA; never assume from any doc. Current: `V2/comprehension/two-hop-chaining`? — CHECK THE
-  LEDGER; at the last verified update it was `V2/comprehension/three-hop-integration` (`c91a3c2d…`).
+  verify SHA; never assume from any doc. Last verified on `main` at `e85c239`: `output/character-cvc-assembly-v1/seed-42/step-00000720.pt`, weights `cd29634d…`, checkpoint `3269dfed…`, `accepted_development`; use `accepted()` and the ledger for runtime truth.
 - **Active/closed research lines:** `research/V2_RESEARCH_STATUS.md`.
 - **Consolidated evidence:** `research/V2_LEARNING_REPORT.md`.
 - **Immutable archive:** `research/INDEX.md` (historical source of truth).

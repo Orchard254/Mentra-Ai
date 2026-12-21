@@ -64,6 +64,9 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
             logits = model(tokens)[0][0, -1].clone()
             logits[[0, 1, 3]] = -torch.inf
             logits[tokenizer.vocab_size:] = -torch.inf
+            if not generated:
+                # An immediate EOS produces an empty answer and hides prompt-alignment failures.
+                logits[2] = -torch.inf
             if not _utf8_continuation_needed(tokenizer, generated):
                 # Raw UTF-8 continuation bytes are invalid as a first byte.
                 continuation_ids = [4 + byte for byte in range(0x80, 0xC0)]

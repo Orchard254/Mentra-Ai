@@ -182,7 +182,8 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
               'scope': 'development continuation only; not V1/F2/K0 or sentence mastery',
               'review': 'owner-authorized self-review, not independent confirmation'}
     if qualification is not None:
-        record['academy_qualification'] = qualification
+        record['academy_qualification' if qualification.get('schema') == 'mentra-academy-qualification-v1'
+               else 'lesson_qualification'] = qualification
     record['digest'] = digest(record)
     destination = directory / ('decision-' + record['digest'] + '.json')
     if destination.exists():

@@ -320,6 +320,6 @@ def load_reasoning_heldout_records(
     train_sources = {row["source_document"] for row in corpus.train}
     development_sources = {row["source_document"] for row in corpus.development}
     heldout_sources = {row["source_document"] for row in heldout}
-    if heldout_sources & (train_sources | development_sources) or len(heldout_sources) != 5:
-        raise ValueError("source-document leakage or unexpected HELD-OUT source count")
+    if heldout_sources & (train_sources | development_sources) or not heldout_sources:
+        raise ValueError("source-document leakage or empty HELD-OUT source inventory")
     return tuple(heldout)

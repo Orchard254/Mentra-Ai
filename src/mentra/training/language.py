@@ -16,6 +16,7 @@ from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
+from .reasoning_runtime import _attention_context, _autocast, _optimizer_to_device, preflight_t4
 
 
 @dataclass(frozen=True)
@@ -189,7 +190,11 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if stop_after is not None and (stop_after < 1 or stop_after > options.total_steps):
         raise ValueError('stop_after must be within predeclared total-step schedule')
     hardware = {'scope': 'disposable CPU smoke only', 'canonical_initialized': False}
-    if cfg.profile == 'target':
+    device = torch.device('cpu')
+    if cfg.profile == 'student':
+        hardware = preflight_t4(context_size=cfg.context_size, config=cfg)
+        device = torch.device('cuda:0')
+    elif cfg.profile == 'target':
         hardware = probe(length=options.sequence_length)
         estimated = hardware.get('seconds_per_step', float('inf')) * options.total_steps * options.batch_size
         if not hardware['feasible'] or estimated > options.max_runtime_seconds:
@@ -209,9 +214,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         model.cfg = cfg
     else:
         model = restore_model(origin) if origin else LanguageModel(cfg)
-    if cfg.profile == 'student':
-        model.to(torch.device('cuda:0'))
-        model.gradient_checkpointing = True
+    model.to(device)
+    model.gradient_checkpointing = device.type == 'cuda'
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
@@ -224,6 +228,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     history = list(saved['loss_history']) if saved else []
     if saved:
         optimizer.load_state_dict(saved['optimizer'])
+        _optimizer_to_device(optimizer, device)
         rng.set_state(saved['sampler_rng'])
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
@@ -278,16 +283,26 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 pad = torch.nn.functional.pad
                 x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
                 y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
+        x, y = x.to(device), y.to(device)
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
         optimizer.zero_grad(set_to_none=True)
-        _, loss = model(x, y)
+        with _attention_context(device), _autocast(device):
+            _, loss = model(x, y)
         if not bool(torch.isfinite(loss)):
             raise RuntimeError('nonfinite training loss')
-        loss.backward()
-        norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
-        optimizer.step()
+        if device.type == 'cuda':
+            scaler = torch.cuda.amp.GradScaler()
+            scaler.scale(loss).backward()
+            scaler.unscale_(optimizer)
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
+            scaler.step(optimizer)
+            scaler.update()
+        else:
+            loss.backward()
+            norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
+            optimizer.step()
         global_step += 1
         tokens_seen += budget
         new_presented += new_budget

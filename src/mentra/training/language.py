@@ -19,7 +19,7 @@ from ..evaluation.language import next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
-from .reasoning_runtime import _attention_context, _autocast, _optimizer_to_device, preflight_t4
+from .runtime import _attention_context, _autocast, _optimizer_to_device, preflight_t4
 
 
 def _lesson_batch_loss(logits: torch.Tensor, targets: torch.Tensor,

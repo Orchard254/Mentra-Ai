@@ -21,7 +21,6 @@ from word_formation_data import derived
 
 TOKENIZER = Path("runs/fresh-academy-v2/tokenizer.json")
 LEDGER = Path("output/academy/ledger")
-ACCEPTED_WEIGHTS = "c91a3c2d07ab747f35c45f6d7626298315067e734fbf4c105336918d9b29b990"
 DATA = ROOT / "datasets/curricula/word_formation"
 
 import importlib.util
@@ -67,8 +66,11 @@ def main() -> None:
     ledger_parent = {} if args.no_ledger else accepted(LEDGER)
     est = load(Path(args.parent_checkpoint))
     if not args.no_ledger:
-        if est["weights_sha256"] != ACCEPTED_WEIGHTS or ledger_parent["weights_sha256"] != ACCEPTED_WEIGHTS:
-            raise SystemExit("parent is not the canonical accepted student")
+        supplied_checkpoint = Path(args.parent_checkpoint)
+        if est["weights_sha256"] != ledger_parent["weights_sha256"]:
+            raise SystemExit("parent checkpoint weights do not match the current accepted student")
+        if file_sha256(supplied_checkpoint) != ledger_parent["checkpoint_sha256"]:
+            raise SystemExit("parent checkpoint bytes do not match the current accepted checkpoint")
     parent = ledger_parent if not args.no_ledger else {"weights_sha256": est["weights_sha256"],
                                                        "checkpoint": str(Path(args.parent_checkpoint).resolve()),
                                                        "checkpoint_sha256": file_sha256(Path(args.parent_checkpoint)),
@@ -132,15 +134,27 @@ def main() -> None:
         "letter<=0.40": (after - before) <= 0.40,
     }
     # retention is measured by next-token loss above; also require all nine prior exams
-    prior_exams = None
     try:
         import evaluate_auxiliary_candidates as ev
         prior_exams = ev.build_prior_exams()
-    except Exception:
-        prior_exams = None
-    if prior_exams:
-        for name, rows in prior_exams.items():
-            checks[f"prior_{name}>=0.95"] = detailed_exam(model, tokenizer, rows)["exact_accuracy"] >= 0.95
+    except Exception as error:
+        raise RuntimeError(
+            "cannot construct prior-skill retention exams; refusing to omit retention gates"
+        ) from error
+    required_prior_exams = {
+        "twohop", "category", "threehop", "threehop_broken", "patient",
+        "abstain", "twofact", "agent", "facts",
+    }
+    if not isinstance(prior_exams, dict) or set(prior_exams) != required_prior_exams:
+        raise RuntimeError(
+            "prior-skill retention exam inventory is incomplete; "
+            f"expected {sorted(required_prior_exams)}, got "
+            f"{sorted(prior_exams) if isinstance(prior_exams, dict) else type(prior_exams).__name__}"
+        )
+    for name, rows in prior_exams.items():
+        if not rows:
+            raise RuntimeError(f"prior-skill retention exam is empty: {name}")
+        checks[f"prior_{name}>=0.95"] = detailed_exam(model, tokenizer, rows)["exact_accuracy"] >= 0.95
     passed = all(checks.values())
     result = {"lesson_id": "V2/language/productive-word-formation", "seed": args.seed,
               "steps": steps, "wall_time_sec": wall, "passed": passed,

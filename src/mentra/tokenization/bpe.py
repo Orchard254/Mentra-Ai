@@ -80,10 +80,9 @@ class ByteBPE:
         return digest(self.payload())
 
     def encode(self, text: str, *, boundaries: bool = False) -> list[int]:
-        ids = [b + BYTE_OFFSET for b in text.encode("utf-8")]
-        for replacement, pair in enumerate(self.merges, start=260):
-            ids = merge_pair(ids, pair, replacement)
-        return [SPECIALS["BOS"], *ids, SPECIALS["EOS"]] if boundaries else ids
+        """Encode using the exact ranked merge order with linked-list updates."""
+        ids, _ = self.encode_with_offsets(text, boundaries=boundaries)
+        return ids
 
     def encode_with_offsets(self, text: str, *, boundaries: bool = False) -> tuple[list[int], list[tuple[int, int]]]:
         """Encode with UTF-8 byte offsets using the exact frozen merge order.
@@ -95,19 +94,50 @@ class ByteBPE:
         raw = text.encode("utf-8")
         ids = [value + BYTE_OFFSET for value in raw]
         offsets = [(index, index + 1) for index in range(len(raw))]
-        for replacement, pair in enumerate(self.merges, start=260):
+        size = len(ids)
+        if size > 1:
+            previous = [index - 1 for index in range(size)]
+            following = [index + 1 if index + 1 < size else -1 for index in range(size)]
+            active = [True] * size
+            pair_positions: dict[tuple[int, int], set[int]] = {}
+            for index in range(size - 1):
+                pair_positions.setdefault((ids[index], ids[index + 1]), set()).add(index)
+
+            for replacement, pair in enumerate(self.merges, start=260):
+                positions = sorted(pair_positions.get(pair, ()))
+                for index in positions:
+                    right = following[index]
+                    if right == -1 or not active[index] or not active[right]:
+                        continue
+                    if (ids[index], ids[right]) != pair:
+                        continue
+                    left_neighbor = previous[index]
+                    right_neighbor = following[right]
+                    if left_neighbor != -1:
+                        pair_positions[(ids[left_neighbor], ids[index])].discard(left_neighbor)
+                    pair_positions[pair].discard(index)
+                    if right_neighbor != -1:
+                        pair_positions[(ids[right], ids[right_neighbor])].discard(right)
+
+                    ids[index] = replacement
+                    offsets[index] = (offsets[index][0], offsets[right][1])
+                    active[right] = False
+                    following[index] = right_neighbor
+                    if right_neighbor != -1:
+                        previous[right_neighbor] = index
+                    if left_neighbor != -1:
+                        pair_positions.setdefault((ids[left_neighbor], ids[index]), set()).add(left_neighbor)
+                    if right_neighbor != -1:
+                        pair_positions.setdefault((ids[index], ids[right_neighbor]), set()).add(index)
+
             merged_ids = []
             merged_offsets = []
             index = 0
-            while index < len(ids):
-                if index + 1 < len(ids) and (ids[index], ids[index + 1]) == pair:
-                    merged_ids.append(replacement)
-                    merged_offsets.append((offsets[index][0], offsets[index + 1][1]))
-                    index += 2
-                else:
+            while index != -1:
+                if active[index]:
                     merged_ids.append(ids[index])
                     merged_offsets.append(offsets[index])
-                    index += 1
+                index = following[index]
             ids, offsets = merged_ids, merged_offsets
         if boundaries:
             return ([SPECIALS["BOS"], *ids, SPECIALS["EOS"]],

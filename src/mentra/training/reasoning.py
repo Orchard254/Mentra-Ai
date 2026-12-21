@@ -25,6 +25,8 @@ class ReasoningOptions:
     epochs: int = 5
     gradient_accumulation_steps: int = 4
     learning_rate: float = 3e-4
+    warmup_fraction: float = 0.02
+    final_lr_ratio: float = 0.1
     weight_decay: float = 0.1
     clip_norm: float = 1.0
     seed: int = 42
@@ -42,6 +44,8 @@ class ReasoningOptions:
             raise ValueError("training counts must be positive")
         if not 1e-5 <= self.learning_rate <= 3e-3:
             raise ValueError("learning rate outside supported range")
+        if (self.warmup_fraction, self.final_lr_ratio) != (0.02, 0.1):
+            raise ValueError("learning-rate schedule differs from the locked V2 cosine schedule")
         if not math.isfinite(self.weight_decay) or self.weight_decay < 0:
             raise ValueError("invalid weight decay")
         if not math.isfinite(self.clip_norm) or self.clip_norm <= 0:
@@ -114,6 +118,15 @@ def _load_checkpoint(path: Path) -> dict:
     if not isinstance(state, dict) or state.get("schema") != "mentra-reasoning-training-v1":
         raise ValueError("unsupported reasoning checkpoint schema")
     return state
+
+
+def _scheduled_learning_rate(step: int, total_steps: int, options: ReasoningOptions) -> float:
+    warmup = max(1, math.ceil(total_steps * options.warmup_fraction))
+    if step <= warmup:
+        return options.learning_rate * step / warmup
+    progress = (step - warmup) / max(1, total_steps - warmup)
+    cosine = 0.5 * (1.0 + math.cos(math.pi * progress))
+    return options.learning_rate * (options.final_lr_ratio + (1.0 - options.final_lr_ratio) * cosine)
 
 
 def _phase_loss(logits: torch.Tensor, targets: torch.Tensor, phase_ids: torch.Tensor) -> tuple[torch.Tensor, list[float]]:
@@ -315,6 +328,8 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
             torch.cuda.set_rng_state_all(state["cuda_rng"])
 
     started = time.perf_counter()
+    updates_per_epoch = math.ceil(len(train_examples) / options.gradient_accumulation_steps)
+    total_updates = updates_per_epoch * options.epochs
     updates_since_checkpoint = 0
     while epoch <= options.epochs:
         if not order:
@@ -335,6 +350,9 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
                 return report
 
             group = order[cursor:cursor + options.gradient_accumulation_steps]
+            current_lr = _scheduled_learning_rate(global_step + 1, total_updates, options)
+            for parameter_group in optimizer.param_groups:
+                parameter_group["lr"] = current_lr
             optimizer.zero_grad(set_to_none=True)
             group_phase_sums = [0.0] * len(PHASES)
             for record_index in group:
@@ -367,6 +385,8 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
                 scaler.update()
             cursor += len(group)
             global_step += 1
+            if global_step == 1 and weights_digest(model) == initial_hash:
+                raise RuntimeError("reasoning optimizer did not change native model weights")
             updates_since_checkpoint += 1
             epoch_examples += len(group)
             for index, value in enumerate(group_phase_sums):
@@ -386,7 +406,7 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
             for index, (key, _) in enumerate(PHASES)
         }
         development = _evaluate(model, dev_examples, device)
-        entry = {"epoch": epoch, "global_step": global_step,
+        entry = {"epoch": epoch, "global_step": global_step, "learning_rate": optimizer.param_groups[0]["lr"],
                  "train_phase_losses": train_phase_losses, "train_loss": sum(train_phase_losses.values()) / 6,
                  "development": development}
         history.append(entry)

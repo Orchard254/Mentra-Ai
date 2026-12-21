@@ -30,6 +30,7 @@ class LanguageConfig:
             "reasoning": (4096, 8192, 6, 384, 6, 1024),
             "smoke": (4096, 128, 2, 128, 4, 352),
             "foundation": (4096, 512, 4, 256, 4, 768),
+            "student": (4096, 8192, 4, 256, 4, 768),
         }
         if self.profile not in expected or shape != expected[self.profile]:
             raise ValueError("configuration differs from locked V2 profile shape")
@@ -43,6 +44,12 @@ class LanguageConfig:
     @classmethod
     def foundation(cls) -> LanguageConfig:
         return cls(profile="foundation", context_size=512, n_layers=4, d_model=256,
+                   n_heads=4, intermediate=768)
+
+    @classmethod
+    def student(cls) -> LanguageConfig:
+        """Canonical long-context profile continuing the accepted 4.46M student."""
+        return cls(profile="student", context_size=8192, n_layers=4, d_model=256,
                    n_heads=4, intermediate=768)
 
     @classmethod

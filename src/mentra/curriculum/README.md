@@ -1,9 +1,9 @@
 # curriculum subsystem
 
-**Status:** reserved.  
-**Responsibility:** Own the required Academy prerequisite graph and mastery-led lesson sequence (K0 alphabet → K1 blending → K2 meanings/relations → sentences/paragraphs and later subjects), including diagnostic/remedial choices and promotion prerequisites. **Not yet implemented**; the contract is mandatory product behavior, not optional research.
+**Status:** active (V2 development-acceptance ledger).  
+**Responsibility:** Maintain hash-verified parent/child checkpoint lineage, preregistered development-loss and prior-skill retention decisions, and explicit candidate acceptance/rejection. The current planner is a development acceptance ledger; it does not certify general mastery or open sealed evaluations.
 
-**Reserved extension point:** the first candidate implementation is `planner.py` and must be created only with a real implementation, independent tests (`tests/unit/test_curriculum.py`), a documented issue, and an architecture review. No empty Python placeholder modules are permitted.
+`planner.py` is the canonical implementation and is covered by `tests/unit/test_curriculum.py`. It validates checkpoint identity, parent continuity, candidate improvement and declared retention coverage. Academy-specific task qualification remains a separate evidence input and cannot be inferred from development loss alone.
 
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
 

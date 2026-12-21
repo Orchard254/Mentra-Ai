@@ -1,0 +1,194 @@
+"""Canonical Dataset 01 loader and complete six-phase trajectory serialization."""
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+
+from ..tokenization.bpe import ByteBPE
+
+PHASES = (
+    ("intent_recognition", "Intent Recognition"),
+    ("conceptual_analysis", "Conceptual Analysis"),
+    ("step_by_step_reasoning", "Step-by-Step Reasoning"),
+    ("comparative_analysis", "Comparative Analysis"),
+    ("validation", "Validation"),
+    ("final_answer", "Final Answer"),
+)
+
+
+@dataclass(frozen=True)
+class ReasoningExample:
+    record_id: str
+    source_document: str
+    input_ids: tuple[int, ...]
+    target_ids: tuple[int, ...]
+    phase_ids: tuple[int, ...]
+    token_count: int
+
+
+@dataclass(frozen=True)
+class ReasoningCorpus:
+    train: tuple[dict, ...]
+    development: tuple[dict, ...]
+    manifest: dict
+    manifest_sha256: str
+
+
+def _sha256(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def _read_jsonl(path: Path) -> list[dict]:
+    rows = []
+    for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if line.strip():
+            try:
+                rows.append(json.loads(line))
+            except json.JSONDecodeError as error:
+                raise ValueError(f"invalid JSONL at {path}:{line_number}") from error
+    return rows
+
+
+def _validate_record(row: dict, *, require_complete: bool = True) -> None:
+    if not isinstance(row, dict) or not all(
+        isinstance(row.get(key), str) and row[key].strip()
+        for key in ("record_id", "question", "source_document")
+    ):
+        raise ValueError("reasoning record is missing its identity, question or source document")
+    phases = row.get("phases")
+    if not isinstance(phases, dict):
+        raise ValueError(f"missing phase map: {row['record_id']}")
+    expected = {key for key, _ in PHASES}
+    if require_complete and set(phases) != expected:
+        raise ValueError(f"phase schema mismatch: {row['record_id']}")
+    for key, _ in PHASES:
+        value = phases.get(key)
+        if require_complete and (not isinstance(value, str) or not value.strip()):
+            raise ValueError(f"empty or missing {key}: {row['record_id']}")
+
+
+def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
+    """Verify every packaged file but parse only TRAIN and DEVELOPMENT.
+
+    HELD-OUT TEST shard bytes are integrity-checked without exposing their records
+    to the training process. QUALITY is checked as a TRAIN-only review subset.
+    """
+    root = Path(root)
+    manifest_path = root / "manifest.json"
+    hashes_path = root / "sha256_manifest.json"
+    if not manifest_path.is_file() or not hashes_path.is_file():
+        raise FileNotFoundError("canonical reasoning manifest files are missing")
+    manifest_bytes = manifest_path.read_bytes()
+    manifest = json.loads(manifest_bytes)
+    hashes = json.loads(hashes_path.read_text(encoding="utf-8")).get("files")
+    if not isinstance(hashes, dict) or not hashes:
+        raise ValueError("invalid reasoning SHA-256 manifest")
+    for relative, expected in hashes.items():
+        path = root / relative
+        if not path.is_file() or _sha256(path.read_bytes()) != expected:
+            raise ValueError(f"dataset shard integrity failure: {relative}")
+    if manifest.get("dataset_id") != "V2/Reasoning/Six-Phase-Reasoning":
+        raise ValueError("unexpected Dataset 01 identity")
+    tokenizer = manifest.get("tokenizer", {})
+    if tokenizer.get("sha256") != "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad":
+        raise ValueError("Dataset 01 frozen tokenizer identity changed")
+    if manifest.get("model_context", {}).get("recommended_window") != 8192:
+        raise ValueError("Dataset 01 context contract is not 8192")
+    if [item.get("key") for item in manifest.get("phase_order", [])] != [key for key, _ in PHASES]:
+        raise ValueError("Dataset 01 phase order differs from the training contract")
+
+    train = []
+    development = []
+    for path in sorted((root / "train").glob("*.jsonl")):
+        train.extend(_read_jsonl(path))
+    for path in sorted((root / "development").glob("*.jsonl")):
+        development.extend(_read_jsonl(path))
+    for row in train + development:
+        _validate_record(row)
+    train_ids = [row["record_id"] for row in train]
+    development_ids = [row["record_id"] for row in development]
+    if len(set(train_ids)) != len(train_ids) or len(set(development_ids)) != len(development_ids):
+        raise ValueError("duplicate record IDs inside a data split")
+    if set(train_ids) & set(development_ids):
+        raise ValueError("record ID leakage between TRAIN and DEVELOPMENT")
+    train_sources = {row["source_document"] for row in train}
+    development_sources = {row["source_document"] for row in development}
+    if train_sources & development_sources:
+        raise ValueError("source-document leakage between TRAIN and DEVELOPMENT")
+
+    counts = manifest.get("splits", {}).get("record_counts", {})
+    if len(train) != counts.get("train") or len(development) != counts.get("development"):
+        raise ValueError("TRAIN/DEVELOPMENT record counts differ from the manifest")
+    if len(train_sources) != 21 or len(development_sources) != 4:
+        raise ValueError("TRAIN/DEVELOPMENT source-document counts differ from the manifest")
+
+    quality = []
+    for path in sorted((root / "quality").glob("*.jsonl")):
+        quality.extend(_read_jsonl(path))
+    if len(quality) != 32 or not {row.get("record_id") for row in quality} <= set(train_ids):
+        raise ValueError("factual-review queue is not a 32-record TRAIN-only subset")
+
+    quarantine = []
+    for path in sorted((root / "quarantine").glob("*.jsonl")):
+        quarantine.extend(_read_jsonl(path))
+    if len(quarantine) != 18 or any(row.get("phases", {}).get("final_answer") for row in quarantine):
+        raise ValueError("quarantine no longer matches the 18 incomplete records")
+
+    return ReasoningCorpus(tuple(train), tuple(development), manifest, _sha256(manifest_bytes))
+
+
+def serialize_trajectory(record: dict) -> tuple[str, tuple[tuple[int, int], ...]]:
+    """Return manifest-exact serialization and UTF-8 byte spans for each phase."""
+    _validate_record(record)
+    question = record["question"]
+    text = f"Question:\n{question}\n\n"
+    spans = []
+    cursor = len(text.encode("utf-8"))
+    for index, (key, label) in enumerate(PHASES):
+        body = record["phases"][key]
+        section = f"{label}:\n{body}" + ("\n" if index == len(PHASES) - 1 else "\n\n")
+        start = cursor
+        cursor += len(section.encode("utf-8"))
+        spans.append((start, cursor))
+        text += section
+    return text, tuple(spans)
+
+
+def encode_trajectory(record: dict, tokenizer: ByteBPE, *, context_size: int = 8192) -> ReasoningExample:
+    """Create a full-context teacher-forced sample with phase-specific target labels."""
+    text, phase_spans = serialize_trajectory(record)
+    token_ids, offsets = tokenizer.encode_with_offsets(text, boundaries=True)
+    input_ids = token_ids[:-1]
+    target_ids = token_ids[1:]
+    if len(input_ids) > context_size:
+        raise ValueError(
+            f"complete trajectory exceeds {context_size} tokens: "
+            f"{record['record_id']} has {len(input_ids)}"
+        )
+    phase_ids = [-1] * len(target_ids)
+    for target_index in range(1, len(token_ids)):
+        start, end = offsets[target_index]
+        if target_index == len(token_ids) - 1:
+            phase_ids[target_index - 1] = 5  # EOS belongs to Final Answer.
+            continue
+        if end <= start:
+            continue
+        for phase_index, (phase_start, phase_end) in enumerate(phase_spans):
+            if phase_start < end <= phase_end:
+                phase_ids[target_index - 1] = phase_index
+                break
+    for phase_index, (_, label) in enumerate(PHASES):
+        if phase_index not in phase_ids:
+            raise ValueError(f"no supervised tokens assigned to {label}: {record['record_id']}")
+    if any(value < -1 or value > 5 for value in phase_ids):
+        raise ValueError(f"invalid phase mask: {record['record_id']}")
+    return ReasoningExample(
+        record_id=record["record_id"],
+        source_document=record["source_document"],
+        input_ids=tuple(input_ids),
+        target_ids=tuple(target_ids),
+        phase_ids=tuple(phase_ids),
+        token_count=len(input_ids),
+    )

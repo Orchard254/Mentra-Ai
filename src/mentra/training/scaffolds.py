@@ -98,13 +98,15 @@ def train_scaffolds(parent_path, data_dir, output_dir, audit_path, max_steps=100
         print(json.dumps({'stage':lesson.name,'public_pass':passed,'validation':current['accuracy']}),flush=True)
         if not passed:
             break
-        for p in previous:boundary[p.name]=retention[p.name]['accuracy']
+        for p in previous:
+            boundary[p.name] = retention[p.name]['accuracy']
         boundary[lesson.name]=current['accuracy']
         previous.append(lesson)
         parent_path=path
         parent=load_checkpoint(path)
         model=model_from_checkpoint(parent,torch.device('cpu'))
-        assert weight_digest(model)==training['final_weights_sha256']
+        if weight_digest(model) != training['final_weights_sha256']:
+            raise RuntimeError('restored model weights do not match the recorded training result')
     # Matched-cap direct teaching control, cloned from original parent, not product lineage.
     used=sum(x['training']['optimizer_steps_executed'] for x in results)
     control=model_from_checkpoint(load_checkpoint(origin_path),torch.device('cpu'))

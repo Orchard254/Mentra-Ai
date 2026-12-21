@@ -48,3 +48,65 @@ def test_verified_checkpoint_copy_can_restore_ledger(trained_language, tmp_path)
     assert restored['checkpoint_sha256'] == record['checkpoint_sha256']
     assert restored['relocated_from'] == record['digest']
     assert Path(accepted(tmp_path / 'restored-ledger')['checkpoint']) == copied
+
+
+def test_lesson_qualification_requires_hash_bound_transfer_and_retention():
+    from mentra.curriculum.planner import _lesson_qualification_reasons
+
+    parent = {"checkpoint_sha256": "a" * 64}
+    qualification = {
+        "schema": "mentra-lesson-qualification-v1",
+        "candidate_checkpoint_sha256": "b" * 64,
+        "plan_sha256": "c" * 64,
+        "reviewed_by": "independent-reviewer",
+        "transfer": {
+            "probe_sha256": "d" * 64,
+            "categories": {
+                "unfamiliar_combinations": {
+                    "items": 100, "correct": 96, "minimum_items": 50, "minimum_accuracy": 0.95
+                }
+            },
+        },
+        "retention": {
+            "probe_sha256": "e" * 64,
+            "baseline_checkpoint_sha256": parent["checkpoint_sha256"],
+            "categories": {
+                "previously_mastered_letters": {
+                    "baseline_mastered": 100, "retained": 99,
+                    "minimum_items": 50, "minimum_accuracy": 0.95
+                }
+            },
+        },
+    }
+    assert _lesson_qualification_reasons(qualification, "b" * 64, parent) == []
+    failed = {**qualification, "candidate_checkpoint_sha256": "f" * 64}
+    assert "qualification_candidate_checkpoint_mismatch" in (
+        _lesson_qualification_reasons(failed, "b" * 64, parent)
+    )
+    failed_retention = {
+        **qualification,
+        "retention": {
+            **qualification["retention"],
+            "categories": {
+                "previously_mastered_letters": {
+                    "baseline_mastered": 100, "retained": 80,
+                    "minimum_items": 50, "minimum_accuracy": 0.95
+                }
+            },
+        },
+    }
+    assert "retention_category_failed:previously_mastered_letters" in (
+        _lesson_qualification_reasons(failed_retention, "b" * 64, parent)
+    )
+
+
+def test_missing_lesson_qualification_fails_closed(trained_language, tmp_path):
+    from mentra.artifacts.checkpoints import file_sha256
+    from mentra.curriculum.planner import _lesson_qualification_reasons
+
+    _, _, report = trained_language
+    path = report["checkpoint"]
+    reasons = _lesson_qualification_reasons({}, file_sha256(path), {
+        "checkpoint_sha256": "a" * 64
+    })
+    assert "unsupported_lesson_qualification_schema" in reasons

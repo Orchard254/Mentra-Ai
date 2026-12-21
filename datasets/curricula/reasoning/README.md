@@ -42,7 +42,7 @@ including BOS/EOS.
 | Maximum | 6,650 |
 | Above 8,192 | 0 |
 
-The full-corpus audit verified all 2,384 complete trajectories (1,664 train, 320 development, 400 held-out test) using the frozen tokenizer. The longest trajectory leaves 1,416 tokens of headroom. Tokenizer SHA-256:
+The canonical archive manifest records the full-corpus audit of all 2,384 complete trajectories (1,664 train, 320 development, 400 held-out test): mean 3,836.2 tokens, median 3,839, 95th percentile 4,698, 99th percentile 5,295, maximum 6,650 and zero above 8,192. The longest trajectory leaves 1,542 tokens of headroom. The frozen tokenizer identity matches the manifest. Tokenizer SHA-256:
 `f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
 The tokenizer must remain frozen.
 
@@ -56,20 +56,18 @@ The intended Colab T4 path must use FP16 autocast with gradient scaling and expl
 preflight a memory-efficient SDPA backend. The T4 is compute capability 7.5; the standard
 FlashAttention-2 CUDA implementation targets Ampere-class GPUs and is not the correct
 assumption for T4. Do not allow an 8,192-token run to silently fall back to the quadratic
-math attention backend. The actual T4 forward/backward backend test remains outstanding. Do not route the full training corpus through the CPU trainer or reduce the 8,192 context to make it fit.
+math attention backend. The T4 preflight and complete-context forward/backward test are implemented in `src/mentra/training/reasoning.py`; they must pass on the actual Colab T4 before any Dataset 01 optimizer update. Do not route the full training corpus through the CPU trainer or reduce the 8,192 context to make it fit.
 
 ## Training contract
 
 Train on complete ordered trajectories, with the question as context and all six phases
 as supervised output. Replay whole trajectories across passes; randomize question order,
-never phase order. Balance loss by phase and record six separate development losses.
+never phase order. Use a per-trajectory mean of six phase-level token losses, then average trajectories across each optimizer accumulation group. Record six separate train and development losses. The canonical trainer is `src/mentra/training/reasoning.py`; its Colab launch notebook is `notebooks/train_reasoning_t4.ipynb`.
 This is teacher-forced supervised learning, not reinforcement learning.
 
-**Canonical package checksum:** SHA-256 `b39e108b9d53ee1b365a35949bead2dbe0b35ccf5413137be622bde3ab450d36` for the locally staged
+**Canonical package checksum:** SHA-256 `4119409ff057e12a55f88d17aff9f6f08df030fe5a2744920400e92091b7a3ea` for the locally staged
 `mentra_reasoning_dataset.zip`. Verify this checksum before extracting or copying its
 contents into this directory. The package is complete and internally hash-verified.
 
-**Repository upload state:** corpus files are not yet committed here. The Library file
-transfer service rejected further uploads due to its daily limit, so no partial corpus is
-being represented as canonical. Factual review is still incomplete, and no training run
+**Repository upload state:** the corpus shards are not yet committed here. The canonical archive remains the single source package until the full shard set can be committed atomically. No partial corpus is represented as canonical. Factual review is still incomplete, and no training run
 has started.

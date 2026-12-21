@@ -53,6 +53,22 @@ def doc(ident: str, text: str, split: str) -> dict:
     }
 
 
+def partition_nouns(nouns: tuple[str, ...], *, seed: int = 101) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Create disjoint probe and exam vocabularies; neither set can leak into the other."""
+    values = list(sorted(set(nouns)))
+    if len(values) < 6:
+        raise ValueError("at least six distinct nouns are required for disjoint probe/exam pools")
+    random.Random(seed).shuffle(values)
+    midpoint = len(values) // 2
+    probe, exam = tuple(sorted(values[:midpoint])), tuple(sorted(values[midpoint:]))
+    if set(probe) & set(exam) or set(probe) | set(exam) != set(values):
+        raise RuntimeError("noun partition failed disjointness/completeness checks")
+    return probe, exam
+
+
+PROBE_NOUNS, EXAM_NOUNS = partition_nouns(SR_NOUNS)
+
+
 def patient_rows(pairs: list[tuple], split: str, tag: str = "pt") -> list[dict]:
     rows = []
     for a, b in pairs:
@@ -117,7 +133,7 @@ def main() -> None:
     pmodel, ptok = restore_model(pstate), tokenizer_from_state(pstate)
     pmodel.eval()
     prng = random.Random(101)
-    patient_pairs = [prng.sample(SR_NOUNS, 2) for _ in range(args.probe_patient)]
+    patient_pairs = [prng.sample(PROBE_NOUNS, 2) for _ in range(args.probe_patient)]
     patient_bad = probe_bad(pmodel, ptok, patient_rows(patient_pairs, "train", "ptp"), 12)
 
     pool_items = make_twofact_items(202, args.probe_twofact)
@@ -129,7 +145,7 @@ def main() -> None:
     arng = random.Random(303)
     abst_items = []
     while len(abst_items) < 1500:
-        a, b, z = arng.sample(SR_NOUNS, 3)
+        a, b, z = arng.sample(PROBE_NOUNS, 3)
         abst_items.append((a, b, z, 0, 0))
     abst_train = rg.abstain_contrast_rows(abst_items, "train", "uac")
 
@@ -146,8 +162,10 @@ def main() -> None:
     # ---- 2. Full rehearsal of accepted skills + the uncertainty-selected rows ----
     rng = random.Random(42)
     vocab = sorted({w for ws in THEMES.values() for w in ws})
-    all_pairs = [(a, b) for a in SR_NOUNS for b in SR_NOUNS if a != b]
+    all_pairs = [(a, b) for a in PROBE_NOUNS for b in PROBE_NOUNS if a != b]
     rng.shuffle(all_pairs)
+    exam_pairs = [(a, b) for a in EXAM_NOUNS for b in EXAM_NOUNS if a != b]
+    rng.shuffle(exam_pairs)
     construct_combs = [(a, b) for a in vocab for b in vocab if a != b]
     rng.shuffle(construct_combs)
     triples = [(t, a, b, c) for t, ws in THEMES.items() for a in ws for b in ws for c in ws]
@@ -184,13 +202,13 @@ def main() -> None:
     prior_exams = {name: read_jsonl(path) for name, path in PRIOR_EXAMS.items()}
     cuefree_dev = cue_free_variant([r for rows in prior_exams.values() for r in rows], "development")
     perng = random.Random(606)
-    pepairs = [perng.sample(SR_NOUNS, 2) for _ in range(100)]
+    pepairs = [perng.sample(EXAM_NOUNS, 2) for _ in range(100)]
     patient_exam = patient_rows(pepairs, "development", "pte")
-    abstain_exam = rg.abstain_exam_rows(SR_NOUNS, 60, "development", "uae", 707)
+    abstain_exam = rg.abstain_exam_rows(EXAM_NOUNS, 60, "development", "uae", 707)
     greeting_exam = greeting_rows(NAMES_DEV[:5], "development")
-    role_exam = role_rows(all_pairs[800:820], "development")
-    wc_exam = word_class_rows(all_pairs[800:805], "development")
-    tf_exam = transform_rows(all_pairs[800:810], "development")
+    role_exam = role_rows(exam_pairs[:20], "development")
+    wc_exam = word_class_rows(exam_pairs[20:25], "development")
+    tf_exam = transform_rows(exam_pairs[25:35], "development")
     construct_exam = construction_rows(construct_combs[2000:2060], "development")
     paragraph_exam = paragraph_rows(triples[2000:2060], "development")
     fact_exam = fact_rows(single_combs[1800:1860], "development")

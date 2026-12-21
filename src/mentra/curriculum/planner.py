@@ -23,6 +23,76 @@ class RetentionPolicy:
             raise ValueError('invalid preregistered retention policy')
 
 
+def _sha256_value(value: object) -> bool:
+    return isinstance(value, str) and len(value) == 64 and all(char in "0123456789abcdef" for char in value)
+
+
+def _lesson_qualification_reasons(qualification: dict, checkpoint_sha256: str,
+                                  parent: dict | None) -> list[str]:
+    """Validate independently reviewed transfer and retention evidence; never trust a pass flag."""
+    reasons = []
+    if qualification.get("schema") != "mentra-lesson-qualification-v1":
+        return ["unsupported_lesson_qualification_schema"]
+    if qualification.get("candidate_checkpoint_sha256") != checkpoint_sha256:
+        reasons.append("qualification_candidate_checkpoint_mismatch")
+    if not _sha256_value(qualification.get("plan_sha256")):
+        reasons.append("qualification_plan_hash_missing_or_invalid")
+    reviewer = qualification.get("reviewed_by")
+    if not isinstance(reviewer, str) or not reviewer.strip():
+        reasons.append("qualification_reviewer_missing")
+
+    transfer = qualification.get("transfer")
+    if not isinstance(transfer, dict) or not _sha256_value(transfer.get("probe_sha256")):
+        reasons.append("independent_transfer_probe_missing_or_unhashed")
+    else:
+        categories = transfer.get("categories")
+        if not isinstance(categories, dict) or not categories:
+            reasons.append("independent_transfer_categories_missing")
+        else:
+            for name, metric in categories.items():
+                if not isinstance(name, str) or not name.strip() or not isinstance(metric, dict):
+                    reasons.append("invalid_transfer_category")
+                    continue
+                items, correct = metric.get("items"), metric.get("correct")
+                minimum_items, minimum_accuracy = metric.get("minimum_items"), metric.get("minimum_accuracy")
+                if (type(items) is not int or type(correct) is not int or type(minimum_items) is not int
+                        or items < 1 or correct < 0 or correct > items or minimum_items < 1
+                        or not isinstance(minimum_accuracy, (int, float))
+                        or isinstance(minimum_accuracy, bool) or not math.isfinite(minimum_accuracy)
+                        or not 0 <= minimum_accuracy <= 1):
+                    reasons.append("invalid_transfer_category_metrics:" + name)
+                    continue
+                if items < minimum_items or correct / items < minimum_accuracy:
+                    reasons.append("transfer_category_failed:" + name)
+
+    retention = qualification.get("retention")
+    if not isinstance(retention, dict) or not _sha256_value(retention.get("probe_sha256")):
+        reasons.append("prior_skill_retention_probe_missing_or_unhashed")
+    else:
+        if parent is None or retention.get("baseline_checkpoint_sha256") != parent.get("checkpoint_sha256"):
+            reasons.append("retention_baseline_is_not_the_accepted_parent")
+        categories = retention.get("categories")
+        if not isinstance(categories, dict) or not categories:
+            reasons.append("prior_skill_retention_categories_missing")
+        else:
+            for name, metric in categories.items():
+                if not isinstance(name, str) or not name.strip() or not isinstance(metric, dict):
+                    reasons.append("invalid_retention_category")
+                    continue
+                baseline, retained = metric.get("baseline_mastered"), metric.get("retained")
+                minimum_items, minimum_accuracy = metric.get("minimum_items"), metric.get("minimum_accuracy")
+                if (type(baseline) is not int or type(retained) is not int or type(minimum_items) is not int
+                        or baseline < 1 or retained < 0 or retained > baseline or minimum_items < 1
+                        or not isinstance(minimum_accuracy, (int, float))
+                        or isinstance(minimum_accuracy, bool) or not math.isfinite(minimum_accuracy)
+                        or not 0 <= minimum_accuracy <= 1):
+                    reasons.append("invalid_retention_category_metrics:" + name)
+                    continue
+                if baseline < minimum_items or retained / baseline < minimum_accuracy:
+                    reasons.append("retention_category_failed:" + name)
+    return reasons
+
+
 def verdict(state: dict, before: dict, after: dict, policy: RetentionPolicy) -> tuple[bool, list[str]]:
     first, last = state['loss_history'][0], state['loss_history'][-1]
     reasons = []
@@ -79,14 +149,20 @@ def accepted(directory: str | Path) -> dict:
 def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, before: dict,
                     after: dict, policy: RetentionPolicy, parent: dict | None, qualification: dict | None = None) -> dict:
     ok, reasons = verdict(state, before, after, policy)
-    if state['lesson_id'].startswith('V2/Academy/') and qualification is None:
-        reasons.append('missing_academy_task_qualification')
-    if qualification is not None:
-        if (qualification.get('schema') != 'mentra-academy-qualification-v1' or
+    if qualification is None:
+        if parent is not None:
+            reasons.append('missing_independent_mastery_and_retention_qualification')
+        elif state['lesson_id'].startswith('V2/Academy/'):
+            reasons.append('missing_academy_task_qualification')
+    elif qualification.get('schema') == 'mentra-academy-qualification-v1':
+        if (not state['lesson_id'].startswith('V2/Academy/') or
             qualification.get('passed') is not True or qualification.get('reasons') != []):
             reasons.append('academy_task_qualification_failed')
-        if not isinstance(qualification.get('plan_sha256'), str) or len(qualification['plan_sha256']) != 64:
-            raise ValueError('invalid Academy qualification contract identity')
+        if not _sha256_value(qualification.get('plan_sha256')):
+            reasons.append('invalid_academy_qualification_plan_hash')
+    else:
+        checkpoint_hash = file_sha256(checkpoint)
+        reasons.extend(_lesson_qualification_reasons(qualification, checkpoint_hash, parent))
     ok = not reasons
     if parent is not None:
         actual = accepted(directory)

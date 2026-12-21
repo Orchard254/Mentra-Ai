@@ -69,7 +69,8 @@
         "readiness.py",
         "diagnosis.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "reasoning.py"
       ]
     },
     "curriculum": {

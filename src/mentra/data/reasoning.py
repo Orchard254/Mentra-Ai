@@ -214,3 +214,35 @@ def encode_trajectory(record: dict, tokenizer: ByteBPE, *, context_size: int = 8
         phase_ids=tuple(phase_ids),
         token_count=len(input_ids),
     )
+
+
+def load_reasoning_heldout_records(
+    root: str | Path, *, corpus: ReasoningCorpus | None = None
+) -> tuple[dict, ...]:
+    """Open the sealed test split for final evaluation, never for training/selection.
+
+    The ordinary corpus loader deliberately does not parse HELD-OUT records. This
+    separate entry point makes test-set access explicit and verifies split isolation.
+    Call only after the candidate and evaluation protocol have been frozen.
+    """
+    root = Path(root)
+    corpus = corpus or load_reasoning_corpus(root)
+    heldout = []
+    for path in sorted((root / "heldout_test").glob("*.jsonl")):
+        heldout.extend(_read_jsonl(path))
+    for row in heldout:
+        _validate_record(row)
+    ids = [row["record_id"] for row in heldout]
+    if len(heldout) != 400 or len(set(ids)) != len(ids):
+        raise ValueError("held-out test count or record-ID uniqueness differs from the manifest")
+    train_ids = {row["record_id"] for row in corpus.train}
+    development_ids = {row["record_id"] for row in corpus.development}
+    heldout_ids = set(ids)
+    if heldout_ids & (train_ids | development_ids):
+        raise ValueError("record-ID leakage into HELD-OUT TEST")
+    train_sources = {row["source_document"] for row in corpus.train}
+    development_sources = {row["source_document"] for row in corpus.development}
+    heldout_sources = {row["source_document"] for row in heldout}
+    if heldout_sources & (train_sources | development_sources) or len(heldout_sources) != 5:
+        raise ValueError("source-document leakage or unexpected HELD-OUT source count")
+    return tuple(heldout)

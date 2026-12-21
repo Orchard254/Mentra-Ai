@@ -96,3 +96,24 @@ source-document split isolation have been checked. Factual review remains incomp
 the 32-record queue is the initial review scope. Educational content in health, legal,
 political and other professional domains must not be treated as verified professional
 advice.
+
+## Content-diversity audit — before expansion
+
+A content-form audit of the canonical archive found no exact duplicate questions in
+TRAIN, DEVELOPMENT or HELD-OUT TEST. However, the question template is highly
+concentrated: the phrase **"correct the misconception that"** occurs in 1,580 of
+1,664 TRAIN questions, 320 of 320 DEVELOPMENT questions, and 320 of 400 HELD-OUT
+questions. This shared phrasing means source-document isolation alone does not
+measure transfer across independently varied task forms.
+
+Do not rewrite or move the sealed records after training begins. Expand the canonical
+TRAIN corpus with materially different task forms (for example: solve, infer, explain,
+interpret evidence, choose and justify a method, debug an argument, plan an investigation,
+compare cases, or construct a proof). Keep source documents, questions and solution
+structures distinct across splits. Add a separate independently authored transfer set
+with prompt templates absent from TRAIN and DEVELOPMENT. Preserve the six-phase
+serialization, but do not force every prompt to contain the same misconception clause.
+
+The 32-record factual-review queue is balanced at two records per the 16 principal
+domains, but **factual review is still outstanding**. Structural validity must not be
+reported as factual verification.

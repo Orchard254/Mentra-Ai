@@ -93,6 +93,15 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     hashed_shards = {relative for relative in hashes if relative.endswith(".jsonl")}
     if actual_shards != hashed_shards:
         raise ValueError("dataset contains missing or unmanifested JSONL shards")
+    manifest_shards = {
+        item.get("path"): item.get("sha256")
+        for item in manifest.get("files", [])
+        if isinstance(item, dict) and isinstance(item.get("path"), str)
+    }
+    if set(manifest_shards) != actual_shards or any(
+        manifest_shards[path] != hashes[path] for path in actual_shards
+    ):
+        raise ValueError("manifest and SHA-256 shard inventories disagree")
     for relative, expected in hashes.items():
         if relative == "README.md":
             continue  # Repository documentation may add operational guidance.

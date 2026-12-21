@@ -1,25 +1,49 @@
-"""Unit gate: stable publicly documented command syntax."""
+"""Unit gates for the single public student command surface."""
 import argparse
+
 from mentra.cli import main, parser
 from mentra.interfaces.cli import main as implementation
 
 
+def _root_commands():
+    return next(
+        action.choices
+        for action in parser()._actions
+        if isinstance(action, argparse._SubParsersAction)
+    )
+
+
 def test_cli_routes_to_one_maintained_implementation():
     assert main is implementation
-    command_parsers = [x for x in parser()._actions if isinstance(x, argparse._SubParsersAction)]
-    assert len(command_parsers) == 1
-    assert {"doctor", "train", "evaluate", "inspect", "generate"} <= set(command_parsers[0].choices)
-def test_academy_commands_are_available_without_changing_original_cli():
-    commands = next(action.choices for action in parser()._actions
-                    if isinstance(action, argparse._SubParsersAction))
-    assert "academy-train" in commands
-    assert "academy-evaluate" in commands
-    assert "train" in commands
-    assert "evaluate" in commands
+    assert set(_root_commands()) == {"v2"}
 
 
-def test_legacy_academy_research_flag_is_explicit():
-    args=parser().parse_args(['academy-train','--train-exercises','a','--val-exercises','b','--output-dir','c'])
-    assert args.research_only is False
-    args=parser().parse_args(['academy-train','--train-exercises','a','--val-exercises','b','--output-dir','c','--research-only'])
-    assert args.research_only is True
+def test_single_student_command_exposes_curriculum_operations():
+    commands = _root_commands()["v2"]
+    operations = next(
+        action.choices
+        for action in commands._actions
+        if isinstance(action, argparse._SubParsersAction)
+    )
+    assert {
+        "train",
+        "recover",
+        "accept-root",
+        "continue",
+        "review-candidate",
+        "evaluate",
+        "generate",
+        "adaptive-lesson",
+        "academy-train",
+        "academy-evaluate",
+    } <= set(operations)
+
+
+def test_archived_v1_commands_are_not_public_entry_points():
+    for command in ("foundation-train", "foundation-repair", "foundation-scaffold"):
+        try:
+            parser().parse_args([command])
+        except SystemExit as error:
+            assert error.code == 2
+        else:
+            raise AssertionError(f"archived V1 command remains publicly available: {command}")

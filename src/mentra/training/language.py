@@ -107,7 +107,9 @@ class LanguageOptions:
 def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "data/documents.py", "modeling/language.py", "tokenization/bpe.py"):
+    for name in ("training/language.py", "training/runtime.py", "training/continuation.py",
+                 "data/documents.py", "data/reasoning.py", "modeling/language.py",
+                 "tokenization/bpe.py", "evaluation/language.py"):
         digest.update((root / name).read_bytes())
     return digest.hexdigest()
 

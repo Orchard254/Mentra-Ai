@@ -33,6 +33,27 @@ def test_frozen_bpe_offsets_match_standard_encoding_and_cover_bytes():
     assert offsets[-1] == (len(raw), len(raw))
 
 
+
+def test_optimized_bpe_matches_original_ranked_merge_semantics():
+    tokenizer = ByteBPE.load(FIXTURE_TOKENIZER)
+    samples = ["aaaaaaa", "abababab", "Mentra — Nairobi 🧠", "the quick brown fox " * 4]
+    for text in samples:
+        ids = [value + 4 for value in text.encode("utf-8")]
+        for replacement, pair in enumerate(tokenizer.merges, start=260):
+            merged = []
+            index = 0
+            while index < len(ids):
+                if index + 1 < len(ids) and (ids[index], ids[index + 1]) == pair:
+                    merged.append(replacement)
+                    index += 2
+                else:
+                    merged.append(ids[index])
+                    index += 1
+            ids = merged
+        expected = [1, *ids, 2]
+        assert tokenizer.encode(text, boundaries=True) == expected
+
+
 def test_complete_trajectory_supervises_all_six_phases_and_eos():
     tokenizer = ByteBPE.load(FIXTURE_TOKENIZER)
     record = _record("SMOKE-001", "smoke-train-a")

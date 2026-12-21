@@ -156,7 +156,7 @@ def write_lineage_bundle(checkpoint_path: str | Path, search_roots: list[str | P
     output = Path(output_directory)
     output.mkdir(parents=True, exist_ok=True)
     records_path = output / "records.jsonl"
-    content = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n" for row in records)
+    content = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n" for row in records)
     records_path.write_text(content, encoding="utf-8")
     records_sha256 = hashlib.sha256(content.encode("utf-8")).hexdigest()
     counts = {
@@ -173,7 +173,7 @@ def write_lineage_bundle(checkpoint_path: str | Path, search_roots: list[str | P
         "split_counts": counts,
         "source_roots": [str(Path(root).resolve()) for root in search_roots],
     }
-    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 

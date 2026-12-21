@@ -45,8 +45,8 @@ class LanguageOptions:
     replay_percent: int = 15
 
     def __post_init__(self) -> None:
-        limit = 128 if self.profile == 'smoke' else 1024
-        if self.profile not in {'target', 'smoke', 'foundation'} or not 2 <= self.sequence_length <= limit:
+        limit = 128 if self.profile == 'smoke' else 8192 if self.profile == 'student' else 1024
+        if self.profile not in {'target', 'smoke', 'foundation', 'student'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
@@ -97,7 +97,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     """Train a fixed lesson source scope; optional teacher micro-updates select a verified subset."""
     output = Path(output)
     cfg = (LanguageConfig.smoke() if options.profile == 'smoke' else
-           LanguageConfig.foundation() if options.profile == 'foundation' else LanguageConfig())
+           LanguageConfig.foundation() if options.profile == 'foundation' else
+           LanguageConfig.student() if options.profile == 'student' else LanguageConfig())
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
         raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)
@@ -197,9 +198,20 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             raise RuntimeError('measured target exceeds declared CPU/memory/runtime budget')
     torch.manual_seed(options.seed)
     random.seed(options.seed)
-    if _continuation and _continuation['config'] != asdict(cfg):
-        raise ValueError('new lesson cannot change target/smoke lineage shape')
-    model = restore_model(origin) if origin else LanguageModel(cfg)
+    if _continuation:
+        parent_cfg = origin.get('config', {})
+        compatible = all(parent_cfg.get(key) == asdict(cfg)[key] for key in (
+            'vocab_size', 'n_layers', 'd_model', 'n_heads', 'intermediate', 'dropout', 'norm_eps', 'rope_base'
+        )) and int(parent_cfg.get('context_size', 0)) <= cfg.context_size
+        if not compatible:
+            raise ValueError('new lesson cannot change the accepted student parameterization')
+        model = restore_model(origin)
+        model.cfg = cfg
+    else:
+        model = restore_model(origin) if origin else LanguageModel(cfg)
+    if cfg.profile == 'student':
+        model.to(torch.device('cuda:0'))
+        model.gradient_checkpointing = True
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)

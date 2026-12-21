@@ -82,3 +82,11 @@ def test_reasoning_profile_uses_full_8192_context_without_parameter_growth():
     torch.testing.assert_close(values.square().sum(-1), rotated.square().sum(-1), rtol=1e-5, atol=1e-4)
     with pytest.raises(ValueError):
         LanguageConfig(profile="reasoning", context_size=4096)
+
+
+def test_rmsnorm_preserves_fp16_activation_dtype():
+    from mentra.modeling.language import RMSNorm
+    values = torch.randn(2, 8, 384, dtype=torch.float16)
+    result = RMSNorm(384, 1e-5)(values)
+    assert result.dtype == torch.float16
+    assert torch.isfinite(result).all()

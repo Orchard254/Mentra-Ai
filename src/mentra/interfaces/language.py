@@ -15,7 +15,7 @@ from ..training.language import LanguageOptions, train
 
 
 def add_commands(sub) -> None:
-    root = sub.add_parser('v2', help='native V2 development; separate from accepted V1')
+    root = sub.add_parser('v2', help='the single maintained Mentra student and learning pipeline')
     root.add_argument('--threads', type=int, default=1)
     commands = root.add_subparsers(dest='operation', required=True)
     lesson = commands.add_parser('adaptive-lesson', help='config-driven native V2 adaptive session')
@@ -34,7 +34,7 @@ def add_commands(sub) -> None:
     run.add_argument('--length', type=int, default=128)
     run.add_argument('--batch-size', type=int, default=1)
     run.add_argument('--eval-every', type=int, default=10)
-    run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    run.add_argument('--stage', action='append', choices=['letters', 'sentences', 'stories', 'paragraphs', 'reasoning', 'metacognition'])
     run.add_argument('--lesson-id', default='V2/letters-001')
     run.add_argument('--max-runtime', type=float, default=600.)
     run.add_argument('--allow-new-sources-with-frozen-tokenizer', action='store_true',
@@ -52,10 +52,14 @@ def add_commands(sub) -> None:
     for flag in ('corpus', 'tokenizer', 'output', 'ledger'):
         lesson.add_argument('--' + flag, type=Path, required=True)
     lesson.add_argument('--lesson-id', required=True)
-    lesson.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
-    lesson.add_argument('--steps', type=int, default=40)
-    lesson.add_argument('--length', type=int, default=128)
-    lesson.add_argument('--max-runtime', type=float, default=600.)
+    lesson.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs', 'reasoning', 'metacognition'])
+    lesson.add_argument('--steps', type=int, default=None,
+                        help='optimizer steps; default is five presentations per new TRAIN example')
+    lesson.add_argument('--length', type=int, default=None,
+                        help='sequence length; reasoning defaults to the full 8,192-token context')
+    lesson.add_argument('--batch-size', type=int, default=1)
+    lesson.add_argument('--eval-every', type=int, default=None)
+    lesson.add_argument('--max-runtime', type=float, default=None)
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
@@ -124,11 +128,25 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation == 'continue':
         from ..curriculum.planner import accepted
         from ..training.continuation import continue_lesson
-        profile = accepted(args.ledger)['profile']
-        if profile == 'foundation':
-            profile = 'student'
-        options = LanguageOptions(total_steps=args.steps, sequence_length=args.length,
-            profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime)
+        parent = accepted(args.ledger)
+        profile = 'student' if parent['profile'] == 'foundation' else parent['profile']
+        previously_taught = {row[0] for row in load(parent['checkpoint'])['sources']['receipts']
+                             if row[2] == 'train'}
+        new_examples = [doc for doc in records
+                        if doc['split'] == 'train' and doc['stage'] == args.stage
+                        and doc['id'] not in previously_taught]
+        if not new_examples:
+            raise ValueError('no new TRAIN examples remain for this curriculum stage')
+        batch_size = args.batch_size
+        if batch_size < 1:
+            raise ValueError('batch size must be positive')
+        steps = args.steps if args.steps is not None else (len(new_examples) * 5 + batch_size - 1) // batch_size
+        sequence_length = args.length if args.length is not None else (8192 if args.stage == 'reasoning' else 512)
+        eval_every = args.eval_every if args.eval_every is not None else max(10, steps // 5)
+        max_runtime = args.max_runtime if args.max_runtime is not None else (18000.0 if args.stage == 'reasoning' else 3600.0)
+        options = LanguageOptions(total_steps=steps, sequence_length=sequence_length, batch_size=batch_size,
+            eval_every=eval_every, profile=profile, stages=(args.stage,), lesson_id=args.lesson_id,
+            max_runtime_seconds=max_runtime, phase_balanced=args.stage == 'reasoning')
         return continue_lesson(records, tokenizer, args.output, options, args.ledger)
     if args.operation == 'recover':
         state = load(args.checkpoint)

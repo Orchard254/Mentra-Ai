@@ -61,7 +61,11 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     try:
         for _ in range(max_new_tokens):
             tokens = torch.tensor([ids[-model.cfg.context_size:]], dtype=torch.long, device=device)
-            logits = model(tokens)[0][0, -1].clone()
+            if device.type == "cuda":
+                with torch.autocast(device_type="cuda", dtype=torch.float16):
+                    logits = model(tokens)[0][0, -1].clone()
+            else:
+                logits = model(tokens)[0][0, -1].clone()
             logits[[0, 1, 3]] = -torch.inf
             logits[tokenizer.vocab_size:] = -torch.inf
             if not generated:

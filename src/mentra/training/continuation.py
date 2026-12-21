@@ -66,7 +66,6 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                   'parent': {'sha256': parent['checkpoint_sha256'], 'weights_sha256': parent['weights_sha256'],
                              'lesson_id': state['lesson_id'], 'path': parent['checkpoint']}}
         if options.profile == 'student' and state['config']['profile'] == 'foundation':
-            from dataclasses import asdict
             from ..modeling.language import LanguageConfig
             extended = LanguageConfig.student()
             origin['config'] = asdict(extended)

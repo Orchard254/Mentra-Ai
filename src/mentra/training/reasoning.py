@@ -19,6 +19,8 @@ from .reasoning_runtime import (
     _attention_context,
     _autocast,
     _load_checkpoint,
+    _evaluate,
+    _phase_loss,
     _optimizer_to_device,
     _scheduled_learning_rate,
     preflight_t4,
@@ -64,106 +66,6 @@ class ReasoningOptions:
             raise ValueError("canonical reasoning training must require an NVIDIA T4")
         if self.profile == "smoke" and self.require_t4:
             raise ValueError("disposable smoke training must not claim T4 execution")
-
-
-def _phase_loss(logits: torch.Tensor, targets: torch.Tensor, phase_ids: torch.Tensor) -> tuple[torch.Tensor, list[float]]:
-    values = []
-    for phase_index, (_, label) in enumerate(PHASES):
-        mask = phase_ids == phase_index
-        if not bool(mask.any()):
-            raise ValueError(f"trajectory has no target tokens for {label}")
-        values.append(F.cross_entropy(logits[mask].float(), targets[mask], reduction="mean"))
-    return torch.stack(values).mean(), [float(value.detach()) for value in values]
-
-
-def _autocast(device: torch.device):
-    return torch.autocast(device_type="cuda", dtype=torch.float16) if device.type == "cuda" else torch.autocast(
-        device_type="cpu", enabled=False
-    )
-
-
-def _attention_context(device: torch.device):
-    if device.type != "cuda":
-        from contextlib import nullcontext
-        return nullcontext()
-    from torch.nn.attention import SDPBackend, sdpa_kernel
-    return sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION)
-
-
-def preflight_t4(*, context_size: int = 8192) -> dict:
-    """Prove a full-context FP16 forward/backward pass on the actual Colab T4."""
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA is unavailable; canonical reasoning training requires a T4")
-    name = torch.cuda.get_device_name(0)
-    capability = torch.cuda.get_device_capability(0)
-    if "T4" not in name.upper() or capability != (7, 5):
-        raise RuntimeError(f"expected NVIDIA T4 (compute capability 7.5), found {name} {capability}")
-    if context_size != 8192:
-        raise ValueError("canonical T4 preflight must exercise the full 8,192-token context")
-    from torch.nn.attention import SDPBackend, sdpa_kernel
-
-    torch.cuda.empty_cache()
-    torch.cuda.reset_peak_memory_stats()
-    device = torch.device("cuda:0")
-    cfg = LanguageConfig.reasoning()
-    model = LanguageModel(cfg).to(device)
-    model.gradient_checkpointing = True
-    model.train()
-    tokens = torch.randint(4, cfg.vocab_size, (1, context_size), device=device, dtype=torch.long)
-    targets = torch.roll(tokens, shifts=-1, dims=1)
-    optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1)
-    optimizer.zero_grad(set_to_none=True)
-    with sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
-        with torch.autocast(device_type="cuda", dtype=torch.float16):
-            _, loss = model(tokens, targets)
-        if loss is None or not bool(torch.isfinite(loss)):
-            raise RuntimeError("T4 preflight produced a non-finite loss")
-        loss.backward()
-    gradients = [parameter.grad for parameter in model.parameters() if parameter.grad is not None]
-    if not gradients or any(not bool(torch.isfinite(gradient).all()) for gradient in gradients):
-        raise RuntimeError("T4 preflight produced missing or non-finite gradients")
-    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
-    optimizer.step()
-    torch.cuda.synchronize()
-    report = {
-        "gpu": name,
-        "compute_capability": list(capability),
-        "context_size": context_size,
-        "attention_backend": "pytorch_sdpa_efficient_attention",
-        "dtype": "fp16_autocast_with_fp32_master_weights",
-        "gradient_checkpointing": True,
-        "loss": float(loss.detach()),
-        "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
-        "peak_reserved_bytes": torch.cuda.max_memory_reserved(),
-        "status": "passed",
-    }
-    del optimizer, model, tokens, targets, gradients, loss
-    torch.cuda.empty_cache()
-    return report
-
-
-def _evaluate(model: LanguageModel, examples, device: torch.device) -> dict:
-    model.eval()
-    sums = [0.0] * len(PHASES)
-    counts = [0] * len(PHASES)
-    with torch.no_grad():
-        for example in examples:
-            x = torch.tensor(example.input_ids, dtype=torch.long, device=device).unsqueeze(0)
-            y = torch.tensor(example.target_ids, dtype=torch.long, device=device)
-            phase_ids = torch.tensor(example.phase_ids, dtype=torch.long, device=device)
-            with _attention_context(device):
-                with _autocast(device):
-                    logits, _ = model(x)
-            for phase_index, (_, label) in enumerate(PHASES):
-                mask = phase_ids == phase_index
-                if not bool(mask.any()):
-                    raise ValueError(f"validation trajectory lacks {label}")
-                value = F.cross_entropy(logits[0, mask].float(), y[mask], reduction="mean")
-                sums[phase_index] += float(value)
-                counts[phase_index] += 1
-    phase_losses = {key: sums[index] / counts[index] for index, (key, _) in enumerate(PHASES)}
-    return {"loss": sum(phase_losses.values()) / len(PHASES), "phase_losses": phase_losses,
-            "examples": len(examples)}
 
 
 def _payload(model, optimizer, scaler, options, tokenizer, manifest_sha256, epoch, cursor, order,
@@ -244,6 +146,8 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
     epoch_examples = 0
 
     if resume_from is not None:
+        if Path(resume_from).name != 'latest.pt':
+            raise ValueError('resume only from the latest integrity-checked checkpoint')
         state = _load_checkpoint(Path(resume_from))
         expected = (asdict(cfg), tokenizer.sha256, manifest_sha256, asdict(options))
         actual = (state["config"], state["tokenizer_sha256"], state["manifest_sha256"], state["protocol"])
@@ -263,6 +167,27 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
         torch.set_rng_state(state["cpu_rng"])
         if device.type == "cuda":
             torch.cuda.set_rng_state_all(state["cuda_rng"])
+
+    latest_path = output / "latest.pt"
+    latest_sha = (latest_path.with_suffix(latest_path.suffix + ".sha256").read_text(encoding="ascii").strip()
+                  if latest_path.is_file() and latest_path.with_suffix(latest_path.suffix + ".sha256").is_file()
+                  else None)
+    if epoch > options.epochs or patience >= options.early_stopping_patience:
+        report = {
+            "status": "candidate_only",
+            "best_checkpoint": str(output / "best.pt"),
+            "latest_checkpoint": str(latest_path),
+            "latest_checkpoint_sha256": latest_sha,
+            "epochs_completed": len(history),
+            "global_step": global_step,
+            "best_development_loss": best_dev,
+            "loss_history": history,
+            "preflight": preflight,
+            "heldout_test_used": False,
+            "initial_weights_sha256": initial_hash,
+        }
+        (output / "run.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+        return report
 
     started = time.perf_counter()
     updates_per_epoch = math.ceil(len(train_examples) / options.gradient_accumulation_steps)

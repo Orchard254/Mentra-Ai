@@ -345,7 +345,11 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
                         loss, phase_values = _phase_loss(logits[0], y, phase_ids)
                 if not bool(torch.isfinite(loss)):
                     raise RuntimeError(f"non-finite loss on {example.record_id}")
-                (loss / len(group)).backward()
+                scaled_loss = loss / len(group)
+                if scaler is None:
+                    scaled_loss.backward()
+                else:
+                    scaler.scale(scaled_loss).backward()
                 for index, value in enumerate(phase_values):
                     group_phase_sums[index] += value
                 del logits, loss, x, y, phase_ids

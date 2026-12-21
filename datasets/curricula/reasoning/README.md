@@ -1,47 +1,59 @@
-# Reasoning curriculum
+# Mentra Dataset 01 — Six-Phase Reasoning
 
-This directory contains the single canonical Dataset 01 source. Extend the existing
-`examples.jsonl` in place as additional reviewed examples are completed. Do not create
-versioned copies or pre-tokenized context-window variants here.
+This directory is the canonical destination for Dataset 01. The full corpus is prepared
+and audited, but **its JSONL records are not yet committed here**. Do not train from this
+directory until the complete train, development, held-out test, quarantine and quality
+files are present and their hashes match the manifest.
 
-## Current contents
+## Canonical corpus being integrated
 
-- 80 complete question-and-answer trajectories from the user-provided
-  `Conceptual_Reasoning_Workbook_Batch_2_Answered.docx`.
-- Every record includes the original question and all six authored phases.
-- All 80 records are currently marked `train`. This source alone does not provide an
-  independent validation or sealed test split; do not manufacture one by randomly
-  splitting examples from the same workbook.
-- Phase targets are kept as complete text. Tokenization and context-window chunking
-  belong in the training pipeline, not in the canonical source dataset.
+- Training: 1,664 complete trajectories.
+- Development: 320 complete trajectories.
+- Held-out test: 400 source-document-held-out trajectories.
+- Quarantine: 18 incomplete records missing Phase 6.
+- Factual review queue: 32 training-only records (duplicates by record ID are intentional).
+
+The split unit is the source document: 21 training, 4 development and 5 held-out test
+documents, with zero cross-split document overlap.
 
 ## Six supervised phases
 
-1. `intent_recognition`
-2. `contextual_analysis`
-3. `step_by_step_reasoning`
-4. `decision_making`
-5. `validation`
-6. `final_answer`
+1. Intent Recognition
+2. Conceptual Analysis
+3. Step-by-Step Reasoning
+4. Comparative Analysis
+5. Validation
+6. Final Answer
 
-These labels follow the actual answer workbook. In particular, Phase 4 is
-**Decision-Making**, not Comparative Analysis. Comparisons may occur inside Phase 3
-or Phase 4 where the question requires them, but must not be substituted as the phase
-definition.
+Dataset 02 / QUEST remains a later training stage and is not included here.
 
-## Record contract
+## Context requirement: 8,192 tokens
 
-Each JSONL record contains:
-- `id`, `title`, `domain`, `question`
-- `phases`: all six ordered phase fields
-- `source`, `split`, and `schema_version`
+The frozen 4,096-token Mentra BPE tokenizer was used to audit all 2,384 complete
+trajectories using the question, six phase labels and all complete phase bodies,
+including BOS/EOS.
 
-The training objective should supervise the six phase outputs in order and normalize
-their contributions by phase. Replaying a trajectory means repeating the same ordered
-supervised sequence; it is not a reinforcement-learning reward.
+| Measure | Tokens |
+|---|---:|
+| Mean | 3,836 |
+| Median | 3,839 |
+| 95th percentile | 4,698 |
+| 99th percentile | 5,295 |
+| Maximum | 6,650 |
+| Above 8,192 | 0 |
 
-## Long-term context policy
+The longest trajectory leaves 1,542 tokens of headroom. Tokenizer SHA-256:
+`f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
+The tokenizer must remain frozen.
 
-Do not truncate canonical examples to match a model's current context limit. The
-training pipeline must tokenize complete trajectories and preserve every target token.
-Any context-limited training representation is derived at runtime from this source.
+## Training contract
+
+Train on complete ordered trajectories, with the question as context and all six phases
+as supervised output. Replay whole trajectories across passes; randomize question order,
+never phase order. Balance loss by phase and record six separate development losses.
+This is teacher-forced supervised learning, not reinforcement learning.
+
+**Upload state:** the complete package is staged outside this repository. The file service
+currently rejects further uploads due to its daily transfer limit. No partial corpus is
+being represented as the canonical dataset. Factual review is still incomplete, and no
+training run has started.

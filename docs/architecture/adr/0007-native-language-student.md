@@ -141,3 +141,35 @@ The owner explicitly instructed: "just skip reviewer, you can be, no need".
 Sol self-reviews this record and subsequent stages; no independent-review claim
 is made. The separate V2 development curriculum amendment may proceed under that
 instruction; legacy V1 evidence and G00 branch protections are unchanged.
+
+
+## Owner amendment — Dataset 01 long-context reasoning on Colab T4 (2026-12-21)
+
+For the six-phase reasoning curriculum, use the dedicated `reasoning` profile:
+8,192-token context, while retaining the selected V2 target dimensions
+(6 layers, width 384, 6 heads, FFN 1024), frozen 4,096-token tokenizer, RoPE
+base and other numerical architecture choices. This changes context capacity,
+not parameter count. The 1,024-token `target` and 512-token `foundation`
+profiles remain available for their existing checkpoint contracts.
+
+**Owner runtime decision:** Dataset 01 model-weight training is to run on a
+Google Colab NVIDIA T4, not as a CPU training exercise. CPU may still be used
+for data integrity checks, unit tests and non-training preparation. T4 training
+must use FP16-compatible execution, variable-length complete trajectories,
+and an explicitly verified memory-efficient causal-attention backend. Do not
+assume FlashAttention-2 works on T4: the upstream implementation currently
+routes Turing GPUs such as T4 to a separate Turing implementation. PyTorch SDPA
+must be tested with its selected fused backend on the actual T4; fail closed
+rather than silently fall back to the quadratic math backend.
+
+The verified complete Dataset 01 corpus has 2,384 complete trajectories and
+fits the 8,192 context: mean 3,963 tokens, 95th percentile 4,825, 99th
+percentile 5,422, maximum 6,776, using the frozen tokenizer and the complete
+question plus all six phase headings and bodies. Training must not truncate
+these trajectories. The source-document-held-out 320-record development split
+is used for selection; the 400-record held-out test remains sealed until the
+candidate and evaluation protocol are frozen.
+
+This amendment supersedes the earlier "CPU first" training preference for
+Dataset 01 only. It does not authorize purchased compute, alter accepted
+checkpoint bytes, modify the Academy acceptance ledger, or claim model mastery.

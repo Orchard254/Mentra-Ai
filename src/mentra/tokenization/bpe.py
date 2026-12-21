@@ -85,6 +85,35 @@ class ByteBPE:
             ids = merge_pair(ids, pair, replacement)
         return [SPECIALS["BOS"], *ids, SPECIALS["EOS"]] if boundaries else ids
 
+    def encode_with_offsets(self, text: str, *, boundaries: bool = False) -> tuple[list[int], list[tuple[int, int]]]:
+        """Encode with UTF-8 byte offsets using the exact frozen merge order.
+
+        Offsets let reasoning supervision assign every next-token target to the
+        phase whose serialized byte span contains that token, without retokenizing
+        prefixes or approximating phase boundaries.
+        """
+        raw = text.encode("utf-8")
+        ids = [value + BYTE_OFFSET for value in raw]
+        offsets = [(index, index + 1) for index in range(len(raw))]
+        for replacement, pair in enumerate(self.merges, start=260):
+            merged_ids = []
+            merged_offsets = []
+            index = 0
+            while index < len(ids):
+                if index + 1 < len(ids) and (ids[index], ids[index + 1]) == pair:
+                    merged_ids.append(replacement)
+                    merged_offsets.append((offsets[index][0], offsets[index + 1][1]))
+                    index += 2
+                else:
+                    merged_ids.append(ids[index])
+                    merged_offsets.append(offsets[index])
+                    index += 1
+            ids, offsets = merged_ids, merged_offsets
+        if boundaries:
+            return ([SPECIALS["BOS"], *ids, SPECIALS["EOS"]],
+                    [(0, 0), *offsets, (len(raw), len(raw))])
+        return ids, offsets
+
     def decode(self, ids: Iterable[int], *, errors: str = "strict") -> str:
         vocab = self.vocabulary
         values = list(ids)

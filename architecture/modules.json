@@ -5,7 +5,7 @@
     "data": {
       "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams",
       "status": "active",
-      "entry_module": "src/mentra/data/corpus.py",
+      "entry_module": "src/mentra/data/documents.py",
       "test_module": "tests/unit/test_data.py",
       "allowed_initial_py": [
         "corpus.py",
@@ -21,7 +21,7 @@
     "tokenization": {
       "responsibility": "Convert raw text to and from deterministic token IDs",
       "status": "active",
-      "entry_module": "src/mentra/tokenization/byte.py",
+      "entry_module": "src/mentra/tokenization/bpe.py",
       "test_module": "tests/unit/test_tokenization.py",
       "allowed_initial_py": [
         "byte.py",
@@ -32,7 +32,7 @@
     "modeling": {
       "responsibility": "Define architecture and neural forward behavior",
       "status": "active",
-      "entry_module": "src/mentra/modeling/transformer.py",
+      "entry_module": "src/mentra/modeling/language.py",
       "test_module": "tests/unit/test_modeling.py",
       "allowed_initial_py": [
         "transformer.py",
@@ -42,7 +42,7 @@
     "training": {
       "responsibility": "Native V2 training, exact recovery, accepted-weight new-lesson continuation, 15% prior-lesson rehearsal and verified teacher-directed micro-updates with optimizer continuity",
       "status": "active",
-      "entry_module": "src/mentra/training/trainer.py",
+      "entry_module": "src/mentra/training/language.py",
       "test_module": "tests/unit/test_training.py",
       "allowed_initial_py": [
         "trainer.py",
@@ -61,7 +61,7 @@
     "evaluation": {
       "responsibility": "Read-only new-skill mastery exams, unseen transfer, prerequisite retention and leakage-safe independent validation",
       "status": "active",
-      "entry_module": "src/mentra/evaluation/metrics.py",
+      "entry_module": "src/mentra/evaluation/language.py",
       "test_module": "tests/unit/test_evaluation.py",
       "allowed_initial_py": [
         "metrics.py",
@@ -110,7 +110,7 @@
     "artifacts": {
       "responsibility": "Persist and restore native student checkpoints; develop verified accepted parent/child lesson-lineage and rollback records",
       "status": "active",
-      "entry_module": "src/mentra/artifacts/checkpoints.py",
+      "entry_module": "src/mentra/artifacts/language.py",
       "test_module": "tests/unit/test_artifacts.py",
       "allowed_initial_py": [
         "checkpoints.py",
@@ -120,7 +120,7 @@
     "inference": {
       "responsibility": "Run standalone student decoding without teacher calls",
       "status": "active",
-      "entry_module": "src/mentra/inference/generate.py",
+      "entry_module": "src/mentra/inference/language.py",
       "test_module": "tests/unit/test_inference.py",
       "allowed_initial_py": [
         "generate.py",
@@ -168,7 +168,7 @@
     "infrastructure": {
       "responsibility": "Validate developer runtime and compute availability",
       "status": "active",
-      "entry_module": "src/mentra/infrastructure/doctor.py",
+      "entry_module": "src/mentra/infrastructure/hardware.py",
       "test_module": "tests/unit/test_infrastructure.py",
       "allowed_initial_py": [
         "doctor.py",

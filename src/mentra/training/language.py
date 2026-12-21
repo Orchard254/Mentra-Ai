@@ -63,7 +63,7 @@ class LanguageOptions:
     clip_norm: float = 1.0
     warmup_fraction: float = .02
     final_lr_ratio: float = .1
-    profile: str = 'target'
+    profile: str = 'student'
     stages: tuple[str, ...] = ('letters',)
     lesson_id: str = 'V2/letters-001'
     training_ids: tuple[str, ...] = ()
@@ -77,8 +77,8 @@ class LanguageOptions:
     replay_percent: int = 15
 
     def __post_init__(self) -> None:
-        limit = 128 if self.profile == 'smoke' else 8192 if self.profile == 'student' else 1024
-        if self.profile not in {'target', 'smoke', 'foundation', 'student'} or not 2 <= self.sequence_length <= limit:
+        limit = 128 if self.profile == 'smoke' else 8192 if self.profile == 'student' else 512
+        if self.profile not in {'smoke', 'foundation', 'student'} or not 2 <= self.sequence_length <= limit:
             raise ValueError('invalid profile/sequence length')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
@@ -133,8 +133,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     """Train a fixed lesson source scope; optional teacher micro-updates select a verified subset."""
     output = Path(output)
     cfg = (LanguageConfig.smoke() if options.profile == 'smoke' else
-           LanguageConfig.foundation() if options.profile == 'foundation' else
-           LanguageConfig.student() if options.profile == 'student' else LanguageConfig())
+           LanguageConfig.foundation() if options.profile == 'foundation' else LanguageConfig.student())
     if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
         raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)

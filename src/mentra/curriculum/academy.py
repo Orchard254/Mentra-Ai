@@ -80,7 +80,10 @@ def qualify(plan: AcademyPlan, before: dict, after: dict, control: dict) -> dict
             values = [item.get(flag) for item in assessment['items']]
             if any(type(value) is not bool for value in values) or abs(assessment[metric] - sum(values) / len(values)) > 1e-12:
                 raise ValueError('aggregate task metric disagrees with raw outcomes')
-    identities = lambda r: [(x['id'], x['prompt'], x['answer'], x['choices']) for x in r['items']]
+    def identities(assessment: dict) -> list[tuple]:
+        return [(item['id'], item['prompt'], item['answer'], item['choices'])
+                for item in assessment['items']]
+
     if identities(before) != identities(after) or identities(before) != identities(control):
         raise ValueError('task/control items differ')
     if not before['items'] or before['probe_sha256'] != after['probe_sha256'] or after['probe_sha256'] != control['probe_sha256']:

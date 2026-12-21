@@ -362,7 +362,7 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
             updates_since_checkpoint += 1
             epoch_examples += len(group)
             for index, value in enumerate(group_phase_sums):
-                phase_sums[index] += value / len(group)
+                phase_sums[index] += value
 
             if updates_since_checkpoint >= options.checkpoint_every_updates:
                 state = _payload(model, optimizer, scaler, options, tokenizer, manifest_sha256,

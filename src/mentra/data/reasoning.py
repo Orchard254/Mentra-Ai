@@ -119,8 +119,10 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
         raise ValueError("Dataset 01 frozen tokenizer identity changed")
     context = manifest.get("model_context", {})
     stats = context.get("measured_statistics", {})
-    if context.get("recommended_window") != 8192 or stats.get("maximum_tokens") != 6650 or stats.get("over_8192") != 0:
-        raise ValueError("Dataset 01 full-corpus context audit differs from the canonical manifest")
+    maximum_tokens = stats.get("maximum_tokens")
+    if (context.get("recommended_window") != 8192 or type(maximum_tokens) is not int
+            or not 1 <= maximum_tokens <= 8192 or stats.get("over_8192") != 0):
+        raise ValueError("Dataset 01 must provide a current full-corpus audit within the 8,192-token context")
     if [item.get("key") for item in manifest.get("phase_order", [])] != [key for key, _ in PHASES]:
         raise ValueError("Dataset 01 phase order differs from the training contract")
 
@@ -151,22 +153,29 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
 
     counts = manifest.get("splits", {}).get("record_counts", {})
     if (len(train) != counts.get("train") or len(development) != counts.get("development")
-            or counts.get("heldout_test") != 400):
+            or not isinstance(counts.get("heldout_test"), int) or counts["heldout_test"] < 1):
         raise ValueError("TRAIN/DEVELOPMENT/HELD-OUT record counts differ from the manifest")
-    if len(train_sources) != 21 or len(development_sources) != 4:
-        raise ValueError("TRAIN/DEVELOPMENT source-document counts differ from the manifest")
+    if not train_sources or not development_sources:
+        raise ValueError("TRAIN and DEVELOPMENT must each contain at least one source document")
 
     quality = []
     for path in sorted((root / "quality").glob("*.jsonl")):
         quality.extend(_read_jsonl(path))
-    if len(quality) != 32 or not {row.get("record_id") for row in quality} <= set(train_ids):
-        raise ValueError("factual-review queue is not a 32-record TRAIN-only subset")
+    quality_ids = [row.get("record_id") for row in quality]
+    if len(set(quality_ids)) != len(quality_ids) or not set(quality_ids) <= set(train_ids):
+        raise ValueError("factual-review queue must be a unique TRAIN-only subset")
+    declared_quality = manifest.get("quality_review", {}).get("record_count")
+    if declared_quality is not None and declared_quality != len(quality):
+        raise ValueError("factual-review queue count differs from the manifest")
 
     quarantine = []
     for path in sorted((root / "quarantine").glob("*.jsonl")):
         quarantine.extend(_read_jsonl(path))
-    if len(quarantine) != 18 or any(row.get("phases", {}).get("final_answer") for row in quarantine):
-        raise ValueError("quarantine no longer matches the 18 incomplete records")
+    quarantine_ids = [row.get("record_id") for row in quarantine]
+    if len(set(quarantine_ids)) != len(quarantine_ids) or set(quarantine_ids) & set(train_ids + development_ids):
+        raise ValueError("quarantine IDs must be unique and separate from complete curriculum records")
+    if any(row.get("phases", {}).get("final_answer") for row in quarantine):
+        raise ValueError("quarantine contains a record with a completed final-answer phase")
 
     return ReasoningCorpus(tuple(train), tuple(development), manifest, _sha256(manifest_bytes))
 
@@ -294,7 +303,8 @@ def load_reasoning_heldout_records(
     for row in heldout:
         _validate_record(row)
     ids = [row["record_id"] for row in heldout]
-    if len(heldout) != 400 or len(set(ids)) != len(ids):
+    expected_count = corpus.manifest.get("splits", {}).get("record_counts", {}).get("heldout_test")
+    if type(expected_count) is not int or expected_count < 1 or len(heldout) != expected_count or len(set(ids)) != len(ids):
         raise ValueError("held-out test count or record-ID uniqueness differs from the manifest")
     train_ids = {row["record_id"] for row in corpus.train}
     development_ids = {row["record_id"] for row in corpus.development}

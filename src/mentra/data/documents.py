@@ -216,7 +216,7 @@ def sample_complete_rows(data: Windows, count: int, rng: torch.Generator) -> tup
     """Sample whole document trajectories, returning phase IDs or -1 for ordinary rows."""
     if count < 1 or count > len(data.inputs):
         raise ValueError("complete-row sample count outside available source rows")
-    index = torch.randperm(len(data.inputs), generator=rng)[:count]
+    index = torch.randint(len(data.inputs), (count,), generator=rng)
     x, y = data.inputs[index], data.targets[index]
     phase_ids = (data.phase_ids[index] if data.phase_ids is not None
                  else torch.full_like(y, -1))

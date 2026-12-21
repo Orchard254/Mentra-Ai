@@ -333,7 +333,7 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
                 report = {"status": "interrupted_checkpointed", "checkpoint": str(output / "latest.pt"),
                           "checkpoint_sha256": digest, "epoch": epoch, "cursor": cursor,
                           "global_step": global_step, "preflight": preflight}
-                (output / "run.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+                (output / "run.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
                 return report
 
             group = order[cursor:cursor + options.gradient_accumulation_steps]
@@ -430,5 +430,5 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
         "heldout_test_used": False,
         "initial_weights_sha256": initial_hash,
     }
-    (output / "run.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    (output / "run.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return report

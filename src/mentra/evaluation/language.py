@@ -4,6 +4,7 @@ from __future__ import annotations
 import math
 
 import torch
+import torch.nn.functional as F
 
 from ..data.documents import Windows
 from ..modeling.language import LanguageModel
@@ -11,8 +12,11 @@ from ..modeling.language import LanguageModel
 
 @torch.no_grad()
 def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | None = 256) -> dict:
-    total_loss, count = 0.0, 0
+    total_loss, count, row_count = 0.0, 0, 0
+    phase_sums = [0.0] * 6
+    phase_counts = [0] * 6
     inputs, targets = data.inputs, data.targets
+    phase_ids = data.phase_ids
     scope = 'public development, not sealed qualification'
     if max_rows is not None:
         if max_rows < 1:
@@ -20,30 +24,61 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
         if len(inputs) > max_rows:
             index = torch.linspace(0, len(inputs) - 1, max_rows, dtype=torch.long)
             inputs, targets = inputs[index], targets[index]
+            if phase_ids is not None:
+                phase_ids = phase_ids[index]
             scope += '; bounded deterministic row sample'
     was_training = model.training
     device = next(model.parameters()).device
     model.eval()
     try:
-        for x, y in zip(inputs, targets):
+        for index, (x, y) in enumerate(zip(inputs, targets)):
             x = x.to(device)
             y = y.to(device)
+            labels = phase_ids[index].to(device) if phase_ids is not None else None
             if device.type == "cuda":
                 from torch.nn.attention import SDPBackend, sdpa_kernel
                 with sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
                     with torch.autocast(device_type="cuda", dtype=torch.float16):
-                        _, loss = model(x[None], y[None])
+                        logits, _ = model(x[None])
             else:
-                _, loss = model(x[None], y[None])
-            tokens = int((y != 0).sum())
-            total_loss += float(loss.float()) * tokens
-            count += tokens
+                logits, _ = model(x[None])
+            supervised = y != 0
+            token_count = int(supervised.sum())
+            if not token_count:
+                continue
+            count += token_count
+            if labels is not None and bool((labels >= 0).any()):
+                row_losses = []
+                for phase in range(6):
+                    mask = (labels == phase) & supervised
+                    if not bool(mask.any()):
+                        raise ValueError(f'development reasoning row {index} lacks phase {phase}')
+                    value = F.cross_entropy(logits[0, mask].float(), y[mask])
+                    phase_sums[phase] += float(value)
+                    phase_counts[phase] += 1
+                    row_losses.append(value)
+                total_loss += float(torch.stack(row_losses).mean())
+            else:
+                value = F.cross_entropy(logits[0, supervised].float(), y[supervised])
+                total_loss += float(value) * token_count
+            row_count += 1
     finally:
         model.train(was_training)
-    if not count:
+    if not count or not row_count:
         raise ValueError('no evaluation labels')
-    loss = total_loss / count
+    phase_balanced = bool(phase_ids is not None and any(phase_counts))
+    if phase_balanced:
+        if any(value == 0 for value in phase_counts):
+            raise ValueError('development set does not cover all six reasoning phases')
+        phase_losses = {f'phase_{index + 1}': phase_sums[index] / phase_counts[index]
+                        for index in range(6)}
+        loss = sum(phase_losses.values()) / 6
+        scope += '; six-phase losses equally weighted'
+    else:
+        phase_losses = {}
+        loss = total_loss / count
     return {'loss': loss, 'perplexity': math.exp(min(loss, 80)), 'tokens': count,
+            'rows': row_count, 'phase_losses': phase_losses,
             'source_sha256': data.source_sha256, 'scope': scope}
 
 

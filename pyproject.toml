@@ -12,7 +12,7 @@ license = {text = "Proprietary - internal research"}
 dependencies = ["torch>=2.2,<3"]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.8,<1", "build>=1,<2", "numpy>=1.24,<3"]
+dev = ["pytest>=8,<10", "ruff>=0.8,<1", "build>=1,<2", "wheel>=0.42,<1", "numpy>=1.24,<3"]
 
 [project.scripts]
 mentra = "mentra.cli:main"

@@ -1,4 +1,5 @@
 """Disposable V2 fixtures: never accepted students or sealed examinations."""
+import json
 from pathlib import Path
 
 import pytest

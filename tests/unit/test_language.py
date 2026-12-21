@@ -66,3 +66,19 @@ def test_pad_ignored_backward_and_state_restore():
     restored.load_state_dict(state['model'], strict=True)
     torch.testing.assert_close(model(x)[0], restored(x)[0], rtol=0, atol=0)
     torch.testing.assert_close(model(x[:, :3])[0], model(x)[0][:, :3], rtol=1e-5, atol=1e-6)
+
+
+def test_reasoning_profile_uses_full_8192_context_without_parameter_growth():
+    cfg = LanguageConfig.reasoning()
+    target = LanguageConfig()
+    assert cfg.context_size == 8192
+    assert (cfg.vocab_size, cfg.n_layers, cfg.d_model, cfg.n_heads, cfg.intermediate) == (
+        target.vocab_size, target.n_layers, target.d_model, target.n_heads, target.intermediate
+    )
+    assert cfg.profile == "reasoning"
+    values = torch.randn(1, cfg.n_heads, cfg.context_size, cfg.d_model // cfg.n_heads)
+    rotated = rotary(values, cfg.rope_base)
+    assert rotated.shape == values.shape
+    torch.testing.assert_close(values.square().sum(-1), rotated.square().sum(-1), rtol=1e-5, atol=1e-4)
+    with pytest.raises(ValueError):
+        LanguageConfig(profile="reasoning", context_size=4096)

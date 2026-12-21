@@ -57,14 +57,14 @@ def evaluate_reasoning_candidate(
     manifest_sha256: str,
     output_path: str | Path | None = None,
     max_generation_examples: int = 16,
-    max_new_tokens: int = 256,
+    max_new_tokens: int = 6144,
     device: str | torch.device | None = None,
     seed: int = 4201,
 ) -> dict:
     """Evaluate an already-selected candidate; test results never select or tune it."""
     if not heldout_records:
         raise ValueError("held-out evaluation requires at least one complete record")
-    if max_generation_examples < 0 or max_new_tokens < 0 or max_new_tokens > 1024:
+    if max_generation_examples < 0 or max_new_tokens < 0 or max_new_tokens > 6144:
         raise ValueError("invalid held-out generation budget")
     record_ids = [row.get("record_id") for row in heldout_records]
     if any(not isinstance(value, str) or not value for value in record_ids):

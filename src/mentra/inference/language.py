@@ -49,7 +49,11 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     if not 0 <= max_new_tokens <= 4096 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')
     ids = [1, *tokenizer.encode(prompt)]
-    device = next(model.parameters()).device
+    parameters = getattr(model, "parameters", None)
+    try:
+        device = next(parameters()).device if callable(parameters) else torch.device("cpu")
+    except StopIteration:
+        device = torch.device("cpu")
     rng = torch.Generator(device=device).manual_seed(seed)
     generated = []
     was_training = model.training

@@ -66,6 +66,117 @@ def source_digest(records: list[dict]) -> str:
     return digest(sorted(records, key=lambda d: d["id"]))
 
 
+def collect_lineage_documents(checkpoint_state: dict, search_roots: list[str | Path]) -> list[dict]:
+    """Resolve every TRAIN/DEVELOPMENT source receipt for an accepted checkpoint.
+
+    It searches only explicit local roots, requires exact document hashes and split
+    identities, deduplicates byte-identical mirrors, and fails with the missing IDs.
+    This is used to move the existing student and its training evidence to Colab;
+    it never creates or modifies model weights.
+    """
+    receipts = checkpoint_state.get("sources", {}).get("receipts")
+    if not isinstance(receipts, (list, tuple)) or not receipts:
+        raise ValueError("accepted checkpoint has no source receipts")
+    required = {}
+    for receipt in receipts:
+        if not isinstance(receipt, (list, tuple)) or len(receipt) != 3:
+            raise ValueError("malformed source receipt in accepted checkpoint")
+        identity, sha256, split = receipt
+        if split not in {"train", "development"}:
+            continue
+        if not isinstance(identity, str) or not identity or not isinstance(sha256, str) or len(sha256) != 64:
+            raise ValueError("invalid accepted source receipt identity or hash")
+        if identity in required and required[identity] != (sha256, split):
+            raise ValueError("conflicting accepted source receipts for " + identity)
+        required[identity] = (sha256, split)
+    if not required:
+        raise ValueError("accepted checkpoint has no recoverable TRAIN/DEVELOPMENT source receipts")
+
+    found: dict[str, dict] = {}
+    mismatches: dict[str, list[str]] = {}
+    candidates = set()
+    for raw_root in search_roots:
+        root = Path(raw_root)
+        if not root.exists():
+            raise FileNotFoundError("lineage search root does not exist: " + str(root))
+        if root.is_file():
+            if root.suffix.lower() == ".jsonl":
+                candidates.add(root.resolve())
+            continue
+        for path in root.rglob("*.jsonl"):
+            if any(part in {".git", ".venv", "venv", "__pycache__", "node_modules"} for part in path.parts):
+                continue
+            candidates.add(path.resolve())
+
+    for path in sorted(candidates):
+        with path.open("r", encoding="utf-8") as handle:
+            for line_number, line in enumerate(handle, 1):
+                if not line.strip():
+                    continue
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError as error:
+                    raise ValueError(f"malformed JSONL while resolving lineage: {path}:{line_number}") from error
+                if not isinstance(row, dict) or row.get("id") not in required:
+                    continue
+                identity = row["id"]
+                expected_sha, expected_split = required[identity]
+                if row.get("sha256") != expected_sha or row.get("split") != expected_split:
+                    mismatches.setdefault(identity, []).append(str(path))
+                    continue
+                if identity in found:
+                    if found[identity]["sha256"] != row["sha256"] or found[identity]["text"] != row["text"]:
+                        raise ValueError("conflicting copies of accepted source " + identity)
+                    continue
+                found[identity] = row
+
+    missing = sorted(set(required) - set(found))
+    if missing:
+        details = {identity: mismatches.get(identity, []) for identity in missing}
+        raise ValueError(f"accepted lineage source files are missing or hash-mismatched: {details}")
+    records = sorted(found.values(), key=lambda row: row["id"])
+    validate_documents(records)
+    if any(row["split"] not in {"train", "development"} for row in records):
+        raise ValueError("lineage bundle unexpectedly contains non-teaching material")
+    return records
+
+
+def write_lineage_bundle(checkpoint_path: str | Path, search_roots: list[str | Path],
+                         output_directory: str | Path) -> dict:
+    """Export exact source documents required to continue one accepted student."""
+    import hashlib
+
+    from ..artifacts.language import load
+
+    checkpoint_path = Path(checkpoint_path)
+    checkpoint_bytes = checkpoint_path.read_bytes()
+    checkpoint_sha256 = hashlib.sha256(checkpoint_bytes).hexdigest()
+    state = load(checkpoint_path, expected_sha256=checkpoint_sha256)
+    records = collect_lineage_documents(state, search_roots)
+    output = Path(output_directory)
+    output.mkdir(parents=True, exist_ok=True)
+    records_path = output / "records.jsonl"
+    content = "".join(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\\n" for row in records)
+    records_path.write_text(content, encoding="utf-8")
+    records_sha256 = hashlib.sha256(content.encode("utf-8")).hexdigest()
+    counts = {
+        split: sum(row["split"] == split for row in records)
+        for split in ("train", "development")
+    }
+    manifest = {
+        "schema": "mentra-lineage-source-bundle-v1",
+        "checkpoint_sha256": checkpoint_sha256,
+        "weights_sha256": state["weights_sha256"],
+        "tokenizer_sha256": state["tokenizer_sha256"],
+        "records_sha256": records_sha256,
+        "record_count": len(records),
+        "split_counts": counts,
+        "source_roots": [str(Path(root).resolve()) for root in search_roots],
+    }
+    (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+    return manifest
+
+
 @dataclass
 class Windows:
     inputs: torch.Tensor

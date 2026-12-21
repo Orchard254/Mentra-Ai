@@ -26,6 +26,7 @@ class LanguageConfig:
         shape = (self.vocab_size, self.context_size, self.n_layers, self.d_model, self.n_heads, self.intermediate)
         expected = {
             "target": (4096, 1024, 6, 384, 6, 1024),
+            "reasoning": (4096, 8192, 6, 384, 6, 1024),
             "smoke": (4096, 128, 2, 128, 4, 352),
             "foundation": (4096, 512, 4, 256, 4, 768),
         }
@@ -42,6 +43,12 @@ class LanguageConfig:
     def foundation(cls) -> LanguageConfig:
         return cls(profile="foundation", context_size=512, n_layers=4, d_model=256,
                    n_heads=4, intermediate=768)
+
+    @classmethod
+    def reasoning(cls) -> LanguageConfig:
+        """Long-context V2 profile for complete six-phase reasoning trajectories."""
+        return cls(profile="reasoning", context_size=8192, n_layers=6, d_model=384,
+                   n_heads=6, intermediate=1024)
 
 
 class RMSNorm(nn.Module):

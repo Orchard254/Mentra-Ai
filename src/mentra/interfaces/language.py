@@ -119,6 +119,8 @@ def execute(args: argparse.Namespace) -> dict:
     if args.operation == 'generate':
         return generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens, seed=args.seed,
                         temperature=args.temperature, greedy=not args.sample)
+    if args.operation == 'train' and not args.smoke:
+        raise ValueError('from-scratch production training is disabled; continue from the existing accepted student')
     records = load_documents(args.corpus)
     tokenizer = ByteBPE.load(args.tokenizer)
     if args.operation == 'continue':
@@ -148,8 +150,6 @@ def execute(args: argparse.Namespace) -> dict:
         state = load(args.checkpoint)
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),
                      resume_from=args.checkpoint, stop_after=args.stop_after)
-    if not args.smoke:
-        raise ValueError('from-scratch production training is disabled; continue from the existing accepted student')
     options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
                                eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
                                stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,

@@ -24,6 +24,10 @@ def add_commands(sub) -> None:
     from .academy import add_commands as add_academy
     add_academy(commands)
     commands.add_parser('probe', help='disposable hardware feasibility measurement')
+    export = commands.add_parser('export-lineage', help='export exact historical source documents required by the accepted student')
+    export.add_argument('--checkpoint', type=Path, required=True)
+    export.add_argument('--output', type=Path, required=True)
+    export.add_argument('--search-root', type=Path, action='append', required=True)
     run = commands.add_parser('train', help='disposable software smoke only; cannot initialize a production student')
     run.add_argument('--corpus', type=Path, required=True)
     run.add_argument('--tokenizer', type=Path, required=True)
@@ -120,6 +124,9 @@ def execute(args: argparse.Namespace) -> dict:
         return register_root(args.checkpoint, args.ledger)
     if args.operation == 'probe':
         return probe()
+    if args.operation == 'export-lineage':
+        from ..data.documents import write_lineage_bundle
+        return write_lineage_bundle(args.checkpoint, args.search_root, args.output)
     if args.operation == 'generate':
         return generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens, seed=args.seed,
                         temperature=args.temperature, greedy=not args.sample)

@@ -93,11 +93,16 @@ def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str)
                         f"complete reasoning trajectory exceeds {length} tokens; refusing truncation: {doc['id']}"
                     )
                 spans = doc["phase_spans"]
-                if (len(spans) != 6 or [item.get("phase_id") for item in spans] != list(range(6))
-                        or any(type(item.get("start_byte")) is not int or type(item.get("end_byte")) is not int
-                               or item["start_byte"] < 0 or item["start_byte"] >= item["end_byte"]
-                               for item in spans)):
+                byte_length = len(doc["text"].encode("utf-8"))
+                previous_end = 0
+                if len(spans) != 6 or [item.get("phase_id") for item in spans] != list(range(6)):
                     raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
+                for span in spans:
+                    start_byte, end_byte = span.get("start_byte"), span.get("end_byte")
+                    if (type(start_byte) is not int or type(end_byte) is not int
+                            or start_byte < previous_end or start_byte >= end_byte or end_byte > byte_length):
+                        raise ValueError("overlapping or out-of-range phase span: " + doc["id"])
+                    previous_end = end_byte
                 phase_ids = [-1] * len(y)
                 for target_index in range(1, len(ids)):
                     start, end = offsets[target_index]

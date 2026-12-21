@@ -17,6 +17,12 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
     phase_counts = [0] * 6
     inputs, targets = data.inputs, data.targets
     phase_ids = data.phase_ids
+    if phase_ids is not None:
+        has_phase = (phase_ids >= 0).any(dim=1)
+        if bool(has_phase.any()) and not bool(has_phase.all()):
+            raise ValueError(
+                'evaluation cannot mix phase-annotated reasoning rows with ordinary lesson rows; evaluate by stage'
+            )
     scope = 'public development, not sealed qualification'
     if max_rows is not None:
         if max_rows < 1:

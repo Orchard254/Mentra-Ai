@@ -168,10 +168,10 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
                               device: str = "cuda:0",
                               output_path: str | None = None) -> dict:
     """Post-candidate diagnostics on sealed six-phase records; never selects or accepts weights."""
-    import hashlib
     import re
 
-    from ..artifacts.language import atomic_json, file_sha256, load, restore_model
+    from ..artifacts.checkpoints import file_sha256
+    from ..artifacts.language import atomic_json, load, restore_model
     from ..data.documents import windows
     from ..inference.language import sample
 

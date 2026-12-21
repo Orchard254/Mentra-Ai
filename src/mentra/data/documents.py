@@ -171,7 +171,7 @@ def write_lineage_bundle(checkpoint_path: str | Path, search_roots: list[str | P
         "records_sha256": records_sha256,
         "record_count": len(records),
         "split_counts": counts,
-        "source_roots": [str(Path(root).resolve()) for root in search_roots],
+        "source_roots_count": len(search_roots),
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest

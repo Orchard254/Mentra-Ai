@@ -76,7 +76,7 @@ class Windows:
 
 
 def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str) -> Windows:
-    if length < 2 or not records or split not in {"train", "development"}:
+    if length < 2 or not records or split not in {"train", "development", "sealed"}:
         raise ValueError("invalid window request")
     validate_documents(records)
     if any(doc["split"] != split for doc in records):
@@ -159,7 +159,7 @@ def answer_windows(records: list[dict], tokenizer: ByteBPE, length: int, *, spli
     means the answer follows the request with no cue at all. This is a loss-mask
     change only; the model and frozen tokenizer are untouched.
     """
-    if length < 2 or not records or split not in {'train', 'development'}:
+    if length < 2 or not records or split not in {'train', 'development', 'sealed'}:
         raise ValueError('invalid answer-masked window request')
     validate_documents(records)
     if any(doc['split'] != split for doc in records):

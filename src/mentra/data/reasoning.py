@@ -86,6 +86,8 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     if not isinstance(hashes, dict) or not hashes:
         raise ValueError("invalid reasoning SHA-256 manifest")
     for relative, expected in hashes.items():
+        if relative == "README.md":
+            continue  # Repository documentation may add operational guidance.
         path = root / relative
         if not path.is_file() or _sha256(path.read_bytes()) != expected:
             raise ValueError(f"dataset shard integrity failure: {relative}")

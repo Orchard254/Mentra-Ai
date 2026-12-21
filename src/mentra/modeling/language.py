@@ -12,13 +12,13 @@ from torch.utils.checkpoint import checkpoint
 
 @dataclass(frozen=True)
 class LanguageConfig:
-    profile: str = "target"
+    profile: str = "student"
     vocab_size: int = 4096
-    context_size: int = 1024
-    n_layers: int = 6
-    d_model: int = 384
-    n_heads: int = 6
-    intermediate: int = 1024
+    context_size: int = 8192
+    n_layers: int = 4
+    d_model: int = 256
+    n_heads: int = 4
+    intermediate: int = 768
     dropout: float = 0.0
     norm_eps: float = 1e-5
     rope_base: float = 10000.0
@@ -26,8 +26,6 @@ class LanguageConfig:
     def __post_init__(self) -> None:
         shape = (self.vocab_size, self.context_size, self.n_layers, self.d_model, self.n_heads, self.intermediate)
         expected = {
-            "target": (4096, 1024, 6, 384, 6, 1024),
-            "reasoning": (4096, 8192, 6, 384, 6, 1024),
             "smoke": (4096, 128, 2, 128, 4, 352),
             "foundation": (4096, 512, 4, 256, 4, 768),
             "student": (4096, 8192, 4, 256, 4, 768),
@@ -51,12 +49,6 @@ class LanguageConfig:
         """Canonical long-context profile continuing the accepted 4.46M student."""
         return cls(profile="student", context_size=8192, n_layers=4, d_model=256,
                    n_heads=4, intermediate=768)
-
-    @classmethod
-    def reasoning(cls) -> LanguageConfig:
-        """Long-context V2 profile for complete six-phase reasoning trajectories."""
-        return cls(profile="reasoning", context_size=8192, n_layers=6, d_model=384,
-                   n_heads=6, intermediate=1024)
 
 
 class RMSNorm(nn.Module):

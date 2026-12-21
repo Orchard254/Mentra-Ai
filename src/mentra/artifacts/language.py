@@ -81,7 +81,7 @@ def _validate_header(state: dict) -> LanguageConfig:
     try:
         cfg = LanguageConfig(**state['config'])
         tokenizer = tokenizer_from_state(state)
-        if tokenizer.vocab_size != 4096:
+        if cfg.profile != 'smoke' and tokenizer.vocab_size != 4096:
             raise ValueError('the maintained student requires the frozen 4,096-ID tokenizer')
         if any(type(state[k]) is not int or state[k] < 0 for k in ('step', 'global_step', 'tokens')):
             raise ValueError('invalid progress counters')

@@ -23,7 +23,8 @@ def retention_metrics(model, records: list[dict], tokenizer: ByteBPE, ids: tuple
 
 def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                     options: LanguageOptions, ledger: str | Path,
-                    policy: RetentionPolicy | None = None) -> dict:
+                    policy: RetentionPolicy | None = None,
+                    qualification: dict | None = None) -> dict:
     policy = policy or RetentionPolicy()
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)
@@ -85,7 +86,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         candidate_model = restore_model(child)
         after = retention_metrics(candidate_model, records, tokenizer, retention_ids, retention_length)
         decision = record_decision(directory, report['checkpoint'], child, before=before, after=after,
-                                   policy=policy, parent=parent)
+                                   policy=policy, parent=parent, qualification=qualification)
         result = {**report, 'decision': decision, 'retention_before': before, 'retention_after': after,
                   'sample_before': prior_sample, 'sample_after': sample(candidate_model, tokenizer, 'The', max_new_tokens=24),
                   'accepted_checkpoint': accepted(directory)['checkpoint'],
@@ -95,7 +96,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
 
 
 def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | Path,
-                     ledger: str | Path) -> dict:
+                     ledger: str | Path, qualification: dict | None = None) -> dict:
     """Review a completed recovered lesson without resetting or retraining it."""
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)
@@ -124,4 +125,5 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         before = retention_metrics(restore_model(state), records, tokenizer, ids, length)
         after = retention_metrics(restore_model(child), records, tokenizer, ids, length)
         return record_decision(directory, checkpoint, child, before=before, after=after,
-                               policy=RetentionPolicy(**parent['policy']), parent=parent)
+                               policy=RetentionPolicy(**parent['policy']), parent=parent,
+                               qualification=qualification)

@@ -23,7 +23,7 @@ jobs:
       - name: Compile active Python package and tests
         run: python -m compileall -q src tests
       - name: Lint maintained native code
-        run: ruff check src
+        run: ruff check --select E4,E7,E9,F src
       - name: Verify actual neural training without artifacts
         run: mentra doctor
       - name: Run maintained core tests

@@ -111,7 +111,7 @@ def _attention_context(device: torch.device):
     return sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION)
 
 
-def preflight_t4(*, context_size: int = 8192) -> dict:
+def preflight_t4(*, context_size: int = 8192, config: LanguageConfig | None = None) -> dict:
     """Prove a full-context FP16 forward/backward pass on the actual Colab T4."""
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA is unavailable; canonical reasoning training requires a T4")
@@ -126,7 +126,9 @@ def preflight_t4(*, context_size: int = 8192) -> dict:
     torch.cuda.empty_cache()
     torch.cuda.reset_peak_memory_stats()
     device = torch.device("cuda:0")
-    cfg = LanguageConfig.reasoning()
+    cfg = config or LanguageConfig.reasoning()
+    if cfg.context_size != context_size:
+        raise ValueError("preflight config must match the full requested context")
     model = LanguageModel(cfg).to(device)
     model.gradient_checkpointing = True
     model.train()

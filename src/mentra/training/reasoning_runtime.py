@@ -52,7 +52,8 @@ def _atomic_torch_save(payload: dict, path: Path) -> str:
         with tempfile.NamedTemporaryFile(dir=path.parent, prefix="mentra-reasoning-", suffix=".pt", delete=False) as handle:
             temporary = Path(handle.name)
         torch.save(_cpu_tree(payload), temporary)
-        with temporary.open("rb") as handle:
+        with temporary.open("rb+") as handle:
+            handle.flush()
             os.fsync(handle.fileno())
         os.replace(temporary, path)
     finally:
@@ -72,7 +73,7 @@ def _load_checkpoint(path: Path) -> dict:
         raise ValueError("reasoning checkpoint or integrity sidecar is missing")
     if _sha256(path) != sidecar.read_text(encoding="ascii").strip():
         raise ValueError("reasoning checkpoint SHA-256 mismatch")
-    state = torch.load(path, map_location="cpu", weights_only=False)
+    state = torch.load(path, map_location="cpu", weights_only=True)
     if not isinstance(state, dict) or state.get("schema") != "mentra-reasoning-training-v1":
         raise ValueError("unsupported reasoning checkpoint schema")
     return state

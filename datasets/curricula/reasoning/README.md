@@ -117,3 +117,12 @@ serialization, but do not force every prompt to contain the same misconception c
 The 32-record factual-review queue is balanced at two records per the 16 principal
 domains, but **factual review is still outstanding**. Structural validity must not be
 reported as factual verification.
+
+
+The same audit also found fixed phase-body phrasing. In Intent Recognition, the
+phrase **"the objective is"** appears in 1,588/1,664 TRAIN records, 320/320
+DEVELOPMENT records and 400/400 HELD-OUT records. In Step-by-Step Reasoning,
+**"correcting the misconception"** appears in 727 TRAIN, 160 DEVELOPMENT and
+167 HELD-OUT records. These are not duplicate answers, but they are repeated
+response templates. New material should vary how intent is articulated and how
+reasoning is decomposed, not merely change the subject matter.

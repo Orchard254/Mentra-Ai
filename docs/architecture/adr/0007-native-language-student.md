@@ -163,8 +163,8 @@ must be tested with its selected fused backend on the actual T4; fail closed
 rather than silently fall back to the quadratic math backend.
 
 The verified complete Dataset 01 corpus has 2,384 complete trajectories and
-fits the 8,192 context: mean 3,963 tokens, 95th percentile 4,825, 99th
-percentile 5,422, maximum 6,776, using the frozen tokenizer and the complete
+fits the 8,192 context: mean 3,836.2 tokens, 95th percentile 4,698, 99th
+percentile 5,295, maximum 6,650, using the frozen tokenizer and the complete
 question plus all six phase headings and bodies. Training must not truncate
 these trajectories. The source-document-held-out 320-record development split
 is used for selection; the 400-record held-out test remains sealed until the

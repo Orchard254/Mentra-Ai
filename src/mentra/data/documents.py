@@ -11,7 +11,7 @@ import torch
 
 from ..tokenization.bpe import ByteBPE, digest
 
-STAGES = ("letters", "sentences", "stories", "paragraphs")
+STAGES = ("letters", "sentences", "stories", "paragraphs", "reasoning", "metacognition")
 
 
 def assigned_split(family: str) -> str:

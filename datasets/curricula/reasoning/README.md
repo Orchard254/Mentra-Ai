@@ -66,7 +66,11 @@ as supervised output. Replay whole trajectories across passes; randomize questio
 never phase order. Balance loss by phase and record six separate development losses.
 This is teacher-forced supervised learning, not reinforcement learning.
 
-**Upload state:** the complete package is staged outside this repository. The file service
-currently rejects further uploads due to its daily transfer limit. No partial corpus is
-being represented as the canonical dataset. Factual review is still incomplete, and no
-training run has started.
+**Canonical package checksum:** SHA-256 `4119409ff057e12a55f88d17aff9f6f08df030fe5a2744920400e92091b7a3ea` for the locally staged
+`mentra_reasoning_dataset.zip`. Verify this checksum before extracting or copying its
+contents into this directory. The package is complete and internally hash-verified.
+
+**Repository upload state:** corpus files are not yet committed here. The Library file
+transfer service rejected further uploads due to its daily limit, so no partial corpus is
+being represented as canonical. Factual review is still incomplete, and no training run
+has started.

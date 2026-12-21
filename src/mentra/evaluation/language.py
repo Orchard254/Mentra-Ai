@@ -22,12 +22,21 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
             inputs, targets = inputs[index], targets[index]
             scope += '; bounded deterministic row sample'
     was_training = model.training
+    device = next(model.parameters()).device
     model.eval()
     try:
         for x, y in zip(inputs, targets):
-            _, loss = model(x[None], y[None])
+            x = x.to(device)
+            y = y.to(device)
+            if device.type == "cuda":
+                from torch.nn.attention import SDPBackend, sdpa_kernel
+                with sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
+                    with torch.autocast(device_type="cuda", dtype=torch.float16):
+                        _, loss = model(x[None], y[None])
+            else:
+                _, loss = model(x[None], y[None])
             tokens = int((y != 0).sum())
-            total_loss += float(loss) * tokens
+            total_loss += float(loss.float()) * tokens
             count += tokens
     finally:
         model.train(was_training)

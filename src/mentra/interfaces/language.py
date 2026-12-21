@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 from pathlib import Path
 
 import torch
@@ -70,6 +71,8 @@ def add_commands(sub) -> None:
     review = commands.add_parser('review-candidate', help='review a completed recovered lesson')
     for flag in ('corpus', 'tokenizer', 'checkpoint', 'ledger'):
         review.add_argument('--' + flag, type=Path, required=True)
+    review.add_argument('--qualification', type=Path,
+                        help='human-reviewed, hash-bound transfer and retention qualification JSON')
     restore = commands.add_parser('restore-ledger', help='verify copied weights and relocate development ledger')
     for flag in ('record', 'checkpoint', 'ledger'):
         restore.add_argument('--' + flag, type=Path, required=True)
@@ -97,8 +100,9 @@ def execute(args: argparse.Namespace) -> dict:
         return restore_ledger(args.record, args.checkpoint, args.ledger)
     if args.operation == 'review-candidate':
         from ..training.continuation import review_candidate
+        qualification = json.loads(args.qualification.read_text(encoding='utf-8')) if args.qualification else None
         return review_candidate(load_documents(args.corpus), ByteBPE.load(args.tokenizer),
-                                args.checkpoint, args.ledger)
+                                args.checkpoint, args.ledger, qualification=qualification)
     if args.operation == 'evaluate':
         from ..artifacts.language import atomic_json
         from ..evaluation.language import assess

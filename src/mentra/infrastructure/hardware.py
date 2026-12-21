@@ -66,5 +66,5 @@ def probe(*, length: int = 128, steps: int = 3) -> dict:
         seconds = time.perf_counter() - started
     return {**report, 'feasible': math.isfinite(float(loss.detach())) and seconds > 0,
             'seconds': seconds, 'tokens_per_second': steps * length / seconds,
-            'seconds_per_step': seconds / steps, 'parameters': 12194688,
+            'seconds_per_step': seconds / steps, 'parameters': model.parameter_count(),
             'scope': 'disposable CPU target probe only; no accepted weights'}

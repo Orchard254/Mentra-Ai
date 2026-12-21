@@ -8,9 +8,11 @@ from mentra.modeling.language import LanguageConfig, LanguageModel, rotary
 
 
 def test_locked_counts_tying_and_rope():
-    expected = 4096 * 384 + 6 * (4 * 384 * 384 + 3 * 384 * 1024 + 2 * 384) + 384
-    assert expected == 12194688
-    assert LanguageModel(LanguageConfig()).parameter_count() == expected
+    expected = 4458752
+    config = LanguageConfig()
+    assert config.profile == "student"
+    assert config.context_size == 8192
+    assert LanguageModel(config).parameter_count() == expected
     model = LanguageModel(LanguageConfig.smoke())
     assert model.parameter_count() == 926336
     assert model.head.weight is model.embedding.weight

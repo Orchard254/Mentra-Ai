@@ -3,10 +3,8 @@ from __future__ import annotations
 
 import hashlib
 import json
-from dataclasses import dataclass
 from pathlib import Path
 
-from ..tokenization.bpe import ByteBPE
 
 PHASES = (
     ("intent_recognition", "Intent Recognition"),
@@ -16,16 +14,6 @@ PHASES = (
     ("validation", "Validation"),
     ("final_answer", "Final Answer"),
 )
-
-
-@dataclass(frozen=True)
-class ReasoningExample:
-    record_id: str
-    source_document: str
-    input_ids: tuple[int, ...]
-    target_ids: tuple[int, ...]
-    phase_ids: tuple[int, ...]
-    token_count: int
 
 
 @dataclass(frozen=True)
@@ -246,44 +234,6 @@ def to_native_documents(records: tuple[dict, ...] | list[dict], *, split: str,
         for row in records
     ]
     return validate_documents(documents)
-
-
-def encode_trajectory(record: dict, tokenizer: ByteBPE, *, context_size: int = 8192) -> ReasoningExample:
-    """Create a full-context teacher-forced sample with phase-specific target labels."""
-    text, phase_spans = serialize_trajectory(record)
-    token_ids, offsets = tokenizer.encode_with_offsets(text, boundaries=True)
-    input_ids = token_ids[:-1]
-    target_ids = token_ids[1:]
-    if len(input_ids) > context_size:
-        raise ValueError(
-            f"complete trajectory exceeds {context_size} tokens: "
-            f"{record['record_id']} has {len(input_ids)}"
-        )
-    phase_ids = [-1] * len(target_ids)
-    for target_index in range(1, len(token_ids)):
-        start, end = offsets[target_index]
-        if target_index == len(token_ids) - 1:
-            phase_ids[target_index - 1] = 5  # EOS belongs to Final Answer.
-            continue
-        if end <= start:
-            continue
-        for phase_index, (phase_start, phase_end) in enumerate(phase_spans):
-            if phase_start < end <= phase_end:
-                phase_ids[target_index - 1] = phase_index
-                break
-    for phase_index, (_, label) in enumerate(PHASES):
-        if phase_index not in phase_ids:
-            raise ValueError(f"no supervised tokens assigned to {label}: {record['record_id']}")
-    if any(value < -1 or value > 5 for value in phase_ids):
-        raise ValueError(f"invalid phase mask: {record['record_id']}")
-    return ReasoningExample(
-        record_id=record["record_id"],
-        source_document=record["source_document"],
-        input_ids=tuple(input_ids),
-        target_ids=tuple(target_ids),
-        phase_ids=tuple(phase_ids),
-        token_count=len(input_ids),
-    )
 
 
 def load_reasoning_heldout_records(

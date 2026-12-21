@@ -87,7 +87,7 @@ def test_candidate_sampler_accepts_full_trajectory_generation_budget():
 
     result = sample(
         EndImmediatelyModel(), tokenizer, "Question:",
-        max_new_tokens=6144, greedy=True,
+        max_new_tokens=7000, greedy=True,
     )
     assert result["terminated"] is True
     assert result["token_ids"] == [2]

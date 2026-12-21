@@ -112,7 +112,10 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         available = {d['id']: d['sha256'] for d in records}
         if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
             raise ValueError('candidate sources changed')
-        presentations = child['step'] * child['protocol']['batch_size'] * child['protocol']['sequence_length']
+        replay_unit = child.get('replay_unit', 'rows' if child['protocol'].get('answer_masked') else 'tokens')
+        presentations_per_step = (child['protocol']['batch_size'] if replay_unit in {'examples', 'rows'}
+                                  else child['protocol']['batch_size'] * child['protocol']['sequence_length'])
+        presentations = child['step'] * presentations_per_step
         replay_pct = child.get('replay_policy_percent', 15)
         if (child['replay_presented'] != presentations * replay_pct // 100 or
             child['replay_presented'] + child['new_presented'] != presentations):

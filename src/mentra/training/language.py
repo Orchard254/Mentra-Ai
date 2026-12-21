@@ -278,6 +278,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if options.phase_balanced and (options.answer_masked or 'reasoning' not in options.stages):
         raise ValueError('six-phase training requires the reasoning stage and full unmasked trajectories')
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
+    phase_aware_batch_mode = (train_data.phase_ids is not None or
+                              (replay_data is not None and replay_data.phase_ids is not None))
     dev_data = (answer_windows(development, tokenizer, options.sequence_length, split='development')
                 if options.answer_masked else
                 windows(development, tokenizer, options.sequence_length, split='development'))
@@ -304,11 +306,11 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
-        budget = options.batch_size if options.answer_masked or options.phase_balanced else options.batch_size * options.sequence_length
+        budget = options.batch_size if options.answer_masked or phase_aware_batch_mode else options.batch_size * options.sequence_length
         old_budget = (step * budget * options.replay_percent // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
         phase_ids = None
-        if options.phase_balanced:
+        if phase_aware_batch_mode:
             x, y, phase_ids = sample_complete_rows(micro_train_data, new_budget, rng) if new_budget else (None, None, None)
             if old_budget:
                 old_x, old_y, old_phase_ids = sample_complete_rows(replay_data, old_budget, rng)
@@ -351,7 +353,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
             optimizer.step()
         global_step += 1
-        tokens_seen += int((y != 0).sum()) if options.phase_balanced else budget
+        tokens_seen += int((y != 0).sum()) if phase_aware_batch_mode else budget
         new_presented += new_budget
         replay_presented += old_budget
         if step % options.eval_every == 0 or step == stop:
@@ -388,6 +390,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'new_presented': new_presented, 'replay_ids': replay_ids,
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': options.replay_percent if replay else 0,
+                          'replay_unit': 'examples' if phase_aware_batch_mode else ('rows' if options.answer_masked else 'tokens'),
                           'instructional_updates': current_updates, 'early_stopped': early_stopped}
             last_checkpoint = save(checkpoint, output)
             if early_stopped:

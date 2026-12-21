@@ -83,41 +83,50 @@ def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str)
         raise ValueError("mixed or incorrect source split")
     rows, labels, identities, phase_rows = [], [], [], []
     annotated = [isinstance(doc.get("phase_spans"), list) for doc in records]
-    if any(annotated) and not all(annotated):
-        raise ValueError("a lesson cannot mix phase-annotated and ordinary documents")
     if any(annotated):
         for doc in records:
-            ids, offsets = tokenizer.encode_with_offsets(doc["text"], boundaries=True)
-            x, y = ids[:-1], ids[1:]
-            if len(x) > length:
-                raise ValueError(
-                    f"complete reasoning trajectory exceeds {length} tokens; refusing truncation: {doc['id']}"
-                )
-            spans = doc["phase_spans"]
-            if (len(spans) != 6 or [item.get("phase_id") for item in spans] != list(range(6))
-                    or any(type(item.get("start_byte")) is not int or type(item.get("end_byte")) is not int
-                           or item["start_byte"] < 0 or item["start_byte"] >= item["end_byte"]
-                           for item in spans)):
-                raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
-            phase_ids = [-1] * len(y)
-            for target_index in range(1, len(ids)):
-                start, end = offsets[target_index]
-                if target_index == len(ids) - 1:
-                    phase_ids[target_index - 1] = 5
-                    continue
-                if end <= start:
-                    continue
-                for span in spans:
-                    if span["start_byte"] < end <= span["end_byte"]:
-                        phase_ids[target_index - 1] = span["phase_id"]
-                        break
-            if set(phase_ids) - {-1, 0, 1, 2, 3, 4, 5} or any(i not in phase_ids for i in range(6)):
-                raise ValueError("one or more reasoning phases have no supervised targets: " + doc["id"])
-            pad = length - len(x)
-            rows.append(x + [0] * pad)
-            labels.append(y + [0] * pad)
-            phase_rows.append(phase_ids + [-1] * pad)
-            identities.append(doc["id"])
+            if isinstance(doc.get("phase_spans"), list):
+                ids, offsets = tokenizer.encode_with_offsets(doc["text"], boundaries=True)
+                x, y = ids[:-1], ids[1:]
+                if len(x) > length:
+                    raise ValueError(
+                        f"complete reasoning trajectory exceeds {length} tokens; refusing truncation: {doc['id']}"
+                    )
+                spans = doc["phase_spans"]
+                if (len(spans) != 6 or [item.get("phase_id") for item in spans] != list(range(6))
+                        or any(type(item.get("start_byte")) is not int or type(item.get("end_byte")) is not int
+                               or item["start_byte"] < 0 or item["start_byte"] >= item["end_byte"]
+                               for item in spans)):
+                    raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
+                phase_ids = [-1] * len(y)
+                for target_index in range(1, len(ids)):
+                    start, end = offsets[target_index]
+                    if target_index == len(ids) - 1:
+                        phase_ids[target_index - 1] = 5
+                        continue
+                    if end <= start:
+                        continue
+                    for span in spans:
+                        if span["start_byte"] < end <= span["end_byte"]:
+                            phase_ids[target_index - 1] = span["phase_id"]
+                            break
+                if set(phase_ids) - {-1, 0, 1, 2, 3, 4, 5} or any(i not in phase_ids for i in range(6)):
+                    raise ValueError("one or more reasoning phases have no supervised targets: " + doc["id"])
+                pad = length - len(x)
+                rows.append(x + [0] * pad)
+                labels.append(y + [0] * pad)
+                phase_rows.append(phase_ids + [-1] * pad)
+                identities.append(doc["id"])
+            else:
+                ids = tokenizer.encode(doc["text"], boundaries=True)
+                for start in range(0, len(ids) - 1, length):
+                    segment = ids[start:start + length + 1]
+                    x, y = segment[:-1], segment[1:]
+                    pad = length - len(x)
+                    rows.append(x + [0] * pad)
+                    labels.append(y + [0] * pad)
+                    phase_rows.append([-1] * len(y) + [-1] * pad)
+                    identities.append(doc["id"])
         return Windows(torch.tensor(rows, dtype=torch.long), torch.tensor(labels, dtype=torch.long),
                        tuple(identities), source_digest(records),
                        torch.tensor(phase_rows, dtype=torch.long))

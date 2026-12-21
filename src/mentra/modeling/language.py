@@ -60,7 +60,7 @@ class RMSNorm(nn.Module):
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
         normalized = x.float() * torch.rsqrt(x.float().square().mean(-1, keepdim=True) + self.eps)
-        return normalized.to(x.dtype) * self.weight
+        return normalized.to(x.dtype) * self.weight.to(dtype=x.dtype)
 
 
 def rotary(x: torch.Tensor, base: float) -> torch.Tensor:
@@ -137,6 +137,8 @@ class LanguageModel(nn.Module):
             raise ValueError("empty/pad-only rows are invalid")
         valid = tokens != 0
         x = self.embedding(tokens)
+        if x.device.type == "cuda" and torch.is_autocast_enabled():
+            x = x.to(torch.float16)
         for block in self.blocks:
             if self.gradient_checkpointing and self.training:
                 x = checkpoint(block, x, valid, use_reentrant=False)

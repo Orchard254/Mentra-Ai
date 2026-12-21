@@ -207,8 +207,10 @@ def register_root(checkpoint: str | Path, directory: str | Path,
 
 
 def restore_ledger(record_file: str | Path, checkpoint: str | Path, directory: str | Path) -> dict:
-    """Relocate an acceptance record to a verified copy; never modify weight bytes."""
-    old = json.loads(Path(record_file).read_text())
+    """Relocate one accepted head and preserve every verifiable decision ancestor."""
+    record_path = Path(record_file)
+    source_directory = record_path.parent
+    old = json.loads(record_path.read_text(encoding='utf-8'))
     if (old.get('schema') != 'mentra-v2-development-acceptance' or old.get('status') != 'accepted_development' or
         old.get('digest') != digest({k: v for k, v in old.items() if k != 'digest'})):
         raise ValueError('invalid original acceptance record')
@@ -216,12 +218,41 @@ def restore_ledger(record_file: str | Path, checkpoint: str | Path, directory: s
     restore_model(state)
     if old['weights_sha256'] != state['weights_sha256']:
         raise ValueError('restored weight identity mismatch')
+
+    ancestors = []
+    missing = []
+    expected_parent_checkpoint = old.get('parent_checkpoint_sha256')
+    previous = old.get('previous_decision_digest')
+    seen = {old['digest']}
+    while previous:
+        if previous in seen:
+            raise ValueError('original acceptance ledger contains a cycle')
+        seen.add(previous)
+        source = source_directory / ('decision-' + previous + '.json')
+        if not source.is_file():
+            missing.append(previous)
+            break
+        parent = json.loads(source.read_text(encoding='utf-8'))
+        if (parent.get('schema') != 'mentra-v2-development-acceptance'
+                or parent.get('status') != 'accepted_development'
+                or parent.get('digest') != previous
+                or parent['digest'] != digest({k: v for k, v in parent.items() if k != 'digest'})
+                or parent.get('checkpoint_sha256') != expected_parent_checkpoint):
+            raise ValueError('original acceptance ledger contains an invalid parent decision')
+        ancestors.append(parent)
+        expected_parent_checkpoint = parent.get('parent_checkpoint_sha256')
+        previous = parent.get('previous_decision_digest')
+
     with ledger_lock(directory) as path:
         if (path / 'accepted.json').exists():
             raise ValueError('restore requires a new ledger directory')
+        for ancestor in ancestors:
+            atomic_json(ancestor, path / ('decision-' + ancestor['digest'] + '.json'))
         atomic_json(old, path / ('relocation-source-' + old['digest'] + '.json'))
         moved = {k: v for k, v in old.items() if k != 'digest'}
-        moved.update(checkpoint=str(Path(checkpoint).resolve()), relocated_from=old['digest'])
+        moved.update(checkpoint=str(Path(checkpoint).resolve()), relocated_from=old['digest'],
+                     history_complete=not missing, missing_history_ancestors=missing)
         moved['digest'] = digest(moved)
+        atomic_json(moved, path / ('decision-' + moved['digest'] + '.json'))
         atomic_json(moved, path / 'accepted.json')
         return moved

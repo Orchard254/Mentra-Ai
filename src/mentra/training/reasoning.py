@@ -8,7 +8,6 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import torch
-import torch.nn.functional as F
 
 from ..artifacts.language import weights_digest
 from ..data.reasoning import PHASES, encode_trajectory
@@ -169,6 +168,8 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
             torch.cuda.set_rng_state_all(state["cuda_rng"])
 
     latest_path = output / "latest.pt"
+    if resume_from is None and (latest_path.exists() or (output / "best.pt").exists()):
+        raise ValueError("reasoning output already contains a run; resume from latest.pt instead")
     latest_sha = (latest_path.with_suffix(latest_path.suffix + ".sha256").read_text(encoding="ascii").strip()
                   if latest_path.is_file() and latest_path.with_suffix(latest_path.suffix + ".sha256").is_file()
                   else None)

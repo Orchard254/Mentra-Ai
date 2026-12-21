@@ -25,7 +25,8 @@
       "test_module": "tests/unit/test_tokenization.py",
       "allowed_initial_py": [
         "byte.py",
-        "bpe.py"
+        "bpe.py",
+        "byte_level.py"
       ]
     },
     "modeling": {

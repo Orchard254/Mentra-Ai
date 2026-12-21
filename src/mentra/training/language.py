@@ -69,6 +69,7 @@ class LanguageOptions:
     max_runtime_seconds: float = 600.0
     allow_new_sources_with_frozen_tokenizer: bool = False
     answer_masked: bool = False
+    phase_balanced: bool = False
     development_ids: tuple[str, ...] = ()
     early_stopping_patience: int = 5
     early_stopping_min_delta: float = 0.001
@@ -272,6 +273,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         micro_train_data = windows(micro_training, tokenizer, options.sequence_length, split='train')
     if not len(micro_train_data.inputs):
         raise ValueError('teacher micro-update has no usable TRAIN windows')
+    if options.phase_balanced != (train_data.phase_ids is not None):
+        raise ValueError('phase_balanced option must match the dataset phase annotations')
+    if options.phase_balanced and (options.answer_masked or 'reasoning' not in options.stages):
+        raise ValueError('six-phase training requires the reasoning stage and full unmasked trajectories')
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     dev_data = (answer_windows(development, tokenizer, options.sequence_length, split='development')
                 if options.answer_masked else
@@ -299,10 +304,18 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
-        budget = options.batch_size if options.answer_masked else options.batch_size * options.sequence_length
+        budget = options.batch_size if options.answer_masked or options.phase_balanced else options.batch_size * options.sequence_length
         old_budget = (step * budget * options.replay_percent // 100 - replay_presented) if replay_data else 0
         new_budget = budget - old_budget
-        if options.answer_masked:
+        phase_ids = None
+        if options.phase_balanced:
+            x, y, phase_ids = sample_complete_rows(micro_train_data, new_budget, rng) if new_budget else (None, None, None)
+            if old_budget:
+                old_x, old_y, old_phase_ids = sample_complete_rows(replay_data, old_budget, rng)
+                x, y, phase_ids = ((old_x, old_y, old_phase_ids) if x is None else
+                                   (torch.cat((x, old_x)), torch.cat((y, old_y)),
+                                    torch.cat((phase_ids, old_phase_ids))))
+        elif options.answer_masked:
             x, y = sample_rows(micro_train_data, new_budget, rng) if new_budget else (None, None)
             if old_budget:
                 old_x, old_y = sample_rows(replay_data, old_budget, rng)
@@ -316,12 +329,15 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 x = torch.cat((pad(x, (0, width - x.shape[1])), pad(old_x, (0, width - old_x.shape[1]))))
                 y = torch.cat((pad(y, (0, width - y.shape[1])), pad(old_y, (0, width - old_y.shape[1]))))
         x, y = x.to(device), y.to(device)
+        if phase_ids is not None:
+            phase_ids = phase_ids.to(device)
         model.train()
         for group in optimizer.param_groups:
             group['lr'] = learning_rate(step, options)
         optimizer.zero_grad(set_to_none=True)
         with _attention_context(device), _autocast(device):
-            _, loss = model(x, y)
+            logits, _ = model(x)
+            loss = _lesson_batch_loss(logits, y, phase_ids)
         if not bool(torch.isfinite(loss)):
             raise RuntimeError('nonfinite training loss')
         if device.type == 'cuda':
@@ -335,7 +351,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
             optimizer.step()
         global_step += 1
-        tokens_seen += budget
+        tokens_seen += int((y != 0).sum()) if options.phase_balanced else budget
         new_presented += new_budget
         replay_presented += old_budget
         if step % options.eval_every == 0 or step == stop:

@@ -219,6 +219,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
+    scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
     state = origin
     parent = state.get('parent')
     global_step = state.get('global_step', 0)
@@ -229,6 +230,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if saved:
         optimizer.load_state_dict(saved['optimizer'])
         _optimizer_to_device(optimizer, device)
+        if device.type == 'cuda' and saved.get('grad_scaler'):
+            scaler.load_state_dict(saved['grad_scaler'])
         rng.set_state(saved['sampler_rng'])
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
@@ -293,7 +296,6 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         if not bool(torch.isfinite(loss)):
             raise RuntimeError('nonfinite training loss')
         if device.type == 'cuda':
-            scaler = torch.cuda.amp.GradScaler()
             scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
             norm = torch.nn.utils.clip_grad_norm_(model.parameters(), options.clip_norm, error_if_nonfinite=True)
@@ -328,7 +330,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             early_stopped = es_patience_count >= options.early_stopping_patience
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
-                          'optimizer': optimizer.state_dict(), 'step': step, 'global_step': global_step,
+                          'optimizer': optimizer.state_dict(), 'grad_scaler': scaler.state_dict(),
+                          'step': step, 'global_step': global_step,
                           'tokens': tokens_seen, 'cpu_rng': torch.get_rng_state(), 'sampler_rng': rng.get_state(),
                           'python_rng': random.getstate(), 'protocol': protocol, 'sources': sources,
                           'loss_history': history, 'weights_sha256': current_hash, 'parent': parent,

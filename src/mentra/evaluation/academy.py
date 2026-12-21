@@ -105,7 +105,9 @@ def practice_report(model, tokenizer, corpus, identities: tuple[str, ...], stage
     items = []
     for row in corpus.practice(identities, stage):
         output = sample(model, tokenizer, row['prompt'], max_new_tokens=16)
-        normalized = lambda value: re.sub(r'\s+', ' ', value).strip().casefold()
+        def normalized(value: str) -> str:
+            return re.sub(r'\s+', ' ', value).strip().casefold()
+
         items.append({**row, 'output': output, 'correct': normalized(output['continuation']) == normalized(row['answer']),
                       'grading_scope': 'exact authored reference only, not a general semantic error judgment'})
     return {'schema': 'mentra-academy-practice-v1', 'corpus_sha256': corpus.sha256, 'weights_sha256': weights_digest(model), 'split': 'train', 'items': items}

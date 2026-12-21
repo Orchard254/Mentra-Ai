@@ -1,73 +1,98 @@
 # Mentra Dataset 01 — Six-Phase Reasoning
 
-This directory is the canonical destination for Dataset 01. The full corpus is prepared
-and audited, but **its JSONL records are not yet committed here**. Do not train from this
-directory until the complete train, development, held-out test, quarantine and quality
-files are present and their hashes match the manifest.
+This is the **single canonical Dataset 01 curriculum** for Mentra V2. Corrections and
+expansions are made in place under `datasets/curricula/reasoning/`; do not create
+parallel pilots, numbered versions, or context-specific copies.
 
-## Canonical corpus being integrated
+## Objective and phase order
 
-- Training: 1,664 complete trajectories.
-- Development: 320 complete trajectories.
-- Held-out test: 400 source-document-held-out trajectories.
-- Quarantine: 18 incomplete records missing Phase 6.
-- Factual review queue: 32 training-only records (duplicates by record ID are intentional).
+Train Mentra to produce one complete, ordered response through:
 
-The split unit is the source document: 21 training, 4 development and 5 held-out test
-documents, with zero cross-split document overlap.
+1. Intent Recognition (`intent_recognition`)
+2. Conceptual Analysis (`conceptual_analysis`)
+3. Step-by-Step Reasoning (`step_by_step_reasoning`)
+4. Comparative Analysis (`comparative_analysis`)
+5. Validation (`validation`)
+6. Final Answer (`final_answer`)
 
-## Six supervised phases
+Dataset 02 remains separate and teaches QUEST/metacognition after this reasoning
+stage. Dataset 01 does not include confidence calibration, uncertainty recognition,
+error detection, self-correction, strategy selection, or reasoning monitoring as
+separate objectives.
 
-1. Intent Recognition
-2. Conceptual Analysis
-3. Step-by-Step Reasoning
-4. Comparative Analysis
-5. Validation
-6. Final Answer
+## Canonical data
 
-Dataset 02 / QUEST remains a later training stage and is not included here.
+- `train/`: 1,664 complete trajectories.
+- `development/`: 320 complete trajectories; validation and checkpoint selection only.
+- `heldout_test/`: 400 source-document-held-out trajectories; final evaluation only.
+- `quarantine/`: 18 incomplete records missing Phase 6; never train on these.
+- `quality/`: 32 training-only records queued for factual/content review. These are
+  intentionally duplicated by ID from TRAIN and must not be counted as extra examples.
+- `manifest.json` and `sha256_manifest.json`: provenance, split integrity, tokenizer
+  identity, sequence-length audit and per-file integrity.
 
-## Context requirement: 8,192 tokens
+The split unit is the source document: 21 TRAIN documents, 4 DEVELOPMENT documents,
+and 5 HELD-OUT TEST documents. No source-document overlap exists across these splits.
 
-The frozen 4,096-token Mentra BPE tokenizer was used to audit all 2,384 complete
-trajectories using the question, six phase labels and all complete phase bodies,
-including BOS/EOS.
+## Long-context requirement
 
-| Measure | Tokens |
-|---|---:|
-| Mean | 3,836 |
-| Median | 3,839 |
-| 95th percentile | 4,698 |
-| 99th percentile | 5,295 |
-| Maximum | 6,650 |
-| Above 8,192 | 0 |
+The intended reasoning context is **8,192 tokens**. The frozen Mentra BPE tokenizer
+was used to audit all 2,384 complete trajectories with this serialization:
 
-The canonical archive manifest records the full-corpus audit of all 2,384 complete trajectories (1,664 train, 320 development, 400 held-out test): mean 3,836.2 tokens, median 3,839, 95th percentile 4,698, 99th percentile 5,295, maximum 6,650 and zero above 8,192. The longest trajectory leaves 1,542 tokens of headroom. The frozen tokenizer identity matches the manifest. Tokenizer SHA-256:
-`f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
-The tokenizer must remain frozen.
+```text
+Question:
+{question}
 
-## Runtime requirement for the 8,192-token profile
+Intent Recognition:
+{phase_1}
 
-The model configuration now exposes a dedicated `reasoning` profile at 8,192 tokens
-with the existing target model dimensions. This is an architecture/configuration change,
-not a completed training path. The generic V2 trainer currently limits sequence length to 1,024 and does not yet implement full-sequence CUDA mixed-precision reasoning training. The owner has selected Colab NVIDIA T4 as the training environment; local CPU training is no longer the intended training path.
+Conceptual Analysis:
+{phase_2}
 
-The intended Colab T4 path must use FP16 autocast with gradient scaling and explicitly
-preflight a memory-efficient SDPA backend. The T4 is compute capability 7.5; the standard
-FlashAttention-2 CUDA implementation targets Ampere-class GPUs and is not the correct
-assumption for T4. Do not allow an 8,192-token run to silently fall back to the quadratic
-math attention backend. The T4 preflight and complete-context forward/backward test are implemented in `src/mentra/training/reasoning.py`; they must pass on the actual Colab T4 before any Dataset 01 optimizer update. Do not route the full training corpus through the CPU trainer or reduce the 8,192 context to make it fit.
+Step-by-Step Reasoning:
+{phase_3}
+
+Comparative Analysis:
+{phase_4}
+
+Validation:
+{phase_5}
+
+Final Answer:
+{phase_6}
+
+```
+
+Results: mean 3,836 tokens; median 3,839; 95th percentile 4,698; 99th percentile
+5,295; maximum 6,650; **zero of 2,384 exceed 8,192**. Counts include BOS and EOS.
+The maximum observed trajectory has 1,542 tokens of remaining context capacity.
+
+Tokenizer: frozen `mentra-byte-bpe-v2`, vocabulary 4,096,
+SHA-256 `f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
+Do not refit or replace it. No token IDs or fixed-length windows are stored here;
+training tokenizes the complete source trajectories at runtime.
+
+Mentra's Transformer uses RoPE, which can represent dynamic positions, but this alone
+does not prove the 8,192-token training path is memory-safe or efficient. The model
+configuration, trainer, attention backend and Colab T4 execution path must all support
+the full context before the canonical training run. Never silently truncate a phase.
 
 ## Training contract
 
-Train on complete ordered trajectories, with the question as context and all six phases
-as supervised output. Replay whole trajectories across passes; randomize question order,
-never phase order. Use a per-trajectory mean of six phase-level token losses, then average trajectories across each optimizer accumulation group. Record six separate train and development losses. The canonical trainer is `src/mentra/training/reasoning.py`; its Colab launch notebook is `notebooks/train_reasoning_t4.ipynb`.
-This is teacher-forced supervised learning, not reinforcement learning.
+Use teacher-forced supervised next-token learning. Question tokens are context; all six
+ordered phase outputs are supervised targets. Replay complete trajectories across
+passes; randomize trajectory order but never reorder phases within a trajectory.
+Normalize the objective by phase so the long Step-by-Step Reasoning phase does not
+swamp the other phases. Report each phase's validation loss separately.
 
-**Canonical package checksum:** SHA-256 `4119409ff057e12a55f88d17aff9f6f08df030fe5a2744920400e92091b7a3ea` for the locally staged
-`mentra_reasoning_dataset.zip`. Verify this checksum before extracting or copying its
-contents into this directory. The package is complete and internally hash-verified.
+This is supervised learning with repeated exposure, not reinforcement learning. Dataset
+structure and loss reduction are not evidence of reasoning mastery; use independent
+unfamiliar questions and the sealed test split for evaluation.
 
-**Repository upload state:** the corpus shards are not yet committed here. The canonical archive remains the single source package until the full shard set can be committed atomically. No partial corpus is represented as canonical. Factual review is still incomplete, and no training run
-has started.
+## Quality status
+
+Structural integrity, per-shard hashes, phase completeness, unique record IDs and
+source-document split isolation have been checked. Factual review remains incomplete;
+the 32-record queue is the initial review scope. Educational content in health, legal,
+political and other professional domains must not be treated as verified professional
+advice.

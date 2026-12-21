@@ -159,3 +159,84 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
             'limitations': ['public development, not sealed confirmation',
                             'repetition/punctuation are surface measures, not understanding',
                             'low loss or changed weights do not establish grammatical paragraphs']}
+
+
+def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *,
+                              dataset_manifest_sha256: str,
+                              max_generation_examples: int = 4,
+                              max_new_tokens: int = 512,
+                              device: str = "cuda:0",
+                              output_path: str | None = None) -> dict:
+    """Post-candidate diagnostics on sealed six-phase records; never selects or accepts weights."""
+    import hashlib
+    import re
+
+    from ..artifacts.language import atomic_json, file_sha256, load, restore_model
+    from ..data.documents import windows
+    from ..inference.language import sample
+
+    if (not re.fullmatch(r"[0-9a-f]{64}", dataset_manifest_sha256)
+            or not records or any(row.get("split") != "sealed" for row in records)):
+        raise ValueError("sealed reasoning evaluation requires hashed manifest identity and sealed-only records")
+    if max_generation_examples < 0 or max_new_tokens < 1:
+        raise ValueError("invalid sealed generation budget")
+    state = load(checkpoint)
+    if (state["config"].get("profile") != "student" or state["config"].get("context_size") != 8192
+            or state["tokenizer_sha256"] != tokenizer.sha256):
+        raise ValueError("sealed reasoning evaluation requires the canonical 8K student and its exact tokenizer")
+    candidate_checkpoint_sha256 = file_sha256(checkpoint)
+    model = restore_model(state)
+    target_device = torch.device(device)
+    if target_device.type == "cuda" and not torch.cuda.is_available():
+        raise RuntimeError("requested CUDA device is unavailable for sealed reasoning evaluation")
+    model.to(target_device)
+    data = windows(records, tokenizer, 8192, split="sealed")
+    metrics = next_token_metrics(model, data, max_rows=None)
+
+    per_domain = {}
+    for domain in sorted({row.get("domain", "unknown") for row in records}):
+        subset = [row for row in records if row.get("domain", "unknown") == domain]
+        domain_data = windows(subset, tokenizer, 8192, split="sealed")
+        per_domain[domain] = next_token_metrics(model, domain_data, max_rows=None)
+
+    examples = []
+    if max_generation_examples:
+        selected = []
+        seen_domains = set()
+        for row in records:
+            domain = row.get("domain", "unknown")
+            if domain not in seen_domains:
+                selected.append(row)
+                seen_domains.add(domain)
+            if len(selected) == max_generation_examples:
+                break
+        for row in selected:
+            marker = "Intent Recognition:\\n"
+            if marker not in row["text"]:
+                raise ValueError("sealed reasoning sample lacks the first phase heading: " + row["id"])
+            prompt = row["text"].split(marker, 1)[0] + marker
+            examples.append({
+                "record_id": row["id"],
+                "domain": row.get("domain", "unknown"),
+                "generation": sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True),
+            })
+
+    report = {
+        "schema": "mentra-native-sealed-reasoning-diagnostic-v1",
+        "checkpoint_sha256": candidate_checkpoint_sha256,
+        "weights_sha256": state["weights_sha256"],
+        "tokenizer_sha256": tokenizer.sha256,
+        "dataset_manifest_sha256": dataset_manifest_sha256,
+        "sealed_records": len(records),
+        "loss": metrics["loss"],
+        "per_phase_losses": metrics["phase_losses"],
+        "per_domain": per_domain,
+        "samples": examples,
+        "selection_used": False,
+        "hyperparameter_tuning_used": False,
+        "acceptance_authority": False,
+        "scope": "sealed diagnostic only; not used for training, checkpoint selection, tuning or automatic mastery acceptance",
+    }
+    if output_path is not None:
+        atomic_json(report, output_path)
+    return report

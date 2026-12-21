@@ -188,6 +188,57 @@ def serialize_trajectory(record: dict) -> tuple[str, tuple[tuple[int, int], ...]
     return text, tuple(spans)
 
 
+def to_native_document(record: dict, *, split: str, storage_location: str) -> dict:
+    """Adapt a six-phase record to the single native V2 document/provenance schema.
+
+    Phase spans are UTF-8 byte offsets into the exact serialized text. The native
+    trainer consumes those spans; it does not use a second reasoning checkpoint
+    format or tokenizer.
+    """
+    if split not in {"train", "development", "sealed"}:
+        raise ValueError("reasoning document split must be train, development or sealed")
+    if not isinstance(storage_location, str) or not storage_location.strip():
+        raise ValueError("native reasoning documents require a storage location")
+    text, spans = serialize_trajectory(record)
+    domain = str(record.get("domain", "general_reasoning")).strip() or "general_reasoning"
+    source = record["source_document"]
+    digest = _sha256(text.encode("utf-8"))
+    return {
+        "id": record["record_id"],
+        "text": text,
+        "license": "owner-authorized",
+        "consent": "Owner-authorized source material for internal Mentra curriculum use; see Dataset 01 rights manifest.",
+        "provenance": f"Dataset01:{source}",
+        "sha256": digest,
+        "language": "en",
+        "stage": "reasoning",
+        "family": f"{split}:{source}",
+        "template_family": f"{split}:reasoning:{domain}",
+        "version": "1.0.0",
+        "storage_location": storage_location,
+        "split": split,
+        "approved": True,
+        "source_document": source,
+        "domain": domain,
+        "phase_spans": [
+            {"phase_id": index, "start_byte": start, "end_byte": end}
+            for index, (start, end) in enumerate(spans)
+        ],
+    }
+
+
+def to_native_documents(records: tuple[dict, ...] | list[dict], *, split: str,
+                        storage_location: str) -> list[dict]:
+    """Adapt a split without merging source families or altering record text."""
+    from .documents import validate_documents
+
+    documents = [
+        to_native_document(row, split=split, storage_location=storage_location)
+        for row in records
+    ]
+    return validate_documents(documents)
+
+
 def encode_trajectory(record: dict, tokenizer: ByteBPE, *, context_size: int = 8192) -> ReasoningExample:
     """Create a full-context teacher-forced sample with phase-specific target labels."""
     text, phase_spans = serialize_trajectory(record)

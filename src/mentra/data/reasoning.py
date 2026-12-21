@@ -40,6 +40,10 @@ def _sha256(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
+def _normalize_question(value: str) -> str:
+    return " ".join(value.split()).casefold()
+
+
 def _read_jsonl(path: Path) -> list[dict]:
     rows = []
     for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
@@ -134,9 +138,8 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
         raise ValueError("duplicate record IDs inside a data split")
     if set(train_ids) & set(development_ids):
         raise ValueError("record ID leakage between TRAIN and DEVELOPMENT")
-    normalize_question = lambda value: " ".join(value.split()).casefold()
-    train_questions = [normalize_question(row["question"]) for row in train]
-    development_questions = [normalize_question(row["question"]) for row in development]
+    train_questions = [_normalize_question(row["question"]) for row in train]
+    development_questions = [_normalize_question(row["question"]) for row in development]
     if (len(set(train_questions)) != len(train_questions)
             or len(set(development_questions)) != len(development_questions)
             or set(train_questions) & set(development_questions)):
@@ -247,10 +250,9 @@ def load_reasoning_heldout_records(
     heldout_ids = set(ids)
     if heldout_ids & (train_ids | development_ids):
         raise ValueError("record-ID leakage into HELD-OUT TEST")
-    normalize_question = lambda value: " ".join(value.split()).casefold()
-    heldout_questions = [normalize_question(row["question"]) for row in heldout]
-    train_questions = {normalize_question(row["question"]) for row in corpus.train}
-    development_questions = {normalize_question(row["question"]) for row in corpus.development}
+    heldout_questions = [_normalize_question(row["question"]) for row in heldout]
+    train_questions = {_normalize_question(row["question"]) for row in corpus.train}
+    development_questions = {_normalize_question(row["question"]) for row in corpus.development}
     if (len(set(heldout_questions)) != len(heldout_questions)
             or set(heldout_questions) & (train_questions | development_questions)):
         raise ValueError("duplicate or cross-split question leakage into HELD-OUT TEST")

@@ -134,8 +134,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     output = Path(output)
     cfg = (LanguageConfig.smoke() if options.profile == 'smoke' else
            LanguageConfig.foundation() if options.profile == 'foundation' else LanguageConfig.student())
-    if cfg.profile == 'target' and tokenizer.vocab_size != 4096:
-        raise ValueError('canonical V2 needs the frozen 4096-ID tokenizer')
+    if cfg.profile != 'smoke' and tokenizer.vocab_size != 4096:
+        raise ValueError('the maintained student requires the frozen 4096-ID tokenizer')
     training = select(records, 'train', options.stages)
     if options.training_ids:
         training = [d for d in training if d['id'] in options.training_ids]

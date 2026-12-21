@@ -30,8 +30,21 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         state = load(parent['checkpoint'], expected_sha256=parent['checkpoint_sha256'])
         if options.lesson_id == state['lesson_id']:
             raise ValueError('new lesson requires a different lesson ID; use exact recovery instead')
-        if state['tokenizer_sha256'] != tokenizer.sha256 or state['config']['profile'] != options.profile:
-            raise ValueError('new lesson cannot change tokenizer/model lineage')
+        if state['tokenizer_sha256'] != tokenizer.sha256:
+            raise ValueError('new lesson cannot change the frozen tokenizer lineage')
+        parent_config = state['config']
+        if parent_config['profile'] != options.profile:
+            allowed_extension = (
+                parent_config['profile'] == 'foundation' and options.profile == 'student'
+                and parent_config['vocab_size'] == 4096
+                and parent_config['n_layers'] == 4
+                and parent_config['d_model'] == 256
+                and parent_config['n_heads'] == 4
+                and parent_config['intermediate'] == 768
+                and parent_config['context_size'] == 512
+            )
+            if not allowed_extension:
+                raise ValueError('only the approved foundation-to-student RoPE context extension is permitted')
         if asdict(policy) != parent['policy']:
             raise ValueError('changing curriculum acceptance policy requires a documented amendment')
         available = {d['id']: d['sha256'] for d in records}
@@ -52,8 +65,18 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         origin = {**state, 'replay_ids': old_ids, 'retention_ids': retention_ids,
                   'parent': {'sha256': parent['checkpoint_sha256'], 'weights_sha256': parent['weights_sha256'],
                              'lesson_id': state['lesson_id'], 'path': parent['checkpoint']}}
+        if options.profile == 'student' and state['config']['profile'] == 'foundation':
+            from dataclasses import asdict
+            from ..modeling.language import LanguageConfig
+            extended = LanguageConfig.student()
+            origin['config'] = asdict(extended)
+            origin['protocol'] = {**state['protocol'], 'profile': 'student'}
+            if not all(origin['config'][key] == state['config'][key]
+                       for key in ('vocab_size', 'n_layers', 'd_model', 'n_heads', 'intermediate')):
+                raise RuntimeError('context extension unexpectedly changed student parameter shapes')
         model = restore_model(state)
-        before = retention_metrics(model, records, tokenizer, retention_ids, options.sequence_length)
+        retention_length = min(options.sequence_length, state['config']['context_size'])
+        before = retention_metrics(model, records, tokenizer, retention_ids, retention_length)
         prior_sample = sample(model, tokenizer, 'The', max_new_tokens=24)
         atomic_json({'parent': parent, 'policy': asdict(policy), 'options': asdict(options),
                      'retention_before': before, 'replay_percent': 15, 'optimizer_reset': True},
@@ -61,7 +84,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         report = train(records, tokenizer, output, options, _continuation=origin)
         child = load(report['checkpoint'])
         candidate_model = restore_model(child)
-        after = retention_metrics(candidate_model, records, tokenizer, retention_ids, options.sequence_length)
+        after = retention_metrics(candidate_model, records, tokenizer, retention_ids, retention_length)
         decision = record_decision(directory, report['checkpoint'], child, before=before, after=after,
                                    policy=policy, parent=parent)
         result = {**report, 'decision': decision, 'retention_before': before, 'retention_after': after,
@@ -81,8 +104,11 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         child = load(checkpoint)
         if not child['parent'] or child['parent']['sha256'] != parent['checkpoint_sha256']:
             raise ValueError('recovered candidate does not belong to current accepted parent')
-        if child['tokenizer_sha256'] != tokenizer.sha256 or child['config'] != state['config']:
-            raise ValueError('recovered candidate tokenizer/model mismatch')
+        same_parameterization = all(child['config'].get(key) == state['config'].get(key) for key in (
+            'vocab_size', 'n_layers', 'd_model', 'n_heads', 'intermediate', 'dropout', 'norm_eps', 'rope_base'
+        ))
+        if child['tokenizer_sha256'] != tokenizer.sha256 or not same_parameterization:
+            raise ValueError('recovered candidate tokenizer/model parameterization mismatch')
         available = {d['id']: d['sha256'] for d in records}
         if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
             raise ValueError('candidate sources changed')
@@ -92,7 +118,7 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
             child['replay_presented'] + child['new_presented'] != presentations):
             raise ValueError('recovered candidate replay accounting mismatch')
         ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
-        length = child['protocol']['sequence_length']
+        length = min(child['protocol']['sequence_length'], state['config']['context_size'])
         before = retention_metrics(restore_model(state), records, tokenizer, ids, length)
         after = retention_metrics(restore_model(child), records, tokenizer, ids, length)
         return record_decision(directory, checkpoint, child, before=before, after=after,

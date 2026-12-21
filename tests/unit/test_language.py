@@ -68,20 +68,28 @@ def test_pad_ignored_backward_and_state_restore():
     torch.testing.assert_close(model(x[:, :3])[0], model(x)[0][:, :3], rtol=1e-5, atol=1e-6)
 
 
-def test_reasoning_profile_uses_full_8192_context_without_parameter_growth():
-    cfg = LanguageConfig.reasoning()
-    target = LanguageConfig()
-    assert cfg.context_size == 8192
-    assert (cfg.vocab_size, cfg.n_layers, cfg.d_model, cfg.n_heads, cfg.intermediate) == (
-        target.vocab_size, target.n_layers, target.d_model, target.n_heads, target.intermediate
+def test_canonical_student_extends_context_without_new_parameters():
+    foundation = LanguageConfig.foundation()
+    student = LanguageConfig.student()
+    foundation_model = LanguageModel(foundation)
+    student_model = LanguageModel(student)
+    student_model.load_state_dict(foundation_model.state_dict(), strict=True)
+    assert foundation.context_size == 512
+    assert student.context_size == 8192
+    assert student.profile == "student"
+    assert foundation_model.parameter_count() == student_model.parameter_count() == 4458752
+    assert foundation_model.parameter_count() == sum(
+        tensor.numel() for tensor in foundation_model.state_dict().values()
+    ) - foundation_model.embedding.weight.numel()
+    torch.testing.assert_close(
+        foundation_model.embedding.weight, student_model.embedding.weight, rtol=0, atol=0
     )
-    assert cfg.profile == "reasoning"
-    values = torch.randn(1, cfg.n_heads, cfg.context_size, cfg.d_model // cfg.n_heads)
-    rotated = rotary(values, cfg.rope_base)
+    values = torch.randn(1, student.n_heads, student.context_size, student.d_model // student.n_heads)
+    rotated = rotary(values, student.rope_base)
     assert rotated.shape == values.shape
     torch.testing.assert_close(values.square().sum(-1), rotated.square().sum(-1), rtol=1e-5, atol=1e-4)
     with pytest.raises(ValueError):
-        LanguageConfig(profile="reasoning", context_size=4096)
+        LanguageConfig(profile="student", context_size=4096)
 
 
 def test_rmsnorm_preserves_fp16_activation_dtype():

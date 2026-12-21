@@ -46,7 +46,7 @@ def _utf8_continuation_needed(tokenizer: ByteBPE, generated: list[int]) -> bool:
 @torch.no_grad()
 def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
            seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
-    if not 0 <= max_new_tokens <= 4096 or not math.isfinite(temperature) or temperature <= 0:
+    if not 0 <= max_new_tokens <= 6144 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')
     ids = [1, *tokenizer.encode(prompt)]
     parameters = getattr(model, "parameters", None)

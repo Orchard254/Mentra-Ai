@@ -249,6 +249,10 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
     output.mkdir(parents=True, exist_ok=True)
     if not train_records or not development_records:
         raise ValueError("reasoning training requires TRAIN and DEVELOPMENT records")
+    if len({row["record_id"] for row in train_records}) != len(train_records):
+        raise ValueError("duplicate record IDs inside TRAIN")
+    if len({row["record_id"] for row in development_records}) != len(development_records):
+        raise ValueError("duplicate record IDs inside DEVELOPMENT")
     if {row["record_id"] for row in train_records} & {row["record_id"] for row in development_records}:
         raise ValueError("record leakage between TRAIN and DEVELOPMENT")
     if {row["source_document"] for row in train_records} & {row["source_document"] for row in development_records}:
@@ -326,9 +330,11 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
                 state.update({"sampler_rng": generator.get_state(), "cpu_rng": torch.get_rng_state(),
                               "cuda_rng": torch.cuda.get_rng_state_all() if device.type == "cuda" else []})
                 digest = _atomic_torch_save(state, output / "latest.pt")
-                return {"status": "interrupted_checkpointed", "checkpoint": str(output / "latest.pt"),
-                        "checkpoint_sha256": digest, "epoch": epoch, "cursor": cursor,
-                        "global_step": global_step, "preflight": preflight}
+                report = {"status": "interrupted_checkpointed", "checkpoint": str(output / "latest.pt"),
+                          "checkpoint_sha256": digest, "epoch": epoch, "cursor": cursor,
+                          "global_step": global_step, "preflight": preflight}
+                (output / "run.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+                return report
 
             group = order[cursor:cursor + options.gradient_accumulation_steps]
             optimizer.zero_grad(set_to_none=True)
@@ -411,7 +417,7 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
         if patience >= options.early_stopping_patience:
             break
 
-    return {
+    report = {
         "status": "candidate_only",
         "best_checkpoint": str(output / "best.pt"),
         "latest_checkpoint": str(output / "latest.pt"),
@@ -424,3 +430,5 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
         "heldout_test_used": False,
         "initial_weights_sha256": initial_hash,
     }
+    (output / "run.json").write_text(json.dumps(report, indent=2) + "\\n", encoding="utf-8")
+    return report

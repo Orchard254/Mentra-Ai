@@ -85,6 +85,14 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     hashes = json.loads(hashes_path.read_text(encoding="utf-8")).get("files")
     if not isinstance(hashes, dict) or not hashes:
         raise ValueError("invalid reasoning SHA-256 manifest")
+    actual_shards = {
+        path.relative_to(root).as_posix()
+        for folder in ("train", "development", "heldout_test", "quality", "quarantine")
+        for path in (root / folder).glob("*.jsonl")
+    }
+    hashed_shards = {relative for relative in hashes if relative.endswith(".jsonl")}
+    if actual_shards != hashed_shards:
+        raise ValueError("dataset contains missing or unmanifested JSONL shards")
     for relative, expected in hashes.items():
         if relative == "README.md":
             continue  # Repository documentation may add operational guidance.
@@ -96,8 +104,10 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     tokenizer = manifest.get("tokenizer", {})
     if tokenizer.get("sha256") != "f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad":
         raise ValueError("Dataset 01 frozen tokenizer identity changed")
-    if manifest.get("model_context", {}).get("recommended_window") != 8192:
-        raise ValueError("Dataset 01 context contract is not 8192")
+    context = manifest.get("model_context", {})
+    stats = context.get("measured_statistics", {})
+    if context.get("recommended_window") != 8192 or stats.get("maximum_tokens") != 6650 or stats.get("over_8192") != 0:
+        raise ValueError("Dataset 01 full-corpus context audit differs from the canonical manifest")
     if [item.get("key") for item in manifest.get("phase_order", [])] != [key for key, _ in PHASES]:
         raise ValueError("Dataset 01 phase order differs from the training contract")
 
@@ -121,8 +131,9 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
         raise ValueError("source-document leakage between TRAIN and DEVELOPMENT")
 
     counts = manifest.get("splits", {}).get("record_counts", {})
-    if len(train) != counts.get("train") or len(development) != counts.get("development"):
-        raise ValueError("TRAIN/DEVELOPMENT record counts differ from the manifest")
+    if (len(train) != counts.get("train") or len(development) != counts.get("development")
+            or counts.get("heldout_test") != 400):
+        raise ValueError("TRAIN/DEVELOPMENT/HELD-OUT record counts differ from the manifest")
     if len(train_sources) != 21 or len(development_sources) != 4:
         raise ValueError("TRAIN/DEVELOPMENT source-document counts differ from the manifest")
 

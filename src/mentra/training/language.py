@@ -233,6 +233,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             raise RuntimeError('measured target exceeds declared CPU/memory/runtime budget')
     torch.manual_seed(options.seed)
     random.seed(options.seed)
+    if device.type == 'cuda':
+        torch.cuda.manual_seed_all(options.seed)
     if _continuation:
         parent_cfg = origin.get('config', {})
         compatible = all(parent_cfg.get(key) == asdict(cfg)[key] for key in (
@@ -265,6 +267,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         rng.set_state(saved['sampler_rng'])
         torch.set_rng_state(saved['cpu_rng'])
         random.setstate(saved['python_rng'])
+        if device.type == 'cuda' and saved.get('cuda_rng') is not None:
+            torch.cuda.set_rng_state_all(saved['cuda_rng'])
     if options.answer_masked:
         train_data = answer_windows(training, tokenizer, options.sequence_length, split='train')
         micro_train_data = answer_windows(micro_training, tokenizer, options.sequence_length, split='train')
@@ -380,6 +384,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'optimizer': optimizer.state_dict(), 'grad_scaler': scaler.state_dict(),
                           'step': step, 'global_step': global_step,
                           'tokens': tokens_seen, 'cpu_rng': torch.get_rng_state(), 'sampler_rng': rng.get_state(),
+                          'cuda_rng': torch.cuda.get_rng_state_all() if device.type == 'cuda' else None,
                           'python_rng': random.getstate(), 'protocol': protocol, 'sources': sources,
                           'loss_history': history, 'weights_sha256': current_hash, 'parent': parent,
                           'lesson_id': options.lesson_id, 'initial_weights_sha256': initial_hash,

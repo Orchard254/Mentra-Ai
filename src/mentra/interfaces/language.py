@@ -125,6 +125,8 @@ def execute(args: argparse.Namespace) -> dict:
         from ..curriculum.planner import accepted
         from ..training.continuation import continue_lesson
         profile = accepted(args.ledger)['profile']
+        if profile == 'foundation':
+            profile = 'student'
         options = LanguageOptions(total_steps=args.steps, sequence_length=args.length,
             profile=profile, stages=(args.stage,), lesson_id=args.lesson_id, max_runtime_seconds=args.max_runtime)
         return continue_lesson(records, tokenizer, args.output, options, args.ledger)

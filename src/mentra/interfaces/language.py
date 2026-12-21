@@ -1,4 +1,4 @@
-"""Explicit V2 CLI; V1 commands retain their original behavior."""
+"""Canonical CLI for the single native V2 student lineage."""
 from __future__ import annotations
 
 import argparse

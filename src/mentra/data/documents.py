@@ -203,6 +203,17 @@ def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.
     return data.inputs[index], data.targets[index]
 
 
+def sample_complete_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
+    """Sample whole document trajectories, returning phase IDs or -1 for ordinary rows."""
+    if count < 1 or count > len(data.inputs):
+        raise ValueError("complete-row sample count outside available source rows")
+    index = torch.randperm(len(data.inputs), generator=rng)[:count]
+    x, y = data.inputs[index], data.targets[index]
+    phase_ids = (data.phase_ids[index] if data.phase_ids is not None
+                 else torch.full_like(y, -1))
+    return x, y, phase_ids
+
+
 def sample_tokens(data: Windows, budget: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor]:
     """Present exactly budget non-PAD labels; no context crosses document rows."""
     if budget < 1:

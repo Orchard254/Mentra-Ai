@@ -88,6 +88,8 @@ def evaluate_reasoning_candidate(
     phase_sums = [0.0] * len(PHASES)
     domain_sums: dict[str, list[float]] = {}
     domain_counts: dict[str, int] = {}
+    style_sums: dict[str, list[float]] = {}
+    style_counts: dict[str, int] = {}
     with _attention_context(device):
         for row, example in zip(heldout_records, examples):
             inputs = torch.tensor(example.input_ids, dtype=torch.long, device=device).unsqueeze(0)
@@ -98,6 +100,13 @@ def evaluate_reasoning_candidate(
             domain = str(row.get("domain") or "unspecified")
             sums = domain_sums.setdefault(domain, [0.0] * len(PHASES))
             domain_counts[domain] = domain_counts.get(domain, 0) + 1
+            style = (
+                "contains_misconception_clause"
+                if "correct the misconception that" in row["question"].casefold()
+                else "no_misconception_clause"
+            )
+            style_values = style_sums.setdefault(style, [0.0] * len(PHASES))
+            style_counts[style] = style_counts.get(style, 0) + 1
             for index, (key, label) in enumerate(PHASES):
                 mask = phase_ids == index
                 if not bool(mask.any()):
@@ -105,6 +114,7 @@ def evaluate_reasoning_candidate(
                 value = float(F.cross_entropy(logits[0, mask].float(), targets[mask]))
                 phase_sums[index] += value
                 sums[index] += value
+                style_values[index] += value
 
     count = len(examples)
     phase_losses = {
@@ -116,6 +126,16 @@ def evaluate_reasoning_candidate(
             for index, (key, _) in enumerate(PHASES)
         }
         for domain in sorted(domain_sums)
+    }
+    by_prompt_style = {
+        style: {
+            "examples": style_counts[style],
+            "phase_losses": {
+                key: style_sums[style][index] / style_counts[style]
+                for index, (key, _) in enumerate(PHASES)
+            },
+        }
+        for style in sorted(style_sums)
     }
     generation_rows: dict[str, dict] = {}
     for row in heldout_records:
@@ -160,6 +180,7 @@ def evaluate_reasoning_candidate(
         "loss": sum(phase_losses.values()) / len(PHASES),
         "phase_losses": phase_losses,
         "domain_phase_losses": by_domain,
+        "prompt_style_phase_losses": by_prompt_style,
         "generation_samples": generation_samples,
         "selection_used": False,
         "hyperparameter_tuning_used": False,

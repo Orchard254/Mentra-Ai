@@ -52,6 +52,7 @@ def test_reasoning_candidate_is_evaluable_without_converting_accepted_checkpoint
         _record("TEST-001", "test-source-a", "Mathematics"),
         _record("TEST-002", "test-source-b", "Physics"),
     ]
+    heldout[0]["question"] += " Correct the misconception that both examples must match."
     destination = tmp_path / "candidate" / "heldout-evaluation.json"
     report = evaluate_reasoning_candidate(
         run["best_checkpoint"],
@@ -66,6 +67,8 @@ def test_reasoning_candidate_is_evaluable_without_converting_accepted_checkpoint
     assert report["heldout_examples"] == 2
     assert set(report["phase_losses"]) == {key for key, _ in PHASES}
     assert set(report["domain_phase_losses"]) == {"Mathematics", "Physics"}
+    assert report["prompt_style_phase_losses"]["contains_misconception_clause"]["examples"] == 1
+    assert report["prompt_style_phase_losses"]["no_misconception_clause"]["examples"] == 1
     assert report["selection_used"] is False
     assert report["hyperparameter_tuning_used"] is False
     assert len(report["generation_samples"]) == 2

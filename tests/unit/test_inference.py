@@ -64,3 +64,30 @@ def test_greedy_sample_never_starts_with_a_raw_utf8_continuation_byte():
     assert result["token_ids"]
     assert all(not (0x80 <= token - 4 <= 0xBF) for token in result["token_ids"])
     assert "\ufffd" not in result["continuation"]
+
+
+
+def test_candidate_sampler_accepts_full_trajectory_generation_budget():
+    tokenizer = _ascii_tokenizer()
+
+    class EndImmediatelyModel:
+        training = False
+        cfg = type("Cfg", (), {"context_size": 16})()
+
+        def train(self, mode):
+            self.training = bool(mode)
+
+        def eval(self):
+            self.training = False
+
+        def __call__(self, tokens):
+            logits = torch.zeros(1, tokens.shape[1], tokenizer.vocab_size)
+            logits[0, -1, 2] = 10.0
+            return (logits,)
+
+    result = sample(
+        EndImmediatelyModel(), tokenizer, "Question:",
+        max_new_tokens=6144, greedy=True,
+    )
+    assert result["terminated"] is True
+    assert result["token_ids"] == [2]

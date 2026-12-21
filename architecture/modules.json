@@ -14,7 +14,8 @@
         "codes.py",
         "copying.py",
         "documents.py",
-        "academy.py"
+        "academy.py",
+        "reasoning.py"
       ]
     },
     "tokenization": {
@@ -51,7 +52,9 @@
         "language.py",
         "continuation.py",
         "academy_language.py",
-        "teacher_updates.py"
+        "teacher_updates.py",
+        "reasoning.py",
+        "reasoning_runtime.py"
       ]
     },
     "evaluation": {

@@ -112,3 +112,77 @@ def test_invalid_sources_and_leakage_fail(fault):
         docs[1]['split'] = 'development' if docs[0]['split'] == 'train' else 'train'
     with pytest.raises(ValueError):
         validate_documents(docs)
+
+
+
+def test_six_phase_documents_preserve_full_trajectory_spans_and_mix_with_replay():
+    import hashlib
+
+    from mentra.data.reasoning import PHASES, to_native_documents
+    from mentra.data.documents import sample_complete_rows
+
+    record = {
+        "record_id": "reasoning-train-001",
+        "source_document": "reasoning-workbook-a",
+        "domain": "mathematics",
+        "question": "A learner has 12 blocks and uses 5. How many remain?",
+        "phases": {
+            key: f"Phase {index + 1} reasons about the stated quantities and their relationship."
+            for index, (key, _) in enumerate(PHASES)
+        },
+    }
+    reasoning = to_native_documents(
+        [record], split="train", storage_location="datasets/curricula/reasoning/train.jsonl"
+    )[0]
+    ordinary = dict(load_documents(PATH)[0])
+    ordinary.update(
+        id="ordinary-replay-001",
+        stage="reasoning",
+        split="train",
+        family="train:ordinary-replay-family",
+        template_family="train:ordinary-replay-template",
+        text="The earlier lesson taught a reusable sentence pattern.",
+    )
+    ordinary["sha256"] = hashlib.sha256(ordinary["text"].encode()).hexdigest()
+    tokenizer = ByteBPE.fit([reasoning, ordinary], vocab_size=300)
+    data = windows([reasoning, ordinary], tokenizer, 8192, split="train")
+    assert data.inputs.shape == data.targets.shape == data.phase_ids.shape == (2, 8192)
+    phase_row = data.document_ids.index("reasoning-train-001")
+    ordinary_row = data.document_ids.index("ordinary-replay-001")
+    assert set(int(value) for value in data.phase_ids[phase_row].tolist()) == {-1, 0, 1, 2, 3, 4, 5}
+    assert set(data.phase_ids[ordinary_row].tolist()) == {-1}
+    x, y, labels = sample_complete_rows(data, 4, torch.Generator().manual_seed(5))
+    assert x.shape == y.shape == labels.shape == (4, 8192)
+    assert all(bool((labels[row] == phase).any()) for row in range(4) for phase in range(6)
+               if bool((labels[row] >= 0).any()))
+    with pytest.raises(ValueError, match="refusing truncation"):
+        windows([reasoning], tokenizer, 16, split="train")
+
+
+def test_six_phase_span_metadata_rejects_overlap_and_out_of_range():
+    import hashlib
+
+    from mentra.data.reasoning import PHASES, to_native_documents
+
+    record = {
+        "record_id": "reasoning-train-002",
+        "source_document": "reasoning-workbook-b",
+        "question": "Why do plants need light?",
+        "phases": {
+            key: f"Phase {index + 1} explains a relevant biological relationship."
+            for index, (key, _) in enumerate(PHASES)
+        },
+    }
+    document = to_native_documents(
+        [record], split="train", storage_location="datasets/curricula/reasoning/train.jsonl"
+    )[0]
+    tokenizer = ByteBPE.fit([document], vocab_size=300)
+    broken = dict(document)
+    broken["phase_spans"] = [dict(span) for span in document["phase_spans"]]
+    broken["phase_spans"][1]["start_byte"] = broken["phase_spans"][0]["start_byte"]
+    with pytest.raises(ValueError, match="overlapping or out-of-range"):
+        windows([broken], tokenizer, 8192, split="train")
+    broken["phase_spans"] = [dict(span) for span in document["phase_spans"]]
+    broken["phase_spans"][-1]["end_byte"] = len(document["text"].encode("utf-8")) + 1
+    with pytest.raises(ValueError, match="overlapping or out-of-range"):
+        windows([broken], tokenizer, 8192, split="train")

@@ -7,7 +7,7 @@ from pathlib import Path
 import torch
 
 from ..artifacts.language import load
-from ..data.documents import load_documents, select
+from ..data.documents import load_documents
 from ..inference.language import generate
 from ..infrastructure.hardware import probe
 from ..tokenization.bpe import ByteBPE
@@ -22,11 +22,8 @@ def add_commands(sub) -> None:
     lesson.add_argument('--config', type=Path, required=True)
     from .academy import add_commands as add_academy
     add_academy(commands)
-    commands.add_parser('probe', help='disposable target CPU throughput and RAM/VRAM measurement')
-    fit = commands.add_parser('fit-tokenizer', help='fit and freeze TRAIN ONLY byte BPE')
-    fit.add_argument('--corpus', type=Path, required=True)
-    fit.add_argument('--output', type=Path, required=True)
-    run = commands.add_parser('train', help='new V2 lineage; candidate only')
+    commands.add_parser('probe', help='disposable hardware feasibility measurement')
+    run = commands.add_parser('train', help='disposable software smoke only; cannot initialize a production student')
     run.add_argument('--corpus', type=Path, required=True)
     run.add_argument('--tokenizer', type=Path, required=True)
     run.add_argument('--output', type=Path, required=True)
@@ -63,7 +60,7 @@ def add_commands(sub) -> None:
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
-    evaluate.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs'])
+    evaluate.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs', 'reasoning', 'metacognition'])
     evaluate.add_argument('--prompt', action='append', required=True)
     evaluate.add_argument('--max-new-tokens', type=int, default=40)
     evaluate.add_argument('--seed', type=int, default=42)
@@ -113,13 +110,12 @@ def execute(args: argparse.Namespace) -> dict:
         return result
     if args.operation == 'accept-root':
         from ..curriculum.planner import register_root
+        root_state = load(args.checkpoint)
+        if root_state['config'].get('profile') != 'smoke':
+            raise ValueError('CLI root registration is reserved for disposable smoke tests; production uses the existing accepted lineage')
         return register_root(args.checkpoint, args.ledger)
     if args.operation == 'probe':
         return probe()
-    if args.operation == 'fit-tokenizer':
-        tokenizer = ByteBPE.fit(select(load_documents(args.corpus), 'train'))
-        tokenizer.save(args.output)
-        return {'vocab_size': tokenizer.vocab_size, 'sha256': tokenizer.sha256, 'path': str(args.output)}
     if args.operation == 'generate':
         return generate(args.checkpoint, args.prompt, max_new_tokens=args.max_new_tokens, seed=args.seed,
                         temperature=args.temperature, greedy=not args.sample)
@@ -152,6 +148,8 @@ def execute(args: argparse.Namespace) -> dict:
         state = load(args.checkpoint)
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),
                      resume_from=args.checkpoint, stop_after=args.stop_after)
+    if not args.smoke:
+        raise ValueError('from-scratch production training is disabled; continue from the existing accepted student')
     options = LanguageOptions(total_steps=args.steps, sequence_length=args.length, batch_size=args.batch_size,
                                eval_every=args.eval_every, profile='smoke' if args.smoke else 'target',
                                stages=tuple(args.stage or ['letters']), lesson_id=args.lesson_id,

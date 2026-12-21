@@ -54,6 +54,7 @@ class LanguageOptions:
     sequence_length: int = 128
     batch_size: int = 1
     eval_every: int = 10
+    max_eval_rows: int | None = 256
     seed: int = 42
     learning_rate: float = 3e-4
     betas: tuple[float, float] = (.9, .95)
@@ -81,6 +82,8 @@ class LanguageOptions:
             raise ValueError('invalid profile/sequence length')
         if min(self.total_steps, self.batch_size, self.eval_every) < 1 or not self.lesson_id:
             raise ValueError('invalid training budget/lesson')
+        if self.max_eval_rows is not None and (type(self.max_eval_rows) is not int or self.max_eval_rows < 1):
+            raise ValueError('max_eval_rows must be None or a positive integer')
         if not self.stages or any(stage not in STAGES for stage in self.stages):
             raise ValueError('unknown curriculum stage')
         if not math.isfinite(self.max_runtime_seconds) or self.max_runtime_seconds <= 0:
@@ -290,8 +293,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 if options.answer_masked else
                 windows(development, tokenizer, options.sequence_length, split='development'))
     if not history:
-        history.append({'step': 0, 'train': next_token_metrics(model, train_data),
-                        'development': next_token_metrics(model, dev_data)})
+        history.append({'step': 0, 'train': next_token_metrics(model, train_data, max_rows=options.max_eval_rows),
+                        'development': next_token_metrics(model, dev_data, max_rows=options.max_eval_rows)})
     stop = stop_after or options.total_steps
     if start >= stop:
         raise ValueError('no remaining optimizer steps in requested run')
@@ -368,8 +371,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 raise RuntimeError('no native weight update; refusing candidate checkpoint')
             history.append({'step': step, 'batch_loss': float(loss.detach()), 'grad_norm': float(norm),
                             'learning_rate': optimizer.param_groups[0]['lr'],
-                            'train': next_token_metrics(model, train_data),
-                            'development': next_token_metrics(model, dev_data),
+                            'train': next_token_metrics(model, train_data, max_rows=options.max_eval_rows),
+                            'development': next_token_metrics(model, dev_data, max_rows=options.max_eval_rows),
                             **({'teacher_update': _teacher_update} if _teacher_update else {})})
             current_updates = [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]
             # Early stopping: stop if development loss has not improved for

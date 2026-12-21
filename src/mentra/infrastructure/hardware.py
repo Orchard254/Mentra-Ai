@@ -44,7 +44,7 @@ def probe(*, length: int = 128, steps: int = 3) -> dict:
     report = {'platform': platform.platform(), 'cpu_count': os.cpu_count(),
               'torch_threads': torch.get_num_threads(), 'available_ram_bytes': memory,
               'cuda_available': torch.cuda.is_available(), 'required_ram_bytes': minimum,
-              'profile': 'target', 'sequence_length': length, 'probe_steps': steps,
+              'profile': 'student', 'sequence_length': length, 'probe_steps': steps,
               'canonical_initialized': False}
     if torch.cuda.is_available():
         free, total = torch.cuda.mem_get_info()

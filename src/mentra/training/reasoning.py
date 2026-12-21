@@ -13,6 +13,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 
+from ..artifacts.language import weights_digest
 from ..data.reasoning import PHASES, encode_trajectory
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
@@ -284,10 +285,7 @@ def train_reasoning(train_records: list[dict], development_records: list[dict], 
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate,
                                  betas=(0.9, 0.95), eps=1e-8, weight_decay=options.weight_decay)
     scaler = torch.cuda.amp.GradScaler(enabled=device.type == "cuda") if device.type == "cuda" else None
-    initial_hash = hashlib.sha256(b"".join(
-        tensor.detach().cpu().contiguous().numpy().tobytes()
-        for _, tensor in sorted(model.state_dict().items())
-    )).hexdigest()
+    initial_hash = weights_digest(model)
     epoch, cursor, order, global_step = 1, 0, [], 0
     history = []
     best_dev = float("inf")

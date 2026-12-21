@@ -90,4 +90,5 @@ def test_candidate_sampler_accepts_full_trajectory_generation_budget():
         max_new_tokens=7000, greedy=True,
     )
     assert result["terminated"] is True
-    assert result["token_ids"] == [2]
+    assert result["token_ids"][0] != 2
+    assert result["token_ids"][-1] == 2

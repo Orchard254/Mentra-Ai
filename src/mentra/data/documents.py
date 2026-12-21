@@ -219,8 +219,8 @@ def sample_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.
 
 def sample_complete_rows(data: Windows, count: int, rng: torch.Generator) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
     """Sample whole document trajectories, returning phase IDs or -1 for ordinary rows."""
-    if count < 1 or count > len(data.inputs):
-        raise ValueError("complete-row sample count outside available source rows")
+    if count < 1 or not len(data.inputs):
+        raise ValueError("complete-row sample count and source rows must be positive")
     index = torch.randint(len(data.inputs), (count,), generator=rng)
     x, y = data.inputs[index], data.targets[index]
     phase_ids = (data.phase_ids[index] if data.phase_ids is not None

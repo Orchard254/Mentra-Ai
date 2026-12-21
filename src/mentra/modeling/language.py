@@ -7,6 +7,7 @@ from dataclasses import dataclass
 import torch
 from torch import nn
 from torch.nn import functional as F
+from torch.utils.checkpoint import checkpoint
 
 
 @dataclass(frozen=True)
@@ -113,6 +114,7 @@ class LanguageModel(nn.Module):
     def __init__(self, cfg: LanguageConfig):
         super().__init__()
         self.cfg = cfg
+        self.gradient_checkpointing = False
         self.embedding = nn.Embedding(cfg.vocab_size, cfg.d_model)
         self.blocks = nn.ModuleList(LanguageBlock(cfg) for _ in range(cfg.n_layers))
         self.norm = RMSNorm(cfg.d_model, cfg.norm_eps)
@@ -136,7 +138,10 @@ class LanguageModel(nn.Module):
         valid = tokens != 0
         x = self.embedding(tokens)
         for block in self.blocks:
-            x = block(x, valid)
+            if self.gradient_checkpointing and self.training:
+                x = checkpoint(block, x, valid, use_reentrant=False)
+            else:
+                x = block(x, valid)
         logits = self.head(self.norm(x))
         loss = None
         if targets is not None:

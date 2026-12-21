@@ -16,9 +16,9 @@ def _record(record_id, source_document, domain):
         "record_id": record_id,
         "source_document": source_document,
         "domain": domain,
-        "question": "Explain a simple relationship and compare two examples.",
+        "question": "Why is 2 prime?",
         "phases": {
-            key: f"Phase {index + 1} explains and checks the relationship."
+            key: f"Step {index + 1} checks the claim."
             for index, (key, _) in enumerate(PHASES)
         },
     }

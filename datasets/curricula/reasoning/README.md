@@ -46,6 +46,19 @@ The longest trajectory leaves 1,542 tokens of headroom. Tokenizer SHA-256:
 `f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
 The tokenizer must remain frozen.
 
+## Runtime requirement for the 8,192-token profile
+
+The model configuration now exposes a dedicated `reasoning` profile at 8,192 tokens
+with the existing target model dimensions. This is an architecture/configuration change,
+not a completed training path. The generic V2 trainer currently remains CPU-oriented and
+does not yet implement full-sequence CUDA mixed-precision reasoning training.
+
+The intended Colab T4 path must use FP16 autocast with gradient scaling and explicitly
+preflight a memory-efficient SDPA backend. The T4 is compute capability 7.5; the standard
+FlashAttention-2 CUDA implementation targets Ampere-class GPUs and is not the correct
+assumption for T4. Do not allow an 8,192-token run to silently fall back to the quadratic
+math attention backend. The actual T4 forward/backward backend test remains outstanding.
+
 ## Training contract
 
 Train on complete ordered trajectories, with the question as context and all six phases

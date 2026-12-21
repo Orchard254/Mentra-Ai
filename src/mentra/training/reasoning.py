@@ -81,8 +81,11 @@ def _cpu_tree(value):
 
 
 def _optimizer_to_device(optimizer: torch.optim.Optimizer, device: torch.device) -> None:
+    # AdamW keeps its scalar step counter on CPU when capturable=False; only
+    # moment tensors belong beside the CUDA parameters.
     for state in optimizer.state.values():
-        for key, value in state.items():
+        for key in ("exp_avg", "exp_avg_sq", "max_exp_avg_sq"):
+            value = state.get(key)
             if isinstance(value, torch.Tensor):
                 state[key] = value.to(device)
 

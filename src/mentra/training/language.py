@@ -1,27 +1,25 @@
 """Native V2 next-token gradients and strict same-run recovery."""
 from __future__ import annotations
-
-import hashlib
 import math
 import random
 import time
 from dataclasses import asdict, dataclass
 from pathlib import Path
-
 import torch
-
-from ..artifacts.language import SCHEMA, atomic_json, load, restore_model, save, weights_digest
+from ..artifacts.language import (SCHEMA, atomic_json, load, restore_model, save,
+                                  select_candidate_checkpoint, weights_digest)
 from ..data.documents import (
     STAGES, answer_windows, sample_complete_rows, sample_rows, sample_tokens, select, source_digest, windows,
 )
-from ..evaluation.language import next_token_metrics
+from ..evaluation.diagnosis import (build_learning_report, prepare_learning_control,
+                                     update_learning_control)
+from ..evaluation.language import document_metrics, next_token_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
-from .runtime import _attention_context, _autocast, _optimizer_to_device, preflight_t4
+from .runtime import (_attention_context, _autocast, _optimizer_to_device,
+                      engine_fingerprint, learning_rate, preflight_t4)
 from .objectives import lesson_batch_loss
-
-
 @dataclass(frozen=True)
 class LanguageOptions:
     total_steps: int = 40
@@ -49,7 +47,6 @@ class LanguageOptions:
     early_stopping_patience: int = 5
     early_stopping_min_delta: float = 0.001
     replay_percent: int = 15
-
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 8192 if self.profile == 'student' else 512
         if self.profile not in {'smoke', 'foundation', 'student'} or not 2 <= self.sequence_length <= limit:
@@ -79,25 +76,6 @@ class LanguageOptions:
             raise ValueError('early_stopping_min_delta must be a non-negative finite number')
         if type(self.replay_percent) is not int or not (0 <= self.replay_percent <= 50):
             raise ValueError('replay_percent must be an int in [0, 50]')
-
-
-def engine_fingerprint() -> str:
-    root = Path(__file__).resolve().parents[1]
-    digest = hashlib.sha256(str(torch.__version__).encode())
-    for name in ("training/language.py", "training/runtime.py", "training/continuation.py",
-                 "data/documents.py", "data/reasoning.py", "modeling/language.py",
-                 "tokenization/bpe.py", "evaluation/language.py"):
-        digest.update((root / name).read_bytes())
-    return digest.hexdigest()
-
-
-def learning_rate(step: int, options: LanguageOptions) -> float:
-    warmup = max(1, math.ceil(options.total_steps * options.warmup_fraction))
-    if step <= warmup:
-        return options.learning_rate * step / warmup
-    progress = (step - warmup) / max(1, options.total_steps - warmup)
-    return options.learning_rate * (options.final_lr_ratio + (1 - options.final_lr_ratio) *
-                                     .5 * (1 + math.cos(math.pi * progress)))
 
 
 def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
@@ -152,6 +130,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             if tokenizer.decode(encoded) != document['text']:
                 raise ValueError('new TRAIN source does not round-trip through the frozen tokenizer')
     saved = load(resume_from) if resume_from else None
+    if saved and saved.get('candidate_selected'):
+        raise ValueError('recover from the latest step checkpoint, not candidate-best.pt')
     origin = saved or _continuation or {}
     instructional_updates = [] if _continuation else list(origin.get('instructional_updates', ()))
     if _teacher_update is None and saved and instructional_updates:
@@ -266,11 +246,16 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 if options.answer_masked else
                 windows(development, tokenizer, options.sequence_length, split='development'))
     if not history:
-        history.append({'step': 0, 'train': next_token_metrics(model, train_data, max_rows=options.max_eval_rows),
-                        'development': next_token_metrics(model, dev_data, max_rows=options.max_eval_rows)})
-    stop = stop_after or options.total_steps
-    if start >= stop:
-        raise ValueError('no remaining optimizer steps in requested run')
+        train_eval = document_metrics(model, training, tokenizer, options.sequence_length,
+                                      split='train', max_rows=options.max_eval_rows,
+                                      answer_masked=options.answer_masked)
+        dev_eval = document_metrics(model, development, tokenizer, options.sequence_length,
+                                    split='development', max_rows=options.max_eval_rows,
+                                    answer_masked=options.answer_masked)
+        history.append({'step': 0, 'train': train_eval['overall'], 'development': dev_eval['overall'],
+                        'domain_metrics': {'train': train_eval['per_domain'],
+                                           'development': dev_eval['per_domain']}})
+    control, stop = prepare_learning_control(history, saved, options, output, start, stop_after)
     if _teacher_update is not None and (
         type(_teacher_update['optimizer_step_start']) is not int or
         type(_teacher_update['optimizer_step_end']) is not int or
@@ -281,10 +266,9 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     started = time.perf_counter()
     replay_presented = state.get('replay_presented', 0) if saved else 0
     new_presented = state.get('new_presented', 0) if saved else 0
-    last_checkpoint = None
-    # Early stopping state: reset for each training call
-    es_best_loss = float('inf')
-    es_patience_count = 0
+    last_checkpoint = Path(resume_from) if saved else None
+    current_hash = saved.get('weights_sha256') if saved else initial_hash
+    early_stopped = bool(saved.get('early_stopped')) if saved else False
     for step in range(start + 1, stop + 1):
         if time.perf_counter() - started > options.max_runtime_seconds:
             raise RuntimeError('runtime budget reached; recover last immutable checkpoint')
@@ -317,7 +301,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             phase_ids = phase_ids.to(device)
         model.train()
         for group in optimizer.param_groups:
-            group['lr'] = learning_rate(step, options)
+            group['lr'] = learning_rate(step, options) * control['learning_rate_scale']
         optimizer.zero_grad(set_to_none=True)
         with _attention_context(device), _autocast(device):
             logits, _ = model(x)
@@ -342,21 +326,23 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             current_hash = weights_digest(model)
             if current_hash == initial_hash:
                 raise RuntimeError('no native weight update; refusing candidate checkpoint')
+            train_eval = document_metrics(model, training, tokenizer, options.sequence_length,
+                                          split='train', max_rows=options.max_eval_rows,
+                                          answer_masked=options.answer_masked)
+            dev_eval = document_metrics(model, development, tokenizer, options.sequence_length,
+                                        split='development', max_rows=options.max_eval_rows,
+                                        answer_masked=options.answer_masked)
             history.append({'step': step, 'batch_loss': float(loss.detach()), 'grad_norm': float(norm),
                             'learning_rate': optimizer.param_groups[0]['lr'],
-                            'train': next_token_metrics(model, train_data, max_rows=options.max_eval_rows),
-                            'development': next_token_metrics(model, dev_data, max_rows=options.max_eval_rows),
+                            'train': train_eval['overall'], 'development': dev_eval['overall'],
+                            'domain_metrics': {'train': train_eval['per_domain'],
+                                               'development': dev_eval['per_domain']},
                             **({'teacher_update': _teacher_update} if _teacher_update else {})})
             current_updates = [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]
-            # Early stopping: stop if development loss has not improved for
-            # early_stopping_patience consecutive evaluations.
-            dev_loss = history[-1]['development'].get('loss', float('inf'))
-            if dev_loss < es_best_loss - options.early_stopping_min_delta:
-                es_best_loss = dev_loss
-                es_patience_count = 0
-            else:
-                es_patience_count += 1
-            early_stopped = es_patience_count >= options.early_stopping_patience
+            control, _diagnosis, action = update_learning_control(
+                history, control, step=step, patience=options.early_stopping_patience,
+                min_delta=options.early_stopping_min_delta)
+            early_stopped = action.startswith('stop_')
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),
                           'optimizer': optimizer.state_dict(), 'grad_scaler': scaler.state_dict(),
@@ -374,22 +360,39 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                           'retention_ids': retention_ids, 'optimizer_reset_at_lesson': bool(_continuation) or
                           bool(state.get('optimizer_reset_at_lesson')), 'replay_policy_percent': options.replay_percent if replay else 0,
                           'replay_unit': 'examples' if phase_aware_batch_mode else ('rows' if options.answer_masked else 'tokens'),
-                          'instructional_updates': current_updates, 'early_stopped': early_stopped}
+                          'instructional_updates': current_updates, 'learning_control': control,
+                          'early_stopped': early_stopped}
             last_checkpoint = save(checkpoint, output)
             if early_stopped:
                 stop = step
                 break
-    report = {'status': 'candidate_only', 'checkpoint': str(last_checkpoint), 'step': stop,
-              'tokens': tokens_seen, 'new_presented': new_presented, 'replay_presented': replay_presented,
-              'weights_sha256': current_hash, 'initial_weights_sha256': initial_hash,
-              'tokenizer_source_coverage': {
-                  'train_sources_total': len(training),
-                  'train_sources_in_tokenizer_receipts': len(training) - len(unseen_train),
-                  'train_sources_outside_tokenizer_receipts': [d['id'] for d in unseen_train],
-                  'policy': ('explicit_frozen_tokenizer_reuse' if options.allow_new_sources_with_frozen_tokenizer
-                             else 'tokenizer_fit_receipts_required'),
-              },
-              'loss_history': history, 'hardware': hardware, 'elapsed_seconds': time.perf_counter() - started,
+    if last_checkpoint is None:
+        if not saved or not resume_from:
+            raise RuntimeError('training produced no recoverable checkpoint')
+        last_checkpoint = Path(resume_from)
+    latest = load(last_checkpoint)
+    steps_done = max(stop, int(latest.get('training_steps_completed', latest['step'])))
+    completed = early_stopped or steps_done >= options.total_steps
+    candidate, selected, selected_step = select_candidate_checkpoint(
+        last_checkpoint, output, history, control, training_steps_completed=steps_done,
+        completed=completed, early_stopped=early_stopped)
+    learning_report = build_learning_report(
+        history, control, steps=steps_done, selected_step=selected_step,
+        completed=completed, early_stopped=early_stopped)
+    coverage = {'train_sources_total': len(training),
+                'train_sources_in_tokenizer_receipts': len(training) - len(unseen_train),
+                'train_sources_outside_tokenizer_receipts': [d['id'] for d in unseen_train],
+                'policy': ('explicit_frozen_tokenizer_reuse' if options.allow_new_sources_with_frozen_tokenizer
+                           else 'tokenizer_fit_receipts_required')}
+    report = {'status': 'candidate_only', 'checkpoint': str(candidate),
+              'resume_checkpoint': str(last_checkpoint), 'candidate_complete': completed,
+              'step': steps_done, 'selected_step': selected_step, 'tokens': tokens_seen,
+              'new_presented': new_presented, 'replay_presented': replay_presented,
+              'weights_sha256': selected['weights_sha256'], 'initial_weights_sha256': initial_hash,
+              'tokenizer_source_coverage': coverage, 'loss_history': history,
+              'learning_report': learning_report, 'hardware': hardware,
+              'elapsed_seconds': time.perf_counter() - started,
               'instructional_updates': [*instructional_updates, *([dict(_teacher_update)] if _teacher_update else [])]}
     atomic_json(report, output / 'run.json')
+    atomic_json(learning_report, output / 'learning-report.json')
     return report

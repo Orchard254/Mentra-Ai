@@ -216,3 +216,47 @@ def resolve_latest(output: str | Path) -> Path:
         return path
     except (KeyError, TypeError) as error:
         raise ValueError('malformed latest checkpoint pointer') from error
+
+
+def save_candidate_checkpoint(state: dict, output: str | Path) -> Path:
+    """Write the selected candidate without moving latest.json's recovery pointer."""
+    _validate_state(state)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / "candidate-best.pt"
+    lock = output / ".candidate-write-lock"
+    descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    try:
+        if target.exists():
+            raise ValueError("refusing to overwrite immutable selected candidate")
+        atomic_torch_save(state, target)
+    finally:
+        os.close(descriptor)
+        lock.unlink()
+    return target
+
+
+def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Path,
+                                history: list[dict], control: dict, *, training_steps_completed: int,
+                                completed: bool, early_stopped: bool) -> tuple[Path, dict, int]:
+    """Select the best trained DEVELOPMENT checkpoint; keep latest recovery state separate."""
+    latest = load(latest_checkpoint)
+    if not completed:
+        return Path(latest_checkpoint), latest, int(latest["step"])
+    output = Path(output)
+    name = control.get("best_checkpoint")
+    if not name or Path(name).name != name:
+        raise ValueError("no valid best trained checkpoint is available for candidate selection")
+    selected = load(output / name)
+    selected_step = int(control["best_step"])
+    metrics = next((row for row in history if int(row["step"]) == selected_step), None)
+    if metrics is None or selected_step < 1:
+        raise ValueError("selected checkpoint has no matching trained evaluation")
+    selected["training_loss_history"] = history
+    selected["selected_metrics"] = {"train": metrics["train"], "development": metrics["development"]}
+    selected["training_steps_completed"] = training_steps_completed
+    selected["candidate_selected"] = True
+    selected["early_stopped"] = early_stopped
+    selected["early_stopping_reason"] = control["last_action"] if early_stopped else "full_budget"
+    selected["learning_control"] = control
+    return save_candidate_checkpoint(selected, output), selected, selected_step

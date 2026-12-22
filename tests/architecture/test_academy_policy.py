@@ -60,7 +60,8 @@ def test_v2_curriculum_does_not_claim_legacy_academy_or_memory():
     manifest = json.loads((ROOT / "architecture/modules.json").read_text(encoding="utf-8"))
     curriculum = manifest["domains"]["curriculum"]
     assert curriculum["status"] == "active"
-    assert curriculum["allowed_initial_py"] == ["planner.py", "academy.py"]
+    assert curriculum["allowed_initial_py"] == ["planner.py"]
+    assert (ROOT / "research/archive/v2/academy-control-experiment/curriculum/academy.py").is_file()
     assert "no V1 mastery transfer" in curriculum["responsibility"]
     assert (ROOT / curriculum["entry_module"]).is_file()
     assert (ROOT / curriculum["test_module"]).is_file()

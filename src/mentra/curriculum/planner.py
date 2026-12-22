@@ -94,13 +94,12 @@ def _lesson_qualification_reasons(qualification: dict, checkpoint_sha256: str,
 
 
 def verdict(state: dict, before: dict, after: dict, policy: RetentionPolicy) -> tuple[bool, list[str]]:
-    first, last = state['loss_history'][0], state['loss_history'][-1]
+    first = state['loss_history'][0]
+    last = state.get('selected_metrics', state['loss_history'][-1])
     reasons = []
-    # A lesson that converged early (early_stopped=True) is complete even if
-    # it did not consume the full declared budget. Otherwise the declared budget
-    # must be fully consumed.
-    budget_complete = (state.get('early_stopped') is True) or (
-        state['step'] == state['protocol']['total_steps'] and state['step'] >= 1)
+    completed_steps = state.get('training_steps_completed', state['step'])
+    budget_complete = (state.get('early_stopped') is True or
+                       completed_steps >= state['protocol']['total_steps'])
     if not budget_complete or state['step'] < 1:
         reasons.append('incomplete_lesson_budget')
     if state['weights_sha256'] == state['initial_weights_sha256']:

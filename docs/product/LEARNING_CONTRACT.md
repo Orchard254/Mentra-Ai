@@ -1,5 +1,16 @@
 # Mentra Academy — authoritative learning contract
 
+**Owner architecture lock — 2026-12-22: one student, one curriculum, one training system.**
+
+Mentra must not develop parallel Academy and reasoning students or maintain a second trainer as a fallback. The canonical production student is LanguageConfig.student() (4,458,752 parameters, frozen 4,096-token byte-BPE, 8,192-token context). The foundation configuration is only the existing lineage's 512-token pre-extension state; the approved extension changes context capacity without changing parameter shapes or initial weights.
+
+All curriculum stages use the same native document schema, tokenizer, Transformer, shared training.language engine, continuation mechanism and acceptance ledger. The permanent stage order is letters → sentences → stories → paragraphs → reasoning → metacognition. Reasoning uses the six-phase, phase-balanced objective inside the shared trainer. QUEST/metacognition follows reasoning; it is not merged into Dataset 01.
+
+Continue begins the next lesson from the accepted checkpoint and uses the fixed 15% prior-lesson rehearsal policy. Recover resumes the exact interrupted run with its optimizer and RNG state; it is not an alternative teaching method. Review-candidate is the only route that can move the accepted pointer after the normal development/retention checks and independently hash-bound transfer/retention qualification. A rejected candidate stays rejected; the accepted student remains the single authoritative parent. Never create a fresh production root or replacement student because a lesson fails.
+
+A different lesson may have a different data adapter or mathematically specified objective option, but those differences must run through the shared engine. Disposable smoke tests and historical research scripts are not production workflows. No 300M-parameter replacement, tokenizer refit or new student lineage is part of this architecture lock.
+
+
 **Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
 
 

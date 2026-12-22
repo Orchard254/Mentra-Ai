@@ -39,3 +39,10 @@ Agents own code, installation, tests, documentation and routine integration. The
 owner handles account access, credentials, hardware, spending and product decisions.
 Keep historical V1 code/evidence unchanged, follow existing module ownership, and
 never commit secrets or checkpoint binaries. No paid resource use without consent.
+
+
+## Permanent one-workflow rule
+
+All production lessons use one path: authorized data → native documents → frozen tokenizer → one student → training.language → development and prior-skill retention → independent qualification → one curriculum ledger.
+
+training.continuation prepares a new lesson and calls the shared training.language engine. Exact recovery uses that same engine with the exact saved run state. Neither operation creates another model. Reasoning's phase-balanced loss is an objective option in the shared engine; QUEST/metacognition follows the reasoning stage. Do not add a second trainer, checkpoint schema, production profile, production root or fallback lineage. If a candidate fails, preserve the accepted checkpoint and fix the diagnosed cause within this system.

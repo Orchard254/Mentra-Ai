@@ -64,6 +64,15 @@ without authorization. The detailed workflow is [WORKFLOW.md](docs/engineering/W
   Follow the user's current curriculum priorities; do not invent new qualification
   programs or run additional experiments merely to satisfy archived milestones.
 
+### Permanent architecture rule — one learning system
+
+- There is exactly one active V2 student, one frozen tokenizer, one production model parameterization, one ordered curriculum, one shared training engine and one accepted-checkpoint ledger.
+- All lesson types, including six-phase reasoning and later QUEST/metacognition, must use the native document schema and training.language engine. Use tested objective/options inside that engine; do not create parallel reasoning/Academy trainers, checkpoint formats, model copies or a fallback lineage.
+- training.continuation is the only new-lesson continuation boundary. training.language is the shared optimizer/training engine. mentra v2 recover resumes the exact same run; it is not a fallback path. mentra v2 review-candidate is the post-training acceptance operation.
+- A failed candidate never causes a fresh production root. The accepted ledger remains unchanged and its existing checkpoint is the only parent for the next lesson. Keep failed candidate evidence for diagnosis; fix the actual cause within the same architecture.
+- Lesson-specific objectives are permitted only as explicit, tested configurations of the shared trainer. The six-phase reasoning objective gives the six phase means equal weight per trajectory. Metacognition/QUEST is the next stage after reasoning.
+- Smoke runs are disposable infrastructure checks and cannot become production parents. Historical research scripts are not alternative product pipelines. Do not run or recommend endless matched experiments when a current architecture decision has already been made.
+
 ## V1 archive boundary
 
 V1, its F0–F4/F-series qualification program and its old G00–G08 delivery program

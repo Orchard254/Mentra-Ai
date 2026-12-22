@@ -1,148 +1,91 @@
 # Mentra AI
 
-## Active track: V2
+Mentra is one project-owned neural student progressively taught through a verified curriculum. It is not a wrapper around another model. The project has one maintained V2 student, one tokenizer, one shared training engine, one curriculum and one accepted checkpoint lineage.
 
-**Owner decision, 2026-11-15:** V2 is the sole active student and development track.
-Continue its accepted Transformer checkpoint, frozen 4,096-token tokenizer and
-existing Academy curriculum. V1 is archived: its code, tests, F1 acceptance and
-research evidence remain intact, with no further V1 features or F-series qualification.
-The older V1 sections below are historical reference, not V2 prerequisites.
+## Permanent architecture
 
-Routine work uses direct commits on a working branch and verified fast-forward
-integration. PRs are only for changes the owner asks to review; no routine independent
-reviewer or G00â€“G08 approval is required. See [AGENTS.md](AGENTS.md) and the
-[current workflow](docs/engineering/WORKFLOW.md). This process change does not
-promote a model, change accepted weights or remove learning/retention checks.
-
-
-**An original neural student educated continuously through a Kenya-inspired curriculum: teach one lesson, examine mastery, preserve prior knowledge, then advance using the same evolving weights.**
-
-Mentra is **not** a wrapper around an existing pretrained model. We train the project's own neural weights from a documented initialization; outside LLMs may later provide independently checked lessons, but must never be silently substituted for the student.
-
-**Owner-defined training mission:** [MENTRA ACADEMY â€” binding learning contract](docs/product/LEARNING_CONTRACT.md). Training material follows the binding sequence (**F0 readiness diagnostic â†’ F1 input-dependent learning â†’ F2 copying â†’ F3 formal relationships â†’ F4 transformations â†’ K0 alphabet â†’ K1 blending â†’ K2 semantic relations â†’ original compositions**), with independently withheld exams, accepted checkpoint lineage and previous-skill retention. F0 is engineering evidence, not Academy promotion. **This learning pathway is a product requirement, not an optional research test.**
-
-**Reality check:** This is a *clean, working engineering foundation*, not an intelligent general-purpose model or a proven data-efficient learning breakthrough. The initial learner is the original small causal Transformer with a UTF-8 byte tokenizer. Every scientific claim needs held-out evaluation and matched baselines.
-
-## What makes Mentra Academy's teaching method different
-
-Many language models are initially trained by predicting tokens from large, mixed text corpora and may later receive instruction tuning or preference/reward-based training. **Mentra's intended primary learning pathway is not an indiscriminate corpus-first prerequisite to its first lesson.** Start with independently verified, prerequisite-based education of one persistent student, then assess whether earlier knowledge helps it learn later operations and concepts.
-
-**Two distinct roles for examples:** `m + a â†’ ma`, then `ma + ma â†’ mama` *illustrate reuse* of previously known symbols, a composed unit and the combination operation. **Varied demonstrations** such as `d + a â†’ da`, `b + o â†’ bo` and `k + i â†’ ki` are intended to *teach the general combination rule*. Only successful unfamiliar, independently held-out combinations demonstrate the model learned to apply that rule; reproducing the taught examples alone does not.
-
-At each lesson, measure **new acquisition, rule generalization, how prior mastery affects next-skill learning, and earlier-skill retention**. Temporary scratch/control students may test causal transfer, but the product is one continuing neural lineage. This difference is primarily in **lesson organization, progression and verification**; it does **not** assert that Transformers, backpropagation, next-token loss or existing LLM research cannot support curricula. Larger licensed language corpora can supplement later competencies, not displace the F1â€“F4 and K0/K1 prerequisites.
-
-See [the binding Academy contract](docs/product/LEARNING_CONTRACT.md) for exact teaching, transfer and examination requirements.
-
-## Experimental K0 classroom training (not graduation)
-
-This implementation stage teaches the **native** student using K0 question/answer exercise pairs, rather than feeding JSONL as a raw next-byte corpus. The answer-only objective masks question and hint tokens from the training loss. It writes a **candidate checkpoint**, not an accepted student or a passed kindergarten exam.
-
-```bash
-mentra academy-train --research-only \
-  --train-exercises datasets/curricula/k0/teaching_examples.jsonl \
-  --val-exercises datasets/curricula/k0/validation_examples.jsonl \
-  --output-dir output/academy-k0 --max-steps 100
-mentra academy-evaluate \
-  --checkpoint output/academy-k0/candidate.pt \
-  --exercises datasets/curricula/k0/diagnostic_examples.jsonl \
-  --split diagnostic
-```
-
-For Windows PowerShell, enter each command on one line or replace backslash continuations with backticks. Both commands are **development-only**: K0 has not passed a protected blind examination. Do not use the public validation split for final graduation. K1 cannot yet continue the same accepted checkpoint under a verified retention gate. Legacy `mentra train --resume-from` still enforces exact same-data recovery and is unchanged.
-
-## Permanent module ownership for AI agents
-
-**16 stable subsystem boundaries are defined; 12 are implemented and 4 remain reserved for future work.** The [machine-readable domain registry](architecture/modules.json), [module map](docs/architecture/MODULES.md), and [architecture decision](docs/architecture/adr/0003-subsystem-contracts.md) specify every stable folder, canonical first file and individual test path. The tests reject unregistered flat code, numbered/temporary modules and missing tests when a mechanism is activated. We intentionally do **not** create empty Python placeholders for hypothetical features. The external commands `mentra doctor|train|generate|inspect|evaluate` stay unchanged.
-
-## Start here (agent or engineer)
-
-Requirements: Python 3.10+, PyTorch. GPU optional. No API key is needed.
-
-```bash
-python -m pip install -e ".[dev]"
-mentra doctor
-pytest -q
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
-  --output-dir output/first-run --max-steps 20 --eval-every 5 --context-size 32
-mentra generate --checkpoint output/first-run/best.pt --prompt "The farmer" --max-new-tokens 30
-mentra inspect --checkpoint output/first-run/latest.pt
-```
-
-Windows PowerShell: run the same commands on separate lines (or use backticks for continuation). The example corpus is an **infrastructure smoke test**, not training data suitable for a useful language model.
-
-Resume **exactly the saved training process** (recovery, **not the new-lesson continual-learning operation**):
-
-```bash
-mentra train --train-file datasets/examples/train.txt --val-file datasets/examples/val.txt \
-  --output-dir output/first-run --max-steps 40 --eval-every 5 --context-size 32 \
-  --resume-from output/first-run/latest.pt
-```
-
-**Important known gap:** Today's `--resume-from` rejects changed lesson data. It cannot yet advance from K0 to K1 using the same weights. Implement and verify a separate sequential-lesson continuation path under [G01.2](agents/program.json) rather than removing exact-resume integrity checks. Do not report Mentra as an operational continual learner until that is proven.
-
-The trainer rejects changed data, model dimensions, and optimization settings when resuming; creates versioned, safe-loading PyTorch state; and records deterministic train/validation provenance. It does **not** silently open a final test split. GPU bit-exactness across hardware/library versions is not guaranteed.
-
-## Where to work
-
-| Location | Responsibility |
+| Component | Maintained production choice |
 |---|---|
-| `src/mentra/` | Maintained student neural architecture, data, training, checkpoint, inference, CLI |
-| `tests/` | Unit, safety, and end-to-end regression tests; deterministic CPU smoke |
-| `datasets/examples/` | Tiny, explicit train/validation smoke fixtures only |
-| `docs/product/` | Owner-confirmed product vision and capability requirements |
-| `docs/architecture/` | Design and immutable architectural decision records |
-| `docs/engineering/` | Agent workflow, release and quality standards |
-| `docs/operations/` | Checkpoint, security, cost and operational policies |
-| `research/` | Indexed historical findings and immutable archive pointers |
-| `agents/tasks/` | Small, testable AI-agent task contracts and sequencing |
-| `.github/` | PR/issue templates, code quality and CI |
+| Student | Native decoder-only Transformer |
+| Parameters | 4,458,752 |
+| Layers / width / heads / FFN | 4 / 256 / 4 / 768 |
+| Vocabulary | Frozen byte-BPE, 4,096 tokens |
+| Context | 8,192 tokens |
+| Training engine | src/mentra/training/language.py |
+| New lesson continuation | src/mentra/training/continuation.py |
+| Acceptance | src/mentra/curriculum/planner.py |
 
-## Authoritative project context
+The 512-token foundation profile is the existing lineage's pre-extension context state. The maintained student profile extends the RoPE context to 8,192 without changing parameter shapes or initial weights. Do not create a 12.19M/300M replacement model, second student, second trainer or fallback lineage.
 
-1. [Mentra Academy learning contract](docs/product/LEARNING_CONTRACT.md) â€” **authoritative mission, curriculum, exams and evidence expectations**.
-2. [AI agent instructions](AGENTS.md) â€” **mandatory for autonomous coding agents**.
-3. [Product vision](docs/product/VISION.md) â€” what Mentra is meant to become.
-4. [Architecture](docs/architecture/OVERVIEW.md) and [ADRs](docs/architecture/adr/).
-5. [Engineering rules](docs/engineering/WORKFLOW.md) â€” what counts as a finished change.
-6. [Research evidence index](research/INDEX.md) â€” prior successes, negative results and archive provenance.
-7. [Current task](agents/tasks/NEXT.md) â€” the next capability increment; not another version-number experiment.
+## One curriculum
 
-## Earlier Mentra discoveries
+The maintained stage order is:
 
-The historical studies contain positive **scoped skill-transfer/target-acquisition speedups**, successful reductions in some verifier-query costs, and serious shared-weight retention failures. In V0.46-a2, the six completed mixed-pretraining comparisons acquired the target faster than scratch, but four runs were incomplete and total pretraining exposure was much higher; no general *total-cost* improvement was certified. In V0.45, pretraining was slower on ten paired seeds. Both belong in the learning plan: preserve successful mechanisms, measure all costs, and solve forgetting incrementally. [Evidence and exact archive reports](research/INDEX.md).
+1. letters
+2. sentences
+3. stories
+4. paragraphs
+5. reasoning
+6. metacognition
 
-## Archive and model weights
+The reasoning stage teaches six connected phases: Intent Recognition, Conceptual Analysis, Step-by-Step Reasoning, Comparative Analysis, Validation and Final Answer. The QUEST/metacognition curriculum follows reasoning. The 40 subject domains are content coverage within reasoning, not independent pipelines.
 
-The **pre-rebuild repository** is preserved at commit [`606169f`](https://github.com/Orchard254/Mentra-Ai/tree/606169f40461ac0fc3e27b7f38beade5edcd1df1), with the convenience branch [`archive/pre-rebuild-2026-11-12`](https://github.com/Orchard254/Mentra-Ai/tree/archive/pre-rebuild-2026-11-12). It includes the historical Python modules, protocols and benchmark evidence. These are **not** deleted from Git history. Historical checkpoint binaries are **not** included in that Git revision and require separately hash-verified restoration; see [checkpoint policy](docs/operations/CHECKPOINTS.md).
+## One training path
 
-No one needs to manually write project code: agents should implement and validate changes in branches, then merge after checking safety and evidence. The owner supplies external access (for example, Colab sessions or API credentials) and approves paid computing, but should not be asked to modify source files.
+All lessons use the same native document schema, frozen tokenizer, Transformer, shared trainer and ledger.
 
-## Foundation-first curriculum (owner-approved; development evidence only)
+- Ordinary lesson data uses supervised causal next-token cross-entropy.
+- Reasoning records use byte-accurate phase spans; the six phase-level mean losses receive equal weight within each complete trajectory.
+- Earlier accepted skills receive the fixed 15% replay exposure during a new lesson.
+- Reasoning trajectories are never truncated and use the full 8,192-token context.
+- New lesson data must be approved and round-trip exactly through the frozen tokenizer.
+- DEVELOPMENT and independent transfer/retention evidence determine acceptance. SEALED records never train or tune the student.
 
-`mentra foundation-train --output-dir output/foundations --max-steps 1200`
-implements bounded CPU checks followed by copying and equality lessons. It loads
-previous development-passing weights, explicitly resets the optimizer, uses 25%
-prior labeled practice after the first lesson, and stops on failed task/retention
-gates. See `agents/tasks/FOUNDATIONS.md` and ADR 0005 for the frozen protocol.
-This development path and PR #74's readiness diagnostic precede K0. The agreed
-order is F0 â†’ F1 â†’ F2 â†’ F3 â†’ F4 â†’ K0 â†’ K1 â†’ K2. F0 certifies no Academy
-skill; development COPY/SAME scores do not independently qualify F2/F3.
-The K0â†’K1 API and Academy promotions still require verified implementation.
-All existing foundation checkpoints remain candidates.
+There are two engine operations, not two workflows: continue begins a new lesson from the accepted student; recover resumes the exact interrupted run. After training, review-candidate can accept a child only when all checks pass. Rejection leaves the same accepted parent active; it does not create a replacement student.
 
-## Reliability guardrails
+## Setup
 
-Legacy English K0 training now requires explicit `--research-only`, including the
-Python API (`AcademyTrainOptions(research_only=True)`). Normal Academy advancement
-is blocked until independently accepted prerequisite evidence and continuation
-are implemented. Research candidates cannot graduate a lesson. Low-level corpus
-`train` remains an infrastructure/research interface, not an Academy promotion.
+Python 3.10+ and PyTorch are required.
 
-Foundation selection ranks the weakest required class, retained skill and SAME
-negative-position group, then uses public validation answer loss as tie-breaker.
-Missing required position coverage fails closed. Selection ranking and threshold
-qualification are separate. New source changes do not alter historical verdicts.
-See research/reliability/REVIEW.md for restored-checkpoint verification, prepared
-fresh public data and remaining independent/multi-seed qualification work.
+- Install: python -m pip install -e ".[dev]"
+- Hardware/software feasibility: mentra v2 probe
+- Tests: pytest -q tests
+- Package build: python -m build --no-isolation
 
-Selective position checks also require off-target-positive and distractor-negative contexts. Incomplete validation coverage is rejected before training; old POS templates alone cannot qualify selective comparison.
+The probe is a disposable feasibility check. It does not initialize or promote a production student.
+
+## Canonical curriculum operations
+
+Inspect the exact command contract with mentra v2 continue --help, mentra v2 recover --help, mentra v2 review-candidate --help, mentra v2 evaluate --help and mentra v2 export-lineage --help.
+
+- continue requires the existing accepted ledger, approved lesson corpus and frozen tokenizer. It calls the shared training engine and records a candidate against the current parent.
+- recover uses the exact saved checkpoint and original run protocol. It cannot change the dataset, tokenizer, model or optimizer configuration.
+- review-candidate requires the candidate, current accepted ledger and independently reviewed, hash-bound qualification. Only this acceptance operation can move the accepted pointer.
+- evaluate reports stage-appropriate DEVELOPMENT metrics and samples. Sealed diagnostics are separate and are not a training or tuning signal.
+
+From-scratch production initialization is disabled. The train --smoke path is for disposable engineering verification only.
+
+## Data handling
+
+Every lesson document carries provenance, authorization, content hashes, stage, split and source/template-family identity. Keep TRAIN, DEVELOPMENT and SEALED data separate. Keep sealed examination content outside the public repository and all training corpora. Preserve the frozen tokenizer and all existing source receipts when adding lessons.
+
+For Dataset 01, authoring workbooks are review material. The consolidated native JSONL documents are the actual training inputs. Review accuracy, duplicate/template concentration, source leakage and the 8,192-token maximum before training.
+
+## Project structure
+
+- src/mentra/data/: native document validation and lesson adapters.
+- src/mentra/tokenization/: frozen byte-BPE.
+- src/mentra/modeling/: the single Transformer.
+- src/mentra/training/: the shared trainer and lesson continuation.
+- src/mentra/evaluation/: development, transfer, retention and sealed diagnostics.
+- src/mentra/curriculum/: one progression/acceptance ledger.
+- src/mentra/artifacts/: strict checkpoint serialization and integrity.
+- src/mentra/inference/: standalone student generation.
+- src/mentra/interfaces/: the single public mentra v2 CLI.
+- research/: historical evidence, including negative results; it is not an alternate production path.
+
+See the permanent learning contract, architecture overview, module boundaries and agent rules.
+
+## Historical boundary
+
+V1 and its earlier qualification program are archived. Their records and tests remain available as historical evidence but are not active training workflows. Do not restart them or use them as an alternative to the maintained V2 student.

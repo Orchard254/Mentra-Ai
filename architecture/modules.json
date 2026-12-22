@@ -1,6 +1,6 @@
 {
   "schema": "mentra.module-contracts.v1",
-  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented.",
+  "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented. The V2 Academy control-arm trainer has been archived; all production lessons use training.language and training.continuation.",
   "domains": {
     "data": {
       "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams",
@@ -43,7 +43,7 @@
       "responsibility": "Native V2 training, exact recovery, accepted-weight new-lesson continuation, 15% prior-lesson rehearsal and verified teacher-directed micro-updates with optimizer continuity",
       "status": "active",
       "entry_module": "src/mentra/training/language.py",
-      "test_module": "tests/unit/test_training.py",
+      "test_module": "tests/unit/test_language_training.py",
       "allowed_initial_py": [
         "trainer.py",
         "lessons.py",
@@ -52,8 +52,9 @@
         "academy.py",
         "language.py",
         "continuation.py",
-        "academy_language.py",
-        "teacher_updates.py"
+        "teacher_updates.py",
+        "runtime.py",
+        "objectives.py"
       ]
     },
     "evaluation": {
@@ -66,8 +67,7 @@
         "operations.py",
         "readiness.py",
         "diagnosis.py",
-        "language.py",
-        "academy.py"
+        "language.py"
       ]
     },
     "curriculum": {
@@ -76,8 +76,7 @@
       "entry_module": "src/mentra/curriculum/planner.py",
       "test_module": "tests/unit/test_curriculum.py",
       "allowed_initial_py": [
-        "planner.py",
-        "academy.py"
+        "planner.py"
       ]
     },
     "teachers": {
@@ -132,7 +131,6 @@
       "allowed_initial_py": [
         "cli.py",
         "language.py",
-        "academy.py",
         "adaptive.py",
         "probes.py",
         "lesson_config.py"

@@ -21,8 +21,6 @@ def add_commands(sub) -> None:
     commands = root.add_subparsers(dest='operation', required=True)
     lesson = commands.add_parser('adaptive-lesson', help='config-driven native V2 adaptive session')
     lesson.add_argument('--config', type=Path, required=True)
-    from .academy import add_commands as add_academy
-    add_academy(commands)
     commands.add_parser('probe', help='disposable hardware feasibility measurement')
     export = commands.add_parser('export-lineage', help='export exact historical source documents required by the accepted student')
     export.add_argument('--checkpoint', type=Path, required=True)
@@ -93,9 +91,6 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
-    if args.operation.startswith('academy-'):
-        from .academy import execute as execute_academy
-        return execute_academy(args)
     if args.operation == 'adaptive-lesson':
         from .lesson_config import execute_lesson
         return execute_lesson(args.config)

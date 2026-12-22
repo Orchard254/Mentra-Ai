@@ -29,7 +29,7 @@ The maintained document stage order is defined once in src/mentra/data/documents
 5. reasoning
 6. metacognition
 
-The reasoning stage teaches the six ordered phases: intent recognition, conceptual analysis, step-by-step reasoning, comparative analysis, validation and final answer. The metacognition/QUEST stage follows reasoning. The 40 subject domains are content coverage inside the reasoning curriculum, not independent lesson engines or model copies.
+The reasoning stage follows the canonical [six-phase reasoning specification](SIX_PHASE_REASONING_SPECIFICATION.md): task analysis, knowledge check, step-by-step reasoning, comparative analysis, validation and final output. The metacognition/QUEST stage follows reasoning. The 40 subject domains are content coverage inside the reasoning curriculum, not independent lesson engines or model copies.
 
 ## One data-to-student path
 

@@ -1,14 +1,46 @@
-# training subsystem
+# Training subsystem
 
-**Status:** active.  
-**Responsibility:** Train the original native student from scratch and recover exact same-dataset optimizer state. **Required future:** teach NEW prerequisite lessons by continuing the same accepted student weights, then examine new abilities and all previous competencies. The current `trainer.py` rejects new data on resume; no implemented new-dataset lesson transition exists yet.
+**Status:** active. This is the single training engine for the one maintained V2 student.
 
-The first maintained implementation is `trainer.py`. Contract test: `tests/unit/test_training.py`.
+## Canonical implementation
 
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+- **language.py** owns the shared next-token training loop, optimizer, batching, loss calculation, checkpoint cadence, exact recovery, and reproducible source/protocol receipts.
+- **continuation.py** is the curriculum boundary around that same engine. It loads the accepted parent, applies the lesson policy, replays 15% of prior TRAIN exposure, measures prior DEVELOPMENT retention, and records the candidate decision in the same ledger.
+- **runtime.py** owns shared device, attention, autocast, optimizer-restore and T4 preflight behavior.
+- **data/reasoning.py** adapts six-phase reasoning examples into the standard native document schema. It does not own a trainer or checkpoint format.
 
-**Owner's learning contract:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Preserve the strict exact-resume behavior; add a distinct checkpoint-lineage-tracked new-lesson operation and negative tests for inadvertent weight reset, forgotten previous skills and unsafe promotion. Do not call optimizer resume alone continual learning.
+There is no separate reasoning trainer, reasoning checkpoint schema, or alternate student.
 
-**Readiness probe:** `readiness.py` trains the native student on one bounded, verified lesson and can inject a single declared training fault (no optimizer update, or permuted supervision) so that a failed run is distinguishable from a successful one. The held-out examination is never scored inside the training loop.
+## One training lifecycle
 
-**Stage learner:** `academy.py` teaches one stage (one lesson) to the native student - either from a fresh initialization or from a continuing parent student - selects the checkpoint on the public validation split only, and records weight fingerprints, optimizer-step counts and the declared control modes (`trained`, `untrained`, `no_update`, `shuffled_labels`). It trains the student on a new lesson dataset; the public examination of that lesson is still opened only after training, by the caller.
+1. **New lesson:** mentra v2 continue loads the current accepted student and calls the shared training engine through continue_lesson.
+2. **Interrupted lesson:** mentra v2 recover resumes the exact immutable checkpoint, optimizer, sampler/RNG state, data, tokenizer and protocol from that same run. Recovery does not start a new student or lesson.
+3. **Candidate review:** mentra v2 review-candidate evaluates the completed candidate against the accepted parent. It can move the accepted pointer only when the development/retention policy and independently hash-bound transfer/retention qualification pass.
+
+A rejected candidate remains an immutable record. The accepted pointer continues to identify the last accepted checkpoint. This is lineage protection, not a second workflow or a backup student.
+
+## Lesson objectives inside the shared trainer
+
+All lessons use the native V2 document and tokenizer pipeline with supervised next-token prediction.
+
+- Ordinary lesson documents use token-level causal cross-entropy.
+- Reasoning documents carry six UTF-8 byte spans. For each complete trajectory, the mean cross-entropy of each of the six phases is calculated separately and the six phase means receive equal weight.
+- Reasoning replay documents from earlier stages remain ordinary rows in the same batch and are trained by the ordinary document objective. No trajectory is truncated.
+- Metacognition is the next curriculum stage after reasoning; it uses the same student, tokenizer, trainer and checkpoint lineage.
+
+These are objective settings over one trainer, not independent pipelines.
+
+## Locked production contract
+
+- Model: LanguageConfig.student() — 4 layers, width 256, 4 heads, FFN 768, vocabulary 4,096, context 8,192, **4,458,752 parameters**.
+- Tokenizer: frozen mentra-byte-bpe-v2, 4,096-token vocabulary.
+- New-source reuse: the tokenizer is not refitted. New TRAIN text must round-trip exactly through the frozen tokenizer.
+- Prior-lesson rehearsal: 15% of training exposure.
+- New lesson: preserve the accepted parent's weight identity and append one child decision to the existing ledger.
+- Qualification: the held-out sealed set is not used for training, tuning, selection or automatic acceptance.
+
+## Engineering requirements
+
+Do not add a second trainer, duplicate checkpoint schema, replacement root, alternate model profile, or task-specific training loop. Extend the shared engine through explicit, tested options when a genuinely different lesson objective is required.
+
+Tests: tests/unit/test_language_training.py, tests/unit/test_continuation.py, tests/unit/test_training_phase_balanced.py, plus the end-to-end CLI smoke under tests/integration/.

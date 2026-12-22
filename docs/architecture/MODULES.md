@@ -16,24 +16,24 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 
 ## Boundaries and verification status
 
-| Mechanism | Canonical folder | Now | Evidence required to graduate |
+| Mechanism | Canonical folder | Current implementation | Remaining boundary |
 |---|---|---|---|
-| Data and provenance | `data` | Implemented (basic corpus) | per-lesson rights, prerequisite labels and independent train/diagnostic/val/sealed splits; F2 identity-copying lesson generator `copying.py` (preregistered, capacity-audited; not yet trained) |
-| Tokenization | `tokenization` | Implemented (UTF-8 byte) | byte round trip, vocabulary invariance, tokenizer migration checks |
-| Neural model | `modeling` | Implemented (original Transformer) | forward/causal mask, gradients, checkpoint compatibility |
-| Training | `training` | Implemented (scratch, exact **same-data** resume, new-lesson continuation and verified teacher-directed micro-updates) | independently measured old-skill retention and promotion after a real lesson |
-| Evaluation | `evaluation` | Implemented (byte metrics only) | K0 letter/case/ordering unseen exams; K1 new skill, all-prior retention, independent reasoning suites |
-| Curriculum | `curriculum` | Implemented (V2 development acceptance ledger only) | prerequisite graph, per-subject lesson planning, diagnosis/remediation and competency-based promotion |
-| Teachers | `teachers` | Implemented (provider-neutral decision engine; two deterministic local policies, wired into the native lesson runner) | independently verified new lesson catalogs and real retention evidence after training; external paid provider adapters require owner approval; V2 TRAIN answer-key adapter is not a mastery evaluator |
-| Concepts | `concepts` | Reserved | novel-combination transfer independent of memorization |
-| Continual memory | `memory` | Reserved | preserve earlier competencies after each new lesson, detect regressions, selective reuse and bounded rollback |
-| Checkpoints/artifacts | `artifacts` | Implemented | parent/child accepted-checkpoint lineage, failed lesson rollback, source/data hash integrity, verified restore |
-| Inference | `inference` | Implemented | no external teacher, reproducible standalone generation |
-| Interfaces | `interfaces` | Implemented (CLI with config-driven `v2 adaptive-lesson`, local V2 student, grading and sealed transfer/retention assessor adapters) | HTTP API only after security and model readiness |
-| Orchestration | `orchestration` | Implemented (bounded coordinator, progress-gated progression and answer-free hash-chained session records) | durable jobs and persisted session recovery after a real lesson; failure visibility |
-| Observability | `observability` | Reserved | usage, compute, trace and cost metrics independent of provider |
-| Governance | `governance` | Reserved | license, privacy, evaluation and budget safety gates |
-| Infrastructure | `infrastructure` | Implemented (doctor) | CPU/GPU environment diagnostics without hidden spending |
+| Data and provenance | data | 18-field native documents, authorization/hash/split validation, independent TRAIN/DEVELOPMENT/SEALED sets, six-phase adapter | Continue authoring verified lessons and independent probes; never expose SEALED data to training |
+| Tokenization | tokenization | Frozen 4,096-token byte-BPE with byte-exact round trips and source receipts | Vocabulary remains frozen for this student lineage |
+| Neural model | modeling | One native decoder-only Transformer, RoPE, RMSNorm, SwiGLU and tied embedding/head | Production parameterization remains locked; no parallel model |
+| Training | training | One shared next-token trainer, phase-balanced reasoning objective, exact recovery, accepted-weight continuation and 15% replay | Continue adding lesson objectives through the shared engine, not new trainers |
+| Evaluation | evaluation | Stage-aware DEVELOPMENT metrics, prior-skill retention, unedited samples and post-candidate SEALED reasoning diagnostics | Independent transfer and retention qualification remains a human-reviewed evidence requirement |
+| Curriculum | curriculum | One accepted-checkpoint ledger, parent/child decisions and fail-closed qualification checks | Extend verified lesson coverage within the existing progression |
+| Teachers | teachers | Provider-neutral decisions and verified teaching-target contracts | Teacher decisions cannot bypass student evaluation or ledger acceptance |
+| Concepts | concepts | Reserved | Activate only when a tested capability needs this stable responsibility |
+| Continual memory | memory | Reserved | Retention/replay currently belongs to shared training and evaluation; do not create a separate student memory workflow |
+| Checkpoints/artifacts | artifacts | Strict native V2 safe loading, hashes, immutable checkpoint saves and restore | Preserve accepted lineage and verified recovery |
+| Inference | inference | Standalone native-student generation without a teacher | Keep generated output attributable to the checkpoint |
+| Interfaces | interfaces | One public mentra v2 command surface for smoke, continue, recover, review, evaluate and generate | Do not reintroduce legacy V1 commands |
+| Orchestration | orchestration | Bounded teacher/student/evaluator coordination and auditable traces | Expand only when needed by the one lesson lifecycle |
+| Observability | observability | Reserved | Add independent operational measurements when required |
+| Governance | governance | Reserved | Add rights/privacy/release controls when required |
+| Infrastructure | infrastructure | Hardware diagnostics and real gradient-update feasibility probe | Hardware reports must use measured model parameters and actual device evidence |
 
 ## Import direction
 

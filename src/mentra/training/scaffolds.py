@@ -98,7 +98,8 @@ def train_scaffolds(parent_path, data_dir, output_dir, audit_path, max_steps=100
         print(json.dumps({'stage':lesson.name,'public_pass':passed,'validation':current['accuracy']}),flush=True)
         if not passed:
             break
-        for p in previous:boundary[p.name]=retention[p.name]['accuracy']
+        for p in previous:
+            boundary[p.name] = retention[p.name]['accuracy']
         boundary[lesson.name]=current['accuracy']
         previous.append(lesson)
         parent_path=path

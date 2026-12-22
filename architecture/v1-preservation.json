@@ -173,7 +173,7 @@
     "src/mentra/training/academy.py": "0d4193429090405bb72a9f47ec64adf3124f46907bb17c81e5433aabd25d79b1",
     "src/mentra/training/lessons.py": "da49a4760951a634f91e667ab868739c7c4a7c117cacc13b14a25ee697504733",
     "src/mentra/training/readiness.py": "c02e6d269a4a59df500a786cfda502d3a6738c299d255b29a86d5642d38bd3b5",
-    "src/mentra/training/scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a",
-    "src/mentra/training/trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1"
+    "src/mentra/training/trainer.py": "825ad4961e618df6bd47fcc77b38316a1c909901a94559df4fa2ebd55951f0b1",
+    "research/archive/v1/src/mentra/training/scaffolds.py": "aef8300b6143ec210535de48975b21b2fed6fc54721cf7788a47547271c1851a"
   }
 }

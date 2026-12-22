@@ -165,3 +165,64 @@ def test_teacher_micro_update_rejects_sources_outside_lesson_scope(language_fixt
     with pytest.raises(ValueError, match='inside the fixed current TRAIN lesson'):
         train(docs, tokenizer, tmp_path / 'unsafe', options, _continuation=origin,
               _micro_training_ids=(outside_id,), _teacher_update=bad)
+
+
+def test_learning_diagnosis_detects_overfitting_and_weak_phase_domain():
+    from mentra.evaluation.diagnosis import diagnose_learning
+
+    history = [
+        {'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}},
+        {'step': 2, 'train': {'loss': 4.0}, 'development': {'loss': 5.2}},
+        {'step': 4, 'train': {'loss': 3.0}, 'development': {'loss': 5.5,
+         'phase_losses': {'phase_1': 2.0, 'phase_2': 4.0}},
+         'domain_metrics': {'development': {'math': {'loss': 5.0, 'rows': 4}}}},
+    ]
+    result = diagnose_learning(history)
+    assert result['status'] == 'overfitting'
+    assert result['weakest_phases_by_development_loss'][0]['phase'] == 'phase_2'
+    assert result['weakest_sampled_domains_by_development_loss'][0]['domain'] == 'math'
+
+
+def test_learning_controller_adjusts_rate_twice_then_stops():
+    from mentra.evaluation.diagnosis import initial_learning_control, update_learning_control
+
+    history = [{'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}}]
+    control = initial_learning_control(history, None, 0.001)
+    history.append({'step': 2, 'train': {'loss': 4.8}, 'development': {'loss': 4.0}})
+    control, _, action = update_learning_control(history, control, step=2, patience=1, min_delta=0.001)
+    assert action == 'continue'
+    for step in (4, 6):
+        history.append({'step': step, 'train': {'loss': 4.7}, 'development': {'loss': 4.0}})
+        control, _, action = update_learning_control(history, control, step=step, patience=1, min_delta=0.001)
+        assert action == 'reduce_learning_rate'
+    assert control['learning_rate_scale'] == pytest.approx(0.25)
+    history.append({'step': 8, 'train': {'loss': 4.6}, 'development': {'loss': 4.0}})
+    control, _, action = update_learning_control(history, control, step=8, patience=1, min_delta=0.001)
+    assert action == 'stop_plateau'
+
+
+def test_underfitting_suspicion_stops_for_data_review():
+    from mentra.evaluation.diagnosis import initial_learning_control, update_learning_control
+
+    history = [{'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}}]
+    control = initial_learning_control(history, None, 0.001)
+    for step in (2, 4):
+        history.append({'step': step, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}})
+        control, _, action = update_learning_control(history, control, step=step, patience=1, min_delta=0.001)
+    assert action == 'stop_underfitting'
+
+
+def test_training_report_includes_domain_diagnostics(language_fixture, tmp_path):
+    from mentra.artifacts.language import load
+
+    docs, tokenizer = language_fixture
+    report = train(docs, tokenizer, tmp_path / 'diagnostics', LanguageOptions(
+        profile='smoke', sequence_length=16, total_steps=2, eval_every=1, max_eval_rows=8))
+    state = load(report['checkpoint'])
+    assert report['learning_report']['schema'] == 'mentra-autonomous-learning-report-v1'
+    assert report['candidate_complete'] is True
+    assert report['checkpoint'].endswith('candidate-best.pt')
+    assert set(state['loss_history'][-1]['domain_metrics']['development']) == {
+        row.get('domain') if isinstance(row.get('domain'), str) and row.get('domain').strip() else 'unknown'
+        for row in docs if row['split'] == 'development'}
+    assert state['selected_step'] == report['selected_step']

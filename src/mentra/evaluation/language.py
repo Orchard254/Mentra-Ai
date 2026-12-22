@@ -246,3 +246,40 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
     if output_path is not None:
         atomic_json(report, output_path)
     return report
+
+
+@torch.no_grad()
+def document_metrics(model: LanguageModel, records: list[dict], tokenizer, length: int, *,
+                     split: str, max_rows: int | None = 256, answer_masked: bool = False) -> dict:
+    """Evaluate overall performance and domain losses on one deterministic sample."""
+    from ..data.documents import answer_windows, windows
+
+    if not records or any(row.get("split") != split for row in records):
+        raise ValueError("document metrics require a non-empty, single-split source set")
+    builder = answer_windows if answer_masked else windows
+    data = builder(records, tokenizer, length, split=split)
+    overall = next_token_metrics(model, data, max_rows=max_rows)
+    selected = torch.arange(len(data.inputs))
+    if max_rows is not None and len(selected) > max_rows:
+        if max_rows < 1:
+            raise ValueError("evaluation sample must be positive")
+        selected = torch.linspace(0, len(selected) - 1, max_rows, dtype=torch.long)
+    sampled_ids = [data.document_ids[int(index)] for index in selected]
+    domain_of = lambda row: row.get("domain") if isinstance(row.get("domain"), str) and row.get("domain").strip() else "unknown"
+    domains = {}
+    for domain in sorted({domain_of(row) for row in records}):
+        ids = {row["id"] for row in records if domain_of(row) == domain}
+        positions = [index for index, identity in zip(selected.tolist(), sampled_ids) if identity in ids]
+        if not positions:
+            domains[domain] = {"loss": None, "rows": 0, "documents": 0, "scope": "not sampled"}
+            continue
+        index = torch.tensor(positions, dtype=torch.long)
+        subset = Windows(
+            data.inputs[index], data.targets[index],
+            tuple(data.document_ids[value] for value in positions), data.source_sha256,
+            data.phase_ids[index] if data.phase_ids is not None else None,
+        )
+        metrics = next_token_metrics(model, subset, max_rows=None)
+        metrics["documents"] = len(set(subset.document_ids))
+        domains[domain] = metrics
+    return {"overall": overall, "per_domain": domains}

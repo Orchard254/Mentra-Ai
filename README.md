@@ -84,7 +84,7 @@ For Dataset 01, authoring workbooks are review material. The consolidated native
 - src/mentra/interfaces/: the single public mentra v2 CLI.
 - research/: historical evidence, including negative results; it is not an alternate production path.
 
-See the permanent learning contract, architecture overview, module boundaries and agent rules.
+See the [LEARNING_CONTRACT.md](docs/product/LEARNING_CONTRACT.md), architecture overview, module boundaries and agent rules.
 
 ## Historical boundary
 

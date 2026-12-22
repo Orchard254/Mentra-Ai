@@ -4,7 +4,8 @@
 
 ## Canonical implementation
 
-- **language.py** owns the shared next-token training loop, optimizer, batching, loss calculation, checkpoint cadence, exact recovery, and reproducible source/protocol receipts.
+- **language.py** owns the shared next-token training loop, optimizer, batching, checkpoint cadence, exact recovery, and reproducible source/protocol receipts.
+- **objectives.py** owns the ordinary and six-phase-balanced loss functions used by that shared loop.
 - **continuation.py** is the curriculum boundary around that same engine. It loads the accepted parent, applies the lesson policy, replays 15% of prior TRAIN exposure, measures prior DEVELOPMENT retention, and records the candidate decision in the same ledger.
 - **runtime.py** owns shared device, attention, autocast, optimizer-restore and T4 preflight behavior.
 - **data/reasoning.py** adapts six-phase reasoning examples into the standard native document schema. It does not own a trainer or checkpoint format.

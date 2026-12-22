@@ -34,9 +34,11 @@ def test_single_student_command_exposes_curriculum_operations():
         "evaluate",
         "generate",
         "adaptive-lesson",
-        "academy-train",
-        "academy-evaluate",
+        "probe",
+        "export-lineage",
+        "restore-ledger",
     } <= set(operations)
+    assert not ({'academy-run', 'academy-practice'} & set(operations))
 
 
 def test_archived_v1_commands_are_not_public_entry_points():

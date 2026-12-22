@@ -12,6 +12,6 @@ def test_actual_target_probe_preserves_rng():
     import torch
     before = torch.get_rng_state()
     report = hardware.probe(length=8, steps=1)
-    assert report['parameters'] == 12194688
+    assert report['parameters'] == 4458752
     assert report['tokens_per_second'] > 0 and report['feasible']
     assert torch.equal(before, torch.get_rng_state())

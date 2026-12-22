@@ -76,3 +76,33 @@ def preflight_t4(*, context_size: int = 8192, config: LanguageConfig | None = No
     del optimizer, model, tokens, targets, gradients, loss
     torch.cuda.empty_cache()
     return report
+
+
+def learning_rate(step: int, options) -> float:
+    """Cosine schedule shared by initial and recovered lesson runs."""
+    import math
+
+    warmup = max(1, math.ceil(options.total_steps * options.warmup_fraction))
+    if step <= warmup:
+        return options.learning_rate * step / warmup
+    progress = (step - warmup) / max(1, options.total_steps - warmup)
+    return options.learning_rate * (
+        options.final_lr_ratio + (1 - options.final_lr_ratio) * .5 * (1 + math.cos(math.pi * progress))
+    )
+
+
+def engine_fingerprint() -> str:
+    """Bind exact recovery to all code that can change training state or objectives."""
+    import hashlib
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    digest = hashlib.sha256(str(torch.__version__).encode())
+    files = (
+        "training/language.py", "training/runtime.py", "training/continuation.py",
+        "artifacts/language.py", "curriculum/planner.py", "data/documents.py", "data/reasoning.py",
+        "modeling/language.py", "tokenization/bpe.py", "evaluation/language.py", "evaluation/diagnosis.py",
+    )
+    for name in files:
+        digest.update((root / name).read_bytes())
+    return digest.hexdigest()

@@ -1,5 +1,26 @@
 # Mentra delivery queue (GitHub issues are the operational source of truth)
 
+## Current V2 execution order — 2026-12-22
+
+The permanent V2 architecture is settled. Do not reopen architecture selection, create another trainer, create a replacement model, or introduce a fallback lineage.
+
+**One student:** the existing accepted V2 student, 4,458,752 parameters, frozen 4,096-token byte-BPE, 8,192-token context. The existing foundation checkpoint is the same parameterization before its approved context extension.
+
+**One curriculum:** letters → sentences → stories → paragraphs → reasoning → metacognition. Dataset 01 teaches the six reasoning phases; the QUEST/metacognition stage follows it. The 40 subject domains are coverage inside the reasoning stage.
+
+**One engine and ledger:** all lessons use the native document schema, frozen tokenizer, shared training.language trainer, training.continuation lesson boundary, 15% prior-lesson rehearsal, exact same-run recovery and the single curriculum acceptance ledger. Lesson-specific losses are options in this shared trainer. A rejected candidate leaves the accepted parent as the same student; it does not create a backup student.
+
+### Active sequence
+
+1. Finish the canonical Dataset 01 authoring handoff: audit the original archive and source workbooks, incorporate the 40-domain workbooks as new TRAIN examples only, preserve the existing DEVELOPMENT and SEALED splits, and validate factual accuracy, template diversity, source isolation, phase completeness and the 8,192-token limit.
+2. Convert the approved DOCX source workbooks into the native 18-field JSONL document format and update the same canonical curriculum data, manifest and hashes. DOCX files remain review/source material; JSONL is the training input.
+3. Continue the existing accepted student through the shared trainer using the phase-balanced six-phase objective. Keep the frozen tokenizer and 15% rehearsal.
+4. Assess the candidate on the preregistered DEVELOPMENT and independent transfer/retention probes. Keep SEALED material private and diagnostic-only.
+5. Accept the child checkpoint only through the existing hash-bound qualification and ledger review. If it fails, retain the accepted parent and correct the evidenced fault within this same architecture.
+6. After reasoning is accepted, proceed to the QUEST/metacognition lesson on the same student and lineage.
+
+Do not run parallel-model comparisons, refit the tokenizer, change the parameter count, create another root, or retry the curriculum from a backup workflow. Engineering tests verify the one implementation; they are not alternative learning programmes.
+
 **Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
 
 ### Resolution note (2026-11-15 decision) — read before the historical sections below

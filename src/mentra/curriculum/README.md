@@ -1,12 +1,39 @@
-# curriculum subsystem
+# Curriculum subsystem
 
-**Status:** active (V2 development-acceptance ledger).  
-**Responsibility:** Maintain hash-verified parent/child checkpoint lineage, preregistered development-loss and prior-skill retention decisions, and explicit candidate acceptance/rejection. The current planner is a development acceptance ledger; it does not certify general mastery or open sealed evaluations.
+**Status:** active. This is the single source of truth for the accepted V2 student lineage.
 
-`planner.py` is the canonical implementation and is covered by `tests/unit/test_curriculum.py`. It validates checkpoint identity, parent continuity, candidate improvement and declared retention coverage. Academy-specific task qualification remains a separate evidence input and cannot be inferred from development loss alone.
+## Responsibility
 
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+- Maintain the ordered lesson progression: letters → sentences → stories → paragraphs → reasoning → metacognition.
+- Verify each new lesson's parent checkpoint, tokenizer identity, data receipts and declared training protocol.
+- Record candidate acceptance or rejection with a content-hash-verified decision record.
+- Preserve the last accepted checkpoint when a candidate fails.
 
-**Owner's contract:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). When activated, `planner.py` must plan per-competency lessons and consult read-only independent exam/retention results; it must never read sealed tests or mark exposure as mastery. The 95% K0 per-family target is a proposal to preregister, not a score.
+## Canonical implementation
 
-**Teaching progression:** worked examples → guided partial answers → independent transfer tests → competency exam. Once a prerequisite has repeatedly demonstrated mastery, use it in harder lessons instead of repeating basic drills; monitor retention with lightweight exams, then assign targeted remediation on evidenced regression. Permit different well-structured explanations for the same concept. Full specification: [Academy contract](../../../docs/product/LEARNING_CONTRACT.md).
+\`planner.py\` owns the one accepted ledger and is tested by \`tests/unit/test_curriculum.py\`.
+
+\`continue_lesson\` in the shared training subsystem creates a child candidate from the accepted parent. \`review_candidate\` is the only promotion boundary. A candidate needs the declared DEVELOPMENT improvement and previous-skill retention gates plus independent, hash-bound transfer and retention qualification. A diagnostic or sealed test score cannot substitute for qualification.
+
+The one accepted pointer is authoritative. Failed candidates remain available as immutable evidence, but they are not alternate students, replacement roots or fallback workflows.
+
+## Locked stage order
+
+1. Letters
+2. Sentences
+3. Stories
+4. Paragraphs
+5. Reasoning — one six-phase structured reasoning curriculum.
+6. Metacognition — QUEST follows reasoning, on the same student and lineage.
+
+The 40 reasoning subject domains are content coverage within stage 5, not independent training pipelines.
+
+## Operating rules
+
+- Never initialize a second production root because a lesson failed.
+- Never change the frozen tokenizer, parameterization or acceptance policy silently.
+- Never read SEALED examples during training or use them to tune a candidate.
+- Recover an interrupted lesson with its exact saved run state; do not restart or replace it.
+- Diagnose and repair a failed candidate within the same architecture before proceeding.
+
+Agents: follow \`AGENTS.md\`, \`docs/product/LEARNING_CONTRACT.md\` and \`docs/architecture/MODULES.md\`.

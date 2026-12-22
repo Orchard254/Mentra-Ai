@@ -1,16 +1,29 @@
-# evaluation subsystem
+# Evaluation subsystem
 
-**Status:** active.  
-**Responsibility:** Read-only capability metrics and leakage-safe validation.
+**Status:** active. Evaluation provides read-only evidence for the one V2 student and the one accepted curriculum lineage.
 
-The first maintained implementation is `metrics.py`. Contract test: `tests/unit/test_evaluation.py`.
+## Responsibility
 
-Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create numbered, dated, temporary or task-specific module names. Domain code only; no network or file side effects at import time.
+- Measure next-token and lesson-specific DEVELOPMENT performance.
+- Evaluate newly taught skills using source-disjoint transfer probes.
+- Measure retention of every previously accepted skill.
+- Preserve unedited student output and checkpoint/data hashes.
+- Keep SEALED diagnostics separate from training, development selection and candidate qualification.
 
-**Academy integration:** preregister unseen per-competency promotion tests, track new-skill acquisition and every previously accepted skill before and after each new lesson; explicitly block promotion on retention failure. Current byte metrics are not K0 letter mastery examinations.
+## Canonical implementation
 
-**Binding policy:** [Mentra Academy](../../../docs/product/LEARNING_CONTRACT.md). Do not claim this behavior is implemented until neural integration tests demonstrate it.
+- \`language.py\` owns native model metrics and candidate development evaluation.
+- \`metrics.py\` owns shared metric calculations.
+- \`diagnosis.py\` classifies failed learning, generalization and retention outcomes.
+- \`academy.py\` supplies read-only, authored probe assessment helpers used by the teacher-guided interface. It does not train, select a competing model or promote a checkpoint.
 
-**Readiness probe:** `readiness.py` classifies a readiness run as failed training, memorisation only, or learned mapping. It compares against an analytic constant-label control, requires terminated answers and fails closed when a measurement is missing.
+The shared candidate review in \`training/continuation.py\` and \`curriculum/planner.py\` is the only production acceptance path. Loss reduction alone is not evidence of transfer or retention mastery.
 
-**Failure diagnosis:** `diagnosis.py` names why a lesson attempt failed - failed training, teaching not reproduced, memorisation without generalisation, or forgetting of a previously mastered skill - using measured splits and measured drops against the parent. A skill the parent never mastered is reported as never learned, never as forgotten. The caller must declare the prior-skill inventory it is covering; the retention records must cover it exactly, and a missing, duplicated or unmarked record yields `retention_not_measured` rather than a pass.
+## Evaluation boundaries
+
+- TRAIN is for fitting.
+- DEVELOPMENT is used for candidate progress and the declared development gate.
+- Independent transfer/retention probes qualify generalization and preservation of previous skills.
+- SEALED is opened only after a candidate is frozen, for diagnostic evaluation. It never enters training or optimizer selection.
+
+Do not introduce separate per-domain trainers, a control-arm student, or a second candidate-selection pathway.

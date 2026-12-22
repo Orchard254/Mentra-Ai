@@ -3,7 +3,7 @@ import pytest
 import torch
 import torch.nn.functional as F
 
-from mentra.training.language import _lesson_batch_loss
+from mentra.training.objectives import lesson_batch_loss as _lesson_batch_loss
 
 
 def _phase_fixture():

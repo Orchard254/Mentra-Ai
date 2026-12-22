@@ -13,7 +13,7 @@ from ..data.documents import (
 )
 from ..evaluation.diagnosis import (build_learning_report, prepare_learning_control,
                                      update_learning_control)
-from ..evaluation.language import document_metrics, next_token_metrics
+from ..evaluation.language import document_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
@@ -242,9 +242,6 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     replay_data = windows(replay, tokenizer, options.sequence_length, split='train') if replay else None
     phase_aware_batch_mode = (train_data.phase_ids is not None or
                               (replay_data is not None and replay_data.phase_ids is not None))
-    dev_data = (answer_windows(development, tokenizer, options.sequence_length, split='development')
-                if options.answer_masked else
-                windows(development, tokenizer, options.sequence_length, split='development'))
     if not history:
         train_eval = document_metrics(model, training, tokenizer, options.sequence_length,
                                       split='train', max_rows=options.max_eval_rows,

@@ -149,7 +149,6 @@
     "src/mentra/data/corpus.py": "cd143e05d09860ee58c1524f7a4fcad4d4e4bb67598f75f185c412014f9adb65",
     "src/mentra/data/foundations.py": "40060e03ead22fdb5f6d2c9930c81c47b08ce22f0dde130aaacb4c33780f793a",
     "src/mentra/data/readiness.py": "f1f060a695bb46e7d50be502ac31f6fab3285cce69cb2e3646b620f519b9bc40",
-    "src/mentra/evaluation/README.md": "283d893a68825b840fc5840f951fe9c973e1123f7c77cc3a22fa3dfca8b5e9d5",
     "src/mentra/evaluation/__init__.py": "4eb16782a592f96c94bf27259dc358d5f1b3565de5937395e8cca19ce0f5bf63",
     "src/mentra/evaluation/diagnosis.py": "1bf15d18218cbb8e79c0b4ec7a8b5a35d83b740b4d0779c7cf4c0e2cadab818d",
     "src/mentra/evaluation/metrics.py": "e4ffd606a7df6e4d9f1d0745df232ed14a75b9a62c470de820e60d6a84f8a174",

@@ -67,7 +67,8 @@
         "operations.py",
         "readiness.py",
         "diagnosis.py",
-        "language.py"
+        "language.py",
+        "academy.py"
       ]
     },
     "curriculum": {

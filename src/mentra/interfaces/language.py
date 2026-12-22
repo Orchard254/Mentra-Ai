@@ -135,9 +135,10 @@ def execute(args: argparse.Namespace) -> dict:
     records = load_documents(args.corpus)
     tokenizer = ByteBPE.load(args.tokenizer)
     if args.operation == 'continue':
-        from ..curriculum.planner import accepted
+        from ..curriculum.planner import RetentionPolicy, accepted
         from ..training.continuation import continue_lesson
         parent = accepted(args.ledger)
+        policy = RetentionPolicy(**parent["policy"])
         profile = 'student' if parent['profile'] == 'foundation' else parent['profile']
         previously_taught = {row[0] for row in load(parent['checkpoint'])['sources']['receipts']
                              if row[2] == 'train'}
@@ -155,8 +156,9 @@ def execute(args: argparse.Namespace) -> dict:
         max_runtime = args.max_runtime if args.max_runtime is not None else (18000.0 if args.stage == 'reasoning' else 3600.0)
         options = LanguageOptions(total_steps=steps, sequence_length=sequence_length, batch_size=batch_size,
             eval_every=eval_every, profile=profile, stages=(args.stage,), lesson_id=args.lesson_id,
-            max_runtime_seconds=max_runtime, phase_balanced=args.stage == 'reasoning')
-        return continue_lesson(records, tokenizer, args.output, options, args.ledger)
+            max_runtime_seconds=max_runtime, phase_balanced=args.stage == 'reasoning',
+            allow_new_sources_with_frozen_tokenizer=True)
+        return continue_lesson(records, tokenizer, args.output, options, args.ledger, policy=policy)
     if args.operation == 'recover':
         state = load(args.checkpoint)
         return train(records, tokenizer, args.output, LanguageOptions(**state['protocol']),

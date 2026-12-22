@@ -186,3 +186,29 @@ def test_six_phase_span_metadata_rejects_overlap_and_out_of_range():
     broken["phase_spans"][-1]["end_byte"] = len(document["text"].encode("utf-8")) + 1
     with pytest.raises(ValueError, match="overlapping or out-of-range"):
         windows([broken], tokenizer, 8192, split="train")
+
+
+def test_reasoning_corpus_contract_is_importable_and_phase_adapter_is_native():
+    from dataclasses import is_dataclass
+
+    from mentra.data.reasoning import PHASES, ReasoningCorpus, to_native_documents
+
+    assert is_dataclass(ReasoningCorpus)
+    record = {
+        "record_id": "reasoning-import-regression",
+        "source_document": "reasoning-import-workbook",
+        "domain": "logic",
+        "question": "All squares are rectangles. Is every square a rectangle?",
+        "phases": {
+            key: f"Phase {index + 1} checks the relevant relationship and conclusion."
+            for index, (key, _) in enumerate(PHASES)
+        },
+    }
+    native = to_native_documents(
+        [record],
+        split="train",
+        storage_location="datasets/curricula/reasoning/train.jsonl",
+    )
+    assert len(native) == 1
+    assert native[0]["stage"] == "reasoning"
+    assert [span["phase_id"] for span in native[0]["phase_spans"]] == list(range(6))

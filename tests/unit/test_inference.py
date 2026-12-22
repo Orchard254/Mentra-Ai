@@ -85,10 +85,11 @@ def test_candidate_sampler_accepts_full_trajectory_generation_budget():
             logits[0, -1, 2] = 10.0
             return (logits,)
 
-    result = sample(
-        EndImmediatelyModel(), tokenizer, "Question:",
-        max_new_tokens=7000, greedy=True,
-    )
-    assert result["terminated"] is True
-    assert result["token_ids"][0] != 2
-    assert result["token_ids"][-1] == 2
+    for prompt in ("Question:", "Question:\n"):
+        result = sample(
+            EndImmediatelyModel(), tokenizer, prompt,
+            max_new_tokens=7000, greedy=True,
+        )
+        assert result["terminated"] is True
+        assert result["token_ids"][0] != 2
+        assert result["token_ids"][-1] == 2

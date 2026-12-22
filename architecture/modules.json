@@ -53,9 +53,7 @@
         "language.py",
         "continuation.py",
         "academy_language.py",
-        "teacher_updates.py",
-        "reasoning.py",
-        "reasoning_runtime.py"
+        "teacher_updates.py"
       ]
     },
     "evaluation": {
@@ -69,8 +67,7 @@
         "readiness.py",
         "diagnosis.py",
         "language.py",
-        "academy.py",
-        "reasoning.py"
+        "academy.py"
       ]
     },
     "curriculum": {

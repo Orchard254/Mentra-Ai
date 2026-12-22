@@ -24,6 +24,7 @@ def test_cli_development_evaluation(trained_language, capsys):
 def test_continue_inherits_accepted_policy_and_checks_frozen_tokenizer(monkeypatch, tmp_path):
     from mentra.curriculum import planner
     from mentra.interfaces import language as interface
+    from mentra.interfaces.cli import parser
     from mentra.tokenization.bpe import ByteBPE
     from mentra.training import continuation
 
@@ -53,7 +54,7 @@ def test_continue_inherits_accepted_policy_and_checks_frozen_tokenizer(monkeypat
         return {"status": "captured"}
 
     monkeypatch.setattr(continuation, "continue_lesson", fake_continue)
-    args = interface.parser().parse_args([
+    args = parser().parse_args([
         "v2", "continue",
         "--corpus", str(tmp_path / "corpus.jsonl"),
         "--tokenizer", str(tmp_path / "tokenizer.json"),

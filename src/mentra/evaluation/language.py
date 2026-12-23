@@ -170,7 +170,7 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
 
 def _reasoning_prompt_prefix(text: str) -> str:
     """Return the question plus canonical Phase 1 heading for sealed generation."""
-    marker = f"{PHASES[0][1]}:\\n"
+    marker = f"{PHASES[0][1]}:\n"
     if marker not in text:
         raise ValueError("reasoning sample lacks the canonical first phase heading")
     return text.split(marker, 1)[0] + marker

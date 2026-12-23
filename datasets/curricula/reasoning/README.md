@@ -352,3 +352,53 @@ The canonical notebook consumes an explicit reviewed plan and never publishes
 data or reads sealed records in its training preparation cells. A real T4
 preflight, reviewed scaffold and baseline, frozen family audit and exit criteria
 are still required for production. This alignment performs no production training.
+
+## DS03-v1 real-corpus smoke test (owner pilot)
+
+Use the two original, private owner uploads `DS03-v1_merged_MENTRA-028-297.txt`
+and `DS03-v1_registry.txt`. The smoke script pins both SHA-256 digests and the
+frozen tokenizer. It audits all 270 examples, selects 24 TRAIN and 8 DEVELOPMENT
+from disjoint source batches (20/4 and 6/2 English/Kiswahili respectively), and
+does not open sealed data or write source files. The reviewed upload yielded
+234 structurally valid examples (1,000–5,622 tokens) and 36 rejected examples.
+This is an engineering sample, not a factual or problem-family audit, not an
+accepted dataset, and not evidence of learned reasoning.
+
+Run from the repository root in Colab with an NVIDIA T4 and PyTorch installed.
+Upload the two files privately to `/content`, then run:
+
+```bash
+PYTHONPATH=src python tests/integration/reasoning_corpus_smoke.py \
+  --pilot /content/DS03-v1_merged_MENTRA-028-297.txt \
+  --registry /content/DS03-v1_registry.txt \
+  --t4 --report /content/mentra-smoke-report.json
+```
+
+Omit `--t4` for the CPU-only format/tokenizer audit. The optional CUDA path
+checks native windows, padding/EOS and six-phase supervision, strict final-only
+rendering, the full 8,192-token synthetic hardware preflight, four disposable
+real-row optimizer updates and before/after development loss by phase. It uses
+random disposable weights, not the accepted parent, and writes no checkpoint
+or ledger. It does not exercise production continuation, replay or recovery;
+the existing shared trainer and production gates remain mandatory. Keep the
+report private, and use a new report filename for each run.
+
+### Pilot corrections for the dataset authors
+
+- MENTRA-208–237: place the explicit loop-back directive before the trailing
+  `PHASE OUTPUT` in the first-pass validation section; keep the answer and
+  correction sequence intact.
+- MENTRA-172, 195, 207, 272, 273: check unsupported final-answer numeric
+  literals against the prompt and Phases 3/5; trace real quantities explicitly,
+  distinguish list ordinals from quantities, and correct only factual errors.
+- MENTRA-295: distinguish the internal checklist label from a phase heading
+  (e.g. `Validation requirement:` rather than `Validation:`).
+- Supply actual `source_document` batch provenance and an independent
+  problem-family inventory for production, plus domain metadata where known.
+  The smoke adapter derives batch provenance only from the pinned registry's
+  exact ID ranges. Do not infer family independence from batch separation.
+
+Keep the original pilot unchanged. Corrections belong in the author's dataset
+workflow, and a changed file requires a new audited digest before this smoke
+selection can be reused. The 43 larger batches may be converted separately;
+there is no need to finish all of them before this engineering check.

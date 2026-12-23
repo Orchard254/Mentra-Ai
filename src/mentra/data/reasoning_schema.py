@@ -44,13 +44,38 @@ def _parse_internal_reasoning(value: str) -> list[tuple[str, str]]:
     if len(matches) < 5 or matches[0].start() != 0:
         raise ValueError("Appendix F2 internal_reasoning must begin with and contain all five internal phases")
     entries: list[tuple[str, str]] = []
+    numbers: list[int] = []
+    labelled_correction = False
     for index, match in enumerate(matches):
-        phase_number = _phase_number(match.group(1), match.group(2))
+        heading = match.group(2)
+        suffix = re.search(r"(?i)\s+\((first|second) pass\)$", heading)
+        phase_number = _phase_number(match.group(1), heading[:suffix.start()] if suffix else heading)
+        pass_name = suffix.group(1).casefold() if suffix else None
+        if pass_name and phase_number not in (3, 4, 5):
+            raise ValueError("pass labels are permitted only for phases 3–5")
+        if pass_name == "first" and phase_number in numbers:
+            raise ValueError("repeated phase cannot be labelled first pass")
+        if pass_name == "second":
+            if phase_number == 3:
+                labelled_correction = (numbers[-1:] == [5] and 3 in numbers
+                                       and bool(re.search(r"(?im)^\s*loop[\s-]?back\s*:[^\n]*\bsecond[\s-]+pass\b",
+                                                          entries[-1][1])))
+            if not labelled_correction or phase_number not in numbers or numbers[-1:] != [5 if phase_number == 3 else phase_number - 1]:
+                raise ValueError("second pass requires an explicit preceding validation loop-back and ordered correction")
+        elif labelled_correction:
+            raise ValueError("labelled second-pass correction must retain second-pass labels")
+        numbers.append(phase_number)
         start = match.end()
         end = matches[index + 1].start() if index + 1 < len(matches) else len(value)
         body = value[start:end].strip()
+        # Native serialization uses the same legacy phase headings for every pass.
+        # Preserve the explicit source header label in the body instead of dropping it.
+        if pass_name == "second":
+            body = "LOOP-BACK — SECOND PASS (source-labelled correction)\n" + body
         key = PHASES[phase_number - 1][0]
         entries.append((key, body))
+    if labelled_correction and numbers[-3:] != [3, 4, 5]:
+        raise ValueError("labelled second-pass correction must complete phases 3–5")
     return entries
 
 
@@ -152,6 +177,17 @@ _STRUCTURE = re.compile(
 )
 
 
+def _unexpected_structure(body: str, phase: int) -> bool:
+    for match in _STRUCTURE.finditer(body):
+        # Operational template's sentence-case knowledge check is a checklist
+        # sublabel in Phase 2/5, not a second phase heading. Exact canonical
+        # headings, numbered phases and all final-output markers stay forbidden.
+        if phase in (1, 4) and match.group(0).strip() == "Knowledge check:":
+            continue
+        return True
+    return False
+
+
 def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False) -> None:
     """Validate native chronological passes, including wholly unmarked legacy responses."""
     strict = strict or len(passes) > 6 or any(_PHASE_OUTPUT.search(body) for _, body in passes)
@@ -166,7 +202,7 @@ def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False) -> N
                 raise ValueError("repeated phases 3–5 must be labelled as a loop-back and second pass")
         else:
             raise ValueError("reasoning phases must first appear in exact order")
-        if _REVIEW.search(body) or ((strict or phase == 5) and _STRUCTURE.search(body)):
+        if _REVIEW.search(body) or ((strict or phase == 5) and _unexpected_structure(body, phase)):
             raise ValueError("unexpected review or phase heading in reasoning body")
         if phase == 5:
             if re.search(r"(?i)\bPHASE\s+OUTPUT\b", body):

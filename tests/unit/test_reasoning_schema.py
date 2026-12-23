@@ -259,3 +259,39 @@ def test_generated_archive_to_phase_balanced_loss(tmp_path, monkeypatch):
     doc["phase_spans"][5]["phase_id"] = 1
     with pytest.raises(ValueError):
         windows([doc], tokenizer, 1024, split="train")
+
+
+def test_template_knowledge_check_sublabel_is_not_an_extra_phase():
+    internal = _internal_reasoning().replace(
+        "PHASE OUTPUT Required knowledge is available.",
+        "Knowledge check:\n- Required numbers checked.\nPHASE OUTPUT Required knowledge is available.",
+    )
+    normalized = normalize_generated_record(_record(internal_reasoning=internal), split="train")
+    assert "Knowledge check:" in normalized["phases"]["conceptual_analysis"]
+    with pytest.raises(ValueError, match="unexpected review or phase heading"):
+        normalize_generated_record(_record(internal_reasoning=internal.replace(
+            "Knowledge check:", "Knowledge Check:")), split="train")
+    with pytest.raises(ValueError, match="unexpected review or phase heading"):
+        normalize_generated_record(_record(final_output="Knowledge check: 4."), split="train")
+
+
+def test_explicit_source_pass_suffix_retains_correction_label():
+    internal = _internal_reasoning()
+    # Add an actual explicit transition before the trailing Phase 5 output line.
+    lines = internal.splitlines()
+    lines.insert(len(lines) - 1, "Loop-back: return to Phase 3 for a second pass.")
+    internal = "\n".join(lines)
+    repeated = internal + "\n\n" + "\n\n".join(
+        f"PHASE {i} — {label} (second pass)\nRecheck the evidence.\nPHASE OUTPUT Confirmed 4."
+        for i, label in ((3, "STEP-BY-STEP REASONING"), (4, "COMPARATIVE ANALYSIS"), (5, "VALIDATION"))
+    )
+    n = normalize_generated_record(_record(internal_reasoning=repeated), split="train")
+    assert len(n["phase_sequence"]) == 9
+    assert all("LOOP-BACK — SECOND PASS" in row["body"] for row in n["phase_sequence"][5:8])
+    with pytest.raises(ValueError, match="explicit preceding validation"):
+        normalize_generated_record(_record(internal_reasoning=repeated.replace(
+            "Loop-back: return to Phase 3 for a second pass.\n", "")), split="train")
+    with pytest.raises(ValueError, match="trailing non-empty PHASE OUTPUT"):
+        normalize_generated_record(_record(internal_reasoning=repeated.replace(
+            "Loop-back: return to Phase 3 for a second pass.\n" + lines[-1],
+            lines[-1] + "\nLoop-back: return to Phase 3 for a second pass.")), split="train")

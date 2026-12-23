@@ -116,12 +116,23 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
 
 
 def prepare_learning_control(history: list[dict], saved: dict | None, options,
-                             output: str | Path, start: int, stop_after: int | None) -> tuple[dict, int]:
-    """Restore controller state and validate the best-step checkpoint before continuing."""
+                             output: str | Path, start: int, stop_after: int | None,
+                             resume_from: str | Path | None = None) -> tuple[dict, int]:
+    """Restore controller state and retain the original best-checkpoint location across output dirs."""
     control = initial_learning_control(history, saved, options.early_stopping_min_delta)
     name = control.get("best_checkpoint")
-    if name and (Path(name).name != name or not (Path(output) / name).is_file()):
-        raise ValueError("best-evaluation checkpoint is missing; recovery cannot select safely")
+    saved_path = control.get("best_checkpoint_path")
+    candidates = [Path(saved_path)] if saved_path else []
+    if name:
+        if Path(name).name != name:
+            raise ValueError("best-evaluation checkpoint pointer escapes its run directory")
+        candidates.extend([Path(output) / name])
+        if resume_from is not None:
+            candidates.append(Path(resume_from).parent / name)
+        best_path = next((candidate for candidate in candidates if candidate.is_file()), None)
+        if best_path is None:
+            raise ValueError("best-evaluation checkpoint is missing; recovery cannot select safely")
+        control["best_checkpoint_path"] = str(best_path.resolve())
     stop = start if saved and saved.get("early_stopped") else (stop_after or options.total_steps)
     if start >= stop and not (saved and (
         saved.get("early_stopped") is True or start >= options.total_steps

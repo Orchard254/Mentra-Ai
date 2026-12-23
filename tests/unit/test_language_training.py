@@ -1,4 +1,5 @@
 from dataclasses import replace
+from pathlib import Path
 import hashlib
 
 import pytest
@@ -236,8 +237,8 @@ def test_training_report_includes_domain_diagnostics(language_fixture, tmp_path)
 
 def test_completed_candidate_finalization_is_idempotent(trained_language):
     docs, tokenizer, report = trained_language
-    options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=4, eval_every=2)
     first = load(report['checkpoint'])
+    options = LanguageOptions(**first['protocol'])
     repeated = train(docs, tokenizer, Path(report['checkpoint']).parent, options,
                      resume_from=report['resume_checkpoint'])
     second = load(repeated['checkpoint'])

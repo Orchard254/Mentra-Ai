@@ -4,150 +4,138 @@ This is the **single canonical Dataset 01 curriculum** for Mentra V2. Correction
 expansions are made in place under `datasets/curricula/reasoning/`; do not create
 parallel pilots, numbered versions, or context-specific copies.
 
-The governing specification is
-[`docs/architecture/SIX_PHASE_REASONING_SPECIFICATION.md`](../../../docs/architecture/SIX_PHASE_REASONING_SPECIFICATION.md).
-
 ## Objective and phase order
 
-Train Mentra to process a task through one ordered, iterative reasoning process:
+Train Mentra to produce one complete, ordered response through:
 
-1. **Task Analysis** — serialized as `intent_recognition` / `Intent Recognition`
-2. **Knowledge Check** — serialized as `conceptual_analysis` / `Conceptual Analysis`
-3. **Step-by-Step Reasoning** — serialized as `step_by_step_reasoning` / `Step-by-Step Reasoning`
-4. **Comparative Analysis** — serialized as `comparative_analysis` / `Comparative Analysis`
-5. **Validation** — serialized as `validation` / `Validation`
-6. **Final Output** — serialized as `final_answer` / `Final Answer`
+1. Task Analysis (stored under the legacy key `intent_recognition`)
+2. Knowledge Check (stored under the legacy key `conceptual_analysis`)
+3. Step-by-Step Reasoning (`step_by_step_reasoning`)
+4. Comparative Analysis (`comparative_analysis`)
+5. Validation (`validation`)
+6. Final Output (`final_answer`)
 
-Apply every phase proportionately; do not omit a phase because a task appears simple.
-Return to an earlier phase when new evidence, an error, or failed validation requires it.
+Dataset 02 remains separate and teaches QUEST/metacognition after this reasoning
+stage. Dataset 01 does not include confidence calibration, uncertainty recognition,
+error detection, self-correction, strategy selection, or reasoning monitoring as
+separate objectives.
 
-### Phase responsibilities
+## Canonical data
 
-- **Task Analysis:** identify the task type, primary goal, requested deliverable, success
-  conditions, constraints, dependencies, priorities, resource/time limits, false premises,
-  unsupported assumptions, ambiguity, missing information, safety/privacy/reliability
-  risks, and feasibility. Separate reasonable inferences from essential clarification.
-  Output a task definition, objectives, constraints, and obstacles.
-- **Knowledge Check:** identify the knowledge required and classify it as **Known**
-  (available but not checked for this task), **Verified** (supported by relevant reliable
-  evidence, valid calculation, or appropriate check), **Uncertain** (support is insufficient,
-  ambiguous, outdated, or conflicting), or **Unknown** (unavailable from the current context
-  and capabilities). Record the basis separately: supplied context, learned knowledge,
-  inference, calculation, or external source. Assess evidence for relevance, reliability,
-  scope, recency, and consistency; then proceed, verify, ask for essential information, or
-  state a limitation. Tool results are evidence, not automatically correct conclusions.
-- **Step-by-Step Reasoning:** break work into objective-linked steps and dependencies,
-  select suitable methods, perform the analysis/calculation/problem-solving, track assumptions
-  and intermediate results, and mark each objective **Completed**, **Pending**, or **Blocked**.
-  Use relevant invariants, checkpoints, edge cases, and constraints. When an error is found,
-  correct its cause and redo dependent work rather than merely changing the final answer.
-- **Comparative Analysis:** compare genuinely relevant alternatives or interpretations
-  using fair, consistent criteria and evidence. Make priorities/weighting explicit when they
-  affect the result; explain trade-offs and conflicts. If no useful comparison exists, say
-  it is not applicable rather than manufacturing alternatives.
-- **Validation:** check objectives, facts, calculations with an independent method where
-  practical, assumptions, dependencies, logical consistency, contradictions, outputs, edge
-  cases, constraints, uncertainty, unsupported claims, omissions, safety, and privacy.
-  Correct the cause of any failure and repeat affected work. Record **Accomplished**,
-  **Partially accomplished**, or **Not accomplished**.
-- **Final Output:** answer the original task with validated conclusions, useful evidence and
-  concise explanation, material limitations, and the requested format. Do not expose raw
-  intermediate working records, introduce unsupported conclusions, or assume the six phases
-  must appear as six user-facing headings.
+- `train/`: 1,664 complete trajectories.
+- `development/`: 320 complete trajectories; validation and checkpoint selection only.
+- `heldout_test/`: 400 source-document-held-out trajectories; final evaluation only.
+- `quarantine/`: 18 incomplete records missing Phase 6; never train on these.
+- `quality/`: 32 training-only records queued for factual/content review. These are
+  intentionally duplicated by ID from TRAIN and must not be counted as extra examples.
+- `manifest.json` and `sha256_manifest.json`: provenance, split integrity, tokenizer
+  identity, sequence-length audit and per-file integrity.
 
-## Relationship to metacognition
-
-Metacognition/QUEST follows reasoning as the next curriculum stage. Dataset 01 includes
-knowledge-status checks and correction of failed work as parts of task execution; it
-does not replace the dedicated metacognition stage or turn QUEST into six additional
-reasoning phases.
-
-## Dataset migration and readiness
-
-The audited archive uses the established Dataset 01 serialization keys and
-labels listed above. These are the approved aliases for the semantic phases in the
-canonical specification; they are not obsolete names. Preserve the existing
-one-based phase IDs and key/label pairs. Do not rename them as part of ordinary
-content revision.
-
-The earlier content was authored against narrower Phase 1, Phase 2, and Phase 6
-responsibilities. Review or re-author the phase bodies so they teach the current
-operations described in the canonical specification. Updating keys or headings
-without correcting the underlying content is not a valid quality revision. After
-content changes, regenerate shard hashes and rerun the complete tokenizer/context,
-split-isolation, and content-quality audits.
-
-The earlier inventory below is retained only as a **historical audit snapshot**, not
-as proof that the archive has passed the current specification:
-
-- Previous TRAIN inventory: 1,664 trajectories.
-- Previous DEVELOPMENT inventory: 320 trajectories.
-- Previous HELD-OUT TEST inventory: 400 source-document-held-out trajectories.
-- Previous quarantine inventory: 18 incomplete records missing Phase 6.
-- Previous factual/content review queue: 32 TRAIN-only records.
-
-The former splits used 21 TRAIN source documents, 4 DEVELOPMENT source documents,
-and 5 HELD-OUT TEST source documents. Reconfirm source-document isolation after any
-content revision. Recalculate counts and all quality findings from the revised archive.
-
-## Source archive manifest contract
-
-The raw Dataset 01 archive consumed by `load_reasoning_corpus()` must retain
-these manifest paths and identities:
-
-- `tokenizer.sha256`: the frozen tokenizer digest above.
-- `phase_order`: exactly six ordered objects with one-based `id` values 1–6,
-  and the exact canonical `key` and `label` strings listed above.
-- `model_context.recommended_window`: 8192.
-- `model_context.measured_statistics.maximum_tokens`: measured over every
-  complete TRAIN, DEVELOPMENT and HELD-OUT trajectory, no more than 8192.
-- `model_context.measured_statistics.over_8192`: exactly 0.
-- `splits.record_counts`: exact TRAIN, DEVELOPMENT and HELD-OUT record counts.
-- `files` and `sha256_manifest.json`: exact shard inventory and SHA-256 values.
-
-The loader requires the established serialization aliases, one-based phase
-IDs, and exact order shown above. It also checks each record's phase-heading map
-when present. Recalculate the manifest and shard hashes after authored content
-changes; structural validity is not a substitute for semantic review.
+The split unit is the source document: 21 TRAIN documents, 4 DEVELOPMENT documents,
+and 5 HELD-OUT TEST documents. No source-document overlap exists across these splits.
 
 ## Long-context requirement
 
-The intended reasoning context is **8,192 tokens**. The old serialization was audited
-with the frozen Mentra BPE tokenizer, but its measured results do not certify the
-revised phase labels or content. Re-run the full-corpus audit after the content update;
-require every complete trajectory to fit within 8,192 tokens, including boundaries.
-Never silently truncate a phase.
+The intended reasoning context is **8,192 tokens**. The frozen Mentra BPE tokenizer
+was used to audit all 2,384 complete trajectories with this serialization:
+
+```text
+Question:
+{question}
+
+Intent Recognition:
+{phase_1}
+
+Conceptual Analysis:
+{phase_2}
+
+Step-by-Step Reasoning:
+{phase_3}
+
+Comparative Analysis:
+{phase_4}
+
+Validation:
+{phase_5}
+
+Final Answer:
+{phase_6}
+
+```
+
+Results: mean 3,836 tokens; median 3,839; 95th percentile 4,698; 99th percentile
+5,295; maximum 6,650; **zero of 2,384 exceed 8,192**. Counts include BOS and EOS.
+The maximum observed trajectory has 1,542 tokens of remaining context capacity.
 
 Tokenizer: frozen `mentra-byte-bpe-v2`, vocabulary 4,096,
 SHA-256 `f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
-Do not refit or replace it. Store no token IDs or fixed-length windows; tokenize
-complete trajectories at runtime.
+Do not refit or replace it. No token IDs or fixed-length windows are stored here;
+training tokenizes the complete source trajectories at runtime.
 
-RoPE's ability to represent dynamic positions does not prove that the 8,192-token
-training path is memory-safe or efficient. The model configuration, trainer, attention
-backend and Colab T4 execution path must support the full context before the canonical
-training run.
+Mentra's Transformer uses RoPE, which can represent dynamic positions, but this alone
+does not prove the 8,192-token training path is memory-safe or efficient. The model
+configuration, trainer, attention backend and Colab T4 execution path must all support
+the full context before the canonical training run. Never silently truncate a phase.
 
-## Training and inference contract
+## Training contract
 
-Use teacher-forced supervised next-token learning. The question is context; the six
+Use teacher-forced supervised next-token learning. Question tokens are context; all six
 ordered phase outputs are supervised targets. Replay complete trajectories across
 passes; randomize trajectory order but never reorder phases within a trajectory.
-Normalize the objective by phase so the longer Step-by-Step Reasoning phase does not
-swamp the other phases. Report each phase's development loss separately.
+Normalize the objective by phase so the long Step-by-Step Reasoning phase does not
+swamp the other phases. Report each phase's validation loss separately.
 
-This is supervised learning with repeated exposure, not reinforcement learning.
-Dataset structure and loss reduction do not establish reasoning mastery; use
-independent unfamiliar questions and the sealed test split for evaluation.
+This is supervised learning with repeated exposure, not reinforcement learning. Dataset
+structure and loss reduction are not evidence of reasoning mastery; use independent
+unfamiliar questions and the sealed test split for evaluation.
 
-**Important boundary:** supervising Phases 1–5 as ordinary next-token text can teach
-the model to emit them visibly. Calling them internal in dataset labels is not a
-privacy mechanism. The training representation, generation interface and response
-renderer must enforce that internal processing is consumed by the system and only
-Phase 6 is shown to the user. This remains an implementation requirement until
-runtime behavior has been tested.
+## Quality status
 
-## Quality and diversity requirements
+Structural integrity, per-shard hashes, phase completeness, unique record IDs and
+source-document split isolation have been checked. Factual review remains incomplete;
+the 32-record queue is the initial review scope. Educational content in health, legal,
+political and other professional domains must not be treated as verified professional
+advice.
+
+## Content-diversity audit — before expansion
+
+A content-form audit of the canonical archive found no exact duplicate questions in
+TRAIN, DEVELOPMENT or HELD-OUT TEST. However, the question template is highly
+concentrated: the phrase **"correct the misconception that"** occurs in 1,579 of
+1,664 TRAIN questions, 320 of 320 DEVELOPMENT questions, and 320 of 400 HELD-OUT
+questions. This shared phrasing means source-document isolation alone does not
+measure transfer across independently varied task forms.
+
+Do not rewrite or move the sealed records after training begins. Expand the canonical
+TRAIN corpus with materially different task forms (for example: solve, infer, explain,
+interpret evidence, choose and justify a method, debug an argument, plan an investigation,
+compare cases, or construct a proof). Keep source documents, questions and solution
+structures distinct across splits. Add a separate independently authored transfer set
+with prompt templates absent from TRAIN and DEVELOPMENT. Preserve the six-phase
+serialization, but do not force every prompt to contain the same misconception clause.
+
+The 32-record factual-review queue is balanced at two records per the 16 principal
+domains, but **factual review is still outstanding**. Structural validity must not be
+reported as factual verification.
+
+
+The same audit also found fixed phase-body phrasing. In Intent Recognition, the
+phrase **"the objective is"** appears in 1,588/1,664 TRAIN records, 320/320
+DEVELOPMENT records and 400/400 HELD-OUT records. In Step-by-Step Reasoning,
+**"correcting the misconception"** appears in 727 TRAIN, 160 DEVELOPMENT and
+167 HELD-OUT records. These are not duplicate answers, but they are repeated
+response templates. New material should vary how intent is articulated and how
+reasoning is decomposed, not merely change the subject matter.
+
+
+## Canonical phase names and legacy storage keys
+
+The canonical phase names are **Task Analysis** and **Knowledge Check** for Phases 1 and 2. The existing corpus stores their content under the historical JSONL keys `intent_recognition` and `conceptual_analysis`. These keys are retained only for compatibility and do not redefine the phase responsibilities. Do not rename the keys in isolation: any schema migration must update records, validators, serializers, trainers, evaluators, manifests and documentation together, then pass compatibility tests. Phases 3–5 use matching canonical keys and labels. Phase 6 retains the historical key `final_answer` and serialized heading `Final Answer`, which map to canonical Phase 6 — Final Output.
+
+
+**Serialization preservation:** The exact audited token-count template intentionally retains the historical headings `Intent Recognition` and `Conceptual Analysis`. They map to canonical Phase 1 — Task Analysis and Phase 2 — Knowledge Check respectively. The serialized heading `Final Answer` and key `final_answer` map to canonical Phase 6 — Final Output. Do not change these serialized headings or JSONL keys without rerunning the full tokenizer-length audit and coordinating a schema migration across the data, validators, trainer and evaluator.
+
+## Reasoning-operation and evaluation requirements
 
 Structural checks, hashes, phase completeness, unique IDs and split isolation are
 necessary but do not prove factual correctness or reasoning quality. Factual review
@@ -171,14 +159,70 @@ SEALED; use DEVELOPMENT for model selection and SEALED only for final diagnostic
 Compare against the appropriate baseline on the same held-out tasks and report regressions as
 well as improvements.
 
-The prior archive audit found highly concentrated question phrasing: "correct the
-misconception that" appeared in 1,580/1,664 TRAIN questions, 320/320 DEVELOPMENT
-questions and 320/400 HELD-OUT questions. It also found repeated phase-body wording.
-These are historical findings that must be recalculated after revision.
-
 Expand the canonical corpus in place with materially varied task forms, such as solve,
 infer, explain, interpret evidence, choose and justify a method, debug an argument,
 plan an investigation, compare cases and construct a proof. Keep source documents,
 questions and solution structures distinct across splits. Include independently
 authored transfer prompts whose templates are absent from TRAIN and DEVELOPMENT.
 Do not make every question follow one misconception template.
+
+## Latest read-only archive reinspection — 2026-12-23
+
+The current archive was inspected without changing any shard, manifest, key, or label.
+
+- All 47 JSONL shards match the SHA-256 inventory.
+- The three complete splits contain 2,384 trajectories. The full-corpus token audit
+  remains: mean 3,836, median 3,839, 95th percentile 4,698, 99th percentile
+  5,295, maximum 6,650, and zero trajectories above 8,192 tokens.
+- The exact question phrase "correct the misconception that" appears in
+  1,579/1,664 TRAIN questions (94.9%), 320/320 DEVELOPMENT questions (100%), and
+  320/400 HELD-OUT questions (80%). Unique question strings therefore do not
+  demonstrate template-level transfer.
+- The archive's current domain labels cover 19 TRAIN domains, 16 DEVELOPMENT
+  domains and 16 HELD-OUT domains. Three English-language subdomains—adverbs,
+  past tense/verb forms, and synonyms/meaning—appear in TRAIN only, with no
+  DEVELOPMENT or HELD-OUT examples.
+- Exact question strings and exact phase bodies are unique within each split.
+  Source-document intersections across TRAIN, DEVELOPMENT and HELD-OUT are zero.
+  These are useful structural properties, but they do not remove shared template
+  wording or establish factual correctness.
+- Average phase-body lengths are approximately 115 words for Intent Recognition,
+  653 for Step-by-Step Reasoning, and 264 for Final Answer. Equal phase weighting
+  prevents token count alone from dominating the training objective, but repeated
+  long-form structures remain a template-learning risk.
+
+These are baseline measurements for the existing archive, not an approval for training.
+The earlier content audit recorded the same highly concentrated response patterns;
+recalculate every metric after content revision. Keep the 32-record factual review
+queue open until each item has been checked and documented.
+
+## Loader, training and inference contract
+
+- Preserve the approved one-based manifest phase IDs and serialized key/heading pairs:
+  `intent_recognition` / `Intent Recognition`,
+  `conceptual_analysis` / `Conceptual Analysis`, the matching Phase 3–5 keys,
+  and `final_answer` / `Final Answer`. These are storage aliases for semantic
+  Task Analysis, Knowledge Check and Final Output; do not rename them in isolation.
+- Re-authoring phase bodies must be followed by regenerating shard hashes and rerunning
+  phase completeness, source/template isolation, factual review, and the complete
+  tokenizer/context audit. Never present a key/heading rename as content revision.
+- The loader verifies exact shard inventory and hashes, one-based canonical phase
+  order, frozen tokenizer identity, TRAIN/DEVELOPMENT/HELD-OUT counts, and full
+  trajectory context length. The intended maximum is 8,192 tokens; no phase is
+  silently truncated.
+- The training objective reports each phase separately and gives the six phase-level
+  means equal weight within each complete trajectory. TRAIN and DEVELOPMENT are
+  used by training and model selection; HELD-OUT remains sealed until candidate and
+  evaluation protocol are frozen.
+- The public inference API requires EOS and six non-empty phase sections in exact
+  serialized order, then returns only the Phase 6 body. Malformed or truncated
+  trajectories fail closed. Development and sealed evaluations use the same
+  final-only route; continuation telemetry suppresses free-form reasoning samples
+  for reasoning-exposed checkpoints. This is an application/API boundary, not a
+  cryptographic private channel.
+- The Colab T4 notebook now clones the maintained feature branch and runs a standalone
+  8,192-token preflight before loading data or training. The training engine repeats
+  the hardware check at training time. Synthetic boundary tests and CPU feasibility
+  checks are not substitutes for a real T4 run or evaluation with a trained reasoning
+  checkpoint.
+

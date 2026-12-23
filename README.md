@@ -28,7 +28,7 @@ The maintained stage order is:
 5. reasoning
 6. metacognition
 
-The reasoning stage teaches six connected phases: Intent Recognition, Conceptual Analysis, Step-by-Step Reasoning, Comparative Analysis, Validation and Final Answer. The QUEST/metacognition curriculum follows reasoning. The 40 subject domains are content coverage within reasoning, not independent pipelines.
+The reasoning stage teaches six connected phases: Task Analysis, Knowledge Check, Step-by-Step Reasoning, Comparative Analysis, Validation and Final Output. Dataset 01 retains historical storage/serialization labels for Phases 1, 2 and 6: `intent_recognition` / `Intent Recognition` map to Task Analysis; `conceptual_analysis` / `Conceptual Analysis` map to Knowledge Check; and `final_answer` / `Final Answer` map to Final Output. These labels preserve the existing audited training serialization and do not redefine the canonical phases. See `docs/architecture/SIX_PHASE_REASONING_SPECIFICATION.md` for the mapping. The QUEST/metacognition curriculum follows reasoning. The 40 subject domains are content coverage within reasoning, not independent pipelines.
 
 ## One training path
 

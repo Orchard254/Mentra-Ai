@@ -276,10 +276,11 @@ def document_metrics(model: LanguageModel, records: list[dict], tokenizer, lengt
             domains[domain] = {"loss": None, "rows": 0, "documents": 0, "scope": "not sampled"}
             continue
         index = torch.tensor(positions, dtype=torch.long)
+        # Domain subsets use token-weighted loss; six-phase balance is
+        # checked once on the complete DEVELOPMENT sample above.
         subset = Windows(
             data.inputs[index], data.targets[index],
-            tuple(data.document_ids[value] for value in positions), data.source_sha256,
-            data.phase_ids[index] if data.phase_ids is not None else None,
+            tuple(data.document_ids[value] for value in positions), data.source_sha256, None,
         )
         metrics = next_token_metrics(model, subset, max_rows=None)
         metrics["documents"] = len(set(subset.document_ids))

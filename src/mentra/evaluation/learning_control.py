@@ -80,8 +80,7 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
     if not evaluated:
         return {
             "best_development_loss": float("inf"), "best_step": 0, "best_checkpoint": None,
-            "patience_count": sum(int(row["step"]) > int(best["step"]) for row in history[best_index + 1:]),
-        "learning_rate_scale": 1.0, "learning_rate_reductions": 0,
+            "patience_count": 0, "learning_rate_scale": 1.0, "learning_rate_reductions": 0,
             "actions": [], "last_action": "initialized", "min_delta": min_delta,
         }
     best = min(evaluated, key=lambda row: float(row["development"]["loss"]))
@@ -90,7 +89,8 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
         "best_development_loss": float(best["development"]["loss"]),
         "best_step": int(best["step"]),
         "best_checkpoint": f"step-{int(best['step']):08d}.pt",
-        "patience_count": 0, "learning_rate_scale": 1.0, "learning_rate_reductions": 0,
+        "patience_count": sum(int(row["step"]) > int(best["step"]) for row in history[best_index + 1:]),
+        "learning_rate_scale": 1.0, "learning_rate_reductions": 0,
         "actions": [], "last_action": "restored_from_history", "min_delta": min_delta,
     }
 

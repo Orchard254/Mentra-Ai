@@ -197,10 +197,11 @@ def _validate_spans(doc: dict, spans: list[dict]) -> None:
         if not isinstance(span, dict):
             raise ValueError("invalid six-phase UTF-8 span metadata")
         phase, start, end = (span.get(k) for k in ("phase_id", "start_byte", "end_byte"))
-        if (type(phase) is not int or phase not in range(6)
-                or type(start) is not int or type(end) is not int
-                or not 0 <= start < end <= len(raw) or (previous is not None and start != previous)):
+        if type(phase) is not int or phase not in range(6):
             raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
+        if (type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(raw) or (previous is not None and start != previous)):
+            raise ValueError("overlapping or out-of-range phase span or gap: " + doc["id"])
         section = raw[start:end].decode("utf-8")
         heading = PHASES[phase][1] + ":\n"
         if not section.startswith(heading):

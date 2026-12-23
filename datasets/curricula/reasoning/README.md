@@ -43,10 +43,10 @@ was used to audit all 2,384 complete trajectories with this serialization:
 Question:
 {question}
 
-Task Analysis (legacy key: `intent_recognition`):
+Intent Recognition (legacy serialization label for canonical Phase 1 — Task Analysis):
 {phase_1}
 
-Knowledge Check (legacy key: `conceptual_analysis`):
+Conceptual Analysis (legacy serialization label for canonical Phase 2 — Knowledge Check):
 {phase_2}
 
 Step-by-Step Reasoning:
@@ -131,3 +131,6 @@ reasoning is decomposed, not merely change the subject matter.
 ## Canonical phase names and legacy storage keys
 
 The canonical phase names are **Task Analysis** and **Knowledge Check** for Phases 1 and 2. The existing corpus stores their content under the historical JSONL keys `intent_recognition` and `conceptual_analysis`. These keys are retained only for compatibility and do not redefine the phase responsibilities. Do not rename the keys in isolation: any schema migration must update records, validators, serializers, trainers, evaluators, manifests and documentation together, then pass compatibility tests. The remaining four keys map directly to their canonical phase names.
+
+
+**Serialization preservation:** The exact audited token-count template intentionally retains the historical headings `Intent Recognition` and `Conceptual Analysis`. They map to canonical Phase 1 — Task Analysis and Phase 2 — Knowledge Check respectively. Do not change these serialized headings or JSONL keys without rerunning the full tokenizer-length audit and coordinating a schema migration across the data, validators, trainer and evaluator.

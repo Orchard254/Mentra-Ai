@@ -11,6 +11,17 @@ Continue begins the next lesson from the accepted checkpoint and uses the fixed 
 A different lesson may have a different data adapter or mathematically specified objective option, but those differences must run through the shared engine. Disposable smoke tests and historical research scripts are not production workflows. No 300M-parameter replacement, tokenizer refit or new student lineage is part of this architecture lock.
 
 
+**Reasoning alignment (2026-12-23, canonical specification v2.9):** Dataset 01
+proceeds from a reviewed baseline through a bounded scaffold and full reasoning
+lesson on the same accepted student, with optional DEVELOPMENT-driven targeted
+lessons. The normal ledger requires independent transfer, prior-skill retention,
+and distinct reviewed format/phase outcomes. Sealed TEST is reserved for
+the frozen final candidate and original baseline; it never selects weights or
+provides corrections. KNOW corpus work and DPO/RL are deferred. Dataset 02
+metacognition follows validated reasoning. See the canonical reasoning reference
+and Dataset 01 README for the preregistration contract.
+
+
 **Current owner decision — 2026-11-15:** V2 is the only active development track. V1 and its F-series qualification/G00–G08 delivery program are archived reference, not prerequisites or routine-work gates. Keep their code, tests, accepted checkpoints and evidence unchanged; do not extend them. The current [agent policy](../../AGENTS.md) permits direct commits to working branches and verified fast-forward integration; PRs are only for owner-requested review, with no independent reviewer required for routine work. Conflicting instructions below are historical. V2 checkpoint integrity, held-out separation and measured learning/retention requirements remain in force.
 
 

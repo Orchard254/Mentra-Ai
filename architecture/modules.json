@@ -59,7 +59,7 @@
       ]
     },
     "evaluation": {
-      "responsibility": "Read-only mastery, unseen-transfer and retention evaluation plus sampled phase/domain learning diagnostics; training diagnostics never certify mastery",
+      "responsibility": "Read-only mastery, unseen-transfer and retention evaluation; sampled phase/domain learning diagnostics; reviewed reasoning readiness, format and phase competence, and final sealed comparison",
       "status": "active",
       "entry_module": "src/mentra/evaluation/language.py",
       "test_module": "tests/unit/test_evaluation.py",
@@ -70,7 +70,8 @@
         "diagnosis.py",
         "language.py",
         "academy.py",
-        "learning_control.py"
+        "learning_control.py",
+        "reasoning.py"
       ]
     },
     "curriculum": {

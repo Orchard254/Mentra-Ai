@@ -68,6 +68,10 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         exposed = state.get('curriculum_exposure', state['protocol']['stages'])
         if max(STAGES.index(s) for s in options.stages) > max(STAGES.index(s) for s in exposed) + 1:
             raise ValueError('cannot skip development curriculum prerequisites')
+        if options.profile != 'smoke' and 'metacognition' in options.stages and 'metacognition' not in exposed:
+            prior_plan = state['protocol'].get('reasoning_plan') or {}
+            if prior_plan.get('stage') not in ('full', 'targeted'):
+                raise ValueError('metacognition requires accepted full reasoning qualification')
         old_ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'train'}))
         retention_ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
         eligible = {d['id'] for d in records if d['stage'] in options.stages and d['split'] == 'train'}

@@ -60,6 +60,7 @@ def add_commands(sub) -> None:
     lesson.add_argument('--batch-size', type=int, default=1)
     lesson.add_argument('--eval-every', type=int, default=None)
     lesson.add_argument('--max-runtime', type=float, default=None)
+    lesson.add_argument('--reasoning-plan', type=Path, help='reviewed v2.9 reasoning plan JSON')
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
@@ -151,10 +152,17 @@ def execute(args: argparse.Namespace) -> dict:
         sequence_length = args.length if args.length is not None else (8192 if args.stage == 'reasoning' else 512)
         eval_every = args.eval_every if args.eval_every is not None else max(10, steps // 5)
         max_runtime = args.max_runtime if args.max_runtime is not None else (18000.0 if args.stage == 'reasoning' else 3600.0)
+        plan = json.loads(args.reasoning_plan.read_text(encoding='utf-8')) if args.reasoning_plan else None
+        if plan is not None and args.stage != 'reasoning':
+            raise ValueError('reasoning plan applies only to Dataset 01')
         options = LanguageOptions(total_steps=steps, sequence_length=sequence_length, batch_size=batch_size,
             eval_every=eval_every, profile=profile, stages=(args.stage,), lesson_id=args.lesson_id,
             max_runtime_seconds=max_runtime, phase_balanced=args.stage == 'reasoning',
             allow_new_sources_with_frozen_tokenizer=True)
+        if plan is not None:
+            from dataclasses import replace
+            options = replace(options, reasoning_plan=plan, training_ids=tuple(plan['training_ids']),
+                              development_ids=tuple(plan['development_ids']), **plan['budget'])
         return continue_lesson(records, tokenizer, args.output, options, args.ledger, policy=policy)
     if args.operation == 'recover':
         state = load(args.checkpoint)

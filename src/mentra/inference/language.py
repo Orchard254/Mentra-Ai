@@ -125,7 +125,7 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     )
 
 
-def render_final_output(trajectory: str) -> str:
+def render_final_output(trajectory: str, *, strict: bool = False) -> str:
     """Return Phase 6 only; permit explicitly labelled Phase 3–5 loop-back passes."""
     import re
 
@@ -142,7 +142,7 @@ def render_final_output(trajectory: str) -> str:
         end = headings[index + 1].start() if index + 1 < len(headings) else len(trajectory)
         passes.append((labels.index(match.group(1)), trajectory[match.end():end].strip()))
     try:
-        validate_passes(passes)
+        validate_passes(passes, strict=strict)
     except ValueError as error:
         raise ValueError(f"{error}; final output withheld") from error
     return passes[-1][1]

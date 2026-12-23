@@ -1,10 +1,10 @@
 # Mentra — Six-Phase Reasoning Specification
 
-**Status:** Repository reference for the canonical reasoning specification  
+**Status:** Repository reference for canonical v2.9, operational template v2.4 (aligned 2026-12-23)  
 **Curriculum stage:** Dataset 01 — reasoning  
 **Sequence:** letters → sentences → stories → paragraphs → reasoning → metacognition
 
-> The full operational specification, including Operational Template v2.4, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices.
+> The canonical uploaded DOCX was aligned in place (Library ID `libfile_bba4b0bba5c481918edf83248c210682`, revision 1, SHA-256 `c5672bab2552b547a3cff9f817a2ad794c33b0084d13f52ceb34a100185a829f`). The full operational specification, including Operational Template v2.4, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices.
 
 ## Purpose and operating principle
 
@@ -139,7 +139,7 @@ These requirements supplement the six phases. They do not add a seventh phase, a
 
 - Track training and validation loss throughout training, in aggregate and by phase or task category where the representation permits it. Watch for divergence and phase-specific regressions.
 - Compare learning curves with held-out behavioural evaluations. Falling training loss without improvement on unseen problems may indicate memorization or format learning rather than transferable reasoning.
-- Evaluate the same held-out tasks on the pre-training baseline and trained candidate. Report absolute results, gains, regressions, and capability trade-offs.
+- Evaluate each stage against its accepted parent on identical independent DEVELOPMENT probes. Evaluate the original baseline and accepted final candidate on the same sealed TEST only after all training and selection are frozen. Report absolute results, gains, regressions, and capability trade-offs.
 - Define stopping and model-selection criteria using validation performance before training. Do not continue training solely because training loss continues to fall.
 
 ### Training-readiness gate
@@ -197,3 +197,41 @@ boundary and malformed-output handling. An actual trained reasoning checkpoint i
 still required to verify runtime behaviour and measure whether the model reliably
 produces the complete trajectory. A structurally valid Phase 6 response is not, by
 itself, proof of reasoning quality or correctness.
+
+
+## Agreed Appendix G/H alignment
+
+Dataset 01 includes the 27 frozen seeds and generated MENTRA records; DS03-v1 is
+an example content-version label. Dataset 02 is QUEST/metacognition. Historical
+appendix headings do not change the curriculum. The Qwen worked example is not
+a Mentra architecture decision.
+
+| Order | Native V2 operation | Exit evidence |
+|---|---|---|
+| Baseline | Read-only DEVELOPMENT capture on the accepted parent | Reviewed, hash-bound format and six phase judgments |
+| Scaffold | Accepted continuation on a bounded reviewed v2.4 subset | All sampled trajectories pass strict phase format, existing transfer and retention qualification |
+| Full reasoning | Accepted continuation on remaining reviewed TRAIN | Separate format and six-phase thresholds, final-correctness gain (or perfect baseline retained), no severe missed validation, transfer and retention |
+| Targeted improvement | Optional new TRAIN lesson based on DEVELOPMENT weaknesses | Same gates; no evaluation answers reused |
+| Final sealed evaluation | Compare original baseline and frozen accepted full/targeted candidate | Independent review, no optimizer or selection, regression report |
+| Dataset 02 | Metacognition after validated reasoning | Existing one-student continuation |
+
+KNOW units remain an optional domain-knowledge curriculum if measured
+knowledge gaps justify them. DPO and reinforcement learning are deferred; no
+new optimizer, model, architecture or parallel reasoning pipeline is introduced.
+Use DEVELOPMENT for diagnosis and any targeted improvements. Never reuse
+sealed failures as optimization inputs. Further improvement after final testing
+requires a new independently sealed test before a new final generalization claim.
+
+The code gate is `evaluation.reasoning.validate_training_plan`, called by the
+native training engine before hardware/optimizer work. The reviewed plan is
+persisted in the checkpoint protocol and checked at exact recovery. Candidate
+acceptance adds `qualification_reasons` to the existing independent transfer
+and retention requirements. It recomputes item-level rates; a reviewer attestation
+is still required for factual correctness and true problem-family equivalence.
+See the Dataset 01 README for the plan and review format. Current archive remains
+unreviewed for those requirements; it is not ready for production training yet.
+
+Internal trace capture is a private offline evaluation artifact only. API
+generation continues to return Phase 6 alone. Automated format checks and loss
+diagnostics are separate from human-reviewed evidence of competence. No trace
+capture or real model evaluation was performed as part of this alignment.

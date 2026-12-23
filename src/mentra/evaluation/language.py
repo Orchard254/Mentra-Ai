@@ -192,7 +192,8 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
                               max_generation_examples: int = 4,
                               max_new_tokens: int | None = None,
                               device: str = "cuda:0",
-                              output_path: str | None = None) -> dict:
+                              output_path: str | None = None,
+                              ledger: str | None = None, freeze: dict | None = None) -> dict:
     """Post-candidate diagnostics on sealed six-phase records; never selects or accepts weights."""
     import re
 
@@ -212,6 +213,29 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
             or state["tokenizer_sha256"] != tokenizer.sha256):
         raise ValueError("sealed reasoning evaluation requires the canonical 8K student and its exact tokenizer")
     candidate_checkpoint_sha256 = file_sha256(checkpoint)
+    from pathlib import Path
+
+    from ..curriculum.planner import accepted
+    from ..data.documents import source_digest
+    from ..tokenization.bpe import digest
+    plan = state["protocol"].get("reasoning_plan") or {}
+    if (not ledger or not isinstance(freeze, dict) or not output_path or Path(output_path).exists()
+            or plan.get("stage") not in ("full", "targeted")
+            or plan.get("dataset_manifest_sha256") != dataset_manifest_sha256
+            or plan.get("sealed_records_sha256") != source_digest(records)
+            or freeze.get("candidate_checkpoint_sha256") != candidate_checkpoint_sha256
+            or freeze.get("baseline_checkpoint_sha256") != plan.get("original_baseline_checkpoint_sha256")
+            or freeze.get("sealed_records_sha256") != plan.get("sealed_records_sha256")
+            or freeze.get("test_version") != plan.get("test_version")
+            or freeze.get("plan_sha256") != digest(plan)
+            or not isinstance(freeze.get("reviewed_by"), str) or not freeze["reviewed_by"].strip()):
+        raise ValueError("sealed diagnostics require frozen accepted reasoning plan and fresh evidence path")
+    head = accepted(ledger)
+    if head["checkpoint_sha256"] != candidate_checkpoint_sha256 or not head.get("reasoning_comparison"):
+        raise ValueError("sealed diagnostics require the accepted full reasoning candidate")
+    forbidden = {row[1] for row in state["sources"]["receipts"] if row[2] == "train"} | {r[1] for r in tokenizer.sources}
+    if any(row["sha256"] in forbidden for row in records):
+        raise ValueError("sealed evaluation overlaps training receipts")
     model = restore_model(state)
     target_device = torch.device(device)
     if target_device.type == "cuda" and not torch.cuda.is_available():
@@ -247,13 +271,12 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
             if not prompt.startswith(question_prefix) or not prompt.endswith(phase_suffix):
                 raise ValueError("sealed reasoning prompt does not match the canonical prefix")
             question = prompt[len(question_prefix):-len(phase_suffix)]
-            examples.append({
-                "record_id": row["id"],
-                "domain": row.get("domain", "unknown"),
-                "generation": sample_reasoning(
-                    model, tokenizer, question, max_new_tokens=max_new_tokens, greedy=True,
-                ),
-            })
+            try:
+                generation = sample_reasoning(model, tokenizer, question, max_new_tokens=max_new_tokens, greedy=True)
+            except ValueError:
+                generation = {"status": "format_or_context_failure", "final_output": None}
+            examples.append({"record_id": row["id"], "domain": row.get("domain", "unknown"),
+                             "generation": generation})
 
     report = {
         "schema": "mentra-native-sealed-reasoning-diagnostic-v1",

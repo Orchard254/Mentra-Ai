@@ -162,6 +162,12 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
     else:
         checkpoint_hash = file_sha256(checkpoint)
         reasons.extend(_lesson_qualification_reasons(qualification, checkpoint_hash, parent))
+    reasoning_comparison = None
+    if 'reasoning' in state['protocol']['stages'] and state['config']['profile'] != 'smoke':
+        from ..evaluation.reasoning import qualification_reasons
+        extra, reasoning_comparison = qualification_reasons(
+            state['protocol'].get('reasoning_plan'), qualification or {}, file_sha256(checkpoint))
+        reasons.extend(extra)
     ok = not reasons
     if parent is not None:
         actual = accepted(directory)
@@ -183,6 +189,8 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
     if qualification is not None:
         record['academy_qualification' if qualification.get('schema') == 'mentra-academy-qualification-v1'
                else 'lesson_qualification'] = qualification
+    if reasoning_comparison is not None:
+        record['reasoning_comparison'] = reasoning_comparison
     record['digest'] = digest(record)
     destination = directory / ('decision-' + record['digest'] + '.json')
     if destination.exists():

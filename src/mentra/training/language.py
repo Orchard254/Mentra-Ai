@@ -14,6 +14,7 @@ from ..data.documents import (
 from ..evaluation.learning_control import (build_learning_report, prepare_learning_control,
                                             update_learning_control)
 from ..evaluation.language import document_metrics
+from ..evaluation.reasoning import validate_training_plan
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
@@ -47,6 +48,7 @@ class LanguageOptions:
     early_stopping_patience: int = 5
     early_stopping_min_delta: float = 0.001
     replay_percent: int = 15
+    reasoning_plan: dict | None = None
     def __post_init__(self) -> None:
         limit = 128 if self.profile == 'smoke' else 8192 if self.profile == 'student' else 512
         if self.profile not in {'smoke', 'foundation', 'student'} or not 2 <= self.sequence_length <= limit:
@@ -63,8 +65,6 @@ class LanguageOptions:
             raise ValueError('frozen-tokenizer source policy must be boolean')
         if type(self.answer_masked) is not bool:
             raise ValueError('answer-mask policy must be boolean')
-        # The learning rate may be raised for bounded foundation warm-up runs;
-        # all other optimizer settings remain on the locked V2 baseline.
         if not 1e-4 <= self.learning_rate <= 3e-3:
             raise ValueError('learning rate outside authorized foundation range')
         if (self.betas, self.epsilon, self.weight_decay, self.clip_norm,
@@ -76,8 +76,6 @@ class LanguageOptions:
             raise ValueError('early_stopping_min_delta must be a non-negative finite number')
         if type(self.replay_percent) is not int or not (0 <= self.replay_percent <= 50):
             raise ValueError('replay_percent must be an int in [0, 50]')
-
-
 def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: LanguageOptions,
           *, resume_from: str | Path | None = None, stop_after: int | None = None,
           _continuation: dict | None = None, _micro_training_ids: tuple[str, ...] | None = None,
@@ -166,7 +164,10 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         raise ValueError('new lesson must declare distinct current and replay sources')
     sources = {'replay': source_digest(replay), 'retention': source_digest(retention), 'train': source_digest(training), 'development': source_digest(development),
                'receipts': [(d['id'], d['sha256'], d['split']) for d in training + development + replay + retention]}
-    protocol = asdict(options)
+    if cfg.profile != 'smoke' and 'reasoning' in options.stages:
+        validate_training_plan(options.reasoning_plan, options, records, training, development, origin, tokenizer,
+                               recovering=bool(saved))
+    protocol = {k: v for k, v in asdict(options).items() if k != 'reasoning_plan' or v is not None}
     if _continuation and resume_from:
         raise ValueError('recovery and new lesson are separate operations')
     if saved:

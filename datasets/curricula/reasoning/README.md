@@ -252,13 +252,12 @@ must not enter the training archive. Keep SEALED TEST isolated as specified abov
   evaluation protocol are frozen.
 - The public inference API requires EOS and six non-empty phase sections in exact
   serialized order, then returns only the Phase 6 body. Malformed or truncated
-  trajectories fail closed. Development and sealed evaluations use the same
-  final-only route; continuation telemetry suppresses free-form reasoning samples
+  trajectories fail closed. Public final-answer diagnostics use that final-only route; private, ledger-bound
+  phase review uses separate captures; continuation telemetry suppresses free-form reasoning samples
   for reasoning-exposed checkpoints. This is an application/API boundary, not a
   cryptographic private channel.
-- The Colab T4 notebook now clones the maintained feature branch and runs a standalone
-  8,192-token preflight before loading data or training. The training engine repeats
-  the hardware check at training time. Synthetic boundary tests and CPU feasibility
+- The Colab T4 notebook now clones the maintained feature branch and requires a reviewed, hash-bound lesson plan. The shared training engine runs
+  the 8,192-token T4 hardware preflight after plan validation and before training. Synthetic boundary tests and CPU feasibility
   checks are not substitutes for a real T4 run or evaluation with a trained reasoning
   checkpoint.
 
@@ -273,3 +272,81 @@ contain a stale digest for `manifest.json`. The corrected package
 `324c3dc9e94a6b728129a6cf854aae9fb938ff9873437878e258b05ae0cf866d`.
 All 47 JSONL shards are unchanged. Verify the package with the standard loader.
 This correction covers file integrity only. Factual review remains open.
+
+## v2.9 production readiness and review workflow
+
+The canonical DOCX revision is pinned by `mentra.evaluation.reasoning.SPEC_SHA256`.
+The archive's 1,664 TRAIN and 320 DEVELOPMENT trajectories remain unchanged.
+The 27 frozen seeds are TRAIN only; they and reviewed scaffold examples with v2.4
+PHASE OUTPUT markers must be incorporated before the scaffold can run. Legacy
+unmarked trajectories remain eligible for full reasoning after review. The
+document/source grouping audit is not proof of problem-family isolation. A human
+reviewer must resolve underlying problem families, factual correctness and
+near-duplicates. Do not claim the current archive has passed those checks.
+
+For each stage, prepare the following private JSON plan (schema
+`mentra-reasoning-plan-v1`). Values are real receipts, never placeholders:
+
+| Field | Required content |
+|---|---|
+| stage | scaffold, full, or targeted; in that order (targeted optional) |
+| specification_version, template_version, specification_sha256, separator | v2.9, v2.4, SPEC_SHA256 and SEPARATOR constants |
+| dataset_version, dataset_manifest_sha256, test_version, sealed_records_sha256 | frozen content and test versions; verified source manifest hash and native sealed source_digest |
+| reviewed_by, review_audit_sha256 | named human review and hash of its factual, deduplication and family audit |
+| factual_review_passed, duplicate_review_passed, family_review_passed | true only after the corresponding review actually passes |
+| tokenizer_sha256, parent_checkpoint_sha256, parent_weights_sha256 | native frozen tokenizer and actual accepted parent |
+| original_baseline_checkpoint_sha256 | pre-scaffold accepted checkpoint; preserve through all stages |
+| training_ids, development_ids, train_sha256, development_sha256 | selected IDs and native source_digest of each exact selected split; distinct from prior replay/retention sources |
+| problem_families | array of {id, split, family, sha256} for every visible reasoning record plus sealed hash-only inventory; same underlying family must stay in one split |
+| budget | every BUDGET_FIELDS entry from actual LanguageOptions, including steps, evaluation interval, patience, min delta and runtime |
+| baseline | reviewed DEVELOPMENT capture as described below |
+| exit_thresholds | keys format and all six PHASE_KEYS, each a positive rate <=1; scaffold format must be 1 |
+
+Keep the sealed inventory with the independent custodian. Only IDs, native hashes
+and opaque family labels are included in the plan; no sealed prompts, answers
+or failures. Review against all relevant prior reasoning sources, not just the
+selected slice. Hash the frozen native plan with `mentra.tokenization.bpe.digest`.
+The trainer checks the selected source digests, family inventory, baseline review,
+stage predecessor, exact parent and preregistered budget before optimization.
+Recovery uses the persisted plan and exact engine/protocol. The existing ledger
+does not advance on loss alone.
+
+Use `capture_review(parent_checkpoint, selected_development, private_output,
+strict=stage == "scaffold", device="cuda:0")` from
+`mentra.evaluation.reasoning` to obtain genuine native output for the baseline
+(read-only; CPU is also supported). Set the same strict policy for the candidate.
+Capture files are private, exclusive-create, and may contain model-generated
+internal sections. Never upload them to Git or expose them through the public API.
+For each captured item, a reviewer supplies id, boolean phases (all six native
+keys), evidence (nonempty evidence for each phase), primary_failure (one failed
+phase or null), and validation_claimed_pass (boolean). `review_capture` binds
+those judgments to the capture and takes format, language and stress metadata
+from the capture itself. It returns the reviewed score input; `summarize_review`
+and `compare_reviews` compute the actual format, phase, category and severe-failure
+rates. This is human assessment, not a claim that structural validation checks facts.
+
+After training, capture the selected candidate on the same DEVELOPMENT scope.
+Use the normal independent transfer and retention qualification JSON with
+`plan_sha256 = digest(plan)` and include `reasoning_review = review_capture(...)`.
+The ledger recomputes both the existing independent qualification and reasoning
+exit criteria. A rejected stage cannot advance. A scaffold pass establishes format
+only; report its competence scores separately. Full/targeted acceptance also
+requires phase thresholds, non-regressed and improved (or already perfect) final
+accuracy, and no severe validation-pass/wrong-answer case. Every regression is
+reported, including language and stress-case groups.
+
+After the full or targeted checkpoint is accepted and all training decisions
+are frozen, the independent custodian may call `capture_final_comparison` with
+the ledger, original baseline checkpoint, reviewed sealed native records,
+a fresh persistent private output directory, and freeze receipt. The freeze
+has reviewed_by, candidate_checkpoint_sha256, baseline_checkpoint_sha256,
+plan_sha256, sealed_records_sha256, and test_version, all matching the accepted
+plan. Review both captures and use compare_reviews. The report is final evidence
+only; neither the sealed captures nor their review may select or accept weights.
+If further improvement is needed, use independent TRAIN/DEVELOPMENT evidence
+and a new untouched final test. Metacognition follows the validated reasoning stage.
+
+The canonical notebook consumes an explicit reviewed plan and never publishes
+data or reads sealed records in its training preparation cells. A real T4
+preflight, reviewed scaffold and baseline, frozen family audit and exit criteria
+are still required for production. This alignment performs no production training.

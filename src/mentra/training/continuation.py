@@ -115,7 +115,7 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         replay_unit = child.get('replay_unit', 'rows' if child['protocol'].get('answer_masked') else 'tokens')
         presentations_per_step = (child['protocol']['batch_size'] if replay_unit in {'examples', 'rows'}
                                   else child['protocol']['batch_size'] * child['protocol']['sequence_length'])
-        presentations = child.get('training_steps_completed', child['step']) * presentations_per_step
+        presentations = child['step'] * presentations_per_step
         replay_pct = child.get('replay_policy_percent', 15)
         if (child['replay_presented'] != presentations * replay_pct // 100 or
             child['replay_presented'] + child['new_presented'] != presentations):

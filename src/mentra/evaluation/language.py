@@ -7,6 +7,7 @@ import torch
 import torch.nn.functional as F
 
 from ..data.documents import Windows
+from ..data.reasoning import PHASES
 from ..modeling.language import LanguageModel
 
 
@@ -76,8 +77,8 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
     if phase_balanced:
         if any(value == 0 for value in phase_counts):
             raise ValueError('development set does not cover all six reasoning phases')
-        phase_losses = {f'phase_{index + 1}': phase_sums[index] / phase_counts[index]
-                        for index in range(6)}
+        phase_losses = {key: phase_sums[index] / phase_counts[index]
+                        for index, (key, _) in enumerate(PHASES)}
         loss = sum(phase_losses.values()) / 6
         scope += '; six-phase losses equally weighted'
     else:
@@ -167,6 +168,14 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
                             'low loss or changed weights do not establish grammatical paragraphs']}
 
 
+def _reasoning_prompt_prefix(text: str) -> str:
+    """Return the question plus canonical Phase 1 heading for sealed generation."""
+    marker = f"{PHASES[0][1]}:\\n"
+    if marker not in text:
+        raise ValueError("reasoning sample lacks the canonical first phase heading")
+    return text.split(marker, 1)[0] + marker
+
+
 def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *,
                               dataset_manifest_sha256: str,
                               max_generation_examples: int = 4,
@@ -217,10 +226,10 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
             if len(selected) == max_generation_examples:
                 break
         for row in selected:
-            marker = "Intent Recognition:\\n"
-            if marker not in row["text"]:
-                raise ValueError("sealed reasoning sample lacks the first phase heading: " + row["id"])
-            prompt = row["text"].split(marker, 1)[0] + marker
+            try:
+                prompt = _reasoning_prompt_prefix(row["text"])
+            except ValueError as error:
+                raise ValueError(str(error) + ": " + row["id"]) from error
             examples.append({
                 "record_id": row["id"],
                 "domain": row.get("domain", "unknown"),

@@ -7,13 +7,15 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+# Semantic phase names are specified in the canonical architecture document.
+# Dataset 01 preserves its established serialized keys and headings as aliases.
 PHASES = (
-    ("task_analysis", "Task Analysis"),
-    ("knowledge_check", "Knowledge Check"),
+    ("intent_recognition", "Intent Recognition"),
+    ("conceptual_analysis", "Conceptual Analysis"),
     ("step_by_step_reasoning", "Step-by-Step Reasoning"),
     ("comparative_analysis", "Comparative Analysis"),
     ("validation", "Validation"),
-    ("final_output", "Final Output"),
+    ("final_answer", "Final Answer"),
 )
 
 

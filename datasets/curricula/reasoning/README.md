@@ -11,12 +11,12 @@ The governing specification is
 
 Train Mentra to process a task through one ordered, iterative reasoning process:
 
-1. **Task Analysis** (`task_analysis`)
-2. **Knowledge Check** (`knowledge_check`)
-3. **Step-by-Step Reasoning** (`step_by_step_reasoning`)
-4. **Comparative Analysis** (`comparative_analysis`)
-5. **Validation** (`validation`)
-6. **Final Output** (`final_output`)
+1. **Task Analysis** — serialized as `intent_recognition` / `Intent Recognition`
+2. **Knowledge Check** — serialized as `conceptual_analysis` / `Conceptual Analysis`
+3. **Step-by-Step Reasoning** — serialized as `step_by_step_reasoning` / `Step-by-Step Reasoning`
+4. **Comparative Analysis** — serialized as `comparative_analysis` / `Comparative Analysis`
+5. **Validation** — serialized as `validation` / `Validation`
+6. **Final Output** — serialized as `final_answer` / `Final Answer`
 
 Apply every phase proportionately; do not omit a phase because a task appears simple.
 Return to an earlier phase when new evidence, an error, or failed validation requires it.
@@ -64,12 +64,18 @@ reasoning phases.
 
 ## Dataset migration and readiness
 
-The previously audited archive used the earlier labels and keys
-(`intent_recognition`, `conceptual_analysis`, and `final_answer`). Those records
-must not be made compliant by renaming keys alone: the Phase 1 and Phase 2
-responsibilities have changed materially. Review or re-author phase content against
-the current specification, then regenerate the manifest phase order, shard hashes,
-and complete tokenizer/context audit.
+The audited archive uses the established Dataset 01 serialization keys and
+labels listed above. These are the approved aliases for the semantic phases in the
+canonical specification; they are not obsolete names. Preserve the existing
+one-based phase IDs and key/label pairs. Do not rename them as part of ordinary
+content revision.
+
+The earlier content was authored against narrower Phase 1, Phase 2, and Phase 6
+responsibilities. Review or re-author the phase bodies so they teach the current
+operations described in the canonical specification. Updating keys or headings
+without correcting the underlying content is not a valid quality revision. After
+content changes, regenerate shard hashes and rerun the complete tokenizer/context,
+split-isolation, and content-quality audits.
 
 The earlier inventory below is retained only as a **historical audit snapshot**, not
 as proof that the archive has passed the current specification:
@@ -99,9 +105,10 @@ these manifest paths and identities:
 - `splits.record_counts`: exact TRAIN, DEVELOPMENT and HELD-OUT record counts.
 - `files` and `sha256_manifest.json`: exact shard inventory and SHA-256 values.
 
-The loader rejects legacy phase names even when the record count and old token
-length audit are otherwise valid. Recalculate the manifest and shard hashes only
-after all phase content has been reviewed and re-authored.
+The loader requires the established serialization aliases, one-based phase
+IDs, and exact order shown above. It also checks each record's phase-heading map
+when present. Recalculate the manifest and shard hashes after authored content
+changes; structural validity is not a substitute for semantic review.
 
 ## Long-context requirement
 

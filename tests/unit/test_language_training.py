@@ -26,11 +26,17 @@ def test_loss_decreases_and_exact_resume_matches(language_fixture, tmp_path):
     recovered = train(docs, tokenizer, tmp_path / 'recover', options, resume_from=part['checkpoint'])
     a, b = load(whole['checkpoint']), load(recovered['checkpoint'])
     assert a['weights_sha256'] == b['weights_sha256'] != a['initial_weights_sha256']
-    assert a['tokens'] == b['tokens'] == 384
+    assert a['training_steps_completed'] == b['training_steps_completed'] == 12
+    assert a['step'] == a['selected_step'] == b['step'] == b['selected_step']
+    assert a['tokens'] == b['tokens']
     assert torch.equal(a['sampler_rng'], b['sampler_rng'])
+    assert a['training_loss_history'] == b['training_loss_history']
     assert a['loss_history'] == b['loss_history']
-    assert a['loss_history'][-1]['train']['loss'] < a['loss_history'][0]['train']['loss']
-    assert a['loss_history'][-1]['development']['tokens'] > 0
+    assert a['learning_control'] == b['learning_control']
+    assert a['training_loss_history'][-1]['train']['loss'] < a['training_loss_history'][0]['train']['loss']
+    assert a['training_loss_history'][-1]['development']['tokens'] > 0
+    assert whole['checkpoint'].endswith('candidate-best.pt')
+    assert whole['resume_checkpoint'].endswith('step-00000012.pt')
     for key in a['model']:
         assert torch.equal(a['model'][key], b['model'][key])
 
@@ -39,11 +45,11 @@ def test_recovery_rejects_protocol_tokenizer_and_data_changes(trained_language, 
     docs, tokenizer, report = trained_language
     opts = LanguageOptions(profile='smoke', sequence_length=16, total_steps=4, eval_every=4)
     with pytest.raises(ValueError, match='mismatch'):
-        train(docs, tokenizer, tmp_path / 'mismatch', replace(opts, total_steps=5), resume_from=report['checkpoint'])
+        train(docs, tokenizer, tmp_path / 'mismatch', replace(opts, total_steps=5), resume_from=report['resume_checkpoint'])
     docs = [dict(d) for d in docs]
     next(d for d in docs if d['stage'] == 'letters')['provenance'] += ' modified'
     with pytest.raises(ValueError, match='mismatch'):
-        train(docs, tokenizer, tmp_path / 'mismatch-data', opts, resume_from=report['checkpoint'])
+        train(docs, tokenizer, tmp_path / 'mismatch-data', opts, resume_from=report['resume_checkpoint'])
 
 
 def test_no_update_control_fails_closed(language_fixture, tmp_path, monkeypatch):
@@ -168,7 +174,7 @@ def test_teacher_micro_update_rejects_sources_outside_lesson_scope(language_fixt
 
 
 def test_learning_diagnosis_detects_overfitting_and_weak_phase_domain():
-    from mentra.evaluation.diagnosis import diagnose_learning
+    from mentra.evaluation.learning_control import diagnose_learning
 
     history = [
         {'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}},
@@ -184,7 +190,7 @@ def test_learning_diagnosis_detects_overfitting_and_weak_phase_domain():
 
 
 def test_learning_controller_adjusts_rate_twice_then_stops():
-    from mentra.evaluation.diagnosis import initial_learning_control, update_learning_control
+    from mentra.evaluation.learning_control import initial_learning_control, update_learning_control
 
     history = [{'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}}]
     control = initial_learning_control(history, None, 0.001)
@@ -226,3 +232,30 @@ def test_training_report_includes_domain_diagnostics(language_fixture, tmp_path)
         row.get('domain') if isinstance(row.get('domain'), str) and row.get('domain').strip() else 'unknown'
         for row in docs if row['split'] == 'development'}
     assert state['selected_step'] == report['selected_step']
+
+
+def test_completed_candidate_finalization_is_idempotent(trained_language):
+    docs, tokenizer, report = trained_language
+    options = LanguageOptions(profile='smoke', sequence_length=16, total_steps=4, eval_every=2)
+    first = load(report['checkpoint'])
+    repeated = train(docs, tokenizer, Path(report['checkpoint']).parent, options,
+                     resume_from=report['resume_checkpoint'])
+    second = load(repeated['checkpoint'])
+    assert repeated['candidate_complete'] is True
+    assert repeated['checkpoint'] == report['checkpoint']
+    assert second['weights_sha256'] == first['weights_sha256']
+    assert second['training_loss_history'] == first['training_loss_history']
+
+
+def test_learning_control_restores_patience_from_legacy_history():
+    from mentra.evaluation.learning_control import initial_learning_control
+
+    history = [
+        {'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}},
+        {'step': 2, 'train': {'loss': 4.0}, 'development': {'loss': 4.0}},
+        {'step': 4, 'train': {'loss': 3.0}, 'development': {'loss': 4.1}},
+        {'step': 6, 'train': {'loss': 2.0}, 'development': {'loss': 4.2}},
+    ]
+    control = initial_learning_control(history, None, 0.001)
+    assert control['best_step'] == 2
+    assert control['patience_count'] == 2

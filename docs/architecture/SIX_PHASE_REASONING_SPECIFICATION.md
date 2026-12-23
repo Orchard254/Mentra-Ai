@@ -151,3 +151,8 @@ A Dataset 01 training run should begin only when the six phases and their operat
 This specification defines the intended boundary between internal problem-solving and the final user-facing response. It does not itself create a private reasoning channel or prevent intermediate phase content from being emitted.
 
 If Phases 1–5 are supervised as ordinary next-token text, the model may reproduce them visibly; labelling them "internal" in documentation does not hide them. The training representation, generation interface, and response renderer must enforce the boundary: internal processing is consumed by the system, while Phase 6 is shown to the user. Treat this as an implementation requirement until runtime behaviour has been tested.
+
+
+## Dataset 01 serialization compatibility
+
+The canonical names and responsibilities are **Phase 1 — Task Analysis** and **Phase 2 — Knowledge Check**. The existing Dataset 01 JSONL corpus retains the historical storage keys `intent_recognition` and `conceptual_analysis` for these two fields. They are compatibility keys only, not alternative phase names or definitions. Phase 3–6 use `step_by_step_reasoning`, `comparative_analysis`, `validation`, and `final_answer`. Do not rename the first two keys in isolation; any schema migration must update data, validators, serializers, training and evaluation code, manifests, and documentation together, with compatibility tests. Until then, this specification's phase names govern meaning.

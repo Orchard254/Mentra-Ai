@@ -99,7 +99,7 @@ def engine_fingerprint() -> str:
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(str(torch.__version__).encode())
     files = (
-        "training/language.py", "training/runtime.py", "training/continuation.py",
+        "training/language.py", "training/runtime.py", "training/continuation.py", "training/objectives.py",
         "artifacts/language.py", "curriculum/planner.py", "data/documents.py", "data/reasoning.py",
         "modeling/language.py", "tokenization/bpe.py", "evaluation/language.py", "evaluation/diagnosis.py", "evaluation/learning_control.py",
     )

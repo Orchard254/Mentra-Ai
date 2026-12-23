@@ -122,6 +122,8 @@ def prepare_learning_control(history: list[dict], saved: dict | None, options,
     control = initial_learning_control(history, saved, options.early_stopping_min_delta)
     name = control.get("best_checkpoint")
     saved_path = control.get("best_checkpoint_path")
+    if saved_path and Path(saved_path).name != name:
+        raise ValueError("persisted best-checkpoint path does not match its step pointer")
     candidates = [Path(saved_path)] if saved_path else []
     if name:
         if Path(name).name != name:

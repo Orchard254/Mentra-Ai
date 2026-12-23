@@ -1,6 +1,16 @@
 import pytest
 
-from mentra.evaluation.language import evaluate_sealed_reasoning
+from mentra.evaluation.language import _reasoning_prompt_prefix, evaluate_sealed_reasoning
+
+
+def test_sealed_reasoning_prompt_uses_canonical_task_analysis_heading():
+    text = "Question:\\nCompute 2 + 2.\\n\\nTask Analysis:\\nIdentify a calculation task.\\n"
+    assert _reasoning_prompt_prefix(text) == (
+        "Question:\\nCompute 2 + 2.\\n\\nTask Analysis:\\n"
+    )
+    legacy = "Question:\\nCompute 2 + 2.\\n\\nIntent Recognition:\\nIdentify a calculation task.\\n"
+    with pytest.raises(ValueError, match="canonical first phase"):
+        _reasoning_prompt_prefix(legacy)
 
 
 def test_sealed_reasoning_evaluator_rejects_nonsealed_data_before_loading_checkpoint():

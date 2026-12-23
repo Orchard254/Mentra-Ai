@@ -4,125 +4,130 @@ This is the **single canonical Dataset 01 curriculum** for Mentra V2. Correction
 expansions are made in place under `datasets/curricula/reasoning/`; do not create
 parallel pilots, numbered versions, or context-specific copies.
 
+The governing specification is
+[`docs/architecture/SIX_PHASE_REASONING_SPECIFICATION.md`](../../../docs/architecture/SIX_PHASE_REASONING_SPECIFICATION.md).
+
 ## Objective and phase order
 
-Train Mentra to produce one complete, ordered response through:
+Train Mentra to process a task through one ordered, iterative reasoning process:
 
-1. Intent Recognition (`intent_recognition`)
-2. Conceptual Analysis (`conceptual_analysis`)
-3. Step-by-Step Reasoning (`step_by_step_reasoning`)
-4. Comparative Analysis (`comparative_analysis`)
-5. Validation (`validation`)
-6. Final Answer (`final_answer`)
+1. **Task Analysis** (`task_analysis`)
+2. **Knowledge Check** (`knowledge_check`)
+3. **Step-by-Step Reasoning** (`step_by_step_reasoning`)
+4. **Comparative Analysis** (`comparative_analysis`)
+5. **Validation** (`validation`)
+6. **Final Output** (`final_output`)
 
-Dataset 02 remains separate and teaches QUEST/metacognition after this reasoning
-stage. Dataset 01 does not include confidence calibration, uncertainty recognition,
-error detection, self-correction, strategy selection, or reasoning monitoring as
-separate objectives.
+Apply every phase proportionately; do not omit a phase because a task appears simple.
+Return to an earlier phase when new evidence, an error, or failed validation requires it.
 
-## Canonical data
+### Phase responsibilities
 
-- `train/`: 1,664 complete trajectories.
-- `development/`: 320 complete trajectories; validation and checkpoint selection only.
-- `heldout_test/`: 400 source-document-held-out trajectories; final evaluation only.
-- `quarantine/`: 18 incomplete records missing Phase 6; never train on these.
-- `quality/`: 32 training-only records queued for factual/content review. These are
-  intentionally duplicated by ID from TRAIN and must not be counted as extra examples.
-- `manifest.json` and `sha256_manifest.json`: provenance, split integrity, tokenizer
-  identity, sequence-length audit and per-file integrity.
+- **Task Analysis:** identify the task type, goal, objectives, constraints, dependencies,
+  conflicting requirements, false premises, missing information, assumptions, risks,
+  and feasibility. Output a clear task definition and potential obstacles.
+- **Knowledge Check:** identify the knowledge needed and classify it as **Known**
+  (available but not independently verified for this task), **Verified** (supported by
+  reliable evidence or valid calculation), **Uncertain** (confidence is insufficient),
+  or **Unknown** (not available). Decide whether to proceed, verify, ask for essential
+  information, or state a limitation. Tool results are evidence to assess, not
+  automatically correct conclusions.
+- **Step-by-Step Reasoning:** break work into objective-linked steps, select methods,
+  perform the work, track intermediate results, and mark every objective
+  **Completed**, **Pending**, or **Blocked**. Repair failed approaches and continue
+  until each objective is addressed or its limitation is established.
+- **Comparative Analysis:** compare relevant alternatives or interpretations using
+  appropriate criteria and evidence. When comparison adds no meaningful value, state
+  why it is not applicable; do not invent alternatives.
+- **Validation:** check every objective, facts, calculations, assumptions, logic,
+  outputs, constraints, uncertainty, unsupported claims, omissions, safety and privacy.
+  Record the overall result as **Accomplished**, **Partially accomplished**, or
+  **Not accomplished**. Return to the relevant phase and validate again when needed.
+- **Final Output:** answer the original task using validated conclusions, necessary
+  evidence and limitations, in the requested format. Do not expose intermediate
+  working notes or introduce unsupported conclusions.
 
-The split unit is the source document: 21 TRAIN documents, 4 DEVELOPMENT documents,
-and 5 HELD-OUT TEST documents. No source-document overlap exists across these splits.
+## Relationship to metacognition
+
+Metacognition/QUEST follows reasoning as the next curriculum stage. Dataset 01 includes
+knowledge-status checks and correction of failed work as parts of task execution; it
+does not replace the dedicated metacognition stage or turn QUEST into six additional
+reasoning phases.
+
+## Dataset migration and readiness
+
+The previously audited archive used the earlier labels and keys
+(`intent_recognition`, `conceptual_analysis`, and `final_answer`). Those records
+must not be made compliant by renaming keys alone: the Phase 1 and Phase 2
+responsibilities have changed materially. Review or re-author phase content against
+the current specification, then regenerate the manifest phase order, shard hashes,
+and complete tokenizer/context audit.
+
+The earlier inventory below is retained only as a **historical audit snapshot**, not
+as proof that the archive has passed the current specification:
+
+- Previous TRAIN inventory: 1,664 trajectories.
+- Previous DEVELOPMENT inventory: 320 trajectories.
+- Previous HELD-OUT TEST inventory: 400 source-document-held-out trajectories.
+- Previous quarantine inventory: 18 incomplete records missing Phase 6.
+- Previous factual/content review queue: 32 TRAIN-only records.
+
+The former splits used 21 TRAIN source documents, 4 DEVELOPMENT source documents,
+and 5 HELD-OUT TEST source documents. Reconfirm source-document isolation after any
+content revision. Recalculate counts and all quality findings from the revised archive.
 
 ## Long-context requirement
 
-The intended reasoning context is **8,192 tokens**. The frozen Mentra BPE tokenizer
-was used to audit all 2,384 complete trajectories with this serialization:
-
-```text
-Question:
-{question}
-
-Intent Recognition:
-{phase_1}
-
-Conceptual Analysis:
-{phase_2}
-
-Step-by-Step Reasoning:
-{phase_3}
-
-Comparative Analysis:
-{phase_4}
-
-Validation:
-{phase_5}
-
-Final Answer:
-{phase_6}
-
-```
-
-Results: mean 3,836 tokens; median 3,839; 95th percentile 4,698; 99th percentile
-5,295; maximum 6,650; **zero of 2,384 exceed 8,192**. Counts include BOS and EOS.
-The maximum observed trajectory has 1,542 tokens of remaining context capacity.
+The intended reasoning context is **8,192 tokens**. The old serialization was audited
+with the frozen Mentra BPE tokenizer, but its measured results do not certify the
+revised phase labels or content. Re-run the full-corpus audit after the content update;
+require every complete trajectory to fit within 8,192 tokens, including boundaries.
+Never silently truncate a phase.
 
 Tokenizer: frozen `mentra-byte-bpe-v2`, vocabulary 4,096,
 SHA-256 `f69101d4764a8cbd4f7e84dae84df17c2c46d57923c44f5b70abc371481f36ad`.
-Do not refit or replace it. No token IDs or fixed-length windows are stored here;
-training tokenizes the complete source trajectories at runtime.
+Do not refit or replace it. Store no token IDs or fixed-length windows; tokenize
+complete trajectories at runtime.
 
-Mentra's Transformer uses RoPE, which can represent dynamic positions, but this alone
-does not prove the 8,192-token training path is memory-safe or efficient. The model
-configuration, trainer, attention backend and Colab T4 execution path must all support
-the full context before the canonical training run. Never silently truncate a phase.
+RoPE's ability to represent dynamic positions does not prove that the 8,192-token
+training path is memory-safe or efficient. The model configuration, trainer, attention
+backend and Colab T4 execution path must support the full context before the canonical
+training run.
 
-## Training contract
+## Training and inference contract
 
-Use teacher-forced supervised next-token learning. Question tokens are context; all six
+Use teacher-forced supervised next-token learning. The question is context; the six
 ordered phase outputs are supervised targets. Replay complete trajectories across
 passes; randomize trajectory order but never reorder phases within a trajectory.
-Normalize the objective by phase so the long Step-by-Step Reasoning phase does not
-swamp the other phases. Report each phase's validation loss separately.
+Normalize the objective by phase so the longer Step-by-Step Reasoning phase does not
+swamp the other phases. Report each phase's development loss separately.
 
-This is supervised learning with repeated exposure, not reinforcement learning. Dataset
-structure and loss reduction are not evidence of reasoning mastery; use independent
-unfamiliar questions and the sealed test split for evaluation.
+This is supervised learning with repeated exposure, not reinforcement learning.
+Dataset structure and loss reduction do not establish reasoning mastery; use
+independent unfamiliar questions and the sealed test split for evaluation.
 
-## Quality status
+**Important boundary:** supervising Phases 1–5 as ordinary next-token text can teach
+the model to emit them visibly. Calling them internal in dataset labels is not a
+privacy mechanism. The training representation, generation interface and response
+renderer must enforce that internal processing is consumed by the system and only
+Phase 6 is shown to the user. This remains an implementation requirement until
+runtime behavior has been tested.
 
-Structural integrity, per-shard hashes, phase completeness, unique record IDs and
-source-document split isolation have been checked. Factual review remains incomplete;
-the 32-record queue is the initial review scope. Educational content in health, legal,
-political and other professional domains must not be treated as verified professional
-advice.
+## Quality and diversity requirements
 
-## Content-diversity audit — before expansion
+Structural checks, hashes, phase completeness, unique IDs and split isolation are
+necessary but do not prove factual correctness or reasoning quality. Factual review
+must be completed; professional-domain educational material must not be presented as
+verified professional advice without appropriate evidence and review.
 
-A content-form audit of the canonical archive found no exact duplicate questions in
-TRAIN, DEVELOPMENT or HELD-OUT TEST. However, the question template is highly
-concentrated: the phrase **"correct the misconception that"** occurs in 1,580 of
-1,664 TRAIN questions, 320 of 320 DEVELOPMENT questions, and 320 of 400 HELD-OUT
-questions. This shared phrasing means source-document isolation alone does not
-measure transfer across independently varied task forms.
+The prior archive audit found highly concentrated question phrasing: "correct the
+misconception that" appeared in 1,580/1,664 TRAIN questions, 320/320 DEVELOPMENT
+questions and 320/400 HELD-OUT questions. It also found repeated phase-body wording.
+These are historical findings that must be recalculated after revision.
 
-Do not rewrite or move the sealed records after training begins. Expand the canonical
-TRAIN corpus with materially different task forms (for example: solve, infer, explain,
-interpret evidence, choose and justify a method, debug an argument, plan an investigation,
-compare cases, or construct a proof). Keep source documents, questions and solution
-structures distinct across splits. Add a separate independently authored transfer set
-with prompt templates absent from TRAIN and DEVELOPMENT. Preserve the six-phase
-serialization, but do not force every prompt to contain the same misconception clause.
-
-The 32-record factual-review queue is balanced at two records per the 16 principal
-domains, but **factual review is still outstanding**. Structural validity must not be
-reported as factual verification.
-
-
-The same audit also found fixed phase-body phrasing. In Intent Recognition, the
-phrase **"the objective is"** appears in 1,588/1,664 TRAIN records, 320/320
-DEVELOPMENT records and 400/400 HELD-OUT records. In Step-by-Step Reasoning,
-**"correcting the misconception"** appears in 727 TRAIN, 160 DEVELOPMENT and
-167 HELD-OUT records. These are not duplicate answers, but they are repeated
-response templates. New material should vary how intent is articulated and how
-reasoning is decomposed, not merely change the subject matter.
+Expand the canonical corpus in place with materially varied task forms, such as solve,
+infer, explain, interpret evidence, choose and justify a method, debug an argument,
+plan an investigation, compare cases and construct a proof. Keep source documents,
+questions and solution structures distinct across splits. Include independently
+authored transfer prompts whose templates are absent from TRAIN and DEVELOPMENT.
+Do not make every question follow one misconception template.

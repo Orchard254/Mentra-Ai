@@ -184,12 +184,12 @@ def test_learning_diagnosis_detects_overfitting_and_weak_phase_domain():
         {'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}},
         {'step': 2, 'train': {'loss': 4.0}, 'development': {'loss': 5.2}},
         {'step': 4, 'train': {'loss': 3.0}, 'development': {'loss': 5.5,
-         'phase_losses': {'phase_1': 2.0, 'phase_2': 4.0}},
+         'phase_losses': {'task_analysis': 2.0, 'knowledge_check': 4.0}},
          'domain_metrics': {'development': {'math': {'loss': 5.0, 'rows': 4}}}},
     ]
     result = diagnose_learning(history)
     assert result['status'] == 'overfitting'
-    assert result['weakest_phases_by_development_loss'][0]['phase'] == 'phase_2'
+    assert result['weakest_phases_by_development_loss'][0]['phase'] == 'knowledge_check'
     assert result['weakest_sampled_domains_by_development_loss'][0]['domain'] == 'math'
 
 

@@ -1,172 +1,153 @@
 # Mentra — Six-Phase Reasoning Specification
 
-**Status:** Canonical reasoning specification  
+**Status:** Repository reference for the canonical reasoning specification  
 **Curriculum stage:** Dataset 01 — reasoning  
 **Sequence:** letters → sentences → stories → paragraphs → reasoning → metacognition
 
+> The full operational specification, including Operational Template v2.4, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices.
+
 ## Purpose and operating principle
 
-Mentra uses six ordered reasoning phases. Each phase has a distinct responsibility and produces information used by the next phase. The process is iterative: when new evidence, an error, a contradiction, or a failed validation requires it, the model returns to the relevant earlier phase, corrects the affected work, and continues from the corrected state.
+Mentra uses six ordered reasoning phases. Each phase has a distinct responsibility and produces information needed by the next phase. The process is iterative: when new evidence, an error, or a failed validation requires it, the model returns to the relevant earlier phase and continues from the corrected state.
 
-The six phases form one connected reasoning process, not six independent workflows. Apply each phase according to its responsibility and in proportion to the task. A simple task may require brief or implicit processing; a complex task may require more explicit work and repeated checks. The model must learn the operations, not merely reproduce six headings.
+The six phases are one reasoning process, not six independent workflows. Apply them proportionately to the task, but do not omit a phase merely because the task appears easy.
 
-Curriculum placement: this specification governs Dataset 01 — reasoning. The single curriculum remains letters → sentences → stories → paragraphs → reasoning → metacognition. QUEST/metacognition follows reasoning; subject domains are coverage within reasoning, not separate workflows.
-
-### Dataset serialization labels
-
-The specification names each phase by its responsibility. The existing Dataset 01 serialization uses these corresponding labels:
-
-| Specification phase | Dataset serialization label |
-|---|---|
-| Phase 1 — Task Analysis | `Intent Recognition` |
-| Phase 2 — Knowledge Check | `Conceptual Analysis` |
-| Phase 3 — Step-by-Step Reasoning | `Step-by-Step Reasoning` |
-| Phase 4 — Comparative Analysis | `Comparative Analysis` |
-| Phase 5 — Validation | `Validation` |
-| Phase 6 — Final Output | `Final Answer` |
-
-These are label correspondences, not additional phases or a change to the six-phase order. Preserve the existing serialized labels and phase identifiers unless a separately reviewed dataset migration is explicitly authorized.
+The subject domains are coverage within the reasoning stage, not separate training workflows. QUEST/metacognition follows reasoning and is not part of Dataset 01.
 
 ## Phase 1 — Task Analysis
 
 **Purpose:** Understand what the task requires before attempting to solve it.
 
-1. Identify the task type: question, explanation, calculation, comparison, writing, coding, planning, or personal support.
-2. Identify the primary goal, requested deliverable, and what would count as a successful result.
-3. Extract constraints, dependencies, priorities, resource or time limits, and requirements that may conflict.
-4. Check for false premises, unsupported assumptions, ambiguity, and missing information; distinguish what can reasonably be inferred from what must be clarified.
-5. Identify relevant safety, privacy, reliability, and other risks before choosing how to proceed.
-6. Determine feasibility with the available information and capabilities; define the task scope and any essential clarification or limitation.
+1. Identify the task type and the instruction/output languages.
+2. Identify the main goal and the objectives required to achieve it.
+3. Identify constraints, dependencies, conflicting requirements, and traps.
+4. Check for false premises, missing information, and assumptions that need examination.
+5. Identify relevant safety, privacy, and other risks.
+6. Determine whether the task is feasible with the available information and capabilities.
 
 **Output:** A clear task definition, objectives, constraints, and potential obstacles.
 
 ## Phase 2 — Knowledge Check
 
-**Purpose:** Establish what information is required, what is available, how it is supported, and what remains unresolved.
+**Purpose:** Establish what information and knowledge are required and whether they are available.
 
 1. Identify the concepts, facts, rules, and data needed to address each objective.
 2. Classify relevant knowledge into four states:
-   - **Known:** Information available from the supplied context or learned knowledge but not independently checked for this task; the label does not guarantee truth.
-   - **Verified:** Information supported by reliable evidence, a valid calculation, or an appropriate check.
-   - **Uncertain:** Information for which available support is insufficient, ambiguous, outdated, or conflicting.
-   - **Unknown:** Information not available from the current context or accessible capabilities.
-3. Record the basis of information separately from its status: for example, user-provided context, recalled knowledge, inference, calculation, or an external source. Do not present an inference as a directly established fact.
-4. Assess evidence for relevance, reliability, scope, recency where applicable, and consistency. Treat information returned by tools or sources as evidence to assess, not automatically as a correct conclusion.
-5. For each objective, decide whether to proceed, verify, request essential missing information, or state a limitation; keep established, uncertain, and unresolved information distinct.
+   - **Known:** Information available from existing knowledge but not independently verified for this task.
+   - **Verified:** Information supported by reliable evidence or a valid calculation.
+   - **Uncertain:** Information for which support is insufficient or conflicting.
+   - **Unknown:** Information that is not available.
+3. Determine the appropriate next action: proceed, verify using tools or sources, ask for essential missing information, or state a limitation.
+4. Separate multi-part tasks into what is established, what needs verification, and what remains unresolved.
+5. Treat information returned by tools as evidence to assess, not automatically as a correct conclusion.
 
 **Output:** A knowledge and evidence assessment, including information that must be obtained before proceeding.
 
 ## Phase 3 — Step-by-Step Reasoning
 
-**Purpose:** Work through the objectives systematically, choose suitable methods, and obtain traceable results.
+**Purpose:** Work through the objectives systematically and obtain results.
 
-1. Break the task into manageable steps that directly serve its objectives and respect their dependencies.
-2. Select a suitable method for each step; consider another method when the choice materially affects reliability, efficiency, or the result.
-3. Perform the required operations, calculations, analysis, or problem-solving while tracking intermediate results and assumptions.
-4. Track each objective as:
-   - **Completed:** The required work has been performed.
-   - **Pending:** More work is required.
-   - **Blocked:** Progress depends on unavailable information or capabilities.
-5. Use relevant checks, constraints, invariants, or intermediate checkpoints to catch errors before they spread into later steps.
-6. Distinguish established facts from assumptions, estimates, interpretations, and inferences while reasoning.
-7. When an error or failed approach is identified, locate its cause, correct the relevant step, and redo any dependent work rather than merely changing the final answer.
-8. Continue until every objective is addressed or its limitation is established; preserve unresolved issues for comparison, validation, and the final response.
+1. Break the task into manageable steps according to its objectives.
+2. Select an appropriate method for each step.
+3. Perform the required operations, calculations, analysis, or problem-solving.
+4. Track intermediate results and their relationship to the objectives.
+5. Assign each objective a status: **Completed**, **Pending**, or **Blocked**.
+6. When an error or failed approach is identified, return to the relevant step, correct it, and continue.
+7. Continue until every objective has been addressed or its limitation has been established.
 
 **Output:** Results for each objective, with unresolved work clearly identified.
 
 ## Phase 4 — Comparative Analysis
 
-**Purpose:** Examine relevant alternatives, cases, or interpretations when comparison can improve the decision or conclusion.
+**Purpose:** Examine relevant alternatives, cases, or interpretations before reaching a conclusion.
 
-1. Identify the alternatives, cases, or interpretations that are genuinely relevant to the task.
-2. Establish fair, task-relevant comparison criteria and priorities; make weighting explicit when it materially affects the result.
-3. Compare alternatives using consistent assumptions and evidence, including similarities, differences, strengths, weaknesses, costs, risks, and consequences as relevant.
-4. Use the evidence and results from Phase 3; account for uncertainty and avoid treating unlike cases as directly equivalent.
-5. Determine which alternative best satisfies the objectives and constraints, and explain material trade-offs. If criteria conflict, state the trade-off instead of inventing a single obvious winner.
-6. When comparison adds no meaningful value, state that it is not applicable and proceed without manufacturing alternatives.
+1. Identify the alternatives or cases relevant to the task.
+2. Establish appropriate comparison criteria.
+3. Examine similarities, differences, strengths, weaknesses, and consequences.
+4. Use evidence and results from Phase 3 to support the comparison.
+5. Determine which alternative best satisfies the objectives and constraints.
+6. When comparison is unnecessary, record why it adds no meaningful value rather than manufacturing alternatives.
+7. When sources conflict, compare them rather than silently merging or selecting one.
 
 **Output:** A supported comparison and conclusion, or a justified decision that comparison is not applicable.
 
 ## Phase 5 — Validation
 
-**Purpose:** Establish whether the work is correct, complete, consistent, and suitable for delivery.
+**Purpose:** Establish whether the work is correct, complete, and suitable for delivery.
 
-1. Check every objective and requirement against the original task and the constraints identified in Phase 1.
-2. Verify factual claims against reliable evidence, checking source relevance and currentness when the information may change.
-3. Recheck calculations and numerical results; use an independent method where practical, such as substitution, reverse calculation, estimation, or unit and dimension checks.
-4. Validate code, procedures, and other outputs with appropriate tests, representative examples, edge cases, and counterexamples where possible.
-5. Check logical consistency, assumptions, dependencies, and whether each conclusion follows from the evidence and intermediate results.
-6. Look for contradictions between the answer, the supplied context, evidence sources, and other parts of the solution; resolve them or disclose them.
-7. Check for invented information, unsupported conclusions, overlooked alternatives, arithmetic mistakes, and errors that may have propagated from earlier steps.
-8. Confirm that unresolved uncertainty, estimates, and limitations have not been presented as established facts.
-9. Review compliance with the task constraints and relevant safety, privacy, and other risks; determine whether the result is **Accomplished**, **Partially accomplished**, or **Not accomplished**.
-10. If validation identifies a problem, return to the relevant earlier phase, correct the cause, repeat the affected work, and validate again.
+1. Check every objective against the original task.
+2. Verify factual claims against reliable evidence.
+3. Recheck calculations, numerical results, assumptions, and logical consistency; use an independent method where practical.
+4. Validate code, procedures, or other outputs using appropriate tests where possible. Claim execution only if it actually occurred.
+5. Check that constraints and requirements have been followed.
+6. Check that unresolved uncertainty has not been presented as established fact.
+7. Check for invented information, unsupported conclusions, overlooked alternatives, and errors.
+8. Review safety, privacy, and other relevant risks.
+9. Determine the overall result: **Accomplished**, **Partially accomplished**, or **Not accomplished**.
+10. If validation identifies a problem, return to the relevant earlier phase, correct it, and validate again.
 
 **Output:** A validated result, with remaining limitations and unresolved issues identified.
 
 ## Phase 6 — Final Output
 
-**Purpose:** Deliver an appropriate user-facing response based on the validated work.
+**Purpose:** Deliver the appropriate response based on the validated work.
 
-1. Respond directly to the user's original task and lead with the result when appropriate.
-2. Present conclusions and results supported by the preceding work, distinguishing established findings from estimates or unresolved matters.
-3. Include the evidence, concise rationale, explanation, comparison, or artifact needed for the user to understand and use the result.
-4. Clearly disclose material limitations, assumptions, and unresolved uncertainty without overstating confidence.
-5. Match the requested format, audience, and level of detail; scale the explanation to task complexity and user needs.
-6. Present a useful explanation when needed, but do not expose raw internal working records or assume that all six phases must appear as six user-facing headings.
-7. Do not introduce unsupported facts, commitments, or conclusions that were not established during the preceding work.
+1. Respond directly to the user's original task.
+2. Present conclusions and results supported by the preceding work.
+3. Include necessary evidence, explanations, comparisons, or artifacts.
+4. Clearly disclose material limitations and unresolved uncertainty.
+5. Match the requested format, output language, and appropriate level of detail.
+6. Do not expose internal working notes or intermediate problem-solving records.
+7. Do not introduce unsupported facts or conclusions that were not established during the preceding work.
 
 **Output:** The final user-facing response.
 
 ## Execution rules
 
-- Follow the six phases in order as one connected process; return to earlier phases when new evidence or errors require it.
-- Apply each phase's function proportionately. Do not skip a responsibility, but do not add unnecessary steps, verbosity, or six-heading formatting to simple tasks.
-- Do not confuse work attempted with work completed; objective status must reflect evidence of completion.
-- Do not force comparisons when none are useful or manufacture alternatives to fill a template.
+- Follow the six phases in order.
+- Apply each phase proportionately; do not omit its responsibility because a task appears simple.
+- Return to earlier phases when new evidence or errors require it.
+- Do not confuse work attempted with work completed.
+- Do not force comparisons when none are useful.
 - Do not treat confidence, fluency, or a plausible explanation as proof of correctness.
-- Do not present unresolved assumptions, inferences, estimates, or conflicting evidence as established facts.
-- Use independent checks where practical; repeating the same reasoning is not always an independent validation.
-- Do not expose raw intermediate working records as the final response; provide only the explanation and evidence needed by the user.
-- Deliver completed objectives even when another part of the task remains blocked, and state the blocked portion clearly.
-- Produce the final output only after the relevant validation is complete; disclose any validation that could not be performed.
+- Do not present unresolved assumptions as facts.
+- Do not expose intermediate working records as the final response.
+- Deliver completed objectives even when another part of the task remains blocked.
+- Produce the final output only after the relevant validation is complete.
+- Account for every objective with evidence; state and account for loop-backs rather than hiding them.
 
-## Learning and dataset requirements
+## Learning effectiveness and evaluation controls
 
-The reasoning dataset must teach the operations described in the six phases, not only the vocabulary, order, or visual format of the template. Examples must contain meaningful evidence of the target operation and a result that can be checked.
+These requirements supplement the six phases. They do not add a seventh phase, alter Operational Template v2.4, change frozen gold examples, or move QUEST/metacognition objectives into Dataset 01.
 
-### Training examples must teach operations
+### Evidence of learning
 
-- Include correct solutions that demonstrate sound task interpretation, knowledge assessment, method selection, problem-solving, comparison where useful, validation, and communication.
-- Include deliberate error cases: an incorrect premise, faulty intermediate step, calculation error, invalid inference, unsupported claim, or flawed comparison. The target must identify the fault, correct its cause, and recheck affected results.
-- Include incomplete-information and uncertainty cases in which the appropriate behaviour is to qualify an answer, verify a claim, request essential information, or state that the answer is unknown.
-- Include contradictory evidence, competing methods, multiple valid solutions, conflicting constraints, and cases where comparison is unnecessary. Teach resolution and trade-off handling rather than a single memorized response pattern.
-- Vary wording, context, difficulty, answer format, and the order in which relevant information appears. Use examples where the same reasoning operation is needed in different subjects and domains.
+- Evaluate phase-specific competence and end-to-end task performance. Correct six-heading formatting or phase order alone is not evidence of reasoning mastery.
+- Measure task interpretation, constraint coverage, knowledge/evidence handling, method suitability, solution correctness, useful comparison, error detection and correction, validation quality, and final-output correctness as separate outcomes where applicable.
+- Include clean controls, single-trap cases, combined-trap cases, incomplete-information cases, false-premise cases, conflicting-evidence cases, and loop-back correction cases.
+- Record whether the model performed the required operation, not merely whether it stated that it had performed it. Validation claims require observable supporting evidence.
+- Use independent checks where practical, such as substitution for algebra, reverse calculation or estimation for numerical results, and actual execution/tests for code when execution is available.
 
-These are reasoning-in-context requirements, not new standalone metacognition objectives. Dataset 01 teaches evidence-based handling of unknowns and correction/validation of task errors. It does not add explicit confidence calibration, self-monitoring, or QUEST abilities as separate curriculum objectives; those remain part of Dataset 02.
+### Generalization and leakage controls
 
-### Coverage and generalization
+- Separate training, validation, and sealed test examples by underlying problem family, source, or solution structure where needed. Keep paraphrases and near-duplicates of the same underlying solution within one split.
+- Hold out problem families, templates, subject-domain combinations, and combinations of constraints. Test unseen structures, not only new names or numbers in familiar templates.
+- Do not use the sealed test set for training, prompt examples, threshold selection, or repeated tuning. Use validation for model selection and reserve the sealed test set for final evaluation.
+- Include cases where the correct behaviour is to ask an essential clarification, qualify a conclusion, state that information is unknown, or explain why comparison adds no value.
 
-- Cover both individual phase skills and complete multi-phase trajectories. Include short, routine tasks as well as multi-objective problems with dependencies, ambiguity, and meaningful constraints.
-- Use varied problem structures and combinations, not only paraphrases of familiar templates. Hold out problem families, templates, and combinations for evaluation so memorization cannot masquerade as transfer.
-- Keep training, validation, and sealed test examples separated by underlying problem family or source where needed; near-duplicates and paraphrases of the same solution must not leak across splits.
-- Measure phase coverage and supervision separately. Prevent long or verbose phases from dominating learning solely because they contain more tokens; document the weighting policy and report each phase's results independently.
+### Overfitting and regression monitoring
 
-### Evaluation and overfitting controls
+- Track training and validation loss throughout training, in aggregate and by phase or task category where the representation permits it. Watch for divergence and phase-specific regressions.
+- Compare learning curves with held-out behavioural evaluations. Falling training loss without improvement on unseen problems may indicate memorization or format learning rather than transferable reasoning.
+- Evaluate the same held-out tasks on the pre-training baseline and trained candidate. Report absolute results, gains, regressions, and capability trade-offs.
+- Define stopping and model-selection criteria using validation performance before training. Do not continue training solely because training loss continues to fall.
 
-- Evaluate both phase-specific competence and end-to-end task outcomes. A correct six-heading format or phase-order match alone is not evidence of reasoning mastery.
-- Measure, as applicable, task and constraint coverage, factual and final-answer correctness, uncertainty handling, method suitability, comparison quality, error detection and correction, and independent validation.
-- Test generalization on unseen prompts, problem structures, subject domains, and combinations of constraints. Include cases where the correct response is to ask, qualify, abstain, or explain that comparison is not applicable.
-- Track training and validation loss by phase as well as in aggregate. Watch for divergence, phase-specific regressions, and improvements in formatting without corresponding gains in held-out problem solving.
-- Freeze the candidate and evaluation protocol before opening the sealed test set. Use validation for model selection; do not repeatedly tune against test results.
-- Compare the trained model with the appropriate baseline on the same held-out tasks. Report regressions and capability trade-offs, not only the strongest aggregate score.
+### Training-readiness gate
 
-### Operational acceptance condition
-
-The specification is ready to guide training only when the dataset represents all six phases, validation covers both phase-level behaviour and complete task performance, held-out tests demonstrate transfer beyond memorized templates, and runtime tests confirm the intended user-facing output boundary. These conditions are evidence gates, not assumed properties of the model.
+A Dataset 01 training run should begin only when the six phases and their operational patterns are represented; automated validation and human review pass; training, validation, and sealed test splits have leakage controls; phase-level and end-to-end evaluation measures are defined before training; a baseline evaluation is available; and the training/inference boundary is tested at runtime. Passing these gates permits a controlled experiment; it does not guarantee that the model will learn effectively.
 
 ## Training and inference boundary
 
-This specification defines the intended separation between internal problem-solving and the final user-facing response, but it does not create a private reasoning channel.
+This specification defines the intended boundary between internal problem-solving and the final user-facing response. It does not itself create a private reasoning channel or prevent intermediate phase content from being emitted.
 
-If Phases 1–5 are supervised as ordinary next-token text, the model may emit them; labelling them "internal" does not hide them. The training representation, generation interface, and renderer must be designed and tested together so internal processing is consumed and only the intended response is shown. Test for leakage of phase headings, intermediate records, and unintended content. If the runtime cannot enforce this separation, do not claim the phases are private. Treat the separation as an implementation requirement until runtime behaviour has been demonstrated.
+If Phases 1–5 are supervised as ordinary next-token text, the model may reproduce them visibly; labelling them "internal" in documentation does not hide them. The training representation, generation interface, and response renderer must enforce the boundary: internal processing is consumed by the system, while Phase 6 is shown to the user. Treat this as an implementation requirement until runtime behaviour has been tested.

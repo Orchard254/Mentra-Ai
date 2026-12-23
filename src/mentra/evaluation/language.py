@@ -265,7 +265,9 @@ def document_metrics(model: LanguageModel, records: list[dict], tokenizer, lengt
             raise ValueError("evaluation sample must be positive")
         selected = torch.linspace(0, len(selected) - 1, max_rows, dtype=torch.long)
     sampled_ids = [data.document_ids[int(index)] for index in selected]
-    domain_of = lambda row: row.get("domain") if isinstance(row.get("domain"), str) and row.get("domain").strip() else "unknown"
+    def domain_of(row: dict) -> str:
+        value = row.get("domain")
+        return value.strip() if isinstance(value, str) and value.strip() else "unknown"
     domains = {}
     for domain in sorted({domain_of(row) for row in records}):
         ids = {row["id"] for row in records if domain_of(row) == domain}

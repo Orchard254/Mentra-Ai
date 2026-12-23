@@ -18,11 +18,11 @@ def test_standalone_deterministic_model_only_generation(trained_language):
 
 def _valid_trajectory():
     return "\n\n".join((
-        "Intent Recognition:\nIdentify a calculation task.",
-        "Conceptual Analysis:\nKnown: addition is required.",
-        "Step-by-Step Reasoning:\nAdd the two values.",
-        "Comparative Analysis:\nNot applicable: no alternatives are involved.",
-        "Validation:\nRecheck the sum and the original request.\nOutcome: Accomplished.",
+        "Intent Recognition:\nIdentify a calculation task.\nPHASE OUTPUT Task and goal identified.",
+        "Conceptual Analysis:\nKnown: addition is required.\nPHASE OUTPUT Required knowledge is available.",
+        "Step-by-Step Reasoning:\nAdd the two values.\nPHASE OUTPUT The computation is complete.",
+        "Comparative Analysis:\nNot applicable: no alternatives are involved.\nPHASE OUTPUT Comparison is not useful.",
+        "Validation:\nRecheck the sum and the original request.\nOutcome: Accomplished.\nPHASE OUTPUT The sum and request are validated.",
         "Final Answer:\nThe answer is 4.",
     ))
 
@@ -154,3 +154,68 @@ def test_generate_routes_reasoning_checkpoints_through_final_only_boundary(monke
     result = generate("checkpoint.pt", "question", max_new_tokens=None)
     assert result["continuation"] == "safe final"
     assert result["source"].endswith("Phase 6 only")
+
+
+
+def test_phase6_renderer_allows_explicit_loopback_repeats_in_phases_3_to_5():
+    repeated = (
+        "Step-by-Step Reasoning:\n"
+        "LOOP-BACK — SECOND PASS: Recompute the addition independently.\n"
+        "PHASE OUTPUT The second pass confirms the same result."
+    )
+    trajectory = _valid_trajectory().replace(
+        "Comparative Analysis:", repeated + "\n\nComparative Analysis:", 1
+    )
+    assert render_final_output(trajectory) == "The answer is 4."
+
+
+def test_phase6_renderer_rejects_unlabelled_phase3_repeat():
+    trajectory = _valid_trajectory().replace(
+        "Comparative Analysis:",
+        "Step-by-Step Reasoning:\nA duplicate pass without loop-back labels.\n"
+        "PHASE OUTPUT Still working.\n\nComparative Analysis:",
+        1,
+    )
+    with pytest.raises(ValueError, match="final output withheld"):
+        render_final_output(trajectory)
+
+
+def test_phase6_renderer_rejects_phase1_repeat():
+    trajectory = _valid_trajectory().replace(
+        "Conceptual Analysis:",
+        "Intent Recognition:\nLOOP-BACK — SECOND PASS: Repeat Phase 1.\n"
+        "PHASE OUTPUT Repeated.\n\nConceptual Analysis:",
+        1,
+    )
+    with pytest.raises(ValueError, match="final output withheld"):
+        render_final_output(trajectory)
+
+
+def test_phase6_renderer_allows_marked_phase5_second_pass():
+    repeated = (
+        "Validation:\nLOOP-BACK — SECOND PASS: Recheck the calculation.\n"
+        "PHASE OUTPUT The second validation confirms the result."
+    )
+    trajectory = _valid_trajectory().replace(
+        "Final Answer:", repeated + "\n\nFinal Answer:", 1
+    )
+    assert render_final_output(trajectory) == "The answer is 4."
+
+
+def test_phase6_renderer_rejects_missing_internal_phase_output_line():
+    trajectory = _valid_trajectory().replace(
+        "PHASE OUTPUT Required knowledge is available.", ""
+    )
+    with pytest.raises(ValueError, match="PHASE OUTPUT"):
+        render_final_output(trajectory)
+
+
+def test_unmarked_legacy_response_remains_supported():
+    text = "\n".join(line for line in _valid_trajectory().splitlines() if not line.startswith("PHASE OUTPUT"))
+    assert render_final_output(text) == "The answer is 4."
+
+
+@pytest.mark.parametrize("suffix", ["DATASET REVIEW ONLY", "PHASE 2 — KNOWLEDGE CHECK", "Validation: leaked"])
+def test_renderer_withholds_internal_content_in_answer(suffix):
+    with pytest.raises(ValueError, match="final output withheld"):
+        render_final_output(_valid_trajectory() + "\n" + suffix)

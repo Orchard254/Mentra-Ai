@@ -196,6 +196,42 @@ The earlier content audit recorded the same highly concentrated response pattern
 recalculate every metric after content revision. Keep the 32-record factual review
 queue open until each item has been checked and documented.
 
+## Appendix F2 generated-record compatibility
+
+The loader accepts both the existing archived `phases` map and the canonical
+Appendix F2 generated-record schema. Both normalize into the same native V2
+document format and use the same tokenizer, phase-balanced objective, trainer,
+checkpoint lineage and qualification gates; there is no second training pipeline.
+
+Appendix F2 generated records contain:
+
+- `id`, `dataset_version`, `template_version` (Operational Template v2.4),
+  `task_type`, `stress_case`, `language_in`, `language_out`, `difficulty`,
+  and `length_bucket`.
+- `user_prompt` as the task context.
+- `internal_reasoning` containing Phases 1–5 only, in order, with one trailing,
+  non-empty `PHASE OUTPUT` line after each phase.
+- `final_output` as answer text alone, with no Phase 6 heading or structural marker.
+- `validation_review` as a non-empty `DATASET REVIEW ONLY` field.
+
+The adapter validates the six-phase aliases, first-appearance order, phase-output
+lines, loop-back labels, MENTRA/TEST ID prefixes, placeholders, basic numeric-literal
+traceability and review-field separation. It removes `validation_review` entirely
+before text serialization and training; it is not included in native document text
+or model targets. The additional `source_document` field is required by the Mentra
+provenance and source-disjoint split controls.
+
+Loop-back repeats of Phases 3, 4 or 5 are preserved as separate chronological spans.
+Their native `phase_id` remains the corresponding original phase ID, so the existing
+phase-balanced loss groups all passes into the same phase mean. No seventh objective
+or new model/checkpoint format is introduced.
+
+Automated checks are not the entire readiness gate. F7 ID-block allocation, F4
+batch-distribution review, F5 near-duplicate screening, factual/source checking and
+the F6 human Accept/Reject process remain required. Numeric-literal tracing is a
+basic screen, not proof of arithmetic correctness. Rejected or unreviewed records
+must not enter the training archive. Keep SEALED TEST isolated as specified above.
+
 ## Loader, training and inference contract
 
 - Preserve the approved one-based manifest phase IDs and serialized key/heading pairs:
@@ -226,3 +262,14 @@ queue open until each item has been checked and documented.
   checks are not substitutes for a real T4 run or evaluation with a trained reasoning
   checkpoint.
 
+
+### Archive integrity correction
+
+The two December 23 input ZIPs with SHA-256
+`689be0fc3766f6092b000fa9d2475f69e87e2a60b30328b59de4a03a227c3941`
+contain a stale digest for `manifest.json`. The corrected package
+`mentra_reasoning_dataset_verified.zip` changes only that entry in
+`sha256_manifest.json`. Its manifest digest is
+`324c3dc9e94a6b728129a6cf854aae9fb938ff9873437878e258b05ae0cf866d`.
+All 47 JSONL shards are unchanged. Verify the package with the standard loader.
+This correction covers file integrity only. Factual review remains open.

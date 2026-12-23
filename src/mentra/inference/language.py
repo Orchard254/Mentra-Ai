@@ -126,7 +126,7 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
 
 
 def render_final_output(trajectory: str) -> str:
-    """Extract Phase 6 only from a complete, correctly ordered six-phase trajectory."""
+    """Return Phase 6 only; permit explicitly labelled Phase 3–5 loop-back passes."""
     import re
 
     if not isinstance(trajectory, str) or not trajectory.strip():
@@ -135,17 +135,17 @@ def render_final_output(trajectory: str) -> str:
     alternatives = "|".join(re.escape(label) for label in labels)
     pattern = re.compile(r"^(" + alternatives + r"):[ \t]*$", re.MULTILINE)
     headings = list(pattern.finditer(trajectory))
-    if [match.group(1) for match in headings] != labels:
-        raise ValueError("malformed six-phase trajectory; final output withheld")
-    bodies = []
+    from ..data.reasoning_schema import validate_passes
+
+    passes = []
     for index, match in enumerate(headings):
-        start = match.end()
         end = headings[index + 1].start() if index + 1 < len(headings) else len(trajectory)
-        body = trajectory[start:end].strip()
-        if not body:
-            raise ValueError("empty reasoning phase; final output withheld")
-        bodies.append(body)
-    return bodies[-1]
+        passes.append((labels.index(match.group(1)), trajectory[match.end():end].strip()))
+    try:
+        validate_passes(passes)
+    except ValueError as error:
+        raise ValueError(f"{error}; final output withheld") from error
+    return passes[-1][1]
 
 
 @torch.no_grad()

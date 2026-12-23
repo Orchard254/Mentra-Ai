@@ -18,7 +18,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 
 | Mechanism | Canonical folder | Current implementation | Remaining boundary |
 |---|---|---|---|
-| Data and provenance | data | 18-field native documents, authorization/hash/split validation, independent TRAIN/DEVELOPMENT/SEALED sets, six-phase adapter | Continue authoring verified lessons and independent probes; never expose SEALED data to training |
+| Data and provenance | data | 18-field native documents, authorization/hash/split validation, legacy and Appendix F2 reasoning-schema adapter; strips validation_review and preserves ordered loop-back phase spans | Continue authoring and reviewing verified lessons; keep human Accept/Reject and sealed-test controls |
 | Tokenization | tokenization | Frozen 4,096-token byte-BPE with byte-exact round trips and source receipts | Vocabulary remains frozen for this student lineage |
 | Neural model | modeling | One native decoder-only Transformer, RoPE, RMSNorm, SwiGLU and tied embedding/head | Production parameterization remains locked; no parallel model |
 | Training | training | One shared next-token trainer, phase-balanced reasoning objective, exact recovery, persisted learning-control state and 15% prior-lesson replay | Controller actions are bounded; candidate selection never moves the latest recovery pointer |

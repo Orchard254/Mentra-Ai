@@ -167,15 +167,28 @@ The public V2 inference API applies a structural Phase 6-only response gate to
 checkpoints whose recorded curriculum exposure includes reasoning:
 
 1. It begins from the question and the established Phase 1 serialization heading.
-2. It generates the complete ordered six-phase trajectory within the model's
-   available context.
-3. It requires EOS termination, all six expected serialization headings in order,
-   and a non-empty body for every phase.
-4. It returns only the Phase 6 body, without intermediate text or token IDs.
-5. Truncated or malformed output fails closed.
-6. Public development and sealed evaluation use the same final-only generation
-   path. Continuation telemetry withholds free-form samples for reasoning-exposed
-   checkpoints, and specialized copy/binding readouts are disabled for those models.
+2. It generates the trajectory within the model's available context.
+3. It requires EOS termination, the first appearance of Phases 1–6 in canonical
+   order, and a non-empty body for every section. Explicit loop-back repeats of
+   Phases 3–5 are allowed only when marked as a loop-back and second pass; Phases
+   1–2 and 6 cannot repeat.
+4. For F2, each internal section must contain one trailing, non-empty `PHASE OUTPUT`
+   line. Legacy six-section responses with no markers remain valid. Partial marker
+   coverage fails validation. Phase 6 is answer text alone.
+5. It returns only the Phase 6 body, without intermediate text or token IDs.
+6. Truncated or malformed output fails closed. Public development and sealed
+   evaluation use the same final-only generation path. Continuation telemetry
+   withholds free-form samples for reasoning-exposed checkpoints, and specialized
+   copy/binding readouts are disabled for those models.
+
+The ingestion boundary also accepts the canonical Appendix F2 generated-record schema.
+It parses only Phases 1–5 from `internal_reasoning`, validates each trailing
+`PHASE OUTPUT` line, takes the answer-only Phase 6 from `final_output`, checks
+`validation_review` as dataset-review-only, and removes that review field before
+serialization/training. The original archive's six-field `phases` representation
+remains supported. Explicit loop-back repeats of Phases 3–5 retain chronological
+order and reuse the same internal phase IDs, allowing the existing phase-balanced
+objective to aggregate repeated passes without a new trainer.
 
 This is an application/API response boundary, not a cryptographic private-computation
 channel. Low-level internal functions are implementation details, not a claim that

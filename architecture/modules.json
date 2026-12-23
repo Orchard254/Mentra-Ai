@@ -3,7 +3,7 @@
   "policy": "New top-level mechanisms require ADR + contract test + registry change; no numbered or task-named Python modules. Owner-approved learning contract: docs/product/LEARNING_CONTRACT.md requires one evolving student, prerequisite lessons, unseen promotion exams and old-skill retention; reserved domains do not count as implemented. The V2 Academy control-arm trainer has been archived; all production lessons use training.language and training.continuation.",
   "domains": {
     "data": {
-      "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams",
+      "responsibility": "Verify/license, partition and deduplicate prerequisite-tagged lessons plus independent train/diagnostic/validation/sealed exams. Adapt legacy and Appendix F2 reasoning records and exclude dataset review text.",
       "status": "active",
       "entry_module": "src/mentra/data/documents.py",
       "test_module": "tests/unit/test_data.py",
@@ -15,7 +15,8 @@
         "copying.py",
         "documents.py",
         "academy.py",
-        "reasoning.py"
+        "reasoning.py",
+        "reasoning_schema.py"
       ]
     },
     "tokenization": {

@@ -245,15 +245,17 @@ def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Pat
         return Path(latest_checkpoint), latest, int(latest["step"])
     output = Path(output)
     name = control.get("best_checkpoint")
-    if not name or Path(name).name != name:
+    best_path = Path(control.get("best_checkpoint_path") or (output / name if name else ""))
+    if (not name or Path(name).name != name or best_path.name != name or not best_path.is_file()):
         raise ValueError("no valid best trained checkpoint is available for candidate selection")
-    selected = load(output / name)
+    selected = load(best_path)
     selected_step = int(control["best_step"])
     metrics = next((row for row in history if int(row["step"]) == selected_step), None)
     if metrics is None or selected_step < 1:
         raise ValueError("selected checkpoint has no matching trained evaluation")
     selected["training_loss_history"] = history
     selected["selected_metrics"] = {"train": metrics["train"], "development": metrics["development"]}
+    selected["selected_step"] = selected_step
     selected["training_steps_completed"] = training_steps_completed
     selected["candidate_selected"] = True
     selected["early_stopped"] = early_stopped

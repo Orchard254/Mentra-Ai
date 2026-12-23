@@ -6,16 +6,17 @@
 ## Six-phase reasoning output
 
 When a checkpoint records exposure to the reasoning curriculum, the public
-`generate()` entry point uses the canonical six-phase prompt. The low-level
-autoregressive decoder is private to the inference implementation. The complete
-trajectory is checked for all six non-empty phase headings in the correct order,
-and only the Phase 6 body is returned.
+`generate()` entry point uses the canonical six-phase prompt. The six-phase
+decoder runs internally; the output gate requires EOS termination, all six
+non-empty phase headings in canonical order, and returns only the Phase 6 body.
+Malformed or truncated output fails closed with no partial response or
+intermediate token IDs.
 
-A missing EOS, truncated answer, missing/duplicated/reordered phase, or empty phase
-fails closed: no partial trajectory and no intermediate token IDs are returned.
 The generation budget defaults to the available context after the prompt, up to
-the model's 8,192-token maximum. Non-reasoning checkpoints retain the ordinary
-short-form sampler.
+the model's 8,192-token maximum. The public `sample()` compatibility API remains
+available for non-reasoning checkpoints, but its underlying decoder refuses
+reasoning-exposed model instances. Only the dedicated Phase 6 path is allowed to
+invoke that decoder for a reasoning-exposed checkpoint.
 
 The same final-only boundary is used by public development/sealed evaluation
 reports. Continuation telemetry suppresses free-form samples for reasoning-exposed
@@ -25,9 +26,10 @@ behavior still requires verification with a trained reasoning checkpoint.
 
 ## Contract tests
 
-- `tests/unit/test_language_inference.py`: phase order, Phase 6 extraction,
-  malformed/truncated fail-closed behavior and reasoning-checkpoint routing.
-- `tests/unit/test_inference.py`: low-level sampler token and UTF-8 contracts.
+- `tests/unit/test_language_inference.py`: Phase 6 extraction, malformed/truncated
+  fail-closed behavior, model marking and reasoning-checkpoint routing.
+- `tests/unit/test_inference.py`: non-reasoning sampler compatibility and
+  UTF-8/token contracts.
 
 Agents: follow `AGENTS.md` and `docs/architecture/MODULES.md`; do not create
 numbered, dated, temporary or task-specific module names. Domain code only; no

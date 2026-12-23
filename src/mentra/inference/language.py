@@ -90,6 +90,16 @@ def _sample_raw(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_ne
             'tokenizer_sha256': tokenizer.sha256, 'source': 'unedited native V2 model output'}
 
 
+@torch.no_grad()
+def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
+           seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
+    """Backward-compatible sampler for checkpoints not exposed to reasoning."""
+    return _sample_raw(
+        model, tokenizer, prompt, max_new_tokens=max_new_tokens,
+        seed=seed, temperature=temperature, greedy=greedy,
+    )
+
+
 def render_final_output(trajectory: str) -> str:
     """Extract Phase 6 only from a complete, correctly ordered six-phase trajectory."""
     import re

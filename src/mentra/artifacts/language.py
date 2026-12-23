@@ -160,6 +160,11 @@ def restore_model(state: dict) -> LanguageModel:
         raise ValueError('invalid native V2 model state') from error
     if weights_digest(model) != state['weights_sha256']:
         raise ValueError('checkpoint weight hash mismatch')
+    protocol = state.get("protocol")
+    exposure = state.get("curriculum_exposure")
+    if exposure is None and isinstance(protocol, dict):
+        exposure = protocol.get("stages", ())
+    model._mentra_reasoning_exposed = isinstance(exposure, (list, tuple, set)) and "reasoning" in exposure
     return model
 
 

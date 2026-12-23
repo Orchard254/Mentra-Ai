@@ -141,13 +141,14 @@ def test_generate_routes_reasoning_checkpoints_through_final_only_boundary(monke
     monkeypatch.setattr(inference_language, "load", lambda _path: state)
     monkeypatch.setattr(inference_language, "restore_model", lambda _state: Model())
     monkeypatch.setattr(inference_language, "tokenizer_from_state", lambda _state: object())
-    monkeypatch.setattr(
-        inference_language, "sample_reasoning",
-        lambda _model, _tokenizer, question, **_kwargs: {
+    def protected_final_only(_model, _tokenizer, question, **_kwargs):
+        assert _model._mentra_reasoning_exposed is True
+        return {
             "prompt": question, "continuation": "safe final", "final_output": "safe final",
             "source": "native V2 six-phase generation; Phase 6 only",
-        },
-    )
+        }
+
+    monkeypatch.setattr(inference_language, "sample_reasoning", protected_final_only)
     result = generate("checkpoint.pt", "question", max_new_tokens=None)
     assert result["continuation"] == "safe final"
     assert result["source"].endswith("Phase 6 only")

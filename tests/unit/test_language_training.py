@@ -28,7 +28,7 @@ def test_loss_decreases_and_exact_resume_matches(language_fixture, tmp_path):
     a, b = load(whole['checkpoint']), load(recovered['checkpoint'])
     assert a['weights_sha256'] == b['weights_sha256'] != a['initial_weights_sha256']
     assert a['training_steps_completed'] == b['training_steps_completed'] == 12
-    assert a['step'] == a['selected_step'] == b['step'] == b['selected_step']
+    assert a['step'] == a['selected_step'] == b['step'] == b['selected_step'] > 0
     assert a['tokens'] == b['tokens']
     assert torch.equal(a['sampler_rng'], b['sampler_rng'])
     assert a['training_loss_history'] == b['training_loss_history']
@@ -261,3 +261,19 @@ def test_learning_control_restores_patience_from_legacy_history():
     control = initial_learning_control(history, None, 0.001)
     assert control['best_step'] == 2
     assert control['patience_count'] == 2
+
+
+def test_best_checkpoint_tracks_small_improvements_below_patience_min_delta():
+    from mentra.evaluation.learning_control import initial_learning_control, update_learning_control
+
+    history = [{'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}}]
+    control = initial_learning_control(history, None, 0.001)
+    history.append({'step': 2, 'train': {'loss': 4.0}, 'development': {'loss': 4.0}})
+    control, _, _ = update_learning_control(history, control, step=2, patience=5, min_delta=0.001)
+    history.append({'step': 4, 'train': {'loss': 3.9}, 'development': {'loss': 3.9995}})
+    control, _, action = update_learning_control(history, control, step=4, patience=5, min_delta=0.001)
+    assert control['best_step'] == 4
+    assert control['best_development_loss'] == pytest.approx(3.9995)
+    assert control['actions'][-1]['best_checkpoint_updated'] is True
+    assert control['actions'][-1]['development_improved'] is False
+    assert action == 'continue'

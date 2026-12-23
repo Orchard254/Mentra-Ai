@@ -142,9 +142,10 @@ def test_teacher_micro_updates_change_source_subset_and_preserve_exact_optimizer
     second = train(docs, tokenizer, tmp_path / 'micro', options, resume_from=first['checkpoint'],
                    stop_after=2, _micro_training_ids=(second_id,), _teacher_update=second_update)
     state = load(second['checkpoint'])
-    assert state['step'] == 2
-    assert [item['source_ids'] for item in state['instructional_updates']] == [[first_id], [second_id]]
-    assert state['instructional_updates'][1]['sequence'] == 2
+    assert state['step'] == second['selected_step']
+    assert state['training_steps_completed'] == 2
+    assert [item['source_ids'] for item in state['training_instructional_updates']] == [[first_id], [second_id]]
+    assert state['training_instructional_updates'][1]['sequence'] == 2
     assert second['weights_sha256'] != origin['weights_sha256']
     with pytest.raises(ValueError, match='next recorded teacher update'):
         train(docs, tokenizer, tmp_path / 'bad-resume', options, resume_from=first['checkpoint'], stop_after=2)

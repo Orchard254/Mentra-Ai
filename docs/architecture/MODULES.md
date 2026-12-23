@@ -21,8 +21,8 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Data and provenance | data | 18-field native documents, authorization/hash/split validation, independent TRAIN/DEVELOPMENT/SEALED sets, six-phase adapter | Continue authoring verified lessons and independent probes; never expose SEALED data to training |
 | Tokenization | tokenization | Frozen 4,096-token byte-BPE with byte-exact round trips and source receipts | Vocabulary remains frozen for this student lineage |
 | Neural model | modeling | One native decoder-only Transformer, RoPE, RMSNorm, SwiGLU and tied embedding/head | Production parameterization remains locked; no parallel model |
-| Training | training | One shared next-token trainer, phase-balanced reasoning objective, exact recovery, accepted-weight continuation and 15% replay | Continue adding lesson objectives through the shared engine, not new trainers |
-| Evaluation | evaluation | Stage-aware DEVELOPMENT metrics, prior-skill retention, unedited samples and post-candidate SEALED reasoning diagnostics | Independent transfer and retention qualification remains a human-reviewed evidence requirement |
+| Training | training | One shared next-token trainer, phase-balanced reasoning objective, exact recovery, persisted learning-control state and 15% prior-lesson replay | Controller actions are bounded; candidate selection never moves the latest recovery pointer |
+| Evaluation | evaluation | DEVELOPMENT loss, phase/domain diagnostics, loss-trend diagnosis, independent transfer/retention and SEALED diagnostics | Training diagnostics recommend next-lesson targets but do not certify mastery or tune on SEALED data |
 | Curriculum | curriculum | One accepted-checkpoint ledger, parent/child decisions and fail-closed qualification checks | Extend verified lesson coverage within the existing progression |
 | Teachers | teachers | Provider-neutral decisions and verified teaching-target contracts | Teacher decisions cannot bypass student evaluation or ledger acceptance |
 | Concepts | concepts | Reserved | Activate only when a tested capability needs this stable responsibility |

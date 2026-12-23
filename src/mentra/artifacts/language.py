@@ -259,6 +259,7 @@ def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Pat
     selected["early_stopped"] = early_stopped
     selected["early_stopping_reason"] = control["last_action"] if early_stopped else "full_budget"
     selected["learning_control"] = control
+    selected["training_instructional_updates"] = latest.get("instructional_updates", [])
     target = output / "candidate-best.pt"
     if target.exists():
         existing = load(target)

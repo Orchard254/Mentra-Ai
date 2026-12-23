@@ -101,7 +101,7 @@ def engine_fingerprint() -> str:
     files = (
         "training/language.py", "training/runtime.py", "training/continuation.py",
         "artifacts/language.py", "curriculum/planner.py", "data/documents.py", "data/reasoning.py",
-        "modeling/language.py", "tokenization/bpe.py", "evaluation/language.py", "evaluation/diagnosis.py",
+        "modeling/language.py", "tokenization/bpe.py", "evaluation/language.py", "evaluation/diagnosis.py", "evaluation/learning_control.py",
     )
     for name in files:
         digest.update((root / name).read_bytes())

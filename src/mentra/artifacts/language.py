@@ -259,4 +259,18 @@ def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Pat
     selected["early_stopped"] = early_stopped
     selected["early_stopping_reason"] = control["last_action"] if early_stopped else "full_budget"
     selected["learning_control"] = control
+    target = output / "candidate-best.pt"
+    if target.exists():
+        existing = load(target)
+        same_candidate = (
+            existing.get("candidate_selected") is True
+            and existing.get("weights_sha256") == selected.get("weights_sha256")
+            and existing.get("selected_step") == selected_step
+            and existing.get("training_steps_completed") == training_steps_completed
+            and existing.get("training_loss_history") == history
+            and existing.get("learning_control") == control
+        )
+        if not same_candidate:
+            raise ValueError("an incompatible selected candidate already exists in this run")
+        return target, existing, selected_step
     return save_candidate_checkpoint(selected, output), selected, selected_step

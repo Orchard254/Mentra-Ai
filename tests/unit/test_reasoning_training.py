@@ -1,14 +1,26 @@
 from pathlib import Path
 
+from mentra.data.reasoning import PHASES
 from mentra.tokenization.bpe import ByteBPE
 
 
 FIXTURE_TOKENIZER = Path(__file__).resolve().parents[1] / "fixtures" / "mentra-frozen-tokenizer.json"
 
 
+def test_reasoning_phase_contract_matches_canonical_specification():
+    assert PHASES == (
+        ("task_analysis", "Task Analysis"),
+        ("knowledge_check", "Knowledge Check"),
+        ("step_by_step_reasoning", "Step-by-Step Reasoning"),
+        ("comparative_analysis", "Comparative Analysis"),
+        ("validation", "Validation"),
+        ("final_output", "Final Output"),
+    )
+
+
 def test_frozen_bpe_offsets_match_standard_encoding_and_cover_bytes():
     tokenizer = ByteBPE.load(FIXTURE_TOKENIZER)
-    text = "Question:\nWhat is Mentra?\n\nIntent Recognition:\nIdentify the task.\n"
+    text = "Question:\nWhat is Mentra?\n\nTask Analysis:\nIdentify the task and constraints.\n"
     ids, offsets = tokenizer.encode_with_offsets(text, boundaries=True)
     assert ids == tokenizer.encode(text, boundaries=True)
     assert len(ids) == len(offsets)

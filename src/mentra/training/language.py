@@ -11,8 +11,8 @@ from ..artifacts.language import (SCHEMA, atomic_json, load, restore_model, save
 from ..data.documents import (
     STAGES, answer_windows, sample_complete_rows, sample_rows, sample_tokens, select, source_digest, windows,
 )
-from ..evaluation.diagnosis import (build_learning_report, prepare_learning_control,
-                                     update_learning_control)
+from ..evaluation.learning_control import (build_learning_report, prepare_learning_control,
+                                            update_learning_control)
 from ..evaluation.language import document_metrics
 from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel

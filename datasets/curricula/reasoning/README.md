@@ -43,10 +43,10 @@ was used to audit all 2,384 complete trajectories with this serialization:
 Question:
 {question}
 
-Intent Recognition (legacy serialization label for canonical Phase 1 — Task Analysis):
+Intent Recognition:
 {phase_1}
 
-Conceptual Analysis (legacy serialization label for canonical Phase 2 — Knowledge Check):
+Conceptual Analysis:
 {phase_2}
 
 Step-by-Step Reasoning:

@@ -4,11 +4,11 @@ from mentra.evaluation.language import _reasoning_prompt_prefix, evaluate_sealed
 
 
 def test_sealed_reasoning_prompt_uses_canonical_task_analysis_heading():
-    text = "Question:\\nCompute 2 + 2.\\n\\nTask Analysis:\\nIdentify a calculation task.\\n"
+    text = "Question:\nCompute 2 + 2.\n\nTask Analysis:\nIdentify a calculation task.\n"
     assert _reasoning_prompt_prefix(text) == (
-        "Question:\\nCompute 2 + 2.\\n\\nTask Analysis:\\n"
+        "Question:\nCompute 2 + 2.\n\nTask Analysis:\n"
     )
-    legacy = "Question:\\nCompute 2 + 2.\\n\\nIntent Recognition:\\nIdentify a calculation task.\\n"
+    legacy = "Question:\nCompute 2 + 2.\n\nIntent Recognition:\nIdentify a calculation task.\n"
     with pytest.raises(ValueError, match="canonical first phase"):
         _reasoning_prompt_prefix(legacy)
 

@@ -4,6 +4,8 @@ This is the **single canonical Dataset 01 curriculum** for Mentra V2. Correction
 expansions are made in place under `datasets/curricula/reasoning/`; do not create
 parallel pilots, numbered versions, or context-specific copies.
 
+For new authoring, follow the [Dataset 01 distribution blueprint](DISTRIBUTION_BLUEPRINT.md). Its initial quotas are proposed targets, not training approval.
+
 ## Objective and phase order
 
 Train Mentra to produce one complete, ordered response through:

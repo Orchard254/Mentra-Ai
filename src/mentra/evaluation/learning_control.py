@@ -134,12 +134,13 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
                             patience: int, min_delta: float) -> tuple[dict, dict, str]:
     """Apply limited corrective actions and preserve every decision for exact recovery."""
     dev_loss = float(history[-1]["development"]["loss"])
-    improved = dev_loss < control["best_development_loss"] - min_delta
-    if improved:
+    previous_best = float(control["best_development_loss"])
+    best_updated = math.isfinite(dev_loss) and dev_loss < previous_best
+    significant_improvement = math.isfinite(dev_loss) and dev_loss < previous_best - min_delta
+    if best_updated:
         control.update(best_development_loss=dev_loss, best_step=step,
-                       best_checkpoint=f"step-{step:08d}.pt", patience_count=0)
-    else:
-        control["patience_count"] += 1
+                       best_checkpoint=f"step-{step:08d}.pt")
+    control["patience_count"] = 0 if significant_improvement else control["patience_count"] + 1
     diagnosis = diagnose_learning(history, min_delta)
     if diagnosis["status"] == "invalid_metrics":
         action = "stop_invalid_metrics"
@@ -159,8 +160,8 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
         action = "continue"
     control["last_action"] = action
     control["actions"].append({
-        "step": step, "action": action, "development_improved": improved,
-        "patience_count": control["patience_count"],
+        "step": step, "action": action, "development_improved": significant_improvement,
+        "best_checkpoint_updated": best_updated, "patience_count": control["patience_count"],
         "learning_rate_scale": control["learning_rate_scale"], "diagnosis": diagnosis["status"],
     })
     return control, diagnosis, action

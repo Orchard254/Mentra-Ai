@@ -11,6 +11,20 @@ from ..data.reasoning import PHASES
 from ..modeling.language import LanguageModel
 from ..tokenization.bpe import ByteBPE
 
+from .readouts import (
+    BIND_CUE as BIND_CUE,
+    COPY_CUE as COPY_CUE,
+    FIND_CUE as FIND_CUE,
+    BindingReadout as BindingReadout,
+    CopyReadout as CopyReadout,
+    bind_with_readout as bind_with_readout,
+    copy_with_readout as copy_with_readout,
+    load_binding_readout as load_binding_readout,
+    load_readout as load_readout,
+    retrieve_and_copy as retrieve_and_copy,
+    safe_passage_ids as safe_passage_ids,
+)
+
 
 def _utf8_continuation_needed(tokenizer: ByteBPE, generated: list[int]) -> bool:
     """True when a raw UTF-8 continuation byte is the only valid next byte token.
@@ -175,16 +189,3 @@ def generate(checkpoint: str | Path, prompt: str, **kwargs) -> dict:
             "profile": state["config"]["profile"]}
 
 
-from .readouts import (
-    BIND_CUE as BIND_CUE,
-    COPY_CUE as COPY_CUE,
-    FIND_CUE as FIND_CUE,
-    BindingReadout as BindingReadout,
-    CopyReadout as CopyReadout,
-    bind_with_readout as bind_with_readout,
-    copy_with_readout as copy_with_readout,
-    load_binding_readout as load_binding_readout,
-    load_readout as load_readout,
-    retrieve_and_copy as retrieve_and_copy,
-    safe_passage_ids as safe_passage_ids,
-)

@@ -72,10 +72,30 @@ def diagnose_learning(history: list[dict], min_delta: float = 0.001) -> dict:
 
 def initial_learning_control(history: list[dict], saved: dict | None, min_delta: float) -> dict:
     """Restore controller counters exactly, or initialize them for a fresh/legacy run."""
-    if isinstance(saved, dict) and isinstance(saved.get("learning_control"), dict):
-        control = dict(saved["learning_control"])
-        control["actions"] = list(control.get("actions", ()))
-        return control
+    if isinstance(saved, dict) and saved.get("learning_control") is not None:
+        control = saved["learning_control"]
+        required = {"best_development_loss", "best_step", "best_checkpoint", "patience_count",
+                    "learning_rate_scale", "learning_rate_reductions", "actions", "last_action", "min_delta"}
+        if not isinstance(control, dict) or not required.issubset(control):
+            raise ValueError("malformed persisted learning-controller state")
+        best_step, patience, reductions = (
+            control["best_step"], control["patience_count"], control["learning_rate_reductions"])
+        scale, delta, best_loss = (
+            control["learning_rate_scale"], control["min_delta"], control["best_development_loss"])
+        if (type(best_step) is not int or best_step < 0 or type(patience) is not int or patience < 0
+                or type(reductions) is not int or not 0 <= reductions <= 2
+                or not isinstance(scale, (int, float)) or not math.isfinite(scale) or not 0 < scale <= 1
+                or not isinstance(delta, (int, float)) or not math.isfinite(delta) or delta < 0
+                or not isinstance(best_loss, (int, float))
+                or (best_step > 0 and not math.isfinite(best_loss))
+                or (best_step == 0 and best_loss != float("inf"))
+                or not isinstance(control["actions"], list)
+                or not isinstance(control["last_action"], str)):
+            raise ValueError("invalid persisted learning-controller counters or metrics")
+        expected_name = f"step-{best_step:08d}.pt" if best_step else None
+        if control["best_checkpoint"] != expected_name:
+            raise ValueError("persisted best-step pointer does not match controller step")
+        return {**control, "actions": list(control["actions"])}
     evaluated = [row for row in history if int(row["step"]) > 0]
     if not evaluated:
         return {
@@ -121,7 +141,9 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
     else:
         control["patience_count"] += 1
     diagnosis = diagnose_learning(history, min_delta)
-    if diagnosis["status"] in {"overfitting", "unstable_learning"}:
+    if diagnosis["status"] == "invalid_metrics":
+        action = "stop_invalid_metrics"
+    elif diagnosis["status"] in {"overfitting", "unstable_learning"}:
         action = "stop_overfitting" if diagnosis["status"] == "overfitting" else "stop_unstable"
     elif control["patience_count"] >= patience:
         if diagnosis["status"] == "underfitting_suspected":

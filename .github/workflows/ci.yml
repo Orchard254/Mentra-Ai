@@ -1,7 +1,7 @@
 name: Mentra maintained-core CI
 on:
   push:
-    branches: [main]
+    branches: [main, feat/autonomous-learning-control]
   pull_request:
     branches: [main]
 permissions:

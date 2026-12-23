@@ -70,3 +70,12 @@ Lesson-specific behavior is configuration and metadata within the shared engine.
 | orchestration | bounded teacher/student/evaluator coordination |
 
 See module ownership, the learning contract, and the agent rules for detailed boundaries.
+
+
+## Autonomous learning control
+
+The shared trainer records training and DEVELOPMENT loss, phase-level and sampled
+ domain-level diagnostics, persists bounded controller state across recovery, and
+selects the best trained DEVELOPMENT checkpoint separately from the latest recovery
+checkpoint. See [Autonomous Learning Control](AUTONOMOUS_LEARNING_CONTROL.md) for
+its bounded actions and qualification boundaries.

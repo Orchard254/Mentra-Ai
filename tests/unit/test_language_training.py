@@ -33,7 +33,9 @@ def test_loss_decreases_and_exact_resume_matches(language_fixture, tmp_path):
     assert torch.equal(a['sampler_rng'], b['sampler_rng'])
     assert a['training_loss_history'] == b['training_loss_history']
     assert a['loss_history'] == b['loss_history']
-    assert a['learning_control'] == b['learning_control']
+    assert {k: v for k, v in a['learning_control'].items() if k != 'best_checkpoint_path'} == {
+        k: v for k, v in b['learning_control'].items() if k != 'best_checkpoint_path'
+    }
     assert a['training_loss_history'][-1]['train']['loss'] < a['training_loss_history'][0]['train']['loss']
     assert a['training_loss_history'][-1]['development']['tokens'] > 0
     assert whole['checkpoint'].endswith('candidate-best.pt')

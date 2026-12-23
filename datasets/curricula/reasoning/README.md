@@ -8,12 +8,12 @@ parallel pilots, numbered versions, or context-specific copies.
 
 Train Mentra to produce one complete, ordered response through:
 
-1. Intent Recognition (`intent_recognition`)
-2. Conceptual Analysis (`conceptual_analysis`)
+1. Task Analysis (stored under the legacy key `intent_recognition`)
+2. Knowledge Check (stored under the legacy key `conceptual_analysis`)
 3. Step-by-Step Reasoning (`step_by_step_reasoning`)
 4. Comparative Analysis (`comparative_analysis`)
 5. Validation (`validation`)
-6. Final Answer (`final_answer`)
+6. Final Output (`final_answer`)
 
 Dataset 02 remains separate and teaches QUEST/metacognition after this reasoning
 stage. Dataset 01 does not include confidence calibration, uncertainty recognition,
@@ -43,10 +43,10 @@ was used to audit all 2,384 complete trajectories with this serialization:
 Question:
 {question}
 
-Intent Recognition:
+Task Analysis (legacy key: `intent_recognition`):
 {phase_1}
 
-Conceptual Analysis:
+Knowledge Check (legacy key: `conceptual_analysis`):
 {phase_2}
 
 Step-by-Step Reasoning:
@@ -126,3 +126,8 @@ DEVELOPMENT records and 400/400 HELD-OUT records. In Step-by-Step Reasoning,
 167 HELD-OUT records. These are not duplicate answers, but they are repeated
 response templates. New material should vary how intent is articulated and how
 reasoning is decomposed, not merely change the subject matter.
+
+
+## Canonical phase names and legacy storage keys
+
+The canonical phase names are **Task Analysis** and **Knowledge Check** for Phases 1 and 2. The existing corpus stores their content under the historical JSONL keys `intent_recognition` and `conceptual_analysis`. These keys are retained only for compatibility and do not redefine the phase responsibilities. Do not rename the keys in isolation: any schema migration must update records, validators, serializers, trainers, evaluators, manifests and documentation together, then pass compatibility tests. The remaining four keys map directly to their canonical phase names.

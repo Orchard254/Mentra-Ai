@@ -209,7 +209,7 @@ def test_learning_controller_adjusts_rate_twice_then_stops():
 
 
 def test_underfitting_suspicion_stops_for_data_review():
-    from mentra.evaluation.diagnosis import initial_learning_control, update_learning_control
+    from mentra.evaluation.learning_control import initial_learning_control, update_learning_control
 
     history = [{'step': 0, 'train': {'loss': 5.0}, 'development': {'loss': 5.0}}]
     control = initial_learning_control(history, None, 0.001)

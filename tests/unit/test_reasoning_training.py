@@ -58,7 +58,7 @@ def test_dataset_phase_manifest_requires_exact_ids_keys_labels_and_order():
     ]
     validate_phase_order(valid)
     invalid = [dict(row) for row in valid]
-    invalid[1]["label"] = "Conceptual Analysis"
+    invalid[1]["label"] = "Knowledge Check"
     import pytest
     with pytest.raises(ValueError, match="canonical specification"):
         validate_phase_order(invalid)

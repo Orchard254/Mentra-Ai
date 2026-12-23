@@ -18,29 +18,29 @@ def test_standalone_deterministic_model_only_generation(trained_language):
 
 def _valid_trajectory():
     return "\n\n".join((
-        "Task Analysis:\nIdentify a calculation task.",
-        "Knowledge Check:\nKnown: addition is required.",
+        "Intent Recognition:\nIdentify a calculation task.",
+        "Conceptual Analysis:\nKnown: addition is required.",
         "Step-by-Step Reasoning:\nAdd the two values.",
         "Comparative Analysis:\nNot applicable: no alternatives are involved.",
         "Validation:\nRecheck the sum and the original request.\nOutcome: Accomplished.",
-        "Final Output:\nThe answer is 4.",
+        "Final Answer:\nThe answer is 4.",
     ))
 
 
 def test_phase6_renderer_returns_only_final_output():
     rendered = render_final_output(_valid_trajectory())
     assert rendered == "The answer is 4."
-    assert "Task Analysis" not in rendered
-    assert "Knowledge Check" not in rendered
+    assert "Intent Recognition" not in rendered
+    assert "Conceptual Analysis" not in rendered
     assert "Step-by-Step Reasoning" not in rendered
     assert "Validation" not in rendered
 
 
 @pytest.mark.parametrize("trajectory", [
-    "Task Analysis:\nwork\n\nKnowledge Check:\nknowledge",
-    _valid_trajectory().replace("Knowledge Check:", "Comparative Analysis:", 1),
-    _valid_trajectory().replace("Validation:\n", "Validation:\n\nFinal Output:\nleaked\n\n", 1),
-    _valid_trajectory().rsplit("Final Output:\n", 1)[0] + "Final Output:\n",
+    "Intent Recognition:\nwork\n\nConceptual Analysis:\nknowledge",
+    _valid_trajectory().replace("Conceptual Analysis:", "Comparative Analysis:", 1),
+    _valid_trajectory().replace("Validation:\n", "Validation:\n\nFinal Answer:\nleaked\n\n", 1),
+    _valid_trajectory().rsplit("Final Answer:\n", 1)[0] + "Final Answer:\n",
 ])
 def test_phase6_renderer_fails_closed_on_malformed_trajectory(trajectory):
     with pytest.raises(ValueError, match="final output withheld"):
@@ -54,15 +54,16 @@ def test_reasoning_sampler_returns_phase6_only_and_omits_intermediate_token_ids(
     tokenizer = ByteBPE.load(tokenizer_path)
     body = "\n\n".join((
         "Identify a calculation task.",
-        "Knowledge Check:\nKnown: addition is required.",
+        "Conceptual Analysis:\nKnown: addition is required.",
         "Step-by-Step Reasoning:\nAdd the two values.",
         "Comparative Analysis:\nNot applicable: no alternatives are involved.",
         "Validation:\nRecheck the sum.\nOutcome: Accomplished.",
-        "Final Output:\nThe answer is 4.",
+        "Final Answer:\nThe answer is 4.",
     ))
     scripted_tokens = [*tokenizer.encode(body), 2]
 
     class ScriptedModel:
+        _mentra_reasoning_exposed = True
         training = False
         cfg = type("Cfg", (), {"context_size": 8192})()
 
@@ -104,6 +105,7 @@ def test_reasoning_generation_fails_closed_when_trajectory_is_truncated():
     tokenizer = ByteBPE.load(Path(__file__).resolve().parents[1] / "fixtures" / "mentra-frozen-tokenizer.json")
 
     class TruncatedModel:
+        _mentra_reasoning_exposed = True
         training = False
         cfg = type("Cfg", (), {"context_size": 8192})()
 

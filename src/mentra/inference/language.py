@@ -58,11 +58,8 @@ def _utf8_continuation_needed(tokenizer: ByteBPE, generated: list[int]) -> bool:
 
 
 @torch.no_grad()
-def _sample_raw(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
-           seed: int = 42, temperature: float = 1.0, greedy: bool = True,
-           _allow_internal_reasoning: bool = False) -> dict:
-    if getattr(model, "_mentra_reasoning_exposed", False) and not _allow_internal_reasoning:
-        raise ValueError("raw decoding is blocked for reasoning-exposed checkpoints; use the Phase 6-only path")
+def _decode(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
+           seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
     if type(max_new_tokens) is not int or not 0 <= max_new_tokens <= 8192 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')
     ids = [1, *tokenizer.encode(prompt)]
@@ -107,6 +104,18 @@ def _sample_raw(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_ne
 
 
 @torch.no_grad()
+def _sample_raw(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
+                seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
+    """Guarded raw sampler for checkpoints that have not been taught reasoning."""
+    if getattr(model, "_mentra_reasoning_exposed", False):
+        raise ValueError("raw decoding is blocked for reasoning-exposed checkpoints; use the Phase 6-only path")
+    return _decode(
+        model, tokenizer, prompt, max_new_tokens=max_new_tokens,
+        seed=seed, temperature=temperature, greedy=greedy,
+    )
+
+
+@torch.no_grad()
 def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
            seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
     """Backward-compatible sampler for checkpoints not exposed to reasoning."""
@@ -146,6 +155,8 @@ def sample_reasoning(model: LanguageModel, tokenizer: ByteBPE, question: str, *,
     """Generate the six-phase trajectory internally and return only Phase 6."""
     if not isinstance(question, str) or not question.strip():
         raise ValueError("reasoning question must be non-empty")
+    if not getattr(model, "_mentra_reasoning_exposed", False):
+        raise ValueError("six-phase generation requires a reasoning-exposed checkpoint")
     normalized_question = question.strip()
     prefix = f"Question:\n{normalized_question}\n\n{PHASES[0][1]}:\n"
     prompt_length = 1 + len(tokenizer.encode(prefix))
@@ -155,9 +166,8 @@ def sample_reasoning(model: LanguageModel, tokenizer: ByteBPE, question: str, *,
     budget = available if max_new_tokens is None else max_new_tokens
     if type(budget) is not int or not 1 <= budget <= available:
         raise ValueError("reasoning generation budget exceeds available context")
-    raw = _sample_raw(model, tokenizer, prefix, max_new_tokens=budget,
-                      seed=seed, temperature=temperature, greedy=greedy,
-                      _allow_internal_reasoning=True)
+    raw = _decode(model, tokenizer, prefix, max_new_tokens=budget,
+                   seed=seed, temperature=temperature, greedy=greedy)
     if not raw["terminated"]:
         raise ValueError("six-phase trajectory did not terminate; final output withheld")
     trajectory = f"{PHASES[0][1]}:\n{raw['continuation']}"

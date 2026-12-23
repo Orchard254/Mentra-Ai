@@ -23,29 +23,37 @@ Return to an earlier phase when new evidence, an error, or failed validation req
 
 ### Phase responsibilities
 
-- **Task Analysis:** identify the task type, goal, objectives, constraints, dependencies,
-  conflicting requirements, false premises, missing information, assumptions, risks,
-  and feasibility. Output a clear task definition and potential obstacles.
-- **Knowledge Check:** identify the knowledge needed and classify it as **Known**
-  (available but not independently verified for this task), **Verified** (supported by
-  reliable evidence or valid calculation), **Uncertain** (confidence is insufficient),
-  or **Unknown** (not available). Decide whether to proceed, verify, ask for essential
-  information, or state a limitation. Tool results are evidence to assess, not
-  automatically correct conclusions.
-- **Step-by-Step Reasoning:** break work into objective-linked steps, select methods,
-  perform the work, track intermediate results, and mark every objective
-  **Completed**, **Pending**, or **Blocked**. Repair failed approaches and continue
-  until each objective is addressed or its limitation is established.
-- **Comparative Analysis:** compare relevant alternatives or interpretations using
-  appropriate criteria and evidence. When comparison adds no meaningful value, state
-  why it is not applicable; do not invent alternatives.
-- **Validation:** check every objective, facts, calculations, assumptions, logic,
-  outputs, constraints, uncertainty, unsupported claims, omissions, safety and privacy.
-  Record the overall result as **Accomplished**, **Partially accomplished**, or
-  **Not accomplished**. Return to the relevant phase and validate again when needed.
-- **Final Output:** answer the original task using validated conclusions, necessary
-  evidence and limitations, in the requested format. Do not expose intermediate
-  working notes or introduce unsupported conclusions.
+- **Task Analysis:** identify the task type, primary goal, requested deliverable, success
+  conditions, constraints, dependencies, priorities, resource/time limits, false premises,
+  unsupported assumptions, ambiguity, missing information, safety/privacy/reliability
+  risks, and feasibility. Separate reasonable inferences from essential clarification.
+  Output a task definition, objectives, constraints, and obstacles.
+- **Knowledge Check:** identify the knowledge required and classify it as **Known**
+  (available but not checked for this task), **Verified** (supported by relevant reliable
+  evidence, valid calculation, or appropriate check), **Uncertain** (support is insufficient,
+  ambiguous, outdated, or conflicting), or **Unknown** (unavailable from the current context
+  and capabilities). Record the basis separately: supplied context, learned knowledge,
+  inference, calculation, or external source. Assess evidence for relevance, reliability,
+  scope, recency, and consistency; then proceed, verify, ask for essential information, or
+  state a limitation. Tool results are evidence, not automatically correct conclusions.
+- **Step-by-Step Reasoning:** break work into objective-linked steps and dependencies,
+  select suitable methods, perform the analysis/calculation/problem-solving, track assumptions
+  and intermediate results, and mark each objective **Completed**, **Pending**, or **Blocked**.
+  Use relevant invariants, checkpoints, edge cases, and constraints. When an error is found,
+  correct its cause and redo dependent work rather than merely changing the final answer.
+- **Comparative Analysis:** compare genuinely relevant alternatives or interpretations
+  using fair, consistent criteria and evidence. Make priorities/weighting explicit when they
+  affect the result; explain trade-offs and conflicts. If no useful comparison exists, say
+  it is not applicable rather than manufacturing alternatives.
+- **Validation:** check objectives, facts, calculations with an independent method where
+  practical, assumptions, dependencies, logical consistency, contradictions, outputs, edge
+  cases, constraints, uncertainty, unsupported claims, omissions, safety, and privacy.
+  Correct the cause of any failure and repeat affected work. Record **Accomplished**,
+  **Partially accomplished**, or **Not accomplished**.
+- **Final Output:** answer the original task with validated conclusions, useful evidence and
+  concise explanation, material limitations, and the requested format. Do not expose raw
+  intermediate working records, introduce unsupported conclusions, or assume the six phases
+  must appear as six user-facing headings.
 
 ## Relationship to metacognition
 
@@ -138,6 +146,23 @@ Structural checks, hashes, phase completeness, unique IDs and split isolation ar
 necessary but do not prove factual correctness or reasoning quality. Factual review
 must be completed; professional-domain educational material must not be presented as
 verified professional advice without appropriate evidence and review.
+
+The content must teach reasoning operations, not merely repeat phase headings or a fixed
+answer template. Cover correct solutions, deliberate reasoning errors and their correction,
+incomplete-information cases, uncertainty, contradictory evidence, competing methods,
+multiple valid solutions, conflicting constraints, and tasks where comparison is not useful.
+Vary wording, context, domain, difficulty, task form, answer format, and the order in which
+information is supplied.
+
+Evaluate phase-level behaviour and end-to-end task outcomes. A correct heading sequence is
+not proof of reasoning mastery. Test task/constraint coverage, factual and final-answer
+correctness, uncertainty handling, method suitability, comparison quality, error correction,
+and independent validation. Hold out problem families, templates, and combinations of
+constraints—not just paraphrased questions. Keep source/problem families isolated across
+TRAIN, DEVELOPMENT, and SEALED. Freeze the candidate and evaluation protocol before opening
+SEALED; use DEVELOPMENT for model selection and SEALED only for final diagnostic evaluation.
+Compare against the appropriate baseline on the same held-out tasks and report regressions as
+well as improvements.
 
 The prior archive audit found highly concentrated question phrasing: "correct the
 misconception that" appeared in 1,580/1,664 TRAIN questions, 320/320 DEVELOPMENT

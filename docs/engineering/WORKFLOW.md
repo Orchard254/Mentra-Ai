@@ -1,5 +1,9 @@
 # V2 development workflow
 
+**Owner decision, 2026-12-23:** `main` is the sole active development branch.
+The previous feature branch is retired for active work; other historical
+branches remain evidence, not alternative development tracks.
+
 **Owner decision, 2026-11-15:** V2 is the sole active track. V1 and its F-series
 qualification/delivery programs are archived. [AGENTS.md](../../AGENTS.md) governs
 routine delivery and supersedes conflicting older process instructions.
@@ -8,18 +12,19 @@ student mission and historical evidence; its archived V1 sequence does not gate 
 
 ## Routine work
 
-- Implement on a focused working branch and commit directly to it. An existing
-  user request is sufficient scope; an issue and PR are not mandatory.
+- Start from the latest remote `main` in a clean checkout. Implement and test locally
+  without creating a separate remote development branch. An existing user request
+  is sufficient scope; an issue and PR are not mandatory.
 - Review the diff and run checks appropriate to the change. Agents may self-review
   routine work; no independent-review or milestone gate is required.
-- Push the working branch, then fast-forward `main` after verification, or leave
-  that fast-forward to the owner. Fetch first and use an expected-head check.
-  Reconcile concurrent work without force-pushing or bypassing repository protections.
+- Publish verified commits directly to `main` using a non-force expected-head
+  update. Fetch immediately before publishing; reconcile concurrent work and rerun
+  affected checks if the head moved. Never bypass repository protections.
 - Create a PR only when the owner explicitly requests PR review. Existing requested
   review PRs are not automatically authorized for merging by this policy.
 - Report the revision, behavior changed, actual checks and material limitations.
 
-Use local tests while GitHub Actions credits are unavailable. Substantive source
+Use local tests and the configured GitHub Actions verification when available. Substantive source
 changes should pass the applicable regression suite, `mentra doctor`, full local
 suite and build/lint checks. Documentation-only edits need proportionate checks.
 Never describe a skipped or unexecuted hosted job as passed CI.

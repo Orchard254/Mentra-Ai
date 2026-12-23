@@ -160,6 +160,11 @@ def restore_model(state: dict) -> LanguageModel:
         raise ValueError('invalid native V2 model state') from error
     if weights_digest(model) != state['weights_sha256']:
         raise ValueError('checkpoint weight hash mismatch')
+    protocol = state.get("protocol")
+    exposure = state.get("curriculum_exposure")
+    if exposure is None and isinstance(protocol, dict):
+        exposure = protocol.get("stages", ())
+    model._mentra_reasoning_exposed = isinstance(exposure, (list, tuple, set)) and "reasoning" in exposure
     return model
 
 
@@ -216,3 +221,64 @@ def resolve_latest(output: str | Path) -> Path:
         return path
     except (KeyError, TypeError) as error:
         raise ValueError('malformed latest checkpoint pointer') from error
+
+
+def save_candidate_checkpoint(state: dict, output: str | Path) -> Path:
+    """Write the selected candidate without moving latest.json's recovery pointer."""
+    _validate_state(state)
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / "candidate-best.pt"
+    lock = output / ".candidate-write-lock"
+    descriptor = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+    try:
+        if target.exists():
+            raise ValueError("refusing to overwrite immutable selected candidate")
+        atomic_torch_save(state, target)
+    finally:
+        os.close(descriptor)
+        lock.unlink()
+    return target
+
+
+def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Path,
+                                history: list[dict], control: dict, *, training_steps_completed: int,
+                                completed: bool, early_stopped: bool) -> tuple[Path, dict, int]:
+    """Select the best trained DEVELOPMENT checkpoint; keep latest recovery state separate."""
+    latest = load(latest_checkpoint)
+    if not completed:
+        return Path(latest_checkpoint), latest, int(latest["step"])
+    output = Path(output)
+    name = control.get("best_checkpoint")
+    best_path = Path(control.get("best_checkpoint_path") or (output / name if name else ""))
+    if (not name or Path(name).name != name or best_path.name != name or not best_path.is_file()):
+        raise ValueError("no valid best trained checkpoint is available for candidate selection")
+    selected = load(best_path)
+    selected_step = int(control["best_step"])
+    metrics = next((row for row in history if int(row["step"]) == selected_step), None)
+    if metrics is None or selected_step < 1:
+        raise ValueError("selected checkpoint has no matching trained evaluation")
+    selected["training_loss_history"] = history
+    selected["selected_metrics"] = {"train": metrics["train"], "development": metrics["development"]}
+    selected["selected_step"] = selected_step
+    selected["training_steps_completed"] = training_steps_completed
+    selected["candidate_selected"] = True
+    selected["early_stopped"] = early_stopped
+    selected["early_stopping_reason"] = control["last_action"] if early_stopped else "full_budget"
+    selected["learning_control"] = control
+    selected["training_instructional_updates"] = latest.get("instructional_updates", [])
+    target = output / "candidate-best.pt"
+    if target.exists():
+        existing = load(target)
+        same_candidate = (
+            existing.get("candidate_selected") is True
+            and existing.get("weights_sha256") == selected.get("weights_sha256")
+            and existing.get("selected_step") == selected_step
+            and existing.get("training_steps_completed") == training_steps_completed
+            and existing.get("training_loss_history") == history
+            and existing.get("learning_control") == control
+        )
+        if not same_candidate:
+            raise ValueError("an incompatible selected candidate already exists in this run")
+        return target, existing, selected_step
+    return save_candidate_checkpoint(selected, output), selected, selected_step

@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 
 
+# Semantic phase names are specified in the canonical architecture document.
+# Dataset 01 preserves its established serialized keys and headings as aliases.
 PHASES = (
     ("intent_recognition", "Intent Recognition"),
     ("conceptual_analysis", "Conceptual Analysis"),
@@ -50,6 +52,8 @@ def _validate_record(row: dict, *, require_complete: bool = True) -> None:
         for key in ("record_id", "question", "source_document")
     ):
         raise ValueError("reasoning record is missing its identity, question or source document")
+    if {"internal_reasoning", "final_output", "validation_review", "user_prompt"} & row.keys():
+        raise ValueError("mixed reasoning schemas")
     phases = row.get("phases")
     if not isinstance(phases, dict):
         raise ValueError(f"missing phase map: {row['record_id']}")
@@ -60,6 +64,46 @@ def _validate_record(row: dict, *, require_complete: bool = True) -> None:
         value = phases.get(key)
         if require_complete and (not isinstance(value, str) or not value.strip()):
             raise ValueError(f"empty or missing {key}: {row['record_id']}")
+    headings = row.get("phase_headings")
+    expected_headings = {key: label.upper() for key, label in PHASES}
+    if headings is not None and headings != expected_headings:
+        raise ValueError(f"record phase headings differ from the canonical specification: {row['record_id']}")
+    sequence = row.get("phase_sequence")
+    if sequence is not None:
+        if not isinstance(sequence, list) or len(sequence) < len(PHASES):
+            raise ValueError(f"invalid phase sequence: {row['record_id']}")
+        from .reasoning_schema import validate_passes
+
+        keys = [key for key, _ in PHASES]
+        grouped = {key: [] for key in keys}
+        passes = []
+        for entry in sequence:
+            if (not isinstance(entry, dict) or set(entry) != {"key", "body"}
+                    or entry["key"] not in keys or not isinstance(entry["body"], str)):
+                raise ValueError("invalid phase-sequence entry")
+            grouped[entry["key"]].append(entry["body"])
+            passes.append((keys.index(entry["key"]), entry["body"]))
+        validate_passes(passes, strict=True)
+        if phases != {key: "\n\n".join(parts) for key, parts in grouped.items()}:
+            raise ValueError("phase map and sequence disagree")
+    elif "generation_metadata" in row:
+        raise ValueError("generated record requires its chronological phase sequence")
+
+
+def validate_phase_order(phase_order: object) -> None:
+    """Require the complete canonical phase IDs, keys, labels, and order."""
+    expected = [
+        {"id": index + 1, "key": key, "label": label}
+        for index, (key, label) in enumerate(PHASES)
+    ]
+    if not isinstance(phase_order, list) or len(phase_order) != len(expected):
+        raise ValueError("Dataset 01 phase order must contain exactly six canonical phases")
+    for observed, required in zip(phase_order, expected):
+        if not isinstance(observed, dict) or any(
+            type(observed.get(field)) is not type(value) or observed.get(field) != value
+            for field, value in required.items()
+        ):
+            raise ValueError("Dataset 01 phase IDs, keys, labels, and order must match the canonical specification")
 
 
 def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
@@ -112,15 +156,16 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     if (context.get("recommended_window") != 8192 or type(maximum_tokens) is not int
             or not 1 <= maximum_tokens <= 8192 or stats.get("over_8192") != 0):
         raise ValueError("Dataset 01 must provide a current full-corpus audit within the 8,192-token context")
-    if [item.get("key") for item in manifest.get("phase_order", [])] != [key for key, _ in PHASES]:
-        raise ValueError("Dataset 01 phase order differs from the training contract")
+    validate_phase_order(manifest.get("phase_order"))
+
+    from .reasoning_schema import normalize_generated_record
 
     train = []
     development = []
     for path in sorted((root / "train").glob("*.jsonl")):
-        train.extend(_read_jsonl(path))
+        train.extend(normalize_generated_record(row, split="train") for row in _read_jsonl(path))
     for path in sorted((root / "development").glob("*.jsonl")):
-        development.extend(_read_jsonl(path))
+        development.extend(normalize_generated_record(row, split="development") for row in _read_jsonl(path))
     for row in train + development:
         _validate_record(row)
     train_ids = [row["record_id"] for row in train]
@@ -150,7 +195,7 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     quality = []
     for path in sorted((root / "quality").glob("*.jsonl")):
         quality.extend(_read_jsonl(path))
-    quality_ids = [row.get("record_id") for row in quality]
+    quality_ids = [row.get("record_id", row.get("id")) for row in quality]
     if len(set(quality_ids)) != len(quality_ids) or not set(quality_ids) <= set(train_ids):
         raise ValueError("factual-review queue must be a unique TRAIN-only subset")
     declared_quality = manifest.get("quality_review", {}).get("record_count")
@@ -160,25 +205,33 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     quarantine = []
     for path in sorted((root / "quarantine").glob("*.jsonl")):
         quarantine.extend(_read_jsonl(path))
-    quarantine_ids = [row.get("record_id") for row in quarantine]
+    quarantine_ids = [row.get("record_id", row.get("id")) for row in quarantine]
+    if any(not isinstance(i, str) or not i.strip() for i in quarantine_ids):
+        raise ValueError("missing quarantine ID")
     if len(set(quarantine_ids)) != len(quarantine_ids) or set(quarantine_ids) & set(train_ids + development_ids):
         raise ValueError("quarantine IDs must be unique and separate from complete curriculum records")
-    if any(row.get("phases", {}).get("final_answer") for row in quarantine):
-        raise ValueError("quarantine contains a record with a completed final-answer phase")
+    if any(row.get("phases", {}).get(PHASES[-1][0]) or row.get("final_output") for row in quarantine):
+        raise ValueError("quarantine contains a record with a completed final-output phase")
 
     return ReasoningCorpus(tuple(train), tuple(development), manifest, _sha256(manifest_bytes))
 
 
 def serialize_trajectory(record: dict) -> tuple[str, tuple[tuple[int, int], ...]]:
-    """Return manifest-exact serialization and UTF-8 byte spans for each phase."""
+    """Return manifest-exact serialization and UTF-8 byte spans for each phase pass."""
     _validate_record(record)
     question = record["question"]
     text = f"Question:\n{question}\n\n"
     spans = []
     cursor = len(text.encode("utf-8"))
-    for index, (key, label) in enumerate(PHASES):
-        body = record["phases"][key]
-        section = f"{label}:\n{body}" + ("\n" if index == len(PHASES) - 1 else "\n\n")
+    sequence = record.get("phase_sequence")
+    entries = sequence if sequence is not None else [
+        {"key": key, "body": record["phases"][key]} for key, _ in PHASES
+    ]
+    labels = dict(PHASES)
+    for position, entry in enumerate(entries):
+        section = f"{labels[entry['key']]}:\n{entry['body']}" + (
+            "\n" if position == len(entries) - 1 else "\n\n"
+        )
         start = cursor
         cursor += len(section.encode("utf-8"))
         spans.append((start, cursor))
@@ -208,7 +261,12 @@ def to_native_document(record: dict, *, split: str, storage_location: str) -> di
         "consent": "Owner-authorized source material for internal Mentra curriculum use; see Dataset 01 rights manifest.",
         "provenance": f"Dataset01:{source}",
         "sha256": digest,
-        "language": "en",
+        "language": {
+            "english": "en", "kiswahili": "sw", "swahili": "sw",
+        }.get(
+            str((record.get("generation_metadata") or {}).get("language_out", "English")).strip().casefold(),
+            str((record.get("generation_metadata") or {}).get("language_out", "en")).strip().casefold(),
+        ),
         "stage": "reasoning",
         "family": f"{split}:{source}",
         "template_family": f"{split}:reasoning:{domain}",
@@ -219,9 +277,16 @@ def to_native_document(record: dict, *, split: str, storage_location: str) -> di
         "source_document": source,
         "domain": domain,
         "phase_spans": [
-            {"phase_id": index, "start_byte": start, "end_byte": end}
-            for index, (start, end) in enumerate(spans)
+            {"phase_id": [key for key, _ in PHASES].index(entry["key"]),
+             "start_byte": start, "end_byte": end}
+            for entry, (start, end) in zip(
+                record.get("phase_sequence") or [
+                    {"key": key, "body": record["phases"][key]} for key, _ in PHASES
+                ],
+                spans,
+            )
         ],
+        **({"generation_metadata": record["generation_metadata"]} if "generation_metadata" in record else {}),
     }
 
 
@@ -248,9 +313,11 @@ def load_reasoning_heldout_records(
     """
     root = Path(root)
     corpus = corpus or load_reasoning_corpus(root)
+    from .reasoning_schema import normalize_generated_record
+
     heldout = []
     for path in sorted((root / "heldout_test").glob("*.jsonl")):
-        heldout.extend(_read_jsonl(path))
+        heldout.extend(normalize_generated_record(row, split="heldout_test") for row in _read_jsonl(path))
     for row in heldout:
         _validate_record(row)
     ids = [row["record_id"] for row in heldout]

@@ -11,7 +11,7 @@ def test_checkpoint_integrity_and_latest(trained_language):
     assert tokenizer_from_state(state) == tokenizer
     assert restore_model(state).cfg.profile == 'smoke'
     from pathlib import Path
-    assert resolve_latest(Path(path).parent) == Path(path)
+    assert resolve_latest(Path(path).parent) == Path(report['resume_checkpoint'])
     with pytest.raises(ValueError, match='file hash'):
         load(path, expected_sha256='bad')
 

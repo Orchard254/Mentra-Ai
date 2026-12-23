@@ -94,13 +94,12 @@ def _lesson_qualification_reasons(qualification: dict, checkpoint_sha256: str,
 
 
 def verdict(state: dict, before: dict, after: dict, policy: RetentionPolicy) -> tuple[bool, list[str]]:
-    first, last = state['loss_history'][0], state['loss_history'][-1]
+    first = state['loss_history'][0]
+    last = state.get('selected_metrics', state['loss_history'][-1])
     reasons = []
-    # A lesson that converged early (early_stopped=True) is complete even if
-    # it did not consume the full declared budget. Otherwise the declared budget
-    # must be fully consumed.
-    budget_complete = (state.get('early_stopped') is True) or (
-        state['step'] == state['protocol']['total_steps'] and state['step'] >= 1)
+    completed_steps = state.get('training_steps_completed', state['step'])
+    budget_complete = (state.get('early_stopped') is True or
+                       completed_steps >= state['protocol']['total_steps'])
     if not budget_complete or state['step'] < 1:
         reasons.append('incomplete_lesson_budget')
     if state['weights_sha256'] == state['initial_weights_sha256']:
@@ -163,6 +162,12 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
     else:
         checkpoint_hash = file_sha256(checkpoint)
         reasons.extend(_lesson_qualification_reasons(qualification, checkpoint_hash, parent))
+    reasoning_comparison = None
+    if 'reasoning' in state['protocol']['stages'] and state['config']['profile'] != 'smoke':
+        from ..evaluation.reasoning import qualification_reasons
+        extra, reasoning_comparison = qualification_reasons(
+            state['protocol'].get('reasoning_plan'), qualification or {}, file_sha256(checkpoint))
+        reasons.extend(extra)
     ok = not reasons
     if parent is not None:
         actual = accepted(directory)
@@ -184,6 +189,8 @@ def record_decision(directory: Path, checkpoint: str | Path, state: dict, *, bef
     if qualification is not None:
         record['academy_qualification' if qualification.get('schema') == 'mentra-academy-qualification-v1'
                else 'lesson_qualification'] = qualification
+    if reasoning_comparison is not None:
+        record['reasoning_comparison'] = reasoning_comparison
     record['digest'] = digest(record)
     destination = directory / ('decision-' + record['digest'] + '.json')
     if destination.exists():

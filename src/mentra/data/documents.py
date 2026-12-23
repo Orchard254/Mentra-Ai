@@ -186,6 +186,36 @@ class Windows:
     phase_ids: torch.Tensor | None = None
 
 
+def _validate_spans(doc: dict, spans: list[dict]) -> None:
+    from .reasoning import PHASES
+    from .reasoning_schema import validate_passes
+
+    raw = doc["text"].encode("utf-8")
+    previous = None
+    passes = []
+    for span in spans:
+        if not isinstance(span, dict):
+            raise ValueError("invalid six-phase UTF-8 span metadata")
+        phase, start, end = (span.get(k) for k in ("phase_id", "start_byte", "end_byte"))
+        if type(phase) is not int or phase not in range(6):
+            raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
+        if (type(start) is not int or type(end) is not int
+                or not 0 <= start < end <= len(raw) or (previous is not None and start != previous)):
+            raise ValueError("overlapping or out-of-range phase span or gap: " + doc["id"])
+        section = raw[start:end].decode("utf-8")
+        heading = PHASES[phase][1] + ":\n"
+        if not section.startswith(heading):
+            raise ValueError("phase span disagrees with heading")
+        passes.append((phase, section[len(heading):]))
+        previous = end
+    if previous != len(raw):
+        raise ValueError("invalid six-phase UTF-8 span metadata")
+    if len(passes) != 6 or doc.get("generation_metadata"):
+        validate_passes(passes, strict=True)
+    elif [phase for phase, _ in passes] != list(range(6)):
+        raise ValueError("invalid six-phase UTF-8 span metadata")
+
+
 def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str) -> Windows:
     if length < 2 or not records or split not in {"train", "development", "sealed"}:
         raise ValueError("invalid window request")
@@ -204,16 +234,7 @@ def windows(records: list[dict], tokenizer: ByteBPE, length: int, *, split: str)
                         f"complete reasoning trajectory exceeds {length} tokens; refusing truncation: {doc['id']}"
                     )
                 spans = doc["phase_spans"]
-                byte_length = len(doc["text"].encode("utf-8"))
-                previous_end = 0
-                if len(spans) != 6 or [item.get("phase_id") for item in spans] != list(range(6)):
-                    raise ValueError("invalid six-phase UTF-8 span metadata: " + doc["id"])
-                for span in spans:
-                    start_byte, end_byte = span.get("start_byte"), span.get("end_byte")
-                    if (type(start_byte) is not int or type(end_byte) is not int
-                            or start_byte < previous_end or start_byte >= end_byte or end_byte > byte_length):
-                        raise ValueError("overlapping or out-of-range phase span: " + doc["id"])
-                    previous_end = end_byte
+                _validate_spans(doc, spans)
                 phase_ids = [-1] * len(y)
                 for target_index in range(1, len(ids)):
                     start, end = offsets[target_index]

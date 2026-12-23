@@ -2,6 +2,9 @@
 
 Mentra is one project-owned neural student progressively taught through a verified curriculum. It is not a wrapper around another model. The project has one maintained V2 student, one tokenizer, one shared training engine, one curriculum and one accepted checkpoint lineage.
 
+**Development:** `main` is the sole active branch. Start from its latest remote
+revision and follow [AGENTS.md](AGENTS.md) for verified, non-force integration.
+
 ## Permanent architecture
 
 | Component | Maintained production choice |

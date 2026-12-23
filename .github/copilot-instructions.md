@@ -4,8 +4,9 @@ Read [AGENTS.md](../AGENTS.md) first. The owner's 2026-11-15 policy makes **V2 t
 only active development track** and archives V1/F-series development without
 removing its code, tests, accepted records or research evidence.
 
-Commit directly to a focused working branch, verify locally and integrate routine
-work by safe fast-forward. No mandatory PR, independent reviewer or historical
+Start from the latest remote `main`, verify locally, then publish routine work
+directly to `main` with a non-force expected-head update. Do not create or resume
+other development branches unless the owner explicitly requests an exception. No mandatory PR, independent reviewer or historical
 milestone gate. Create a PR only when the owner explicitly requests PR review.
 Do not automatically merge existing review-requested PRs or bypass protections.
 

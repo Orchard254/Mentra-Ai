@@ -102,3 +102,20 @@ def test_same_grade_new_sources_and_prerequisite_guard(trained_language, tmp_pat
     state = load(result['checkpoint'])
     assert state['protocol']['training_ids'] == ('letters-second-source',)
     assert state['initial_weights_sha256'] == root['weights_sha256']
+
+
+
+def test_reasoning_continuation_telemetry_withholds_internal_phase_samples(monkeypatch):
+    from mentra.training import continuation
+
+    def forbidden_raw_decode(*_args, **_kwargs):
+        raise AssertionError("raw reasoning continuation must not be decoded into telemetry")
+
+    monkeypatch.setattr(continuation, "_sample_raw", forbidden_raw_decode)
+    state = {
+        "curriculum_exposure": ("letters", "reasoning"),
+        "protocol": {"stages": ("reasoning",)},
+    }
+    report = continuation._continuation_sample(object(), object(), "Question:", state)
+    assert report["status"] == "withheld"
+    assert "not exposed" in report["reason"]

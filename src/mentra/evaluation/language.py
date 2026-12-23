@@ -7,6 +7,7 @@ import torch
 import torch.nn.functional as F
 
 from ..data.documents import Windows
+from ..data.reasoning import PHASES
 from ..modeling.language import LanguageModel
 
 
@@ -76,8 +77,8 @@ def next_token_metrics(model: LanguageModel, data: Windows, *, max_rows: int | N
     if phase_balanced:
         if any(value == 0 for value in phase_counts):
             raise ValueError('development set does not cover all six reasoning phases')
-        phase_losses = {f'phase_{index + 1}': phase_sums[index] / phase_counts[index]
-                        for index in range(6)}
+        phase_losses = {key: phase_sums[index] / phase_counts[index]
+                        for index, (key, _) in enumerate(PHASES)}
         loss = sum(phase_losses.values()) / 6
         scope += '; six-phase losses equally weighted'
     else:
@@ -105,15 +106,16 @@ def surface_metrics(text: str) -> dict:
 
 
 def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
-           max_new_tokens: int = 40, seed: int = 42, greedy: bool = True, parent_checkpoint=None) -> dict:
+           max_new_tokens: int | None = None, seed: int = 42, greedy: bool = True, parent_checkpoint=None) -> dict:
     """Stage-appropriate public development report with unedited native samples."""
     from pathlib import Path
 
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import load, restore_model, tokenizer_from_state
     from ..data.documents import STAGES, select, windows
-    from ..inference.language import sample
-    if stage not in STAGES or not prompts or len(prompts) > 20 or not 0 <= max_new_tokens <= 512:
+    from ..inference.language import _sample_raw, sample_reasoning
+    if (stage not in STAGES or not prompts or len(prompts) > 20 or
+            (max_new_tokens is not None and (type(max_new_tokens) is not int or not 0 <= max_new_tokens <= 8192))):
         raise ValueError('invalid evaluation stage or sampling budget')
     state = load(checkpoint)
     exposed_rank = max(STAGES.index(s) for s in state.get('curriculum_exposure', state['protocol']['stages']))
@@ -128,8 +130,18 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
             raise ValueError('missing heldout coverage or training/tokenizer source contamination')
         metrics[subject] = next_token_metrics(model, windows(development, tokenizer,
                                           state['protocol']['sequence_length'], split='development'))
-    samples = [sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, seed=seed + index, greedy=greedy)
-               for index, prompt in enumerate(prompts)]
+    exposure = state.get('curriculum_exposure', state.get('protocol', {}).get('stages', ()))
+    if 'reasoning' in exposure:
+        samples = [sample_reasoning(
+            model, tokenizer, prompt, max_new_tokens=max_new_tokens,
+            seed=seed + index, greedy=greedy,
+        ) for index, prompt in enumerate(prompts)]
+    else:
+        sample_budget = 40 if max_new_tokens is None else max_new_tokens
+        samples = [_sample_raw(
+            model, tokenizer, prompt, max_new_tokens=sample_budget,
+            seed=seed + index, greedy=greedy,
+        ) for index, prompt in enumerate(prompts)]
     for item in samples:
         item['surface_metrics'] = surface_metrics(item['continuation'])
         item['human_review'] = {'grammar': None, 'completeness': None, 'coherence': None, 'topic_adherence': None}
@@ -167,30 +179,63 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
                             'low loss or changed weights do not establish grammatical paragraphs']}
 
 
+def _reasoning_prompt_prefix(text: str) -> str:
+    """Return the question plus canonical Phase 1 heading for sealed generation."""
+    marker = f"{PHASES[0][1]}:\n"
+    if marker not in text:
+        raise ValueError("reasoning sample lacks the canonical first phase heading")
+    return text.split(marker, 1)[0] + marker
+
+
 def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *,
                               dataset_manifest_sha256: str,
                               max_generation_examples: int = 4,
-                              max_new_tokens: int = 512,
+                              max_new_tokens: int | None = None,
                               device: str = "cuda:0",
-                              output_path: str | None = None) -> dict:
+                              output_path: str | None = None,
+                              ledger: str | None = None, freeze: dict | None = None) -> dict:
     """Post-candidate diagnostics on sealed six-phase records; never selects or accepts weights."""
     import re
 
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import atomic_json, load, restore_model
     from ..data.documents import windows
-    from ..inference.language import sample
+    from ..inference.language import sample_reasoning
 
     if (not re.fullmatch(r"[0-9a-f]{64}", dataset_manifest_sha256)
             or not records or any(row.get("split") != "sealed" for row in records)):
         raise ValueError("sealed reasoning evaluation requires hashed manifest identity and sealed-only records")
-    if max_generation_examples < 0 or max_new_tokens < 1:
+    if (max_generation_examples < 0 or
+            (max_new_tokens is not None and (type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 8192))):
         raise ValueError("invalid sealed generation budget")
     state = load(checkpoint)
     if (state["config"].get("profile") != "student" or state["config"].get("context_size") != 8192
             or state["tokenizer_sha256"] != tokenizer.sha256):
         raise ValueError("sealed reasoning evaluation requires the canonical 8K student and its exact tokenizer")
     candidate_checkpoint_sha256 = file_sha256(checkpoint)
+    from pathlib import Path
+
+    from ..curriculum.planner import accepted
+    from ..data.documents import source_digest
+    from ..tokenization.bpe import digest
+    plan = state["protocol"].get("reasoning_plan") or {}
+    if (not ledger or not isinstance(freeze, dict) or not output_path or Path(output_path).exists()
+            or plan.get("stage") not in ("full", "targeted")
+            or plan.get("dataset_manifest_sha256") != dataset_manifest_sha256
+            or plan.get("sealed_records_sha256") != source_digest(records)
+            or freeze.get("candidate_checkpoint_sha256") != candidate_checkpoint_sha256
+            or freeze.get("baseline_checkpoint_sha256") != plan.get("original_baseline_checkpoint_sha256")
+            or freeze.get("sealed_records_sha256") != plan.get("sealed_records_sha256")
+            or freeze.get("test_version") != plan.get("test_version")
+            or freeze.get("plan_sha256") != digest(plan)
+            or not isinstance(freeze.get("reviewed_by"), str) or not freeze["reviewed_by"].strip()):
+        raise ValueError("sealed diagnostics require frozen accepted reasoning plan and fresh evidence path")
+    head = accepted(ledger)
+    if head["checkpoint_sha256"] != candidate_checkpoint_sha256 or not head.get("reasoning_comparison"):
+        raise ValueError("sealed diagnostics require the accepted full reasoning candidate")
+    forbidden = {row[1] for row in state["sources"]["receipts"] if row[2] == "train"} | {r[1] for r in tokenizer.sources}
+    if any(row["sha256"] in forbidden for row in records):
+        raise ValueError("sealed evaluation overlaps training receipts")
     model = restore_model(state)
     target_device = torch.device(device)
     if target_device.type == "cuda" and not torch.cuda.is_available():
@@ -217,15 +262,21 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
             if len(selected) == max_generation_examples:
                 break
         for row in selected:
-            marker = "Intent Recognition:\\n"
-            if marker not in row["text"]:
-                raise ValueError("sealed reasoning sample lacks the first phase heading: " + row["id"])
-            prompt = row["text"].split(marker, 1)[0] + marker
-            examples.append({
-                "record_id": row["id"],
-                "domain": row.get("domain", "unknown"),
-                "generation": sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True),
-            })
+            try:
+                prompt = _reasoning_prompt_prefix(row["text"])
+            except ValueError as error:
+                raise ValueError(str(error) + ": " + row["id"]) from error
+            question_prefix = "Question:\n"
+            phase_suffix = f"\n\n{PHASES[0][1]}:\n"
+            if not prompt.startswith(question_prefix) or not prompt.endswith(phase_suffix):
+                raise ValueError("sealed reasoning prompt does not match the canonical prefix")
+            question = prompt[len(question_prefix):-len(phase_suffix)]
+            try:
+                generation = sample_reasoning(model, tokenizer, question, max_new_tokens=max_new_tokens, greedy=True)
+            except ValueError:
+                generation = {"status": "format_or_context_failure", "final_output": None}
+            examples.append({"record_id": row["id"], "domain": row.get("domain", "unknown"),
+                             "generation": generation})
 
     report = {
         "schema": "mentra-native-sealed-reasoning-diagnostic-v1",
@@ -246,3 +297,43 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
     if output_path is not None:
         atomic_json(report, output_path)
     return report
+
+
+@torch.no_grad()
+def document_metrics(model: LanguageModel, records: list[dict], tokenizer, length: int, *,
+                     split: str, max_rows: int | None = 256, answer_masked: bool = False) -> dict:
+    """Evaluate overall performance and domain losses on one deterministic sample."""
+    from ..data.documents import answer_windows, windows
+
+    if not records or any(row.get("split") != split for row in records):
+        raise ValueError("document metrics require a non-empty, single-split source set")
+    builder = answer_windows if answer_masked else windows
+    data = builder(records, tokenizer, length, split=split)
+    overall = next_token_metrics(model, data, max_rows=max_rows)
+    selected = torch.arange(len(data.inputs))
+    if max_rows is not None and len(selected) > max_rows:
+        if max_rows < 1:
+            raise ValueError("evaluation sample must be positive")
+        selected = torch.linspace(0, len(selected) - 1, max_rows, dtype=torch.long)
+    sampled_ids = [data.document_ids[int(index)] for index in selected]
+    def domain_of(row: dict) -> str:
+        value = row.get("domain")
+        return value.strip() if isinstance(value, str) and value.strip() else "unknown"
+    domains = {}
+    for domain in sorted({domain_of(row) for row in records}):
+        ids = {row["id"] for row in records if domain_of(row) == domain}
+        positions = [index for index, identity in zip(selected.tolist(), sampled_ids) if identity in ids]
+        if not positions:
+            domains[domain] = {"loss": None, "rows": 0, "documents": 0, "scope": "not sampled"}
+            continue
+        index = torch.tensor(positions, dtype=torch.long)
+        # Domain subsets use token-weighted loss; six-phase balance is
+        # checked once on the complete DEVELOPMENT sample above.
+        subset = Windows(
+            data.inputs[index], data.targets[index],
+            tuple(data.document_ids[value] for value in positions), data.source_sha256, None,
+        )
+        metrics = next_token_metrics(model, subset, max_rows=None)
+        metrics["documents"] = len(set(subset.document_ids))
+        domains[domain] = metrics
+    return {"overall": overall, "per_domain": domains}

@@ -1,7 +1,7 @@
 # Optional PR review — use only when the owner requests it
 
-Routine work follows [AGENTS.md](../AGENTS.md) and is committed to a working branch
-for verified fast-forward integration. This template does not require a PR,
+Routine work follows [AGENTS.md](../AGENTS.md) and is committed directly to
+`main` after verification with a non-force expected-head update. This template does not require a PR,
 independent reviewer or historical milestone gate.
 
 ## Requested change

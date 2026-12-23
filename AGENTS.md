@@ -15,16 +15,22 @@ physical hardware, spending authorization or a product decision.
 
 ## Routine development and integration
 
-1. Work on a focused working branch and commit changes directly to it. Use clear
-   commit messages and preserve unrelated work. A separate issue is optional when
-   the user's request already defines the task.
+**Owner decision — 2026-12-23: `main` is the sole active development branch.**
+Do not continue development on former feature branches or create a new working
+branch for routine work. Existing branches are historical references only.
+A branch may be created for an explicitly owner-requested exception.
+
+1. Start from the latest remote `main`; check its exact SHA and preserve unrelated
+   work. Implement and test in a clean local checkout without creating another
+   remote working branch. Use clear commit messages. A separate issue is optional
+   when the user's request already defines the task.
 2. Inspect the diff, run checks appropriate to the change and record actual results.
    Routine work needs no independent reviewer, PR, G00–G08 milestone approval or
    F-series qualification. The coding agent may review its own routine changes.
-3. Push the working branch. The agent is authorized to fast-forward `main` after
-   verification, or the owner may perform that fast-forward. Fetch current `main`
-   first and use an expected-head check; if it moved, reconcile and recheck affected
-   changes. Never force-push, overwrite another contributor's work or bypass actual
+3. Publish verified changes directly to `main` using an expected-head check and
+   ordinary fast-forward updates only. Fetch current `main` immediately before
+   publishing; if it moved, incorporate the current work and rerun affected checks.
+   Never force-push, overwrite another contributor's work or bypass actual
    repository protections. Report a real permission/protection blocker if one occurs.
 4. Open a PR **only when the owner explicitly asks to review the change in a PR**.
    Do not create PRs as an automatic delivery requirement. Do not automatically
@@ -33,9 +39,9 @@ physical hardware, spending authorization or a product decision.
    remaining blocker. Do not equate a commit, integration or passing tests with a
    model-learning achievement.
 
-GitHub Actions credits are exhausted. Use local verification; never claim hosted
-CI passed unless it actually executed successfully. Do not buy CI or GPU capacity
-without authorization. The detailed workflow is [WORKFLOW.md](docs/engineering/WORKFLOW.md).
+Run local verification and the configured GitHub Actions checks when available.
+Never claim hosted CI passed unless it actually executed successfully. Do not buy
+CI or GPU capacity without authorization. The detailed workflow is [WORKFLOW.md](docs/engineering/WORKFLOW.md).
 
 ## One active student: V2
 

@@ -5,7 +5,7 @@ import torch
 from mentra.modeling.transformer import MentraLM, ModelConfig
 from mentra.artifacts.checkpoints import atomic_torch_save, training_state
 from mentra.inference.generate import generate
-from mentra.inference.language import _utf8_continuation_needed, sample
+from mentra.inference.language import _utf8_continuation_needed, _sample_raw, sample
 from mentra.tokenization.bpe import ByteBPE
 
 

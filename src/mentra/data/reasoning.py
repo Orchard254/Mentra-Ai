@@ -8,12 +8,12 @@ from pathlib import Path
 
 
 PHASES = (
-    ("intent_recognition", "Intent Recognition"),
-    ("conceptual_analysis", "Conceptual Analysis"),
+    ("task_analysis", "Task Analysis"),
+    ("knowledge_check", "Knowledge Check"),
     ("step_by_step_reasoning", "Step-by-Step Reasoning"),
     ("comparative_analysis", "Comparative Analysis"),
     ("validation", "Validation"),
-    ("final_answer", "Final Answer"),
+    ("final_output", "Final Output"),
 )
 
 
@@ -163,8 +163,8 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     quarantine_ids = [row.get("record_id") for row in quarantine]
     if len(set(quarantine_ids)) != len(quarantine_ids) or set(quarantine_ids) & set(train_ids + development_ids):
         raise ValueError("quarantine IDs must be unique and separate from complete curriculum records")
-    if any(row.get("phases", {}).get("final_answer") for row in quarantine):
-        raise ValueError("quarantine contains a record with a completed final-answer phase")
+    if any(row.get("phases", {}).get("final_output") for row in quarantine):
+        raise ValueError("quarantine contains a record with a completed final-output phase")
 
     return ReasoningCorpus(tuple(train), tuple(development), manifest, _sha256(manifest_bytes))
 

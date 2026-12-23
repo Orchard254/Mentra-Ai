@@ -252,7 +252,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
         history.append({'step': 0, 'train': train_eval['overall'], 'development': dev_eval['overall'],
                         'domain_metrics': {'train': train_eval['per_domain'],
                                            'development': dev_eval['per_domain']}})
-    control, stop = prepare_learning_control(history, saved, options, output, start, stop_after)
+    control, stop = prepare_learning_control(history, saved, options, output, start, stop_after, resume_from)
     if _teacher_update is not None and (
         type(_teacher_update['optimizer_step_start']) is not int or
         type(_teacher_update['optimizer_step_end']) is not int or
@@ -339,6 +339,8 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
             control, _diagnosis, action = update_learning_control(
                 history, control, step=step, patience=options.early_stopping_patience,
                 min_delta=options.early_stopping_min_delta)
+            if control['actions'][-1].get('best_checkpoint_updated'):
+                control['best_checkpoint_path'] = str((output / control['best_checkpoint']).resolve())
             early_stopped = action.startswith('stop_')
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),

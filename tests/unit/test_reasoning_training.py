@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from mentra.data.reasoning import PHASES
+from mentra.data.reasoning import PHASES, validate_phase_order
 from mentra.tokenization.bpe import ByteBPE
 
 
@@ -48,3 +48,44 @@ def test_optimized_bpe_matches_original_ranked_merge_semantics():
                     index += 1
             ids = merged
         assert tokenizer.encode(text, boundaries=True) == [1, *ids, 2]
+
+
+
+def test_dataset_phase_manifest_requires_exact_ids_keys_labels_and_order():
+    valid = [
+        {"id": i + 1, "key": key, "label": label}
+        for i, (key, label) in enumerate(PHASES)
+    ]
+    validate_phase_order(valid)
+    invalid = [dict(row) for row in valid]
+    invalid[1]["label"] = "Conceptual Analysis"
+    import pytest
+    with pytest.raises(ValueError, match="canonical specification"):
+        validate_phase_order(invalid)
+    invalid = [dict(row) for row in valid]
+    invalid[0], invalid[1] = invalid[1], invalid[0]
+    with pytest.raises(ValueError, match="canonical specification"):
+        validate_phase_order(invalid)
+    with pytest.raises(ValueError, match="exactly six"):
+        validate_phase_order(valid[:-1])
+
+
+
+def test_reasoning_record_rejects_stale_phase_headings():
+    import pytest
+
+    from mentra.data.reasoning import _validate_record
+
+    record = {
+        "record_id": "fixture-001",
+        "question": "Explain a simple calculation.",
+        "source_document": "fixture.docx",
+        "phases": {key: f"Content for {label}." for key, label in PHASES},
+        "phase_headings": {key: label.upper() for key, label in PHASES},
+    }
+    _validate_record(record)
+    stale = dict(record)
+    stale["phase_headings"] = dict(record["phase_headings"])
+    stale["phase_headings"]["task_analysis"] = "INTENT RECOGNITION"
+    with pytest.raises(ValueError, match="record phase headings"):
+        _validate_record(stale)

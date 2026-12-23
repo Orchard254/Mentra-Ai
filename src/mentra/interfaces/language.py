@@ -65,7 +65,8 @@ def add_commands(sub) -> None:
     evaluate.add_argument('--corpus', type=Path, required=True)
     evaluate.add_argument('--stage', required=True, choices=['letters', 'sentences', 'stories', 'paragraphs', 'reasoning', 'metacognition'])
     evaluate.add_argument('--prompt', action='append', required=True)
-    evaluate.add_argument('--max-new-tokens', type=int, default=40)
+    evaluate.add_argument('--max-new-tokens', type=int, default=None,
+                           help='optional generation cap; reasoning defaults to the available model context')
     evaluate.add_argument('--seed', type=int, default=42)
     evaluate.add_argument('--sample', action='store_true')
     evaluate.add_argument('--parent-checkpoint', type=Path)
@@ -81,7 +82,8 @@ def add_commands(sub) -> None:
     gen = commands.add_parser('generate', help='independent unedited native model sampling')
     gen.add_argument('--checkpoint', type=Path, required=True)
     gen.add_argument('--prompt', required=True)
-    gen.add_argument('--max-new-tokens', type=int, default=40)
+    gen.add_argument('--max-new-tokens', type=int, default=None,
+                      help='optional generation cap; reasoning defaults to the available model context')
     gen.add_argument('--seed', type=int, default=42)
     gen.add_argument('--temperature', type=float, default=1.)
     gen.add_argument('--sample', action='store_true')

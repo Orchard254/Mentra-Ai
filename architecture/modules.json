@@ -116,7 +116,7 @@
       ]
     },
     "inference": {
-      "responsibility": "Run standalone student decoding without teacher calls",
+      "responsibility": "Run standalone student decoding without teacher calls; return Phase 6 only for reasoning-exposed checkpoints and fail closed on incomplete six-phase trajectories",
       "status": "active",
       "entry_module": "src/mentra/inference/language.py",
       "test_module": "tests/unit/test_inference.py",

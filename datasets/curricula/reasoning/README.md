@@ -76,6 +76,25 @@ The former splits used 21 TRAIN source documents, 4 DEVELOPMENT source documents
 and 5 HELD-OUT TEST source documents. Reconfirm source-document isolation after any
 content revision. Recalculate counts and all quality findings from the revised archive.
 
+## Source archive manifest contract
+
+The raw Dataset 01 archive consumed by `load_reasoning_corpus()` must retain
+these manifest paths and identities:
+
+- `tokenizer.sha256`: the frozen tokenizer digest above.
+- `phase_order`: exactly six ordered objects with one-based `id` values 1–6,
+  and the exact canonical `key` and `label` strings listed above.
+- `model_context.recommended_window`: 8192.
+- `model_context.measured_statistics.maximum_tokens`: measured over every
+  complete TRAIN, DEVELOPMENT and HELD-OUT trajectory, no more than 8192.
+- `model_context.measured_statistics.over_8192`: exactly 0.
+- `splits.record_counts`: exact TRAIN, DEVELOPMENT and HELD-OUT record counts.
+- `files` and `sha256_manifest.json`: exact shard inventory and SHA-256 values.
+
+The loader rejects legacy phase names even when the record count and old token
+length audit are otherwise valid. Recalculate the manifest and shard hashes only
+after all phase content has been reviewed and re-authored.
+
 ## Long-context requirement
 
 The intended reasoning context is **8,192 tokens**. The old serialization was audited

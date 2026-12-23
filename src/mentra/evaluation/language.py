@@ -106,15 +106,16 @@ def surface_metrics(text: str) -> dict:
 
 
 def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
-           max_new_tokens: int = 40, seed: int = 42, greedy: bool = True, parent_checkpoint=None) -> dict:
+           max_new_tokens: int | None = None, seed: int = 42, greedy: bool = True, parent_checkpoint=None) -> dict:
     """Stage-appropriate public development report with unedited native samples."""
     from pathlib import Path
 
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import load, restore_model, tokenizer_from_state
     from ..data.documents import STAGES, select, windows
-    from ..inference.language import sample
-    if stage not in STAGES or not prompts or len(prompts) > 20 or not 0 <= max_new_tokens <= 512:
+    from ..inference.language import _sample_raw, sample_reasoning
+    if (stage not in STAGES or not prompts or len(prompts) > 20 or
+            (max_new_tokens is not None and (type(max_new_tokens) is not int or not 0 <= max_new_tokens <= 8192))):
         raise ValueError('invalid evaluation stage or sampling budget')
     state = load(checkpoint)
     exposed_rank = max(STAGES.index(s) for s in state.get('curriculum_exposure', state['protocol']['stages']))
@@ -129,8 +130,18 @@ def assess(checkpoint, records: list[dict], *, stage: str, prompts: list[str],
             raise ValueError('missing heldout coverage or training/tokenizer source contamination')
         metrics[subject] = next_token_metrics(model, windows(development, tokenizer,
                                           state['protocol']['sequence_length'], split='development'))
-    samples = [sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, seed=seed + index, greedy=greedy)
-               for index, prompt in enumerate(prompts)]
+    exposure = state.get('curriculum_exposure', state.get('protocol', {}).get('stages', ()))
+    if 'reasoning' in exposure:
+        samples = [sample_reasoning(
+            model, tokenizer, prompt, max_new_tokens=max_new_tokens,
+            seed=seed + index, greedy=greedy,
+        ) for index, prompt in enumerate(prompts)]
+    else:
+        sample_budget = 40 if max_new_tokens is None else max_new_tokens
+        samples = [_sample_raw(
+            model, tokenizer, prompt, max_new_tokens=sample_budget,
+            seed=seed + index, greedy=greedy,
+        ) for index, prompt in enumerate(prompts)]
     for item in samples:
         item['surface_metrics'] = surface_metrics(item['continuation'])
         item['human_review'] = {'grammar': None, 'completeness': None, 'coherence': None, 'topic_adherence': None}
@@ -179,7 +190,7 @@ def _reasoning_prompt_prefix(text: str) -> str:
 def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *,
                               dataset_manifest_sha256: str,
                               max_generation_examples: int = 4,
-                              max_new_tokens: int = 512,
+                              max_new_tokens: int | None = None,
                               device: str = "cuda:0",
                               output_path: str | None = None) -> dict:
     """Post-candidate diagnostics on sealed six-phase records; never selects or accepts weights."""
@@ -188,12 +199,13 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import atomic_json, load, restore_model
     from ..data.documents import windows
-    from ..inference.language import sample
+    from ..inference.language import sample_reasoning
 
     if (not re.fullmatch(r"[0-9a-f]{64}", dataset_manifest_sha256)
             or not records or any(row.get("split") != "sealed" for row in records)):
         raise ValueError("sealed reasoning evaluation requires hashed manifest identity and sealed-only records")
-    if max_generation_examples < 0 or max_new_tokens < 1:
+    if (max_generation_examples < 0 or
+            (max_new_tokens is not None and (type(max_new_tokens) is not int or not 1 <= max_new_tokens <= 8192))):
         raise ValueError("invalid sealed generation budget")
     state = load(checkpoint)
     if (state["config"].get("profile") != "student" or state["config"].get("context_size") != 8192
@@ -230,10 +242,17 @@ def evaluate_sealed_reasoning(checkpoint: str, records: list[dict], tokenizer, *
                 prompt = _reasoning_prompt_prefix(row["text"])
             except ValueError as error:
                 raise ValueError(str(error) + ": " + row["id"]) from error
+            question_prefix = "Question:\n"
+            phase_suffix = f"\n\n{PHASES[0][1]}:\n"
+            if not prompt.startswith(question_prefix) or not prompt.endswith(phase_suffix):
+                raise ValueError("sealed reasoning prompt does not match the canonical prefix")
+            question = prompt[len(question_prefix):-len(phase_suffix)]
             examples.append({
                 "record_id": row["id"],
                 "domain": row.get("domain", "unknown"),
-                "generation": sample(model, tokenizer, prompt, max_new_tokens=max_new_tokens, greedy=True),
+                "generation": sample_reasoning(
+                    model, tokenizer, question, max_new_tokens=max_new_tokens, greedy=True,
+                ),
             })
 
     report = {

@@ -1,6 +1,8 @@
 """Shared native V2 runtime primitives for the one student training engine."""
 from __future__ import annotations
 
+import time
+
 import torch
 
 from ..modeling.language import LanguageConfig, LanguageModel
@@ -47,33 +49,50 @@ def preflight_t4(*, context_size: int = 8192, config: LanguageConfig | None = No
     cfg = config or LanguageConfig.student()
     if cfg.context_size != context_size:
         raise ValueError("preflight config must match the full requested context")
+    started = time.perf_counter()
     model = LanguageModel(cfg).to(device)
     model.gradient_checkpointing = True
     model.train()
     tokens = torch.randint(4, cfg.vocab_size, (1, context_size), device=device, dtype=torch.long)
     targets = torch.roll(tokens, shifts=-1, dims=1)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1)
+    scaler = torch.cuda.amp.GradScaler(enabled=True)
     optimizer.zero_grad(set_to_none=True)
+    parameter_before = model.embedding.weight.detach().clone()
     with sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
         with torch.autocast(device_type="cuda", dtype=torch.float16):
             _, loss = model(tokens, targets)
         if loss is None or not bool(torch.isfinite(loss)):
             raise RuntimeError("T4 preflight produced a non-finite loss")
-        loss.backward()
+        scaler.scale(loss).backward()
+    scaler.unscale_(optimizer)
     gradients = [parameter.grad for parameter in model.parameters() if parameter.grad is not None]
-    if not gradients or any(not bool(torch.isfinite(gradient).all()) for gradient in gradients):
-        raise RuntimeError("T4 preflight produced missing or non-finite gradients")
+    if (not gradients or any(not bool(torch.isfinite(gradient).all()) for gradient in gradients)
+            or not any(bool(torch.count_nonzero(gradient)) for gradient in gradients)):
+        raise RuntimeError("T4 preflight produced missing, zero or non-finite gradients")
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
-    optimizer.step()
+    scale_before = scaler.get_scale()
+    scaler.step(optimizer)
+    scaler.update()
     torch.cuda.synchronize()
+    if scaler.get_scale() < scale_before or torch.equal(parameter_before, model.embedding.weight):
+        raise RuntimeError("T4 preflight optimizer update was skipped or did not change weights")
+    peak_allocated = torch.cuda.max_memory_allocated()
+    peak_reserved = torch.cuda.max_memory_reserved()
+    total_memory = torch.cuda.get_device_properties(0).total_memory
+    if peak_reserved > int(total_memory * 0.95):
+        raise RuntimeError("T4 preflight consumed more than 95% of device memory")
     report = {
         "gpu": name, "compute_capability": list(capability), "context_size": context_size,
         "attention_backend": "pytorch_sdpa_efficient_attention",
         "dtype": "fp16_autocast_with_fp32_master_weights", "gradient_checkpointing": True,
-        "loss": float(loss.detach()), "peak_allocated_bytes": torch.cuda.max_memory_allocated(),
-        "peak_reserved_bytes": torch.cuda.max_memory_reserved(), "status": "passed",
+        "gradient_scaling": "enabled", "gradient_scale": scaler.get_scale(),
+        "loss": float(loss.detach()), "peak_allocated_bytes": peak_allocated,
+        "peak_reserved_bytes": peak_reserved, "device_total_bytes": total_memory,
+        "optimizer_update_verified": True, "elapsed_seconds": time.perf_counter() - started,
+        "status": "passed",
     }
-    del optimizer, model, tokens, targets, gradients, loss
+    del optimizer, scaler, model, tokens, targets, gradients, loss, parameter_before
     torch.cuda.empty_cache()
     return report
 
@@ -101,7 +120,8 @@ def engine_fingerprint() -> str:
     files = (
         "training/language.py", "training/runtime.py", "training/continuation.py", "training/objectives.py",
         "artifacts/language.py", "curriculum/planner.py", "data/documents.py", "data/reasoning.py",
-        "modeling/language.py", "tokenization/bpe.py", "evaluation/language.py", "evaluation/diagnosis.py", "evaluation/learning_control.py",
+        "modeling/language.py", "tokenization/bpe.py", "inference/language.py", "evaluation/language.py",
+        "evaluation/diagnosis.py", "evaluation/learning_control.py",
     )
     for name in files:
         digest.update((root / name).read_bytes())

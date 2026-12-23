@@ -65,3 +65,18 @@ SEALED data remains diagnostic-only after candidate selection and is never used 
 tune the controller or choose the candidate. The public final-response/inference
 boundary for internal reasoning phases remains a separate requirement; this
 controller does not by itself make intermediate reasoning private.
+
+
+## Public six-phase response boundary
+
+The public inference API applies a structural Phase 6-only gate for checkpoints
+whose recorded curriculum exposure includes reasoning. It generates the complete
+ordered trajectory within the model context, requires EOS and six non-empty phase
+bodies, and returns only Phase 6. Malformed or truncated output fails closed.
+Evaluation uses the same protected route, and continuation telemetry withholds
+free-form samples for reasoning-exposed checkpoints.
+
+This is an application/API boundary, not cryptographic isolation and not proof of
+semantic correctness. Contract tests cover synthetic generated trajectories.
+Verification with an actual trained reasoning checkpoint remains outstanding.
+See `SIX_PHASE_REASONING_SPECIFICATION.md`.

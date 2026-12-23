@@ -8,6 +8,7 @@ import torch
 from torch import nn
 
 from ..artifacts.language import load, restore_model, tokenizer_from_state, weights_digest
+from ..data.reasoning import PHASES
 from ..modeling.language import LanguageModel
 from ..tokenization.bpe import ByteBPE, SPECIALS
 
@@ -44,9 +45,9 @@ def _utf8_continuation_needed(tokenizer: ByteBPE, generated: list[int]) -> bool:
 
 
 @torch.no_grad()
-def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
+def _sample_raw(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tokens: int = 40,
            seed: int = 42, temperature: float = 1.0, greedy: bool = True) -> dict:
-    if not 0 <= max_new_tokens <= 7000 or not math.isfinite(temperature) or temperature <= 0:
+    if type(max_new_tokens) is not int or not 0 <= max_new_tokens <= 8192 or not math.isfinite(temperature) or temperature <= 0:
         raise ValueError('invalid sampling budget/temperature')
     ids = [1, *tokenizer.encode(prompt)]
     parameters = getattr(model, "parameters", None)
@@ -89,11 +90,75 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
             'tokenizer_sha256': tokenizer.sha256, 'source': 'unedited native V2 model output'}
 
 
+def render_final_output(trajectory: str) -> str:
+    """Extract Phase 6 only from a complete, correctly ordered six-phase trajectory."""
+    import re
+
+    if not isinstance(trajectory, str) or not trajectory.strip():
+        raise ValueError("incomplete six-phase trajectory; final output withheld")
+    labels = [label for _, label in PHASES]
+    alternatives = "|".join(re.escape(label) for label in labels)
+    pattern = re.compile(r"^(" + alternatives + r"):[ \t]*$", re.MULTILINE)
+    headings = list(pattern.finditer(trajectory))
+    if [match.group(1) for match in headings] != labels:
+        raise ValueError("malformed six-phase trajectory; final output withheld")
+    bodies = []
+    for index, match in enumerate(headings):
+        start = match.end()
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(trajectory)
+        body = trajectory[start:end].strip()
+        if not body:
+            raise ValueError("empty reasoning phase; final output withheld")
+        bodies.append(body)
+    return bodies[-1]
+
+
+@torch.no_grad()
+def sample_reasoning(model: LanguageModel, tokenizer: ByteBPE, question: str, *,
+                     max_new_tokens: int | None = None, seed: int = 42,
+                     temperature: float = 1.0, greedy: bool = True) -> dict:
+    """Generate the six-phase trajectory internally and return only Phase 6."""
+    if not isinstance(question, str) or not question.strip():
+        raise ValueError("reasoning question must be non-empty")
+    normalized_question = question.strip()
+    prefix = f"Question:\n{normalized_question}\n\n{PHASES[0][1]}:\n"
+    prompt_length = 1 + len(tokenizer.encode(prefix))
+    available = model.cfg.context_size - prompt_length
+    if available < 1:
+        raise ValueError("reasoning prompt leaves no generation context; final output withheld")
+    budget = available if max_new_tokens is None else max_new_tokens
+    if type(budget) is not int or not 1 <= budget <= available:
+        raise ValueError("reasoning generation budget exceeds available context")
+    raw = _sample_raw(model, tokenizer, prefix, max_new_tokens=budget,
+                      seed=seed, temperature=temperature, greedy=greedy)
+    if not raw["terminated"]:
+        raise ValueError("six-phase trajectory did not terminate; final output withheld")
+    trajectory = f"{PHASES[0][1]}:\n{raw['continuation']}"
+    final_output = render_final_output(trajectory)
+    return {
+        "prompt": normalized_question, "continuation": final_output,
+        "final_output": final_output, "seed": seed, "greedy": greedy,
+        "temperature": temperature, "max_new_tokens": budget, "terminated": True,
+        "tokenizer_sha256": tokenizer.sha256,
+        "source": "native V2 six-phase generation; Phase 6 only",
+    }
+
+
 def generate(checkpoint: str | Path, prompt: str, **kwargs) -> dict:
     state = load(checkpoint)
     model = restore_model(state)
-    return {**sample(model, tokenizer_from_state(state), prompt, **kwargs),
-            'weights_sha256': state['weights_sha256'], 'profile': state['config']['profile']}
+    tokenizer = tokenizer_from_state(state)
+    max_new_tokens = kwargs.pop("max_new_tokens", None)
+    exposure = state.get("curriculum_exposure", state.get("protocol", {}).get("stages", ()))
+    if "reasoning" in exposure:
+        result = sample_reasoning(model, tokenizer, prompt,
+                                  max_new_tokens=max_new_tokens, **kwargs)
+    else:
+        result = _sample_raw(model, tokenizer, prompt,
+                             max_new_tokens=40 if max_new_tokens is None else max_new_tokens,
+                             **kwargs)
+    return {**result, "weights_sha256": state["weights_sha256"],
+            "profile": state["config"]["profile"]}
 
 
 # --- Opt-in neural copy readout (additive; default sample() above is unchanged) ---
@@ -169,7 +234,7 @@ def copy_with_readout(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
     default sampler. The cue selects a neural pathway; it never supplies a hardcoded answer.
     """
     if not prompt.startswith(COPY_CUE):
-        return sample(model, tokenizer, prompt, **sample_kwargs)
+        return _sample_raw(model, tokenizer, prompt, **sample_kwargs)
     expected = getattr(readout, 'parent_weights_sha256', None)
     if not isinstance(expected, str):
         raise ValueError('readout adapter missing parent weights digest')
@@ -248,7 +313,7 @@ def retrieve_and_copy(model, tokenizer: ByteBPE, prompt: str, readout: CopyReado
     word's token span. Without the exact cue, delegates to the unchanged sampler.
     """
     if not prompt.startswith(FIND_CUE) or _IN_SEP not in prompt:
-        return sample(model, tokenizer, prompt, **sample_kwargs)
+        return _sample_raw(model, tokenizer, prompt, **sample_kwargs)
     expected = getattr(readout, 'parent_weights_sha256', None)
     if not isinstance(expected, str):
         raise ValueError('readout adapter missing parent weights digest')
@@ -348,7 +413,7 @@ def bind_with_readout(model, tokenizer: ByteBPE, prompt: str, readout: BindingRe
     """Opt-in: `BIND Is <subject> in the <group> group? IN: <passage>` selects the
     subject-conditioned neural readout. Without the exact cue, delegates to sample()."""
     if not prompt.startswith(BIND_CUE) or ' IN: ' not in prompt:
-        return sample(model, tokenizer, prompt, **sample_kwargs)
+        return _sample_raw(model, tokenizer, prompt, **sample_kwargs)
     expected = getattr(readout, 'parent_weights_sha256', None)
     if not isinstance(expected, str):
         raise ValueError('binding adapter missing parent weights digest')

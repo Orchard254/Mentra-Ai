@@ -119,4 +119,15 @@ The subject domains are coverage within the reasoning stage, not separate traini
 
 This specification defines the intended boundary between internal problem-solving and the final user-facing response. It does not itself create a private reasoning channel or prevent intermediate phase content from being emitted.
 
-If Phases 1–5 are supervised as ordinary next-token text, the model may reproduce them visibly; labelling them “internal” in documentation does not hide them. The training representation, generation interface, and response renderer must enforce the boundary: internal processing is consumed by the system, while Phase 6 is shown to the user. Treat this as an implementation requirement until runtime behavior has been tested.
+If Phases 1–5 are supervised as ordinary next-token text, the model may reproduce them visibly; labelling them “internal” in documentation does not hide them.
+
+The maintained V2 inference API now applies an application-level output gate for checkpoints whose recorded curriculum exposure includes reasoning:
+
+1. The public generator supplies the question and canonical Phase 1 prefix.
+2. The decoder produces the complete six-phase trajectory internally, bounded by the remaining model context.
+3. The output gate requires EOS termination, all six canonical phase headings in the correct order, and a non-empty body for every phase.
+4. The API returns only the Phase 6 body. It does not return intermediate text or token IDs.
+5. Truncated or malformed trajectories fail closed; no partial response is returned.
+6. Development/sealed evaluation reports use the same Phase 6-only generation path. Continuation telemetry withholds free-form samples for reasoning-exposed checkpoints.
+
+This is a structural application/API boundary. It is not a cryptographic private-computation mechanism, does not prove that the internal computation is correct, and cannot guarantee that Phase 6 itself is a good answer. Contract tests cover the gate with controlled synthetic model outputs; runtime behavior must still be measured with an actual trained reasoning checkpoint.

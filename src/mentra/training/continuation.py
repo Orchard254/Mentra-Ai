@@ -8,9 +8,23 @@ from ..artifacts.language import atomic_json, load, restore_model
 from ..curriculum.planner import RetentionPolicy, accepted, ledger_lock, record_decision
 from ..data.documents import STAGES, windows
 from ..evaluation.language import next_token_metrics
-from ..inference.language import sample
+from ..inference.language import _sample_raw
 from ..tokenization.bpe import ByteBPE
 from .language import LanguageOptions, train
+
+def _continuation_sample(model, tokenizer: ByteBPE, prompt: str, checkpoint_state: dict) -> dict:
+    """Keep internal reasoning trajectories out of continuation reports."""
+    exposure = checkpoint_state.get(
+        "curriculum_exposure", checkpoint_state.get("protocol", {}).get("stages", ())
+    )
+    if "reasoning" in exposure:
+        return {
+            "status": "withheld",
+            "reason": "reasoning-phase telemetry is not exposed by continuation reports",
+        }
+    return _sample_raw(model, tokenizer, prompt, max_new_tokens=24)
+
+
 
 
 def retention_metrics(model, records: list[dict], tokenizer: ByteBPE, ids: tuple[str, ...], length: int) -> dict:
@@ -77,7 +91,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         model = restore_model(state)
         retention_length = min(options.sequence_length, state['config']['context_size'])
         before = retention_metrics(model, records, tokenizer, retention_ids, retention_length)
-        prior_sample = sample(model, tokenizer, 'The', max_new_tokens=24)
+        prior_sample = _continuation_sample(model, tokenizer, 'The', state)
         atomic_json({'parent': parent, 'policy': asdict(policy), 'options': asdict(options),
                      'retention_before': before, 'replay_percent': 15, 'optimizer_reset': True},
                     Path(output) / 'continuation-preregistration.json')
@@ -88,7 +102,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
         decision = record_decision(directory, report['checkpoint'], child, before=before, after=after,
                                    policy=policy, parent=parent, qualification=qualification)
         result = {**report, 'decision': decision, 'retention_before': before, 'retention_after': after,
-                  'sample_before': prior_sample, 'sample_after': sample(candidate_model, tokenizer, 'The', max_new_tokens=24),
+                  'sample_before': prior_sample, 'sample_after': _continuation_sample(candidate_model, tokenizer, 'The', child),
                   'accepted_checkpoint': accepted(directory)['checkpoint'],
                   'rollback': decision['status'] == 'rejected'}
         atomic_json(result, Path(output) / 'continuation-report.json')

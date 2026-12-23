@@ -279,3 +279,22 @@ def test_best_checkpoint_tracks_small_improvements_below_patience_min_delta():
     assert control['actions'][-1]['best_checkpoint_updated'] is True
     assert control['actions'][-1]['development_improved'] is False
     assert action == 'continue'
+
+
+
+def test_t4_preflight_fails_closed_without_cuda(monkeypatch):
+    from mentra.training import runtime
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    with pytest.raises(RuntimeError, match="CUDA is unavailable"):
+        runtime.preflight_t4()
+
+
+def test_t4_preflight_rejects_other_gpu_hardware(monkeypatch):
+    from mentra.training import runtime
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "get_device_name", lambda _index: "NVIDIA RTX 4090")
+    monkeypatch.setattr(torch.cuda, "get_device_capability", lambda _index: (8, 9))
+    with pytest.raises(RuntimeError, match="expected NVIDIA T4"):
+        runtime.preflight_t4()

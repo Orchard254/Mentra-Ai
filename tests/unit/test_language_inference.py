@@ -1,4 +1,8 @@
-from mentra.inference.language import generate
+import pytest
+import torch
+
+from mentra.inference import language as inference_language
+from mentra.inference.language import generate, render_final_output, sample_reasoning
 
 
 def test_standalone_deterministic_model_only_generation(trained_language):
@@ -9,3 +13,141 @@ def test_standalone_deterministic_model_only_generation(trained_language):
     assert a['source'] == 'unedited native V2 model output'
     assert a['profile'] == 'smoke'
     assert all(t not in (0, 1, 3) for t in a['token_ids'])
+
+
+
+def _valid_trajectory():
+    return "\n\n".join((
+        "Task Analysis:\nIdentify a calculation task.",
+        "Knowledge Check:\nKnown: addition is required.",
+        "Step-by-Step Reasoning:\nAdd the two values.",
+        "Comparative Analysis:\nNot applicable: no alternatives are involved.",
+        "Validation:\nRecheck the sum and the original request.\nOutcome: Accomplished.",
+        "Final Output:\nThe answer is 4.",
+    ))
+
+
+def test_phase6_renderer_returns_only_final_output():
+    rendered = render_final_output(_valid_trajectory())
+    assert rendered == "The answer is 4."
+    assert "Task Analysis" not in rendered
+    assert "Knowledge Check" not in rendered
+    assert "Step-by-Step Reasoning" not in rendered
+    assert "Validation" not in rendered
+
+
+@pytest.mark.parametrize("trajectory", [
+    "Task Analysis:\nwork\n\nKnowledge Check:\nknowledge",
+    _valid_trajectory().replace("Knowledge Check:", "Comparative Analysis:", 1),
+    _valid_trajectory().replace("Validation:\n", "Validation:\n\nFinal Output:\nleaked\n\n", 1),
+    _valid_trajectory().rsplit("Final Output:\n", 1)[0] + "Final Output:\n",
+])
+def test_phase6_renderer_fails_closed_on_malformed_trajectory(trajectory):
+    with pytest.raises(ValueError, match="final output withheld"):
+        render_final_output(trajectory)
+
+
+def test_reasoning_sampler_returns_phase6_only_and_omits_intermediate_token_ids():
+    from pathlib import Path
+    from mentra.tokenization.bpe import ByteBPE
+    tokenizer_path = Path(__file__).resolve().parents[1] / "fixtures" / "mentra-frozen-tokenizer.json"
+    tokenizer = ByteBPE.load(tokenizer_path)
+    body = "\n\n".join((
+        "Identify a calculation task.",
+        "Knowledge Check:\nKnown: addition is required.",
+        "Step-by-Step Reasoning:\nAdd the two values.",
+        "Comparative Analysis:\nNot applicable: no alternatives are involved.",
+        "Validation:\nRecheck the sum.\nOutcome: Accomplished.",
+        "Final Output:\nThe answer is 4.",
+    ))
+    scripted_tokens = [*tokenizer.encode(body), 2]
+
+    class ScriptedModel:
+        training = False
+        cfg = type("Cfg", (), {"context_size": 8192})()
+
+        def __init__(self):
+            self.position = 0
+            self.parameter = torch.nn.Parameter(torch.zeros(1))
+
+        def parameters(self):
+            return iter([self.parameter])
+
+        def train(self, mode):
+            self.training = bool(mode)
+
+        def eval(self):
+            self.training = False
+
+        def __call__(self, tokens):
+            logits = torch.full((1, tokens.shape[1], tokenizer.vocab_size), -100.0)
+            selected = scripted_tokens[min(self.position, len(scripted_tokens) - 1)]
+            logits[0, -1, selected] = 100.0
+            self.position += 1
+            return (logits,)
+
+    result = sample_reasoning(
+        ScriptedModel(), tokenizer, "Compute 2 + 2.",
+        max_new_tokens=len(scripted_tokens), greedy=True,
+    )
+    assert result["continuation"] == "The answer is 4."
+    assert result["final_output"] == "The answer is 4."
+    assert result["terminated"] is True
+    assert "token_ids" not in result
+    assert "Identify a calculation task." not in str(result)
+    assert "Validation:" not in str(result)
+
+
+def test_reasoning_generation_fails_closed_when_trajectory_is_truncated():
+    from pathlib import Path
+    from mentra.tokenization.bpe import ByteBPE
+    tokenizer = ByteBPE.load(Path(__file__).resolve().parents[1] / "fixtures" / "mentra-frozen-tokenizer.json")
+
+    class TruncatedModel:
+        training = False
+        cfg = type("Cfg", (), {"context_size": 8192})()
+
+        def __init__(self):
+            self.parameter = torch.nn.Parameter(torch.zeros(1))
+
+        def parameters(self):
+            return iter([self.parameter])
+
+        def train(self, mode):
+            self.training = bool(mode)
+
+        def eval(self):
+            self.training = False
+
+        def __call__(self, tokens):
+            token = tokenizer.encode("internal working")[0]
+            logits = torch.zeros(1, tokens.shape[1], tokenizer.vocab_size)
+            logits[0, -1, token] = 10.0
+            return (logits,)
+
+    with pytest.raises(ValueError, match="final output withheld"):
+        sample_reasoning(TruncatedModel(), tokenizer, "Answer this.", max_new_tokens=4)
+
+
+def test_generate_routes_reasoning_checkpoints_through_final_only_boundary(monkeypatch):
+    state = {
+        "curriculum_exposure": ("letters", "reasoning"),
+        "protocol": {"stages": ("reasoning",)},
+        "weights_sha256": "a" * 64,
+        "config": {"profile": "student"},
+    }
+    class Model:
+        pass
+    monkeypatch.setattr(inference_language, "load", lambda _path: state)
+    monkeypatch.setattr(inference_language, "restore_model", lambda _state: Model())
+    monkeypatch.setattr(inference_language, "tokenizer_from_state", lambda _state: object())
+    monkeypatch.setattr(
+        inference_language, "sample_reasoning",
+        lambda _model, _tokenizer, question, **_kwargs: {
+            "prompt": question, "continuation": "safe final", "final_output": "safe final",
+            "source": "native V2 six-phase generation; Phase 6 only",
+        },
+    )
+    result = generate("checkpoint.pt", "question", max_new_tokens=None)
+    assert result["continuation"] == "safe final"
+    assert result["source"].endswith("Phase 6 only")

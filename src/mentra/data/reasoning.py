@@ -60,6 +60,26 @@ def _validate_record(row: dict, *, require_complete: bool = True) -> None:
         value = phases.get(key)
         if require_complete and (not isinstance(value, str) or not value.strip()):
             raise ValueError(f"empty or missing {key}: {row['record_id']}")
+    headings = row.get("phase_headings")
+    expected_headings = {key: label.upper() for key, label in PHASES}
+    if headings is not None and headings != expected_headings:
+        raise ValueError(f"record phase headings differ from the canonical specification: {row['record_id']}")
+
+
+def validate_phase_order(phase_order: object) -> None:
+    """Require the complete canonical phase IDs, keys, labels, and order."""
+    expected = [
+        {"id": index + 1, "key": key, "label": label}
+        for index, (key, label) in enumerate(PHASES)
+    ]
+    if not isinstance(phase_order, list) or len(phase_order) != len(expected):
+        raise ValueError("Dataset 01 phase order must contain exactly six canonical phases")
+    for observed, required in zip(phase_order, expected):
+        if not isinstance(observed, dict) or any(
+            type(observed.get(field)) is not type(value) or observed.get(field) != value
+            for field, value in required.items()
+        ):
+            raise ValueError("Dataset 01 phase IDs, keys, labels, and order must match the canonical specification")
 
 
 def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
@@ -112,8 +132,7 @@ def load_reasoning_corpus(root: str | Path) -> ReasoningCorpus:
     if (context.get("recommended_window") != 8192 or type(maximum_tokens) is not int
             or not 1 <= maximum_tokens <= 8192 or stats.get("over_8192") != 0):
         raise ValueError("Dataset 01 must provide a current full-corpus audit within the 8,192-token context")
-    if [item.get("key") for item in manifest.get("phase_order", [])] != [key for key, _ in PHASES]:
-        raise ValueError("Dataset 01 phase order differs from the training contract")
+    validate_phase_order(manifest.get("phase_order"))
 
     train = []
     development = []

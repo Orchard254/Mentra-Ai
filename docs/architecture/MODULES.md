@@ -28,7 +28,7 @@ The **machine-readable source of truth** is [`architecture/modules.json`](../../
 | Concepts | concepts | Reserved | Activate only when a tested capability needs this stable responsibility |
 | Continual memory | memory | Reserved | Retention/replay currently belongs to shared training and evaluation; do not create a separate student memory workflow |
 | Checkpoints/artifacts | artifacts | Strict native V2 safe loading, hashes, immutable checkpoint saves and restore | Preserve accepted lineage and verified recovery |
-| Inference | inference | Standalone native-student generation without a teacher | Keep generated output attributable to the checkpoint |
+| Inference | inference | Standalone native-student generation without a teacher; Phase 6-only structural output gate for reasoning-exposed checkpoints | Withhold intermediate phase text and token IDs; fail closed on incomplete trajectories |
 | Interfaces | interfaces | One public mentra v2 command surface for smoke, continue, recover, review, evaluate and generate | Do not reintroduce legacy V1 commands |
 | Orchestration | orchestration | Bounded teacher/student/evaluator coordination and auditable traces | Expand only when needed by the one lesson lifecycle |
 | Observability | observability | Reserved | Add independent operational measurements when required |

@@ -5,7 +5,7 @@ import torch
 from mentra.modeling.transformer import MentraLM, ModelConfig
 from mentra.artifacts.checkpoints import atomic_torch_save, training_state
 from mentra.inference.generate import generate
-from mentra.inference.language import _utf8_continuation_needed, sample
+from mentra.inference.language import _utf8_continuation_needed, _sample_raw
 from mentra.tokenization.bpe import ByteBPE
 
 
@@ -60,7 +60,7 @@ def test_greedy_sample_never_starts_with_a_raw_utf8_continuation_byte():
             logits[0, -1, 4 + 0x9F] = 10.0
             return (logits,)
 
-    result = sample(ContinuationBiasedModel(), tokenizer, "Question:", max_new_tokens=3, greedy=True)
+    result = _sample_raw(ContinuationBiasedModel(), tokenizer, "Question:", max_new_tokens=3, greedy=True)
     assert result["token_ids"]
     assert all(not (0x80 <= token - 4 <= 0xBF) for token in result["token_ids"])
     assert "\ufffd" not in result["continuation"]

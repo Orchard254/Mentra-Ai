@@ -184,7 +184,8 @@ def _candidate_path(output: Path, checkpoint_sha256: str) -> Path:
     if not output.is_dir():
         raise ValueError("candidate review requires an existing immutable candidate directory")
     matches = [
-        path for path in output.glob("step-*.pt") if file_sha256(path) == checkpoint_sha256
+        path for path in output.glob("*.pt")
+        if path.is_file() and file_sha256(path) == checkpoint_sha256
     ]
     if len(matches) != 1:
         raise ValueError("initial candidate is missing from its immutable checkpoint directory")

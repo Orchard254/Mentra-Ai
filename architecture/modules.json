@@ -58,7 +58,7 @@
       ]
     },
     "evaluation": {
-      "responsibility": "Read-only new-skill mastery exams, unseen transfer, prerequisite retention and leakage-safe independent validation",
+      "responsibility": "Read-only mastery, unseen-transfer and retention evaluation plus sampled phase/domain learning diagnostics; training diagnostics never certify mastery",
       "status": "active",
       "entry_module": "src/mentra/evaluation/language.py",
       "test_module": "tests/unit/test_evaluation.py",
@@ -68,7 +68,8 @@
         "readiness.py",
         "diagnosis.py",
         "language.py",
-        "academy.py"
+        "academy.py",
+        "learning_control.py"
       ]
     },
     "curriculum": {

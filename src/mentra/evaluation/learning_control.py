@@ -4,6 +4,33 @@ from __future__ import annotations
 import math
 from pathlib import Path
 
+from ..data.reasoning import PHASES
+
+_SCOPE_FIELDS = ("source_sha256", "rows", "tokens", "scope")
+
+
+def _scope_status(history, split):
+    """Compare recorded deterministic sample receipts; old histories may lack them."""
+    samples = [row[split] for row in history]
+    if any(len({str(sample[key]) for sample in samples if key in sample}) > 1 for key in _SCOPE_FIELDS):
+        return "changed"
+    return "matched_receipts" if all(all(key in sample for key in _SCOPE_FIELDS) for sample in samples) else "unverified"
+
+
+def _phase_trends(history, scope):
+    result = {}
+    for split in ("train", "development"):
+        if scope[split] != "matched_receipts":
+            continue
+        initial, latest = (history[i][split].get("phase_losses", {}) for i in (0, -1))
+        if not isinstance(initial, dict) or not isinstance(latest, dict):
+            continue
+        for key, _ in PHASES:
+            a, b = initial.get(key), latest.get(key)
+            if all(type(v) in (int, float) and math.isfinite(v) and v >= 0 for v in (a, b)):
+                result.setdefault(key, {})[split] = {"initial": a, "latest": b, "change": b - a}
+    return result
+
 def diagnose_learning(history: list[dict], min_delta: float = 0.001) -> dict:
     """Classify observable loss trends and identify weak sampled reasoning phases/domains."""
     if len(history) < 2:
@@ -15,6 +42,10 @@ def diagnose_learning(history: list[dict], min_delta: float = 0.001) -> dict:
         return {"status": "invalid_metrics", "next_lesson_recommendation": "inspect_evaluation_records"}
     if any(not math.isfinite(value) for value in train + development):
         return {"status": "invalid_metrics", "next_lesson_recommendation": "stop_and_inspect_nonfinite_metrics"}
+    scope = {split: _scope_status(history, split) for split in ("train", "development")}
+    if "changed" in scope.values():
+        return {"status": "invalid_metrics", "sample_scope": scope,
+                "next_lesson_recommendation": "inspect_changed_evaluation_sample"}
     train_up = train[-1] < train[0] - min_delta
     dev_up = development[-1] < development[0] - min_delta
     recent = list(zip(train[-3:], development[-3:]))
@@ -57,6 +88,8 @@ def diagnose_learning(history: list[dict], min_delta: float = 0.001) -> dict:
         "status": status,
         "training_loss": {"initial": train[0], "latest": train[-1], "improved": train_up},
         "development_loss": {"initial": development[0], "latest": development[-1], "improved": dev_up},
+        "sample_scope": scope,
+        "phase_loss_trends": _phase_trends(history, scope),
         "overfitting_pattern_detected": overfit,
         "instability_pattern_detected": unstable,
         "weakest_phases_by_development_loss": phase_rank,
@@ -146,15 +179,21 @@ def prepare_learning_control(history: list[dict], saved: dict | None, options,
 def update_learning_control(history: list[dict], control: dict, *, step: int,
                             patience: int, min_delta: float) -> tuple[dict, dict, str]:
     """Apply limited corrective actions and preserve every decision for exact recovery."""
-    dev_loss = float(history[-1]["development"]["loss"])
+    diagnosis = diagnose_learning(history, min_delta)
+    try:
+        dev_loss = float(history[-1]["development"]["loss"])
+    except (KeyError, IndexError, TypeError, ValueError):
+        dev_loss = float("nan")
+    if not math.isfinite(dev_loss):
+        diagnosis = {"status": "invalid_metrics", "next_lesson_recommendation": "stop_and_inspect_nonfinite_metrics"}
+    valid = diagnosis["status"] != "invalid_metrics"
     previous_best = float(control["best_development_loss"])
-    best_updated = math.isfinite(dev_loss) and dev_loss < previous_best
-    significant_improvement = math.isfinite(dev_loss) and dev_loss < previous_best - min_delta
+    best_updated = valid and dev_loss < previous_best
+    significant_improvement = valid and dev_loss < previous_best - min_delta
     if best_updated:
         control.update(best_development_loss=dev_loss, best_step=step,
                        best_checkpoint=f"step-{step:08d}.pt")
     control["patience_count"] = 0 if significant_improvement else control["patience_count"] + 1
-    diagnosis = diagnose_learning(history, min_delta)
     if diagnosis["status"] == "invalid_metrics":
         action = "stop_invalid_metrics"
     elif diagnosis["status"] in {"overfitting", "unstable_learning"}:

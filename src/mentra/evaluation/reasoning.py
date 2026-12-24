@@ -1,11 +1,11 @@
 """Reviewed reasoning evidence and preregistration for the native V2 curriculum."""
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from pathlib import Path
 
-from ..data.documents import source_digest
 from ..data.reasoning import PHASES
 from ..tokenization.bpe import digest
 
@@ -15,6 +15,7 @@ SPEC_SHA256 = "c5672bab2552b547a3cff9f817a2ad794c33b0084d13f52ceb34a100185a829f"
 SEPARATOR = "\n\nFinal Answer:\n"
 STAGES = ("scaffold", "full", "targeted")
 PHASE_KEYS = tuple(key for key, _ in PHASES)
+REVIEW_METRICS = ("format", *PHASE_KEYS, "all_phases", "format_and_all_phases")
 BUDGET_FIELDS = ("total_steps", "batch_size", "eval_every", "max_eval_rows", "sequence_length",
                  "learning_rate", "early_stopping_patience", "early_stopping_min_delta",
                  "max_runtime_seconds", "replay_percent")
@@ -37,6 +38,12 @@ def _rate(value):
     return type(value) in (float, int) and math.isfinite(value) and 0 < value <= 1
 
 
+def _item_metrics(item: dict) -> dict:
+    all_phases = all(item["phases"].values())
+    return {"format": item["format_ok"], **item["phases"], "all_phases": all_phases,
+            "format_and_all_phases": item["format_ok"] and all_phases}
+
+
 def summarize_review(review: dict) -> dict:
     """Aggregate human-reviewed native responses; no score is inferred from loss or check ticks."""
     _require(isinstance(review, dict) and _named(review.get("reviewed_by")), "named reasoning reviewer required")
@@ -52,6 +59,8 @@ def summarize_review(review: dict) -> dict:
     seen = set()
     format_count = 0
     severe = 0
+    joint = dict.fromkeys(REVIEW_METRICS[-2:], 0)
+    final_only = validation_overclaims = format_without_competence = 0
     for item in items:
         _require(isinstance(item, dict) and _named(item.get("id")) and item["id"] not in seen,
                  "duplicate or invalid reasoning review item")
@@ -72,20 +81,29 @@ def summarize_review(review: dict) -> dict:
             failures[primary] += 1
         format_count += item["format_ok"]
         severe += item["validation_claimed_pass"] and not scores[PHASE_KEYS[-1]]
+        metrics = _item_metrics(item)
+        for key in joint:
+            joint[key] += metrics[key]
+        final_only += scores[PHASE_KEYS[-1]] and bool(failed)
+        validation_overclaims += item["validation_claimed_pass"] and not scores["validation"]
+        format_without_competence += item["format_ok"] and bool(failed)
         for key in PHASE_KEYS:
             passed[key] += scores[key]
         for field in ("language", "stress_case"):
-            group = groups.setdefault(field + ":" + item[field], {"items": 0, "format": 0, **dict.fromkeys(PHASE_KEYS, 0)})
+            group = groups.setdefault(field + ":" + item[field], {"items": 0, **dict.fromkeys(REVIEW_METRICS, 0)})
             group["items"] += 1
-            group["format"] += item["format_ok"]
-            for key in PHASE_KEYS:
-                group[key] += scores[key]
+            for key in REVIEW_METRICS:
+                group[key] += metrics[key]
     n = len(items)
     return {"items": n, "format_accuracy": format_count / n,
             "phase_accuracy": {key: passed[key] / n for key in PHASE_KEYS},
             "primary_failures": failures, "severe_validation_failures": severe,
+            "joint_accuracy": {key: count / n for key, count in joint.items()},
+            "correct_final_with_failed_internal_phase": final_only,
+            "format_pass_with_failed_phase": format_without_competence,
+            "claimed_validation_pass_with_failed_validation": validation_overclaims,
             "categories": {name: {"items": group["items"], **{
-                key: group[key] / group["items"] for key in ("format", *PHASE_KEYS)
+                key: group[key] / group["items"] for key in REVIEW_METRICS
             }} for name, group in groups.items()}}
 
 
@@ -106,14 +124,28 @@ def compare_reviews(baseline: dict, candidate: dict) -> dict:
     _require(baseline["probe_sha256"] == candidate["probe_sha256"] and baseline["split"] == candidate["split"]
              and baseline["strict_format"] == candidate["strict_format"]
              and keys(baseline) == keys(candidate), "baseline and candidate review scopes differ")
-    return {"baseline": b, "candidate": c, "format_change": c["format_accuracy"] - b["format_accuracy"],
+    # Score paired items, not merely the aggregate: equal accuracy can hide churn.
+    before = {x["id"]: _item_metrics(x) for x in baseline["items"]}
+    after = {x["id"]: _item_metrics(x) for x in candidate["items"]}
+    transitions = {metric: dict.fromkeys(("retained_pass", "improved", "regressed", "retained_fail"), 0)
+                   for metric in REVIEW_METRICS}
+    labels = {(True, True): "retained_pass", (False, True): "improved",
+              (True, False): "regressed", (False, False): "retained_fail"}
+    for identity, old in before.items():
+        for metric in REVIEW_METRICS:
+            transitions[metric][labels[old[metric], after[identity][metric]]] += 1
+    return {"baseline": b, "candidate": c, "paired_transitions": transitions,
+            "joint_changes": {k: c["joint_accuracy"][k] - b["joint_accuracy"][k] for k in REVIEW_METRICS[-2:]},
+            "format_change": c["format_accuracy"] - b["format_accuracy"],
             "phase_changes": {k: c["phase_accuracy"][k] - b["phase_accuracy"][k] for k in PHASE_KEYS},
             "category_changes": {name: {k: c["categories"][name][k] - group[k]
-                                        for k in ("format", *PHASE_KEYS)} for name, group in b["categories"].items()}}
+                                        for k in REVIEW_METRICS} for name, group in b["categories"].items()}}
 
 
 def validate_training_plan(plan, options, records, training, development, origin, tokenizer, *, recovering=False):
     """Fail before hardware preflight/optimizer unless the agreed readiness evidence is bound."""
+    from ..data.documents import source_digest
+
     _require(isinstance(plan, dict) and plan.get("schema") == "mentra-reasoning-plan-v1",
              "production reasoning requires a reviewed v2.9 reasoning plan")
     _require(plan.get("stage") in STAGES and tuple(options.stages) == ("reasoning",)
@@ -226,6 +258,7 @@ def _capture_review(checkpoint, records, output, *, split="development", strict=
     """
     import os
 
+    from ..data.documents import source_digest
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import load, restore_model, tokenizer_from_state
     from ..inference.language import _decode, render_final_output
@@ -271,14 +304,20 @@ def _capture_review(checkpoint, records, output, *, split="development", strict=
 
 def review_capture(path, judgments, reviewed_by):
     """Bind human phase judgments to an immutable private capture with automatic format results."""
-    from ..artifacts.checkpoints import file_sha256
-
-    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    capture_bytes = Path(path).read_bytes()
+    raw = json.loads(capture_bytes)
+    _require(isinstance(raw, dict) and isinstance(raw.get("items"), list) and raw["items"]
+             and all(isinstance(x, dict) and _named(x.get("id")) for x in raw["items"]),
+             "capture requires valid item identities")
+    _require(len({x["id"] for x in raw["items"]}) == len(raw["items"]),
+             "capture contains duplicate item identities")
+    _require(isinstance(judgments, list) and all(isinstance(x, dict) and _named(x.get("id"))
+                                                for x in judgments), "invalid review judgment identities")
     by_id = {item["id"]: item for item in judgments}
     _require(len(by_id) == len(judgments) and set(by_id) == {x["id"] for x in raw["items"]},
              "review judgments must cover every captured item exactly once")
     result = {k: raw[k] for k in ("checkpoint_sha256", "probe_sha256", "split", "strict_format")}
-    result.update(reviewed_by=reviewed_by, capture_sha256=file_sha256(path), items=[
+    result.update(reviewed_by=reviewed_by, capture_sha256=hashlib.sha256(capture_bytes).hexdigest(), items=[
         {**{k: by_id[x["id"]].get(k) for k in ("phases", "evidence", "primary_failure", "validation_claimed_pass")},
          **{k: x[k] for k in ("id", "format_ok", "language", "stress_case")}} for x in raw["items"]])
     summarize_review(result)
@@ -299,6 +338,7 @@ def capture_final_comparison(ledger, baseline_checkpoint, records, output, freez
     from ..artifacts.checkpoints import file_sha256
     from ..artifacts.language import load
     from ..curriculum.planner import accepted
+    from ..data.documents import source_digest
 
     candidate = accepted(ledger)
     state = load(candidate["checkpoint"], expected_sha256=candidate["checkpoint_sha256"])

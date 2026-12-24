@@ -8,6 +8,7 @@ from ..artifacts.language import atomic_json, load, restore_model
 from ..curriculum.planner import RetentionPolicy, accepted, ledger_lock, record_decision
 from ..data.documents import STAGES, windows
 from ..evaluation.language import next_token_metrics
+from ..evaluation.learning_control import validate_replay_receipt
 from ..inference.language import _sample_raw
 from ..tokenization.bpe import ByteBPE
 from .language import LanguageOptions, train
@@ -39,6 +40,8 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                     options: LanguageOptions, ledger: str | Path,
                     policy: RetentionPolicy | None = None,
                     qualification: dict | None = None) -> dict:
+    if options.replay_percent != 15:
+        raise ValueError("new lesson requires the fixed 15% replay policy")
     policy = policy or RetentionPolicy()
     with ledger_lock(ledger) as directory:
         parent = accepted(directory)
@@ -101,6 +104,7 @@ def continue_lesson(records: list[dict], tokenizer: ByteBPE, output: str | Path,
                     Path(output) / 'continuation-preregistration.json')
         report = train(records, tokenizer, output, options, _continuation=origin)
         child = load(report['checkpoint'])
+        validate_replay_receipt(child)
         candidate_model = restore_model(child)
         after = retention_metrics(candidate_model, records, tokenizer, retention_ids, retention_length)
         decision = record_decision(directory, report['checkpoint'], child, before=before, after=after,
@@ -130,15 +134,13 @@ def review_candidate(records: list[dict], tokenizer: ByteBPE, checkpoint: str | 
         available = {d['id']: d['sha256'] for d in records}
         if any(available.get(row[0]) != row[1] for row in child['sources']['receipts']):
             raise ValueError('candidate sources changed')
-        replay_unit = child.get('replay_unit', 'rows' if child['protocol'].get('answer_masked') else 'tokens')
-        presentations_per_step = (child['protocol']['batch_size'] if replay_unit in {'examples', 'rows'}
-                                  else child['protocol']['batch_size'] * child['protocol']['sequence_length'])
-        presentations = child['step'] * presentations_per_step
-        replay_pct = child.get('replay_policy_percent', 15)
-        if (child['replay_presented'] != presentations * replay_pct // 100 or
-            child['replay_presented'] + child['new_presented'] != presentations):
-            raise ValueError('recovered candidate replay accounting mismatch')
+        validate_replay_receipt(child)
+        old_ids = {row[0] for row in state['sources']['receipts'] if row[2] == 'train'}
+        if set(child.get('replay_ids', ())) != old_ids:
+            raise ValueError("recovered candidate replay inventory differs from accepted parent")
         ids = tuple(sorted({row[0] for row in state['sources']['receipts'] if row[2] == 'development'}))
+        if set(child.get('retention_ids', ())) != set(ids):
+            raise ValueError('recovered candidate retention inventory differs from accepted parent')
         length = min(child['protocol']['sequence_length'], state['config']['context_size'])
         before = retention_metrics(restore_model(state), records, tokenizer, ids, length)
         after = retention_metrics(restore_model(child), records, tokenizer, ids, length)

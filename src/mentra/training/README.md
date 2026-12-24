@@ -45,3 +45,26 @@ These are objective settings over one trainer, not independent pipelines.
 Do not add a second trainer, duplicate checkpoint schema, replacement root, alternate model profile, or task-specific training loop. Extend the shared engine through explicit, tested options when a genuinely different lesson objective is required.
 
 Tests: tests/unit/test_language_training.py, tests/unit/test_continuation.py, tests/unit/test_training_phase_balanced.py, plus the end-to-end CLI smoke under tests/integration/.
+
+## Controller receipt integrity
+
+- Continuation must declare exactly 15% prior-lesson rehearsal; both immediate and recovered candidates verify the actual selected step's cumulative presentation counters. For complete reasoning trajectories the unit is examples, not tokens. Integer rounding is checked using `floor(0.15 * total presentations)`. A production continuation candidate with no prior replay exposure cannot qualify; smoke or partial recovery may legitimately have zero rounded replay before enough presentations accrue.
+- The controller stores the best trained step, evaluation loss and native weights digest. Candidate selection must match the latest immutable run's protocol, source receipts, parent, tokenizer, engine fingerprint, step, evaluation-history prefix and recorded best weights; a same-named checkpoint from another run is not interchangeable. Recovery verifies that restored best loss, learning-rate scale and stopping threshold agree with the recorded history and policy.
+- An invalid evaluation stop cannot be promoted by the existing acceptance ledger, including when an earlier best checkpoint exists. Candidate selection and latest step recovery remain distinct. The underlying optimizer schedule, two bounded learning-rate reductions, early stopping and transfer/retention requirements are unchanged.
+- Exact recovery includes the reasoning evaluation implementation in its engine fingerprint. A run started on an earlier engine revision must resume with that original revision, not silently cross revisions; an already accepted parent remains eligible for a new lesson under the existing continuation contract.
+
+Dependency-free metadata regressions:
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests/unit -p test_controller_receipts.py -v
+PYTHONPATH=src python -m unittest discover -s tests/unit -p test_reasoning_diagnostics.py -v
+```
+
+Native integration checks (require PyTorch/pytest, use disposable test fixtures; never promote production weights):
+
+```bash
+pytest -q tests/unit/test_controller_native_receipts.py tests/unit/test_continuation.py tests/unit/test_language_training.py tests/unit/test_language_checkpoint_safety.py
+pytest -q tests
+```
+
+Run the native suite successfully before production continuation; metadata tests alone do not establish real tensor/optimizer recovery or T4 execution. No production training is performed by these receipt checks.

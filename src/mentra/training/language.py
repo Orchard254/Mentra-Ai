@@ -12,7 +12,7 @@ from ..data.documents import (
     STAGES, answer_windows, sample_complete_rows, sample_rows, sample_tokens, select, source_digest, windows,
 )
 from ..evaluation.learning_control import (build_learning_report, prepare_learning_control,
-                                            update_learning_control)
+                                            update_learning_control, validate_replay_receipt)
 from ..evaluation.language import document_metrics
 from ..evaluation.reasoning import validate_training_plan
 from ..infrastructure.hardware import probe
@@ -171,6 +171,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     if _continuation and resume_from:
         raise ValueError('recovery and new lesson are separate operations')
     if saved:
+        validate_replay_receipt(saved, allow_root=True)
         if saved.get('engine_fingerprint') != engine_fingerprint():
             raise ValueError('exact recovery requires the same native engine/Torch revision')
         if (saved['config'] != asdict(cfg) or saved['tokenizer_sha256'] != tokenizer.sha256 or
@@ -341,7 +342,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
                 history, control, step=step, patience=options.early_stopping_patience,
                 min_delta=options.early_stopping_min_delta)
             if control['actions'][-1].get('best_checkpoint_updated'):
-                control['best_checkpoint_path'] = str((output / control['best_checkpoint']).resolve())
+                control.update(best_checkpoint_path=str((output / control['best_checkpoint']).resolve()), best_weights_sha256=current_hash)
             early_stopped = action.startswith('stop_')
             checkpoint = {'schema': SCHEMA, 'engine_fingerprint': engine_fingerprint(), 'config': asdict(cfg), 'tokenizer': tokenizer.payload(),
                           'tokenizer_sha256': tokenizer.sha256, 'model': model.state_dict(),

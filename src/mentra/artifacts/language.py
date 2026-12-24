@@ -254,6 +254,9 @@ def select_candidate_checkpoint(latest_checkpoint: str | Path, output: str | Pat
     if (not name or Path(name).name != name or best_path.name != name or not best_path.is_file()):
         raise ValueError("no valid best trained checkpoint is available for candidate selection")
     selected = load(best_path)
+    from ..evaluation.learning_control import validate_selected_checkpoint
+
+    validate_selected_checkpoint(latest, selected, history, control)
     selected_step = int(control["best_step"])
     metrics = next((row for row in history if int(row["step"]) == selected_step), None)
     if metrics is None or selected_step < 1:

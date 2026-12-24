@@ -125,6 +125,12 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
                 or not isinstance(control["actions"], list)
                 or not isinstance(control["last_action"], str)):
             raise ValueError("invalid persisted learning-controller counters or metrics")
+        if scale != 0.5 ** reductions or delta != min_delta:
+            raise ValueError("persisted learning-rate scale or stopping threshold mismatch")
+        if best_step:
+            matches = [row for row in history if row.get("step") == best_step]
+            if len(matches) != 1 or matches[0]["development"]["loss"] != best_loss:
+                raise ValueError("persisted best step/loss does not match evaluation history")
         expected_name = f"step-{best_step:08d}.pt" if best_step else None
         if control["best_checkpoint"] != expected_name:
             raise ValueError("persisted best-step pointer does not match controller step")
@@ -217,6 +223,54 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
         "learning_rate_scale": control["learning_rate_scale"], "diagnosis": diagnosis["status"],
     })
     return control, diagnosis, action
+
+
+def validate_selected_checkpoint(latest: dict, selected: dict, history: list[dict], control: dict) -> None:
+    """Bind a selected trained state to its latest immutable run and measured best step."""
+    step = control["best_step"]
+    if type(step) is not int or not 1 <= step <= latest["step"] or selected["step"] != step:
+        raise ValueError("selected checkpoint step does not match the best trained evaluation")
+    if selected.get("candidate_selected"):
+        raise ValueError("best evaluation must refer to an immutable run step")
+    identity = ("config", "protocol", "sources", "parent", "lesson_id", "tokenizer_sha256",
+                "initial_weights_sha256", "engine_fingerprint")
+    if any(key not in latest or key not in selected or latest[key] != selected[key] for key in identity):
+        raise ValueError("selected checkpoint does not belong to the same lesson run")
+    prefix = [row for row in history if row["step"] <= step]
+    if (latest["loss_history"] != history or not prefix or prefix[-1]["step"] != step
+            or selected["loss_history"] != prefix
+            or prefix[-1]["development"]["loss"] != control["best_development_loss"]):
+        raise ValueError("selected checkpoint evaluation history differs from measured best step")
+    expected = control.get("best_weights_sha256")
+    if (not isinstance(expected, str) or len(expected) != 64 or any(c not in "0123456789abcdef" for c in expected)
+            or selected["weights_sha256"] != expected):
+        raise ValueError("selected checkpoint weights differ from recorded best weights")
+
+
+def validate_replay_receipt(state: dict, *, require_exposure: bool = False, allow_root: bool = False) -> None:
+    """Check exact cumulative rehearsal accounting; no sampling or weight changes."""
+    if allow_root and not state.get("replay_ids") and (state.get("parent") is None
+                                                        or state.get("config", {}).get("profile") == "smoke"):
+        return
+    protocol = state["protocol"]
+    if any(type(v) is not int or v != 15 for v in (protocol.get("replay_percent"), state.get("replay_policy_percent"))):
+        raise ValueError("continuation requires the fixed 15% replay policy")
+    unit = state.get("replay_unit")
+    if unit not in ("examples", "rows", "tokens"):
+        raise ValueError("missing or invalid replay accounting unit")
+    if (unit == "rows" and not protocol.get("answer_masked") or
+            unit == "tokens" and (protocol.get("answer_masked") or protocol.get("phase_balanced")) or
+            protocol.get("phase_balanced") and unit != "examples"):
+        raise ValueError("replay unit disagrees with the declared training objective")
+    step, batch, length = state["step"], protocol["batch_size"], protocol["sequence_length"]
+    old, new = state.get("replay_presented"), state.get("new_presented")
+    if any(type(v) is not int or v < 0 for v in (step, batch, length, old, new)) or batch < 1 or length < 2:
+        raise ValueError("invalid replay counters or presentation budget")
+    total = step * batch * (length if unit == "tokens" else 1)
+    if old != total * 15 // 100 or old + new != total:
+        raise ValueError("replay accounting mismatch")
+    if require_exposure and old == 0:
+        raise ValueError("candidate has not presented any prior-lesson replay")
 
 
 def build_learning_report(history: list[dict], control: dict, *, steps: int,

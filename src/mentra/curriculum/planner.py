@@ -102,6 +102,15 @@ def verdict(state: dict, before: dict, after: dict, policy: RetentionPolicy) -> 
                        completed_steps >= state['protocol']['total_steps'])
     if not budget_complete or state['step'] < 1:
         reasons.append('incomplete_lesson_budget')
+    if (state.get("early_stopping_reason") == "stop_invalid_metrics" or
+            state.get("learning_control", {}).get("last_action") == "stop_invalid_metrics"):
+        reasons.append("invalid_evaluation_evidence")
+    if state.get("parent") is not None and state.get("config", {}).get("profile") != "smoke":
+        from ..evaluation.learning_control import validate_replay_receipt
+        try:
+            validate_replay_receipt(state, require_exposure=True)
+        except (ValueError, KeyError, TypeError):
+            reasons.append("replay_policy_or_exposure_failed")
     if state['weights_sha256'] == state['initial_weights_sha256']:
         reasons.append('no_native_update')
     for split in ('train', 'development'):

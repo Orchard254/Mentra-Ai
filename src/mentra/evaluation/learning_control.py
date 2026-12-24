@@ -131,14 +131,27 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
             matches = [row for row in history if row.get("step") == best_step]
             if len(matches) != 1 or matches[0]["development"]["loss"] != best_loss:
                 raise ValueError("persisted best step/loss does not match evaluation history")
+        # Older historical metadata lacks a separate patience reference. Exact
+        # same-run recovery is additionally guarded by the engine fingerprint.
+        reference = control.get("patience_reference_loss", best_loss)
+        if (type(reference) not in (int, float)
+                or (best_step == 0 and reference != float("inf"))
+                or (best_step > 0 and (not math.isfinite(reference) or reference < best_loss
+                    or not any(row.get("step", 0) > 0 and row["development"]["loss"] == reference
+                               for row in history)))):
+            raise ValueError("persisted patience reference does not match evaluation history")
+        if control["actions"] and "patience_reference_loss" in control["actions"][-1]:
+            if control["actions"][-1]["patience_reference_loss"] != reference:
+                raise ValueError("persisted patience reference does not match action history")
         expected_name = f"step-{best_step:08d}.pt" if best_step else None
         if control["best_checkpoint"] != expected_name:
             raise ValueError("persisted best-step pointer does not match controller step")
-        return {**control, "actions": list(control["actions"])}
+        return {**control, "patience_reference_loss": reference, "actions": list(control["actions"])}
     evaluated = [row for row in history if int(row["step"]) > 0]
     if not evaluated:
         return {
-            "best_development_loss": float("inf"), "best_step": 0, "best_checkpoint": None,
+            "best_development_loss": float("inf"), "patience_reference_loss": float("inf"),
+            "best_step": 0, "best_checkpoint": None,
             "patience_count": 0, "learning_rate_scale": 1.0, "learning_rate_reductions": 0,
             "actions": [], "last_action": "initialized", "min_delta": min_delta,
         }
@@ -146,6 +159,7 @@ def initial_learning_control(history: list[dict], saved: dict | None, min_delta:
     best_index = history.index(best)
     return {
         "best_development_loss": float(best["development"]["loss"]),
+        "patience_reference_loss": float(best["development"]["loss"]),
         "best_step": int(best["step"]),
         "best_checkpoint": f"step-{int(best['step']):08d}.pt",
         "patience_count": sum(int(row["step"]) > int(best["step"]) for row in history[best_index + 1:]),
@@ -195,7 +209,11 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
     valid = diagnosis["status"] != "invalid_metrics"
     previous_best = float(control["best_development_loss"])
     best_updated = valid and dev_loss < previous_best
-    significant_improvement = valid and dev_loss < previous_best - min_delta
+    # Retain every absolute best for checkpoint selection; reset stopping
+    # patience only when cumulative progress since the reference is meaningful.
+    reference = float(control.get("patience_reference_loss", previous_best))
+    significant_improvement = valid and dev_loss < reference - min_delta
+    control["patience_reference_loss"] = dev_loss if significant_improvement else reference
     if best_updated:
         control.update(best_development_loss=dev_loss, best_step=step,
                        best_checkpoint=f"step-{step:08d}.pt")
@@ -211,6 +229,7 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
             control["learning_rate_scale"] *= 0.5
             control["learning_rate_reductions"] += 1
             control["patience_count"] = 0
+            control["patience_reference_loss"] = control["best_development_loss"]
             action = "reduce_learning_rate"
         else:
             action = "stop_plateau"
@@ -221,6 +240,7 @@ def update_learning_control(history: list[dict], control: dict, *, step: int,
         "step": step, "action": action, "development_improved": significant_improvement,
         "best_checkpoint_updated": best_updated, "patience_count": control["patience_count"],
         "learning_rate_scale": control["learning_rate_scale"], "diagnosis": diagnosis["status"],
+        "patience_reference_loss": control["patience_reference_loss"],
     })
     return control, diagnosis, action
 

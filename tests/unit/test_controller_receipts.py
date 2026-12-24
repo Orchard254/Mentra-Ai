@@ -132,6 +132,51 @@ class ControllerRecoveryTests(unittest.TestCase):
         _, _, action = update_learning_control(h, c, step=8, patience=1, min_delta=.001)
         self.assertEqual(action, "stop_plateau")
 
+    def test_small_progress_accumulates_without_losing_best_checkpoint(self):
+        h = [history_row(0, 5, 5)]
+        c = initial_learning_control(h, None, .01)
+        for step, dev in enumerate((3.0, 2.996, 2.992, 2.988), 1):
+            h.append(history_row(step, 4 - step / 10, dev))
+            c, _, action = update_learning_control(h, c, step=step, patience=3, min_delta=.01)
+        self.assertEqual(action, "continue")
+        self.assertEqual(c["patience_count"], 0)
+        self.assertEqual(c["learning_rate_reductions"], 0)
+        self.assertEqual(c["best_step"], 4)
+        self.assertEqual(c["best_development_loss"], 2.988)
+
+    def test_cumulative_patience_anchor_survives_recovery(self):
+        h = [history_row(0, 5, 5)]
+        c = initial_learning_control(h, None, .01)
+        for step, dev in enumerate((3.0, 2.996, 2.992), 1):
+            h.append(history_row(step, 4 - step / 10, dev))
+            c, _, _ = update_learning_control(h, c, step=step, patience=3, min_delta=.01)
+        recovered = initial_learning_control(h, {"learning_control": deepcopy(c)}, .01)
+        h.append(history_row(4, 3.6, 2.988))
+        c, _, a = update_learning_control(h, c, step=4, patience=3, min_delta=.01)
+        recovered, _, b = update_learning_control(h, recovered, step=4, patience=3, min_delta=.01)
+        self.assertEqual(c, recovered)
+        self.assertEqual((a, b), ("continue", "continue"))
+
+    def test_plateau_reduction_restarts_patience_from_best_loss(self):
+        h = [history_row(0, 5, 5)]
+        c = initial_learning_control(h, None, .01)
+        for step, dev in enumerate((3.0, 2.996, 2.994), 1):
+            h.append(history_row(step, 4 - step / 10, dev))
+            c, _, action = update_learning_control(h, c, step=step, patience=2, min_delta=.01)
+        self.assertEqual(action, "reduce_learning_rate")
+        self.assertEqual(c["patience_reference_loss"], 2.994)
+        h.append(history_row(4, 3.6, 2.988))
+        c, _, _ = update_learning_control(h, c, step=4, patience=2, min_delta=.01)
+        self.assertEqual(c["patience_count"], 1)
+
+    def test_invalid_patience_reference_rejected(self):
+        h = [history_row(0, 5, 5), history_row(2, 4, 3)]
+        c = initial_learning_control(h, None, .001)
+        for bad in (2, float("nan"), True, 3.5):
+            c["patience_reference_loss"] = bad
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "patience reference"):
+                initial_learning_control(h, {"learning_control": c}, .001)
+
     def test_tampered_rate_scale_rejected(self):
         h = [history_row(0, 5, 5), history_row(2, 4, 3)]
         c = initial_learning_control(h, None, .001); c["learning_rate_scale"] = .25

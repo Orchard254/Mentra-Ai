@@ -81,10 +81,19 @@ sampled row/token count or scope is invalid evaluation evidence; the learning
 controller stops and does not update its best-checkpoint pointer from that
 comparison. No new optimizer settings, model architecture or curriculum stages.
 
+The learning controller separates the absolute best development loss (used for
+checkpoint selection) from the persisted patience reference. Individually small
+decreases accumulate against that reference; they reset patience once cumulative
+improvement exceeds the configured minimum delta. A learning-rate reduction
+restarts patience from the absolute best loss. Neither operation changes the
+qualification requirements. Recover an interrupted run with its original engine
+revision, as the new controller changes the exact recovery fingerprint.
+
 Focused dependency-free checks (no training):
 
 ```bash
 PYTHONPATH=src python -m unittest discover -s tests/unit -p test_reasoning_diagnostics.py -v
+PYTHONPATH=src python -m unittest discover -s tests/unit -p test_controller_receipts.py -v
 ```
 
 Full project tests still require the repository's declared PyTorch and pytest

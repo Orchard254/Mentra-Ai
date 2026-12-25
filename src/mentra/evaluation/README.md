@@ -31,11 +31,11 @@ Do not introduce separate per-domain trainers, a control-arm student, or a secon
 ## Reasoning competence diagnostics
 
 Use the existing private native capture and review workflow in `reasoning.py`.
-The canonical specification v2.9 and operational template v2.4 remain authoritative.
+The canonical specification v3.0 and operational template v2.5 remain authoritative.
 Review each item on evidence, not the presence of a heading, checklist tick,
 teacher-text match or loss decrease. Score the six existing phase keys as booleans;
 provide concrete evidence for every judgment and identify the primary failed
-phase when any phase fails.
+phase when any phase fails. For v2.5, review the five task-specific handoffs: each next phase must actually use the preceding result or limitation. A generic transition is not a pass.
 
 | Phase (canonical meaning) | What to verify |
 |---|---|
@@ -98,3 +98,98 @@ PYTHONPATH=src python -m unittest discover -s tests/unit -p test_controller_rece
 
 Full project tests still require the repository's declared PyTorch and pytest
 dependencies.
+
+## Paired reasoning challenges (development diagnostics)
+
+`mentra v2 reasoning-challenge` adds **read-only development assessments**, not a
+new learning stage, trainer, SEALED exam, or alternate acceptance gate. It
+generates private reproducible bundles from a fresh random seed. The default is
+six related groups (two each in arithmetic, strict ordering and local rule-chain
+composition), with seven prompts per group:
+
+| Role | Test |
+|---|---|
+| base | Solve the given task. |
+| changed | Change a decisive premise; the correct answer must change. |
+| irrelevant | Add an unrelated detail; the correct answer must remain unchanged. |
+| transfer | Compose the operation on a new value/context or a longer chain. |
+| missing | Remove a required input; the verifier expects unknown. |
+| verify_correct | Independently check a correct proposal and retain the result. |
+| verify_wrong | Independently check an incorrect proposal, reject it and correct the result. |
+
+An executable oracle operates on structured **task facts**, not the model's
+assertions. Native generation sees only the task prompt, never the expected
+answer; verification prompts deliberately include the student proposal. For
+objective grading, request a whole answer or `correct: RESULT` /
+`incorrect: RESULT`. This is intentionally a narrow response contract; report
+parse rate separately, and do not infer semantic wrongness from an off-format
+but potentially correct explanation. Incomplete output, rejected six-phase
+structure, or exhausted context get no credit. Pairs count only when both
+required responses are correct; all seven must pass for a full group pass.
+A 42-item run has six paired groups, **not 42 independent families**. Template
+families are public; actual private seeds/instances are local. This demonstrates
+behavior on controlled synthetic tasks, not general reasoning mastery.
+
+### Local or Colab procedure
+
+1. Use a private directory outside the repository; do not upload challenge
+   manifests, captures, answers, or private phase text to Git.
+2. Before evaluation, freeze a new development bundle and retain the printed
+   SHA-256. Freeze the candidate/evaluation policy before scoring.
+3. Supply the actual checkpoint SHA-256 and the complete visible native
+   TRAIN/DEVELOPMENT source files for its lineage and frozen tokenizer. Include
+   any available future visible teaching corpus as well when screening overlap.
+   Never supply SEALED files or roots. The audit verifies exact receipt coverage,
+   text hashes, and normalized task/prompt overlap with source text and vocabulary.
+   This cannot certify semantic or problem-family separation; retain the existing
+   independent family review and separate sealed workflow.
+4. Use the same pinned bundle, token cap, device, PyTorch version and tokenizer for
+   baseline and candidate. Effective token budgets may differ with context size;
+   the comparison reports that difference. Private capture preserves unedited
+   generation, EOS, budget and format status. Only scores/statuses leave the
+   private capture path; accepted checkpoints and optimizer state are unchanged.
+5. Compare paired improvements and regressions; report the number of groups per
+   metric and individual answer/parse/verdict accuracy. A correct answer and a
+   correct verification verdict are independently scored. No automatic training or
+   acceptance actions follow from these descriptive diagnostics.
+
+Example commands (replace each SHA placeholder with the actual 64-character hash;
+repeat `--source` for all disjoint visible native files):
+
+```bash
+mentra v2 reasoning-challenge prepare --output private/challenge.json --groups-per-domain 2
+mentra v2 reasoning-challenge capture --checkpoint baseline.pt --checkpoint-sha256 BASE_SHA \
+  --manifest private/challenge.json --manifest-sha256 MANIFEST_SHA \
+  --source visible-lineage.jsonl --output private/baseline.json --max-new-tokens 2048 --device cpu
+mentra v2 reasoning-challenge capture --checkpoint candidate.pt --checkpoint-sha256 CANDIDATE_SHA \
+  --manifest private/challenge.json --manifest-sha256 MANIFEST_SHA \
+  --source visible-candidate-lineage.jsonl --output private/candidate.json --max-new-tokens 2048 --device cpu
+mentra v2 reasoning-challenge compare --manifest private/challenge.json --manifest-sha256 MANIFEST_SHA \
+  --baseline private/baseline.json --baseline-sha256 BASE_CAPTURE_SHA \
+  --candidate private/candidate.json --candidate-sha256 CANDIDATE_CAPTURE_SHA \
+  --output private/comparison.json
+```
+
+Because observable behavior does not establish phase faithfulness, use
+`review-handoffs` for **human** inspection of reasoning-exposed private captures.
+Provide JSON with `reviewed_by`, the exact `capture_sha256`, and one `items`
+entry per capture ID. Each entry has `id`, `passed` (five boolean keys) and
+`evidence` (same keys, non-empty task-specific explanations). The five keys
+are `task_to_knowledge`, `knowledge_to_reasoning`, `reasoning_to_comparison`,
+`comparison_to_validation`, `validation_to_final`. On an invalid/incomplete
+trajectory, record all five false with evidence of the failure; do not infer a
+pass from partial text. For a correction, inspect detection, corrected
+computation and revalidation. This produces handoff and all-five rates, not an
+automatic semantic verdict or a new qualification gate.
+
+```bash
+mentra v2 reasoning-challenge review-handoffs --manifest private/challenge.json \
+  --manifest-sha256 MANIFEST_SHA --capture private/candidate.json \
+  --capture-sha256 CANDIDATE_CAPTURE_SHA --judgments private/judgments.json \
+  --output private/handoff-review.json
+PYTHONPATH=src python -m unittest discover -s tests/unit -p test_reasoning_challenges.py -v
+```
+
+Keep development diagnostics distinct from final sealed examination. Never use
+individual test answers to create training rows. If weaknesses motivate a new
+lesson, author independently reviewed examples from distinct problem families.

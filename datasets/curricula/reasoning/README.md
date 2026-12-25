@@ -4,8 +4,6 @@ This is the **single canonical Dataset 01 curriculum** for Mentra V2. Correction
 expansions are made in place under `datasets/curricula/reasoning/`; do not create
 parallel pilots, numbered versions, or context-specific copies.
 
-For new authoring, follow the [Dataset 01 distribution blueprint](DISTRIBUTION_BLUEPRINT.md). Its initial quotas are proposed targets, not training approval.
-
 ## Objective and phase order
 
 Train Mentra to produce one complete, ordered response through:
@@ -207,17 +205,17 @@ checkpoint lineage and qualification gates; there is no second training pipeline
 
 Appendix F2 generated records contain:
 
-- `id`, `dataset_version`, `template_version` (Operational Template v2.4),
+- `id`, `dataset_version`, `template_version` (Operational Template v2.5 for new records; v2.4 historical),
   `task_type`, `stress_case`, `language_in`, `language_out`, `difficulty`,
   and `length_bucket`.
 - `user_prompt` as the task context.
-- `internal_reasoning` containing Phases 1–5 only, in order, with one trailing,
-  non-empty `PHASE OUTPUT` line after each phase.
+- `internal_reasoning` containing Phases 1–5 only, in order, with connected handoffs and no `PHASE OUTPUT` marker lines in v2.5.
+  Historical v2.4 uses trailing marker lines.
 - `final_output` as answer text alone, with no Phase 6 heading or structural marker.
 - `validation_review` as a non-empty `DATASET REVIEW ONLY` field.
 
-The adapter validates the six-phase aliases, first-appearance order, phase-output
-lines, loop-back labels, MENTRA/TEST ID prefixes, placeholders, basic numeric-literal
+The adapter validates the six-phase aliases, first-appearance order, version-specific marker policy,
+loop-back labels, MENTRA/TEST ID prefixes, placeholders, basic numeric-literal
 traceability and review-field separation. It removes `validation_review` entirely
 before text serialization and training; it is not included in native document text
 or model targets. The additional `source_document` field is required by the Mentra
@@ -258,7 +256,7 @@ must not enter the training archive. Keep SEALED TEST isolated as specified abov
   phase review uses separate captures; continuation telemetry suppresses free-form reasoning samples
   for reasoning-exposed checkpoints. This is an application/API boundary, not a
   cryptographic private channel.
-- The Colab T4 notebook now clones the sole active branch, `main`, and requires a reviewed, hash-bound lesson plan. The shared training engine runs
+- The Colab T4 notebook now clones the maintained feature branch and requires a reviewed, hash-bound lesson plan. The shared training engine runs
   the 8,192-token T4 hardware preflight after plan validation and before training. Synthetic boundary tests and CPU feasibility
   checks are not substitutes for a real T4 run or evaluation with a trained reasoning
   checkpoint.
@@ -275,13 +273,15 @@ contain a stale digest for `manifest.json`. The corrected package
 All 47 JSONL shards are unchanged. Verify the package with the standard loader.
 This correction covers file integrity only. Factual review remains open.
 
-## v2.9 production readiness and review workflow
+## v3.0 production readiness and review workflow
 
 The canonical DOCX revision is pinned by `mentra.evaluation.reasoning.SPEC_SHA256`.
 The archive's 1,664 TRAIN and 320 DEVELOPMENT trajectories remain unchanged.
-The 27 frozen seeds are TRAIN only; they and reviewed scaffold examples with v2.4
-PHASE OUTPUT markers must be incorporated before the scaffold can run. Legacy
-unmarked trajectories remain eligible for full reasoning after review. The
+The 27 frozen seeds are TRAIN only; incorporate their v2.5 rendering and reviewed
+scaffold examples before the scaffold can run. Every selected TRAIN and DEVELOPMENT
+trajectory must pass the marker-free v2.5 structural policy and independent factual,
+semantic handoff, duplicate and family review. Preserve historical v2.4 sources;
+any migrated derivative needs a fresh digest, review and lineage. The
 document/source grouping audit is not proof of problem-family isolation. A human
 reviewer must resolve underlying problem families, factual correctness and
 near-duplicates. Do not claim the current archive has passed those checks.
@@ -292,10 +292,10 @@ For each stage, prepare the following private JSON plan (schema
 | Field | Required content |
 |---|---|
 | stage | scaffold, full, or targeted; in that order (targeted optional) |
-| specification_version, template_version, specification_sha256, separator | v2.9, v2.4, SPEC_SHA256 and SEPARATOR constants |
+| specification_version, template_version, specification_sha256, separator | v3.0, v2.5, SPEC_SHA256 and SEPARATOR constants |
 | dataset_version, dataset_manifest_sha256, test_version, sealed_records_sha256 | frozen content and test versions; verified source manifest hash and native sealed source_digest |
-| reviewed_by, review_audit_sha256 | named human review and hash of its factual, deduplication and family audit |
-| factual_review_passed, duplicate_review_passed, family_review_passed | true only after the corresponding review actually passes |
+| reviewed_by, review_audit_sha256 | named human review and hash of its factual, semantic handoff, deduplication and family audit |
+| factual_review_passed, duplicate_review_passed, family_review_passed, handoff_review_passed | true only after the corresponding review actually passes |
 | tokenizer_sha256, parent_checkpoint_sha256, parent_weights_sha256 | native frozen tokenizer and actual accepted parent |
 | original_baseline_checkpoint_sha256 | pre-scaffold accepted checkpoint; preserve through all stages |
 | training_ids, development_ids, train_sha256, development_sha256 | selected IDs and native source_digest of each exact selected split; distinct from prior replay/retention sources |
@@ -314,7 +314,7 @@ Recovery uses the persisted plan and exact engine/protocol. The existing ledger
 does not advance on loss alone.
 
 Use `capture_review(parent_checkpoint, selected_development, private_output,
-strict=stage == "scaffold", device="cuda:0")` from
+strict=stage == "scaffold", device="cuda:0", template_version="v2.5")` from
 `mentra.evaluation.reasoning` to obtain genuine native output for the baseline
 (read-only; CPU is also supported). Set the same strict policy for the candidate.
 Capture files are private, exclusive-create, and may contain model-generated
@@ -352,53 +352,3 @@ The canonical notebook consumes an explicit reviewed plan and never publishes
 data or reads sealed records in its training preparation cells. A real T4
 preflight, reviewed scaffold and baseline, frozen family audit and exit criteria
 are still required for production. This alignment performs no production training.
-
-## DS03-v1 real-corpus smoke test (owner pilot)
-
-Use the two original, private owner uploads `DS03-v1_merged_MENTRA-028-297.txt`
-and `DS03-v1_registry.txt`. The smoke script pins both SHA-256 digests and the
-frozen tokenizer. It audits all 270 examples, selects 24 TRAIN and 8 DEVELOPMENT
-from disjoint source batches (20/4 and 6/2 English/Kiswahili respectively), and
-does not open sealed data or write source files. The reviewed upload yielded
-234 structurally valid examples (1,000–5,622 tokens) and 36 rejected examples.
-This is an engineering sample, not a factual or problem-family audit, not an
-accepted dataset, and not evidence of learned reasoning.
-
-Run from the repository root in Colab with an NVIDIA T4 and PyTorch installed.
-Upload the two files privately to `/content`, then run:
-
-```bash
-PYTHONPATH=src python tests/integration/reasoning_corpus_smoke.py \
-  --pilot /content/DS03-v1_merged_MENTRA-028-297.txt \
-  --registry /content/DS03-v1_registry.txt \
-  --t4 --report /content/mentra-smoke-report.json
-```
-
-Omit `--t4` for the CPU-only format/tokenizer audit. The optional CUDA path
-checks native windows, padding/EOS and six-phase supervision, strict final-only
-rendering, the full 8,192-token synthetic hardware preflight, four disposable
-real-row optimizer updates and before/after development loss by phase. It uses
-random disposable weights, not the accepted parent, and writes no checkpoint
-or ledger. It does not exercise production continuation, replay or recovery;
-the existing shared trainer and production gates remain mandatory. Keep the
-report private, and use a new report filename for each run.
-
-### Pilot corrections for the dataset authors
-
-- MENTRA-208–237: place the explicit loop-back directive before the trailing
-  `PHASE OUTPUT` in the first-pass validation section; keep the answer and
-  correction sequence intact.
-- MENTRA-172, 195, 207, 272, 273: check unsupported final-answer numeric
-  literals against the prompt and Phases 3/5; trace real quantities explicitly,
-  distinguish list ordinals from quantities, and correct only factual errors.
-- MENTRA-295: distinguish the internal checklist label from a phase heading
-  (e.g. `Validation requirement:` rather than `Validation:`).
-- Supply actual `source_document` batch provenance and an independent
-  problem-family inventory for production, plus domain metadata where known.
-  The smoke adapter derives batch provenance only from the pinned registry's
-  exact ID ranges. Do not infer family independence from batch separation.
-
-Keep the original pilot unchanged. Corrections belong in the author's dataset
-workflow, and a changed file requires a new audited digest before this smoke
-selection can be reused. The 43 larger batches may be converted separately;
-there is no need to finish all of them before this engineering check.

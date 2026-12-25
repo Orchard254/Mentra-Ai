@@ -165,6 +165,9 @@ def restore_model(state: dict) -> LanguageModel:
     if exposure is None and isinstance(protocol, dict):
         exposure = protocol.get("stages", ())
     model._mentra_reasoning_exposed = isinstance(exposure, (list, tuple, set)) and "reasoning" in exposure
+    plan = (protocol.get("reasoning_plan") or {}) if isinstance(protocol, dict) else {}
+    # Historical checkpoints keep their previous rendering behaviour.
+    model._mentra_reasoning_template_version = "v2.5" if plan.get("template_version") == "v2.5" else None
     return model
 
 

@@ -33,7 +33,7 @@ def _number_atoms(value: str) -> set[str]:
     return {match.group(0).replace(",", "") for match in _NUMBER.finditer(value)}
 
 
-def _parse_internal_reasoning(value: str) -> list[tuple[str, str]]:
+def _parse_internal_reasoning(value: str, *, template_version: str | None = None) -> list[tuple[str, str]]:
     """Parse Phases 1–5 without flattening chronological loop-back order."""
     from .reasoning import PHASES
 
@@ -60,7 +60,10 @@ def _parse_internal_reasoning(value: str) -> list[tuple[str, str]]:
                 labelled_correction = (numbers[-1:] == [5] and 3 in numbers
                                        and bool(re.search(r"(?im)^\s*loop[\s-]?back\s*:[^\n]*\bsecond[\s-]+pass\b",
                                                           entries[-1][1])))
-            if not labelled_correction or phase_number not in numbers or numbers[-1:] != [5 if phase_number == 3 else phase_number - 1]:
+            expected_predecessors = {5 if phase_number == 3 else phase_number - 1}
+            if template_version == "v2.5" and phase_number == 5:
+                expected_predecessors.add(3)  # Recomparison may remain inapplicable (gold MENTRA-020).
+            if not labelled_correction or phase_number not in numbers or numbers[-1] not in expected_predecessors:
                 raise ValueError("second pass requires an explicit preceding validation loop-back and ordered correction")
         elif labelled_correction:
             raise ValueError("labelled second-pass correction must retain second-pass labels")
@@ -74,7 +77,8 @@ def _parse_internal_reasoning(value: str) -> list[tuple[str, str]]:
             body = "LOOP-BACK — SECOND PASS (source-labelled correction)\n" + body
         key = PHASES[phase_number - 1][0]
         entries.append((key, body))
-    if labelled_correction and numbers[-3:] != [3, 4, 5]:
+    if labelled_correction and numbers[-3:] != [3, 4, 5] and not (
+            template_version == "v2.5" and numbers[-2:] == [3, 5]):
         raise ValueError("labelled second-pass correction must complete phases 3–5")
     return entries
 
@@ -104,8 +108,8 @@ def normalize_generated_record(record: dict, *, split: str) -> dict:
     )
     if any(not isinstance(record.get(key), str) or not record[key].strip() for key in required):
         raise ValueError("Appendix F2 record is missing a required field")
-    if record["template_version"] != "v2.4":
-        raise ValueError("Dataset 01 generated records must preserve Operational Template v2.4")
+    if record["template_version"] not in ("v2.4", "v2.5"):
+        raise ValueError("unsupported Dataset 01 operational template version")
     if record["task_type"].casefold() not in {
         "calculation", "summary", "comparison", "plan", "explanation", "code",
         "translation", "support", "writing", "clarification", "multi-part",
@@ -138,9 +142,10 @@ def normalize_generated_record(record: dict, *, split: str) -> dict:
 
     from .reasoning import PHASES
 
-    phase_sequence = _parse_internal_reasoning(internal)
+    phase_sequence = _parse_internal_reasoning(internal, template_version=record["template_version"])
     keys = [key for key, _ in PHASES]
-    validate_passes([(keys.index(k), v) for k, v in phase_sequence] + [(5, answer)], strict=True)
+    validate_passes([(keys.index(k), v) for k, v in phase_sequence] + [(5, answer)],
+                    strict=True, template_version=record["template_version"])
     phases: dict[str, str] = {}
     for key, body in phase_sequence:
         phases[key] = phases.get(key, "") + ("\n\n" if key in phases else "") + body
@@ -188,9 +193,24 @@ def _unexpected_structure(body: str, phase: int) -> bool:
     return False
 
 
-def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False) -> None:
-    """Validate native chronological passes, including wholly unmarked legacy responses."""
-    strict = strict or len(passes) > 6 or any(_PHASE_OUTPUT.search(body) for _, body in passes)
+def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False,
+                    template_version: str | None = None) -> None:
+    """Validate structure, not semantic handoffs; preserve the legacy v2.4 contract."""
+    if template_version not in (None, "v2.4", "v2.5"):
+        raise ValueError("unsupported operational template version")
+    marker_free = template_version == "v2.5"
+    if marker_free:
+        strict = True
+        sequence = [phase for phase, _ in passes]
+        if sequence not in ([0, 1, 2, 3, 4, 5], [0, 1, 2, 3, 4, 2, 3, 4, 5],
+                            [0, 1, 2, 3, 4, 2, 4, 5]):
+            raise ValueError("v2.5 requires six phases or an ordered complete correction pass with revalidation")
+        if len(sequence) > 6 and not (_LOOP_BACK.search(passes[4][1]) and
+                                      _SECOND_PASS.search(passes[4][1])):
+            raise ValueError("v2.5 correction requires a preceding validation loop-back and second pass")
+    else:
+        strict = strict or template_version == "v2.4" or len(passes) > 6 or any(
+            _PHASE_OUTPUT.search(body) for _, body in passes)
     expected = 0
     for phase, body in passes:
         if type(phase) is not int or phase not in range(6) or not body.strip():
@@ -207,6 +227,9 @@ def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False) -> N
         if phase == 5:
             if re.search(r"(?i)\bPHASE\s+OUTPUT\b", body):
                 raise ValueError("final_output must contain answer text alone")
+        elif marker_free:
+            if _PHASE_OUTPUT.search(body):
+                raise ValueError("v2.5 prohibits PHASE OUTPUT marker lines")
         elif strict:
             lines = body.strip().splitlines()
             if (len(lines) < 2 or len(_PHASE_OUTPUT.findall(body)) != 1
@@ -214,3 +237,29 @@ def validate_passes(passes: list[tuple[int, str]], *, strict: bool = False) -> N
                 raise ValueError("each internal phase requires one trailing non-empty PHASE OUTPUT line")
     if expected != 6:
         raise ValueError("incomplete six-phase trajectory")
+
+
+def render_final_output(trajectory: str, *, strict: bool = False,
+                        template_version: str | None = None) -> str:
+    """Return Phase 6 only; permit explicitly labelled Phase 3–5 loop-back passes."""
+    from .reasoning import PHASES
+
+    if not isinstance(trajectory, str) or not trajectory.strip():
+        raise ValueError("incomplete six-phase trajectory; final output withheld")
+    labels = [label for _, label in PHASES]
+    alternatives = "|".join(re.escape(label) for label in labels)
+    pattern = re.compile(r"^(" + alternatives + r"):[ \t]*$", re.MULTILINE)
+    headings = list(pattern.finditer(trajectory))
+
+    if template_version == "v2.5" and (not headings or headings[0].start() != 0):
+        raise ValueError("incomplete six-phase trajectory; final output withheld")
+    passes = []
+    for index, match in enumerate(headings):
+        end = headings[index + 1].start() if index + 1 < len(headings) else len(trajectory)
+        passes.append((labels.index(match.group(1)), trajectory[match.end():end].strip()))
+    try:
+        validate_passes(passes, strict=strict, template_version=template_version)
+    except ValueError as error:
+        raise ValueError(f"{error}; final output withheld") from error
+    return passes[-1][1]
+

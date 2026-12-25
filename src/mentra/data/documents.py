@@ -211,7 +211,8 @@ def _validate_spans(doc: dict, spans: list[dict]) -> None:
     if previous != len(raw):
         raise ValueError("invalid six-phase UTF-8 span metadata")
     if len(passes) != 6 or doc.get("generation_metadata"):
-        validate_passes(passes, strict=True)
+        validate_passes(passes, strict=True,
+                        template_version=doc.get("generation_metadata", {}).get("template_version"))
     elif [phase for phase, _ in passes] != list(range(6)):
         raise ValueError("invalid six-phase UTF-8 span metadata")
 

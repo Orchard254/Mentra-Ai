@@ -11,11 +11,13 @@ Continue begins the next lesson from the accepted checkpoint and uses the fixed 
 A different lesson may have a different data adapter or mathematically specified objective option, but those differences must run through the shared engine. Disposable smoke tests and historical research scripts are not production workflows. No 300M-parameter replacement, tokenizer refit or new student lineage is part of this architecture lock.
 
 
-**Reasoning alignment (2026-12-23, canonical specification v2.9):** Dataset 01
+**Reasoning alignment (2026-12-25, canonical specification v3.0 / operational template v2.5):** Dataset 01
 proceeds from a reviewed baseline through a bounded scaffold and full reasoning
 lesson on the same accepted student, with optional DEVELOPMENT-driven targeted
 lessons. The normal ledger requires independent transfer, prior-skill retention,
-and distinct reviewed format/phase outcomes. Sealed TEST is reserved for
+and distinct reviewed format/phase outcomes, including independent review of
+semantic handoffs. New records use marker-free v2.5; historical source records
+and checkpoints remain unchanged. Sealed TEST is reserved for
 the frozen final candidate and original baseline; it never selects weights or
 provides corrections. KNOW corpus work and DPO/RL are deferred. Dataset 02
 metacognition follows validated reasoning. See the canonical reasoning reference

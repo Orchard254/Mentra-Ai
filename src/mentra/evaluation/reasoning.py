@@ -9,9 +9,9 @@ from pathlib import Path
 from ..data.reasoning import PHASES
 from ..tokenization.bpe import digest
 
-SPEC_VERSION = "v2.9"
-TEMPLATE_VERSION = "v2.4"
-SPEC_SHA256 = "c5672bab2552b547a3cff9f817a2ad794c33b0084d13f52ceb34a100185a829f"
+SPEC_VERSION = "v3.0"
+TEMPLATE_VERSION = "v2.5"
+SPEC_SHA256 = "f35e0736b6fba14e4b7544b2bcc2d3b99ff2605dfa13d5ec3d7d59c68fee57f3"
 SEPARATOR = "\n\nFinal Answer:\n"
 STAGES = ("scaffold", "full", "targeted")
 PHASE_KEYS = tuple(key for key, _ in PHASES)
@@ -123,6 +123,7 @@ def compare_reviews(baseline: dict, candidate: dict) -> dict:
         return {x["id"]: (x["language"], x["stress_case"]) for x in r["items"]}
     _require(baseline["probe_sha256"] == candidate["probe_sha256"] and baseline["split"] == candidate["split"]
              and baseline["strict_format"] == candidate["strict_format"]
+             and baseline.get("template_version") == candidate.get("template_version")
              and keys(baseline) == keys(candidate), "baseline and candidate review scopes differ")
     # Score paired items, not merely the aggregate: equal accuracy can hide churn.
     before = {x["id"]: _item_metrics(x) for x in baseline["items"]}
@@ -147,7 +148,7 @@ def validate_training_plan(plan, options, records, training, development, origin
     from ..data.documents import source_digest
 
     _require(isinstance(plan, dict) and plan.get("schema") == "mentra-reasoning-plan-v1",
-             "production reasoning requires a reviewed v2.9 reasoning plan")
+             "production reasoning requires a reviewed v3.0 reasoning plan")
     _require(plan.get("stage") in STAGES and tuple(options.stages) == ("reasoning",)
              and options.phase_balanced and not options.answer_masked and options.replay_percent == 15,
              "reasoning must be one native phase-balanced lesson with 15% rehearsal")
@@ -158,7 +159,8 @@ def validate_training_plan(plan, options, records, training, development, origin
              and all(_hash(plan.get(k)) for k in ("dataset_manifest_sha256", "sealed_records_sha256", "review_audit_sha256"))
              and _named(plan.get("reviewed_by")), "dataset and independent review receipts required")
     _require(plan.get("factual_review_passed") is True and plan.get("duplicate_review_passed") is True
-             and plan.get("family_review_passed") is True, "factual, duplicate and problem-family reviews must pass")
+             and plan.get("family_review_passed") is True and plan.get("handoff_review_passed") is True,
+             "factual, duplicate, problem-family and semantic handoff reviews must pass")
     _require(plan.get("tokenizer_sha256") == tokenizer.sha256 and plan.get("train_sha256") == source_digest(training)
              and plan.get("development_sha256") == source_digest(development)
              and set(plan.get("training_ids", ())) == {d["id"] for d in training}
@@ -206,13 +208,15 @@ def validate_training_plan(plan, options, records, training, development, origin
             new_sealed = [r for r in family_rows if r["split"] == "sealed"]
             _require(sorted(old_sealed, key=lambda r: r["id"]) == sorted(new_sealed, key=lambda r: r["id"]),
                      "sealed problem-family inventory changed")
-    if plan["stage"] == "scaffold":
-        from ..inference.language import render_final_output
-        for row in training:
-            start = row["phase_spans"][0]["start_byte"]
-            trajectory = row["text"].encode()[start:].decode()
-            _require("PHASE OUTPUT" in trajectory, "scaffold TRAIN must use v2.4 phase output markers")
-            render_final_output(trajectory, strict=True)
+    from ..data.reasoning_schema import render_final_output
+    for row in (*training, *development):
+        source_template = row.get("generation_metadata", {}).get("template_version")
+        _require(source_template in (None, TEMPLATE_VERSION),
+                 "new lessons require reviewed v2.5 records; preserve legacy inputs separately")
+        start = row["phase_spans"][0]["start_byte"]
+        render_final_output(row["text"].encode()[start:].decode(), template_version=TEMPLATE_VERSION)
+    _require(isinstance(plan.get("baseline"), dict) and plan["baseline"].get("template_version") == TEMPLATE_VERSION,
+             "baseline review must use the v2.5 structural policy")
     _checked_review(plan.get("baseline", {}), parent["sha256"], plan["development_sha256"],
                     plan["development_ids"], strict=plan["stage"] == "scaffold")
     thresholds = plan.get("exit_thresholds")
@@ -229,6 +233,9 @@ def qualification_reasons(plan, qualification, checkpoint_sha256):
                  "missing reasoning plan")
         _require(qualification.get("plan_sha256") == digest(plan), "qualification plan hash mismatch")
         review = qualification["reasoning_review"]
+        if plan.get("template_version") == TEMPLATE_VERSION:
+            _require(review.get("template_version") == TEMPLATE_VERSION,
+                     "candidate review must use the v2.5 structural policy")
         result = _checked_review(review, checkpoint_sha256, plan["development_sha256"], plan["development_ids"],
                                  strict=plan["stage"] == "scaffold")
         comparison = compare_reviews(plan["baseline"], review)
@@ -250,7 +257,8 @@ def qualification_reasons(plan, qualification, checkpoint_sha256):
         return ["missing_or_invalid_reasoning_review"], None
 
 
-def _capture_review(checkpoint, records, output, *, split="development", strict=False, device="cpu"):
+def _capture_review(checkpoint, records, output, *, split="development", strict=False,
+                    device="cpu", template_version=TEMPLATE_VERSION):
     """Write private, native generation evidence for human review; never return traces to public APIs.
 
     Call with DEVELOPMENT only until all final evaluation choices have been frozen.
@@ -285,7 +293,7 @@ def _capture_review(checkpoint, records, output, *, split="development", strict=
         final, format_ok = (None if exposed else raw["continuation"]), False
         if raw["terminated"]:
             try:
-                final = render_final_output(trace, strict=strict)
+                final = render_final_output(trace, strict=strict, template_version=template_version)
                 format_ok = True
             except ValueError:
                 pass
@@ -294,7 +302,7 @@ def _capture_review(checkpoint, records, output, *, split="development", strict=
                       "format_ok": format_ok, "language": row["language"],
                       "stress_case": metadata.get("stress_case", "legacy_unclassified")})
     report = {"checkpoint_sha256": file_sha256(checkpoint), "probe_sha256": source_digest(records),
-              "split": split, "strict_format": strict, "items": items}
+              "split": split, "strict_format": strict, "template_version": template_version, "items": items}
     path = Path(output)
     path.parent.mkdir(parents=True, exist_ok=True)
     with os.fdopen(os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600), "w", encoding="utf-8") as f:
@@ -317,6 +325,8 @@ def review_capture(path, judgments, reviewed_by):
     _require(len(by_id) == len(judgments) and set(by_id) == {x["id"] for x in raw["items"]},
              "review judgments must cover every captured item exactly once")
     result = {k: raw[k] for k in ("checkpoint_sha256", "probe_sha256", "split", "strict_format")}
+    if "template_version" in raw:
+        result["template_version"] = raw["template_version"]
     result.update(reviewed_by=reviewed_by, capture_sha256=hashlib.sha256(capture_bytes).hexdigest(), items=[
         {**{k: by_id[x["id"]].get(k) for k in ("phases", "evidence", "primary_failure", "validation_claimed_pass")},
          **{k: x[k] for k in ("id", "format_ok", "language", "stress_case")}} for x in raw["items"]])
@@ -360,7 +370,9 @@ def capture_final_comparison(ledger, baseline_checkpoint, records, output, freez
     directory = Path(output)
     directory.mkdir(parents=True, exist_ok=False)
     return {"baseline": _capture_review(baseline_checkpoint, records, directory / "baseline-private.json",
-                                        split="sealed", device=device),
+                                        split="sealed", device=device,
+                                        template_version=TEMPLATE_VERSION if plan.get("template_version") == TEMPLATE_VERSION else None),
             "candidate": _capture_review(candidate["checkpoint"], records, directory / "candidate-private.json",
-                                         split="sealed", device=device),
+                                         split="sealed", device=device,
+                                        template_version=TEMPLATE_VERSION if plan.get("template_version") == TEMPLATE_VERSION else None),
             "selection_authority": False}

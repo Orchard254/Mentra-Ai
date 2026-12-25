@@ -83,7 +83,8 @@ def _validate_record(row: dict, *, require_complete: bool = True) -> None:
                 raise ValueError("invalid phase-sequence entry")
             grouped[entry["key"]].append(entry["body"])
             passes.append((keys.index(entry["key"]), entry["body"]))
-        validate_passes(passes, strict=True)
+        validate_passes(passes, strict=True,
+                        template_version=row.get("generation_metadata", {}).get("template_version"))
         if phases != {key: "\n\n".join(parts) for key, parts in grouped.items()}:
             raise ValueError("phase map and sequence disagree")
     elif "generation_metadata" in row:

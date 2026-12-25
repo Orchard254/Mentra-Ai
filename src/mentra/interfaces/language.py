@@ -60,7 +60,7 @@ def add_commands(sub) -> None:
     lesson.add_argument('--batch-size', type=int, default=1)
     lesson.add_argument('--eval-every', type=int, default=None)
     lesson.add_argument('--max-runtime', type=float, default=None)
-    lesson.add_argument('--reasoning-plan', type=Path, help='reviewed v2.9 reasoning plan JSON')
+    lesson.add_argument('--reasoning-plan', type=Path, help='reviewed v3.0 reasoning plan JSON')
     evaluate = commands.add_parser('evaluate', help='stage-aware loss, unedited samples and human rubric')
     evaluate.add_argument('--checkpoint', type=Path, required=True)
     evaluate.add_argument('--corpus', type=Path, required=True)
@@ -80,6 +80,30 @@ def add_commands(sub) -> None:
     restore = commands.add_parser('restore-ledger', help='verify copied weights and relocate development ledger')
     for flag in ('record', 'checkpoint', 'ledger'):
         restore.add_argument('--' + flag, type=Path, required=True)
+    challenge = commands.add_parser('reasoning-challenge', help='read-only paired reasoning diagnostics')
+    modes = challenge.add_subparsers(dest='challenge_mode', required=True)
+    prep = modes.add_parser('prepare', help='freeze a fresh private development challenge')
+    prep.add_argument('--output', type=Path, required=True)
+    prep.add_argument('--groups-per-domain', type=int, default=2)
+    capture = modes.add_parser('capture', help='run native inference against a frozen challenge')
+    for flag in ('checkpoint', 'manifest', 'output'):
+        capture.add_argument('--' + flag, type=Path, required=True)
+    for flag in ('checkpoint-sha256', 'manifest-sha256'):
+        capture.add_argument('--' + flag, required=True)
+    capture.add_argument('--source', type=Path, action='append', required=True,
+                         help='explicit visible native JSONL; provide all checkpoint and tokenizer lineage sources')
+    capture.add_argument('--device', default='cpu')
+    capture.add_argument('--max-new-tokens', type=int, default=2048)
+    comparison = modes.add_parser('compare', help='score paired changes from immutable captures')
+    for flag in ('manifest', 'baseline', 'candidate', 'output'):
+        comparison.add_argument('--' + flag, type=Path, required=True)
+    for flag in ('manifest-sha256', 'baseline-sha256', 'candidate-sha256'):
+        comparison.add_argument('--' + flag, required=True)
+    handoffs = modes.add_parser('review-handoffs', help='bind private human handoff judgments to a capture')
+    for flag in ('manifest', 'capture', 'judgments', 'output'):
+        handoffs.add_argument('--' + flag, type=Path, required=True)
+    for flag in ('manifest-sha256', 'capture-sha256'):
+        handoffs.add_argument('--' + flag, required=True)
     gen = commands.add_parser('generate', help='independent unedited native model sampling')
     gen.add_argument('--checkpoint', type=Path, required=True)
     gen.add_argument('--prompt', required=True)
@@ -94,6 +118,24 @@ def execute(args: argparse.Namespace) -> dict:
     if args.threads < 1:
         raise ValueError('positive CPU thread count required')
     torch.set_num_threads(args.threads)
+    if args.operation == 'reasoning-challenge':
+        from ..evaluation.reasoning_assessment import capture, compare, review_handoffs
+        from ..evaluation.reasoning_probes import prepare, write_private
+        if args.challenge_mode == 'prepare':
+            return prepare(args.output, args.groups_per_domain)
+        if args.challenge_mode == 'capture':
+            return capture(args.checkpoint, args.checkpoint_sha256, args.manifest, args.manifest_sha256,
+                           args.source, args.output, max_new_tokens=args.max_new_tokens, device=args.device)
+        if args.challenge_mode == 'review-handoffs':
+            return review_handoffs(args.manifest, args.manifest_sha256, args.capture, args.capture_sha256,
+                                   args.judgments, args.output)
+        result = compare(args.manifest, args.manifest_sha256, args.baseline, args.baseline_sha256,
+                         args.candidate, args.candidate_sha256)
+        sha = write_private(args.output, result)
+        # No prompts, answers, or private reasoning in public CLI output.
+        return {"comparison_sha256": sha, "selection_authority": False,
+                "item_transitions": result["item_transitions"], "pair_transitions": result["pair_transitions"],
+                "different_effective_generation_budgets": result["different_effective_generation_budgets"]}
     if args.operation == 'adaptive-lesson':
         from .lesson_config import execute_lesson
         return execute_lesson(args.config)

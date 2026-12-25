@@ -1,10 +1,10 @@
 # Mentra — Six-Phase Reasoning Specification
 
-**Status:** Repository reference for canonical v2.9, operational template v2.4 (aligned 2026-12-23)  
+**Status:** Repository reference for canonical v3.0, operational template v2.5 (aligned 2026-12-25)  
 **Curriculum stage:** Dataset 01 — reasoning  
 **Sequence:** letters → sentences → stories → paragraphs → reasoning → metacognition
 
-> The canonical uploaded DOCX was aligned in place (Library ID `libfile_bba4b0bba5c481918edf83248c210682`, revision 1, SHA-256 `c5672bab2552b547a3cff9f817a2ad794c33b0084d13f52ceb34a100185a829f`). The full operational specification, including Operational Template v2.4, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices.
+> The canonical uploaded DOCX was aligned in place (Library ID `libfile_f30a275fc21481919bbe172c19a6d59b`, SHA-256 `f35e0736b6fba14e4b7544b2bcc2d3b99ff2605dfa13d5ec3d7d59c68fee57f3`). The full operational specification, including Operational Template v2.5, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices. Prior v2.9/v2.4 records and receipts are historical, not current production approval.
 
 ## Purpose and operating principle
 
@@ -118,7 +118,7 @@ The subject domains are coverage within the reasoning stage, not separate traini
 
 ## Learning effectiveness and evaluation controls
 
-These requirements supplement the six phases. They do not add a seventh phase, alter Operational Template v2.4, change frozen gold examples, or move QUEST/metacognition objectives into Dataset 01.
+These requirements supplement the six phases. They do not add a seventh phase, alter Operational Template v2.5, change frozen gold examples, or move QUEST/metacognition objectives into Dataset 01.
 
 ### Evidence of learning
 
@@ -172,9 +172,11 @@ checkpoints whose recorded curriculum exposure includes reasoning:
    order, and a non-empty body for every section. Explicit loop-back repeats of
    Phases 3–5 are allowed only when marked as a loop-back and second pass; Phases
    1–2 and 6 cannot repeat.
-4. For F2, each internal section must contain one trailing, non-empty `PHASE OUTPUT`
-   line. Legacy six-section responses with no markers remain valid. Partial marker
-   coverage fails validation. Phase 6 is answer text alone.
+4. New v2.5 trajectories forbid `PHASE OUTPUT` marker lines and require a complete
+   ordered second pass with revalidation when correcting. Phase 4 may remain
+   inapplicable during correction only with a supported explanation. Each internal phase carries a task-specific
+   result or limitation forward; assess semantic continuity independently. Phase 6 is
+   answer text alone. Legacy checkpoint policies remain readable.
 5. It returns only the Phase 6 body, without intermediate text or token IDs.
 6. Truncated or malformed output fails closed. Public development and sealed
    evaluation use the same final-only generation path. Continuation telemetry
@@ -182,8 +184,8 @@ checkpoints whose recorded curriculum exposure includes reasoning:
    copy/binding readouts are disabled for those models.
 
 The ingestion boundary also accepts the canonical Appendix F2 generated-record schema.
-It parses only Phases 1–5 from `internal_reasoning`, validates each trailing
-`PHASE OUTPUT` line, takes the answer-only Phase 6 from `final_output`, checks
+It parses only Phases 1–5 from `internal_reasoning`, validates the versioned
+structure (v2.4 trailing markers or v2.5 marker-free bodies), takes the answer-only Phase 6 from `final_output`, checks
 `validation_review` as dataset-review-only, and removes that review field before
 serialization/training. The original archive's six-field `phases` representation
 remains supported. Explicit loop-back repeats of Phases 3–5 retain chronological
@@ -208,8 +210,8 @@ a Mentra architecture decision.
 
 | Order | Native V2 operation | Exit evidence |
 |---|---|---|
-| Baseline | Read-only DEVELOPMENT capture on the accepted parent | Reviewed, hash-bound format and six phase judgments |
-| Scaffold | Accepted continuation on a bounded reviewed v2.4 subset | All sampled trajectories pass strict phase format, existing transfer and retention qualification |
+| Baseline | Read-only DEVELOPMENT capture on the accepted parent | Reviewed, hash-bound v2.5 format and six phase judgments |
+| Scaffold | Accepted continuation on a bounded reviewed v2.5 subset | All sampled trajectories pass v2.5 structural format, existing transfer and retention qualification |
 | Full reasoning | Accepted continuation on remaining reviewed TRAIN | Separate format and six-phase thresholds, final-correctness gain (or perfect baseline retained), no severe missed validation, transfer and retention |
 | Targeted improvement | Optional new TRAIN lesson based on DEVELOPMENT weaknesses | Same gates; no evaluation answers reused |
 | Final sealed evaluation | Compare original baseline and frozen accepted full/targeted candidate | Independent review, no optimizer or selection, regression report |

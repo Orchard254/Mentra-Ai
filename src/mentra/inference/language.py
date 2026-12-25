@@ -125,27 +125,12 @@ def sample(model: LanguageModel, tokenizer: ByteBPE, prompt: str, *, max_new_tok
     )
 
 
-def render_final_output(trajectory: str, *, strict: bool = False) -> str:
-    """Return Phase 6 only; permit explicitly labelled Phase 3–5 loop-back passes."""
-    import re
+def render_final_output(trajectory: str, *, strict: bool = False,
+                        template_version: str | None = None) -> str:
+    """Return Phase 6 only, using the versioned structural policy."""
+    from ..data.reasoning_schema import render_final_output as render
 
-    if not isinstance(trajectory, str) or not trajectory.strip():
-        raise ValueError("incomplete six-phase trajectory; final output withheld")
-    labels = [label for _, label in PHASES]
-    alternatives = "|".join(re.escape(label) for label in labels)
-    pattern = re.compile(r"^(" + alternatives + r"):[ \t]*$", re.MULTILINE)
-    headings = list(pattern.finditer(trajectory))
-    from ..data.reasoning_schema import validate_passes
-
-    passes = []
-    for index, match in enumerate(headings):
-        end = headings[index + 1].start() if index + 1 < len(headings) else len(trajectory)
-        passes.append((labels.index(match.group(1)), trajectory[match.end():end].strip()))
-    try:
-        validate_passes(passes, strict=strict)
-    except ValueError as error:
-        raise ValueError(f"{error}; final output withheld") from error
-    return passes[-1][1]
+    return render(trajectory, strict=strict, template_version=template_version)
 
 
 @torch.no_grad()
@@ -171,7 +156,8 @@ def sample_reasoning(model: LanguageModel, tokenizer: ByteBPE, question: str, *,
     if not raw["terminated"]:
         raise ValueError("six-phase trajectory did not terminate; final output withheld")
     trajectory = f"{PHASES[0][1]}:\n{raw['continuation']}"
-    final_output = render_final_output(trajectory)
+    final_output = render_final_output(trajectory, template_version=getattr(
+        model, "_mentra_reasoning_template_version", None))
     return {
         "prompt": normalized_question, "continuation": final_output,
         "final_output": final_output, "seed": seed, "greedy": greedy,

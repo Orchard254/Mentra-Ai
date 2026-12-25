@@ -16,7 +16,7 @@ from mentra.training.language import LanguageOptions, train
 
 
 def document(identity, split):
-    bodies = {key: "Work.\nPHASE OUTPUT Complete." for key, _ in PHASES}
+    bodies = {key: "Task-specific work and outcome." for key, _ in PHASES}
     bodies[PHASE_KEYS[-1]] = "Answer."
     record = {"record_id": identity, "question": f"Task {identity}?", "source_document": identity,
               "phases": bodies}
@@ -26,7 +26,7 @@ def document(identity, split):
 def review(checkpoint, probe, ids, *, success=False, strict=True):
     return {
         "reviewed_by": "fixture reviewer", "checkpoint_sha256": checkpoint, "probe_sha256": probe,
-        "capture_sha256": "a" * 64, "split": "development", "strict_format": strict,
+        "capture_sha256": "a" * 64, "split": "development", "strict_format": strict, "template_version": TEMPLATE_VERSION,
         "items": [{"id": i, "format_ok": success, "language": "en", "stress_case": "clean",
                    "phases": dict.fromkeys(PHASE_KEYS, success),
                    "evidence": dict.fromkeys(PHASE_KEYS, "fixture evidence"),
@@ -50,7 +50,7 @@ def planned():
         "dataset_version": "fixture", "test_version": "test-fixture",
         "dataset_manifest_sha256": "e" * 64, "sealed_records_sha256": "f" * 64,
         "review_audit_sha256": "a" * 64, "reviewed_by": "fixture reviewer",
-        "factual_review_passed": True, "duplicate_review_passed": True, "family_review_passed": True,
+        "factual_review_passed": True, "duplicate_review_passed": True, "family_review_passed": True, "handoff_review_passed": True,
         "tokenizer_sha256": tok.sha256, "parent_checkpoint_sha256": "c" * 64,
         "parent_weights_sha256": "d" * 64, "original_baseline_checkpoint_sha256": "c" * 64,
         "training_ids": ["MENTRA-001"], "development_ids": ["DEV-001"],
@@ -73,7 +73,7 @@ def test_scaffold_readiness_and_recovery(planned):
 
 
 @pytest.mark.parametrize("field,value", [
-    ("factual_review_passed", False), ("specification_sha256", "0" * 64),
+    ("factual_review_passed", False), ("handoff_review_passed", False), ("specification_sha256", "0" * 64),
     ("parent_weights_sha256", "0" * 64), ("train_sha256", "0" * 64), ("stage", "full"),
     ("problem_families", []), ("baseline", {}), ("budget", {}),
 ])
@@ -150,7 +150,7 @@ def test_review_rejects_missing_evidence_and_reports_regressions(planned):
 def test_review_capture_uses_actual_format_not_reviewer_claim(tmp_path, planned):
     import json
     baseline = planned[0]["baseline"]
-    raw = {k: baseline[k] for k in ("checkpoint_sha256", "probe_sha256", "split", "strict_format")}
+    raw = {k: baseline[k] for k in ("checkpoint_sha256", "probe_sha256", "split", "strict_format", "template_version")}
     raw["items"] = [{"id": "DEV-001", "format_ok": False, "language": "en",
                      "stress_case": "clean", "private_trace": "private text"}]
     p = tmp_path / "capture.json"
@@ -158,6 +158,7 @@ def test_review_capture_uses_actual_format_not_reviewer_claim(tmp_path, planned)
     judgment = deepcopy(baseline["items"])
     judgment[0]["format_ok"] = True
     result = review_capture(p, judgment, "reviewer")
+    assert result["template_version"] == TEMPLATE_VERSION
     assert not result["items"][0]["format_ok"]
     assert "private text" not in json.dumps(result)
 
@@ -180,7 +181,7 @@ def test_production_train_refuses_missing_plan_before_gpu(monkeypatch, tmp_path,
     monkeypatch.setattr(language, "preflight_t4", unexpected_preflight)
     _, options, docs, *_ = planned
     options = replace(options, allow_new_sources_with_frozen_tokenizer=True)
-    with pytest.raises(ValueError, match="reviewed v2.9"):
+    with pytest.raises(ValueError, match="reviewed v3.0"):
         train(docs, tokenizer, tmp_path, options)
     assert not list(tmp_path.iterdir())
 
@@ -206,3 +207,31 @@ def test_missing_phase_review_does_not_advance_accepted_ledger(tmp_path, monkeyp
     assert result["status"] == "rejected"
     assert "missing_or_invalid_reasoning_review" in result["reasons"]
     assert parent_file.read_text() == "untouched"
+
+def test_review_version_mismatch_is_rejected(planned):
+    plan = planned[0]
+    plan["baseline"]["template_version"] = "v2.4"
+    with pytest.raises(ValueError, match="baseline review must use"):
+        validate_training_plan(*planned)
+    candidate = deepcopy(plan["baseline"])
+    candidate["template_version"] = TEMPLATE_VERSION
+    with pytest.raises(ValueError, match="scope"):
+        compare_reviews(plan["baseline"], candidate)
+
+def test_v25_marker_policy_rejects_stale_native_rows_in_both_splits(planned):
+    plan, options, docs, tr, dev, origin, tok = planned
+    for split in ("train", "development"):
+        rows = [document("MENTRA-001", "train"), document("DEV-001", "development")]
+        identity = rows[0 if split == "train" else 1]["id"]
+        phases = {key: "Task-specific work." + ("\nPHASE OUTPUT Old marker." if i < 5 else "")
+                  for i, (key, _) in enumerate(PHASES)}
+        marked = to_native_document({"record_id": identity, "question": "Task?", "source_document": identity,
+                                     "phases": phases}, split=split, storage_location="fixture")
+        rows[0 if split == "train" else 1] = marked
+        revised = deepcopy(plan)
+        revised["train_sha256"] = source_digest(rows[:1])
+        revised["development_sha256"] = source_digest(rows[1:])
+        revised["baseline"]["probe_sha256"] = revised["development_sha256"]
+        revised["problem_families"][0 if split == "train" else 1]["sha256"] = marked["sha256"]
+        with pytest.raises(ValueError, match="prohibits PHASE OUTPUT"):
+            validate_training_plan(revised, options, rows, rows[:1], rows[1:], origin, tok)

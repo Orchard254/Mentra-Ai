@@ -171,5 +171,77 @@ class LearningDiagnosticsTests(unittest.TestCase):
         self.assertEqual(c["best_step"], 1)
 
 
+class MarkerFreeTemplateTests(unittest.TestCase):
+    def setUp(self):
+        from mentra.data.reasoning import PHASES
+        self.labels = [label for _, label in PHASES]
+        self.parts = ["Task requires addition; use the supplied operands.",
+                      "Both operands are supplied; compute their sum.",
+                      "2 + 2 = 4; check whether alternatives matter.",
+                      "No alternative interpretation changes the sum.",
+                      "Recomputed 2 + 2 = 4; deliver the result.",
+                      "4."]
+
+    def trajectory(self, parts=None):
+        return "\n\n".join(f"{label}:\n{body}" for label, body in zip(self.labels, parts or self.parts))
+
+    def test_v25_render_preserves_final_only(self):
+        from mentra.data.reasoning_schema import render_final_output
+        self.assertEqual(render_final_output(self.trajectory(), template_version="v2.5"), "4.")
+
+    def test_v25_rejects_old_marker_even_with_complete_format(self):
+        from mentra.data.reasoning_schema import render_final_output
+        marked = [p + "\nPHASE OUTPUT Complete." for p in self.parts[:5]] + self.parts[5:]
+        with self.assertRaisesRegex(ValueError, "prohibits PHASE OUTPUT"):
+            render_final_output(self.trajectory(marked), template_version="v2.5")
+        self.assertEqual(render_final_output(self.trajectory(marked), template_version="v2.4"), "4.")
+
+    def test_v25_complete_loopback_not_partial_or_unannounced(self):
+        from mentra.data.reasoning_schema import validate_passes
+        first = list(enumerate(self.parts[:5]))
+        first[-1] = (4, "Loop-back: correct the sum in a second pass.")
+        repeated = [(i, "LOOP-BACK — SECOND PASS: " + self.parts[i]) for i in (2, 3, 4)]
+        validate_passes(first + repeated + [(5, "4.")], template_version="v2.5")
+        # MENTRA-020: Phase 4 stays inapplicable after correction; revalidation is mandatory.
+        direct = [(2, "LOOP-BACK — SECOND PASS: correct arithmetic. Phase 4 remains not applicable."), repeated[-1]]
+        validate_passes(first + direct + [(5, "4.")], template_version="v2.5")
+        with self.assertRaisesRegex(ValueError, "ordered complete"):
+            validate_passes(first + repeated[:1] + [(5, "4.")], template_version="v2.5")
+        with self.assertRaisesRegex(ValueError, "preceding validation"):
+            validate_passes(list(enumerate(self.parts[:5])) + repeated + [(5, "4.")], template_version="v2.5")
+
+    def test_v25_rejects_preamble_and_empty_body(self):
+        from mentra.data.reasoning_schema import render_final_output
+        with self.assertRaises(ValueError):
+            render_final_output("Private preamble\n" + self.trajectory(), template_version="v2.5")
+        invalid = list(self.parts)
+        invalid[2] = ""
+        with self.assertRaises(ValueError):
+            render_final_output(self.trajectory(invalid), template_version="v2.5")
+
+    def test_v25_f2_normalizes_chronology_and_excludes_review(self):
+        from mentra.data.reasoning import serialize_trajectory
+        from mentra.data.reasoning_schema import normalize_generated_record, render_final_output
+        headings = ["TASK ANALYSIS", "KNOWLEDGE CHECK", "STEP-BY-STEP REASONING",
+                    "COMPARATIVE ANALYSIS", "VALIDATION"]
+        row = {"id": "MENTRA-028", "dataset_version": "fixture", "template_version": "v2.5",
+               "task_type": "Calculation", "stress_case": "clean", "language_in": "English",
+               "language_out": "English", "difficulty": "easy", "length_bucket": "short",
+               "user_prompt": "What is 2 + 2?", "internal_reasoning": "\n\n".join(
+                   f"PHASE {i+1} — {heading}\n{self.parts[i]}" for i, heading in enumerate(headings)),
+               "final_output": "4.", "validation_review": "DATASET REVIEW ONLY — fixture",
+               "source_document": "fixture"}
+        normalized = normalize_generated_record(row, split="train")
+        serialized, _ = serialize_trajectory(normalized)
+        self.assertNotIn("DATASET REVIEW ONLY", serialized)
+        self.assertNotIn("PHASE OUTPUT", serialized)
+        self.assertEqual(normalized["generation_metadata"]["template_version"], "v2.5")
+        start = serialized.index("Intent Recognition:")
+        self.assertEqual(render_final_output(serialized[start:], template_version="v2.5"), "4.")
+        row["template_version"] = "v9"
+        with self.assertRaisesRegex(ValueError, "unsupported"):
+            normalize_generated_record(row, split="train")
+
 if __name__ == "__main__":
     unittest.main()
+

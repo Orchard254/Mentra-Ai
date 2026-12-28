@@ -4,7 +4,11 @@
 **Curriculum stage:** Dataset 01 — reasoning  
 **Sequence:** letters → sentences → stories → paragraphs → reasoning → metacognition
 
-> The canonical uploaded DOCX was aligned in place (Library ID `libfile_f30a275fc21481919bbe172c19a6d59b`, SHA-256 `f35e0736b6fba14e4b7544b2bcc2d3b99ff2605dfa13d5ec3d7d59c68fee57f3`). The full operational specification, including Operational Template v2.5, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices. Prior v2.9/v2.4 records and receipts are historical, not current production approval.
+> The canonical uploaded DOCX was aligned in place (Library ID `libfile_f30a275fc21481919bbe172c19a6d59b`, SHA-256 `dbdbeee71fb4995f70d2807dbe19ffc8097f18d356d94b378ac64a70c2b53422`). The full operational specification, including Operational Template v2.5, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices. Prior v2.9/v2.4 records and receipts are historical, not current production approval.
+
+## Generation guidance for new batches (29 December 2026)
+
+See page 4 and Appendix F8 of the canonical DOCX. Keep v2.5 headings and fields. Plan and execute in Phase 3, compare relevant alternatives in Phase 4, and reflect on concrete checks and corrections in Phase 5. Only the answer belongs in final_output. Preserve original prompts, reserve IDs, separate source families across splits and retest repairs. Similarity hits, approved Phase 5 labels and missing reviews alone do not establish a content defect. The parser checks structure. Reviewers must verify substance independently.
 
 ## Purpose and operating principle
 

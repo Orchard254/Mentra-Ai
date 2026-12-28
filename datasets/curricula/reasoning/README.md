@@ -355,21 +355,11 @@ are still required for production. This alignment performs no production trainin
 
 ## Expanded 50-batch intake — content qualification, 28 December 2026
 
-The 4,000-assignment expansion is a derivative source lineage, not an additive
-replacement of the historical counts above. A conservative selection disposition
-covers all 50 batches: 52 content-qualified candidates (41 TRAIN, 11 DEVELOPMENT),
-3,178 visible assignments withheld, 770 protected. 2,204 eligible-for-review
-candidates were screened; 284 have content-review dispositions (137 PASS, 147 HOLD).
-Withheld does not mean factually incorrect; unverified, editorial contamination,
-family/custody and source allocation blockers are fail-closed. No protected payload
-was released. All 52 included records have native schema, tokenizer and phase-target
-receipts; 40 exact records have existing Colab preflight evidence. The other 12 lack
-an actual tensor-window/objective probe. The clean selection is not a production
-training plan, and does not certify the entire corpus. Source rights, independent
-review, locked seeds, accepted checkpoint lineage and all native plan requirements
-above remain gates. No training or architecture changes were made.
+The 4,000-assignment expansion is a derivative lineage, not an additive replacement of the historic corpus. The initial bounded selection of 52 was expanded by 87 after 99 additional record-level review/repair receipts. Current selection: **139 content-qualified candidates (126 TRAIN, 13 DEVELOPMENT)**; 3,091 visible assignments remain withheld and 770 protected. Of the original 1,920 candidates without any review receipt, 1,865 remain. Historical exact prompt matches and source-document/family/custody blockers are not new independent training examples. The private master contains one source-bound recovery queue with 3,230 unique visible dispositions; original payload members remain unchanged.
+
+All 139 included records pass native strict serialization, frozen tokenizer roundtrip and phase-target coverage; 40 unchanged records have previous actual Colab preflight evidence, the other 99 have local serialization evidence only. Source role allocation remains 46–48 DEVELOPMENT, 49–50 TRAIN; recovered original TRAIN from batches 31–38 is admitted without moving original DEVELOPMENT to TRAIN. No protected payload was released. The selection is not a production training plan or full-corpus certification. Independent review, source rights, locked seeds, accepted checkpoint lineage and all native plan requirements above remain gates. No training or architecture changes were made.
 
 Owner-only archive: `Orchard254/Research`, branch `main`,
 `datasets/mentra/dataset01/Mentra_Dataset01_Clean.zip`.
-SHA-256 `250bdc6f2958fab2af91e72018990a9a0d75392a7231b432c3e9dc44b19c208f`.
+SHA-256 `ce168535333d983441d738d6b3cae6226f63e1b418e3f3f4ea870d47732fdd8b`.
 Do not ingest historical or held examples by default, nor publish private content.

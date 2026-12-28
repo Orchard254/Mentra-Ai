@@ -256,7 +256,7 @@ must not enter the training archive. Keep SEALED TEST isolated as specified abov
   phase review uses separate captures; continuation telemetry suppresses free-form reasoning samples
   for reasoning-exposed checkpoints. This is an application/API boundary, not a
   cryptographic private channel.
-- The Colab T4 notebook now clones the maintained feature branch and requires a reviewed, hash-bound lesson plan. The shared training engine runs
+- The Colab T4 notebook clones `main` and logs the checked-out commit and requires a reviewed, hash-bound lesson plan. The shared training engine runs
   the 8,192-token T4 hardware preflight after plan validation and before training. Synthetic boundary tests and CPU feasibility
   checks are not substitutes for a real T4 run or evaluation with a trained reasoning
   checkpoint.

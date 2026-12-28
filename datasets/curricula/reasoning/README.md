@@ -353,13 +353,13 @@ data or reads sealed records in its training preparation cells. A real T4
 preflight, reviewed scaffold and baseline, frozen family audit and exit criteria
 are still required for production. This alignment performs no production training.
 
-## Expanded 50-batch intake — content qualification, 28 December 2026
+## Dataset 01 release decisions for batches 1–50
 
-The 4,000-assignment expansion is a derivative lineage, not an additive replacement of the historic corpus. The compatible ordinary recovery queue is closed: 123 additional record-level dispositions, 121 new qualified records and 2 answer-disclosure holds. Current bounded selection: **260 content-qualified candidates (242 TRAIN, 18 DEVELOPMENT)**; 2,970 visible assignments remain withheld and 770 protected. Of the original 1,920 candidates without any record review receipt, 1,772 remain. Incompatible source allocation, historical lineage, family and specialist/custody blockers remain held. This is not full-corpus certification. The private master contains one source-bound queue with all 3,230 visible dispositions and preserves original payload members.
+The selection is frozen at 260 content-qualified candidates (242 TRAIN, 18 DEVELOPMENT). The owner archive records 183 exclusions under the current split or task rules, 2,787 quarantined records, and 770 protected assignments. These decisions account for all 4,000 assignments. Among screened candidates, 1,772 still lack individual whole-answer review receipts. Quarantine carries no factual approval.
 
-All 260 included records pass native strict serialization, frozen tokenizer roundtrip and phase-target coverage. Forty unchanged records have prior actual Colab preflight evidence; 220 have local serialization evidence only. Original TRAIN recovered from batches 20, 31–38 and 49–50; original DEVELOPMENT from 46–48. No original role changed. Eighty-five ordinary candidates are withheld on source-document allocation, without new content review. Independent review, source rights, locked seeds, accepted checkpoint lineage and all native plan requirements above remain gates. No training or architecture changes were made.
+Batches 1–30 revise the historical corpus. Of 1,781 visible matching question IDs and prompts, 1,439 final answers match after normalization and 342 differ in the original upload. All 1,448 candidates previously withheld primarily for historical lineage also carry editorial text in the reasoning. Batches 31–50 are the expansion. The 500 visible records in batches 39–45 lack authentic question text. Keep the quarantined material outside this release.
 
-Owner-only archive: `Orchard254/Research`, branch `main`,
-`datasets/mentra/dataset01/Mentra_Dataset01_Clean.zip`.
+All 260 selected records passed local native serialization, tokenizer roundtrip and phase coverage checks. Forty have prior Colab preflight evidence. The release does not authorize training. Source rights, independent review, accepted checkpoint lineage, sealed inventory and the reviewed native plan remain required.
+
+Owner-only archive on Orchard254/Research main at `datasets/mentra/dataset01/Mentra_Dataset01_Clean.zip`.
 SHA-256 `824c8fe7caf8138f999538dec784043de774d57fc89b01859f37c1d8ef1101bf`.
-Do not ingest historical or held examples by default, nor publish private content.

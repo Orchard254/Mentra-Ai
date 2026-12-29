@@ -11,7 +11,7 @@ from ..tokenization.bpe import digest
 
 SPEC_VERSION = "v3.0"
 TEMPLATE_VERSION = "v2.5"
-SPEC_SHA256 = "dbdbeee71fb4995f70d2807dbe19ffc8097f18d356d94b378ac64a70c2b53422"
+SPEC_SHA256 = "002b06087c7ed20a0b5d156aca89b5442db29dac71df193d25fbd59ee07bbe99"
 SEPARATOR = "\n\nFinal Answer:\n"
 STAGES = ("scaffold", "full", "targeted")
 PHASE_KEYS = tuple(key for key, _ in PHASES)

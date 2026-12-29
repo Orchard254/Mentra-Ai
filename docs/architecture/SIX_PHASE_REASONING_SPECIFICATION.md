@@ -1,10 +1,12 @@
 # Mentra — Six-Phase Reasoning Specification
 
-**Status:** Repository reference for canonical v3.0, operational template v2.5 (aligned 2026-12-25)  
+**Status:** Repository reference for canonical v3.0, operational template v2.5 (aligned 2026-12-29)  
 **Curriculum stage:** Dataset 01 — reasoning  
 **Sequence:** letters → sentences → stories → paragraphs → reasoning → metacognition
 
-> The canonical uploaded DOCX was aligned in place (Library ID `libfile_f30a275fc21481919bbe172c19a6d59b`, SHA-256 `dbdbeee71fb4995f70d2807dbe19ffc8097f18d356d94b378ac64a70c2b53422`). The full operational specification, including Operational Template v2.5, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices. Prior v2.9/v2.4 records and receipts are historical, not current production approval.
+> The canonical DOCX was updated in place (Library revision 4, Appendix F9). Its identity is (Library ID `libfile_f30a275fc21481919bbe172c19a6d59b`, SHA-256 `002b06087c7ed20a0b5d156aca89b5442db29dac71df193d25fbd59ee07bbe99`). The full operational specification, including Operational Template v2.5, stress-test cases, frozen gold examples, dataset-generation instructions, and the training/inference boundary, is maintained in the canonical DOCX in the Mentra project Library. This Markdown file is a concise repository reference; it does not replace those appendices. Prior v2.9/v2.4 records and receipts are historical, not current production approval.
+
+After a DOCX edit, run `python scripts/check_reasoning_spec.py "/path/to/specification.docx"` from the repository root. Reconcile changed requirements before updating the reference and validator together. Preserve historical receipts. Revision 4 clarifies cloud generation assignments and the receiving team's checks. The six phase headings and v2.5 record format remain unchanged.
 
 ## Generation guidance for new batches (29 December 2026)
 

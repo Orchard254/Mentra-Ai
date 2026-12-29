@@ -19,7 +19,7 @@ from ..infrastructure.hardware import probe
 from ..modeling.language import LanguageConfig, LanguageModel
 from ..tokenization.bpe import ByteBPE
 from .runtime import (_attention_context, _autocast, _optimizer_to_device,
-                      engine_fingerprint, learning_rate, preflight_t4)
+                      engine_fingerprint, learning_rate, make_grad_scaler, preflight_t4)
 from .objectives import lesson_batch_loss
 @dataclass(frozen=True)
 class LanguageOptions:
@@ -211,7 +211,7 @@ def train(records: list[dict], tokenizer: ByteBPE, output: str | Path, options: 
     rng = torch.Generator().manual_seed(options.seed)
     optimizer = torch.optim.AdamW(model.parameters(), lr=options.learning_rate, betas=options.betas,
                                  eps=options.epsilon, weight_decay=options.weight_decay)
-    scaler = torch.cuda.amp.GradScaler(enabled=device.type == 'cuda')
+    scaler = make_grad_scaler(enabled=device.type == 'cuda')
     state = origin
     parent = state.get('parent')
     global_step = state.get('global_step', 0)

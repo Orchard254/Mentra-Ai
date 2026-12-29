@@ -26,7 +26,16 @@ _REQUIRED = {'config', 'tokenizer', 'tokenizer_sha256', 'model', 'optimizer', 's
 def weights_digest(model: LanguageModel) -> str:
     """Keep the original V2 fingerprint algorithm; do not rehash accepted lineages."""
     stream = io.BytesIO()
-    torch.save({k: v.detach().cpu() for k, v in sorted(model.state_dict().items())}, stream)
+    tensors = {k: v.detach().cpu() for k, v in sorted(model.state_dict().items())}
+    # torch.save encodes storage sharing. Moving tied tensors from CUDA to
+    # CPU separately creates two allocations, unlike a restored CPU model.
+    # Check the values before restoring the original CPU alias layout.
+    embedding = tensors["embedding.weight"]
+    head = tensors["head.weight"]
+    if embedding.dtype != head.dtype or not torch.equal(embedding, head):
+        raise ValueError("tied embedding weights disagree")
+    tensors["head.weight"] = embedding.detach()
+    torch.save(tensors, stream)
     return hashlib.sha256(stream.getvalue()).hexdigest()
 
 

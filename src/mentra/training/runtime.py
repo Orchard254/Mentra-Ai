@@ -8,6 +8,13 @@ import torch
 from ..modeling.language import LanguageConfig, LanguageModel
 
 
+def make_grad_scaler(enabled: bool):
+    """Use the current AMP API when available and support older PyTorch."""
+    if hasattr(torch.amp, "GradScaler"):
+        return torch.amp.GradScaler("cuda", enabled=enabled)
+    return torch.cuda.amp.GradScaler(enabled=enabled)
+
+
 def _optimizer_to_device(optimizer: torch.optim.Optimizer, device: torch.device) -> None:
     """Move AdamW moment tensors to the parameter device after checkpoint restore."""
     for state in optimizer.state.values():
@@ -56,7 +63,7 @@ def preflight_t4(*, context_size: int = 8192, config: LanguageConfig | None = No
     tokens = torch.randint(4, cfg.vocab_size, (1, context_size), device=device, dtype=torch.long)
     targets = torch.roll(tokens, shifts=-1, dims=1)
     optimizer = torch.optim.AdamW(model.parameters(), lr=3e-4, betas=(0.9, 0.95), eps=1e-8, weight_decay=0.1)
-    scaler = torch.cuda.amp.GradScaler(enabled=True)
+    scaler = make_grad_scaler(enabled=True)
     optimizer.zero_grad(set_to_none=True)
     parameter_before = model.embedding.weight.detach().clone()
     with sdpa_kernel(SDPBackend.EFFICIENT_ATTENTION):
